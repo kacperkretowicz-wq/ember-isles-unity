@@ -89,7 +89,7 @@ jobs:
           restore-keys: |
             Library-Android-
             Library-
-      - uses: game-ci/unity-builder@v4
+      - uses: game-ci/unity-builder@v6
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: Android
