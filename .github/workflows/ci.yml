@@ -1,15 +1,25 @@
 name: CI
 
+# Oszczedzanie minut GitHub Actions (decyzja 14.10):
+# - brak uruchomien na push do main (testy byly juz na PR)
+# - zmiany tylko w Docs/** lub *.md nie odpalaja Unity (job "ci" i tak raportuje sukces)
+# - drafty PR nie odpalaja Unity
+# - PlayMode tylko recznie (workflow_dispatch) albo z etykieta "playmode" na PR
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
   workflow_dispatch:
+    inputs:
+      playmode:
+        description: "Uruchom tez PlayMode"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
   checks: write
   actions: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -22,13 +32,50 @@ env:
   UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
 jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    outputs:
+      run_tests: ${{ steps.p.outputs.run_tests }}
+      modes: ${{ steps.p.outputs.modes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          ACTION: ${{ github.event.action }}
+          LABEL: ${{ github.event.label.name }}
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PLAYMODE_INPUT: ${{ inputs.playmode }}
+        run: |
+          run=true
+          if [ "$EVENT" = "pull_request" ]; then
+            if [ "$DRAFT" = "true" ]; then run=false; echo "Draft PR - pomijam Unity"; fi
+            if [ "$ACTION" = "labeled" ] && [ "$LABEL" != "playmode" ]; then run=false; echo "Inna etykieta - pomijam"; fi
+            code=$(git diff --name-only "$BASE" "$HEAD" | grep -Ev '^Docs/|\.md$' || true)
+            if [ -z "$code" ]; then run=false; echo "Tylko dokumentacja - pomijam Unity"; fi
+          fi
+          modes='["editmode"]'
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$PLAYMODE_INPUT" != "false" ]; then modes='["editmode","playmode"]'; fi
+          if echo "$LABELS" | grep -q '"playmode"'; then modes='["editmode","playmode"]'; fi
+          echo "run_tests=$run" >> "$GITHUB_OUTPUT"
+          echo "modes=$modes" >> "$GITHUB_OUTPUT"
+          echo "run_tests=$run modes=$modes"
+
   test:
     name: Unity tests (${{ matrix.testMode }})
+    needs: [plan]
+    if: needs.plan.outputs.run_tests == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        testMode: [editmode, playmode]
+        testMode: ${{ fromJson(needs.plan.outputs.modes) }}
     steps:
       - uses: jlumbroso/free-disk-space@v1.3.1
         with:
@@ -67,24 +114,27 @@ jobs:
         with:
           name: test-results-${{ matrix.testMode }}
           path: ${{ steps.tests.outputs.artifactsPath }}
+          retention-days: 7
 
   # Single required status check for branch protection
   ci:
     name: ci
     runs-on: ubuntu-latest
-    needs: [test]
+    needs: [plan, test]
     if: always()
     steps:
       - run: |
+          if [ "${{ needs.plan.result }}" != "success" ]; then echo "plan failed"; exit 1; fi
+          if [ "${{ needs.plan.outputs.run_tests }}" != "true" ]; then echo "Unity pominiete (docs/draft)"; exit 0; fi
           if [ "${{ needs.test.result }}" != "success" ]; then
-            echo "Tests failed or were skipped: ${{ needs.test.result }}"; exit 1
+            echo "Tests failed: ${{ needs.test.result }}"; exit 1
           fi
 
   build-android:
     name: Build Android
     runs-on: ubuntu-latest
     needs: [test]
-    if: github.event_name == 'workflow_dispatch'  # Android odłożony (decyzja 14.10) — tylko ręcznie
+    if: github.event_name == 'workflow_dispatch'  # Android tylko recznie (decyzja 14.10)
     steps:
       - uses: jlumbroso/free-disk-space@v1.3.1
         with:
