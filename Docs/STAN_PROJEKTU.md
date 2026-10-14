@@ -1,10 +1,10 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 21:30 (Europe/Warsaw), Grok Bot (koordynator) — #8/#10/#12 CI zielone; czekaja na tak/nie; #8 dirty; Codex idle.
+> Ostatnia aktualizacja: 14.10.2026 22:35 (Europe/Warsaw), Grok Bot (koordynator) - #8/#10/#12 CI zielone, czekaja na tak/nie; Codex 1 zlecony T04 (stacked na #12+#8), potem T05.
 
 ## Bieżąca faza
-**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (#8), T49-Editor (#10), T52 (#12) — wszystkie CI zielone, czekaja na tak/nie. Codex idle. Następne po T03: T04/T05.
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (#8), T49-Editor (#10), T52 (#12) — wszystkie CI zielone, czekaja na tak/nie. Codex 1 od 22:34 na T04 (galaz codex/t04-bez-awatara = T52 + T03, PR stacked), potem T05.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Status kart
 | Karta | Nazwa | Status |
@@ -12,9 +12,9 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
-| T03 | akcje bez zależności od postaci | w toku – PR #8 CI zielone (25/25+1/1); **mergeable=dirty** (rebase zlecony); wizual na tak/nie |
-| T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
-| T05 | krople i rośliny bez twarzy | do zrobienia |
+| T03 | akcje bez zależności od postaci | w toku - PR #8 CI zielone na 305503a (po rebase na main 617891f), mergeable=clean; wizual (ziemia/podlewanie) na tak/nie 15.10 |
+| T04 | usunięcie pozostałości awatara z produkcji | w toku - Codex 1 od 14.10 22:34, galaz codex/t04-bez-awatara (stacked na #12 i #8; merge po nich) |
+| T05 | krople i rośliny bez twarzy | zlecone Codex 1 po T04 (galaz codex/t05-krople-bez-twarzy, stacked na T04; wizual na tak/nie) |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor PR #10 CI zielone (A/B właściciela); mergeable=clean |
 | T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | PR #12 otwarte, CI zielone (19/19+1/1); mergeable=clean; **WYMAGA akceptacji** przed/po |
@@ -118,6 +118,12 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 ## Dziennik
 
+### 14.10.2026 22:35 - Grok Bot (koordynator)
+- Otwarte PRy: #8 T03 CI zielone (305503a, po rebase), #10 T49-Editor CI zielone, #12 T52 CI zielone - wszystkie z wizualem, bez auto-merge, na liste tak/nie 15.10 19:30.
+- CI #13 (ten dokument) i push main 617891f: PlayMode "Unexpected exit code 137 / Killed" - awaria runnera (pamiec), nie kod. EditMode zielone. Ponowienie przez ten commit.
+- PC BOK-016 online, Unity PID 17636. Codex 1 byl idle od 21:07; o 22:34 zlecony T04 (karta: Codex 1, zaleznosc T03) na galezi codex/t04-bez-awatara = origin/codex/t52-uklad-ogrodu + merge grok/t03 (pliki T03 i T52 sie nie pokrywaja poza STAN). PR stacked, scalany po #8 i #12. Potem T05 (stacked na T04). Log: ember-agent-logs\codex1-t04-t05.log.
+- Grok Build idle (nastepne karty Groka dalej w kolejnosci planu). Kredyty Unity AI: 0.
+- Uwaga: plik /workspace/plan/USTALENIA_KOORDYNACJI.md nie istnieje na komputerze Grok Bota - ustalenia wg tej sekcji STAN.
 ### 14.10.2026 21:30 - Grok Bot (koordynator)
 - Otwarte PRy (wszystkie z wizualem — bez auto-merge): #8 T03 CI zielone ale mergeable=dirty vs main; #10 T49-Editor CI zielone mergeable=clean; #12 T52 CI zielone mergeable=clean.
 - PC BOK-016 online; Unity PID 17636; Codex 1 zakonczyl T49+T52 (~21:07, ~366k tokenow) — idle; Grok Build zlecony rebase PR #8 na main.
