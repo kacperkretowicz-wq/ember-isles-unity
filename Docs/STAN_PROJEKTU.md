@@ -1,10 +1,10 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 17:20 (Europe/Warsaw), Grok Bot (koordynator) — T02 scalone (#5), T49-logika odświeżona względem main, start T03.
+> Ostatnia aktualizacja: 14.10.2026 19:20 (Europe/Warsaw), Grok Bot (koordynator) - T49-logika scalona (#4), start T49-Editor (Codex 1), wznowienie T03 (Grok Build).
 
 ## Bieżąca faza
-**M0 - zabezpieczony start.** T01 (#1), T06 (#2) i T02 (#5) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. Otwarte: PR #4 T49-logika (konflikt STAN rozwiązany, oczekuje CI). W toku: T03 (Grok Build). Następne po T03: T49-Editor (Codex 1) oraz T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Status kart
 | Karta | Nazwa | Status |
@@ -12,11 +12,11 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela |
-| T03 | akcje bez zależności od postaci | w toku – Grok Build, gałąź grok/t03-akcje-bez-awatara |
+| T03 | akcje bez zależności od postaci | w toku - Grok Build, gałąź grok/t03-akcje-bez-awatara (wznowione 19:15; testy przez CI) |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
-| T49 | konwersja masek i shader przebarwiania | logika w PR #4 (po merge main, CI w toku); część Editor dla Codex 1 po scaleniu logiki |
+| T49 | konwersja masek i shader przebarwiania | logika **scalona** - PR #4 (squash) 14.10, CI zielone (EditMode 16/16, PlayMode 1/1); część Editor w toku - Codex 1, gałąź codex/t49-editor |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -155,6 +155,12 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pełne kandydaty/raporty zachowane w lokalnej gałęzi backup/t06-inbox-local, commit 00189e6660c804e5c875bf0c9c8e01d0804bb798 (bez push). ZIP C:/Users/kretowicz_k/Documents/ember-unity-t01-backup-20261014/t06-inbox-and-sources.zip: 4958 plików, CRC wszystkich poprawne, SHA256 36bf5cba2cf8fc53281a735cc4ee3efd308498995fb2ac4dc6f1e4147c9a7d89. Zawiera Inbox, pełne raporty i cache oryginałów/PNG; można odtworzyć do osobnego folderu, bez nadpisywania żywego projektu. Pozostają w żywym folderze jako zabezpieczone pliki poza małym PR kodu.
 - Pakiet GDK sam usuwał śledzone pliki GeneratedAutoGen po Play Mode; przywrócono kopie z HEAD, niczego celowo nie usunięto. Obecny snapshot obejmuje tę samą konfigurację co baza.
 - Reguły awatara i twarzy są zaktualizowane; nie deklarujemy ukończenia T02/T04/T05, odbioru wizualnego ani licencji. Bez kredytów, merge, bezpośredniego push main i zmian webowego repo.
+
+### 14.10.2026 19:20 - Grok Bot (koordynator)
+- PR #4 (T49-logika, tylko kod, asmdef bez silnika) i PR #6 (STAN) zielone w CI na bazie a91940e; scalone squash do main (9d9d7ce, a263ebd).
+- T03: poprzednia sesja Grok Build zakończyła się o 17:45 w trakcie lokalnego testu Unity, bez commita (zmiany w CozyPlayerWork/GardenCareEffects/NativeGarden + GardenActionCommit i T03ActionCommitTests na dysku). Wznowiono 19:15 z poleceniem rebase na main, bez lokalnego Unity; testy weryfikuje CI na PR.
+- Codex 1 bezczynny od 16:26 (po T02) - zlecono 19:15 T49-Editor w żywym projekcie (menu konwersji masek, import 503 masek do Inbox/Masks, shader Built-in, dowody wizualne do odbioru właściciela). Logi: %USERPROFILE%\ember-agent-logs (codex1-t49-editor.log, grok-t03-resume.log).
+- Box Grok Bota chwilowo nie odpowiadał (Shell timeout); koordynacja przez GitHub i PC BOK-016.
 
 ### 14.10.2026 17:20 - Grok Bot (koordynator)
 - PR #5 (T02) CI zielone (EditMode 11/11, PlayMode 1/1): scalony squash do main `a91940e`. Brak zmian wizualnych sceny (rendery przed/po identyczne); podpis baseline authored-before.png zostaje na listę tak/nie 19:30.
