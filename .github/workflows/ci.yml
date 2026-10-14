@@ -35,6 +35,14 @@ jobs:
           android: false
           tool-cache: false
           swap-storage: false # Preserve runner swap: Unity PlayMode was killed with exit 137.
+      - name: Add memory headroom for Unity tests
+        run: |
+          swapPath="$RUNNER_TEMP/unity-tests.swap"
+          sudo fallocate -l 8G "$swapPath"
+          sudo chmod 600 "$swapPath"
+          sudo mkswap "$swapPath"
+          sudo swapon "$swapPath"
+          free -h
       - uses: actions/checkout@v4
         with:
           lfs: true

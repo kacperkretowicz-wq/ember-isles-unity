@@ -212,3 +212,5 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T52 | PR #12; układ zapisany, 19/19 lokalne EditMode i 1/1 PlayMode PASS | WYMAGA AKCEPTACJI WLASCICIELA; CI po uzgodnieniu dokumentu |
 
 - Nowy wpis koordynatora z origin/main 617891f zachowany bez zmian; historyczne „scena brudna” z 20:40 nie jest wynikiem końcowym T52. Nowy wynik editor-final.json potwierdza zapis i dirty=false.
+
+- T52 pierwszy CI PlayMode: Unity zabite Killed/137 przed wynikiem, mimo swap-storage=false; bez błędu C# lub FAIL testu. Dodano 8 GiB swap na efemerycznym runnerze testów i odczyt free -h. Testy oraz wymagane bramki pozostają bez zmian. Wynik nowego HEAD musi potwierdzić tę poprawkę.
