@@ -123,3 +123,5 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Świeża kompilacja ukończona bez błędów C#. Konsola zawiera osobne problemy usług UnityConnect/AI Assistant (Token Exchange / odświeżanie rozmów), więc nie deklarujemy konsoli wolnej od wszystkich błędów usług. Nie wydano kredytów.
 - Dodano test blokady starego auto-fix oraz test ładowania sceny 6/36 na osobnym profilu; wyniki poniżej po wykonaniu. Pełny odbiór wizualny i brak dziewczynki w runtime pozostają T02–T05.
 - Nowe wyniki T01: EditMode 1/1 PASS (blokada Apply), PlayMode 1/1 PASS (6 rabat/36 kwiatów, izolowany zapis), recompile completed/failed=false. Zrzut wykazał istniejącą dziewczynkę w historycznej scenie: do usunięcia w T04, nie udajemy wdrożenia. CI oczekuje na PR.
+
+- CI próba 38568880343: Linux Unity przerwany sygnałem Killed/exit 137 przed testami i bez XML. Zmiana ogranicza job workers do 2, wyłącza niezamówione code coverage i grafikę w testach. coverageEnabled=false jest wspieraną opcją GameCI v4 (action.yml); testy nadal obowiązkowe, Android nadal odłożony. Następny run weryfikuje hipotezę, nie deklarujemy PASS przed wynikiem.
