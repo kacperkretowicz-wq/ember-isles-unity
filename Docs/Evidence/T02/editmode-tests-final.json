@@ -1,0 +1,62 @@
+{
+  "status": "completed",
+  "duration": 38.91,
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene",
+      "Status": "Passed",
+      "Duration": 2.8109399,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes",
+      "Status": "Passed",
+      "Duration": 23.3084161,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback",
+      "Status": "Passed",
+      "Duration": 0.2685018,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked",
+      "Status": "Passed",
+      "Duration": 0.1534529,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest",
+      "Status": "Passed",
+      "Duration": 3.9618617,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline",
+      "Status": "Passed",
+      "Duration": 1.375361,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField",
+      "Status": "Passed",
+      "Duration": 6.8468001,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
