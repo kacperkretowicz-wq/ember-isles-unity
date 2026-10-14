@@ -1,23 +1,22 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 16:25 (Europe/Warsaw), Grok Bot (koordynator) - scalenie T01/T06, start T02 i T49-logika.
+> Ostatnia aktualizacja: 14.10.2026 17:20 (Europe/Warsaw), Grok Bot (koordynator) — T02 scalone (#5), T49-logika odświeżona względem main, start T03.
 
 ## Bieżąca faza
-**M0 - zabezpieczony start.** T01 (PR #1) i importer T06 (PR #2) scalone do main. Import Inbox wykonany lokalnie w żywym projekcie (1063 PNG, nieśledzony, kopia jest). W toku: T02 (Codex 1) i T49-logika (Grok Build). Następne: T49-Editor → T03–T05.
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2) i T02 (#5) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. Otwarte: PR #4 T49-logika (konflikt STAN rozwiązany, oczekuje CI). W toku: T03 (Grok Build). Następne po T03: T49-Editor (Codex 1) oraz T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
-
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | w toku – Codex 1, gałąź codex/t02-ochrona-ogrodu |
-| T03 | akcje bez zależności od postaci | do zrobienia |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela |
+| T03 | akcje bez zależności od postaci | w toku – Grok Build, gałąź grok/t03-akcje-bez-awatara |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
-| T49 | konwersja masek i shader przebarwiania | w toku – logika JS→C# Grok Build (grok/t49-tint-mask-logic); część Editor dla Codex 1 po T02 |
+| T49 | konwersja masek i shader przebarwiania | logika w PR #4 (po merge main, CI w toku); część Editor dla Codex 1 po scaleniu logiki |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -157,6 +156,11 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pakiet GDK sam usuwał śledzone pliki GeneratedAutoGen po Play Mode; przywrócono kopie z HEAD, niczego celowo nie usunięto. Obecny snapshot obejmuje tę samą konfigurację co baza.
 - Reguły awatara i twarzy są zaktualizowane; nie deklarujemy ukończenia T02/T04/T05, odbioru wizualnego ani licencji. Bez kredytów, merge, bezpośredniego push main i zmian webowego repo.
 
+### 14.10.2026 17:20 - Grok Bot (koordynator)
+- PR #5 (T02) CI zielone (EditMode 11/11, PlayMode 1/1): scalony squash do main `a91940e`. Brak zmian wizualnych sceny (rendery przed/po identyczne); podpis baseline authored-before.png zostaje na listę tak/nie 19:30.
+- PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
+- PC BOK-016 online: Unity PID 17636, Codex 1 zakończył T02 (~202k tokenów), Grok Build zakończył T49-logikę. Box Shell/Read niedostępne w tej rundzie — praca przez GitHub + PC.
+- Zlecenie: Grok Build → T03 (akcje bez zależności od postaci) w worktree ember-grok-t49 po domknięciu PR #4 lub równolegle w nowej gałęzi od main. Codex 1 czeka na zielone CI #4, potem T49-Editor; T04/T05 po T03.
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
