@@ -2,6 +2,7 @@
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 14.10.2026 20:40 (Europe/Warsaw), Grok Bot (koordynator) — #9+#7 scalone; #8/#10 otwarte; Codex na T52.
+> Ostatnia aktualizacja: 14.10.2026 21:35 (Europe/Warsaw), Grok Bot — PR #8 T03 przebazowane na main (bed + podlewanie/przelanie); wizual na tak/nie.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
@@ -13,6 +14,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
 | T03 | akcje bez zależności od postaci | w toku – PR #8, CI PlayMode ponowione; wizual na tak/nie |
+| T03 | akcje bez zależności od postaci | w toku – PR #8 przebazowane na main; CI do ponowienia; wizual ziemia/przelanie na tak/nie |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
@@ -185,6 +187,20 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
 - PC BOK-016 online: Unity PID 17636, Codex 1 zakończył T02 (~202k tokenów), Grok Build zakończył T49-logikę. Box Shell/Read niedostępne w tej rundzie — praca przez GitHub + PC.
 - Zlecenie: Grok Build → T03 (akcje bez zależności od postaci) w worktree ember-grok-t49 po domknięciu PR #4 lub równolegle w nowej gałęzi od main. Codex 1 czeka na zielone CI #4, potem T49-Editor; T04/T05 po T03.
+
+### 14.10.2026 — Grok Build, T03 poprawka CI i przelanie
+
+- CI PR #8 było czerwone: `GardenActionResult` nie miało `bed`, a `CozyPlayerWork` i `GardenCareEffects` czytały numer rabatki z wyniku. Pole jest na wyniku; odrzucenie bez rabatki ma `-1`.
+- Nowa decyzja właściciela: ziemia ciemnieje po podlaniu i jaśnieje, gdy wilgotność spada (`GardenBedSoilTint.Paint` na `SpriteRenderer`, bez edycji sceny i prefabów). Powyżej `OverwaterAbove` = 100 rabata jest przelana (bardzo ciemna ziemia z niebieskim odcieniem), roślina rośnie w tempie `FloodGrowth` = 0,05 aż przeschnie albo gracz odsączy, a status jest po polsku. Dawka zostaje 30. Sufit zapisu wilgotności to 160.
+- Szczegóły: `Docs/Evidence/T03/README.md`.
+- Lokalny batchmode Unity 6000.6.5f1 na tym worktree: EditMode 25/25, PlayMode 1/1, bez błędów CS. Zdalne CI PR #8 jest werdyktem po pushu.
+
+### 14.10.2026 19:26 — Grok Build, T03
+- Gałąź `grok/t03-akcje-bez-awatara` od `origin/main` `a263ebd`. Bez edytora Unity, bez zapisu sceny, bez Inbox i bez kredytów. Wynik testów ma podać CI; lokalny batchmode nie był uruchamiany.
+- Podlewanie i zbiór zatwierdza `GardenActionCommit` zanim ruszy animacja. `CozyPlayerWork` i `GardenCareEffects` tylko odtwarzają zdarzenie. Brak rig-a, ścieżki albo `GardenMotion.Reduced` nie cofa wyniku. Tekst „Idziesz podlać” usunięty. `GardenCultivationRules.WaterDose` zostaje 30.
+- Zapis rozróżnia `operationId` czynności i `sourceCycleId` cyklu. Powtórka tej samej czynności albo tego samego cyklu zbioru nie daje drugiego wyniku. Anulowanie prezentacji nie oddaje plonu. Przerwana konewka po wczytaniu zapisu nie blokuje następnego podlania.
+- Widać zmianę: wilgotność, punkty, koszyk i dźwięk podlewania dzieją się w momencie zatwierdzenia, przed końcem konewki. W trakcie konewki status to „Podlewasz: …”, potem „Rabatka podlana. Wilgotność +30.”. Koordynator decyduje, czy to idzie do odbioru właściciela. Szczegóły: `Docs/Evidence/T03/README.md`.
+
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
@@ -214,3 +230,8 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Nowy wpis koordynatora z origin/main 617891f zachowany bez zmian; historyczne „scena brudna” z 20:40 nie jest wynikiem końcowym T52. Nowy wynik editor-final.json potwierdza zapis i dirty=false.
 
 - T52 pierwszy CI PlayMode: Unity zabite Killed/137 przed wynikiem, mimo swap-storage=false; bez błędu C# lub FAIL testu. Dodano 8 GiB swap na efemerycznym runnerze testów i odczyt free -h. Testy oraz wymagane bramki pozostają bez zmian. Wynik nowego HEAD musi potwierdzić tę poprawkę.
+
+### 14.10.2026 — Codex 1, T04 rozpoczęte
+- Zlecenie 22:35: codex/t04-bez-awatara od T52 401cb85 + merge T03 305503a; oba wpisy dokumentacji zachowane. PR #8 i #12 mają zielone CI; bez merge do main i bez zmiany ich gałęzi.
+- Kolizja nieśledzonego Inbox: 2239 plików zgodnych z T03 (PNG SHA256, tekst po normalizacji CRLF). Dopasowano wyłącznie indeks Git i commit rozpoznający istniejące pliki; żadnego zapisu/usuwania w Inbox.
+- Operator Editor wyłącznie Codex 1, PID 17636, 6000.6.5f1. Scena T52 czysta. Zakres T04: wycofana postać, dedykowane assety/instalatory, binding NativeGarden, testy i Docs/Evidence/T04. Model sesji bez przełączania; 0 kredytów/pakietów. NPC, pies i układ T52 chronione.

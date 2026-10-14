@@ -97,7 +97,7 @@ public sealed class GardenSaveRepository
         foreach (var plant in data.plants)
         {
             if (plant == null || string.IsNullOrWhiteSpace(plant.species) || !float.IsFinite(plant.growth) ||
-                !float.IsFinite(plant.moisture) || plant.growth < 0 || plant.growth > 1 || plant.moisture < 0 || plant.moisture > 100)
+                !float.IsFinite(plant.moisture) || plant.growth < 0 || plant.growth > 1 || plant.moisture < 0 || plant.moisture > GardenCultivationRules.MoistureCeiling)
                 throw new FormatException("Invalid plant state.");
             if (knownPlantSpecies != null && !knownPlantSpecies(plant.species))
                 throw new FormatException("Saved plant species is unavailable: " + plant.species);
