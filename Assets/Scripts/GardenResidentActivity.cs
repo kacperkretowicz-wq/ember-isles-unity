@@ -3,10 +3,11 @@ using UnityEngine;
 /// <summary>
 /// Basia observes the real tabletop bouquets. This component drives presentation
 /// only: it never creates, removes, claims or rewards a bouquet, and never saves.
-/// The native Animator owns every joint pose and its return to the idle stance.
+/// The native Animator owns the phases; T07 keeps the working palm on its world target and returns it continuously when interrupted.
 /// </summary>
 [DisallowMultipleComponent]
-public sealed class GardenResidentActivity : MonoBehaviour
+[DefaultExecutionOrder(-50)]
+public sealed partial class GardenResidentActivity : MonoBehaviour
 {
     public Animator animator;
     public GardenBouquetDisplay display;
@@ -34,6 +35,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
         if (!animator) animator = GetComponent<Animator>();
         configurationValid = animator && animator.runtimeAnimatorController && display;
         if (!configurationValid) return;
+        InitializeBasiaReturn();
         configurationValid = false;
         foreach (var parameter in animator.parameters)
             if (parameter.nameHash == Arrange && parameter.type == AnimatorControllerParameterType.Trigger)
@@ -44,6 +46,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
 
     void OnEnable()
     {
+        ResetBasiaReturn();
         Subscribe();
         nextInspection = 0;
         nextActivity = Time.time + firstReactionDelay;
@@ -71,6 +74,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
 
     void OnDisable()
     {
+        ResetBasiaReturn();
         if (subscribed) subscribed.Changed -= DisplayChanged;
         subscribed = null;
         if (configurationValid && animator && animator.isActiveAndEnabled)
@@ -125,8 +129,9 @@ public sealed class GardenResidentActivity : MonoBehaviour
     public bool RequestArrangement()
     {
         if (!configurationValid || !animator.isActiveAndEnabled || !HasDisplayedBouquet) return false;
-        if (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle) return false;
-        animator.SetTrigger(Arrange);
+        if (IsReturningArm || animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle) return false;
+        if (t07) animator.Play(ActivityState, 0, 0);
+        else animator.SetTrigger(Arrange);
         nextActivity = Time.time + Mathf.Max(8f, repeatDelay);
         return true;
     }

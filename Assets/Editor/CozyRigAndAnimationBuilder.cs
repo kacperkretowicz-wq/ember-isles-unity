@@ -6,7 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public static class CozyRigAndAnimationBuilder
+public static partial class CozyRigAndAnimationBuilder
 {
     const string Folder="Assets/Animations/CozyDirector";
     [MenuItem("Ogrodek AI/3. Zbuduj Rig Postaci, Stacje Warstwowe i Animacje Cats&Soup")]

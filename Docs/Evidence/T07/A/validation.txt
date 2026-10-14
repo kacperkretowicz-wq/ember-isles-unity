@@ -1,0 +1,40 @@
+Passed=True
+Failure=
+maxContact=0
+maxPalmStep=0,2344466
+frames=1700
+authored garden and Basia display exist
+isolated save selected before Play Mode
+real source stems displayed by existing bouquet service
+loop 1 request accepted
+native work state entered
+returned Idle and hand settled
+loop 1 fully completed
+loop 2 request accepted
+native work state entered
+returned Idle and hand settled
+loop 2 fully completed
+loop 3 request accepted
+native work state entered
+returned Idle and hand settled
+loop 3 fully completed
+interruption request 0,09
+native work state entered
+returned Idle and hand settled
+Greet interruption counted at 0,09s
+interruption request 0,32
+native work state entered
+returned Idle and hand settled
+Greet interruption counted at 0,32s
+interruption request 0,95
+native work state entered
+returned Idle and hand settled
+Greet interruption counted at 0,95s
+three loops and interruptions change no gameplay state or save bytes
+empty-table cancellation request accepted
+native work state entered
+real display cancellation accepted
+returned Idle and hand settled
+empty table refuses another activity
+no runtime errors
+normal player save unchanged
