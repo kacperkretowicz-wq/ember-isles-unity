@@ -16,7 +16,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T03 | akcje bez zależności od postaci | w toku – PR #8, CI PlayMode ponowione; wizual na tak/nie |
 | T03 | akcje bez zależności od postaci | w toku – PR #8 przebazowane na main; CI do ponowienia; wizual ziemia/przelanie na tak/nie |
 | T04 | usunięcie pozostałości awatara z produkcji | implementacja; lokalne EditMode 30/30 i PlayMode 2/2 PASS; PR stacked po #8 i #12 |
-| T05 | krople i rośliny bez twarzy | do zrobienia |
+| T05 | krople i rośliny bez twarzy | lokalne EditMode 32/32 i PlayMode 2/2 PASS; osobny PR stacked na T04; WYMAGA AKCEPTACJI WLASCICIELA |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
 | T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
@@ -253,3 +253,15 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - EditMode 30/30, PlayMode 2/2 PASS; rzeczywista zapisana scena water/harvest bez awatara, normalny profil bez zmian. Kompilacja bez błędów; scena zapisana, dirty=false. Zrzut after.png 1000x1000 w kadrze T52 sprawdzony wizualnie.
 - Brak bazowy: pies nie występował w scenie T52 ani w jej sprite rendererach; T04 zachowuje stan, ale nie deklaruje jego działania (D28/T31 do implementacji). Halina/Basia/Zdzisław zachowują komponenty; biblioteka NPC i wspólny runtime pozostają. Dowody Docs/Evidence/T04/README.md.
 - PR #14 do main utworzony: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/14 . Scalać dopiero po #8 i #12. Zielone CI oczekuje; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.
+
+### 14.10.2026 — Codex 1, T04 CI zielone / start T05
+- T04 PR #14 HEAD 127f659: CI run 38635218779 attempt 3 zakończony SUCCESS (EditMode i PlayMode + ci). Dwie wcześniejsze próby EditMode Killed/137 przed testami; ponowiono bez zmiany asercji. Bez merge.
+- Dopiero po zielonym CI utworzono codex/t05-krople-bez-twarzy od T04. T05: inwentaryzacja emisji i dowody przed/po, oryginalna kropla bez twarzy, bez ingerencji w chronione kwiaty i Inbox. 0 generacji. WYMAGA AKCEPTACJI WLASCICIELA.
+
+### 14.10.2026 — Codex 1, T05 referencje poprawione
+- Audyt przed: deszcz/strumień/odpryski już wskazywały oryginalny Assets/ImportedEmber/drop.png bez twarzy. Uśmiechnięty HappyDrop używany tylko przez niepodłączony VFX_Watering.prefab i jego materiał; odłączono przez Editor API. Materiał Rain miał pustą teksturę — podpięto tę samą oryginalną kroplę.
+- HappyDrop zabezpieczono w Docs/Evidence/T05/retired i Library/T05/Backup, usunięto z Assets przez API. Cutter nie wycina już twarzy, factory używa oryginału bez generacji. Scena i chronione kwiaty bez zmian; 6 źródeł w klatkach przed/po (aktywne, prefaby i legacy opisane osobno). WYMAGA AKCEPTACJI WLASCICIELA.
+
+### 14.10.2026 — Codex 1, T05 lokalnie PASS
+- EditMode 32/32, PlayMode 2/2 PASS; kompilacja bez błędów. 6 par klatek źródeł emisji 1000x1000 (powiększony laboratoryjny PreviewScene/BakeMesh, nie gameplay/telefon), raport 276 oryginalnych faz roślin: 0 wykrytych twarzy. HappyDrop wycofany po zabezpieczeniu; po audycie 0 referencji produkcyjnych.
+- WYMAGA AKCEPTACJI WLASCICIELA. Scena i chronione oryginały bez zmian; Rain materiał jawnie wskazuje oryginalną kroplę. Dowody Docs/Evidence/T05/README.md. 0 generacji/kredytów; bez merge. PR/CI do potwierdzenia.

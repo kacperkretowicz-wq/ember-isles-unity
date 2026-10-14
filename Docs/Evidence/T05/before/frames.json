@@ -1,0 +1,62 @@
+[
+  {
+    "source": "01-touch-stream",
+    "image": "Docs/Evidence/T05/before/01-touch-stream.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "331092db445c49775affad4b1a62084a0e9622a131358af3c3d9832491840ec4",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  },
+  {
+    "source": "02-rain",
+    "image": "Docs/Evidence/T05/before/02-rain.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "3e890060f0b3d10ad14b9631f91636b2f91867841074a737931ed807386baa41",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  },
+  {
+    "source": "03-impact",
+    "image": "Docs/Evidence/T05/before/03-impact.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "88039c9d0cac8aa28738cc7a66ad7638995a062d616af9a0cc4e825a0049862f",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  },
+  {
+    "source": "04-legacy-droplet",
+    "image": "Docs/Evidence/T05/before/04-legacy-droplet.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "8b22ffcbe1a0f089b6c96d671a31654d2457f1940c65fa4935db929bb13eab9c",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  },
+  {
+    "source": "05-watering-prefab",
+    "image": "Docs/Evidence/T05/before/05-watering-prefab.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "6180c926e07f2a9d6140801b09f858dda0c10aa1b13673c74d0ac714aa376f1d",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  },
+  {
+    "source": "06-touchcare-prefab",
+    "image": "Docs/Evidence/T05/before/06-touchcare-prefab.png",
+    "width": 1000,
+    "height": 1000,
+    "cameraOrtho": 0.35,
+    "sha256": "331092db445c49775affad4b1a62084a0e9622a131358af3c3d9832491840ec4",
+    "method": "isolated preview scene; actual source prefab/particle settings; emitted particles frozen through ParticleSystemRenderer.BakeMesh; splash RenderSplash(.35); legacy sprite at .09 scale",
+    "note": "rain captured after .001 s with downward velocity; before Rain material texture reconstructed as null from audit-before and backup; other particles .05 s. No production scene or emission-size changes."
+  }
+]

@@ -33,14 +33,14 @@ public static class CozyVFXAndBubbleFactory
     public static string Apply()
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Edit Mode required.");var garden=SceneAutoFixer.Garden();Directory.CreateDirectory(Folder);
-        if(!AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/HappyDrop.png"))CozyVfxReferenceCutter.Build();
-        var drop=AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/HappyDrop.png");var heart=AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/Heart.png");var basket=AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/BasketBubble.png");
+        if(!AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/Heart.png"))CozyVfxReferenceCutter.Build();
+        var drop=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ImportedEmber/drop.png");var heart=AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/Heart.png");var basket=AssetDatabase.LoadAssetAtPath<Sprite>(CozyVfxReferenceCutter.Folder+"/BasketBubble.png");
         Particle("VFX_Watering",drop);var hearts=Particle("VFX_WateringHearts",heart);var bubblePrefab=Bubble(basket);
         var controller=garden.GetComponent<CozyVfxController>();if(!controller)controller=Undo.AddComponent<CozyVfxController>(garden.gameObject);Undo.RecordObject(controller,"Reference hearts");controller.heartsPrefab=hearts;EditorUtility.SetDirty(controller);
         var container=garden.transform.Find("Cozy World Bubbles");if(!container){container=new GameObject("Cozy World Bubbles").transform;Undo.RegisterCreatedObjectUndo(container.gameObject,"Reference bubbles");container.SetParent(garden.transform,false);}
         for(int i=0;i<garden.beds.Length;i++){var node=container.Find("Bed "+i);if(!node){var instance=(GameObject)PrefabUtility.InstantiatePrefab(bubblePrefab,container);Undo.RegisterCreatedObjectUndo(instance,"Reference action bubble");instance.name="Bed "+i;node=instance.transform;}
             var bubble=node.GetComponent<WorldBubbleUI>();Undo.RecordObject(bubble,"Bind native harvest action");bubble.garden=garden;bubble.bedIndex=i;bubble.canvas.worldCamera=garden.gardenCamera;EditorUtility.SetDirty(bubble);EditorUtility.SetDirty(bubble.canvas);}
         AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(garden.gameObject.scene);EditorSceneManager.SaveScene(garden.gameObject.scene);
-        return "Exact-reference smiling drops/hearts ParticleSystem prefabs and native-harvest world bubbles installed. Dust, pond sparkle, leaves/pollen and dog/forest action bindings still remain.";
+        return "Existing faceless drops and optional hearts ParticleSystem prefabs and native-harvest world bubbles installed. Dust, pond sparkle, leaves/pollen and dog/forest action bindings still remain.";
     }
 }

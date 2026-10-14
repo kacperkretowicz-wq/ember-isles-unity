@@ -1,0 +1,252 @@
+﻿{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 35.76,
+      "summary": {
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TintMaskLogicTests.ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings",
+          "Status": "Passed",
+          "Duration": 0.085688,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TintMaskLogicTests.FileNamesDistinguishTintPngFromRawRgba",
+          "Status": "Passed",
+          "Duration": 0.0013663,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TintMaskLogicTests.RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha",
+          "Status": "Passed",
+          "Duration": 0.0124982,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TintMaskLogicTests.RgbaMetadataReadsStrideAndRejectsMismatchedDimensions",
+          "Status": "Passed",
+          "Duration": 0.0030362,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TintMaskLogicTests.TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes",
+          "Status": "Passed",
+          "Duration": 0.003558,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene",
+          "Status": "Passed",
+          "Duration": 2.5931599,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes",
+          "Status": "Passed",
+          "Duration": 18.0652379,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback",
+          "Status": "Passed",
+          "Duration": 0.2468939,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked",
+          "Status": "Passed",
+          "Duration": 0.1522135,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest",
+          "Status": "Passed",
+          "Duration": 3.545552,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline",
+          "Status": "Passed",
+          "Duration": 0.6111339,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField",
+          "Status": "Passed",
+          "Duration": 5.1902947,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03ActionCommitTests.CancelAfterCommitKeepsTheHarvest",
+          "Status": "Passed",
+          "Duration": 0.3151236,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03ActionCommitTests.ReducedMotionStillCommits",
+          "Status": "Passed",
+          "Duration": 0.2739334,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03ActionCommitTests.ReloadedPendingWaterDoesNotLockTheNextPour",
+          "Status": "Passed",
+          "Duration": 0.2729475,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03ActionCommitTests.TenRepeatedCallbacksProduceOneResult",
+          "Status": "Passed",
+          "Duration": 0.2998538,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03ActionCommitTests.WaterAndHarvestCommitWithoutAnAvatarObject",
+          "Status": "Passed",
+          "Duration": 0.2761103,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03SoilMoistureTests.FloodedPourNamesTheBedAndSaysSoInPolish",
+          "Status": "Passed",
+          "Duration": 0.0065121,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03SoilMoistureTests.FloodSlowsGrowthUntilDryingLiftsItAndLightensTheSoil",
+          "Status": "Passed",
+          "Duration": 0.0142417,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03SoilMoistureTests.SoilColorDarkensWithMoistureAndFloodTurnsBlue",
+          "Status": "Passed",
+          "Duration": 0.0107584,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T03SoilMoistureTests.WateringCanCrossTheFloodLineAndTheNextPourWaits",
+          "Status": "Passed",
+          "Duration": 0.004248,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T04NoAvatarTests.ProductionSceneHasNoRetiredActorOrBindingAndKeepsResidents",
+          "Status": "Passed",
+          "Duration": 0.228475,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T04NoAvatarTests.RemovedAssetsAreAbsentFromLibraryPrefabsAndEnabledBuildDependencies",
+          "Status": "Passed",
+          "Duration": 1.9176184,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T05FacelessDropTests.SmilingDropIsArchivedAndCannotReenterTheProductionDependencyGraph",
+          "Status": "Passed",
+          "Duration": 0.1511778,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T05FacelessDropTests.WateringPrefabAndParticleMaterialsUseTheExistingFacelessOriginal",
+          "Status": "Passed",
+          "Duration": 0.0018898,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T06InboxTests.CorruptSourceIsReportedWithoutCreatingAnAsset",
+          "Status": "Passed",
+          "Duration": 0.0158617,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T06InboxTests.MissingPinnedSourceRemainsExplicitlyUnavailable",
+          "Status": "Passed",
+          "Duration": 0.0041306,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T06InboxTests.PathTraversalCannotLeaveCache",
+          "Status": "Passed",
+          "Duration": 0.0039401,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T06InboxTests.RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings",
+          "Status": "Passed",
+          "Duration": 0.3287192,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T52GardenLayoutTests.ProtectedArtworkIdentityAndImporterMetadataSurviveTheExplicitLayoutChange",
+          "Status": "Passed",
+          "Duration": 0.4120458,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T52GardenLayoutTests.SixBedsFormAnEvenThreeByTwoGridWithOneFlowerScale",
+          "Status": "Passed",
+          "Duration": 0.1659132,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "T52GardenLayoutTests.SurplusPropsAreRetainedInactiveAndCategoryScalesAreConsistent",
+          "Status": "Passed",
+          "Duration": 0.1540629,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
