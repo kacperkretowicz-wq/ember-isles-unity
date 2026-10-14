@@ -16,8 +16,8 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetow 2D do Inbox | **narzedzie scalone** - PR #2; 1063 PNG w Inbox; **decyzja 14.10: commit Inbox do repo przez Git LFS** (osobny PR), integracja w calej grze = T53 |
-| T49 | konwersja masek i shader przebarwiania | logika scalona; Editor PR #10, lokalne 26/26 EditMode + 1/1 PlayMode PASS; CI końcowego HEAD w toku |
-| T52 | porządek układu ogrodu | PR #12; scena zapisana, 19/19 EditMode + 1/1 PlayMode PASS; WYMAGA AKCEPTACJI WLASCICIELA, CI w toku |
+| T49 | konwersja masek i shader przebarwiania | logika **scalona** - PR #4 (squash) 14.10, CI zielone (EditMode 16/16, PlayMode 1/1); część Editor w toku - Codex 1, gałąź codex/t49-editor |
+| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
 | T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
@@ -196,3 +196,9 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - PR T52 #12: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/12; osobna gałąź od main, obrazy przed/po i WYMAGA AKCEPTACJI WLASCICIELA w opisie. T49 Editor #10: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/10. Niczego nie scalono. CI końcowych commitów oczekuje; nie deklarujemy zielonego przed wynikiem.
 
 - Rozwiązanie konfliktu dokumentacji: zachowano decyzje właściciela i wpisy koordynatora z origin/main f5a4bb7 oraz końcowe wyniki T52. Nie scalano gałęzi/PR ani nie przepisywano historii. Paczka Inbox dodana równolegle przez PR #9 pozostaje nietknięta; nie jest częścią zmian T52.
+
+## Aktualny wynik Codex 1 — T49/T52 (uzupełnienie tabeli koordynatora)
+| Karta | Nowy wynik | Odbiór |
+|---|---|---|
+| T49 Editor | PR #10; 26/26 lokalne EditMode i 1/1 PlayMode PASS; CI końcowego HEAD w toku | A/B właściciela oczekuje |
+| T52 | PR #12; układ zapisany, 19/19 lokalne EditMode i 1/1 PlayMode PASS | WYMAGA AKCEPTACJI WLASCICIELA; CI po uzgodnieniu dokumentu |
