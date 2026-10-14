@@ -110,3 +110,5 @@ Kopia: `Library/T04/Backup` (scena/meta + każdy usunięty plik) i historia Git 
 ## Wyniki lokalne
 
 14.10.2026: **EditMode 30/30 PASS**, **PlayMode 2/2 PASS** (smoke 6/36 + rzeczywiste water/harvest bez awatara). PlayMode: normalny plik profilu niezmieniony; osobny profil testowy. Kompilacja completed, failed=false. Scena dirty=false, Play Mode wyłączony. Testy nie zastępują urządzenia ani odbioru wizualnego właściciela. Android build nie został uruchomiony; sprawdzone zależności enabled build scenes, nie gotowy binarny APK.
+
+PR: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/14 — stacked po #8 i #12, bez merge. CI aktualnego HEAD do potwierdzenia przed T05.

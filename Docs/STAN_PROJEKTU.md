@@ -252,4 +252,4 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ### 14.10.2026 — Codex 1, T04 lokalnie PASS
 - EditMode 30/30, PlayMode 2/2 PASS; rzeczywista zapisana scena water/harvest bez awatara, normalny profil bez zmian. Kompilacja bez błędów; scena zapisana, dirty=false. Zrzut after.png 1000x1000 w kadrze T52 sprawdzony wizualnie.
 - Brak bazowy: pies nie występował w scenie T52 ani w jej sprite rendererach; T04 zachowuje stan, ale nie deklaruje jego działania (D28/T31 do implementacji). Halina/Basia/Zdzisław zachowują komponenty; biblioteka NPC i wspólny runtime pozostają. Dowody Docs/Evidence/T04/README.md.
-- PR do main i zielone CI oczekują; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.
+- PR #14 do main utworzony: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/14 . Scalać dopiero po #8 i #12. Zielone CI oczekuje; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.
