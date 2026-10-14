@@ -12,7 +12,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | gotowe do review: PR #1, CI 1/1 EditMode + 1/1 PlayMode PASS |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | PR #5 do main; lokalne EditMode 7/7 PASS; baseline do podpisu, CI oczekuje |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | do zrobienia |
 | T03 | akcje bez zależności od postaci | do zrobienia |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
@@ -97,7 +97,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Codemagic / Mac do iOS — później (T41).
 
 ### 14.10.2026 — Codex 1, T02
-**Aktualny status T02: PR #5 do main, implementacja i lokalne EditMode 7/7 PASS; podpis baseline'u i CI oczekują.**
+**Aktualny status T02: PR #5 do main, implementacja i lokalne EditMode 7/7 PASS; podpis baseline'u i CI oczekują.** Ten wpis aktualizuje T02 względem historycznej tabeli z bazy T06. Wiersz tabeli pozostawiono koordynatorowi, aby uniknąć konfliktu jego równoległych zmian; nie oznacza braku wykonanej implementacji.
 - Fetch origin i gałąź codex/t02-ochrona-ogrodu od origin/main f27de85 (T01 scalony). Koordynator scalił T06 PR #2 do main 1f1495a w trakcie pracy T02; lokalna baza kodu T02 nadal f27de85, bez merge/rebase. Nieśledzone Inbox/Inbox.meta oraz Docs/AssetImport/t06-*.json nie są usuwane ani commitowane. Dodatkowe pliki usług Unity poza T02 pozostają lokalnie.
 - Zakres własności: Assets/Editor/SceneAutoFixer.cs, CozyAssetPostprocessor.cs, Assets/AgentScripts/ProtectedGarden, Assets/Tests/EditMode/T02ProtectedGardenTests.cs, AgentScripts/T02*, Docs/Evidence/T02 i ten wpis. Operator otwartego Unity: tylko Codex 1, Unity CLI/Pipeline, PID 17636, 6000.6.5f1. Model sesji bez zmiany konfiguracji; 0 kredytów i pakietów.
 - Manifest z zapisanej sceny Edit Mode: 43 korzenie (6 rabat, 36 kwiatów, stół), potomne renderery i wszystkie parenty; GlobalObjectId/GUID/path, sprite, local/world transforms, PPU/pivot i hashe meta 215 współdzielonych tekstur/faz. Guard obejmuje parenty i nieaktywne fazy katalogu. Brak/uszkodzenie manifestu blokuje normalizację importów.
