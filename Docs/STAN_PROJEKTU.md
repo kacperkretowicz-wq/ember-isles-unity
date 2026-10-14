@@ -16,7 +16,8 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
-| T49 | konwersja masek i shader przebarwiania | logika w PR #4 (po merge main, CI w toku); część Editor dla Codex 1 po scaleniu logiki |
+| T49 | konwersja masek i shader przebarwiania | logika scalona; Editor PR #10, lokalne 26/26 EditMode + 1/1 PlayMode PASS; CI PlayMode ponowione po exit 137 |
+| T52 | porządek układu ogrodu | zapisany nowy układ, A/B i baseline do akceptacji właściciela; testy/PR w toku |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -164,3 +165,15 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
+
+
+### 14.10.2026 — Codex 1, T52 w toku
+- Nowe zlecenie właściciela: uporządkowanie zapisanej sceny na osobnej gałęzi codex/t52-uklad-ogrodu od origin/main a263ebd. Jawnie wolno przestawiać/skalować 6/36/stół, bez usuwania. Kopia sceny i meta Library/T52/Backup; poprzedni baseline zabezpieczony w Docs/Evidence/T52. Dziewczynka pozostaje do T04, tylko inwentaryzacja. 0 kredytów/pakietów, jeden operator Unity.
+
+### 14.10.2026 — Codex 1, T52 zapis sceny
+- Scena zapisana przez Editor API (odpowiednik Ctrl+S): siatka rabat 3×2, strefa stołu, ścieżki i dekoracje na krawędziach. 20 nadmiarowych propsów w nieaktywnym _Odlozone, 0 usunięć. Te same 43 chronione ID i importery. Baseline T02 jawnie zaktualizowany na zlecenie właściciela; poprzedni w Evidence/T52. AgentScripts pozostają pomocnicze, poza PR. Game view 1000×1000, ten sam kadr przed/po; poprawiono proporcje aktywnej grupy Android bez zmiany build targetu.
+- Dziewczynka i jej bindingi nietknięte do T04; obecność na zdjęciach jest pozostałością, nie zgodą na postać. WYMAGA AKCEPTACJI WLASCICIELA; lokalna walidacja trwa.
+
+### 14.10.2026 — Codex 1, T52 walidacja końcowa
+- EditMode 19/19 PASS (w tym wszystkie T02 i trzy nowe testy układu), PlayMode smoke 1/1 PASS, compilationFailed=false. Raport verification.json: 43 ID i wszystkie chronione importery identyczne; 20 obiektów odłożonych, zero usuniętych ID sceny. Zapisany układ i Game view przed/po w Docs/Evidence/T52; nowa karta Docs/Plan/PLAN_PRODUKCJI/T52_UKLAD_OGRODU.md.
+- PPU propsów 100; jawne zachowane wyjątki tła trawy i światła latarni 61.42857. Baseline T02 zmieniony tylko za jawnie udzieloną zgodą na layout. Nowy układ/baseline WYMAGA AKCEPTACJI WLASCICIELA. Nie wykonano T04, odbioru telefonu ani merge. Poprawka CI zachowuje swap runnera po potwierdzonym Killed/137; wyniki nowych PR do sprawdzenia.

@@ -34,6 +34,7 @@ jobs:
         with:
           android: false
           tool-cache: false
+          swap-storage: false # Preserve runner swap: Unity PlayMode was killed with exit 137.
       - uses: actions/checkout@v4
         with:
           lfs: true
