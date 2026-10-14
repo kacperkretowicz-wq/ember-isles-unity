@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-10-13T17:20:52.1918404+02:00",
+  "project": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity",
+  "cli": "official Unity CLI",
+  "readOnlyCommands": [
+    "unity cloud --help",
+    "unity auth status --format json",
+    "unity cloud status --format json",
+    "unity cloud org list --format json",
+    "unity cloud project list --cloud-org e280fc1f-f013-4638-0000-074045dab3e3 --format json",
+    "unity auth default --project <exact local project> --format json",
+    "unity license status --format json"
+  ],
+  "cloudSuccess": true,
+  "loggedIn": true,
+  "sessionState": "fresh",
+  "mode": "oauth",
+  "credentialSource": "keyring",
+  "activeOrganizationId": null,
+  "organizations": [
+    {
+      "id": "e280fc1f-f013-4638-0000-074045dab3e3",
+      "name": "kacperkretowicz",
+      "genesisId": "7972631262179",
+      "role": "owner",
+      "isGuest": false,
+      "isDefault": false
+    }
+  ],
+  "projectSuccess": true,
+  "projectTotal": 2,
+  "projectFetched": 2,
+  "projectPartial": false,
+  "projects": [
+    {
+      "id": "56034907-f55e-4e5f-8e9a-aa427ef2da7b",
+      "name": "Mój ogrodek",
+      "organizationId": "e280fc1f-f013-4638-0000-074045dab3e3",
+      "createdAt": "2026-10-12T11:05:23.058Z",
+      "updatedAt": "2026-10-12T11:05:23.058Z",
+      "archivedAt": null,
+      "projectVisibilityOption": "unrestricted"
+    },
+    {
+      "id": "1c4e9ca5-50a8-4515-95c3-5fc3ee15c5f9",
+      "name": "Setup Guide In-Editor Tutorial",
+      "organizationId": "e280fc1f-f013-4638-0000-074045dab3e3",
+      "createdAt": "2026-10-12T11:24:39.427Z",
+      "updatedAt": "2026-10-12T11:24:39.427Z",
+      "archivedAt": null,
+      "projectVisibilityOption": "unrestricted"
+    }
+  ],
+  "localCloudProjectId": "",
+  "localOrganizationId": "",
+  "localCloudEnabled": 0,
+  "aiSubscription": "unknown",
+  "aiCreditsBalance": "unknown",
+  "aiCreditsFreeEntitlement": "unknown",
+  "licenseProbe": "LICENSING_CLIENT_UNAVAILABLE",
+  "browserRead": "No enabled browser; createBrowserTab iab returned Browser is not available",
+  "mutations": "None: no create, bind, default changes, generator, trial, purchase, agreement or credit spending",
+  "redaction": "Allowlisted metadata only; no tokens, private email, serial or secrets included"
+}

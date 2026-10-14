@@ -1,0 +1,73 @@
+{
+  "anchor": [
+    24.2,
+    39.0
+  ],
+  "size": [
+    32,
+    41
+  ],
+  "anchor_2x": [
+    48.4,
+    78.0
+  ],
+  "size_2x": [
+    64,
+    82
+  ],
+  "anchor_uv": [
+    0.7562,
+    0.9512
+  ],
+  "scale": {
+    "px_per_cell": null,
+    "cells": null,
+    "axis": "height",
+    "target_px_1x": 37.0,
+    "pad_1x": 2
+  },
+  "files": {
+    "1x": "w7-an-1-rabbit-ear-near@1x.webp",
+    "2x": "w7-an-1-rabbit-ear-near@2x.webp"
+  },
+  "source": {
+    "file": "art-source/sprites/w7-an-1-rabbit/source.png",
+    "size": [
+      357,
+      376
+    ],
+    "crop": [
+      51,
+      15,
+      319,
+      372
+    ],
+    "background": "alfa z pliku",
+    "sheet_rect": [
+      44,
+      445,
+      401,
+      821
+    ]
+  },
+  "post": {
+    "version": 1,
+    "snap": 0.75,
+    "snap_light": 0.85,
+    "palette": "palette.json",
+    "shadow": "drop",
+    "mean_delta_e76_to_palette_before": 10.06,
+    "outline_px_2x": 2,
+    "outline_px_1x": 1,
+    "final_snap": 0.65
+  },
+  "kind": "animal-part",
+  "pivot_px_1x": [
+    22.44,
+    34.93
+  ],
+  "pivot_px_2x": [
+    44.88,
+    69.86
+  ]
+}

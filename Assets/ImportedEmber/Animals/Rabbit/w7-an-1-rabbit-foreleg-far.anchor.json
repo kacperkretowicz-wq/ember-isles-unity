@@ -1,0 +1,73 @@
+{
+  "anchor": [
+    18.8,
+    31.0
+  ],
+  "size": [
+    29,
+    33
+  ],
+  "anchor_2x": [
+    37.6,
+    62.0
+  ],
+  "size_2x": [
+    58,
+    66
+  ],
+  "anchor_uv": [
+    0.6483,
+    0.9394
+  ],
+  "scale": {
+    "px_per_cell": null,
+    "cells": null,
+    "axis": "height",
+    "target_px_1x": 29.0,
+    "pad_1x": 2
+  },
+  "files": {
+    "1x": "w7-an-1-rabbit-foreleg-far@1x.webp",
+    "2x": "w7-an-1-rabbit-foreleg-far@2x.webp"
+  },
+  "source": {
+    "file": "art-source/sprites/w7-an-1-rabbit/source.png",
+    "size": [
+      276,
+      308
+    ],
+    "crop": [
+      30,
+      15,
+      266,
+      292
+    ],
+    "background": "alfa z pliku",
+    "sheet_rect": [
+      552,
+      508,
+      828,
+      816
+    ]
+  },
+  "post": {
+    "version": 1,
+    "snap": 0.75,
+    "snap_light": 0.85,
+    "palette": "palette.json",
+    "shadow": "drop",
+    "mean_delta_e76_to_palette_before": 8.69,
+    "outline_px_2x": 2,
+    "outline_px_1x": 1,
+    "final_snap": 0.65
+  },
+  "kind": "animal-part",
+  "pivot_px_1x": [
+    12.5,
+    6.06
+  ],
+  "pivot_px_2x": [
+    25.0,
+    12.12
+  ]
+}

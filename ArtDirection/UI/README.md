@@ -1,0 +1,1 @@
+Mądrość używa symbolu gwiazdy zgodnie z src/ui/garden/ui.js. WisdomStar.svg to nowy rysunek wektorowy dostosowany do ciepłego brązowego konturu istniejących ikon R01; nie jest kopią pikseli star.webp. PNG powstał w bezpłatnym resvg. Brak płatnych zasobów/API.

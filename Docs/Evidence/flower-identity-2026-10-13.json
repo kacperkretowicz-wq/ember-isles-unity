@@ -1,0 +1,1915 @@
+{
+  "checkedAt": "2026-10-13T16:58:16.5535914+02:00",
+  "project": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity",
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "baselineCommit": "76f8b8bf039dc2a092ed9a7ca87edbe810f1529f",
+  "comparison": "Read-only git show HEAD versus current saved Unity YAML; no live Editor mutation or dynamic JsonUtility serialization.",
+  "passed": true,
+  "savedBedCountBefore": 6,
+  "savedBedCountAfter": 6,
+  "flowerCountBefore": 36,
+  "flowerCountAfter": 36,
+  "uniqueRendererCountBefore": 36,
+  "uniqueRendererCountAfter": 36,
+  "orderedBedReferencesSha256Before": "45cd32a63828f863c510feb019e452702bd5d7650596fec82b210e936a0365fb",
+  "orderedBedReferencesSha256After": "45cd32a63828f863c510feb019e452702bd5d7650596fec82b210e936a0365fb",
+  "fullFlowerSnapshotSha256Before": "46cfeaa510b8554b04c5c05a704e648c5441bd735e68ab0cc51d3deb7a2d20c1",
+  "fullFlowerSnapshotSha256After": "46cfeaa510b8554b04c5c05a704e648c5441bd735e68ab0cc51d3deb7a2d20c1",
+  "compared": [
+    "Six saved bed root/soil references",
+    "Ordered flower SpriteRenderer instance references",
+    "Four original phase Sprite asset references per bed",
+    "Full flower SpriteRenderer YAML documents (sprite/material/enabled/color/sorting)",
+    "Full flower GameObject YAML documents (components/name/active)",
+    "Full flower Transform YAML documents",
+    "Position/rotation/scale/father along the complete ancestor chain; child lists on shared ancestors intentionally excluded"
+  ],
+  "limitations": [
+    "Saved-scene comparison only; runtime eight-bed expansion and actual phone UI still require the isolated Play Mode helper.",
+    "Does not use work/flowers-start.json, whose dynamic serialization produced unusable empty objects.",
+    "A phase Sprite at runtime may legitimately follow saved crop maturity; authored phase references and visual transforms are the invariant."
+  ],
+  "beds": [
+    {
+      "rootId": "421738185",
+      "soilId": "845733822",
+      "flowerIds": [
+        "410219655",
+        "1400870219",
+        "114318513",
+        "1845029181",
+        "1902593056",
+        "1680223124"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: fcdc51851bf95e147b95af6faf195dd3, type: 3}\n    - {fileID: 21300000, guid: c583f49cc5eb9eb4f9b181c9a687db32, type: 3}\n    - {fileID: 21300000, guid: ff35844b4605555469c7e1415c7e8ede, type: 3}\n    - {fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}"
+    },
+    {
+      "rootId": "111000521",
+      "soilId": "1529470896",
+      "flowerIds": [
+        "1549259218",
+        "1400595867",
+        "359144136",
+        "1780329625",
+        "1493882170",
+        "2031614025"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: d82e9a0af45700141a1e11e0207eda96, type: 3}\n    - {fileID: 21300000, guid: 82148fc3ab80e45498018457fb514e63, type: 3}\n    - {fileID: 21300000, guid: 14609afccb9e39e4c91e25543aa460c9, type: 3}\n    - {fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}"
+    },
+    {
+      "rootId": "1162299838",
+      "soilId": "1061421005",
+      "flowerIds": [
+        "952145289",
+        "963349363",
+        "1103872179",
+        "1762509110",
+        "758481909",
+        "1074203619"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: 9ccf16e137a6e1745b9331d998d21d21, type: 3}\n    - {fileID: 21300000, guid: a0d30cda42f1e8545971e389e2480d75, type: 3}\n    - {fileID: 21300000, guid: 3a71610d170a5624fa941154cae70661, type: 3}\n    - {fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}"
+    },
+    {
+      "rootId": "1861800661",
+      "soilId": "1105561434",
+      "flowerIds": [
+        "2038097261",
+        "1621825854",
+        "1010138286",
+        "376818257",
+        "1729087725",
+        "1623687335"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: 59d397489293989468245cfd33fa9a61, type: 3}\n    - {fileID: 21300000, guid: c24142c9c00ab67488f64066e077fa07, type: 3}\n    - {fileID: 21300000, guid: e272c833de23c014ebb8e1f1c2bc6b4a, type: 3}\n    - {fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}"
+    },
+    {
+      "rootId": "1666791022",
+      "soilId": "693486426",
+      "flowerIds": [
+        "190914440",
+        "591655034",
+        "162522415",
+        "1242366842",
+        "46483944",
+        "886293153"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: e890dcbf9ea7cd540b5ec81f09daf023, type: 3}\n    - {fileID: 21300000, guid: 4cd8364dc73b4f64a8fc34161cf5ea62, type: 3}\n    - {fileID: 21300000, guid: d2ac470f49b136f4ebc7320cc57bee3d, type: 3}\n    - {fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}"
+    },
+    {
+      "rootId": "1763004057",
+      "soilId": "1808514401",
+      "flowerIds": [
+        "567253633",
+        "228666499",
+        "721789847",
+        "1948769573",
+        "1336700356",
+        "700573821"
+      ],
+      "phaseReferences": "    - {fileID: 21300000, guid: a291cda1bdd867948919e3c993951821, type: 3}\n    - {fileID: 21300000, guid: 8f0c535ad72f51345b01c73b06ac9124, type: 3}\n    - {fileID: 21300000, guid: 37250468f95d95b4c95c53d4fbdbf3fc, type: 3}\n    - {fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}"
+    }
+  ],
+  "flowers": [
+    {
+      "rendererId": "410219655",
+      "gameObjectId": "410219654",
+      "transformId": "410219656",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "410219656",
+          "gameObject": "{fileID: 410219654}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "52887eab9dd78294e7ffa6bf03187127b2f441e41a291990b1582ac20c56f645",
+      "gameObjectSha256": "5e28dd3b6b5bc5961583488b7e3f059d8576fb0fa8679dec47a4878d75a4c6af",
+      "transformSha256": "96eb55a419f77790246c324bfacdc34fac2ef55d88f13413dc79ba4c324a4fad"
+    },
+    {
+      "rendererId": "1400870219",
+      "gameObjectId": "1400870218",
+      "transformId": "1400870220",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1400870220",
+          "gameObject": "{fileID: 1400870218}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "16b5ae9caae676a8d5d6ae4b8cdfd67929c035deedf4d4b4fadd112098b71278",
+      "gameObjectSha256": "5703431abf92f98a15ee30de496d1480251e77cb44a3de44f514f9e6b1c7fe21",
+      "transformSha256": "49a83fc243c52aa976c7fcd1d7dafba6396ef8cb4137ab0c6cbfc52fce93469f"
+    },
+    {
+      "rendererId": "114318513",
+      "gameObjectId": "114318512",
+      "transformId": "114318514",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "114318514",
+          "gameObject": "{fileID: 114318512}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "1b5135164724447baf4d1c55be7c07fb42ab3c5382ddc9cd0d240569d8cd38c5",
+      "gameObjectSha256": "f06814b4a5f4e16da2038394104dfd949503243843d116b0b22e8bf083f9b412",
+      "transformSha256": "b0aeb2426bf98cd9e43d2f43f14f033250eb8f2f14b3c830f57b73307f47af8e"
+    },
+    {
+      "rendererId": "1845029181",
+      "gameObjectId": "1845029180",
+      "transformId": "1845029182",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1845029182",
+          "gameObject": "{fileID: 1845029180}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "73de1936c350520ac154325fbadcc475393c9fe80d90c120e4338d06a0c7bfff",
+      "gameObjectSha256": "6a89548848b14a73b2192e5a42ea54801eb38c4566c4a79dfe0d3ae009cc59f6",
+      "transformSha256": "bdf2397957f591ff499eba5302585408fbc6473228252e11ec139e911e96811b"
+    },
+    {
+      "rendererId": "1902593056",
+      "gameObjectId": "1902593055",
+      "transformId": "1902593057",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1902593057",
+          "gameObject": "{fileID: 1902593055}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "f0fa51ac79be234d0b3e944ccfebcd49802ada4c2358408329de9f1169664dcf",
+      "gameObjectSha256": "13dee08ffea88549c8cef9ec8cada665aa9a43c905d5ae1b13cef45b70615f37",
+      "transformSha256": "754a2990885083ec8219f7ccaa014d36eabca75bb8fcaebb60d88670acf0b3b4"
+    },
+    {
+      "rendererId": "1680223124",
+      "gameObjectId": "1680223123",
+      "transformId": "1680223125",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1680223125",
+          "gameObject": "{fileID: 1680223123}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 421738185}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "421738185",
+          "gameObject": "{fileID: 421738184}",
+          "position": "{x: -0.7310372, y: 3.3691967, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "3ee006b43051cc9e6427a3f57db28861f0ab6705ff44034cf1c27fa97e75d6f1",
+      "gameObjectSha256": "c232c6732366a757e7546c8b9c3430448e738651c1e72d56a586b01e18016424",
+      "transformSha256": "f2a679cec9d7312736747322dff0385b370a8095d685e8dfd1c8d1fb696f5ec0"
+    },
+    {
+      "rendererId": "1549259218",
+      "gameObjectId": "1549259217",
+      "transformId": "1549259219",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1549259219",
+          "gameObject": "{fileID: 1549259217}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "236a648c2a7ce7da4a5e941b172120228cfa020b27fe05a9e058863a5034c337",
+      "gameObjectSha256": "de53bc10e1c70b4618d53e1b865a37680bd699e2ec961532b25d18bcc3fa7673",
+      "transformSha256": "1825233cd28c800f990b8854f558fc4ae43caa734d9260ad54022f98c497456a"
+    },
+    {
+      "rendererId": "1400595867",
+      "gameObjectId": "1400595866",
+      "transformId": "1400595868",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1400595868",
+          "gameObject": "{fileID: 1400595866}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "7281413321afc596949912779794a6361853d14547e6b749d9277373662da766",
+      "gameObjectSha256": "62cb65bb70675a8d5dcc974efeb79f780b2b7241d66aea3bd2954e24739311ae",
+      "transformSha256": "fb609bf7a2fcf531c93cd55fbec98ccc95f8495c9b140d73f464d35448cfc83c"
+    },
+    {
+      "rendererId": "359144136",
+      "gameObjectId": "359144135",
+      "transformId": "359144137",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "359144137",
+          "gameObject": "{fileID: 359144135}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "379d33a605e5281ea6de21dc7f97be02dd62e72d6dbb86995b424405c61981e9",
+      "gameObjectSha256": "aeb654dfc27c88b98d189c7c7c52aef970e6be9830566015326e1df4c17669ac",
+      "transformSha256": "af456a2b1c115f01e684e9a50534347ab8fd49842c8b65222c9cf70ddf0ec00a"
+    },
+    {
+      "rendererId": "1780329625",
+      "gameObjectId": "1780329624",
+      "transformId": "1780329626",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1780329626",
+          "gameObject": "{fileID: 1780329624}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "387b2297e627ba5cd0119e425cbb9522b3b968c1576802ecbc8a2f33d52c126f",
+      "gameObjectSha256": "b38815a3ed58dd8a6285c40912f8d313a48cef1ddf7d29882ba2bf4614620615",
+      "transformSha256": "f4f105e4fcb30cfd5e7190a3c6e50f39d1c625d69dc53ec7036ed0600145c66d"
+    },
+    {
+      "rendererId": "1493882170",
+      "gameObjectId": "1493882169",
+      "transformId": "1493882171",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1493882171",
+          "gameObject": "{fileID: 1493882169}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "92420d40dc28be872427288f37b6a0a1fdc7fc6f0ec9be4fc4f0d6481fdfa572",
+      "gameObjectSha256": "74fadd521d425e9a808a643314959f56b5926666d43cefec870270b3c633c4e1",
+      "transformSha256": "bf5b043492ffd7596b024ea3f78f8a65ba3700071cbcebbd6a135ea5d2e3489f"
+    },
+    {
+      "rendererId": "2031614025",
+      "gameObjectId": "2031614024",
+      "transformId": "2031614026",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "2031614026",
+          "gameObject": "{fileID: 2031614024}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 111000521}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "111000521",
+          "gameObject": "{fileID: 111000520}",
+          "position": "{x: 1.2260201, y: 2.142683, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "5c1b2d39d8df94857e4d683d621ac890e645cccc68832638c0be68d8e522723d",
+      "gameObjectSha256": "53a095db37e1dd82070a9c9d26dd87562b4a85f0bf2597c275e3736c7ba2d934",
+      "transformSha256": "153aa60730cf1c1469df2e835c791cf25638694b835d99b5c6001f70de56f82c"
+    },
+    {
+      "rendererId": "952145289",
+      "gameObjectId": "952145288",
+      "transformId": "952145290",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "952145290",
+          "gameObject": "{fileID: 952145288}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "2216b214a7b4daa1b55908064e38385f9c8cae9eeabb90d51ad202ef5b2d33a9",
+      "gameObjectSha256": "125266e3f5893e8805972cfc184cdba710f4b65347280ebe87b88fbf198c70c3",
+      "transformSha256": "dd6a1a6fb4af045134a74b7744c2e9bb0aecf9464b73c4c4f48bd9148d639818"
+    },
+    {
+      "rendererId": "963349363",
+      "gameObjectId": "963349362",
+      "transformId": "963349364",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "963349364",
+          "gameObject": "{fileID: 963349362}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "ceaf0298e7ddd118536ff14776f68e4895c3344a781fd6f1bc0f1284b05fd7d9",
+      "gameObjectSha256": "487b10fee76e5bd6de8c09d1d9a9b3cb43f1e09b5894ab78212f7643760efcd5",
+      "transformSha256": "853d659a718a4055d411811e2561fa9871ccfb3a3f77c35e2538a66b2e299347"
+    },
+    {
+      "rendererId": "1103872179",
+      "gameObjectId": "1103872178",
+      "transformId": "1103872180",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1103872180",
+          "gameObject": "{fileID: 1103872178}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "71ba01057be277191ec4b0ebea0e907e6858246a47b1b495c9f98cae66f2432d",
+      "gameObjectSha256": "f5c65f6310fbf3b38571016bb02acdc04daa5452be9fc21c4b6f9d1a098f9c4a",
+      "transformSha256": "2dc57b50f8cb253af7c0afcbe471f0261eecc9067ae2f9df48d98ae4ba3ea5bd"
+    },
+    {
+      "rendererId": "1762509110",
+      "gameObjectId": "1762509109",
+      "transformId": "1762509111",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1762509111",
+          "gameObject": "{fileID: 1762509109}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "edab33edd76e86a03b141e8dd76606bd089b47e3ee2d4fac5ed9437f55b0f275",
+      "gameObjectSha256": "fafc0724ea28b32c442324ecf72ee4fc860dc5ec2c49c5b6bed026b0785b97b9",
+      "transformSha256": "5c20db5fdfdec7573f73ce9b91864a29576b1c4bf01c060037727e4b9a32f6e0"
+    },
+    {
+      "rendererId": "758481909",
+      "gameObjectId": "758481908",
+      "transformId": "758481910",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "758481910",
+          "gameObject": "{fileID: 758481908}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "d33e5f13a04fa4defad1e8af270fe315ab50c14c800ea538c8c0c6263f41d14e",
+      "gameObjectSha256": "440c8d8ee9c402c090f59a18e82b0b0d08e1fe95fe5def783345ca4bcfe4bc12",
+      "transformSha256": "6e184e01b345c04d8ba56604a0740d91723cfec6f2cff88b6a93b2086225c9c8"
+    },
+    {
+      "rendererId": "1074203619",
+      "gameObjectId": "1074203618",
+      "transformId": "1074203620",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1074203620",
+          "gameObject": "{fileID: 1074203618}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1162299838}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1162299838",
+          "gameObject": "{fileID: 1162299837}",
+          "position": "{x: 3.1830773, y: 0.91616964, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "042a7fdc147edd3034e01a34c4e909ea3e1fdc4096f2c13021cdc96f8346c26b",
+      "gameObjectSha256": "bdffb8972584ef3b5cc8a45dad7fa71df4865854a1249fd24fa905a462019e0c",
+      "transformSha256": "170c3af83d8032846faedf155714b94d898fa254bb7d751ccb07c0e68790d68f"
+    },
+    {
+      "rendererId": "2038097261",
+      "gameObjectId": "2038097260",
+      "transformId": "2038097262",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "2038097262",
+          "gameObject": "{fileID: 2038097260}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "d39f4c3ba99de6c099e4493638bda5633007c83e108c09033115be6ff08561bb",
+      "gameObjectSha256": "2cf8384232b8a99d000b12aee0700e455499f7177716ef72e358dc189a0fbd00",
+      "transformSha256": "21e1bba832e7d836e29b857fb0b06ddc42316b35df6718cd78750c63c60179de"
+    },
+    {
+      "rendererId": "1621825854",
+      "gameObjectId": "1621825853",
+      "transformId": "1621825855",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1621825855",
+          "gameObject": "{fileID: 1621825853}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "cf05e03bc228dbc6fcc0c072ae06c936f1be7c0d985c5d13899211d67f8ff4a0",
+      "gameObjectSha256": "d6e9522b8064b5b411f337878544f4a3726681f727ab949bdbd2814ac5f63a1a",
+      "transformSha256": "854c6869e8e7892cc2a908416dc1ea8ff6fb85e1b813c4fc66b30c5700ab6d7a"
+    },
+    {
+      "rendererId": "1010138286",
+      "gameObjectId": "1010138285",
+      "transformId": "1010138287",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1010138287",
+          "gameObject": "{fileID: 1010138285}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "5baa95db3fe19120b34f9827af64a3453a2dc2b1e69ce515543a074677497733",
+      "gameObjectSha256": "8e046170817b8499cffa20246658fc08ac6f19375e579c66f1f9a9870cf1f49b",
+      "transformSha256": "0351d11f246edbdf8734224d567c71b1ceee341f96ea59c02d90ead9f3640659"
+    },
+    {
+      "rendererId": "376818257",
+      "gameObjectId": "376818256",
+      "transformId": "376818258",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "376818258",
+          "gameObject": "{fileID: 376818256}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "1ba2c4167df5d5cab43d1513d374613b428afa49f3dc49b3030b1ca092473692",
+      "gameObjectSha256": "ea876a813e2ebcb7d6c9e9c366e4ba541fa7aefbe611c1616c0b35b137048190",
+      "transformSha256": "235c4c6daa04c21ee40806fc590657c0560d16fc4d70f0f5bfcdab16aad44e95"
+    },
+    {
+      "rendererId": "1729087725",
+      "gameObjectId": "1729087724",
+      "transformId": "1729087726",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1729087726",
+          "gameObject": "{fileID: 1729087724}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "7e3487f13a8f8f9d57eb20e6cfd185c2f17afde28d915de13439ede324f69e60",
+      "gameObjectSha256": "18fe7de9ac949824e782a9e4aa44e283fe5e93fd1a06a8f50635b6c1896af9b5",
+      "transformSha256": "c20ea46a562c58de03790e432d8c8d44d42cfbd27e4972236dfe622e2907404b"
+    },
+    {
+      "rendererId": "1623687335",
+      "gameObjectId": "1623687334",
+      "transformId": "1623687336",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1623687336",
+          "gameObject": "{fileID: 1623687334}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1861800661}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1861800661",
+          "gameObject": "{fileID: 1861800660}",
+          "position": "{x: -2.5911252, y: 2.0787432, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "f253ef5b935b7b4269fcc1b32d62ec63954e217964ebdb03f6fd246354897f0c",
+      "gameObjectSha256": "d9854ef1fa89dd0939c398b92f5775e8f852353a597cb959a531115b649e7c37",
+      "transformSha256": "68717faaa67b342d15ba26d817ab8a932b72078b037c2d545fc6fc6c7d1c5847"
+    },
+    {
+      "rendererId": "190914440",
+      "gameObjectId": "190914439",
+      "transformId": "190914441",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "190914441",
+          "gameObject": "{fileID: 190914439}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "1b2ad6b06e76a7d5324560b987d2fae5a361974800d2fe7dfb19d091c49fea0f",
+      "gameObjectSha256": "0c5a254a4e7593ecf8cf3fa1507e459b35c0bd62cd33e98e0234e8c6521d6d58",
+      "transformSha256": "73c85e2e1dc7d0917bb7db1356a6fb8efea12865aebd330ba753ab27b38d4d10"
+    },
+    {
+      "rendererId": "591655034",
+      "gameObjectId": "591655033",
+      "transformId": "591655035",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "591655035",
+          "gameObject": "{fileID: 591655033}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "43dfbdf29dc1c6d21c5d52e4288d4748c381dbb87ee3069dc5b9d9b9740cfe3a",
+      "gameObjectSha256": "fa7248f4e034aa2fe49267da8bacde1cec53fda2374c845c5c5557fdb6fa9642",
+      "transformSha256": "f779ad503bcf6cbb88934d157d3e5bdebd9aa5a34eb231575fc99786eedf8b3d"
+    },
+    {
+      "rendererId": "162522415",
+      "gameObjectId": "162522414",
+      "transformId": "162522416",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "162522416",
+          "gameObject": "{fileID: 162522414}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "6d8f275fca1e4bc432b86d7a8d3f26dac6180401b9acc31922946a0b3e5c98fd",
+      "gameObjectSha256": "8b729988f1db21f1b5db28a3071a351fd124e31761be2ab164629020d0c8d53a",
+      "transformSha256": "b39dc8ee46eed6bf0bd1134411be9da54289efab447d3db11eb122e8123b8623"
+    },
+    {
+      "rendererId": "1242366842",
+      "gameObjectId": "1242366841",
+      "transformId": "1242366843",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1242366843",
+          "gameObject": "{fileID: 1242366841}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "58d58124bb6fd96a71f44d17901f1a17e4a120c1ac935373a4db93806c149250",
+      "gameObjectSha256": "e35816787ad106ca3be161dc3a3ef7ef17330214f5046234a18f55fa6f00ef01",
+      "transformSha256": "b228a8a68d0ecca55c6668d7c7e939abdae5959356ce889395dc338118ae2a21"
+    },
+    {
+      "rendererId": "46483944",
+      "gameObjectId": "46483943",
+      "transformId": "46483945",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "46483945",
+          "gameObject": "{fileID: 46483943}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "b002da84d4f2244875571b3f1d9fbc93b22d5cc399be14f02cab0ae3c2ef1263",
+      "gameObjectSha256": "4cac6508ef79da8393be92582d654c994b192b2fe4d1b8309bfafdcfbcbf4d4a",
+      "transformSha256": "07ada1d57231f19a12c4e8efebbabce2bbe854cebde1ec3c1d2d584bcfd046a4"
+    },
+    {
+      "rendererId": "886293153",
+      "gameObjectId": "886293152",
+      "transformId": "886293154",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "886293154",
+          "gameObject": "{fileID: 886293152}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1666791022}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1666791022",
+          "gameObject": "{fileID: 1666791021}",
+          "position": "{x: -0.6340679, y: 0.8522296, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "322a45755f573bfd289725286315d0764332a542e0c38e5218ef961a0d556b3e",
+      "gameObjectSha256": "76792e11b04dd957b4703512637377fe07c0b79ec39d401c3823e0f59829a075",
+      "transformSha256": "df8d8f2cb3784a69ad6104c2ecbecb2fe29c906ff9b14757742c2b70b57268b9"
+    },
+    {
+      "rendererId": "567253633",
+      "gameObjectId": "567253632",
+      "transformId": "567253634",
+      "name": "Kwiat 0",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "567253634",
+          "gameObject": "{fileID: 567253632}",
+          "position": "{x: -0.20569634, y: 0.61556953, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "0e9d8d083775785581075af51f997d4c062a5d2d8d1ba17a47e511c08384aed1",
+      "gameObjectSha256": "e0016c6f08e98e47006c656f174973dad4dca26b5827d7280cf46576822a4275",
+      "transformSha256": "355b4dd39d0b6f2fb9fe7d5f285743955388c9ea6675b19f392593af3a25ef55"
+    },
+    {
+      "rendererId": "228666499",
+      "gameObjectId": "228666498",
+      "transformId": "228666500",
+      "name": "Kwiat 1",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "228666500",
+          "gameObject": "{fileID: 228666498}",
+          "position": "{x: 0.33068228, y: 0.27941397, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "c74b1ecacb34cb77f09bf3779e976c30fd31342d84e98c74ff463274bfd2243e",
+      "gameObjectSha256": "7eef92b623374df4385963b7219a2b9d40f7c00e9d27efc82a0c1e9d8661aee8",
+      "transformSha256": "44efcadc408b6a15ad27e418d0bcf6261079fb7f6f234ac2eaeeedcc33355feb"
+    },
+    {
+      "rendererId": "721789847",
+      "gameObjectId": "721789846",
+      "transformId": "721789848",
+      "name": "Kwiat 2",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "721789848",
+          "gameObject": "{fileID: 721789846}",
+          "position": "{x: 0.86706096, y: -0.05674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "672cb5ddc3bd49442808e6de139e845254836b6124875d453e386cbb07cbf161",
+      "gameObjectSha256": "e3ca0039d0f11ff44b2121062a14eba6a4f13ed09fbc7f6742dce6d89c9a2747",
+      "transformSha256": "471fbf6653bb13a8b64180c672cfba6cb6277958bea67260a6c8e248f5a9e354"
+    },
+    {
+      "rendererId": "1948769573",
+      "gameObjectId": "1948769572",
+      "transformId": "1948769574",
+      "name": "Kwiat 3",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1948769574",
+          "gameObject": "{fileID: 1948769572}",
+          "position": "{x: -0.86706096, y: 0.15674159, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "a07401aa92733dd90ffcc31277faff92620b13cf565a8e9be20f23cf7c8030e1",
+      "gameObjectSha256": "7516a254ffca536b7d6255ee4934cb79dc29c7889258f28e82b27aa0148bc240",
+      "transformSha256": "cb0727fff7b94ae4db12a76fb8aa23c0e890918df700fcf44a2c6c8f1dc422f3"
+    },
+    {
+      "rendererId": "1336700356",
+      "gameObjectId": "1336700355",
+      "transformId": "1336700357",
+      "name": "Kwiat 4",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "1336700357",
+          "gameObject": "{fileID: 1336700355}",
+          "position": "{x: -0.33068228, y: -0.17941396, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "289af7401b483c31c059178470da7c9bcb235709aee56448b42e8bb418335e59",
+      "gameObjectSha256": "139f34f529142f479669668404f94939de38a7534401844357cda914f9ea78d3",
+      "transformSha256": "700322017c45c6da7f4a9f131aaafc8baaaf2dad1e1c67e70f6ff5ada0756eb9"
+    },
+    {
+      "rendererId": "700573821",
+      "gameObjectId": "700573820",
+      "transformId": "700573822",
+      "name": "Kwiat 5",
+      "same": true,
+      "spriteReference": "{fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}",
+      "enabled": "1",
+      "localAndAncestorTransforms": [
+        {
+          "fileId": "700573822",
+          "gameObject": "{fileID: 700573820}",
+          "position": "{x: 0.20569634, y: -0.5155695, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 0.4, y: 0.4, z: 0.4}",
+          "father": "{fileID: 1763004057}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1763004057",
+          "gameObject": "{fileID: 1763004056}",
+          "position": "{x: 1.3229893, y: -0.37428388, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 1457917836}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "1457917836",
+          "gameObject": "{fileID: 1457917835}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 66794274}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        },
+        {
+          "fileId": "66794274",
+          "gameObject": "{fileID: 66794272}",
+          "position": "{x: 0, y: 0, z: 0}",
+          "rotation": "{x: 0, y: 0, z: 0, w: 1}",
+          "scale": "{x: 1, y: 1, z: 1}",
+          "father": "{fileID: 0}",
+          "eulerHint": "{x: 0, y: 0, z: 0}"
+        }
+      ],
+      "rendererSha256": "4a1e328e5a9145d29f60ebd11c06ed8a0a6074ee553f835142042e8403b7a4cb",
+      "gameObjectSha256": "a8f61ee3adad9bf5d8dd54e8fd0d988b7ded39d199c4e919b1ac524deff46b16",
+      "transformSha256": "f68e61fdc0ad9ebeba876382654abba0b5914a4d3608fc2f7c73aa67bf0cc602"
+    }
+  ],
+  "differences": []
+}

@@ -1,0 +1,594 @@
+{
+    "passed": true,
+    "checks": 195,
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "bedCount": 8,
+    "validationProfile": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-13\\1\\work\\validation\\ui-eight-540.json",
+    "normalProfileBefore": ":0C9F2885D5316093D00DEF4DF63510B339DE0A5AE6E98BC3B793F5B7306C37A8|.bak:8A7948E31DB0AF7A2B8E0234F2FCBA8A2A2ABE8BD9EE1DAB985BD65D0A9ABB79|.tmp:absent",
+    "normalProfileAfter": ":0C9F2885D5316093D00DEF4DF63510B339DE0A5AE6E98BC3B793F5B7306C37A8|.bak:8A7948E31DB0AF7A2B8E0234F2FCBA8A2A2ABE8BD9EE1DAB985BD65D0A9ABB79|.tmp:absent",
+    "evidence": [
+        "PASS The runtime QA guard rejects both the normal player path and a different unprepared QA path without changing UI or game state.",
+        "PASS Actual Screen is 390×844; no substitute RenderTexture is used.",
+        "PASS The active garden camera renders the full actual screen viewport.",
+        "PASS The prepared QA profile has 8 actual beds and matching saved plant entries.",
+        "PASS Bed 0 center at actual pixels (170.92,420.11) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 0 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 0 center resolves its own collider and source tap priority; collider=Rabatka 1 · Róża Angielska, resolved=0.",
+        "PASS Bed 1 center at actual pixels (225.90,385.65) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 1 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 1 center resolves its own collider and source tap priority; collider=Rabatka 2 · Stokrotka, resolved=1.",
+        "PASS Bed 2 center at actual pixels (280.88,351.19) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 2 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 2 center resolves its own collider and source tap priority; collider=Rabatka 3 · Słonecznik, resolved=2.",
+        "PASS Bed 3 center at actual pixels (118.67,383.85) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 3 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 3 center resolves its own collider and source tap priority; collider=Rabatka 4 · Lawenda, resolved=3.",
+        "PASS Bed 4 center at actual pixels (173.65,349.40) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 4 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 4 center resolves its own collider and source tap priority; collider=Rabatka 5 · Bratek, resolved=4.",
+        "PASS Bed 5 center at actual pixels (228.63,314.94) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 5 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 5 center resolves its own collider and source tap priority; collider=Rabatka 6 · Tulipan, resolved=5.",
+        "PASS Bed 6 center at actual pixels (115.94,454.56) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 6 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 6 center resolves its own collider and source tap priority; collider=Rabatka 7 · nowa, resolved=6.",
+        "PASS Bed 7 center at actual pixels (335.86,316.74) stays within garden viewport and Screen.safeArea; garden=(x:0.00, y:0.00, width:390.00, height:844.00).",
+        "PASS Bed 7 center has no EventSystem UI obstruction; first=none.",
+        "PASS Physics2D bed 7 center resolves its own collider and source tap priority; collider=Rabatka 8 · nowa, resolved=7.",
+        "PASS All bed-center geometry/raycast checks dispatch no selection or gameplay actions.",
+        "PASS Four actual source navigation entrances remain available.",
+        "PASS Actual touch rect stays inside Screen.safeArea: Dotyk Kroniki · 64 at (x:9.39, y:740.00, width:290.33, height:46.22)",
+        "PASS The compact Chronicle has at least 44 actual screen pixels of touch height.",
+        "PASS Existing visible button: navigation Ogród",
+        "PASS Actual touch rect stays inside Screen.safeArea: Ogród at (x:11.56, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Ogród",
+        "PASS EventSystem's first real screen hit reaches navigation Ogród.",
+        "PASS Existing visible button: navigation Kronika",
+        "PASS Actual touch rect stays inside Screen.safeArea: Kronika at (x:104.36, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Kronika",
+        "PASS EventSystem's first real screen hit reaches navigation Kronika.",
+        "PASS Existing visible button: navigation Okolica",
+        "PASS Actual touch rect stays inside Screen.safeArea: Okolica at (x:197.17, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Okolica",
+        "PASS EventSystem's first real screen hit reaches navigation Okolica.",
+        "PASS Existing visible button: navigation Sklep",
+        "PASS Actual touch rect stays inside Screen.safeArea: Sklep at (x:289.97, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Sklep",
+        "PASS EventSystem's first real screen hit reaches navigation Sklep.",
+        "PASS Existing visible button: care: watering or draining",
+        "PASS Actual touch rect stays inside Screen.safeArea: Podlej at (x:9.39, y:52.00, width:181.28, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: care: watering or draining",
+        "PASS EventSystem's first real screen hit reaches care: watering or draining.",
+        "PASS Existing visible button: care: harvest or plant",
+        "PASS Actual touch rect stays inside Screen.safeArea: Zbierz at (x:199.33, y:52.00, width:181.28, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: care: harvest or plant",
+        "PASS EventSystem's first real screen hit reaches care: harvest or plant.",
+        "PASS Existing visible button: weather",
+        "PASS Actual touch rect stays inside Screen.safeArea: Deszcz at (x:308.39, y:740.00, width:72.22, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: weather",
+        "PASS EventSystem's first real screen hit reaches weather.",
+        "PASS Existing visible button: basket",
+        "PASS Actual touch rect stays inside Screen.safeArea:  at (x:323.56, y:791.28, width:46.22, height:44.78)",
+        "PASS At least 44 actual screen pixels of touch height: basket",
+        "PASS EventSystem's first real screen hit reaches basket.",
+        "PASS An ordinary QA message becomes visible.",
+        "PASS The actual EventSystem raycast ignores the active status card.",
+        "PASS Screenshot captures actual viewport dimensions: Toast.png",
+        "PASS After expiry the ordinary card is invisible while its authoritative Text stays active.",
+        "PASS The actual EventSystem raycast ignores the active status card.",
+        "PASS Screenshot captures actual viewport dimensions: Ogrod.png",
+        "PASS A resource warning remains visible beyond the ordinary message lifetime.",
+        "PASS The actual EventSystem raycast ignores the active status card.",
+        "PASS Screenshot captures actual viewport dimensions: Ostrzezenie.png",
+        "PASS Real pointer can press Śledzone zadanie · etykieta at (154.56, 783.33).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Śledzone zadanie · etykieta",
+        "PASS A pointer in the expanded Chronicle touch area opens the real chapter drawer.",
+        "PASS Existing visible button: garden entrance while a drawer is open",
+        "PASS Actual touch rect stays inside Screen.safeArea: Ogród at (x:11.56, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: garden entrance while a drawer is open",
+        "PASS EventSystem's first real screen hit reaches garden entrance while a drawer is open.",
+        "PASS Existing visible button: navigation Kronika while a drawer is open",
+        "PASS Actual touch rect stays inside Screen.safeArea: Kronika at (x:104.36, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Kronika while a drawer is open",
+        "PASS EventSystem's first real screen hit reaches navigation Kronika while a drawer is open.",
+        "PASS Existing visible button: navigation Okolica while a drawer is open",
+        "PASS Actual touch rect stays inside Screen.safeArea: Okolica at (x:197.17, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Okolica while a drawer is open",
+        "PASS EventSystem's first real screen hit reaches navigation Okolica while a drawer is open.",
+        "PASS Existing visible button: navigation Sklep while a drawer is open",
+        "PASS Actual touch rect stays inside Screen.safeArea: Sklep at (x:289.97, y:2.89, width:88.47, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: navigation Sklep while a drawer is open",
+        "PASS EventSystem's first real screen hit reaches navigation Sklep while a drawer is open.",
+        "PASS Existing visible button: basket while a drawer is open",
+        "PASS Actual touch rect stays inside Screen.safeArea:  at (x:323.56, y:791.28, width:46.22, height:44.78)",
+        "PASS At least 44 actual screen pixels of touch height: basket while a drawer is open",
+        "PASS EventSystem's first real screen hit reaches basket while a drawer is open.",
+        "PASS EventSystem cannot reach hidden care action under the drawer.",
+        "PASS EventSystem cannot reach hidden harvest action under the drawer.",
+        "PASS EventSystem cannot reach hidden weather action under the drawer.",
+        "PASS EventSystem cannot reach hidden tracked-task card under the drawer.",
+        "PASS An ordinary message is hidden while the drawer is open.",
+        "PASS Screenshot captures actual viewport dimensions: Kronika.png",
+        "PASS Real pointer can press Ogród at (55.79, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Ogród",
+        "PASS Closing the drawer exposes the paused ordinary message instead of silently expiring it.",
+        "PASS Existing visible button: care input restored after the drawer",
+        "PASS Actual touch rect stays inside Screen.safeArea: Podlej at (x:9.39, y:52.00, width:181.28, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: care input restored after the drawer",
+        "PASS EventSystem's first real screen hit reaches care input restored after the drawer.",
+        "PASS Existing visible button: harvest input restored after the drawer",
+        "PASS Actual touch rect stays inside Screen.safeArea: Zbierz at (x:199.33, y:52.00, width:181.28, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: harvest input restored after the drawer",
+        "PASS EventSystem's first real screen hit reaches harvest input restored after the drawer.",
+        "PASS Existing visible button: weather input restored after the drawer",
+        "PASS Actual touch rect stays inside Screen.safeArea: Deszcz at (x:308.39, y:740.00, width:72.22, height:46.22)",
+        "PASS At least 44 actual screen pixels of touch height: weather input restored after the drawer",
+        "PASS EventSystem's first real screen hit reaches weather input restored after the drawer.",
+        "PASS Real pointer can press Sklep at (334.21, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Sklep",
+        "PASS An actual pointer on Sklep opens the source seed shop.",
+        "PASS Real pointer can press Ogród at (55.79, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Ogród",
+        "PASS Real pointer can press Okolica at (241.40, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Okolica",
+        "PASS An actual pointer on Okolica opens the source neighbor request.",
+        "PASS Real pointer can press Ogród at (55.79, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Ogród",
+        "PASS Real pointer can press  at (346.67, 813.67).",
+        "PASS Pointer-down and pointer-click resolve the same source button: ",
+        "PASS An actual pointer on the original basket opens the real inventory drawer.",
+        "PASS Real pointer can press Ogród at (55.79, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Ogród",
+        "PASS The expanded QA layout includes a real empty added bed for selection UI.",
+        "PASS Selecting the new empty bed enables the existing species-change action with padded touch area.",
+        "PASS Actual touch rect stays inside Screen.safeArea: Dotyk zmiany · 64 at (x:314.17, y:100.39, width:62.11, height:46.22)",
+        "PASS Species change has at least 44 actual screen pixels of touch height.",
+        "PASS Real pointer can press Wybór gatunku w rabatce at (345.22, 143.72).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Wybór gatunku w rabatce",
+        "PASS A pointer in the species-change padding opens the existing planting drawer without buying seeds.",
+        "PASS Real pointer can press Ogród at (55.79, 26.00).",
+        "PASS Pointer-down and pointer-click resolve the same source button: Ogród",
+        "PASS Exactly six reused warm contact shadows exist.",
+        "PASS Actual contact mesh is enabled and grounded: Cień Haliny",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień Haliny",
+        "PASS Actual contact mesh is enabled and grounded: Cień Basi",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień Basi",
+        "PASS Actual contact mesh is enabled and grounded: Cień Zdzisława",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień Zdzisława",
+        "PASS Actual contact mesh is enabled and grounded: Cień studni",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień studni",
+        "PASS Actual contact mesh is enabled and grounded: Cień stołu",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień stołu",
+        "PASS Actual contact mesh is enabled and grounded: Cień latarni",
+        "PASS Contact is below world objects with a shared low-opacity material: Cień latarni",
+        "PASS Screenshot captures actual viewport dimensions: Kontakt_on.png",
+        "PASS Screenshot captures actual viewport dimensions: Kontakt_off.png",
+        "PASS Actual screen comparison finds 51 darker contact sample pixels with shadows enabled (minimum 6).",
+        "PASS UI evidence grants no currency and invokes no economic actions.",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [0].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [1].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [2].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [3].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [4].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [5].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [6].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [7].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [8].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [9].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [10].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [11].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [12].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [13].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [14].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [15].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [16].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [17].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [18].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [19].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [20].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [21].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [22].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [23].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [24].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [25].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [26].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [27].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [28].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [29].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 0 [30].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 1 [31].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 2 [32].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 3 [33].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 4 [34].",
+        "PASS Original flower instance/parent/local position/scale preserved during UI evidence: Kwiat 5 [35].",
+        "PASS normal player profile, .bak and .tmp hashes are unchanged."
+    ],
+    "errors": [],
+    "bedTouches": [
+        {
+            "index": 0,
+            "resolvedBed": 0,
+            "name": "Rabatka 1 · Róża Angielska",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 1 · Róża Angielska",
+            "screenCenter": {
+                "x": 170.92123413085938,
+                "y": 420.1076965332031
+            },
+            "colliderScreenMin": {
+                "x": 125.97207641601563,
+                "y": 396.9307861328125
+            },
+            "colliderScreenMax": {
+                "x": 215.87039184570313,
+                "y": 443.28460693359375
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 1 · Róża Angielska [22539:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 1,
+            "resolvedBed": 1,
+            "name": "Rabatka 2 · Stokrotka",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 2 · Stokrotka",
+            "screenCenter": {
+                "x": 225.90126037597656,
+                "y": 385.6509704589844
+            },
+            "colliderScreenMin": {
+                "x": 180.95211791992188,
+                "y": 362.47406005859375
+            },
+            "colliderScreenMax": {
+                "x": 270.8504333496094,
+                "y": 408.827880859375
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 2 · Stokrotka [22238:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 2,
+            "resolvedBed": 2,
+            "name": "Rabatka 3 · Słonecznik",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 3 · Słonecznik",
+            "screenCenter": {
+                "x": 280.8813171386719,
+                "y": 351.1942443847656
+            },
+            "colliderScreenMin": {
+                "x": 235.93215942382813,
+                "y": 328.01739501953125
+            },
+            "colliderScreenMax": {
+                "x": 325.8304443359375,
+                "y": 374.3711853027344
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 3 · Słonecznik [23578:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 3,
+            "resolvedBed": 3,
+            "name": "Rabatka 4 · Lawenda",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 4 · Lawenda",
+            "screenCenter": {
+                "x": 118.6653823852539,
+                "y": 383.8547058105469
+            },
+            "colliderScreenMin": {
+                "x": 73.7162094116211,
+                "y": 360.67779541015625
+            },
+            "colliderScreenMax": {
+                "x": 163.61453247070313,
+                "y": 407.0316162109375
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 4 · Lawenda [24451:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 4,
+            "resolvedBed": 4,
+            "name": "Rabatka 5 · Bratek",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 5 · Bratek",
+            "screenCenter": {
+                "x": 173.64541625976563,
+                "y": 349.3979797363281
+            },
+            "colliderScreenMin": {
+                "x": 128.69625854492188,
+                "y": 326.2210998535156
+            },
+            "colliderScreenMax": {
+                "x": 218.59457397460938,
+                "y": 372.57489013671875
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 5 · Bratek [24200:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 5,
+            "resolvedBed": 5,
+            "name": "Rabatka 6 · Tulipan",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 6 · Tulipan",
+            "screenCenter": {
+                "x": 228.62545776367188,
+                "y": 314.9412536621094
+            },
+            "colliderScreenMin": {
+                "x": 183.67630004882813,
+                "y": 291.7643737792969
+            },
+            "colliderScreenMax": {
+                "x": 273.5746154785156,
+                "y": 338.1181945800781
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 6 · Tulipan [24312:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 6,
+            "resolvedBed": 6,
+            "name": "Rabatka 7 · nowa",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 7 · nowa",
+            "screenCenter": {
+                "x": 115.94120788574219,
+                "y": 454.56439208984375
+            },
+            "colliderScreenMin": {
+                "x": 70.99203491210938,
+                "y": 431.38751220703125
+            },
+            "colliderScreenMax": {
+                "x": 160.89035034179688,
+                "y": 477.7413024902344
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 7 · nowa [82975:2816]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        },
+        {
+            "index": 7,
+            "resolvedBed": 7,
+            "name": "Rabatka 8 · nowa",
+            "firstUiHit": "none",
+            "ownCollider": "Rabatka 8 · nowa",
+            "screenCenter": {
+                "x": 335.861328125,
+                "y": 316.737548828125
+            },
+            "colliderScreenMin": {
+                "x": 290.9122314453125,
+                "y": 293.5606384277344
+            },
+            "colliderScreenMax": {
+                "x": 380.8105163574219,
+                "y": 339.9144592285156
+            },
+            "safeArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "cameraViewport": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "gardenScreenArea": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 390.0,
+                "height": 844.0
+            },
+            "physicsHits": [
+                "Rabatka 8 · nowa [88723:256]"
+            ],
+            "insideSafeArea": true,
+            "insideCamera": true,
+            "unobstructedUi": true,
+            "ownColliderHit": true,
+            "worldPriorityClear": true
+        }
+    ]
+}

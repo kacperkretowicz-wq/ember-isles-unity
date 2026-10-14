@@ -1,0 +1,19 @@
+﻿profile;day;revenue;seed_expenses;balance;harvested_beds;offline_income;cosmetic_purchase
+10 min, bezpłatny;1;0;24;96;0;0;False
+10 min, bezpłatny;3;96;72;144;12;0;False
+10 min, bezpłatny;7;288;168;240;36;0;False
+10 min, bezpłatny;14;624;336;408;78;0;False
+10 min, bezpłatny;30;1392;720;792;174;0;False
+10 min, bezpłatny;90;4272;2160;2232;534;0;False
+30 min, bezpłatny;1;96;72;144;12;0;False
+30 min, bezpłatny;3;384;216;288;48;0;False
+30 min, bezpłatny;7;960;504;576;120;0;False
+30 min, bezpłatny;14;1968;1008;1080;246;0;False
+30 min, bezpłatny;30;4272;2160;2232;534;0;False
+30 min, bezpłatny;90;12912;6480;6552;1614;0;False
+10 min, kosmetyk;1;0;24;96;0;0;True
+10 min, kosmetyk;3;96;72;144;12;0;True
+10 min, kosmetyk;7;288;168;240;36;0;True
+10 min, kosmetyk;14;624;336;408;78;0;True
+10 min, kosmetyk;30;1392;720;792;174;0;True
+10 min, kosmetyk;90;4272;2160;2232;534;0;True

@@ -1,0 +1,4828 @@
+{
+  "sourceCommit": "ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff",
+  "sourceDirectory": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity\\source-snapshot\\ember-isles\\src\\core\\garden",
+  "exportedAt": "2026-10-14",
+  "plants": {
+    "daisy": {
+      "id": "daisy",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Stokrotka",
+      "product": "Bukiet stokrotek",
+      "productShort": "stokrotki",
+      "group": "flower",
+      "icon": "daisy",
+      "seedPrice": 0,
+      "growMinutes": 15,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 2,
+      "moisture": [
+        25,
+        75
+      ],
+      "dryRate": 6,
+      "sun": "any",
+      "difficulty": "easy",
+      "tolerance": 24,
+      "window": 24,
+      "unlock": 0,
+      "traits": [
+        "Mało wody",
+        "Każde miejsce",
+        "Łatwa"
+      ],
+      "desc": "Odporna i zawsze darmowa. Kwitnie szybko, bukiet sprzeda się za parę monet.",
+      "colors": [
+        {
+          "id": "white",
+          "name": "biała",
+          "petal": "#fbf7ec",
+          "center": "#f2c14e",
+          "chance": 0.8
+        },
+        {
+          "id": "pink",
+          "name": "różowa",
+          "petal": "#f5b8c8",
+          "center": "#f2c14e",
+          "chance": 0.2
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.55,
+        "leaf": "#6fa353"
+      },
+      "dewPrice": 0
+    },
+    "radish": {
+      "id": "radish",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Rzodkiewka",
+      "product": "Pęczek rzodkiewek",
+      "productShort": "rzodkiewki",
+      "group": "veg",
+      "icon": "radish",
+      "seedPrice": 4,
+      "growMinutes": 12,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 2,
+      "moisture": [
+        35,
+        80
+      ],
+      "dryRate": 8,
+      "sun": "any",
+      "difficulty": "easy",
+      "tolerance": 20,
+      "window": 24,
+      "unlock": 0,
+      "traits": [
+        "Lubi wilgoć",
+        "Każde miejsce",
+        "Łatwa"
+      ],
+      "desc": "Najszybsze warzywo. Czerwone kulki wychodzą z ziemi po kilkunastu minutach.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "czerwona",
+          "petal": "#d9455a",
+          "center": "#f7f0e0",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "root",
+        "stem": 0.3,
+        "leaf": "#5f9a4a",
+        "root": "#d9455a"
+      },
+      "dewPrice": 0
+    },
+    "lettuce": {
+      "id": "lettuce",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Sałata",
+      "product": "Główka sałaty",
+      "productShort": "sałata",
+      "group": "veg",
+      "icon": "lettuce",
+      "seedPrice": 6,
+      "growMinutes": 30,
+      "yield": [
+        2,
+        3
+      ],
+      "productPrice": 6,
+      "moisture": [
+        45,
+        85
+      ],
+      "dryRate": 9,
+      "sun": "half",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 18,
+      "unlock": 8,
+      "traits": [
+        "Dużo wody",
+        "Półcień",
+        "Średnia"
+      ],
+      "desc": "Lubi wilgotną ziemię i nie znosi upału. W chłodne, pochmurne dni rośnie najładniej.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "zielona",
+          "petal": "#8fca62",
+          "center": "#c5e28a",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.2,
+        "leaf": "#8fca62"
+      },
+      "dewPrice": 0
+    },
+    "pansy": {
+      "id": "pansy",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Bratek",
+      "product": "Bukiet bratków",
+      "productShort": "bratki",
+      "group": "flower",
+      "icon": "pansy",
+      "seedPrice": 10,
+      "growMinutes": 90,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 4,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 7,
+      "sun": "half",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 20,
+      "traits": [
+        "Umiarkowana woda",
+        "Półcień",
+        "Łatwa"
+      ],
+      "desc": "Niskie, kolorowe twarzyczki. Najwięcej barw w całej kolekcji.",
+      "colors": [
+        {
+          "id": "violet",
+          "name": "fioletowy",
+          "petal": "#6b4bb0",
+          "center": "#f6d448",
+          "chance": 0.3
+        },
+        {
+          "id": "yellow",
+          "name": "żółty",
+          "petal": "#f6d448",
+          "center": "#3b2a1a",
+          "chance": 0.28
+        },
+        {
+          "id": "blue",
+          "name": "niebieski",
+          "petal": "#4c78c9",
+          "center": "#f6d448",
+          "chance": 0.18
+        },
+        {
+          "id": "orange",
+          "name": "pomarańczowy",
+          "petal": "#f0883a",
+          "center": "#3b2a1a",
+          "chance": 0.14
+        },
+        {
+          "id": "bicolor",
+          "name": "dwubarwny",
+          "petal": "#fbf1cf",
+          "center": "#6b4bb0",
+          "chance": 0.1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.32,
+        "leaf": "#5f9a4a"
+      },
+      "dewPrice": 0
+    },
+    "carrot": {
+      "id": "carrot",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Marchew",
+      "product": "Pęczek marchwi",
+      "productShort": "marchew",
+      "group": "veg",
+      "icon": "carrot",
+      "seedPrice": 10,
+      "growMinutes": 150,
+      "yield": [
+        4,
+        6
+      ],
+      "productPrice": 4,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 7,
+      "sun": "any",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 28,
+      "traits": [
+        "Umiarkowana woda",
+        "Każde miejsce",
+        "Łatwa"
+      ],
+      "desc": "Pierzasta nać zdradza, że pod ziemią rośnie coś pomarańczowego.",
+      "colors": [
+        {
+          "id": "orange",
+          "name": "pomarańczowa",
+          "petal": "#ef8a2a",
+          "center": "#5f9a4a",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "root",
+        "stem": 0.45,
+        "leaf": "#5f9a4a",
+        "root": "#ef8a2a"
+      },
+      "dewPrice": 0
+    },
+    "sunflower": {
+      "id": "sunflower",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Słonecznik",
+      "product": "Głowa słonecznika",
+      "productShort": "słoneczniki",
+      "group": "flower",
+      "icon": "sunflower",
+      "seedPrice": 18,
+      "growMinutes": 240,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 22,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 10,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 18,
+      "unlock": 60,
+      "traits": [
+        "Pije w upał",
+        "Lubi słońce",
+        "Średnia"
+      ],
+      "desc": "Największy kwiat w ogrodzie. W upał schnie szybko, ale za to jak wygląda!",
+      "colors": [
+        {
+          "id": "gold",
+          "name": "złoty",
+          "petal": "#f5c531",
+          "center": "#4a2f1a",
+          "chance": 0.9
+        },
+        {
+          "id": "rust",
+          "name": "rdzawy",
+          "petal": "#c96a2e",
+          "center": "#4a2f1a",
+          "chance": 0.1
+        }
+      ],
+      "look": {
+        "kind": "sunflower",
+        "stem": 1.5,
+        "leaf": "#4f9147"
+      },
+      "dewPrice": 0
+    },
+    "cucumber": {
+      "id": "cucumber",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Ogórek Gruntowy",
+      "product": "Kosz ogórków",
+      "productShort": "ogórki",
+      "group": "veg",
+      "icon": "cucumber",
+      "seedPrice": 8,
+      "growMinutes": 25,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 4,
+      "moisture": [
+        40,
+        80
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 18,
+      "window": 20,
+      "unlock": 5,
+      "traits": [
+        "Lubi ciepło",
+        "Dużo wody",
+        "Łatwa"
+      ],
+      "desc": "Chrupiące zielone ogórki gruntowe, idealne do małosolnych w glinianym słoju.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "zielony",
+          "petal": "#4e8c3a",
+          "center": "#7cb342",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.35,
+        "leaf": "#4e8c3a",
+        "fruit": "#33691e"
+      },
+      "dewPrice": 0
+    },
+    "marigold": {
+      "id": "marigold",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Aksamitka",
+      "product": "Bukiet aksamitek",
+      "productShort": "aksamitki",
+      "group": "flower",
+      "icon": "marigold",
+      "seedPrice": 6,
+      "growMinutes": 36,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 4,
+      "moisture": [
+        25,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 10,
+      "traits": [
+        "Odstrasza mszyce",
+        "Lubi słońce",
+        "Łatwa"
+      ],
+      "desc": "Złocisto-pomarańczowe kwiaty, które chronią sąsiednie rabatki przed szkodnikami.",
+      "colors": [
+        {
+          "id": "orange",
+          "name": "pomarańczowa",
+          "petal": "#e65100",
+          "center": "#f57c00",
+          "chance": 0.6
+        },
+        {
+          "id": "gold",
+          "name": "złocista",
+          "petal": "#fbc02d",
+          "center": "#e65100",
+          "chance": 0.4
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.4,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "chamomile": {
+      "id": "chamomile",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Rumianek",
+      "product": "Kobiałka rumianku",
+      "productShort": "rumianek",
+      "group": "flower",
+      "icon": "chamomile",
+      "seedPrice": 5,
+      "growMinutes": 30,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 3,
+      "moisture": [
+        20,
+        65
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 24,
+      "window": 24,
+      "unlock": 15,
+      "traits": [
+        "Ziołowy",
+        "Mało wody",
+        "Łatwy"
+      ],
+      "desc": "Drobne białe koszyczki o kojącym zapachu, wspaniałe na relaksujący napar przed snem.",
+      "colors": [
+        {
+          "id": "white",
+          "name": "biały",
+          "petal": "#ffffff",
+          "center": "#fdd835",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.45,
+        "leaf": "#689f38"
+      },
+      "dewPrice": 0
+    },
+    "mint": {
+      "id": "mint",
+      "family": "perennial",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 3,
+      "climateReq": null,
+      "name": "Mięta Pieprzowa",
+      "product": "Pęczek mięty",
+      "productShort": "mięta",
+      "group": "flower",
+      "icon": "mint",
+      "seedPrice": 12,
+      "growMinutes": 60,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 5,
+      "moisture": [
+        40,
+        85
+      ],
+      "dryRate": 7,
+      "sun": "half",
+      "difficulty": "easy",
+      "tolerance": 24,
+      "window": 24,
+      "unlock": 20,
+      "traits": [
+        "Bylina",
+        "Lubi wilgoć",
+        "Półcień"
+      ],
+      "desc": "Orzeźwiające, pachnące liście odrastające po ścięciu. Niezbędna do chłodnej lemoniady.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "zielona",
+          "petal": "#81c784",
+          "center": "#4caf50",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.35,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "chives": {
+      "id": "chives",
+      "family": "perennial",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Szczypiorek",
+      "product": "Pęczek szczypiorku",
+      "productShort": "szczypiorek",
+      "group": "veg",
+      "icon": "chives",
+      "seedPrice": 7,
+      "growMinutes": 18,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 3,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 7,
+      "sun": "any",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 4,
+      "traits": [
+        "Bylina",
+        "Szybki odrost",
+        "Łatwy"
+      ],
+      "desc": "Gęsta kępka zielonych rurek o wyrazistym smaku. Wspaniały dodatek do świeżego twarogu.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "zielony",
+          "petal": "#4caf50",
+          "center": "#81c784",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.3,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "basil": {
+      "id": "basil",
+      "family": "crop",
+      "rarity": "common",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 2,
+      "climateReq": null,
+      "name": "Bazylia Wołowa",
+      "product": "Bukiet bazylii",
+      "productShort": "bazylia",
+      "group": "veg",
+      "icon": "basil",
+      "seedPrice": 9,
+      "growMinutes": 26,
+      "yield": [
+        2,
+        5
+      ],
+      "productPrice": 5,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 18,
+      "window": 20,
+      "unlock": 7,
+      "traits": [
+        "Lubi ciepło",
+        "Aromatyczna",
+        "Do pomidorów"
+      ],
+      "desc": "Soczyście zielone, pachnące liście. Najlepsza przyjaciółka dojrzałych pomidorów.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "szmaragdowa",
+          "petal": "#43a047",
+          "center": "#66bb6a",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.35,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "tulip": {
+      "id": "tulip",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Tulipan",
+      "product": "Bukiet tulipanów",
+      "productShort": "tulipany",
+      "group": "flower",
+      "icon": "tulip",
+      "seedPrice": 8,
+      "growMinutes": 30,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 5,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 3,
+      "traits": [
+        "Umiarkowana woda",
+        "Lubi słońce",
+        "Średnia"
+      ],
+      "desc": "Pięć kolorów do odkrycia. Kielichy widać z daleka, więc rabata od razu wygląda odświętnie.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "czerwony",
+          "petal": "#d8433f",
+          "center": "#2b2a26",
+          "chance": 0.34
+        },
+        {
+          "id": "yellow",
+          "name": "żółty",
+          "petal": "#f3c53d",
+          "center": "#2b2a26",
+          "chance": 0.26
+        },
+        {
+          "id": "pink",
+          "name": "różowy",
+          "petal": "#ef8fb5",
+          "center": "#2b2a26",
+          "chance": 0.2
+        },
+        {
+          "id": "white",
+          "name": "biały",
+          "petal": "#f8f4ea",
+          "center": "#2b2a26",
+          "chance": 0.12
+        },
+        {
+          "id": "purple",
+          "name": "fioletowy",
+          "petal": "#7d4fa8",
+          "center": "#2b2a26",
+          "chance": 0.08
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.85,
+        "leaf": "#5e9c55"
+      },
+      "dewPrice": 0
+    },
+    "daffodil": {
+      "id": "daffodil",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Żonkil",
+      "product": "Bukiet żonkili",
+      "productShort": "żonkile",
+      "group": "flower",
+      "icon": "daffodil",
+      "seedPrice": 12,
+      "growMinutes": 120,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 6,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 24,
+      "window": 24,
+      "unlock": 13,
+      "traits": [
+        "Umiarkowana woda",
+        "Lubi słońce",
+        "Łatwa"
+      ],
+      "desc": "Żółte trąbki na wysokich łodygach. Wybacza zapomnianą konewkę.",
+      "colors": [
+        {
+          "id": "yellow",
+          "name": "żółty",
+          "petal": "#f6d448",
+          "center": "#f39a2b",
+          "chance": 0.85
+        },
+        {
+          "id": "cream",
+          "name": "kremowy",
+          "petal": "#fbf1cf",
+          "center": "#f39a2b",
+          "chance": 0.15
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 0.95,
+        "leaf": "#5f9a4a"
+      },
+      "dewPrice": 0
+    },
+    "strawberry": {
+      "id": "strawberry",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Truskawka",
+      "product": "Miseczka truskawek",
+      "productShort": "truskawki",
+      "group": "fruit",
+      "icon": "strawberry",
+      "seedPrice": 16,
+      "growMinutes": 180,
+      "yield": [
+        4,
+        7
+      ],
+      "productPrice": 5,
+      "moisture": [
+        40,
+        80
+      ],
+      "dryRate": 9,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 18,
+      "unlock": 45,
+      "traits": [
+        "Dużo wody",
+        "Lubi słońce",
+        "Średnia"
+      ],
+      "desc": "Czerwone owoce między liśćmi. Potrzebuje słońca i regularnej konewki.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "czerwona",
+          "petal": "#d9343f",
+          "center": "#f9e6a5",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.3,
+        "leaf": "#4f9147",
+        "fruit": "#d9343f"
+      },
+      "dewPrice": 0
+    },
+    "tomato": {
+      "id": "tomato",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Pomidor",
+      "product": "Koszyk pomidorów",
+      "productShort": "pomidory",
+      "group": "veg",
+      "icon": "tomato",
+      "seedPrice": 24,
+      "growMinutes": 360,
+      "yield": [
+        4,
+        8
+      ],
+      "productPrice": 7,
+      "moisture": [
+        45,
+        75
+      ],
+      "dryRate": 10,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 8,
+      "window": 12,
+      "unlock": 80,
+      "traits": [
+        "Wąski zakres wody",
+        "Lubi słońce",
+        "Wymagająca"
+      ],
+      "desc": "Nie lubi ani suszy, ani zalania. Wymaga uwagi, ale nagradza koszykiem owoców.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "czerwony",
+          "petal": "#e0402f",
+          "center": "#5f9a4a",
+          "chance": 0.8
+        },
+        {
+          "id": "yellow",
+          "name": "żółty",
+          "petal": "#f2c23a",
+          "center": "#5f9a4a",
+          "chance": 0.2
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.9,
+        "leaf": "#4f9147",
+        "fruit": "#e0402f"
+      },
+      "dewPrice": 0
+    },
+    "lavender": {
+      "id": "lavender",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Lawenda",
+      "product": "Wiązka lawendy",
+      "productShort": "lawenda",
+      "group": "flower",
+      "icon": "lavender",
+      "seedPrice": 30,
+      "growMinutes": 480,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 12,
+      "moisture": [
+        15,
+        50
+      ],
+      "dryRate": 4,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 105,
+      "traits": [
+        "Ziemia wapienna",
+        "Lubi słońce",
+        "Wymagająca"
+      ],
+      "desc": "Kocha suchą, wapienną ziemię. Zalana choruje — tu konewka częściej szkodzi, niż pomaga. Po ścięciu odrasta.",
+      "colors": [
+        {
+          "id": "violet",
+          "name": "fioletowa",
+          "petal": "#8f6fc7",
+          "center": "#8f6fc7",
+          "chance": 0.85
+        },
+        {
+          "id": "white",
+          "name": "biała",
+          "petal": "#efe9f5",
+          "center": "#efe9f5",
+          "chance": 0.15
+        }
+      ],
+      "look": {
+        "kind": "spike",
+        "stem": 0.7,
+        "leaf": "#8aa885"
+      },
+      "dewPrice": 0
+    },
+    "wildstrawberry": {
+      "id": "wildstrawberry",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Poziomka",
+      "product": "Koszyczek poziomek",
+      "productShort": "poziomki",
+      "group": "fruit",
+      "icon": "wildstrawberry",
+      "seedPrice": 28,
+      "growMinutes": 600,
+      "yield": [
+        5,
+        9
+      ],
+      "productPrice": 8,
+      "moisture": [
+        40,
+        80
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "medium",
+      "tolerance": 18,
+      "window": 24,
+      "unlock": 140,
+      "traits": [
+        "Lubi kwaśną glebę",
+        "Półcień",
+        "Średnia"
+      ],
+      "desc": "Drobne, pachnące owoce. Lubi leśną kwaśną glebę i cierpliwość — dojrzewa najdłużej.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "czerwona",
+          "petal": "#cf3b48",
+          "center": "#f9e6a5",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.22,
+        "leaf": "#4f9147",
+        "fruit": "#cf3b48"
+      },
+      "dewPrice": 0
+    },
+    "rose": {
+      "id": "rose",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Róża Angielska",
+      "product": "Płatki różane",
+      "productShort": "róże",
+      "group": "flower",
+      "icon": "rose",
+      "seedPrice": 35,
+      "growMinutes": 300,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 16,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 50,
+      "traits": [
+        "Królowa ogrodu",
+        "Lubi potas",
+        "Aromatyczna"
+      ],
+      "desc": "Pełne, pachnące kwiaty o aksamitnych płatkach. Cenny surowiec na konfitury różane.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "różowa",
+          "petal": "#e91e63",
+          "center": "#ad1457",
+          "chance": 0.5
+        },
+        {
+          "id": "red",
+          "name": "szkarłatna",
+          "petal": "#c2185b",
+          "center": "#880e4f",
+          "chance": 0.3
+        },
+        {
+          "id": "tea",
+          "name": "herbaciana",
+          "petal": "#fff9c4",
+          "center": "#fbc02d",
+          "chance": 0.2
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.9,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "hydrangea": {
+      "id": "hydrangea",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Hortensja Bukietowa",
+      "product": "Kula hortensji",
+      "productShort": "hortensje",
+      "group": "flower",
+      "icon": "hydrangea",
+      "seedPrice": 40,
+      "growMinutes": 360,
+      "yield": [
+        2,
+        3
+      ],
+      "productPrice": 18,
+      "moisture": [
+        45,
+        85
+      ],
+      "dryRate": 9,
+      "sun": "half",
+      "difficulty": "medium",
+      "tolerance": 12,
+      "window": 16,
+      "unlock": 65,
+      "traits": [
+        "Zmienna barwa",
+        "Torf kwaśny",
+        "Dużo wody"
+      ],
+      "desc": "Wielkie kule kwiatowe. W torfie kwaśnym zakwita na błękitno, w zwykłej ziemi na różowo!",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "różowa",
+          "petal": "#f48fb1",
+          "center": "#ec407a",
+          "chance": 0.5
+        },
+        {
+          "id": "blue",
+          "name": "błękitna",
+          "petal": "#42a5f5",
+          "center": "#1e88e5",
+          "chance": 0.5
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.8,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "pumpkin": {
+      "id": "pumpkin",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "snails"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Dynia Olbrzymia",
+      "product": "Dynia jesienna",
+      "productShort": "dynia",
+      "group": "veg",
+      "icon": "pumpkin",
+      "seedPrice": 32,
+      "growMinutes": 420,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 35,
+      "moisture": [
+        40,
+        80
+      ],
+      "dryRate": 10,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 75,
+      "traits": [
+        "Olbrzymi plon",
+        "Żarłoczna",
+        "Lubi kompost"
+      ],
+      "desc": "Królowa jesieni. Wymaga żyznej gleby i mnóstwa słońca, nagradza potężnymi owocami.",
+      "colors": [
+        {
+          "id": "orange",
+          "name": "pomarańczowa",
+          "petal": "#f57c00",
+          "center": "#e65100",
+          "chance": 0.85
+        },
+        {
+          "id": "green",
+          "name": "pasiasta",
+          "petal": "#33691e",
+          "center": "#689f38",
+          "chance": 0.15
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.4,
+        "leaf": "#2e7d32",
+        "fruit": "#e65100"
+      },
+      "dewPrice": 0
+    },
+    "blueberry": {
+      "id": "blueberry",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Borówka Amerykańska",
+      "product": "Kobiałka borówek",
+      "productShort": "borówki",
+      "group": "fruit",
+      "icon": "blueberry",
+      "seedPrice": 45,
+      "growMinutes": 480,
+      "yield": [
+        4,
+        8
+      ],
+      "productPrice": 10,
+      "moisture": [
+        40,
+        75
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 12,
+      "window": 14,
+      "unlock": 95,
+      "traits": [
+        "Tylko torf kwaśny",
+        "Bylina",
+        "Słodkie jagody"
+      ],
+      "desc": "Krzew rodzący słodkie granatowe jagody. Nie urośnie bez kwaśnego torfu.",
+      "colors": [
+        {
+          "id": "blue",
+          "name": "granatowa",
+          "petal": "#283593",
+          "center": "#1a237e",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.7,
+        "leaf": "#388e3c",
+        "fruit": "#1a237e"
+      },
+      "dewPrice": 0
+    },
+    "peony": {
+      "id": "peony",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Piwonia Chińska",
+      "product": "Pąki piwonii",
+      "productShort": "piwonie",
+      "group": "flower",
+      "icon": "peony",
+      "seedPrice": 38,
+      "growMinutes": 340,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 15,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 85,
+      "traits": [
+        "Bylina",
+        "Gęste płatki",
+        "Lubi słońce",
+        "Dostojna"
+      ],
+      "desc": "Majestatyczne, wielowarstwowe kwiaty o upojnym zapachu. Trwała bylina, która po ścięciu odrasta na rabatce.",
+      "colors": [
+        {
+          "id": "crimson",
+          "name": "karminowa",
+          "petal": "#c2185b",
+          "center": "#fce4ec",
+          "chance": 0.6
+        },
+        {
+          "id": "white",
+          "name": "śnieżna",
+          "petal": "#f5f5f5",
+          "center": "#fce4ec",
+          "chance": 0.4
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.85,
+        "leaf": "#33691e"
+      },
+      "dewPrice": 0
+    },
+    "iris": {
+      "id": "iris",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Irys Syberyjski",
+      "product": "Bukiet irysów",
+      "productShort": "irysy",
+      "group": "flower",
+      "icon": "iris",
+      "seedPrice": 30,
+      "growMinutes": 260,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 9,
+      "moisture": [
+        45,
+        85
+      ],
+      "dryRate": 8,
+      "sun": "half",
+      "difficulty": "easy",
+      "tolerance": 20,
+      "window": 22,
+      "unlock": 70,
+      "traits": [
+        "Lubi wilgoć",
+        "Półcień",
+        "Smukły"
+      ],
+      "desc": "Smukłe płatki w odcieniach szafiru i błękitu. Wspaniale rośnie w pobliżu wody.",
+      "colors": [
+        {
+          "id": "violet",
+          "name": "szafirowy",
+          "petal": "#3949ab",
+          "center": "#fdd835",
+          "chance": 0.7
+        },
+        {
+          "id": "blue",
+          "name": "błękitny",
+          "petal": "#1e88e5",
+          "center": "#fdd835",
+          "chance": 0.3
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 0.9,
+        "leaf": "#43a047"
+      },
+      "dewPrice": 0
+    },
+    "raspberry": {
+      "id": "raspberry",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Malina Polana",
+      "product": "Koszyk malin",
+      "productShort": "maliny",
+      "group": "fruit",
+      "icon": "raspberry",
+      "seedPrice": 34,
+      "growMinutes": 400,
+      "yield": [
+        5,
+        9
+      ],
+      "productPrice": 7,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 90,
+      "traits": [
+        "Bylina",
+        "Lubi kompost",
+        "Słodki owoc"
+      ],
+      "desc": "Czerwone, pachnące owoce zbierane prosto z krzaczka. Idealne na sok do herbaty.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "malinowa",
+          "petal": "#e91e63",
+          "center": "#880e4f",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.8,
+        "leaf": "#4caf50",
+        "fruit": "#ad1457"
+      },
+      "dewPrice": 0
+    },
+    "sage": {
+      "id": "sage",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 10,
+      "climateReq": null,
+      "name": "Szałwia Lekarska",
+      "product": "Wiązka szałwii",
+      "productShort": "szałwia",
+      "group": "flower",
+      "icon": "sage",
+      "seedPrice": 28,
+      "growMinutes": 320,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 11,
+      "moisture": [
+        20,
+        55
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 20,
+      "window": 20,
+      "unlock": 100,
+      "traits": [
+        "Ziemia wapienna",
+        "Bylina",
+        "Aromatyczna"
+      ],
+      "desc": "Srebrzysto-szare liście i fioletowe kwiatostany. Kocha suchą, wapienną ziemię.",
+      "colors": [
+        {
+          "id": "purple",
+          "name": "fioletowa",
+          "petal": "#7e57c2",
+          "center": "#5e35b1",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "spike",
+        "stem": 0.65,
+        "leaf": "#78909c"
+      },
+      "dewPrice": 0
+    },
+    "dill": {
+      "id": "dill",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 3,
+      "climateReq": null,
+      "name": "Koper Ogrodowy",
+      "product": "Baldach koperku",
+      "productShort": "koperek",
+      "group": "veg",
+      "icon": "dill",
+      "seedPrice": 14,
+      "growMinutes": 65,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 6,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 20,
+      "window": 22,
+      "unlock": 23,
+      "traits": [
+        "Aromatyczny",
+        "Żółte baldachy",
+        "Do ogórków"
+      ],
+      "desc": "Ażurowe gałązki i żółte baldachy, bez których nie ma prawdziwych ogórków kiszonych.",
+      "colors": [
+        {
+          "id": "yellow_green",
+          "name": "złocistozielony",
+          "petal": "#cddc39",
+          "center": "#8bc34a",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.7,
+        "leaf": "#7cb342"
+      },
+      "dewPrice": 0
+    },
+    "zinnia": {
+      "id": "zinnia",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 4,
+      "climateReq": null,
+      "name": "Cynia Wytworna",
+      "product": "Bukiet cynii",
+      "productShort": "cynie",
+      "group": "flower",
+      "icon": "zinnia",
+      "seedPrice": 18,
+      "growMinutes": 110,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 8,
+      "moisture": [
+        25,
+        65
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 36,
+      "traits": [
+        "Długo kwitnie",
+        "Lubi słońce",
+        "Różnobarwna"
+      ],
+      "desc": "Masywne, pełne kwiaty stojące prosto w wazonie przez całe tygodnie.",
+      "colors": [
+        {
+          "id": "scarlet",
+          "name": "szkarłatna",
+          "petal": "#d32f2f",
+          "center": "#fbc02d",
+          "chance": 0.5
+        },
+        {
+          "id": "magenta",
+          "name": "fuksjowa",
+          "petal": "#c2185b",
+          "center": "#fbc02d",
+          "chance": 0.5
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.6,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "dahlia": {
+      "id": "dahlia",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 5,
+      "climateReq": null,
+      "name": "Dalia Kaktusowa",
+      "product": "Kosz dalii",
+      "productShort": "dalie",
+      "group": "flower",
+      "icon": "dahlia",
+      "seedPrice": 26,
+      "growMinutes": 180,
+      "yield": [
+        2,
+        5
+      ],
+      "productPrice": 12,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 48,
+      "traits": [
+        "Igiełkowe płatki",
+        "Jesienny król",
+        "Obfity plon"
+      ],
+      "desc": "Rozłożyste koszyczki o igiełkowych płatkach, które cieszą oko aż do pierwszych przymrozków.",
+      "colors": [
+        {
+          "id": "coral",
+          "name": "koralowa",
+          "petal": "#ff7043",
+          "center": "#ffe082",
+          "chance": 0.5
+        },
+        {
+          "id": "burgundy",
+          "name": "bordowa",
+          "petal": "#880e4f",
+          "center": "#ffca28",
+          "chance": 0.5
+        }
+      ],
+      "look": {
+        "kind": "sunflower",
+        "stem": 0.9,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "wild_rose": {
+      "id": "wild_rose",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Dzika Róża",
+      "product": "Płatki dzikiej róży",
+      "productShort": "dzika róża",
+      "group": "flower",
+      "icon": "rose",
+      "seedPrice": 20,
+      "growMinutes": 180,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 14,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 35,
+      "traits": [
+        "Bylina",
+        "Leśna odmiana",
+        "Odporna na chłód"
+      ],
+      "desc": "Odporny krzew rosnący na skraju brzozowego lasku. Pachnące, delikatne różowe płatki.",
+      "colors": [
+        {
+          "id": "blush_pink",
+          "name": "jasnoróżowa",
+          "petal": "#f48fb1",
+          "center": "#fff59d",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.9,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "bellflower": {
+      "id": "bellflower",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 6,
+      "climateReq": null,
+      "name": "Dzwonek Karpacki",
+      "product": "Kępka dzwonków",
+      "productShort": "dzwonki",
+      "group": "flower",
+      "icon": "bellflower",
+      "seedPrice": 22,
+      "growMinutes": 130,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 9,
+      "moisture": [
+        30,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 52,
+      "traits": [
+        "Bylina",
+        "Niebieskie dzwonki",
+        "Na skalniak"
+      ],
+      "desc": "Gęsty kobierzec błękitnych kielichów delikatnie kołyszących się na wietrze.",
+      "colors": [
+        {
+          "id": "sky_blue",
+          "name": "błękitny",
+          "petal": "#42a5f5",
+          "center": "#e3f2fd",
+          "chance": 0.7
+        },
+        {
+          "id": "white",
+          "name": "śnieżnobiały",
+          "petal": "#ffffff",
+          "center": "#e3f2fd",
+          "chance": 0.3
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.35,
+        "leaf": "#43a047"
+      },
+      "dewPrice": 0
+    },
+    "redcurrant": {
+      "id": "redcurrant",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 7,
+      "climateReq": null,
+      "name": "Porzeczka Czerwona",
+      "product": "Kobiałka porzeczek",
+      "productShort": "porzeczki",
+      "group": "fruit",
+      "icon": "redcurrant",
+      "seedPrice": 42,
+      "growMinutes": 300,
+      "yield": [
+        4,
+        8
+      ],
+      "productPrice": 12,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "medium",
+      "tolerance": 20,
+      "window": 22,
+      "unlock": 68,
+      "traits": [
+        "Bylina",
+        "Czerwone grona",
+        "Na galaretkę"
+      ],
+      "desc": "Lśniące rubinowe kuleczki zebrane w gęste grona, idealne na domowe przetwory.",
+      "colors": [
+        {
+          "id": "ruby",
+          "name": "rubinowa",
+          "petal": "#d32f2f",
+          "center": "#b71c1c",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.8,
+        "leaf": "#2e7d32",
+        "fruit": "#d32f2f"
+      },
+      "dewPrice": 0
+    },
+    "carnation": {
+      "id": "carnation",
+      "family": "crop",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 8,
+      "climateReq": null,
+      "name": "Goździk Ogrodowy",
+      "product": "Wiązanka goździków",
+      "productShort": "goździki",
+      "group": "flower",
+      "icon": "carnation",
+      "seedPrice": 28,
+      "growMinutes": 200,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 14,
+      "moisture": [
+        25,
+        65
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 75,
+      "traits": [
+        "Korzenny zapach",
+        "Trwały kwiat",
+        "Płatki ząbkowane"
+      ],
+      "desc": "Aksamitne, postrzępione płatki o niepowtarzalnym korzennym aromacie babcinego ogrodu.",
+      "colors": [
+        {
+          "id": "crimson",
+          "name": "karminowy",
+          "petal": "#c2185b",
+          "center": "#ad1457",
+          "chance": 0.6
+        },
+        {
+          "id": "salmon",
+          "name": "łososiowy",
+          "petal": "#ff8a80",
+          "center": "#ff5252",
+          "chance": 0.4
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.5,
+        "leaf": "#546e7a"
+      },
+      "dewPrice": 0
+    },
+    "gooseberry": {
+      "id": "gooseberry",
+      "family": "perennial",
+      "rarity": "rare",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 9,
+      "climateReq": null,
+      "name": "Agrest Cukrowy",
+      "product": "Kobiałka agrestu",
+      "productShort": "agrest",
+      "group": "fruit",
+      "icon": "gooseberry",
+      "seedPrice": 46,
+      "growMinutes": 340,
+      "yield": [
+        4,
+        7
+      ],
+      "productPrice": 15,
+      "moisture": [
+        35,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 20,
+      "window": 22,
+      "unlock": 82,
+      "traits": [
+        "Bylina",
+        "Bursztynowe owoce",
+        "Kolczasty krzew"
+      ],
+      "desc": "Słodko-kwaśne, przezroczyste owoce w paski. Pyszne prosto z krzaka w letnie popołudnie.",
+      "colors": [
+        {
+          "id": "amber_green",
+          "name": "bursztynowo-zielony",
+          "petal": "#9ccc65",
+          "center": "#7cb342",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 0.75,
+        "leaf": "#388e3c",
+        "fruit": "#9ccc65"
+      },
+      "dewPrice": 0
+    },
+    "orchid": {
+      "id": "orchid",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "pine_bark",
+      "needsGreenhouse": true,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Storczyk Falenopsis",
+      "product": "Pęd storczyka",
+      "productShort": "storczyk",
+      "group": "flower",
+      "icon": "orchid",
+      "seedPrice": 60,
+      "growMinutes": 600,
+      "yield": [
+        2,
+        3
+      ],
+      "productPrice": 30,
+      "moisture": [
+        30,
+        60
+      ],
+      "dryRate": 5,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 115,
+      "traits": [
+        "Szklarnia",
+        "Kora piniowa",
+        "Kapryśny"
+      ],
+      "desc": "Arystokrata wśród kwiatów. Wymaga podłoża z kory piniowej i rozproszonego światła w szklarni.",
+      "colors": [
+        {
+          "id": "magenta",
+          "name": "fioletowy",
+          "petal": "#ba68c8",
+          "center": "#f48fb1",
+          "chance": 0.5
+        },
+        {
+          "id": "white",
+          "name": "porcelanowy",
+          "petal": "#f3e5f5",
+          "center": "#ffd54f",
+          "chance": 0.5
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.6,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "vanilla": {
+      "id": "vanilla",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "pine_bark",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Wanilia Pnąca",
+      "product": "Laski wanilii",
+      "productShort": "wanilia",
+      "group": "flower",
+      "icon": "vanilla",
+      "seedPrice": 75,
+      "growMinutes": 720,
+      "yield": [
+        1,
+        3
+      ],
+      "productPrice": 45,
+      "moisture": [
+        40,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 8,
+      "window": 10,
+      "unlock": 130,
+      "traits": [
+        "Szklarnia",
+        "Cenna przyprawa",
+        "Ciepłolubna"
+      ],
+      "desc": "Tropikalna orchidea pnąca. Jej laski to najcenniejsza przyprawa w domowej kuchni.",
+      "colors": [
+        {
+          "id": "yellow",
+          "name": "kremowa",
+          "petal": "#fff9c4",
+          "center": "#fff59d",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 1.1,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "lemon": {
+      "id": "lemon",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Cytryna Karłowa",
+      "product": "Złote cytryny",
+      "productShort": "cytryny",
+      "group": "fruit",
+      "icon": "lemon",
+      "seedPrice": 85,
+      "growMinutes": 840,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 28,
+      "moisture": [
+        35,
+        65
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 12,
+      "window": 14,
+      "unlock": 145,
+      "traits": [
+        "Szklarnia",
+        "Drzewko w donicy",
+        "Pachnące kwiaty"
+      ],
+      "desc": "Drzewko cytrusowe o pachnących białych kwiatach i soczystych, słonecznych owocach.",
+      "colors": [
+        {
+          "id": "yellow",
+          "name": "złota cytryna",
+          "petal": "#ffee58",
+          "center": "#fbc02d",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 1.2,
+        "leaf": "#2e7d32",
+        "fruit": "#fbc02d"
+      },
+      "dewPrice": 0
+    },
+    "bird_of_paradise": {
+      "id": "bird_of_paradise",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Strelicja Królewska",
+      "product": "Kwiat rajskiego ptaka",
+      "productShort": "strelicja",
+      "group": "flower",
+      "icon": "bird_of_paradise",
+      "seedPrice": 95,
+      "growMinutes": 960,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 65,
+      "moisture": [
+        40,
+        75
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 160,
+      "traits": [
+        "Szklarnia",
+        "Rajski ptak",
+        "Monumentalna"
+      ],
+      "desc": "Egzotyczny kwiat w kształcie głowy żurawia o ognistych barwach. Wymaga stałego ciepła.",
+      "colors": [
+        {
+          "id": "orange_blue",
+          "name": "ognista",
+          "petal": "#ff6f00",
+          "center": "#1976d2",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 1.4,
+        "leaf": "#1b5e20"
+      },
+      "dewPrice": 0
+    },
+    "night_cactus": {
+      "id": "night_cactus",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Królowa Nocy",
+      "product": "Kwiat królowej nocy",
+      "productShort": "królowa nocy",
+      "group": "flower",
+      "icon": "night_cactus",
+      "seedPrice": 110,
+      "growMinutes": 1440,
+      "yield": [
+        1,
+        1
+      ],
+      "productPrice": 120,
+      "moisture": [
+        15,
+        45
+      ],
+      "dryRate": 3,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 8,
+      "unlock": 175,
+      "traits": [
+        "Szklarnia",
+        "Nocny rozkwit",
+        "Kaktus"
+      ],
+      "desc": "Niezwykły kaktus, którego olbrzymi biały kwiat otwiera się tylko na jedną noc w roku.",
+      "colors": [
+        {
+          "id": "white",
+          "name": "księżycowa biel",
+          "petal": "#ffffff",
+          "center": "#fff59d",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "spike",
+        "stem": 0.8,
+        "leaf": "#558b2f"
+      },
+      "dewPrice": 0
+    },
+    "hibiscus": {
+      "id": "hibiscus",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [
+        "aphids"
+      ],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Hibiskus Różany",
+      "product": "Kielichy hibiskusa",
+      "productShort": "hibiskus",
+      "group": "flower",
+      "icon": "hibiscus",
+      "seedPrice": 65,
+      "growMinutes": 540,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 24,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 125,
+      "traits": [
+        "Szklarnia",
+        "Wielkie kielichy",
+        "Czerwony napar"
+      ],
+      "desc": "Krzew o wielkich, rubinowych kwiatach. Suszone kielichy dają orzeźwiający, rubinowy napar.",
+      "colors": [
+        {
+          "id": "crimson",
+          "name": "rubinowy",
+          "petal": "#d32f2f",
+          "center": "#b71c1c",
+          "chance": 0.7
+        },
+        {
+          "id": "coral",
+          "name": "koralowy",
+          "petal": "#ff7043",
+          "center": "#d84315",
+          "chance": 0.3
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 1,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 0
+    },
+    "passionfruit": {
+      "id": "passionfruit",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Passiflora",
+      "product": "Owoce marakui",
+      "productShort": "marakuja",
+      "group": "fruit",
+      "icon": "passionfruit",
+      "seedPrice": 70,
+      "growMinutes": 660,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 22,
+      "moisture": [
+        40,
+        75
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "medium",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 135,
+      "traits": [
+        "Szklarnia",
+        "Kosmiczny kwiat",
+        "Słodki owoc"
+      ],
+      "desc": "Pnącze o niesamowitej geometrii kwiatu i purpurowych, aromatycznych owocach marakui.",
+      "colors": [
+        {
+          "id": "purple",
+          "name": "purpurowa",
+          "petal": "#6a1b9a",
+          "center": "#ab47bc",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 1.1,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "bonsai_ficus": {
+      "id": "bonsai_ficus",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Fikus Bonsai",
+      "product": "Gałązka bonsai",
+      "productShort": "bonsai",
+      "group": "flower",
+      "icon": "bonsai_ficus",
+      "seedPrice": 120,
+      "growMinutes": 1200,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 80,
+      "moisture": [
+        25,
+        55
+      ],
+      "dryRate": 4,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 18,
+      "window": 20,
+      "unlock": 190,
+      "traits": [
+        "Szklarnia",
+        "Drzewko miniaturowe",
+        "Spokój zen"
+      ],
+      "desc": "Grube korzenie powietrzne i lśniące zielone listki. Żywa rzeźba harmonii i spokoju.",
+      "colors": [
+        {
+          "id": "green",
+          "name": "szmaragdowy",
+          "petal": "#2e7d32",
+          "center": "#1b5e20",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.9,
+        "leaf": "#1b5e20"
+      },
+      "dewPrice": 0
+    },
+    "coffee": {
+      "id": "coffee",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Kawowiec Arabski",
+      "product": "Ziarna kawy",
+      "productShort": "kawa",
+      "group": "fruit",
+      "icon": "coffee",
+      "seedPrice": 90,
+      "growMinutes": 900,
+      "yield": [
+        4,
+        7
+      ],
+      "productPrice": 20,
+      "moisture": [
+        35,
+        65
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 155,
+      "traits": [
+        "Szklarnia",
+        "Czerwone wisienki",
+        "Pachnące kwiaty"
+      ],
+      "desc": "Krzew o lśniących liściach, białych pachnących kwiatach i czerwonych wisienkach kryjących ziarna kawy.",
+      "colors": [
+        {
+          "id": "red",
+          "name": "kawowa wisienka",
+          "petal": "#c62828",
+          "center": "#8e0000",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 1,
+        "leaf": "#1b5e20",
+        "fruit": "#b71c1c"
+      },
+      "dewPrice": 0
+    },
+    "carnivorous_plant": {
+      "id": "carnivorous_plant",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 12,
+      "climateReq": null,
+      "name": "Muchołówka",
+      "product": "Pucharki muchołówki",
+      "productShort": "muchołówka",
+      "group": "flower",
+      "icon": "carnivorous_plant",
+      "seedPrice": 80,
+      "growMinutes": 780,
+      "yield": [
+        2,
+        3
+      ],
+      "productPrice": 38,
+      "moisture": [
+        50,
+        90
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 170,
+      "traits": [
+        "Szklarnia",
+        "Torf kwaśny",
+        "Łapie owady"
+      ],
+      "desc": "Niewielka roślina o zębatych pułapkach zamykających się błyskawicznie. Naturalna ochrona przed muszkami.",
+      "colors": [
+        {
+          "id": "red_green",
+          "name": "krwista pułapka",
+          "petal": "#d32f2f",
+          "center": "#7cb342",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.35,
+        "leaf": "#558b2f"
+      },
+      "dewPrice": 0
+    },
+    "avocado": {
+      "id": "avocado",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 11,
+      "climateReq": null,
+      "name": "Awokado Karłowe",
+      "product": "Kosz awokado",
+      "productShort": "awokado",
+      "group": "fruit",
+      "icon": "avocado",
+      "seedPrice": 95,
+      "growMinutes": 960,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 45,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 160,
+      "traits": [
+        "Szklarnia",
+        "Aksamitny miąższ",
+        "Ciepłolubne"
+      ],
+      "desc": "Ciemnozielone owoce o maślanym miąższu rosnące na miniaturowym drzewku w rogu szklarni.",
+      "colors": [
+        {
+          "id": "dark_green",
+          "name": "butelkowa zieleń",
+          "petal": "#2e7d32",
+          "center": "#1b5e20",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 1.1,
+        "leaf": "#1b5e20",
+        "fruit": "#33691e"
+      },
+      "dewPrice": 0
+    },
+    "ginger": {
+      "id": "ginger",
+      "family": "crop",
+      "rarity": "exotic",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 10,
+      "climateReq": null,
+      "name": "Imbir Lekarski",
+      "product": "Kłącze imbiru",
+      "productShort": "imbir",
+      "group": "veg",
+      "icon": "ginger",
+      "seedPrice": 75,
+      "growMinutes": 720,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 28,
+      "moisture": [
+        45,
+        80
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "medium",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 145,
+      "traits": [
+        "Szklarnia",
+        "Rozgrzewające kłącze",
+        "Wilgotne ciepło"
+      ],
+      "desc": "Trzcinowate pędy skrywające pod ziemią aromatyczne, pikantne kłącze.",
+      "colors": [
+        {
+          "id": "sand",
+          "name": "piaskowe kłącze",
+          "petal": "#d7ccc8",
+          "center": "#a1887f",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "root",
+        "stem": 0.6,
+        "leaf": "#43a047",
+        "root": "#d7ccc8"
+      },
+      "dewPrice": 0
+    },
+    "lucky_bamboo": {
+      "id": "lucky_bamboo",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 12,
+      "climateReq": null,
+      "name": "Bambus Szczęścia",
+      "product": "Pędy bambusa",
+      "productShort": "bambus",
+      "group": "flower",
+      "icon": "lucky_bamboo",
+      "seedPrice": 85,
+      "growMinutes": 840,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 35,
+      "moisture": [
+        50,
+        90
+      ],
+      "dryRate": 5,
+      "sun": "half",
+      "difficulty": "easy",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 165,
+      "traits": [
+        "Szklarnia",
+        "Przynosi szczęście",
+        "Lubi wodę"
+      ],
+      "desc": "Zakręcone spiralnie zielone łodygi. Tradycyjny symbol pomyślności i domowego spokoju.",
+      "colors": [
+        {
+          "id": "emerald",
+          "name": "szmaragdowa łodyga",
+          "petal": "#66bb6a",
+          "center": "#2e7d32",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.9,
+        "leaf": "#388e3c"
+      },
+      "dewPrice": 0
+    },
+    "eucalyptus": {
+      "id": "eucalyptus",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 13,
+      "climateReq": null,
+      "name": "Eukaliptus Niebieski",
+      "product": "Gałązki eukaliptusa",
+      "productShort": "eukaliptus",
+      "group": "flower",
+      "icon": "eucalyptus",
+      "seedPrice": 110,
+      "growMinutes": 1080,
+      "yield": [
+        3,
+        5
+      ],
+      "productPrice": 42,
+      "moisture": [
+        20,
+        55
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 18,
+      "window": 20,
+      "unlock": 175,
+      "traits": [
+        "Szklarnia",
+        "Srebrzysto-błękitny",
+        "Kojący aromat"
+      ],
+      "desc": "Okrągłe, srebrzysto-niebieskie listki o silnym, oczyszczającym zapachu leśnego olejku.",
+      "colors": [
+        {
+          "id": "silver_blue",
+          "name": "srebrzysto-błękitny",
+          "petal": "#90a4ae",
+          "center": "#607d8b",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 1.2,
+        "leaf": "#78909c"
+      },
+      "dewPrice": 0
+    },
+    "fig": {
+      "id": "fig",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 14,
+      "climateReq": null,
+      "name": "Figa Pospolita",
+      "product": "Kosz dojrzałych fig",
+      "productShort": "figi",
+      "group": "fruit",
+      "icon": "fig",
+      "seedPrice": 130,
+      "growMinutes": 1150,
+      "yield": [
+        2,
+        5
+      ],
+      "productPrice": 55,
+      "moisture": [
+        25,
+        60
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 185,
+      "traits": [
+        "Szklarnia",
+        "Miodowa słodycz",
+        "Fioletowe owoce"
+      ],
+      "desc": "Miękkie, fioletowe owoce z soczystym, rubinowym wnętrzem o smaku miodu i lata.",
+      "colors": [
+        {
+          "id": "purple_fig",
+          "name": "fioletowa figa",
+          "petal": "#4a148c",
+          "center": "#880e4f",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 1,
+        "leaf": "#2e7d32",
+        "fruit": "#4a148c"
+      },
+      "dewPrice": 0
+    },
+    "aloe": {
+      "id": "aloe",
+      "family": "perennial",
+      "rarity": "exotic",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 10,
+      "climateReq": null,
+      "name": "Aloes Drzewiasty",
+      "product": "Liście aloesu",
+      "productShort": "aloes",
+      "group": "flower",
+      "icon": "aloe",
+      "seedPrice": 70,
+      "growMinutes": 660,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 30,
+      "moisture": [
+        15,
+        50
+      ],
+      "dryRate": 4,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 26,
+      "window": 28,
+      "unlock": 150,
+      "traits": [
+        "Szklarnia",
+        "Kojący miąższ",
+        "Sukulent"
+      ],
+      "desc": "Grube, mięsiste liście z leczniczym żelem, niezastąpionym przy drobnych oparzeniach słonecznych.",
+      "colors": [
+        {
+          "id": "glaucous",
+          "name": "matowa zieleń",
+          "petal": "#80cbc4",
+          "center": "#00695c",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.5,
+        "leaf": "#26a69a"
+      },
+      "dewPrice": 0
+    },
+    "damask_rose": {
+      "id": "damask_rose",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Róża Damasceńska",
+      "product": "Olejek damasceński",
+      "productShort": "róża damasceńska",
+      "group": "flower",
+      "icon": "damask_rose",
+      "seedPrice": 200,
+      "growMinutes": 1440,
+      "yield": [
+        2,
+        3
+      ],
+      "productPrice": 150,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 210,
+      "traits": [
+        "Mityczna",
+        "Złoty pyłek",
+        "Olejek różany"
+      ],
+      "desc": "Perłowe płatki uwalniające złocisty pyłek. Kropla jej olejku jest warta skrzyni złota.",
+      "colors": [
+        {
+          "id": "pearl",
+          "name": "perłowa aurora",
+          "petal": "#f8bbd0",
+          "center": "#ffd54f",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 1.2,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 3
+    },
+    "moon_fern": {
+      "id": "moon_fern",
+      "family": "perennial",
+      "rarity": "mythic",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Paproć Księżycowa",
+      "product": "Świetliste zarodniki",
+      "productShort": "paproć księżycowa",
+      "group": "flower",
+      "icon": "moon_fern",
+      "seedPrice": 250,
+      "growMinutes": 1800,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 200,
+      "moisture": [
+        50,
+        85
+      ],
+      "dryRate": 5,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 12,
+      "window": 14,
+      "unlock": 230,
+      "traits": [
+        "Mityczna",
+        "Świeci w nocy",
+        "Głęboki cień"
+      ],
+      "desc": "Bioluminescencyjna paproć świecąca nocą kojącym, szmaragdowym blaskiem.",
+      "colors": [
+        {
+          "id": "emerald",
+          "name": "szmaragdowy blask",
+          "petal": "#69f0ae",
+          "center": "#00e676",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 0.6,
+        "leaf": "#00e676"
+      },
+      "dewPrice": 4
+    },
+    "blue_magnolia": {
+      "id": "blue_magnolia",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Błękitna Magnolia",
+      "product": "Kielich błękitnej magnolii",
+      "productShort": "błękitna magnolia",
+      "group": "flower",
+      "icon": "blue_magnolia",
+      "seedPrice": 300,
+      "growMinutes": 2160,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 260,
+      "moisture": [
+        35,
+        70
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 250,
+      "traits": [
+        "Mityczna",
+        "Srebrzysty błękit",
+        "Królewskie drzewo"
+      ],
+      "desc": "Drzewko rodzące wielkie błękitno-srebrzyste kielichy. Kwitnie zjawiskowo raz na epokę.",
+      "colors": [
+        {
+          "id": "sky_silver",
+          "name": "srebrzysty błękit",
+          "petal": "#81d4fa",
+          "center": "#e1f5fe",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 1.5,
+        "leaf": "#37474f"
+      },
+      "dewPrice": 5
+    },
+    "golden_apple": {
+      "id": "golden_apple",
+      "family": "perennial",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Złote Jabłko",
+      "product": "Złote jabłko Hesperyd",
+      "productShort": "złote jabłko",
+      "group": "fruit",
+      "icon": "golden_apple",
+      "seedPrice": 400,
+      "growMinutes": 2880,
+      "yield": [
+        1,
+        1
+      ],
+      "productPrice": 450,
+      "moisture": [
+        35,
+        65
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 280,
+      "traits": [
+        "Mityczna",
+        "Złoty owoc",
+        "Duma gospodyni"
+      ],
+      "desc": "Starożytne miniaturowe drzewo rodzące jabłko z czystego złota. Symbol mistrzostwa ogrodniczego.",
+      "colors": [
+        {
+          "id": "gold",
+          "name": "czyste złoto",
+          "petal": "#ffd700",
+          "center": "#ffab00",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "berry",
+        "stem": 1.3,
+        "leaf": "#1b5e20",
+        "fruit": "#ffd700"
+      },
+      "dewPrice": 7
+    },
+    "crystal_lotus": {
+      "id": "crystal_lotus",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Kryształowy Lotos",
+      "product": "Płatki kryształowe",
+      "productShort": "kryształowy lotos",
+      "group": "flower",
+      "icon": "crystal_lotus",
+      "seedPrice": 350,
+      "growMinutes": 2400,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 320,
+      "moisture": [
+        60,
+        95
+      ],
+      "dryRate": 8,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 8,
+      "window": 10,
+      "unlock": 270,
+      "traits": [
+        "Mityczna",
+        "Pryzmatyczny blask",
+        "Królowa wód"
+      ],
+      "desc": "Lotos o przezroczystych płatkach rozszczepiających światło słoneczne w feerię tęczowych barw.",
+      "colors": [
+        {
+          "id": "prism",
+          "name": "pryzmatyczny kryształ",
+          "petal": "#e0f7fa",
+          "center": "#80deea",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.4,
+        "leaf": "#00838f"
+      },
+      "dewPrice": 6
+    },
+    "star_jasmine": {
+      "id": "star_jasmine",
+      "family": "perennial",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 1,
+      "climateReq": null,
+      "name": "Gwiezdny Jaśmin",
+      "product": "Wiązka gwiezdnego jaśminu",
+      "productShort": "gwiezdny jaśmin",
+      "group": "flower",
+      "icon": "star_jasmine",
+      "seedPrice": 280,
+      "growMinutes": 1920,
+      "yield": [
+        3,
+        6
+      ],
+      "productPrice": 70,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 5,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 240,
+      "traits": [
+        "Mityczna",
+        "Gwiezdny zapach",
+        "Nocny czar"
+      ],
+      "desc": "Drobne białe gwiazdki uwalniające wieczorem najpiękniejszy zapach w całym ogrodzie.",
+      "colors": [
+        {
+          "id": "starlight",
+          "name": "gwiezdna biel",
+          "petal": "#ffffff",
+          "center": "#fff9c4",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.8,
+        "leaf": "#1b5e20"
+      },
+      "dewPrice": 5
+    },
+    "phoenix_blossom": {
+      "id": "phoenix_blossom",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 25,
+      "climateReq": null,
+      "name": "Kwiat Feniksa",
+      "product": "Płomień feniksa",
+      "productShort": "kwiat feniksa",
+      "group": "flower",
+      "icon": "phoenix_blossom",
+      "seedPrice": 500,
+      "growMinutes": 3600,
+      "yield": [
+        1,
+        1
+      ],
+      "productPrice": 600,
+      "moisture": [
+        10,
+        40
+      ],
+      "dryRate": 3,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 20,
+      "window": 20,
+      "unlock": 300,
+      "traits": [
+        "Mityczna",
+        "Ognisty kwiat",
+        "Odradza się z popiołów"
+      ],
+      "desc": "Płonący szkarłatem i złotem kwiat, który nigdy nie więdnie. Najwyższe trofeum ogrodnicze.",
+      "colors": [
+        {
+          "id": "fire",
+          "name": "ogień feniksa",
+          "petal": "#ff3d00",
+          "center": "#ffea00",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 1.3,
+        "leaf": "#bf360c"
+      },
+      "dewPrice": 8
+    },
+    "golden_waterlily": {
+      "id": "golden_waterlily",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 18,
+      "climateReq": null,
+      "name": "Złota Lilia Wodna",
+      "product": "Złoty kielich lilii",
+      "productShort": "złota lilia",
+      "group": "flower",
+      "icon": "golden_waterlily",
+      "seedPrice": 380,
+      "growMinutes": 2600,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 380,
+      "moisture": [
+        65,
+        95
+      ],
+      "dryRate": 7,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 10,
+      "window": 12,
+      "unlock": 275,
+      "traits": [
+        "Mityczna",
+        "Złote płatki",
+        "Królowa oczka"
+      ],
+      "desc": "Pływający kwiat o płatkach mieniących się płynnym złotem w promieniach zachodzącego słońca.",
+      "colors": [
+        {
+          "id": "gold",
+          "name": "płynne złoto",
+          "petal": "#ffd54f",
+          "center": "#ffb300",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.35,
+        "leaf": "#00695c"
+      },
+      "dewPrice": 6
+    },
+    "tree_of_life": {
+      "id": "tree_of_life",
+      "family": "perennial",
+      "rarity": "mythic",
+      "soilReq": "pine_bark",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 20,
+      "climateReq": null,
+      "name": "Drzewo Życia Bonsai",
+      "product": "Liść wiecznego życia",
+      "productShort": "drzewo życia",
+      "group": "flower",
+      "icon": "tree_of_life",
+      "seedPrice": 480,
+      "growMinutes": 3200,
+      "yield": [
+        1,
+        1
+      ],
+      "productPrice": 520,
+      "moisture": [
+        30,
+        60
+      ],
+      "dryRate": 4,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 290,
+      "traits": [
+        "Mityczna",
+        "Wieczna witalność",
+        "Święte drzewko"
+      ],
+      "desc": "Starożytne miniaturowe drzewo o koronie lśniącej wszystkimi porami roku jednocześnie.",
+      "colors": [
+        {
+          "id": "aurora",
+          "name": "aurora witalności",
+          "petal": "#80deea",
+          "center": "#ff80ab",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "leafy",
+        "stem": 1.4,
+        "leaf": "#00897b"
+      },
+      "dewPrice": 8
+    },
+    "scarlet_amaryllis": {
+      "id": "scarlet_amaryllis",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 17,
+      "climateReq": null,
+      "name": "Szkarłatny Amarylis",
+      "product": "Kielich amarylisa",
+      "productShort": "amarylis",
+      "group": "flower",
+      "icon": "scarlet_amaryllis",
+      "seedPrice": 320,
+      "growMinutes": 2200,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 290,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 12,
+      "window": 14,
+      "unlock": 260,
+      "traits": [
+        "Mityczna",
+        "Królewski szkarłat",
+        "Olbrzymi kwiat"
+      ],
+      "desc": "Monumentalny, aksamitny kielich w kolorze głębokiej purpury i szkarłatu.",
+      "colors": [
+        {
+          "id": "velvet_red",
+          "name": "aksamitny szkarłat",
+          "petal": "#b71c1c",
+          "center": "#ffd600",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "trumpet",
+        "stem": 1.1,
+        "leaf": "#1b5e20"
+      },
+      "dewPrice": 5
+    },
+    "sun_rose": {
+      "id": "sun_rose",
+      "family": "perennial",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 99,
+      "climateReq": null,
+      "name": "Róża Słoneczna",
+      "product": "Pąk Róży Słonecznej",
+      "productShort": "róża słoneczna",
+      "group": "flower",
+      "icon": "rose",
+      "seedPrice": 0,
+      "growMinutes": 300,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 500,
+      "moisture": [
+        35,
+        75
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "easy",
+      "tolerance": 24,
+      "window": 24,
+      "unlock": 9999,
+      "storyOnly": true,
+      "traits": [
+        "Mityczna",
+        "Pamiątka doliny",
+        "Złocisty pyłek",
+        "Bylina"
+      ],
+      "desc": "Ocalona po latach zaginiona odmiana dawnych ogrodników. Płatki lśnią ciepłym złotem i miodem.",
+      "colors": [
+        {
+          "id": "sun_gold",
+          "name": "słoneczne złoto",
+          "petal": "#ffd54f",
+          "center": "#ff8f00",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 1.1,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 3
+    },
+    "amber_drop": {
+      "id": "amber_drop",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 15,
+      "climateReq": null,
+      "name": "Kropla Bursztynu",
+      "product": "Bursztynowy nektar",
+      "productShort": "kropla bursztynu",
+      "group": "flower",
+      "icon": "amber_drop",
+      "seedPrice": 220,
+      "growMinutes": 1500,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 210,
+      "moisture": [
+        30,
+        65
+      ],
+      "dryRate": 5,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 15,
+      "window": 18,
+      "unlock": 100,
+      "traits": [
+        "Kolekcjonerska",
+        "Złocisty bursztyn",
+        "Nagroda z rebusu"
+      ],
+      "desc": "Kwiat w kształcie zastygłej kropli miodowego bursztynu kryjącej wewnątrz słoneczny blask.",
+      "colors": [
+        {
+          "id": "amber",
+          "name": "miodowy bursztyn",
+          "petal": "#ffb300",
+          "center": "#ff6f00",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.8,
+        "leaf": "#558b2f"
+      },
+      "dewPrice": 4
+    },
+    "sapphire_iris": {
+      "id": "sapphire_iris",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "peat_acidic",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 16,
+      "climateReq": null,
+      "name": "Szafir Północy",
+      "product": "Szafirowy kwiat",
+      "productShort": "szafir północy",
+      "group": "flower",
+      "icon": "sapphire_iris",
+      "seedPrice": 260,
+      "growMinutes": 1700,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 240,
+      "moisture": [
+        45,
+        80
+      ],
+      "dryRate": 6,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 14,
+      "window": 16,
+      "unlock": 120,
+      "traits": [
+        "Kolekcjonerska",
+        "Głęboki szafir",
+        "Nagroda z rebusu"
+      ],
+      "desc": "Aksamitne płatki w odcieniu granatowego nieba usianego gwiazdami północy.",
+      "colors": [
+        {
+          "id": "sapphire",
+          "name": "nocny szafir",
+          "petal": "#1a237e",
+          "center": "#ffd600",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.9,
+        "leaf": "#1b5e20"
+      },
+      "dewPrice": 4
+    },
+    "grandma_orchid": {
+      "id": "grandma_orchid",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": true,
+      "pestRisk": [],
+      "reqLevel": 17,
+      "climateReq": null,
+      "name": "Rajska Orchidea Królewska",
+      "product": "Królewski kwiat orchidei",
+      "productShort": "orchidea królewska",
+      "group": "flower",
+      "icon": "grandma_orchid",
+      "seedPrice": 310,
+      "growMinutes": 2000,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 280,
+      "moisture": [
+        35,
+        70
+      ],
+      "dryRate": 5,
+      "sun": "half",
+      "difficulty": "hard",
+      "tolerance": 12,
+      "window": 14,
+      "unlock": 140,
+      "traits": [
+        "Kolekcjonerska",
+        "Królewski kwiat",
+        "Nagroda z rebusu"
+      ],
+      "desc": "Dostojna odmiana storczyka o kremowo-różowych płatkach, kwitnąca raz w roku w szklarni.",
+      "colors": [
+        {
+          "id": "pink_cream",
+          "name": "kremowo-różowa",
+          "petal": "#f48fb1",
+          "center": "#fff59d",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "pansy",
+        "stem": 0.7,
+        "leaf": "#2e7d32"
+      },
+      "dewPrice": 5
+    },
+    "silver_edelweiss": {
+      "id": "silver_edelweiss",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "lime_sandy",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 18,
+      "climateReq": null,
+      "name": "Srebrzysty Szarotnik",
+      "product": "Wianek szarotki",
+      "productShort": "szarotnik",
+      "group": "flower",
+      "icon": "silver_edelweiss",
+      "seedPrice": 340,
+      "growMinutes": 2100,
+      "yield": [
+        1,
+        2
+      ],
+      "productPrice": 300,
+      "moisture": [
+        15,
+        45
+      ],
+      "dryRate": 4,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 22,
+      "window": 24,
+      "unlock": 160,
+      "traits": [
+        "Kolekcjonerska",
+        "Górski puch",
+        "Nagroda z rebusu"
+      ],
+      "desc": "Górski kwiat otulony gęstym, białym kutnerem chroniącym go przed lodowatym wiatrem halnym.",
+      "colors": [
+        {
+          "id": "silver_wool",
+          "name": "wełniste srebro",
+          "petal": "#eceff1",
+          "center": "#cfd8dc",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "daisy",
+        "stem": 0.4,
+        "leaf": "#90a4ae"
+      },
+      "dewPrice": 6
+    },
+    "fire_crocus": {
+      "id": "fire_crocus",
+      "family": "crop",
+      "rarity": "mythic",
+      "soilReq": "standard",
+      "needsGreenhouse": false,
+      "pestRisk": [],
+      "reqLevel": 19,
+      "climateReq": null,
+      "name": "Ognisty Krokus",
+      "product": "Szafran ognisty",
+      "productShort": "ognisty krokus",
+      "group": "flower",
+      "icon": "fire_crocus",
+      "seedPrice": 420,
+      "growMinutes": 2500,
+      "yield": [
+        2,
+        4
+      ],
+      "productPrice": 180,
+      "moisture": [
+        25,
+        60
+      ],
+      "dryRate": 6,
+      "sun": "sun",
+      "difficulty": "hard",
+      "tolerance": 16,
+      "window": 18,
+      "unlock": 180,
+      "traits": [
+        "Kolekcjonerska",
+        "Cenne znamiona",
+        "Nagroda z rebusu"
+      ],
+      "desc": "Wczesnowiosenny krokus o płomiennych płatkach i szkarłatnych znamionach dających najdroższą przyprawę świata.",
+      "colors": [
+        {
+          "id": "flame",
+          "name": "żywy płomień",
+          "petal": "#ff6d00",
+          "center": "#d50000",
+          "chance": 1
+        }
+      ],
+      "look": {
+        "kind": "tulip",
+        "stem": 0.35,
+        "leaf": "#33691e"
+      },
+      "dewPrice": 7
+    }
+  },
+  "levels": [
+    {
+      "level": 1,
+      "reqPoints": 0,
+      "title": "Początkująca Ogrodniczka",
+      "epoch": 1
+    },
+    {
+      "level": 2,
+      "reqPoints": 30,
+      "title": "Cierpliwa Sadowniczka",
+      "epoch": 1
+    },
+    {
+      "level": 3,
+      "reqPoints": 75,
+      "title": "Znawczyni Grządek",
+      "epoch": 1
+    },
+    {
+      "level": 4,
+      "reqPoints": 135,
+      "title": "Czuła Opiekunka",
+      "epoch": 1
+    },
+    {
+      "level": 5,
+      "reqPoints": 210,
+      "title": "Doświadczona Gospodyni",
+      "epoch": 1
+    },
+    {
+      "level": 6,
+      "reqPoints": 300,
+      "title": "Miłośniczka Natury",
+      "epoch": 1
+    },
+    {
+      "level": 7,
+      "reqPoints": 410,
+      "title": "Mistrzyni Ziół",
+      "epoch": 1
+    },
+    {
+      "level": 8,
+      "reqPoints": 540,
+      "title": "Królowa Rabat",
+      "epoch": 1
+    },
+    {
+      "level": 9,
+      "reqPoints": 690,
+      "title": "Pani na Włościach",
+      "epoch": 1
+    },
+    {
+      "level": 10,
+      "reqPoints": 860,
+      "title": "Złota Ogrodniczka",
+      "epoch": 1
+    },
+    {
+      "level": 11,
+      "reqPoints": 1050,
+      "title": "Gospodyni Szklarni",
+      "epoch": 1
+    },
+    {
+      "level": 12,
+      "reqPoints": 1260,
+      "title": "Opiekunka Oranżerii",
+      "epoch": 1
+    },
+    {
+      "level": 13,
+      "reqPoints": 1500,
+      "title": "Zaklinaczka Kwiatów",
+      "epoch": 1
+    },
+    {
+      "level": 14,
+      "reqPoints": 1770,
+      "title": "Znawczyni Mikroklimatu",
+      "epoch": 1
+    },
+    {
+      "level": 15,
+      "reqPoints": 2070,
+      "title": "Mistrzyni Rebusów",
+      "epoch": 1
+    },
+    {
+      "level": 16,
+      "reqPoints": 2400,
+      "title": "Kolekcjonerka Rzadkości",
+      "epoch": 1
+    },
+    {
+      "level": 17,
+      "reqPoints": 2760,
+      "title": "Botaniczna Dama",
+      "epoch": 1
+    },
+    {
+      "level": 18,
+      "reqPoints": 3150,
+      "title": "Strażniczka Gajów",
+      "epoch": 1
+    },
+    {
+      "level": 19,
+      "reqPoints": 3570,
+      "title": "Mędrczyni Ogrodów",
+      "epoch": 1
+    },
+    {
+      "level": 20,
+      "reqPoints": 4020,
+      "title": "Królowa Oranżerii",
+      "epoch": 1
+    },
+    {
+      "level": 21,
+      "reqPoints": 4500,
+      "title": "Czarodziejka Flory",
+      "epoch": 1
+    },
+    {
+      "level": 22,
+      "reqPoints": 5010,
+      "title": "Żywa Legenda Ogrodu",
+      "epoch": 1
+    },
+    {
+      "level": 23,
+      "reqPoints": 5550,
+      "title": "Wieczna Ogrodniczka",
+      "epoch": 1
+    },
+    {
+      "level": 24,
+      "reqPoints": 6120,
+      "title": "Mistrzyni Harmonii",
+      "epoch": 1
+    },
+    {
+      "level": 25,
+      "reqPoints": 6720,
+      "title": "Arcymistrzyni Botaniki",
+      "epoch": 1
+    },
+    {
+      "level": 26,
+      "reqPoints": 7350,
+      "title": "Właścicielka Kwitnącego Sadu",
+      "epoch": 2
+    },
+    {
+      "level": 27,
+      "reqPoints": 8010,
+      "title": "Opiekunka Starych Drzew",
+      "epoch": 2
+    },
+    {
+      "level": 28,
+      "reqPoints": 8700,
+      "title": "Złota Zbieraczka Owoców",
+      "epoch": 2
+    },
+    {
+      "level": 29,
+      "reqPoints": 9420,
+      "title": "Mistrzyni Wiosennego Cięcia",
+      "epoch": 2
+    },
+    {
+      "level": 30,
+      "reqPoints": 10170,
+      "title": "Gospodyni Sadów i Rabat",
+      "epoch": 2
+    },
+    {
+      "level": 31,
+      "reqPoints": 10950,
+      "title": "Znawczyni Starych Odmian",
+      "epoch": 2
+    },
+    {
+      "level": 32,
+      "reqPoints": 11760,
+      "title": "Królowa Letnich Plonów",
+      "epoch": 2
+    },
+    {
+      "level": 33,
+      "reqPoints": 12600,
+      "title": "Czuła Strażniczka Pszczół",
+      "epoch": 2
+    },
+    {
+      "level": 34,
+      "reqPoints": 13470,
+      "title": "Mistrzyni Miodowego Gaju",
+      "epoch": 2
+    },
+    {
+      "level": 35,
+      "reqPoints": 14370,
+      "title": "Dama Wiejskiej Posiadłości",
+      "epoch": 2
+    },
+    {
+      "level": 36,
+      "reqPoints": 15300,
+      "title": "Kolekcjonerka Zapachów",
+      "epoch": 2
+    },
+    {
+      "level": 37,
+      "reqPoints": 16260,
+      "title": "Znawczyni Ziół Leczniczych",
+      "epoch": 2
+    },
+    {
+      "level": 38,
+      "reqPoints": 17250,
+      "title": "Opiekunka Oczek Wodnych",
+      "epoch": 2
+    },
+    {
+      "level": 39,
+      "reqPoints": 18270,
+      "title": "Czarodziejka Lilii Wodnych",
+      "epoch": 2
+    },
+    {
+      "level": 40,
+      "reqPoints": 19320,
+      "title": "Królowa Słonecznego Ganku",
+      "epoch": 2
+    },
+    {
+      "level": 41,
+      "reqPoints": 20400,
+      "title": "Gospodyni Srebrzystych Ros",
+      "epoch": 2
+    },
+    {
+      "level": 42,
+      "reqPoints": 21510,
+      "title": "Mistrzyni Domowych Przetworów",
+      "epoch": 2
+    },
+    {
+      "level": 43,
+      "reqPoints": 22650,
+      "title": "Kustoszka Chłodnej Piwniczki",
+      "epoch": 2
+    },
+    {
+      "level": 44,
+      "reqPoints": 23820,
+      "title": "Koneserka Szlachetnych Miodów",
+      "epoch": 2
+    },
+    {
+      "level": 45,
+      "reqPoints": 25020,
+      "title": "Architektka Zielonych Ścieżek",
+      "epoch": 2
+    },
+    {
+      "level": 46,
+      "reqPoints": 26250,
+      "title": "Strażniczka Barw Natury",
+      "epoch": 2
+    },
+    {
+      "level": 47,
+      "reqPoints": 27510,
+      "title": "Mistrzyni Cichej Cierpliwości",
+      "epoch": 2
+    },
+    {
+      "level": 48,
+      "reqPoints": 28800,
+      "title": "Dama Wielkiego Kiermaszu",
+      "epoch": 2
+    },
+    {
+      "level": 49,
+      "reqPoints": 30120,
+      "title": "Królowa Różanego Ogrodu",
+      "epoch": 2
+    },
+    {
+      "level": 50,
+      "reqPoints": 31470,
+      "title": "Mistrzyni Pszczelarstwa i Sadu",
+      "epoch": 2
+    },
+    {
+      "level": 51,
+      "reqPoints": 32850,
+      "title": "Właścicielka Wielkich Włości",
+      "epoch": 3
+    },
+    {
+      "level": 52,
+      "reqPoints": 34260,
+      "title": "Opiekunka Stuletnich Dębów",
+      "epoch": 3
+    },
+    {
+      "level": 53,
+      "reqPoints": 35700,
+      "title": "Pani Dworkowego Parku",
+      "epoch": 3
+    },
+    {
+      "level": 54,
+      "reqPoints": 37170,
+      "title": "Znawczyni Tajemnic Ziemi",
+      "epoch": 3
+    },
+    {
+      "level": 55,
+      "reqPoints": 38670,
+      "title": "Mistrzyni Rzadkich Hybryd",
+      "epoch": 3
+    },
+    {
+      "level": 56,
+      "reqPoints": 40200,
+      "title": "Odkrywczyni Płomiennych Barw",
+      "epoch": 3
+    },
+    {
+      "level": 57,
+      "reqPoints": 41760,
+      "title": "Czarodziejka Nocnych Kwiatów",
+      "epoch": 3
+    },
+    {
+      "level": 58,
+      "reqPoints": 43350,
+      "title": "Królowa Bursztynowych Kropli",
+      "epoch": 3
+    },
+    {
+      "level": 59,
+      "reqPoints": 44970,
+      "title": "Gospodyni Szlachetnych Drzew",
+      "epoch": 3
+    },
+    {
+      "level": 60,
+      "reqPoints": 46620,
+      "title": "Kustoszka Wielkiego Herbarium",
+      "epoch": 3
+    },
+    {
+      "level": 61,
+      "reqPoints": 48300,
+      "title": "Dama Wiosennych Przebudzeń",
+      "epoch": 3
+    },
+    {
+      "level": 62,
+      "reqPoints": 50010,
+      "title": "Mistrzyni Letnich Nektarów",
+      "epoch": 3
+    },
+    {
+      "level": 63,
+      "reqPoints": 51750,
+      "title": "Strażniczka Złotej Jesieni",
+      "epoch": 3
+    },
+    {
+      "level": 64,
+      "reqPoints": 53520,
+      "title": "Opiekunka Zimowej Szklarni",
+      "epoch": 3
+    },
+    {
+      "level": 65,
+      "reqPoints": 55320,
+      "title": "Pani na Czterech Porach Roku",
+      "epoch": 3
+    },
+    {
+      "level": 66,
+      "reqPoints": 57150,
+      "title": "Królowa Kwiatowych Festiwali",
+      "epoch": 3
+    },
+    {
+      "level": 67,
+      "reqPoints": 59010,
+      "title": "Znawczyni Tajników Zapylania",
+      "epoch": 3
+    },
+    {
+      "level": 68,
+      "reqPoints": 60900,
+      "title": "Czarodziejka Błękitnych Róż",
+      "epoch": 3
+    },
+    {
+      "level": 69,
+      "reqPoints": 62820,
+      "title": "Mistrzyni Czarnego Tulipana",
+      "epoch": 3
+    },
+    {
+      "level": 70,
+      "reqPoints": 64770,
+      "title": "Kustoszka Pałacowej Oranżerii",
+      "epoch": 3
+    },
+    {
+      "level": 71,
+      "reqPoints": 66750,
+      "title": "Dama Wiktoriańskiego Rosarium",
+      "epoch": 3
+    },
+    {
+      "level": 72,
+      "reqPoints": 68760,
+      "title": "Strażniczka Leśnych Gajów",
+      "epoch": 3
+    },
+    {
+      "level": 73,
+      "reqPoints": 70800,
+      "title": "Pani Botanicznego Spokoju",
+      "epoch": 3
+    },
+    {
+      "level": 74,
+      "reqPoints": 72870,
+      "title": "Królowa Porannych Mgieł",
+      "epoch": 3
+    },
+    {
+      "level": 75,
+      "reqPoints": 74970,
+      "title": "Arcymistrzyni Wielkiej Posiadłości",
+      "epoch": 3
+    },
+    {
+      "level": 76,
+      "reqPoints": 77100,
+      "title": "Strażniczka Żywego Dziedzictwa",
+      "epoch": 4
+    },
+    {
+      "level": 77,
+      "reqPoints": 79260,
+      "title": "Pani Wiecznych Bylin",
+      "epoch": 4
+    },
+    {
+      "level": 78,
+      "reqPoints": 81450,
+      "title": "Kustoszka Starych Kronik",
+      "epoch": 4
+    },
+    {
+      "level": 79,
+      "reqPoints": 83670,
+      "title": "Mistrzyni Złotego Jabłka",
+      "epoch": 4
+    },
+    {
+      "level": 80,
+      "reqPoints": 85920,
+      "title": "Czarodziejka Drzewa Życia",
+      "epoch": 4
+    },
+    {
+      "level": 81,
+      "reqPoints": 88200,
+      "title": "Królowa Feniksowych Płatków",
+      "epoch": 4
+    },
+    {
+      "level": 82,
+      "reqPoints": 90510,
+      "title": "Dama Kryształowego Lotosu",
+      "epoch": 4
+    },
+    {
+      "level": 83,
+      "reqPoints": 92850,
+      "title": "Strażniczka Szmaragdowych Paproci",
+      "epoch": 4
+    },
+    {
+      "level": 84,
+      "reqPoints": 95220,
+      "title": "Pani Gwiezdnego Jaśminu",
+      "epoch": 4
+    },
+    {
+      "level": 85,
+      "reqPoints": 97620,
+      "title": "Mistrzyni Błękitnej Magnolii",
+      "epoch": 4
+    },
+    {
+      "level": 86,
+      "reqPoints": 100050,
+      "title": "Kustoszka Panteonu Flory",
+      "epoch": 4
+    },
+    {
+      "level": 87,
+      "reqPoints": 102510,
+      "title": "Opiekunka Rajskich Nasion",
+      "epoch": 4
+    },
+    {
+      "level": 88,
+      "reqPoints": 105000,
+      "title": "Dama Wiecznej Wiosny",
+      "epoch": 4
+    },
+    {
+      "level": 89,
+      "reqPoints": 107520,
+      "title": "Czarodziejka Złotego Słońca",
+      "epoch": 4
+    },
+    {
+      "level": 90,
+      "reqPoints": 110070,
+      "title": "Pani Harmonii z Naturą",
+      "epoch": 4
+    },
+    {
+      "level": 91,
+      "reqPoints": 112650,
+      "title": "Mistrzyni Mistrzów Ogrodnictwa",
+      "epoch": 4
+    },
+    {
+      "level": 92,
+      "reqPoints": 115260,
+      "title": "Strażniczka Zielonego Płomienia",
+      "epoch": 4
+    },
+    {
+      "level": 93,
+      "reqPoints": 117900,
+      "title": "Dama Stuletniego Dziedzictwa",
+      "epoch": 4
+    },
+    {
+      "level": 94,
+      "reqPoints": 120570,
+      "title": "Królowa Wszystkich Rabat",
+      "epoch": 4
+    },
+    {
+      "level": 95,
+      "reqPoints": 123270,
+      "title": "Pani Wiecznego Rozkwitu",
+      "epoch": 4
+    },
+    {
+      "level": 96,
+      "reqPoints": 126000,
+      "title": "Czarodziejka Czasu i Ziemi",
+      "epoch": 4
+    },
+    {
+      "level": 97,
+      "reqPoints": 128760,
+      "title": "Strażniczka Niebiańskich Ogrodów",
+      "epoch": 4
+    },
+    {
+      "level": 98,
+      "reqPoints": 131550,
+      "title": "Wielka Dama Zielonego Świata",
+      "epoch": 4
+    },
+    {
+      "level": 99,
+      "reqPoints": 134370,
+      "title": "Matka Żywej Przyrody",
+      "epoch": 4
+    },
+    {
+      "level": 100,
+      "reqPoints": 137220,
+      "title": "Legenda Wiecznego Ogrodu",
+      "epoch": 4
+    }
+  ],
+  "epochs": {
+    "1": {
+      "id": 1,
+      "name": "Epoka I: Ogródek przy domu",
+      "levelRange": [
+        1,
+        25
+      ],
+      "desc": "Ogródek przychatkowy, pierwsze grządki i poznawanie tajemnic ziemi."
+    },
+    "2": {
+      "id": 2,
+      "name": "Epoka II: Kwitnący dworek",
+      "levelRange": [
+        26,
+        50
+      ],
+      "desc": "Własny sad owocowy, staw z liliami, ule pszczele i domowa spiżarnia."
+    },
+    "3": {
+      "id": 3,
+      "name": "Epoka III: Włości i oranżeria",
+      "levelRange": [
+        51,
+        75
+      ],
+      "desc": "Wiktoriańska oranżeria, rosarium, aleje lipowe i prestiżowe kiermasze."
+    },
+    "4": {
+      "id": 4,
+      "name": "Epoka IV: Wieczny ogród",
+      "levelRange": [
+        76,
+        100
+      ],
+      "desc": "Park botaniczny, rzadkie hybrydy endemiczne i królewskie gale dziedzictwa."
+    }
+  },
+  "seasons": {
+    "spring": {
+      "id": "spring",
+      "name": "Wiosna",
+      "desc": "Sezon Przebudzenia. Topniejący śnieg obficie nawadnia glebę, pierwsze kwiaty cebulowe witają słońce.",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "tempBonus": 0,
+      "rainChanceMul": 1.2,
+      "moistureLossMul": 0.8,
+      "event": {
+        "id": "spring_fair",
+        "name": "Wiosenny Kiermasz Sadzonek",
+        "bonusMul": 1.25,
+        "preferredGroups": [
+          "flower",
+          "veg"
+        ],
+        "desc": "Sąsiedzi tłumnie poszukują świeżych sadzonek i wiosennych bukietów (+25% do cen)."
+      },
+      "favoredPlants": [
+        "daisy",
+        "radish",
+        "pansy",
+        "tulip",
+        "daffodil",
+        "chives",
+        "lettuce",
+        "chamomile"
+      ]
+    },
+    "summer": {
+      "id": "summer",
+      "name": "Lato",
+      "desc": "Sezon Pełnego Rozkwitu. Długie, ciepłe dni sprzyjają obfitym plonom, lecz wymagają czujnego podlewania.",
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "tempBonus": 6,
+      "rainChanceMul": 0.7,
+      "moistureLossMul": 1.3,
+      "event": {
+        "id": "rose_festival",
+        "name": "Festiwal Róż i Miodu",
+        "bonusMul": 1.3,
+        "preferredGroups": [
+          "flower",
+          "fruit"
+        ],
+        "desc": "Wielkie święto zapachów. Koneserzy płacą +30% za róże, lawendę, truskawki i miód."
+      },
+      "favoredPlants": [
+        "sunflower",
+        "cucumber",
+        "strawberry",
+        "tomato",
+        "lavender",
+        "rose",
+        "hydrangea",
+        "basil",
+        "raspberry",
+        "zinnia",
+        "carnation"
+      ]
+    },
+    "autumn": {
+      "id": "autumn",
+      "name": "Jesień",
+      "desc": "Sezon Zbiorów i Domowej Spiżarni. Złote liście, poranne mgły i czas gotowania powideł na zimę.",
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "tempBonus": -2,
+      "rainChanceMul": 1.1,
+      "moistureLossMul": 0.7,
+      "event": {
+        "id": "harvest_feast",
+        "name": "Jesienne Święto Plonów",
+        "bonusMul": 1.35,
+        "preferredGroups": [
+          "veg",
+          "fruit"
+        ],
+        "desc": "Czas dożynek i napełniania spiżarni. Warzywa korzeniowe, dynie i przetwory osiągają najwyższe ceny (+35%)."
+      },
+      "favoredPlants": [
+        "carrot",
+        "pumpkin",
+        "blueberry",
+        "peony",
+        "dill",
+        "dahlia",
+        "bellflower",
+        "redcurrant",
+        "gooseberry",
+        "sage"
+      ]
+    },
+    "winter": {
+      "id": "winter",
+      "name": "Zima",
+      "desc": "Sezon Spoczynku i Oranżerii. Ogród pod śnieżną pierzynką odpoczywa, a serce posiadłości bije w ciepłej szklarni.",
+      "months": [
+        11,
+        0,
+        1
+      ],
+      "tempBonus": -10,
+      "rainChanceMul": 0.5,
+      "moistureLossMul": 0.4,
+      "event": {
+        "id": "winter_gala",
+        "name": "Zimowa Gala Oranżerii",
+        "bonusMul": 1.4,
+        "preferredGroups": [
+          "flower"
+        ],
+        "desc": "Eleganckie spotkania przy kominku. Egzotyczne kwiaty ze szklarni i suszone zioła są na wagę złota (+40%)."
+      },
+      "favoredPlants": [
+        "orchid",
+        "night_cactus",
+        "hibiscus",
+        "coffee",
+        "carnivorous_plant",
+        "avocado",
+        "ginger",
+        "lucky_bamboo",
+        "eucalyptus",
+        "aloe",
+        "scarlet_amaryllis"
+      ]
+    }
+  },
+  "land": [
+    {
+      "level": 1,
+      "name": "Przytulna działka",
+      "price": 0,
+      "reqWisdom": 1,
+      "plots": 24,
+      "orchard": 12,
+      "parcel": {
+        "x0": -17,
+        "x1": 17,
+        "z0": -14.5,
+        "z1": 14.5,
+        "corner": 4.5
+      },
+      "desc": "Działka z domkiem, rabatkami, zagrodami i miejscem na sad wzdłuż płotu."
+    },
+    {
+      "level": 2,
+      "name": "Łąka sąsiadki",
+      "price": 900,
+      "materials": {
+        "plank": 3,
+        "stone": 2,
+        "rope": 1
+      },
+      "reqWisdom": 8,
+      "plots": 8,
+      "orchard": 2,
+      "parcel": {
+        "x0": 11,
+        "x1": 24.5,
+        "z0": -9.5,
+        "z1": 8.5,
+        "corner": 3
+      },
+      "desc": "Pani Halina odstępuje pas łąki za prawym płotem. Osiem nowych rabatek w pełnym słońcu i miejsce na dwa drzewa."
+    },
+    {
+      "level": 3,
+      "name": "Pole przy strumieniu",
+      "price": 2600,
+      "materials": {
+        "plank": 5,
+        "stone": 4,
+        "rope": 2
+      },
+      "reqWisdom": 13,
+      "plots": 8,
+      "orchard": 2,
+      "parcel": {
+        "x0": -4,
+        "x1": 24.5,
+        "z0": 5,
+        "z1": 21,
+        "corner": 3
+      },
+      "desc": "Kawałek pola przed zagrodami, tuż przy dróżce. Osiem rabatek i dwa drzewa nad strumieniem."
+    },
+    {
+      "level": 4,
+      "name": "Zagajnik za domem",
+      "price": 5500,
+      "materials": {
+        "plank": 8,
+        "stone": 6,
+        "rope": 3
+      },
+      "reqWisdom": 19,
+      "plots": 0,
+      "orchard": 6,
+      "parcel": {
+        "x0": -17,
+        "x1": 12.5,
+        "z0": -21,
+        "z1": -11,
+        "corner": 3
+      },
+      "desc": "Brzozowy zagajnik za domem i szklarnią przechodzi na Ciebie. Sześć miejsc na stare odmiany drzew; las cofa się o krok."
+    }
+  ],
+  "house": {
+    "1": {
+      "level": 1,
+      "name": "Przytulna Chatka Ogrodowa",
+      "price": 0,
+      "reqWisdom": 1,
+      "stallSlots": 2,
+      "prestigeMul": 1,
+      "desc": "Niewielka drewniana chatka z małym gankiem i miejscem na pierwsze donice."
+    },
+    "2": {
+      "level": 2,
+      "name": "Bielony Dworek z Gankiem",
+      "price": 400,
+      "reqWisdom": 5,
+      "stallSlots": 4,
+      "prestigeMul": 1.3,
+      "desc": "Jasne ściany, solidny zadaszony ganek i więcej miejsca na stoiska wystawowe."
+    },
+    "3": {
+      "level": 3,
+      "name": "Dworkowa Posiadłość",
+      "price": 1500,
+      "reqWisdom": 12,
+      "stallSlots": 6,
+      "prestigeMul": 1.7,
+      "desc": "Elegancka posiadłość z przestronną werandą przyciągająca znanych ogrodników."
+    },
+    "4": {
+      "level": 4,
+      "name": "Rezydencja Ogrodowa",
+      "price": 4000,
+      "reqWisdom": 20,
+      "stallSlots": 10,
+      "prestigeMul": 2.2,
+      "desc": "Majestatyczna rezydencja z kolumnadą i tarasem wystawowym, duma całej krainy."
+    }
+  },
+  "greenhouse": {
+    "x": 3.35,
+    "z": -11.3,
+    "zMin": -14.2,
+    "zMax": -8.4,
+    "h": 3.2,
+    "levels": [
+      {
+        "level": 1,
+        "beds": 4,
+        "x0": 0.6,
+        "x1": 6.1
+      },
+      {
+        "level": 2,
+        "beds": 6,
+        "x0": 0.6,
+        "x1": 8.8
+      },
+      {
+        "level": 3,
+        "beds": 8,
+        "x0": -2.1,
+        "x1": 8.8
+      }
+    ]
+  },
+  "greenhouseLevels": [
+    {
+      "level": 1,
+      "name": "Tunel foliowy",
+      "price": 420,
+      "reqWisdom": 5,
+      "beds": 4,
+      "desc": "Skromny tunel z folii na drewnianych pałąkach. Cztery grządki pod dachem — pierwsze storczyki i cytryna."
+    },
+    {
+      "level": 2,
+      "name": "Drewniana szklarnia",
+      "price": 950,
+      "reqWisdom": 9,
+      "beds": 6,
+      "desc": "Przeszklone ściany i piecyk na noc. Sześć grządek i stałe ciepło, nawet gdy za oknem szaruga."
+    },
+    {
+      "level": 3,
+      "name": "Oranżeria wiktoriańska",
+      "price": 2400,
+      "reqWisdom": 15,
+      "beds": 8,
+      "desc": "Kute żelazo, zielone profile, mgiełka i osiem grządek. Wanilia, strelicja i Królowa Nocy czują się jak w domu."
+    }
+  ],
+  "minigames": {
+    "dew_catcher": {
+      "id": "dew_catcher",
+      "name": "Łapanie Porannej Rosy",
+      "desc": "Przesuwaj miseczkę i łap czyste kropelki rosy zsuwające się z liści.",
+      "sound": "splash",
+      "icon": "droplet"
+    },
+    "pruning_master": {
+      "id": "pruning_master",
+      "name": "Precyzyjny Sekator",
+      "desc": "Dotknij suchych pędów w odpowiednim momencie — poczuj satysfakcjonujące chrupnięcie.",
+      "sound": "snip",
+      "icon": "shears"
+    },
+    "pollination_flight": {
+      "id": "pollination_flight",
+      "name": "Pszczeli Lot i Zapylanie",
+      "desc": "Prowadź pszczółkę między kwiatami i zbieraj nektar.",
+      "sound": "buzz",
+      "icon": "bee"
+    },
+    "pantry_sorting": {
+      "id": "pantry_sorting",
+      "name": "Spiżarnia Ogrodowa",
+      "desc": "Układaj słoiki z konfiturami i woreczki z ziołami na drewnianych półkach.",
+      "sound": "wood_clack",
+      "icon": "jar"
+    },
+    "snail_patrol": {
+      "id": "snail_patrol",
+      "name": "Przegoń Ślimaki",
+      "desc": "Zbierz ślimaki z liści sałaty i przenieś je na trawę — kury będą zachwycone!",
+      "sound": "pop",
+      "icon": "snail"
+    },
+    "fortune_wheel": {
+      "id": "fortune_wheel",
+      "name": "Koło Szczęścia Ogrodniczki",
+      "desc": "Zakręć kołem i wylosuj monety, Krople Rosy albo pomyślny los.",
+      "sound": "wheel_tick",
+      "icon": "sparkle"
+    }
+  },
+  "adsConfig": {
+    "dailyCap": 12,
+    "globalCooldownSec": 90,
+    "graceFirstSessionMin": 10,
+    "graceInstallDays": 0,
+    "placements": {
+      "trip_rush": {
+        "cap": 2,
+        "minRemainingSec": 600
+      },
+      "trip_double": {
+        "cap": 2
+      },
+      "plant_rush": {
+        "cap": 6,
+        "cooldownSec": 180,
+        "minRemainingSec": 600,
+        "maxSkipSec": 14400
+      },
+      "harvest_double": {
+        "cap": 3,
+        "cooldownSec": 0,
+        "minYield": "avg"
+      },
+      "weather_shift": {
+        "cap": 2,
+        "cooldownSec": 1800,
+        "durationMin": 90
+      },
+      "shop_daily": {
+        "cap": 3
+      },
+      "daily_bonus": {
+        "cap": 1
+      },
+      "market_refresh": {
+        "cap": 2,
+        "cooldownSec": 1200
+      },
+      "rescue": {
+        "cap": 2,
+        "cooldownSec": 0
+      },
+      "free_seed": {
+        "cap": 1
+      }
+    },
+    "interstitial": {
+      "enabled": false,
+      "minSessionIndex": 2,
+      "minGapSec": 240,
+      "maxPerDay": 4,
+      "skipIfRewardedWithinSec": 180
+    },
+    "adFree": {
+      "suppressInterstitials": true,
+      "keepRewardedOptional": true
+    },
+    "dailyBudget": 12,
+    "cooldownMs": 90000,
+    "graceMs": 600000,
+    "speedupLeaveMs": 0,
+    "weatherOverlayMs": 5400000
+  },
+  "constants": {
+    "STEP_MS": 5000,
+    "MAX_CATCHUP_HOURS": 72,
+    "WATER_DOSE": 30,
+    "RAIN_GAIN_PER_MM": 18,
+    "DRAIN_ABOVE": 85,
+    "DRAIN_RATE": 4,
+    "STRESS_MARGIN": 10,
+    "PLOT_START": 6,
+    "PLOT_MAX": 24,
+    "PLOT_STEP": 2
+  },
+  "sourceHashes": {
+    "content.js": "5d2a72b7a56eb83e270a50fb1d25295545739d38007b902168d5967a9664a8bf",
+    "progression.js": "699c4da94b9caa09b51a1dfef5608db1bec45c3773fa643b65f45b033ea898d7",
+    "seasons.js": "fd5502caeecb532eea0b6b21bf5521727cd4d0c68a5295fb100edf82bee08d23",
+    "land.js": "21eb712e82cc30b974649e214aa2c90abef740ef0fff8a4e8e3615a48e1052c0",
+    "house.js": "37857281e0f8f13b37177829b1acd43f7786d68bc8ccfc5b1bebaa032cb6e563",
+    "greenhouse.js": "f1f2cbaa089988fcb8032bf5275ef90ea030613aaaa594101ef31f753032d070",
+    "minigames.js": "16c00bb36d00a52a65f6052e8d619bb54235816e444edc9774253ffb3ea9b14b",
+    "ads.js": "23c77180ccbbf72b66244b3ffa027ddbb74ea18af7e1a91f6abf2d682679ba09"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "Reference character layer rig and watering",
+  "unity2DAnimation": "16.0.1",
+  "sourceParts": 10,
+  "restPartitionMismatches": 0,
+  "spriteSkinsValid": 10,
+  "completedWaterLoops": 1,
+  "emittedDrops": 10,
+  "moistureStart": 20,
+  "moistureEnd": 49.9543228,
+  "toolBoundsHeight": 0.3174446,
+  "fixture": "separate layered-profile.json, normal save not exercised",
+  "recordingFrames": 96,
+  "nominalCaptureFps": 12,
+  "video": "Editor Game View, not physical device performance",
+  "remaining": "Hidden joint artwork, wardrobe variants, full station occupancy, other work loops, reference NPCs, all remaining goal systems and final acceptance",
+  "broadUiSuiteRun": false
+}

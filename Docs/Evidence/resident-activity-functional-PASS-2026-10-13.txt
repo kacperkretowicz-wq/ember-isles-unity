@@ -1,0 +1,44 @@
+current garden, installed resident and display exist
+evidence targets the actual source sprite scene
+native Animator and scaled time advance during evidence
+player profile refused; isolated Editor fixture is already selected before Play Mode
+fixture begins with no gameplay coroutine or reward flight
+real two-rose bouquet consumes only its added fixture stems and no coins
+real gameplay transfer renders one owned bouquet with two original source stems
+original two source leg joints exist
+actual displayed bouquet autonomously enters native ArrangeBouquet
+activity reaches live progress 0,24
+only segmented arm is visible during work [original=False,upper=True,forearm=True]
+live progress 0,24: fingertip-to-visible-stem distance=0,003
+activity reaches live progress 0,46
+only segmented arm is visible during work [original=False,upper=True,forearm=True]
+live progress 0,46: fingertip-to-visible-stem distance=0,005
+working hand physically meets the rendered first-slot bouquet within 0,24 units
+activity reaches live progress 0,75
+only segmented arm is visible during work [original=False,upper=True,forearm=True]
+live progress 0,75: fingertip-to-visible-stem distance=0,459
+activity finishes once and returns to native Idle
+original arm restored and both activity segments hidden [original=True,upper=False,forearm=False]
+full autonomous presentation leaves complete fixture save JSON and disk bytes unchanged
+a visible bouquet accepts a fresh presentation request
+second activity reaches real hand-working pose before greeting
+existing Greet interrupts working activity
+original arm restored and both activity segments hidden [original=True,upper=False,forearm=False]
+greeting interruption is not counted as a completed bouquet activity
+greeting interrupt leaves stock, coins, ownership, claims and complete save bytes unchanged
+displayed bouquet accepts cancellation-case presentation request
+cancellation begins during a real native work pose
+actual CancelExhibition returns bouquet ownership and clears world display
+removing the last actual bouquet cleanly cancels activity and returns Idle
+original arm restored and both activity segments hidden [original=True,upper=False,forearm=False]
+empty table refuses work and cancellation is counted as interruption
+empty-table presentation changes no stock, coins or saved gameplay outcome
+resident root and both leg joints stay anchored on every observed frame
+normal player profile bytes/existence remain untouched
+live sequence produced no runtime errors
+original isolated fixture state restored exactly
+frames=150
+rootViolations=0
+legViolations=0
+runtimeErrors=0
+Native Unity Play Mode evidence; shoulder seams and illustration quality require visual review.

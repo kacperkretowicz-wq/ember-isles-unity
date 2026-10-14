@@ -1,0 +1,8 @@
+HappyDrop: ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif; review rect (x:166.00, y:1345.00, width:64.00, height:76.00); exterior green flood only, retained colors unchanged
+Heart: ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif; review rect (x:344.00, y:1257.00, width:58.00, height:51.00); exterior green flood only, retained colors unchanged
+BasketBubble: ArtDirection/References/Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif; review rect (x:679.00, y:353.00, width:104.00, height:126.00); exterior green flood only, retained colors unchanged
+BoneBubble: ArtDirection/References/Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif; review rect (x:187.00, y:1440.00, width:98.00, height:115.00); exterior green flood only, retained colors unchanged
+HappyDrop: ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif; review rect (x:166.00, y:1345.00, width:64.00, height:76.00); exterior green flood only, retained colors unchanged
+Heart: ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif; review rect (x:344.00, y:1257.00, width:58.00, height:51.00); exterior green flood only, retained colors unchanged
+BasketBubble: ArtDirection/References/Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif; review rect (x:679.00, y:353.00, width:104.00, height:126.00); exterior green flood only, retained colors unchanged
+BoneBubble: ArtDirection/References/Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif; review rect (x:191.00, y:1461.00, width:92.00, height:95.00); exterior green flood only, retained colors unchanged

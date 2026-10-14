@@ -1,0 +1,50 @@
+[
+  {
+    "path": "Assets/Audio/Garden/harvest.mp3",
+    "channels": 1,
+    "frequency": 44100,
+    "length": 0.7053061,
+    "samples": 31104,
+    "pcmBytes": 124416,
+    "loadType": "DecompressOnLoad",
+    "compression": "PCM",
+    "preload": true,
+    "background": false
+  },
+  {
+    "path": "Assets/Audio/Garden/plant.mp3",
+    "channels": 1,
+    "frequency": 44100,
+    "length": 0.4702041,
+    "samples": 20736,
+    "pcmBytes": 82944,
+    "loadType": "DecompressOnLoad",
+    "compression": "PCM",
+    "preload": true,
+    "background": false
+  },
+  {
+    "path": "Assets/Audio/Garden/unlock.mp3",
+    "channels": 1,
+    "frequency": 44100,
+    "length": 0.5485714,
+    "samples": 24192,
+    "pcmBytes": 96768,
+    "loadType": "DecompressOnLoad",
+    "compression": "PCM",
+    "preload": true,
+    "background": false
+  },
+  {
+    "path": "Assets/Audio/Garden/water.mp3",
+    "channels": 1,
+    "frequency": 44100,
+    "length": 0.208979592,
+    "samples": 9216,
+    "pcmBytes": 36864,
+    "loadType": "DecompressOnLoad",
+    "compression": "PCM",
+    "preload": true,
+    "background": false
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": 23,
+  "evidence": [
+    "PASS An old profile gains an additive saved clock at the supplied current time.",
+    "PASS Migration preserves plants, coins, stock and seeds without invented past growth.",
+    "PASS Repeated clock normalization does not erase pending elapsed time.",
+    "PASS A partial 4999 ms remains unconsumed in the saved clock.",
+    "PASS The next millisecond settles exactly one complete 5000 ms cultivation step.",
+    "PASS One hour online and one hour offline give identical saved float states over immutable weather history.",
+    "PASS A later weather observation cannot rewrite the already observed and settled past.",
+    "PASS An unobserved offline gap uses the original mild fallback instead of the present rain toggle.",
+    "PASS A weather boundary at the midpoint selects the new half-open interval exactly as the source.",
+    "PASS A 96 hour absence settles at most 72 hours and records the skipped 24 hours.",
+    "PASS Offline maturity never invents automatic harvesting, products, coin income or chapter rewards.",
+    "PASS Vacation catches up the clock while preserving moisture and growth.",
+    "PASS Returning from vacation settles only new time and never replays the skipped hour.",
+    "PASS A clock rollback of exactly seven days waits with no negative growth or replay.",
+    "PASS A rollback over seven days repairs the anchor and well deadline without retaining erroneous future weather.",
+    "PASS Maturity is reported once, mature plants remain mature and empty beds are not cultivated.",
+    "PASS Clock, crop floats and weather history survive a real isolated file write and reload.",
+    "PASS An invalid clock recovers the valid atomic backup without losing crops.",
+    "PASS Overlapping weather history rejects the primary and recovers the ordered immutable backup.",
+    "PASS No Editor QA override leaves the normal profile path unchanged.",
+    "PASS An Editor SessionState override selects the separate absolute fixture path.",
+    "PASS Editor QA refuses an override pointing at the normal player profile itself.",
+    "PASS Explicit static cleanup removes the Editor profile override."
+  ],
+  "errors": []
+}

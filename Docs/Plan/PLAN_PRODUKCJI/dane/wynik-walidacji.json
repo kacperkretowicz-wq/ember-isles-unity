@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-14T13:48:42+02:00",
+  "checks": [
+    {
+      "check": "Wszystkie wymagane dokumenty",
+      "pass": true,
+      "detail": "8 dokumentów tematycznych, STATE, indeks i instrukcje folderu"
+    },
+    {
+      "check": "Rozdziały 1–30 bez luk",
+      "pass": true,
+      "detail": "30"
+    },
+    {
+      "check": "Spis treści zgodny z rozdziałami",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Zakończenie dokumentu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Brak niewypełnionych pól generacji",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "26 wymaganych propozycji w odpowiednich rozdziałach",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "28 decyzji, 10 otwartych rozstrzygnięć i Aktualizacja 14.10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "52 karty T00–T51 bez luk i duplikatów",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Każda karta ma autora, moc, pliki, kroki, odbiór i zależności",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Wszystkie zależności wskazują istniejące karty",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Zależności nie tworzą cykli",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "MVP nie jest blokowane kartami po premierze",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Pasieka wymaga playtestu T40",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Pełny eksport 66 gatunków",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Gatunki obecne w obu tabelach biblii",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "100 kolejnych poziomów z rosnącymi progami",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Wszystkie poziomy i tytuły obecne w biblii",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "4 parcele, 4 poziomy domu i 3 szklarni",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "6 minigier i 10 kanonicznych placementów",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Odczytane ID i pięć pól JS / Unity bez różnic",
+      "pass": true,
+      "detail": "Porównanie danych, nie test wykonania reguł C#"
+    },
+    {
+      "check": "Liczba wierszy siedmiu rejestrów CSV",
+      "pass": true,
+      "detail": "{\"rosliny.csv\": 66, \"madrosc-1-100.csv\": 100, \"unity-png.csv\": 524, \"kandydaci-do-importu.csv\": 1316, \"materialy-wejsciowe.csv\": 15, \"symulacja-uproszczona.csv\": 18, \"pokrycie-wymagan.csv\": 90}"
+    },
+    {
+      "check": "Bilans uproszczonej symulacji",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Równe zasoby dla kosmetyku przy tym samym czasie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Macierz wymagań wskazuje istniejące dokumenty i karty",
+      "pass": true,
+      "detail": "90 przypisań; pokrycie semantyczne oceniono przy redakcji, nie automatycznie z samego CSV"
+    },
+    {
+      "check": "Pełny budżet 1000 = 3 zużyte + 997 pozostałe",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Usunięta produkcja wycofanej postaci",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Cały Inbox i pominięte rodziny opisane",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "T45 przeniesione do F2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Wersja 1.0, produkty, role i Canvas mają instrukcje",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "15 oryginalnych wejść zachowało SHA256",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "8 kontrolowanych plików Unity zachowało SHA256",
+      "pass": true,
+      "detail": "Scena, instrukcje, NativeGarden, SaveRepository, manifest i ustawienia; nie jest to pełny audyt wszystkich plików Unity"
+    },
+    {
+      "check": "Źródła wyeksportowanych danych zachowały SHA256",
+      "pass": true,
+      "detail": "8 modułów JS"
+    },
+    {
+      "check": "Wszystkie 10 obrazów ma wpis w instrukcji assetów",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Wewnętrzne odnośniki prowadzą do plików",
+      "pass": true,
+      "detail": "32 odnośników; "
+    },
+    {
+      "check": "Liczba kolumn tabel Markdown jest spójna",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Pliki UTF-8 bez utraconych znaków U+FFFD/NUL",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "scope": "dokumentacja; bez testów runtime gry"
+}

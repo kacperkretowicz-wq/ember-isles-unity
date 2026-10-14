@@ -1,0 +1,60 @@
+{
+  "createdUtc": "2026-10-14T07:39:57.8766145Z",
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "referenceFiles": [
+    "ArtDirection/References\\Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif",
+    "ArtDirection/References\\Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",
+    "ArtDirection/References\\Gemini_Generated_Image_v82arqv82arqv82a.jfif",
+    "ArtDirection/References\\Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif",
+    "ArtDirection/References\\ui_kawaii_dialogue_1791276325973.jpg"
+  ],
+  "spriteAssetFiles": 970,
+  "currentReferencedSprites": 51,
+  "actors": [
+    {
+      "name": "Pani Halina · oryginalna wycinanka A5",
+      "height": 1.45,
+      "hasVisuals": true,
+      "hasShadow": true,
+      "artVerdict": "Legacy A5/rabbit art needs reference-based Chibi replacement; rig presence does not prove final illustration match."
+    },
+    {
+      "name": "Królik · oryginalny sprite",
+      "height": 0.45,
+      "hasVisuals": true,
+      "hasShadow": true,
+      "artVerdict": "Legacy A5/rabbit art needs reference-based Chibi replacement; rig presence does not prove final illustration match."
+    },
+    {
+      "name": "Pan Zdzisław",
+      "height": 1.45000029,
+      "hasVisuals": true,
+      "hasShadow": true,
+      "artVerdict": "Legacy A5/rabbit art needs reference-based Chibi replacement; rig presence does not prove final illustration match."
+    },
+    {
+      "name": "Basia",
+      "height": 1.45000029,
+      "hasVisuals": true,
+      "hasShadow": true,
+      "artVerdict": "Legacy A5/rabbit art needs reference-based Chibi replacement; rig presence does not prove final illustration match."
+    }
+  ],
+  "requiredRemaining": [
+    "Player Chibi body + separate hair/outfit/hat/arms/legs",
+    "Halina Chibi rig with reference hat/glasses",
+    "Pan Jan Chibi rig",
+    "Layered workstations",
+    "Smiling crop growth stages",
+    "Dog/bird/squirrel/fish",
+    "Five-icon HUD + four capsules",
+    "Wardrobe",
+    "Recipes",
+    "Workshop",
+    "Pond/Fishing",
+    "Forest/Map",
+    "Neighbors/Chronicle/Daily",
+    "Collections/Album"
+  ],
+  "scope": "Full AGENTS.md and UNITY_RULES.md objective remains active; report does not mark missing domains complete."
+}

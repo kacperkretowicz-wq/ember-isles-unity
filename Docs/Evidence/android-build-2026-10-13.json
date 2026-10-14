@@ -1,0 +1,25 @@
+{
+  "result": "Succeeded",
+  "platform": "Android",
+  "buildId": "build_9e1680ba7381",
+  "buildTimeMs": 84933,
+  "totalErrors": 0,
+  "totalWarnings": 2,
+  "apkBytes": 38746773,
+  "apkSha256": "16ECB6DCCB25E086FAE21D25677F070A42AD0F7AD4E317B86A78F7938D06A284",
+  "signatureVerifiedV2": true,
+  "applicationId": "com.EmberIsles.MjOgrdekUnityPrototype",
+  "version": "0.1.0",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "architecture": "arm64-v8a",
+  "warnings": [
+    {
+      "message": "InAppPurchasing: No Google Play license key is set for this project, so Google Play transactions can't be verified. Enter it in your cloud project settings (<a href=\"https://cloud.unity.com/home/organizations/7972631262179/projects/56034907-f55e-4e5f-8e9a-aa427ef2da7b/settings\">https://cloud.unity.com/home/organizations/7972631262179/projects/56034907-f55e-4e5f-8e9a-aa427ef2da7b/settings</a>) or with \"Push License Key to Cloud\" in Project Settings > Services > In-App Purchasing > Google Play. To hide this warning, check \"Ignore Google license key warning in the editor logs\" in Project Settings > Services > In-App Purchasing > Google Play."
+    },
+    {
+      "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+    }
+  ],
+  "physicalDeviceTested": false
+}

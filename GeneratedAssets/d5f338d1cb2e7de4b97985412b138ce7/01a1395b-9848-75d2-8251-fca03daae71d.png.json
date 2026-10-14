@@ -1,0 +1,41 @@
+{
+    "asset": "d5f338d1cb2e7de4b97985412b138ce7",
+    "fileName": "01a1395b-9848-75d2-8251-fca03daae71d.png",
+    "prompt": "Extract and reproduce the ORIGINAL full-body girl from the supplied wardrobe reference as one isolated game sprite. Match this image's exact silhouette, chestnut wavy hair, tiny dark oval eyes, rosy cheeks, white short-sleeve T-shirt, muted blue-green short overalls with two brass buttons and a front pocket, brown boots, warm uniform dark-brown outlines and flat soft pastel shading. Keep the large head and small body proportions of the reference. Identical relaxed standing pose, front three-quarter view, both arms slightly apart, feet at the same baseline. Transparent background. No paper panel, floor shadow, other objects, text, frame or UI. Do not add jewelry or change the clothing, face, hair or color palette. Entire character visible with a narrow clean margin. Crisp clean cutout edges suitable for later separate clothing and skeletal layers.",
+    "negativePrompt": "",
+    "model": "gpt-image-1-5",
+    "modelName": "GPT Image 1.5",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": [
+            {
+                "doodleReferenceType": 7,
+                "doodle": [],
+                "label": "Image",
+                "strength": 0.25,
+                "invertStrength": false,
+                "assetReferenceGuid": "31a230ca9b764f14ba082234a16356f0",
+                "unlabeledIndex": -1
+            }
+        ]
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

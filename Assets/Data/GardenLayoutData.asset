@@ -1,0 +1,261 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ab3ed337aeb6488d636bca5d059f6, type: 3}
+  m_Name: GardenLayoutData
+  m_EditorClassIdentifier: Assembly-CSharp::GardenLayoutData
+  sourcePath: src/core/garden/content.js
+  sourceCommit: ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff
+  sourceSha256: 5d2a72b7a56eb83e270a50fb1d25295545739d38007b902168d5967a9664a8bf
+  plotStart: 6
+  plotMax: 24
+  plotStep: 2
+  slots:
+  - index: 0
+    c: 1
+    r: 0
+    grid: 1
+    x: -4.05
+    z: -3.2
+  - index: 1
+    c: 2
+    r: 0
+    grid: 1
+    x: -1.35
+    z: -3.2
+  - index: 2
+    c: 3
+    r: 0
+    grid: 1
+    x: 1.35
+    z: -3.2
+  - index: 3
+    c: 1
+    r: 1
+    grid: 1
+    x: -4.05
+    z: -0.5
+  - index: 4
+    c: 2
+    r: 1
+    grid: 1
+    x: -1.35
+    z: -0.5
+  - index: 5
+    c: 3
+    r: 1
+    grid: 1
+    x: 1.35
+    z: -0.5
+  - index: 6
+    c: 0
+    r: 0
+    grid: 1
+    x: -6.75
+    z: -3.2
+  - index: 7
+    c: 4
+    r: 0
+    grid: 1
+    x: 4.05
+    z: -3.2
+  - index: 8
+    c: 0
+    r: 1
+    grid: 1
+    x: -6.75
+    z: -0.5
+  - index: 9
+    c: 4
+    r: 1
+    grid: 1
+    x: 4.05
+    z: -0.5
+  - index: 10
+    c: 1
+    r: 2
+    grid: 1
+    x: -4.05
+    z: 2.2
+  - index: 11
+    c: 2
+    r: 2
+    grid: 1
+    x: -1.35
+    z: 2.2
+  - index: 12
+    c: 3
+    r: 2
+    grid: 1
+    x: 1.35
+    z: 2.2
+  - index: 13
+    c: 0
+    r: 2
+    grid: 1
+    x: -6.75
+    z: 2.2
+  - index: 14
+    c: 4
+    r: 2
+    grid: 1
+    x: 4.05
+    z: 2.2
+  - index: 15
+    c: 2
+    r: 3
+    grid: 1
+    x: -1.35
+    z: 4.9
+  - index: 16
+    c: 1
+    r: 3
+    grid: 1
+    x: -4.05
+    z: 4.9
+  - index: 17
+    c: 3
+    r: 3
+    grid: 1
+    x: 1.35
+    z: 4.9
+  - index: 18
+    c: 0
+    r: 3
+    grid: 1
+    x: -6.75
+    z: 4.9
+  - index: 19
+    c: 4
+    r: 3
+    grid: 1
+    x: 4.05
+    z: 4.9
+  - index: 20
+    c: 5
+    r: 0
+    grid: 1
+    x: 6.75
+    z: -3.2
+  - index: 21
+    c: 5
+    r: 1
+    grid: 1
+    x: 6.75
+    z: -0.5
+  - index: 22
+    c: 5
+    r: 2
+    grid: 1
+    x: 6.75
+    z: 2.2
+  - index: 23
+    c: 5
+    r: 3
+    grid: 1
+    x: 6.75
+    z: 4.9
+  - index: 24
+    c: -1
+    r: -1
+    grid: 0
+    x: 15.4
+    z: -3.2
+  - index: 25
+    c: -1
+    r: -1
+    grid: 0
+    x: 18.1
+    z: -3.2
+  - index: 26
+    c: -1
+    r: -1
+    grid: 0
+    x: 15.4
+    z: -0.5
+  - index: 27
+    c: -1
+    r: -1
+    grid: 0
+    x: 18.1
+    z: -0.5
+  - index: 28
+    c: -1
+    r: -1
+    grid: 0
+    x: 15.4
+    z: 2.2
+  - index: 29
+    c: -1
+    r: -1
+    grid: 0
+    x: 18.1
+    z: 2.2
+  - index: 30
+    c: -1
+    r: -1
+    grid: 0
+    x: 15.4
+    z: 4.9
+  - index: 31
+    c: -1
+    r: -1
+    grid: 0
+    x: 18.1
+    z: 4.9
+  - index: 32
+    c: -1
+    r: -1
+    grid: 0
+    x: 2
+    z: 13.6
+  - index: 33
+    c: -1
+    r: -1
+    grid: 0
+    x: 4.7
+    z: 13.6
+  - index: 34
+    c: -1
+    r: -1
+    grid: 0
+    x: 7.4
+    z: 13.6
+  - index: 35
+    c: -1
+    r: -1
+    grid: 0
+    x: 10.1
+    z: 13.6
+  - index: 36
+    c: -1
+    r: -1
+    grid: 0
+    x: 2
+    z: 16.3
+  - index: 37
+    c: -1
+    r: -1
+    grid: 0
+    x: 4.7
+    z: 16.3
+  - index: 38
+    c: -1
+    r: -1
+    grid: 0
+    x: 7.4
+    z: 16.3
+  - index: 39
+    c: -1
+    r: -1
+    grid: 0
+    x: 10.1
+    z: 16.3

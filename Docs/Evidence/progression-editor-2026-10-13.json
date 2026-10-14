@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": 22,
+  "wisdomVectors": 300,
+  "unlockVectors": 270,
+  "evidence": [
+    "PASS All 300 actual JS wisdom threshold-minus/at/plus vectors match level, title, thresholds and progress.",
+    "PASS All 270 actual JS unlock states match the exact supported-species order and harvest OR level semantics.",
+    "PASS Source tables retain 100 levels, 66 records and exactly 30 supported outdoor coin crops.",
+    "PASS All 52 retained catalog entries have refreshed source unlock metadata and four accepted phases.",
+    "PASS Basil opens after seven harvests OR wisdom level two, not both.",
+    "PASS Story-only Sun Rose stays excluded even at maximum harvests and level.",
+    "PASS Schema-four migration preserves both point ledgers and stock and never pays historical level rewards.",
+    "PASS Actual JsonUtility missing/empty legacy unlock array retains all six accepted initial discoveries: True",
+    "PASS Actual JsonUtility missing/empty legacy unlock array retains all six accepted initial discoveries: False",
+    "PASS A real 1-to-4 jump pays exactly 10+15+20 coins and one basil/zinnia seed each.",
+    "PASS Repeated progression checks cannot duplicate level coins or seed gifts.",
+    "PASS Actual JsonUtility roundtrip preserves level receipt and quality stock without duplicate payout.",
+    "PASS Progression never adds plot objects or rewrites cultivation state.",
+    "PASS Actual source addSeeds has no 999 cap; a level gift increments 999 to 1000 without truncation.",
+    "PASS Future source gifts remain owned without fabricating unsupported graphics or growable discoveries.",
+    "PASS Full integer coin ledger keeps rewards pending; an unchanged retry neither pays nor marks the level claimed.",
+    "PASS After ledger space returns, the pending award is delivered exactly once.",
+    "PASS A full integer seed stack preserves the whole pending award instead of losing or wrapping the gift.",
+    "PASS Only explicit successful harvest records create unique Chronicle species evidence; existing plain stock is not fabricated history.",
+    "PASS A real isolated repository save/reload preserves schema-five receipts, exact seeds and old lots.",
+    "PASS Malformed schema-five progression recovers a valid backup without weakening lot-sum validation.",
+    "PASS Future schema rejection never falls back and overwrites a newer profile."
+  ],
+  "errors": []
+}

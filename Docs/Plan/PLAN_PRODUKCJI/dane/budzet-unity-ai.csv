@@ -1,0 +1,15 @@
+﻿id;position;credits;phase
+A01;Już zużyta ikona;3;rozliczone
+A02;Brakujące części rzeczywistych NPC i rekwizyty;80;1.0
+A03;Pies i inne zwierzęta: tylko wykazane luki części;60;1.0/aktualizacje
+A04;Brakujące fazy roślin po importach;90;1.0/aktualizacje
+A05;"Sprite’y VFX i próbki pętli ambientowych; animacja natywna";70;1.0/aktualizacje
+A06;Naprawdę brakujące ikony pogody/nowych akcji;40;1.0
+A07;Sezonowe kosmetyczne części stylów domu/szklarni;120;po premierze
+A08;Brakujące części nowych miejsc: młyn/herbaciarnia/polana;140;po premierze
+A09;Potrzebne SFX bez odpowiednika w istniejącym audio;50;1.0
+A10;Ambient dnia/nocy oraz krótkie podkłady;80;1.0/aktualizacje
+A11;Kontrolowane poprawki i odrzucone próby powyższych pozycji;70;według potrzeby
+A12;Rezerwa niewydawana bez wykazanego braku;197;rezerwa
+A13;Natywne animacje NPC/UI/roślin, rig i krzywe;0;1.0
+A14;Import około 700 assetów, 762 maski, kod, testy i PL;0;1.0/aktualizacje

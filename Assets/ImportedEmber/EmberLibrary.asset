@@ -1,0 +1,1883 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f0bbb2cac8b0df4bab025740e7e2af0, type: 3}
+  m_Name: EmberLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::EmberSpriteLibrary
+  entries:
+  - id: bed-frame
+    source: public/assets/sprites/beds/bed-frame@2x.webp
+    sha256: 726052fee79f8cc1649a0d5a55015c38459384980d5bfdd20104078b56f85676
+    sprite: {fileID: 21300000, guid: 2635ad492e6d4544abb00b382675b9b9, type: 3}
+  - id: bed-soil-ok
+    source: public/assets/sprites/beds/bed-soil-ok@2x.webp
+    sha256: 1240c49f830722fbfae695f8e467cd4b52430a9ace85bb529629bad80cdf7de9
+    sprite: {fileID: 21300000, guid: dede80799152cd943b3e03f4aa8412b3, type: 3}
+  - id: bed-soil-dry
+    source: public/assets/sprites/beds/bed-soil-dry@2x.webp
+    sha256: 8deeaaa187ad426b699a5cef1f5a6cf198655e75d9f79c8aa33007ab28d02326
+    sprite: {fileID: 21300000, guid: 8a05058d8cb27bd4bb7342d8e15c4ff3, type: 3}
+  - id: bed-soil-wet
+    source: public/assets/sprites/beds/bed-soil-wet@2x.webp
+    sha256: e1698d9c07ac955efc7e42bee5b1128764f0ce3e997ab0bcd4b9c909d9e23299
+    sprite: {fileID: 21300000, guid: cd8dd9b331d0f594e8bdf1d2e63393df, type: 3}
+  - id: gold-tree
+    source: public/assets/sprites/golden-v1/gold-tree-summer@2x.webp
+    sha256: 191700ab4b9ce501979f5df9eda8b37000a13007b666276eb75997e483c62f0f
+    sprite: {fileID: 21300000, guid: 6f34f52beff02ea4b97484d1a2ce8558, type: 3}
+  - id: gold-bush
+    source: public/assets/sprites/golden-v1/gold-bush@2x.webp
+    sha256: 5386c504f765d55b30597b9299a72b4b52d62336b9b568a9938512f25374817c
+    sprite: {fileID: 21300000, guid: 30e608eb68ff4f7479024616b365dc20, type: 3}
+  - id: table
+    source: public/assets/sprites/a2-04/a2-04-table@2x.webp
+    sha256: 586bfa7db0893f2725c2ce15472b92b42f5a2744d52dc96c7dd669ed4fbcb6de
+    sprite: {fileID: 21300000, guid: 0fc869b58ecff2744b5d539e712ae25b, type: 3}
+  - id: chair
+    source: public/assets/sprites/a2-04/a2-04-chair@2x.webp
+    sha256: 690ef8ee25abb9d00fdc2780b9370e217620b2b6baf8b174ae908551611b771a
+    sprite: {fileID: 21300000, guid: a49f520f948a08b43a442b652be589b5, type: 3}
+  - id: fence
+    source: public/assets/sprites/a2-04/a2-04-fence@2x.webp
+    sha256: 98f95318bbdf7a65dbdc29118484a84ee70adc655fe9734836d05591c815f861
+    sprite: {fileID: 21300000, guid: 8844922fa65c73646bbe9ecbd522852b, type: 3}
+  - id: a5-halina-whole
+    source: public/assets/sprites/a5-halina/whole@2x.webp
+    sha256: 70e632c85fc785eed63343d159932d15d4e0f8584d599d0d52da994695c7a92e
+    sprite: {fileID: 21300000, guid: 46372d046e3f2d443bce7bdff841fbc3, type: 3}
+  - id: a5-halina-left-leg
+    source: public/assets/sprites/a5-halina/left-leg@2x.webp
+    sha256: a8e73ea0b452dc28f53558ba9e317238b83e766d4ea28750d48930d38f25314b
+    sprite: {fileID: 21300000, guid: 3b882ba7b090f4e4aa5d4899fbffb9fd, type: 3}
+  - id: a5-halina-right-leg
+    source: public/assets/sprites/a5-halina/right-leg@2x.webp
+    sha256: df54dca23d629b101a84354a12da0ae1f12373753515814a69ba549ffaf8564c
+    sprite: {fileID: 21300000, guid: dd3dfc8ba2ab4324fa0254b381ae2e1e, type: 3}
+  - id: a5-halina-torso
+    source: public/assets/sprites/a5-halina/torso@2x.webp
+    sha256: 00cd7b335210848e051a7b6825fe0eecf0cdceccb1e79599da837b21529394e0
+    sprite: {fileID: 21300000, guid: 35062cdd1a9cd294fbf04485315971dd, type: 3}
+  - id: a5-halina-left-arm
+    source: public/assets/sprites/a5-halina/left-arm@2x.webp
+    sha256: 3bae1fa67671cafa9ce57d751ea96f6a8a372b173264de1846255571123bd2a4
+    sprite: {fileID: 21300000, guid: ab1986e02159a6047b143b24948eb93d, type: 3}
+  - id: a5-halina-right-arm
+    source: public/assets/sprites/a5-halina/right-arm@2x.webp
+    sha256: 5258e3ce50c2e0aa3723f8646eab325bb24a9c6d7e5e2da6162b087d2b222ee4
+    sprite: {fileID: 21300000, guid: a8f88a02cb0db6b4885d5045b5f81ca1, type: 3}
+  - id: a5-halina-head
+    source: public/assets/sprites/a5-halina/head@2x.webp
+    sha256: 6503812510687e7e39457f07810099de31ac8865a46a77aa07cb65cd175c5c9f
+    sprite: {fileID: 21300000, guid: c90794342e3e28a4990d937dc9f4b09e, type: 3}
+  - id: a5-halina-eyelids
+    source: public/assets/sprites/a5-halina/eyelids@2x.webp
+    sha256: 01f6980a0bbd92ab7747eba6368098607ff1298cd83934f660e2b65a41644859
+    sprite: {fileID: 21300000, guid: 1736b261d3dd72348936f5f3b89cb13a, type: 3}
+  - id: house-walls
+    source: public/assets/sprites/house-l2-default/walls@2x.webp
+    sha256: f080b42978da8917728eba351c25b1e3fb164939051105137ae5d15830a30b78
+    sprite: {fileID: 21300000, guid: 62c9180d2b24d054f8b69c3ddadeb4f7, type: 3}
+  - id: house-trim
+    source: public/assets/sprites/house-l2-default/trim@2x.webp
+    sha256: 07f53e6f3a0b71bcbe5cf28ca726db6e13cd6d49434684f5cd69ce18dc30047e
+    sprite: {fileID: 21300000, guid: db5e5a90faa2d874ea5070dfdeb7f089, type: 3}
+  - id: house-door
+    source: public/assets/sprites/house-l2-default/door@2x.webp
+    sha256: f4b3a62550b65419898aea5473a30760847a23230964751bc4cb9666f4ce94e3
+    sprite: {fileID: 21300000, guid: 92b3f08fecf3065419b6fb83ebea5a67, type: 3}
+  - id: house-shutters
+    source: public/assets/sprites/house-l2-default/shutters@2x.webp
+    sha256: 6468b0d3d45acb1b1d1eeedde9979b2e622ee685616f989b08a27381389d7f80
+    sprite: {fileID: 21300000, guid: 940f55a46347e3743a59ff2e66ef52f6, type: 3}
+  - id: house-porch
+    source: public/assets/sprites/house-l2-default/porch@2x.webp
+    sha256: c7a6e11b73a23a0d92b7027acfd6c3b71c1da16c4d17f3d4a2a4ba6d7df1315a
+    sprite: {fileID: 21300000, guid: b997ab232158c2b4ab46c7a33b1c9f19, type: 3}
+  - id: house-roof
+    source: public/assets/sprites/house-l2-default/roof@2x.webp
+    sha256: 10c9bdd85476d6d7b8218031769bca6df7c5b7ade4ace3600bd9140a3d3d59ac
+    sprite: {fileID: 21300000, guid: 7e221980c31ce2348b727b589db5be63, type: 3}
+  - id: house-details
+    source: public/assets/sprites/house-l2-default/details@2x.webp
+    sha256: 7771cb4e5a681274bd7e19432f301480f3f80d02b54ce7186be5f6a3fce7218f
+    sprite: {fileID: 21300000, guid: c5bf467c213afb04992723b9dc1243dc, type: 3}
+  - id: grass-a
+    source: public/assets/sprites/ground/grass-a.webp
+    sha256: 402624a575390d97c6b029e990e648e8ea464a471f92999034874013174983e5
+    sprite: {fileID: 21300000, guid: ee8a4d52586d28e4ba11590f3edbffab, type: 3}
+  - id: grass-b
+    source: public/assets/sprites/ground/grass-b.webp
+    sha256: c176b0e7b4e5932f1147a69fd878313d2906512898913242311a6a34438d12be
+    sprite: {fileID: 21300000, guid: 964c3c0e1ba9f5e4986faedc44454b6c, type: 3}
+  - id: stone
+    source: public/assets/sprites/ground/stone.webp
+    sha256: 510acf7d1b4753ea7773c8e58588d7ac1c8d4f88960ae668cdf929bc58bef607
+    sprite: {fileID: 21300000, guid: bbe17205034350c47832c4dbf757d488, type: 3}
+  - id: rose-sprout
+    source: public/assets/sprites/plants/rose/sprout@2x.webp
+    sha256: 399d12c0d3b11b04b89e85cfaf0348e495f3343d630c333c6857686deac4eb66
+    sprite: {fileID: 21300000, guid: fcdc51851bf95e147b95af6faf195dd3, type: 3}
+  - id: rose-growing
+    source: public/assets/sprites/plants/rose/growing@2x.webp
+    sha256: 63e55c75a681799c65e0ca3c673973889e592b9997e76d53ed79a3d4663cf3e0
+    sprite: {fileID: 21300000, guid: c583f49cc5eb9eb4f9b181c9a687db32, type: 3}
+  - id: rose-bud
+    source: public/assets/sprites/plants/rose/bud@2x.webp
+    sha256: a8e7998f5840382bf295475eb9188cf7fc98f0e835a0ded8a8e8b88fa262498b
+    sprite: {fileID: 21300000, guid: ff35844b4605555469c7e1415c7e8ede, type: 3}
+  - id: rose-ready
+    source: public/assets/sprites/plants/rose/ready@2x.webp
+    sha256: 613bbf5cd7e91f7bc57eeebd641151684c0de71ee2963b4b3593097fd6743139
+    sprite: {fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}
+  - id: rose-weak
+    source: public/assets/sprites/plants/rose/weak@2x.webp
+    sha256: 32c292a964eb3c41905c2b01d9005d17eadf72f1c98fb09688155b7517d57d16
+    sprite: {fileID: 21300000, guid: 33a286b76ecbfad49842de68d7e68890, type: 3}
+  - id: daisy-sprout
+    source: public/assets/sprites/plants/daisy/sprout@2x.webp
+    sha256: 9673136a4b36d5815517189952c253a3c51831a98a5f99cc041bed4f7ff06f38
+    sprite: {fileID: 21300000, guid: d82e9a0af45700141a1e11e0207eda96, type: 3}
+  - id: daisy-growing
+    source: public/assets/sprites/plants/daisy/growing@2x.webp
+    sha256: 9729bdf54acfba1dda67af14ec0821cbbd9227fde7ef5434faac6d923592387b
+    sprite: {fileID: 21300000, guid: 82148fc3ab80e45498018457fb514e63, type: 3}
+  - id: daisy-bud
+    source: public/assets/sprites/plants/daisy/bud@2x.webp
+    sha256: d1c01844ddd401680d8763ed02dc59f039cc46709c749d19d73dbe1b8822bfdd
+    sprite: {fileID: 21300000, guid: 14609afccb9e39e4c91e25543aa460c9, type: 3}
+  - id: daisy-ready
+    source: public/assets/sprites/plants/daisy/ready@2x.webp
+    sha256: b0c1747c1911a14243e3038725ae50d3caf33f874d19a1a49215e0dc0646a5a8
+    sprite: {fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}
+  - id: daisy-weak
+    source: public/assets/sprites/plants/daisy/weak@2x.webp
+    sha256: 49e450274f3ddbd186a87cc7529756f3bb441590fb51f865039564c051a430b2
+    sprite: {fileID: 21300000, guid: ebb9a178f6c5a4c4391ecc4604c1ac69, type: 3}
+  - id: sunflower-sprout
+    source: public/assets/sprites/plants/sunflower/sprout@2x.webp
+    sha256: c79514c98f29fa9e24151796e44b216c35e2320f1c18e3bf8269ff828e8ef898
+    sprite: {fileID: 21300000, guid: 9ccf16e137a6e1745b9331d998d21d21, type: 3}
+  - id: sunflower-growing
+    source: public/assets/sprites/plants/sunflower/growing@2x.webp
+    sha256: f397bd56cec8b2502857029357b71c3d7b3c67a8b3e291570b47d697a03d09f6
+    sprite: {fileID: 21300000, guid: a0d30cda42f1e8545971e389e2480d75, type: 3}
+  - id: sunflower-bud
+    source: public/assets/sprites/plants/sunflower/bud@2x.webp
+    sha256: 94cb0f38510ebd72badba14b24e2cb0b4101eb4a2b99d22c1cf382af9532d840
+    sprite: {fileID: 21300000, guid: 3a71610d170a5624fa941154cae70661, type: 3}
+  - id: sunflower-ready
+    source: public/assets/sprites/plants/sunflower/ready@2x.webp
+    sha256: 52d34420f3dd41cde030b3506df814353d6eb5177df60ec7377e1e28c90a2027
+    sprite: {fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}
+  - id: sunflower-weak
+    source: public/assets/sprites/plants/sunflower/weak@2x.webp
+    sha256: 60455e004d09cab359db73c04d3067bc2a6e553695ce3171e2240eb0a2b1dd7b
+    sprite: {fileID: 21300000, guid: a1d6a918e1b742a4ea73402284618553, type: 3}
+  - id: lavender-sprout
+    source: public/assets/sprites/plants/lavender/sprout@2x.webp
+    sha256: 1e66c284bd4b9faa98d5235128d4fa371e9e49b784574dfd45d3ab5d8d07bd1a
+    sprite: {fileID: 21300000, guid: 59d397489293989468245cfd33fa9a61, type: 3}
+  - id: lavender-growing
+    source: public/assets/sprites/plants/lavender/growing@2x.webp
+    sha256: 2be3aa2394b0e1e590185653b3a4aab5873efc793cded42703f36311b12f115a
+    sprite: {fileID: 21300000, guid: c24142c9c00ab67488f64066e077fa07, type: 3}
+  - id: lavender-bud
+    source: public/assets/sprites/plants/lavender/bud@2x.webp
+    sha256: cd15a3aa68ce312a1303b79ee44f9b4d65565998bbe0bdfd1844cca746bc42a1
+    sprite: {fileID: 21300000, guid: e272c833de23c014ebb8e1f1c2bc6b4a, type: 3}
+  - id: lavender-ready
+    source: public/assets/sprites/plants/lavender/ready@2x.webp
+    sha256: ceb86c592fb09e7ab46fbe3e7ba3e66e2472060c7c3c71a0563f4c2aabb93ac1
+    sprite: {fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}
+  - id: lavender-weak
+    source: public/assets/sprites/plants/lavender/weak@2x.webp
+    sha256: cc8a1a4f03c57010d1d92d4ed57f3469f62f2fba8c56bafd8ea73114c61f5673
+    sprite: {fileID: 21300000, guid: 2704d42e95a9d044a95f0aff68207211, type: 3}
+  - id: pansy-sprout
+    source: public/assets/sprites/plants/pansy/sprout@2x.webp
+    sha256: fb2a906e26d0c342d27dafa9accba3805f5f798314c8052b08b8f8743208395d
+    sprite: {fileID: 21300000, guid: e890dcbf9ea7cd540b5ec81f09daf023, type: 3}
+  - id: pansy-growing
+    source: public/assets/sprites/plants/pansy/growing@2x.webp
+    sha256: 892f40e1811d01df2a648ac28c9ca5b629df7ec39cb343327e2f0945e3978cef
+    sprite: {fileID: 21300000, guid: 4cd8364dc73b4f64a8fc34161cf5ea62, type: 3}
+  - id: pansy-bud
+    source: public/assets/sprites/plants/pansy/bud@2x.webp
+    sha256: 39d5c84f3aa31b1c165f450c327e5ed8c35e0c7c848dae4acff57f6900bcfce2
+    sprite: {fileID: 21300000, guid: d2ac470f49b136f4ebc7320cc57bee3d, type: 3}
+  - id: pansy-ready
+    source: public/assets/sprites/plants/pansy/ready@2x.webp
+    sha256: fd2115761fb0d6b1a2347313dfc8316667b6bcbd10387b40d13901e28815f275
+    sprite: {fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}
+  - id: pansy-weak
+    source: public/assets/sprites/plants/pansy/weak@2x.webp
+    sha256: 92d04bc46be1a70628fdd5091d5ef7550510dab63db52dcc8abcf50ebede3765
+    sprite: {fileID: 21300000, guid: 6b6025543f66bef4ea0df1975b7df812, type: 3}
+  - id: tulip-sprout
+    source: public/assets/sprites/plants/tulip/sprout@2x.webp
+    sha256: 326792d5751ec4eb15d64669ec92f44d460e959bcf56f9d6738c46dfdde3f1c4
+    sprite: {fileID: 21300000, guid: a291cda1bdd867948919e3c993951821, type: 3}
+  - id: tulip-growing
+    source: public/assets/sprites/plants/tulip/growing@2x.webp
+    sha256: 99c90fd0b16d22019a480b278af85c51ecd14d1c355a901e4f1016727d3a9cb6
+    sprite: {fileID: 21300000, guid: 8f0c535ad72f51345b01c73b06ac9124, type: 3}
+  - id: tulip-bud
+    source: public/assets/sprites/plants/tulip/bud@2x.webp
+    sha256: 6066689304426109546b5d8eafe6b5d465e811020009c94324d364280f52845e
+    sprite: {fileID: 21300000, guid: 37250468f95d95b4c95c53d4fbdbf3fc, type: 3}
+  - id: tulip-ready
+    source: public/assets/sprites/plants/tulip/ready@2x.webp
+    sha256: 8cd92e1292d14e53710d78823bb926f0efa03ecf0e0ceec8a45ee2cba27d49c4
+    sprite: {fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}
+  - id: tulip-weak
+    source: public/assets/sprites/plants/tulip/weak@2x.webp
+    sha256: e54c5f66def7ac147f7546157fccb238cf45433a35eda9461e2902c3a7cd9014
+    sprite: {fileID: 21300000, guid: 2d17ad4f9df218341953f36059ff0511, type: 3}
+  - id: coin
+    source: public/assets/ui/r01/coin.webp
+    sha256: c51c7cbb953d32bd087148f1fd4f7d08c2e8e00da77d8c66fca9925e2c34268f
+    sprite: {fileID: 21300000, guid: eda1d0e4af8da1948b62cf0f2242dc03, type: 3}
+  - id: drop
+    source: public/assets/ui/r01/drop.webp
+    sha256: e451f474f81cf7b3b7c3a4f000624dae0894c50f744dbfdbbba03fdeda3fc782
+    sprite: {fileID: 21300000, guid: bcafc7aff36d6f241b957516a2f64433, type: 3}
+  - id: clock
+    source: public/assets/ui/r01/clock.webp
+    sha256: a0998f4a1fec8d85d8942420a7b4b2e7d65f8bd105a6e1ec031ca750b0717ac2
+    sprite: {fileID: 21300000, guid: 3507e55a47f0f6c4ba37cd868fc2fe28, type: 3}
+  - id: rabbit
+    source: public/assets/sprites/s9-art/s9-art-animal-rabbit@2x.webp
+    sha256: 388ad7d20f52461d10d271b5c43f7822e72121cc37350a5cd5ecdacd3b2fc51d
+    sprite: {fileID: 21300000, guid: 199d3de36cd4eb845826cfcac6de2d62, type: 3}
+  - id: star
+    source: public/assets/ui/r01/star.webp
+    sha256: f91b65368db131d55892e9ecfe447f79e899bf3a619fd2b27bb520ec301d5925
+    sprite: {fileID: 21300000, guid: b09d6706d56c1b6479051ea85b16e634, type: 3}
+  - id: nav-tools
+    source: public/assets/ui/r01/nav-tools.webp
+    sha256: 0f0c330bbf3846b2db4c83fa7c6a1c6f40485cfa908e2abe9966e9a287c872a1
+    sprite: {fileID: 21300000, guid: c1012f1f325eda0409a11c43481d8f3e, type: 3}
+  - id: nav-pack
+    source: public/assets/ui/r01/nav-pack.webp
+    sha256: 3766a401bc37929733e28a713c037469af9ffa7d2f0ed31b04c251b369bddd9e
+    sprite: {fileID: 21300000, guid: b87c441e1bed96d4389ce70726e73ebc, type: 3}
+  - id: nav-shop
+    source: public/assets/ui/r01/nav-shop.webp
+    sha256: 664e2d221e9ff097e667e91c72d06e64539e13707027959a8bcea07803a86d17
+    sprite: {fileID: 21300000, guid: 1b5b74efde024fd40a0897478eff9982, type: 3}
+  - id: nav-neighbors
+    source: public/assets/ui/r01/nav-neighbors.webp
+    sha256: 86843b4fc04eaa61413cf209f8b4a66f91eff00de5e7dea2b43a5b4cadc39f91
+    sprite: {fileID: 21300000, guid: 4df4115d1aed4ff43aa72269d28344b7, type: 3}
+  - id: nav-album
+    source: public/assets/ui/r01/nav-album.webp
+    sha256: d38d5735b9fb593f81c883fa7b67236e2a1c41fe461f8564473adc30d32784fc
+    sprite: {fileID: 21300000, guid: cbfa507ba9e34994db1740bf98158a33, type: 3}
+  - id: a2-white-sprout
+    source: public/assets/sprites/a2-02/a2-white-sprout@2x.webp
+    sha256: 4ab0b0af4a71b54849af76acd3bf99c29bfeb6953c2673332f1d874a80978b35
+    sprite: {fileID: 21300000, guid: dc50a030dd91493429bea9c385e9b9ea, type: 3}
+  - id: a2-white-growing
+    source: public/assets/sprites/a2-02/a2-white-growing@2x.webp
+    sha256: 7fd5ae3baf5b774ef8e4ecdc090635691b74bf46a326f311232c63a296f0a205
+    sprite: {fileID: 21300000, guid: 420418cf0842d4449b931743eec7a851, type: 3}
+  - id: a2-white-bud
+    source: public/assets/sprites/a2-02/a2-white-bud@2x.webp
+    sha256: e6d888704d0ae02e24a611c5ee365348648bd6c82e5423829c224b35117a1361
+    sprite: {fileID: 21300000, guid: d794415b281d8474f8c41d670babd2fb, type: 3}
+  - id: a2-white-ready
+    source: public/assets/sprites/a2-02/a2-white-ready@2x.webp
+    sha256: fbbd5231f8c7cd56e72979a9f733b1559ffe35350f809275c3e9c3ec0e630fd7
+    sprite: {fileID: 21300000, guid: f6d2c2ada341d584a8f10273f1b55ee7, type: 3}
+  - id: a2-white-dead
+    source: public/assets/sprites/a2-02/a2-white-dead@2x.webp
+    sha256: da0644fd5bbd878bdc10f49ed8e9759f7fc1b8f6606170e96b28cc08ba121bc1
+    sprite: {fileID: 21300000, guid: b2a9ac68485ea334890ec59ba5a063bd, type: 3}
+  - id: a2-pink-sprout
+    source: public/assets/sprites/a2-02/a2-pink-sprout@2x.webp
+    sha256: fa21f13bc7fcc82840e57b9c067f0677424475076c82817427a9df38ae0377c4
+    sprite: {fileID: 21300000, guid: 5399d944165f61644a42f430884f9682, type: 3}
+  - id: a2-pink-growing
+    source: public/assets/sprites/a2-02/a2-pink-growing@2x.webp
+    sha256: 37b41afbe90f8921326ab551705658ef8b5306889265a61cae174656ce2cf74c
+    sprite: {fileID: 21300000, guid: 8ded0e23c31a6184596d69aa32026989, type: 3}
+  - id: a2-pink-bud
+    source: public/assets/sprites/a2-02/a2-pink-bud@2x.webp
+    sha256: 837ace9840d8d04d34f948d23fb2463098c22dd7aafbb9a7b7e437d4c538d612
+    sprite: {fileID: 21300000, guid: 79a4ca6cc2577774582cc3afb12083c4, type: 3}
+  - id: a2-pink-ready
+    source: public/assets/sprites/a2-02/a2-pink-ready@2x.webp
+    sha256: cfb5b1549a7a27938bef1bf93cbbd8c407b9b64d504e253a8d8d41fd7d8a72da
+    sprite: {fileID: 21300000, guid: 7eb590c2e659b7441982b624ce733a87, type: 3}
+  - id: a2-pink-dead
+    source: public/assets/sprites/a2-02/a2-pink-dead@2x.webp
+    sha256: 2b8bf62c7879ad8d58027edd3cf41ce3a46bb103912bd5e8c681baa08b500595
+    sprite: {fileID: 21300000, guid: 04b5f961f29cd36458c114899a337cb8, type: 3}
+  - id: a2-yellow-sprout
+    source: public/assets/sprites/a2-02/a2-yellow-sprout@2x.webp
+    sha256: 1e725277f177fba441deb98eda26750639c6e970dee781a9ffc67f0f5331a1cb
+    sprite: {fileID: 21300000, guid: a398182b3d7c68e4098684137965605c, type: 3}
+  - id: a2-yellow-growing
+    source: public/assets/sprites/a2-02/a2-yellow-growing@2x.webp
+    sha256: af2da1d85c55640bd9024ed9093f8e5272975363369f1613b9387182f7c63649
+    sprite: {fileID: 21300000, guid: cc53ac31fb96c9744844f034782dfdd0, type: 3}
+  - id: a2-yellow-bud
+    source: public/assets/sprites/a2-02/a2-yellow-bud@2x.webp
+    sha256: 2d1bad0532c166849f38219d0857e5d00f94d63aa103bcff46e31afdf47c2c25
+    sprite: {fileID: 21300000, guid: a6da9823e5b1f984c979ad331d42b4f3, type: 3}
+  - id: a2-yellow-ready
+    source: public/assets/sprites/a2-02/a2-yellow-ready@2x.webp
+    sha256: f5747850123a4560985614759bfa3d7f86c6d4dc8a1f0656393503b844386909
+    sprite: {fileID: 21300000, guid: 27eef09608b1b3645975c2a87ac31588, type: 3}
+  - id: a2-yellow-dead
+    source: public/assets/sprites/a2-02/a2-yellow-dead@2x.webp
+    sha256: 22fc32904810e0e8824b2c29c8b2bd6bd5e21d9a5b054bd5d05f34b68c9cdbce
+    sprite: {fileID: 21300000, guid: 0ab16a697fcb0e340b7dfbf50d714c69, type: 3}
+  - id: a2-violet-sprout
+    source: public/assets/sprites/a2-02/a2-violet-sprout@2x.webp
+    sha256: 18f1b526df5c8c12d57db86c71c2bd393cae33675f92d2a6760f7ffd8696151d
+    sprite: {fileID: 21300000, guid: b7d64b38785a59d448431d4ae00764c0, type: 3}
+  - id: a2-violet-growing
+    source: public/assets/sprites/a2-02/a2-violet-growing@2x.webp
+    sha256: de9801d117137a2ed5a0d3cf307a599819d44771a7c1c5600b4810ca3edf88de
+    sprite: {fileID: 21300000, guid: c623388ce988f0e498e6f8abcc6c8a3c, type: 3}
+  - id: a2-violet-bud
+    source: public/assets/sprites/a2-02/a2-violet-bud@2x.webp
+    sha256: 9271261e65d30eeb374249db7907f8577cec1b7b186a03b1a4f138063b2519b4
+    sprite: {fileID: 21300000, guid: bbf2f814efc3f1341af1035382fcb9f6, type: 3}
+  - id: a2-violet-ready
+    source: public/assets/sprites/a2-02/a2-violet-ready@2x.webp
+    sha256: efa066cd7eb37f6843d7f6229444859c5f95d5655812ad68907764dc9f3f8f0d
+    sprite: {fileID: 21300000, guid: 2ed919d7302ebea4693ebd742857f131, type: 3}
+  - id: a2-violet-dead
+    source: public/assets/sprites/a2-02/a2-violet-dead@2x.webp
+    sha256: 7e188fa14d9e52844c4fd53ec06cc416ea63a5b9ee71d2c1a99a9fed86d7e515
+    sprite: {fileID: 21300000, guid: 7ae8152500550294a8733834458b0100, type: 3}
+  - id: round
+    source: public/assets/sprites/a2-04/a2-04-round@2x.webp
+    sha256: 93a88f59d77a23e2613c870470ebd40de25bd9d97aa58c9c5cbda72bd4a99a9a
+    sprite: {fileID: 21300000, guid: 0c54a8847950d234586c404941a57fbf, type: 3}
+  - id: long
+    source: public/assets/sprites/a2-04/a2-04-long@2x.webp
+    sha256: b041c0e49838ddd257545084dab6f0de21d9692c41c028228cd5f46726afb7e6
+    sprite: {fileID: 21300000, guid: 987f3f2365a1c9945aa4bb68f98d424b, type: 3}
+  - id: flowering
+    source: public/assets/sprites/a2-04/a2-04-flowering@2x.webp
+    sha256: 9ebbafa69d8e3bfdcd9a7c49a54bda07616ab51b53308cf2d55af97517570c24
+    sprite: {fileID: 21300000, guid: 0d4ba0c5606befb418ab95c457563aef, type: 3}
+  - id: deciduous
+    source: public/assets/sprites/a2-04/a2-04-deciduous@2x.webp
+    sha256: bb1eb64ca8b398d5d187e9980dc4caa11ec4346f570c30111a5ab61de929462a
+    sprite: {fileID: 21300000, guid: 2533438a6458b2549b740905e7725f66, type: 3}
+  - id: conifer
+    source: public/assets/sprites/a2-04/a2-04-conifer@2x.webp
+    sha256: 99dc3be243e91e3846b0af4e2cdf41a451e0589a7e9bad7e3a8f05bb9b85acdc
+    sprite: {fileID: 21300000, guid: c5d216642ef0d514fa96cb83b1840d65, type: 3}
+  - id: bench
+    source: public/assets/sprites/golden-v1/gold-bench@2x.webp
+    sha256: c6381fa19f7f6376fc5601e9403338ceb7e3cfaf09e9e02e54e4a8ed1fafbe09
+    sprite: {fileID: 21300000, guid: 3dac5cc60978e7541893f870a020ed42, type: 3}
+  - id: a5-zdzislaw-whole
+    source: public/assets/sprites/a5-zdzislaw/whole@2x.webp
+    sha256: d488c446b52dd88dcf9b7fd19636b14da91c53e713b997c7bd0f729305b10c4a
+    sprite: {fileID: 21300000, guid: 95430fa24d490f34b85197d43c92c765, type: 3}
+  - id: a5-zdzislaw-left-leg
+    source: public/assets/sprites/a5-zdzislaw/left-leg@2x.webp
+    sha256: a833268380fc01a3d3134a727cb678e2f190fc5916abe4ce3f15570a8737bb49
+    sprite: {fileID: 21300000, guid: b59350130b7316047bb4b36fb25094ca, type: 3}
+  - id: a5-zdzislaw-right-leg
+    source: public/assets/sprites/a5-zdzislaw/right-leg@2x.webp
+    sha256: c58364f805a2b82ba14194cf509135f2480a27eee8d9bf1eabfc8f45ef9b9b80
+    sprite: {fileID: 21300000, guid: c6ac06f98ca914b44bbb0652ef735f28, type: 3}
+  - id: a5-zdzislaw-torso
+    source: public/assets/sprites/a5-zdzislaw/torso@2x.webp
+    sha256: 99071421e094b7a638bab2604455d3ca423df61e771471454e16c4c5c29f720a
+    sprite: {fileID: 21300000, guid: 87d1fd58ba5689647a7ac8253eb5ed11, type: 3}
+  - id: a5-zdzislaw-left-arm
+    source: public/assets/sprites/a5-zdzislaw/left-arm@2x.webp
+    sha256: 589f246b8dce005d2d5352624d763c936e2cd13348980f726d4d48d31fd909f0
+    sprite: {fileID: 21300000, guid: 93aa946286439c34f97f7752ac4a6c62, type: 3}
+  - id: a5-zdzislaw-right-arm
+    source: public/assets/sprites/a5-zdzislaw/right-arm@2x.webp
+    sha256: 677623a7eebb6928565c1837095d668ada6f0bb7419a89b47e39b5d8387fd225
+    sprite: {fileID: 21300000, guid: b24ef0ff18ea10245b7e4e885a3e3c86, type: 3}
+  - id: a5-zdzislaw-head
+    source: public/assets/sprites/a5-zdzislaw/head@2x.webp
+    sha256: e28e92b3be6a14feb94bbaa754a78f22498c89eee339a07fc6173f9c7645f508
+    sprite: {fileID: 21300000, guid: 610a7e39b25211e4e922bba3b406829c, type: 3}
+  - id: a5-zdzislaw-eyelids
+    source: public/assets/sprites/a5-zdzislaw/eyelids@2x.webp
+    sha256: 98b8b2b8d5fc904840c39fd8c24bdbbde635b7ea7a77e88bf38a2d3f080e01ad
+    sprite: {fileID: 21300000, guid: 7a55b8452c931de4cacc30569dcf3a4b, type: 3}
+  - id: a5-basia-whole
+    source: public/assets/sprites/a5-basia/whole@2x.webp
+    sha256: 38c70cbe7d2437894761c32332bfa44086353c6cb98a67fa63df981cb8b2329c
+    sprite: {fileID: 21300000, guid: 7818db8bfcd4d6640af61f5f26a9f665, type: 3}
+  - id: a5-basia-left-leg
+    source: public/assets/sprites/a5-basia/left-leg@2x.webp
+    sha256: bbb57e1cab1c05cdc7b045f110003af5b3c593cddde729e0be0279b6634b0565
+    sprite: {fileID: 21300000, guid: 1813da63490e0d7478c96ed1a9b6d040, type: 3}
+  - id: a5-basia-right-leg
+    source: public/assets/sprites/a5-basia/right-leg@2x.webp
+    sha256: c95539db7646848b7030f0cf8a97bd449b9ab28f3f7ce8a873da1ee704ece5d7
+    sprite: {fileID: 21300000, guid: 3135c56ff700de44baa472b5ddb6b5b1, type: 3}
+  - id: a5-basia-torso
+    source: public/assets/sprites/a5-basia/torso@2x.webp
+    sha256: d89bffe36946a03343acada0241d8e735eba9104a46f28f90034dd9421734755
+    sprite: {fileID: 21300000, guid: 6cb96251197ec5d4b844f2bb551271f3, type: 3}
+  - id: a5-basia-left-arm
+    source: public/assets/sprites/a5-basia/left-arm@2x.webp
+    sha256: 5a9b8532fae3f4fd28de06c49f78394c736855645487eada9cbc87fe7ea5cadc
+    sprite: {fileID: 21300000, guid: 601d6764b38c0844c8845d22f00756bf, type: 3}
+  - id: a5-basia-right-arm
+    source: public/assets/sprites/a5-basia/right-arm@2x.webp
+    sha256: 83e6c5323f251b14f6e219d702c08e3f540a6b7fd3628d6927cdbf4d48a83553
+    sprite: {fileID: 21300000, guid: 277742d639e775a4396ce1fa58f6ae77, type: 3}
+  - id: a5-basia-head
+    source: public/assets/sprites/a5-basia/head@2x.webp
+    sha256: 6e885b1850054736a73a8aa08aee9e1b8bc5373d83f2b15ae85fcf9e0d8dd770
+    sprite: {fileID: 21300000, guid: 8c809c1f7f0b3bf4098e3f45bc0a0550, type: 3}
+  - id: a5-basia-eyelids
+    source: public/assets/sprites/a5-basia/eyelids@2x.webp
+    sha256: 01f6980a0bbd92ab7747eba6368098607ff1298cd83934f660e2b65a41644859
+    sprite: {fileID: 21300000, guid: b3b1221390b71b744ae31b53c744e708, type: 3}
+  - id: aloe-sprout
+    source: public/assets/sprites/plants/aloe/sprout@2x.webp
+    sha256: 209c66905e1130e23d02129b98e62ddc2fe8ce858239e610edb20e05e3a6a269
+    sprite: {fileID: 21300000, guid: e5fabcf21470d4243aacab9f50dcb885, type: 3}
+  - id: aloe-growing
+    source: public/assets/sprites/plants/aloe/growing@2x.webp
+    sha256: 2030f698c6fc17d241c65f5c9bcbf1b4cdeeafe554cbaf3aa72674f568df2570
+    sprite: {fileID: 21300000, guid: 1413c3eef8486e3478f7733878a64f3e, type: 3}
+  - id: aloe-bud
+    source: public/assets/sprites/plants/aloe/bud@2x.webp
+    sha256: c778ed17c1dcaa7ae562c341926efc976cc88979849ed5128e870baae43eff3e
+    sprite: {fileID: 21300000, guid: d33848d1382c35d4eb714751ddd3ec3c, type: 3}
+  - id: aloe-ready
+    source: public/assets/sprites/plants/aloe/ready@2x.webp
+    sha256: 752b3e2445089eef7c6663c79193f351e4cc082c6bc1ff8f70f266cc7c7c1d1b
+    sprite: {fileID: 21300000, guid: 9cb04d7deb6babd4ba6195b1a9e4fe42, type: 3}
+  - id: aloe-weak
+    source: public/assets/sprites/plants/aloe/weak@2x.webp
+    sha256: e07c2408f0afe9b8358f35839d9c607fdf6e3fe72da3edbd6114873a54a26b1b
+    sprite: {fileID: 21300000, guid: 5c8ef6b5b7faeee43b8a61a92604dcd1, type: 3}
+  - id: amber_drop-sprout
+    source: public/assets/sprites/plants/amber_drop/sprout@2x.webp
+    sha256: a64d15c68868835bc68cbffdb0181c4ae8d20af5f7432aa64553a96ab2e95d3a
+    sprite: {fileID: 21300000, guid: c801d03b965142644a46add585514130, type: 3}
+  - id: amber_drop-growing
+    source: public/assets/sprites/plants/amber_drop/growing@2x.webp
+    sha256: 88122b0e424e7bb619d24dc796df0132410b3fd8b9bbfbb4a40687b87acd45ac
+    sprite: {fileID: 21300000, guid: 9cfbac488c747bd4aa908299323b16e7, type: 3}
+  - id: amber_drop-bud
+    source: public/assets/sprites/plants/amber_drop/bud@2x.webp
+    sha256: ddcd68c5254f0e4c8e16c7360157554d1f41087d9b2fe3d11ccb1b290f91d746
+    sprite: {fileID: 21300000, guid: 9658c0aa4be9d2b43af5e338075e7bd3, type: 3}
+  - id: amber_drop-ready
+    source: public/assets/sprites/plants/amber_drop/ready@2x.webp
+    sha256: 53a43749a66e999d1dcebb723f710c219ea61aa4f13e81d405e8d9851f0299f8
+    sprite: {fileID: 21300000, guid: 51c225094d7220c4883771c3365a41b4, type: 3}
+  - id: amber_drop-weak
+    source: public/assets/sprites/plants/amber_drop/weak@2x.webp
+    sha256: db6410caf84185df0d1122ef9961e8ca4d22b6dc876ad6b8efd4e365a1ebc3d1
+    sprite: {fileID: 21300000, guid: b4365789efa684948ae621d5d0a56afd, type: 3}
+  - id: basil-sprout
+    source: public/assets/sprites/plants/basil/sprout@2x.webp
+    sha256: ef21ba46e1e5c527b71e9ccc84507b1add3ec28639e7073074427b77bfdd0fb3
+    sprite: {fileID: 21300000, guid: 020d10c364cfccd409b0ec17d640741a, type: 3}
+  - id: basil-growing
+    source: public/assets/sprites/plants/basil/growing@2x.webp
+    sha256: d759be2a5ef6a7eb62bcf3d3b18fd782faf77350b753eb14452072f88a2b0495
+    sprite: {fileID: 21300000, guid: f5fc0f51c425d5d498595f9d0d286641, type: 3}
+  - id: basil-bud
+    source: public/assets/sprites/plants/basil/bud@2x.webp
+    sha256: e2a8452546c60130584c3de06d0aaeb70761c1e810326aec482671c37e465c04
+    sprite: {fileID: 21300000, guid: 0d3b94d638b27b141a978fac0583e405, type: 3}
+  - id: basil-ready
+    source: public/assets/sprites/plants/basil/ready@2x.webp
+    sha256: 4093ac0eb41521e533d6f723695a58aa8317525eff275649862ca9e9558280ea
+    sprite: {fileID: 21300000, guid: a49abab6f764e9444811490e5f2db98f, type: 3}
+  - id: basil-weak
+    source: public/assets/sprites/plants/basil/weak@2x.webp
+    sha256: f2b5147fd6a56e40a86c8bd3a7c8f68eb8dcba008857a2ad13309f84dcd797cc
+    sprite: {fileID: 21300000, guid: 798cc9ae7ff35da48ac77312ffe055c2, type: 3}
+  - id: bellflower-sprout
+    source: public/assets/sprites/plants/bellflower/sprout@2x.webp
+    sha256: 73327c801109d0d1832ef67496dd08293249c28f83fec3a2df51271277e0284c
+    sprite: {fileID: 21300000, guid: c7d308ab2c514074e97e8a44cb74450f, type: 3}
+  - id: bellflower-growing
+    source: public/assets/sprites/plants/bellflower/growing@2x.webp
+    sha256: a9ed97a1ae4b1f8dcd6646fade09ca04349e3e572b1562f9a4adb9d1bf564a52
+    sprite: {fileID: 21300000, guid: 7e0e7af65a33c3e48b89b683e4bca13d, type: 3}
+  - id: bellflower-bud
+    source: public/assets/sprites/plants/bellflower/bud@2x.webp
+    sha256: 7282b04e9a9f7a434080199ef2b91bbb6f3562d4f4c360b2000f773873cec9cc
+    sprite: {fileID: 21300000, guid: eacd0814d18b98b43a5fc2e129c5f88c, type: 3}
+  - id: bellflower-ready
+    source: public/assets/sprites/plants/bellflower/ready@2x.webp
+    sha256: 362d6f5144ca860ea21a5ccb11a0c24564e4699ec743146f50995cde6aa49981
+    sprite: {fileID: 21300000, guid: 90d198cbb450b6c46be4f45d690b4745, type: 3}
+  - id: bellflower-weak
+    source: public/assets/sprites/plants/bellflower/weak@2x.webp
+    sha256: fbceee9be54c87cc9b4819b2884ff2ec1f2e5e1fefdf9cd6dca4da5d5e44bd09
+    sprite: {fileID: 21300000, guid: 5345ef7e5c5e81e419483a9f16a8dec1, type: 3}
+  - id: bird_of_paradise-sprout
+    source: public/assets/sprites/plants/bird_of_paradise/sprout@2x.webp
+    sha256: 563bd6c78b0c1eec1af4f4407101f31ffc29c092fd5acfb7b8c711cb0ee8e09b
+    sprite: {fileID: 21300000, guid: a6d70192bd8b1a34fbeada9d6739802c, type: 3}
+  - id: bird_of_paradise-growing
+    source: public/assets/sprites/plants/bird_of_paradise/growing@2x.webp
+    sha256: 99a273d6d4288ebe506ea869cad7ac353db95a831a589c8de195fed1a23174e4
+    sprite: {fileID: 21300000, guid: 79e8f204bc437f44ea8964db5f759cce, type: 3}
+  - id: bird_of_paradise-bud
+    source: public/assets/sprites/plants/bird_of_paradise/bud@2x.webp
+    sha256: 2c1168a287270548ad1a2b7317147cfa90673c71d9eb6b6c928b9e06e307ab4a
+    sprite: {fileID: 21300000, guid: 19f1626acc71fa449a8576f01cc2962f, type: 3}
+  - id: bird_of_paradise-ready
+    source: public/assets/sprites/plants/bird_of_paradise/ready@2x.webp
+    sha256: 7ee40b2e8c3d4d5fc66e42553b4b7614960f4e051a2c18c13c5e6ed9f7fe9646
+    sprite: {fileID: 21300000, guid: d6b39ec52f1f77e41843f47ef7494824, type: 3}
+  - id: bird_of_paradise-weak
+    source: public/assets/sprites/plants/bird_of_paradise/weak@2x.webp
+    sha256: 912f26fe006cf2881efcd7a53273aff0024f71ff2687f1dc409fcc13cde699cf
+    sprite: {fileID: 21300000, guid: 004c3640cde9ba44abc3527b402200a4, type: 3}
+  - id: blue_magnolia-sprout
+    source: public/assets/sprites/plants/blue_magnolia/sprout@2x.webp
+    sha256: 89bc3fc30faa08f583674fe8055816e7e69e304d0f3a71bcbf3170c8d5902fed
+    sprite: {fileID: 21300000, guid: 7d9a93ab9775e9f4896f3730baa2c357, type: 3}
+  - id: blue_magnolia-growing
+    source: public/assets/sprites/plants/blue_magnolia/growing@2x.webp
+    sha256: 978f7b9a46629543a39d12800569e8e499006241610f020a0d8846826ed00df6
+    sprite: {fileID: 21300000, guid: dc9344c7904b72f4f9b6e08bb2bb83f1, type: 3}
+  - id: blue_magnolia-bud
+    source: public/assets/sprites/plants/blue_magnolia/bud@2x.webp
+    sha256: bbc98a7104449d349a48aaf887f089eeb90c1664ae18afc7144a32bde0e6a3bf
+    sprite: {fileID: 21300000, guid: faf11594d98f99b4792dbeea9f6f1be9, type: 3}
+  - id: blue_magnolia-ready
+    source: public/assets/sprites/plants/blue_magnolia/ready@2x.webp
+    sha256: a336f45fc71cf372d93568ac4de5ea2f7d990c42d0e6f339113ae646da069bf5
+    sprite: {fileID: 21300000, guid: 9098ef6c7ac7a324fbe15af0c50507d1, type: 3}
+  - id: blue_magnolia-weak
+    source: public/assets/sprites/plants/blue_magnolia/weak@2x.webp
+    sha256: 9f6dbe52d98b71ad28c1916c37f4e335c846f5c3fd08e5bd44240c68068febd1
+    sprite: {fileID: 21300000, guid: 2124e3cb9b32c134c88770af605adfaf, type: 3}
+  - id: carnation-sprout
+    source: public/assets/sprites/plants/carnation/sprout@2x.webp
+    sha256: 45fa10c1fa7a0dced2010a8640bc18ff743eda2650b1f1fae7e3d804d499af86
+    sprite: {fileID: 21300000, guid: a9b69af493665544a960c37b1c9f6d89, type: 3}
+  - id: carnation-growing
+    source: public/assets/sprites/plants/carnation/growing@2x.webp
+    sha256: 357a5ddd8a56cad4c7da3279b3bfd1963ede1c90e93582f4e271b77341a61f0f
+    sprite: {fileID: 21300000, guid: 1a3ed4e9ff6ea374b9b51172d7595d66, type: 3}
+  - id: carnation-bud
+    source: public/assets/sprites/plants/carnation/bud@2x.webp
+    sha256: 9eb34a6802b5cff7385f8bc2aa916249a6b616ec59bca958330670cf2ce90178
+    sprite: {fileID: 21300000, guid: aa2713b3a61c9cc40b824dd7620608b7, type: 3}
+  - id: carnation-ready
+    source: public/assets/sprites/plants/carnation/ready@2x.webp
+    sha256: f8ce2b086dccf4ac723729dbb67806e5cdb6d93d569b4f2ff39773cc56174fb6
+    sprite: {fileID: 21300000, guid: ce8444d5e1f1b9d4fa1183fcd9bccc6e, type: 3}
+  - id: carnation-weak
+    source: public/assets/sprites/plants/carnation/weak@2x.webp
+    sha256: a4c261d6943cf21cdbfe31face146ce17df5c1ff4302abe42678c3a87c4dc566
+    sprite: {fileID: 21300000, guid: c4fe9899272181d4eb1504d5a9e149ee, type: 3}
+  - id: carnivorous_plant-sprout
+    source: public/assets/sprites/plants/carnivorous_plant/sprout@2x.webp
+    sha256: a6da1c36d823e326aa79ea2b10c379a348a62d460a09030ef563c733491b8197
+    sprite: {fileID: 21300000, guid: 02162bd23a9bed54c805c7d57a8136e3, type: 3}
+  - id: carnivorous_plant-growing
+    source: public/assets/sprites/plants/carnivorous_plant/growing@2x.webp
+    sha256: aad04446c0ffef873b6177fe1bb71a19dbd3e1c480d4362e7a22e06b41436f1a
+    sprite: {fileID: 21300000, guid: 900597f0505b4184f976fa49de2d0515, type: 3}
+  - id: carnivorous_plant-bud
+    source: public/assets/sprites/plants/carnivorous_plant/bud@2x.webp
+    sha256: 0a87c92059bef179b0f065438becb033589823e5530aef05e547c9fc7c3a4858
+    sprite: {fileID: 21300000, guid: 98e5fa5a89495f44db681c95d01128ec, type: 3}
+  - id: carnivorous_plant-ready
+    source: public/assets/sprites/plants/carnivorous_plant/ready@2x.webp
+    sha256: 542207aab9441d64bb5960070dc06c9cd72ed26de2c78b1d930bcec1b56eb83d
+    sprite: {fileID: 21300000, guid: 3aa7c6468bc077440a046b81e77f8aae, type: 3}
+  - id: carnivorous_plant-weak
+    source: public/assets/sprites/plants/carnivorous_plant/weak@2x.webp
+    sha256: 08dc746a37311000a61f9a29bcc2bf9c2af53e5563f02a503a582d2053c5215b
+    sprite: {fileID: 21300000, guid: 6ec96eddcc94e924a905792ae381e067, type: 3}
+  - id: carrot-sprout
+    source: public/assets/sprites/plants/carrot/sprout@2x.webp
+    sha256: 2b8f300a740756448d65313957fe7f92be9ac5148bf1211732180f0e4fc30d2c
+    sprite: {fileID: 21300000, guid: c0907af03735ae849b8ce870a7ee709f, type: 3}
+  - id: carrot-growing
+    source: public/assets/sprites/plants/carrot/growing@2x.webp
+    sha256: 95cc95b740c9360ec77f73de8d593d4db0992ac059e660897aff4be9b26febf6
+    sprite: {fileID: 21300000, guid: e360f79ad0b8da44caaff595d4230a14, type: 3}
+  - id: carrot-bud
+    source: public/assets/sprites/plants/carrot/bud@2x.webp
+    sha256: 3c49e1b4b6c972d576929a5a3ded20b404c8d93ffb8bdc599acdb52b20a1c63e
+    sprite: {fileID: 21300000, guid: 1e074cffb0ee524458c2001099c9fb84, type: 3}
+  - id: carrot-ready
+    source: public/assets/sprites/plants/carrot/ready@2x.webp
+    sha256: 6df0e849716cf1a0e4a7b5d28d7e0e0e7c4b6dfdd4ba029c25081caea239590b
+    sprite: {fileID: 21300000, guid: be14ba7a4c921bd469934dcf507e2ef9, type: 3}
+  - id: carrot-weak
+    source: public/assets/sprites/plants/carrot/weak@2x.webp
+    sha256: 7cd758f7f4fbfdb88e340f9c12033b8d37967f31a61994a80e34bfc78f4a7c80
+    sprite: {fileID: 21300000, guid: 7f4e6184dd479d44d8144e60d520962f, type: 3}
+  - id: chamomile-sprout
+    source: public/assets/sprites/plants/chamomile/sprout@2x.webp
+    sha256: 5bef27216e20f7f2251372f8c387e29d2a65302d4a5a1d12a00c105afed8c504
+    sprite: {fileID: 21300000, guid: 4f4e61715bfce5645a3fac17a4be73a8, type: 3}
+  - id: chamomile-growing
+    source: public/assets/sprites/plants/chamomile/growing@2x.webp
+    sha256: a7663b030bd28eac483b0c004d5476bb15e927b53f5c8964412d89b648f10e94
+    sprite: {fileID: 21300000, guid: b48bfae8d9d1a264ab07a72143b628f3, type: 3}
+  - id: chamomile-bud
+    source: public/assets/sprites/plants/chamomile/bud@2x.webp
+    sha256: 8e0cd87730146753552a77eabf45543a3f9b0ee2d774556ce0b1a50f9277710f
+    sprite: {fileID: 21300000, guid: 5536526d1068b7e459796f406e127bfd, type: 3}
+  - id: chamomile-ready
+    source: public/assets/sprites/plants/chamomile/ready@2x.webp
+    sha256: ce5f269c9c6d0a08ffd2870df7a5774568bc19efa04582451a3250d665fd2cb1
+    sprite: {fileID: 21300000, guid: f53361687e3e826449d52f7e983aae4e, type: 3}
+  - id: chamomile-weak
+    source: public/assets/sprites/plants/chamomile/weak@2x.webp
+    sha256: 8bef5dbf5badca701276727c343f6e86a1225e7c7ae7fc0b13bf727127426bce
+    sprite: {fileID: 21300000, guid: 2b9a90160a191a54ba593fca9b0e6feb, type: 3}
+  - id: chives-sprout
+    source: public/assets/sprites/plants/chives/sprout@2x.webp
+    sha256: 053c937227020ed61a1a5132f844633dd5a922d7d526bfc143acc5f138fe32e2
+    sprite: {fileID: 21300000, guid: 86961a16c86ef574cbae937ae37e4cf2, type: 3}
+  - id: chives-growing
+    source: public/assets/sprites/plants/chives/growing@2x.webp
+    sha256: 7a726e569c91bd891e7eed26699bb04173742a819493c5899828ce5ef4f35f7c
+    sprite: {fileID: 21300000, guid: 939e073986044494c8448007eab93725, type: 3}
+  - id: chives-bud
+    source: public/assets/sprites/plants/chives/bud@2x.webp
+    sha256: 9b0609e1da2f4942967519dd96e3699d80d15c88b323e2a4d4dfec6517faebc7
+    sprite: {fileID: 21300000, guid: abec115d0cf2d7244b088668812e39d9, type: 3}
+  - id: chives-ready
+    source: public/assets/sprites/plants/chives/ready@2x.webp
+    sha256: 3bfd4fa4419eb2d8a10d9a0a0eb00d3b6d3db37fe4e43de06e999d37a359a16e
+    sprite: {fileID: 21300000, guid: 8eba87beb7c15064a90897588c3a4e22, type: 3}
+  - id: chives-weak
+    source: public/assets/sprites/plants/chives/weak@2x.webp
+    sha256: 0c88d200de679bca3d71319a0d2a8e7a2ef64797d7d83f61007049465385417d
+    sprite: {fileID: 21300000, guid: f2a8730bf9cf1ea42a75b408b566f81d, type: 3}
+  - id: crystal_lotus-sprout
+    source: public/assets/sprites/plants/crystal_lotus/sprout@2x.webp
+    sha256: 2ddc0d012ec09041f79fa20dc4b9049bd8b8b9d8a14ad9d52f86c008ed7af0f7
+    sprite: {fileID: 21300000, guid: e4be1e4bf68248d488c541b397d3f473, type: 3}
+  - id: crystal_lotus-growing
+    source: public/assets/sprites/plants/crystal_lotus/growing@2x.webp
+    sha256: 35cb68591f862c635eae76d30faa9acea90d0b4bf6538e721b1aa8165fd3dc1f
+    sprite: {fileID: 21300000, guid: cbc7d84e7cd6e6b4682040cfd11f886c, type: 3}
+  - id: crystal_lotus-bud
+    source: public/assets/sprites/plants/crystal_lotus/bud@2x.webp
+    sha256: c2c458befac07f08a9a3a4541a96c6cf810d663024cd29094495e6f4b21b64ca
+    sprite: {fileID: 21300000, guid: d6c3e7fa1ea49004491d3a90bd13b7c8, type: 3}
+  - id: crystal_lotus-ready
+    source: public/assets/sprites/plants/crystal_lotus/ready@2x.webp
+    sha256: 8a86796c666ce813f71b42ff2dec051241b699ef24e9e871fba32ba37c0185da
+    sprite: {fileID: 21300000, guid: 5a2fbb80c6c5f574ab30bd9bda76ec5e, type: 3}
+  - id: crystal_lotus-weak
+    source: public/assets/sprites/plants/crystal_lotus/weak@2x.webp
+    sha256: 975b18c4541af2c447f51b332f4052c08e963cdd033e050d5cb6576e51d0abd3
+    sprite: {fileID: 21300000, guid: 4566cb59e04f28747b091a0e6d70627a, type: 3}
+  - id: cucumber-sprout
+    source: public/assets/sprites/plants/cucumber/sprout@2x.webp
+    sha256: d37ab11902b18a7ad8bc562dc4a79903689513a06fd66e5ad52782006dacccc2
+    sprite: {fileID: 21300000, guid: a43751dffba2b8e4bbc5641535e96f6c, type: 3}
+  - id: cucumber-growing
+    source: public/assets/sprites/plants/cucumber/growing@2x.webp
+    sha256: 88d7fa1b7794d6c5b46bd8bccd2cd54a3669793a2737bc1d8ee2384d0e111736
+    sprite: {fileID: 21300000, guid: 2f098dc8f9e53654a882418452bf4000, type: 3}
+  - id: cucumber-bud
+    source: public/assets/sprites/plants/cucumber/bud@2x.webp
+    sha256: 772589ef17fb9cd6e633512e33f311bb71d74c03a7e295e1ad8e3b59bf66fbc2
+    sprite: {fileID: 21300000, guid: 2eebb0c665ba1b547ae05b62694a4a42, type: 3}
+  - id: cucumber-ready
+    source: public/assets/sprites/plants/cucumber/ready@2x.webp
+    sha256: e81ff3eb1e40de60830d300a2339c186ec3ca87c00d862755af31fa4b3b80da5
+    sprite: {fileID: 21300000, guid: 0e5cd8ad9e386544da12a5ea6b6f0049, type: 3}
+  - id: cucumber-weak
+    source: public/assets/sprites/plants/cucumber/weak@2x.webp
+    sha256: 41d257adb465939546cc67137c8f59d51cd0653aa84c86a03cdc7730ce7b3939
+    sprite: {fileID: 21300000, guid: daa43406e87319a489acde1248a8eb94, type: 3}
+  - id: daffodil-sprout
+    source: public/assets/sprites/plants/daffodil/sprout@2x.webp
+    sha256: 519c2f26aa303349a6987c4f25d55c70931ebb0d8b75bc028a6bf09d1a9dd93b
+    sprite: {fileID: 21300000, guid: be0bd1df8abf3da45b457bab2ead2b1d, type: 3}
+  - id: daffodil-growing
+    source: public/assets/sprites/plants/daffodil/growing@2x.webp
+    sha256: 95b23c38940ebc3137ec436753c8e59750f637ea7b511a88fe4a1310ddba830f
+    sprite: {fileID: 21300000, guid: 2b6cd96ba19aedf438b4a52313e7f56c, type: 3}
+  - id: daffodil-bud
+    source: public/assets/sprites/plants/daffodil/bud@2x.webp
+    sha256: 4a0e653229fcab0763643dd26fdc221daa79298a1944e12978749f749203e934
+    sprite: {fileID: 21300000, guid: 56e42dab62e8d9149b13e324cd7a168e, type: 3}
+  - id: daffodil-ready
+    source: public/assets/sprites/plants/daffodil/ready@2x.webp
+    sha256: 047179111b72ed61a509d2926f2d6b3b4ee3f1831d240375ae7acfc43e47a9b9
+    sprite: {fileID: 21300000, guid: 13603b5720c52674099aaa35e342b043, type: 3}
+  - id: daffodil-weak
+    source: public/assets/sprites/plants/daffodil/weak@2x.webp
+    sha256: 1f2e5aab1bf6ed7079a0e176ea627f4b7e5f69d51396a93e7df2bcca095203b0
+    sprite: {fileID: 21300000, guid: a359cc8f9c4f6204d9260cd21f96f5cd, type: 3}
+  - id: dahlia-sprout
+    source: public/assets/sprites/plants/dahlia/sprout@2x.webp
+    sha256: b33ca9417bd39cd075b322292b3008997bee9a47a07a05915a06c2264f05e512
+    sprite: {fileID: 21300000, guid: 3b4672c8e26bae84295af4b3a332dcdf, type: 3}
+  - id: dahlia-growing
+    source: public/assets/sprites/plants/dahlia/growing@2x.webp
+    sha256: 60520528e60608b092b1e0606d2d06a9562363951588028322917529adbdad53
+    sprite: {fileID: 21300000, guid: 7aa4498904bedbc4db52bf2752865070, type: 3}
+  - id: dahlia-bud
+    source: public/assets/sprites/plants/dahlia/bud@2x.webp
+    sha256: c59ba91c0a596329fa68796a9cdf90541281b5ee9ba536261f7751e14d39ee9a
+    sprite: {fileID: 21300000, guid: 4ea4dbf5c8d2e2e49bb067bd9f48de2c, type: 3}
+  - id: dahlia-ready
+    source: public/assets/sprites/plants/dahlia/ready@2x.webp
+    sha256: 4557cb17364c39dedf270ed00ad56e2a49847ad81cbbce568d6a51da407e446f
+    sprite: {fileID: 21300000, guid: b3b53fba76c75a14499f1d154044e766, type: 3}
+  - id: dahlia-weak
+    source: public/assets/sprites/plants/dahlia/weak@2x.webp
+    sha256: 64eed088dc85dd600f5eaf4f7bc78834fc9fa598be27a0f45249c0cd97c2bcce
+    sprite: {fileID: 21300000, guid: c55ef0c521310834c9a1841d546543f1, type: 3}
+  - id: damask_rose-sprout
+    source: public/assets/sprites/plants/damask_rose/sprout@2x.webp
+    sha256: 00bf3b3f74b6c62a7e01470e949696c88c0fdc7e47c4fb85cfcc2159102a2e8a
+    sprite: {fileID: 21300000, guid: 58a451df71ed83d429673ed71f3a5979, type: 3}
+  - id: damask_rose-growing
+    source: public/assets/sprites/plants/damask_rose/growing@2x.webp
+    sha256: cad51c955bce14e4f59e4b188e15fd424ac031b8f7d9e6f8365f90b2b0ddb8d0
+    sprite: {fileID: 21300000, guid: 9af40e5bc6d0df946bcee11a929c9db3, type: 3}
+  - id: damask_rose-bud
+    source: public/assets/sprites/plants/damask_rose/bud@2x.webp
+    sha256: 63347d338bd1b54f7d6cb05cefe8c62a1b035612ebce09de6e1ecaf66a4624f6
+    sprite: {fileID: 21300000, guid: 1f5ad1d9e93467a4298ed610d02c535b, type: 3}
+  - id: damask_rose-ready
+    source: public/assets/sprites/plants/damask_rose/ready@2x.webp
+    sha256: b98f3d4b2df3768e935068c339d1b951b1f9b788bc5e0ffa47eeb251f5a7100a
+    sprite: {fileID: 21300000, guid: d955a6fc914ef324a8fd732e1e98f227, type: 3}
+  - id: damask_rose-weak
+    source: public/assets/sprites/plants/damask_rose/weak@2x.webp
+    sha256: 0ad00a1def9c0b4b3896b8a7f88d3fe1a1d50ab1fbb039ab71a80ccd17cb778e
+    sprite: {fileID: 21300000, guid: 21e982c8da140ea4e8a8bd3fba3a5463, type: 3}
+  - id: dill-sprout
+    source: public/assets/sprites/plants/dill/sprout@2x.webp
+    sha256: 53d2abd19fda954e5505faa07db1025454b1f34bdfbb12aaa8bf86aa77bedce2
+    sprite: {fileID: 21300000, guid: 4af520ab7fa8a614f9eb9f9316c9e9cb, type: 3}
+  - id: dill-growing
+    source: public/assets/sprites/plants/dill/growing@2x.webp
+    sha256: b7d4f3c3b83943b22dd95218483fb3d9b8aab03a2307b133a4dc87c5b34ee0f2
+    sprite: {fileID: 21300000, guid: f750272bb3e98f04bba89e46867b3bbf, type: 3}
+  - id: dill-bud
+    source: public/assets/sprites/plants/dill/bud@2x.webp
+    sha256: ea5f835f2485f8b2209c651d335c3d8963704d0baa138e55c423b55e8dd8a637
+    sprite: {fileID: 21300000, guid: 464da8512f4bd7f4282e921c1fe443eb, type: 3}
+  - id: dill-ready
+    source: public/assets/sprites/plants/dill/ready@2x.webp
+    sha256: 1bcdff80dcd436bb96804cf7411868b3b7ca77552dd0333e33c858b31ecfaecd
+    sprite: {fileID: 21300000, guid: 0e1e6f39e3407544d8bf969c80135491, type: 3}
+  - id: dill-weak
+    source: public/assets/sprites/plants/dill/weak@2x.webp
+    sha256: 0b046182e7fbb6b58ca2950e420906a509ad700db4dda00f5d5c9ac86b1e39fc
+    sprite: {fileID: 21300000, guid: df399965fe26466418f983804de476b5, type: 3}
+  - id: fire_crocus-sprout
+    source: public/assets/sprites/plants/fire_crocus/sprout@2x.webp
+    sha256: c0ec009b050893b6dc88c8022bb20b9a3b67b9f66820b83d9a80f4c3c6a90777
+    sprite: {fileID: 21300000, guid: 7b0323dc947b4c944b6ca10b78684c6a, type: 3}
+  - id: fire_crocus-growing
+    source: public/assets/sprites/plants/fire_crocus/growing@2x.webp
+    sha256: 0815deb405c203701b42967bcd99dd7e3ac09f3ed381660a61d32d50d30e8ce7
+    sprite: {fileID: 21300000, guid: fb23076e2cd67b04f8bb2778ff1c806a, type: 3}
+  - id: fire_crocus-bud
+    source: public/assets/sprites/plants/fire_crocus/bud@2x.webp
+    sha256: 418aabe06219593b0605274a7dec0c6dd12bc26a1771e0b65c052ef9a52e1aa5
+    sprite: {fileID: 21300000, guid: a7fed50a2c0b1da438c675373b1c1ea6, type: 3}
+  - id: fire_crocus-ready
+    source: public/assets/sprites/plants/fire_crocus/ready@2x.webp
+    sha256: 11531f1f0311f40822b8bbb816959e23f5222e136f367f1efd8bfe53a308d046
+    sprite: {fileID: 21300000, guid: ca65da02f07b0974e9cb0f7030aefa3b, type: 3}
+  - id: fire_crocus-weak
+    source: public/assets/sprites/plants/fire_crocus/weak@2x.webp
+    sha256: c570963ee7c2eafdcf2cde75a6e417925adf03a9ad94ca32c1cfaf66b8b1a663
+    sprite: {fileID: 21300000, guid: fba44e2948e57fd4684c58040d22b6ee, type: 3}
+  - id: ginger-sprout
+    source: public/assets/sprites/plants/ginger/sprout@2x.webp
+    sha256: f6490104190f0d7864e774f9ef8b5d5180e774d5aa7547bc774ab5371ace6b6a
+    sprite: {fileID: 21300000, guid: 25aaef2a1dea40e408026a8dd944fc8f, type: 3}
+  - id: ginger-growing
+    source: public/assets/sprites/plants/ginger/growing@2x.webp
+    sha256: 7620f8c0fdbfe123341259c6fdb502247863adff18f32650e5549e3a87d88535
+    sprite: {fileID: 21300000, guid: 3bebd98d4af0fb9438d1f5d8a970e948, type: 3}
+  - id: ginger-bud
+    source: public/assets/sprites/plants/ginger/bud@2x.webp
+    sha256: f28f0e7dee90bbee45a3391c0d9d4ff5d268fc452191b3e5c984ca7b8580b5f0
+    sprite: {fileID: 21300000, guid: 2be727c7545b7b241b355dfe09a4397a, type: 3}
+  - id: ginger-ready
+    source: public/assets/sprites/plants/ginger/ready@2x.webp
+    sha256: 2d74d75137f3a2a40ad8092d717e05078ac2770518df8cea609fcd087b87b056
+    sprite: {fileID: 21300000, guid: eb678191ce5a77248aef8c2124fdbcb1, type: 3}
+  - id: ginger-weak
+    source: public/assets/sprites/plants/ginger/weak@2x.webp
+    sha256: 39c4e9708710b1765e338f2ba49bd5244783819df14bee0b2e07f53b8033e54f
+    sprite: {fileID: 21300000, guid: fd089c7a7ab89244dabdb6523e58b557, type: 3}
+  - id: golden_waterlily-sprout
+    source: public/assets/sprites/plants/golden_waterlily/sprout@2x.webp
+    sha256: e640aa8de74c4fcfd943c0e07668f3662550052fc4cd1a94a1d51690547d51e1
+    sprite: {fileID: 21300000, guid: 5905b65fef2fe4940b3489d503c57531, type: 3}
+  - id: golden_waterlily-growing
+    source: public/assets/sprites/plants/golden_waterlily/growing@2x.webp
+    sha256: 82914f61265033601d57abe22194be47adfdb3c1295edf2cd9c152776e6909b1
+    sprite: {fileID: 21300000, guid: 4ba992615093d9b4a9247eca55ff0abf, type: 3}
+  - id: golden_waterlily-bud
+    source: public/assets/sprites/plants/golden_waterlily/bud@2x.webp
+    sha256: b64e41804b91756cc6e438dc752779613eeddcef6c63150fc8a4b22ce5054eeb
+    sprite: {fileID: 21300000, guid: 17b5b2d3f22d37f41ae39b1d9c57f12f, type: 3}
+  - id: golden_waterlily-ready
+    source: public/assets/sprites/plants/golden_waterlily/ready@2x.webp
+    sha256: 7882199c85d35808c1f698f0a9c335b99c17335165bdcfce3d18c395ac237458
+    sprite: {fileID: 21300000, guid: 9ea4bb4d42225f44982483652d2aac0b, type: 3}
+  - id: golden_waterlily-weak
+    source: public/assets/sprites/plants/golden_waterlily/weak@2x.webp
+    sha256: ef8c7cd8d6692dd89fb18ddc2b7a460bb564fde5cf623c0980cb62688cd1e0be
+    sprite: {fileID: 21300000, guid: 51d01393fd2d2fd42ae1f6b1970b5c34, type: 3}
+  - id: grandma_orchid-sprout
+    source: public/assets/sprites/plants/grandma_orchid/sprout@2x.webp
+    sha256: dad2b2dba7ce971b2dd17c0d6bc2c2b33b0c764c6e532841a7885daf66ffa319
+    sprite: {fileID: 21300000, guid: d3bf6e1eeda681541bd722c2b0015678, type: 3}
+  - id: grandma_orchid-growing
+    source: public/assets/sprites/plants/grandma_orchid/growing@2x.webp
+    sha256: ee9e3916cb6b530dfc19dfbf49f4f8f70c1eaa9f55dcff5419f189b8f95396a1
+    sprite: {fileID: 21300000, guid: 38dadfa126616ee4cb7126c0db691af3, type: 3}
+  - id: grandma_orchid-bud
+    source: public/assets/sprites/plants/grandma_orchid/bud@2x.webp
+    sha256: b76752a1068bb8473499e8316eacb27633e23f6b697784d3bdf0abeaf86e2861
+    sprite: {fileID: 21300000, guid: 61a47a84722f69e46a9ba4b9478fa40b, type: 3}
+  - id: grandma_orchid-ready
+    source: public/assets/sprites/plants/grandma_orchid/ready@2x.webp
+    sha256: b9d1034b57b96e5a806c4f4c7f283b5d352fceef57648cbbfb05bda6500df1b1
+    sprite: {fileID: 21300000, guid: 4e94759460ab3884089e16b5e220b5c7, type: 3}
+  - id: grandma_orchid-weak
+    source: public/assets/sprites/plants/grandma_orchid/weak@2x.webp
+    sha256: 17a62185204990376d8631963b0bc9bf3d31b893949d8ce3902510a1845e53d6
+    sprite: {fileID: 21300000, guid: 73e6a57d7d0d7aa44a67a04565ea2538, type: 3}
+  - id: hibiscus-sprout
+    source: public/assets/sprites/plants/hibiscus/sprout@2x.webp
+    sha256: ade75841c9a8b6454ced166d9348dc1d5e3388390020d534f31338cdab846416
+    sprite: {fileID: 21300000, guid: 857203dc2db42de428a5fa800ad434c6, type: 3}
+  - id: hibiscus-growing
+    source: public/assets/sprites/plants/hibiscus/growing@2x.webp
+    sha256: ef59790dc282522991f1d4eaaa289b43c1e2e5429c5b119ccfe8fd770791ae8a
+    sprite: {fileID: 21300000, guid: d213bcd89fa4b2846863f9fc776b84b3, type: 3}
+  - id: hibiscus-bud
+    source: public/assets/sprites/plants/hibiscus/bud@2x.webp
+    sha256: cf09dedc60ab4b43d112b097a6ece3204e15a1ed4eb1c049949fb7de8a0c448a
+    sprite: {fileID: 21300000, guid: c67616dbf8a721349a097395f193d8ed, type: 3}
+  - id: hibiscus-ready
+    source: public/assets/sprites/plants/hibiscus/ready@2x.webp
+    sha256: 8d5995795ed53dc58bf68e081994cfecff39117ba0b6e99b6e9afe6b097ba938
+    sprite: {fileID: 21300000, guid: f2a6680626b0e154997e58af863384a0, type: 3}
+  - id: hibiscus-weak
+    source: public/assets/sprites/plants/hibiscus/weak@2x.webp
+    sha256: 797568b560bb9d0f6ff923b55af9a0256d0eace106e89891375e1698be9fb9a8
+    sprite: {fileID: 21300000, guid: a7acf85a47ec0824a9ef0dd730826d16, type: 3}
+  - id: hydrangea-sprout
+    source: public/assets/sprites/plants/hydrangea/sprout@2x.webp
+    sha256: a85359fb9158e321a7a810ae34842682a6d974bbcbb61d03b6afae01f1eff463
+    sprite: {fileID: 21300000, guid: f17579f4afbeb7c4ab0f91314202b50a, type: 3}
+  - id: hydrangea-growing
+    source: public/assets/sprites/plants/hydrangea/growing@2x.webp
+    sha256: a73d94d7a092da5706f1eaa0b66f2c30ad70c944b056a3bc255d44ba94a5d78c
+    sprite: {fileID: 21300000, guid: 2e746aa1931146d44a22bae5bf35f52f, type: 3}
+  - id: hydrangea-bud
+    source: public/assets/sprites/plants/hydrangea/bud@2x.webp
+    sha256: 0cdc8fd2ff4ce1c66c8b48763f3c0002dabbdd809b0d6e15dfcf3b6613bce3df
+    sprite: {fileID: 21300000, guid: cf8ba07d1ce7c354cb75146d790a56c8, type: 3}
+  - id: hydrangea-ready
+    source: public/assets/sprites/plants/hydrangea/ready@2x.webp
+    sha256: 50f87e21cef4e7933aaa72fbab24594fe9b7d51342b2d4149752e39fbdeec26f
+    sprite: {fileID: 21300000, guid: de829bd216cfc8b4ca631310175ad78a, type: 3}
+  - id: hydrangea-weak
+    source: public/assets/sprites/plants/hydrangea/weak@2x.webp
+    sha256: 74c530b056ffc160c8c6437ee8be47a0f481412c16285424b435f238b5e3c3a2
+    sprite: {fileID: 21300000, guid: 25463e3c2ff452944a19593e455f8752, type: 3}
+  - id: iris-sprout
+    source: public/assets/sprites/plants/iris/sprout@2x.webp
+    sha256: 641dc11f7e6bd1e3507de1bce5b2d49573864aabc70382654b6f601f7ebfcf79
+    sprite: {fileID: 21300000, guid: fbad91796c474044ba85f9d310a638c0, type: 3}
+  - id: iris-growing
+    source: public/assets/sprites/plants/iris/growing@2x.webp
+    sha256: a8d219bcacbfd0bfea20bc8f09de88fe5e65a43b1fca47bf1bacc30bf4cb52c1
+    sprite: {fileID: 21300000, guid: 3ff2afea770269440ae5fd534565cdc3, type: 3}
+  - id: iris-bud
+    source: public/assets/sprites/plants/iris/bud@2x.webp
+    sha256: a0e909f6d28cae475d8b8ccc8ec8e893c179896adf32e64bdb679eab2ae42332
+    sprite: {fileID: 21300000, guid: b95d951ed1e499e42a57d91d873b8940, type: 3}
+  - id: iris-ready
+    source: public/assets/sprites/plants/iris/ready@2x.webp
+    sha256: e0cffb402372ded0f81bc1ca009f1817d1ad06502725986f4befa767cd6cb2b9
+    sprite: {fileID: 21300000, guid: 29f8e4c734e7c194c9abd9f6bc5aeb32, type: 3}
+  - id: iris-weak
+    source: public/assets/sprites/plants/iris/weak@2x.webp
+    sha256: e2516f5b86474d0098a22cab1f2a1b15ccbc65a81d6b367a7116934303cba787
+    sprite: {fileID: 21300000, guid: af739961cb5740f4aa6aebf8129d12db, type: 3}
+  - id: lettuce-sprout
+    source: public/assets/sprites/plants/lettuce/sprout@2x.webp
+    sha256: 82e3e74149640f259cf36d8c8680a572ebe9db57a956f9760a40d6a2ca03ba83
+    sprite: {fileID: 21300000, guid: 9d15fe428c9ec41479778b23453d1300, type: 3}
+  - id: lettuce-growing
+    source: public/assets/sprites/plants/lettuce/growing@2x.webp
+    sha256: 83ec89caf284aa38ef49c236c6f23563bb6c6ffe393a063d81f02908f9df2ce8
+    sprite: {fileID: 21300000, guid: 434d5f204fff01047b7f2fe386293484, type: 3}
+  - id: lettuce-bud
+    source: public/assets/sprites/plants/lettuce/bud@2x.webp
+    sha256: 4d75d262ca1ce9d9cf44bb4c3f20fb5efa444ef9b2da4e2bd5482a15a55d022b
+    sprite: {fileID: 21300000, guid: 41abb7a214f9f434d84564540b0a2b13, type: 3}
+  - id: lettuce-ready
+    source: public/assets/sprites/plants/lettuce/ready@2x.webp
+    sha256: f9c8b8790e6ab2045ddeea73b1c4d1b4c6bef44bf906935077596bd0446029d7
+    sprite: {fileID: 21300000, guid: 95fe53b4b6e356f4e93c805b4244d9e3, type: 3}
+  - id: lettuce-weak
+    source: public/assets/sprites/plants/lettuce/weak@2x.webp
+    sha256: 87291238cff4c722523b0bc39739bca9329072239c674d469b9280a18cd974cc
+    sprite: {fileID: 21300000, guid: b1e2762de77391c49a30a2764172c065, type: 3}
+  - id: lucky_bamboo-sprout
+    source: public/assets/sprites/plants/lucky_bamboo/sprout@2x.webp
+    sha256: 7b1252fe923461ada09b0fe5aede7dc51a3e9ccd0b00dd4a4405857a3f93170b
+    sprite: {fileID: 21300000, guid: f826546e63640994faafbd4f31734513, type: 3}
+  - id: lucky_bamboo-growing
+    source: public/assets/sprites/plants/lucky_bamboo/growing@2x.webp
+    sha256: 50e360d70a9689f68b19acb1491e22c613b2314efc85ce76f452a064d3608af9
+    sprite: {fileID: 21300000, guid: 2ce7d7ecd80a94b4a818de7bf12817ca, type: 3}
+  - id: lucky_bamboo-bud
+    source: public/assets/sprites/plants/lucky_bamboo/bud@2x.webp
+    sha256: a15a0026a88af170ba208206489826a57504e1c6554245116d0c688b2e9077be
+    sprite: {fileID: 21300000, guid: 24b3cf5bfd93fde48bbf7d1b0f90cc71, type: 3}
+  - id: lucky_bamboo-ready
+    source: public/assets/sprites/plants/lucky_bamboo/ready@2x.webp
+    sha256: 8f756a640d5df862216d1c4aa841532616dec507244348c0f347eaa7926797ec
+    sprite: {fileID: 21300000, guid: 91d11cd4c205c3c4ba69313160976895, type: 3}
+  - id: lucky_bamboo-weak
+    source: public/assets/sprites/plants/lucky_bamboo/weak@2x.webp
+    sha256: 6074f25c9b1171ceaebfb7321fbbf9d7a74a6eee5d5b3872e21ffc30001fa49c
+    sprite: {fileID: 21300000, guid: 7cc1171c1522b924ea6fa111fc72f93c, type: 3}
+  - id: marigold-sprout
+    source: public/assets/sprites/plants/marigold/sprout@2x.webp
+    sha256: 536c494f9ccb5d05958fd14433d427c9a6fce7c63d61d29d1ee28e1940ec210d
+    sprite: {fileID: 21300000, guid: d101863a9b9d90046920d64db1ec8e52, type: 3}
+  - id: marigold-growing
+    source: public/assets/sprites/plants/marigold/growing@2x.webp
+    sha256: ad777c8376f98059eef593e44cff12750a6ef9988588081f1536cb3e09142314
+    sprite: {fileID: 21300000, guid: 14505e10508361340a570e5a51026451, type: 3}
+  - id: marigold-bud
+    source: public/assets/sprites/plants/marigold/bud@2x.webp
+    sha256: da25afdcdfebe9eefa745e8b16aab77c0666f065bf765ce2e06989f543f3174a
+    sprite: {fileID: 21300000, guid: 16af033657399d94ba5e5c148e78cf9a, type: 3}
+  - id: marigold-ready
+    source: public/assets/sprites/plants/marigold/ready@2x.webp
+    sha256: 1432e64f5c8da99756ed45a83f5cf0f16fa334beaa0b17a46908cce5e094f664
+    sprite: {fileID: 21300000, guid: 6ad5dc707a0a07441a62186d954fa04d, type: 3}
+  - id: marigold-weak
+    source: public/assets/sprites/plants/marigold/weak@2x.webp
+    sha256: 3a0b987d4a7df5fa5e7cf4fdc27ffa1f130fe40a5382f8f39b81f9d4cd71da1f
+    sprite: {fileID: 21300000, guid: 2ac9e9dc30d339f40b66d190c0d857b9, type: 3}
+  - id: mint-sprout
+    source: public/assets/sprites/plants/mint/sprout@2x.webp
+    sha256: 72cee59c4e17ee59bb060a222344f7eb7c5083d6f88e3d2f21674c81d213612d
+    sprite: {fileID: 21300000, guid: 5971921641e5b564b8b7ba964f1034a3, type: 3}
+  - id: mint-growing
+    source: public/assets/sprites/plants/mint/growing@2x.webp
+    sha256: d655dcd80df9e95a77fa55bf1771285e04757306f5b84f3b90552e71af56743e
+    sprite: {fileID: 21300000, guid: 86a019666a1939b48827f8292cb9366b, type: 3}
+  - id: mint-bud
+    source: public/assets/sprites/plants/mint/bud@2x.webp
+    sha256: 491c65f594966111adad733ccc3dcc29328cc01465d93dcef1a24d1acbe679d8
+    sprite: {fileID: 21300000, guid: e1e48dfb03f72f547b1ea9ca0b4bbaec, type: 3}
+  - id: mint-ready
+    source: public/assets/sprites/plants/mint/ready@2x.webp
+    sha256: a2ee6b44e3ad081246e3190087c24545beace863779d0978802444a554455768
+    sprite: {fileID: 21300000, guid: 52bfe9691e8ddbe4c869cea75c667005, type: 3}
+  - id: mint-weak
+    source: public/assets/sprites/plants/mint/weak@2x.webp
+    sha256: 83cd7d4b628c03a0c0006473c6c9cf6ab8f31248fdf2b74dffeb95d635b00ecb
+    sprite: {fileID: 21300000, guid: c7af9131266b0fe41ae91dc3fc2a8cae, type: 3}
+  - id: moon_fern-sprout
+    source: public/assets/sprites/plants/moon_fern/sprout@2x.webp
+    sha256: 34ebc17c1f74992900c4c15f528fa3cb1562f4537f8a310c76db538ea8ee61bb
+    sprite: {fileID: 21300000, guid: b7a6f16ccf274164e983f73e4cde035c, type: 3}
+  - id: moon_fern-growing
+    source: public/assets/sprites/plants/moon_fern/growing@2x.webp
+    sha256: 0ac0205c49a2a3d3d9f412d42256d74d3d5ae4474ff3de0f341c3d4615192463
+    sprite: {fileID: 21300000, guid: 11b0ec95003a24f4e841c7850c79f2c6, type: 3}
+  - id: moon_fern-bud
+    source: public/assets/sprites/plants/moon_fern/bud@2x.webp
+    sha256: 6b2a2360b21e462d6548eb3ced5c4a6eec297cd874fc9ab6ae0c3bf798368ba3
+    sprite: {fileID: 21300000, guid: 97910a54fd6c18944aa7a412d9a4aa00, type: 3}
+  - id: moon_fern-ready
+    source: public/assets/sprites/plants/moon_fern/ready@2x.webp
+    sha256: fb4778264bcb753c6dc2abfc137ae8bd7126e52a13658424b607b14563cdcc72
+    sprite: {fileID: 21300000, guid: 6f1b4fc0a4fe64746a9c9a07a3f95bb9, type: 3}
+  - id: moon_fern-weak
+    source: public/assets/sprites/plants/moon_fern/weak@2x.webp
+    sha256: 71391ecb0c7272ffdc28feda0821ab939ec4816472ea5729ef9b16448e45db79
+    sprite: {fileID: 21300000, guid: e23138a445911c846af6a3d9c2c9777a, type: 3}
+  - id: night_cactus-sprout
+    source: public/assets/sprites/plants/night_cactus/sprout@2x.webp
+    sha256: 268297523dd87f3a7c8e25249d27440801c8625c3175336d7b24ee4d6da56e6b
+    sprite: {fileID: 21300000, guid: 2855f2fdc2b4c7e4e930df08e931fe22, type: 3}
+  - id: night_cactus-growing
+    source: public/assets/sprites/plants/night_cactus/growing@2x.webp
+    sha256: 5c1fdcff60e3847560b2be14754bea146b3e351fec5db26bb8fec737a7f7f8ff
+    sprite: {fileID: 21300000, guid: 29949dc433f3db84289c3ee7b9a4b5d1, type: 3}
+  - id: night_cactus-bud
+    source: public/assets/sprites/plants/night_cactus/bud@2x.webp
+    sha256: bcf9a374667d80b5eceb48b2ff48291013e6a43e5bbd66230a91736641198672
+    sprite: {fileID: 21300000, guid: 48f7d890b3263cb4f8e829fa073ef4ec, type: 3}
+  - id: night_cactus-ready
+    source: public/assets/sprites/plants/night_cactus/ready@2x.webp
+    sha256: d80c89d99e3f7abd88cfbea65163c9da29636664dbe78d129796346f78c8aaf0
+    sprite: {fileID: 21300000, guid: 3d21dad82b38b0847aaae91056038e75, type: 3}
+  - id: night_cactus-weak
+    source: public/assets/sprites/plants/night_cactus/weak@2x.webp
+    sha256: 3d7a10092ecd23133f117b90b80ddeacdf0d5bf8ffc693338737a6deb82d9487
+    sprite: {fileID: 21300000, guid: e59e77a279b38254999dfbacda71a57b, type: 3}
+  - id: orchid-sprout
+    source: public/assets/sprites/plants/orchid/sprout@2x.webp
+    sha256: 81a130070b6be38e254e222ef6ffee731c63f32cc7dbf3f3d7e0b2b705e0cbd8
+    sprite: {fileID: 21300000, guid: 7a013a400dbcc8c48aa5acdbbe0150ab, type: 3}
+  - id: orchid-growing
+    source: public/assets/sprites/plants/orchid/growing@2x.webp
+    sha256: 541d3c2f1e111d6bb82a69a1de40ff004d2c64b46cb2e4de8f6cbd3bd91c30b3
+    sprite: {fileID: 21300000, guid: 9a3abf9f3c75c0b47a9a597c09559d73, type: 3}
+  - id: orchid-bud
+    source: public/assets/sprites/plants/orchid/bud@2x.webp
+    sha256: 755056adaa3d64edf1d47dfe16314588c16a3d7e88bbacd4ab97a58c6e3320eb
+    sprite: {fileID: 21300000, guid: 7ac687bbd822e9e4497710b75759a7f3, type: 3}
+  - id: orchid-ready
+    source: public/assets/sprites/plants/orchid/ready@2x.webp
+    sha256: d3a900d88e7d3182adf45159f7465c2363481e54f34afab0afa5b2a8401244d4
+    sprite: {fileID: 21300000, guid: aa8a2e81acd444b499ffb4ac10f7aa7d, type: 3}
+  - id: orchid-weak
+    source: public/assets/sprites/plants/orchid/weak@2x.webp
+    sha256: 83eccd0d508f0afdf084badc789adc1b11a4229d715e6952e6b1b468ab1cad21
+    sprite: {fileID: 21300000, guid: 58cfc09f2e769474e8b7649517dae765, type: 3}
+  - id: peony-sprout
+    source: public/assets/sprites/plants/peony/sprout@2x.webp
+    sha256: 1ccfbb7422b30820a0d55d1bacb09f8a136be9be7cf32977432fcc9137d9e1ef
+    sprite: {fileID: 21300000, guid: 762a0402209d28d49ba661b0c9903e12, type: 3}
+  - id: peony-growing
+    source: public/assets/sprites/plants/peony/growing@2x.webp
+    sha256: fd0b49330a5b0c6a570e3d3750d44cfe4fe6af0a6b5c473e4a607984dccd5235
+    sprite: {fileID: 21300000, guid: 5f8e7802504810243b369e4638e9593b, type: 3}
+  - id: peony-bud
+    source: public/assets/sprites/plants/peony/bud@2x.webp
+    sha256: b5ef781477a0938294d84c3e37a9b61d9311904674b952a0bd67efc1986744db
+    sprite: {fileID: 21300000, guid: 254800529096e3b429512a6b40960669, type: 3}
+  - id: peony-ready
+    source: public/assets/sprites/plants/peony/ready@2x.webp
+    sha256: 88bb95443f5810af4cea8d4a628bcf7784608626152b9b0641dd5807d84a704c
+    sprite: {fileID: 21300000, guid: 2ed3f2737a721e04db0370814389a139, type: 3}
+  - id: peony-weak
+    source: public/assets/sprites/plants/peony/weak@2x.webp
+    sha256: c6166f14494dae0e6f61a078b4988cd6e23bf1d110419949236fc9a500ae6875
+    sprite: {fileID: 21300000, guid: 477cda9f5a020b74598a22db62f25e3b, type: 3}
+  - id: phoenix_blossom-sprout
+    source: public/assets/sprites/plants/phoenix_blossom/sprout@2x.webp
+    sha256: dab3ded80dcb2efa28b30e5023f17cc776a9c1c3f551c9bcab9f71829eee3a5a
+    sprite: {fileID: 21300000, guid: 40eb3f8baab467748a715fec0ed3a739, type: 3}
+  - id: phoenix_blossom-growing
+    source: public/assets/sprites/plants/phoenix_blossom/growing@2x.webp
+    sha256: ccf3d5eb75686f36d66a8dd7ec1711e90d1fe1f7aaaab386ca267cf06b739cac
+    sprite: {fileID: 21300000, guid: 376b4c72c2dcfbf4d84e0a3a52e9ed81, type: 3}
+  - id: phoenix_blossom-bud
+    source: public/assets/sprites/plants/phoenix_blossom/bud@2x.webp
+    sha256: 6db831e43c7651739b1a9070dc65b38f6baa0c03c2dfb3027589717d4bafd5bd
+    sprite: {fileID: 21300000, guid: 1a2f8f97ea5bfb34b9187949a72b7639, type: 3}
+  - id: phoenix_blossom-ready
+    source: public/assets/sprites/plants/phoenix_blossom/ready@2x.webp
+    sha256: 289edddd3aa332bbee8f2be68ebe1602fc7426af0298b1390e86a3f1a204c337
+    sprite: {fileID: 21300000, guid: 17ebff33b1a7ba84cbe2b01d5c948309, type: 3}
+  - id: phoenix_blossom-weak
+    source: public/assets/sprites/plants/phoenix_blossom/weak@2x.webp
+    sha256: 82974de22e8f06d84f2178f9b40237d88257fabfb5604eca54f90fb8ce04fb2e
+    sprite: {fileID: 21300000, guid: 3e1bec1cb304edb4aae89356040e5116, type: 3}
+  - id: pumpkin-sprout
+    source: public/assets/sprites/plants/pumpkin/sprout@2x.webp
+    sha256: bafba0d69489f310287bf479d975a9b0ecb2fb6f257fb0ca5d3a46e410bb9790
+    sprite: {fileID: 21300000, guid: 25c66a1ea52b82148a6e6c352010f8d1, type: 3}
+  - id: pumpkin-growing
+    source: public/assets/sprites/plants/pumpkin/growing@2x.webp
+    sha256: 1772ad1956fab6e59d06060458052f3d0cfe87cf7a6e03861efcb4066dd2901a
+    sprite: {fileID: 21300000, guid: 5c0066ff565667144bd9b31dab698317, type: 3}
+  - id: pumpkin-bud
+    source: public/assets/sprites/plants/pumpkin/bud@2x.webp
+    sha256: 0889c7d4b675b34ac42a11afd138d4e02fcaa93c1c867dd58782277075792432
+    sprite: {fileID: 21300000, guid: 9ee08efdc87c9b0479bb956fb3597012, type: 3}
+  - id: pumpkin-ready
+    source: public/assets/sprites/plants/pumpkin/ready@2x.webp
+    sha256: 7152e1566bde9f143c13a326ae99a8a8e9265e44839e1f607366ede02ef013b2
+    sprite: {fileID: 21300000, guid: 8c464e1eb564d064a9fd36c475795309, type: 3}
+  - id: pumpkin-weak
+    source: public/assets/sprites/plants/pumpkin/weak@2x.webp
+    sha256: a5f5a84a7fa1901acb02dd325bf79fa35e31426eccbd0aad0cb0e1cff6486c99
+    sprite: {fileID: 21300000, guid: af541f74d553ab648885377aad2ab6aa, type: 3}
+  - id: radish-sprout
+    source: public/assets/sprites/plants/radish/sprout@2x.webp
+    sha256: 9a56c66fc128d66629418ae6c4ce4858ea37e32965322140ad4338f426a6bc8e
+    sprite: {fileID: 21300000, guid: 86a3c4d72d6ef4847b861bfa471533cd, type: 3}
+  - id: radish-growing
+    source: public/assets/sprites/plants/radish/growing@2x.webp
+    sha256: d549d209344f15c47f837ed6c9a038e105908615deec4ffe981f2ac773be3905
+    sprite: {fileID: 21300000, guid: aefbe011522e2fe469d06c009350d7c4, type: 3}
+  - id: radish-bud
+    source: public/assets/sprites/plants/radish/bud@2x.webp
+    sha256: dd88339fbfe64d1d3a5f24bce1f6607413217158f8a63e7133500fd186b27098
+    sprite: {fileID: 21300000, guid: 6d55902ad48d92b48b7e71b4def469e0, type: 3}
+  - id: radish-ready
+    source: public/assets/sprites/plants/radish/ready@2x.webp
+    sha256: 47df060b03e291c55fab0292ffde453b1c2ef1ec249ddaa0ba2dd40236fded67
+    sprite: {fileID: 21300000, guid: 51f55af428e209c48bec7f847af79367, type: 3}
+  - id: radish-weak
+    source: public/assets/sprites/plants/radish/weak@2x.webp
+    sha256: 6d8080ef8788719f21a602c0730828f3f078cd5f2e85407686a9e153cdc9d16d
+    sprite: {fileID: 21300000, guid: 77dc9980de06345429df5909cef06f19, type: 3}
+  - id: sage-sprout
+    source: public/assets/sprites/plants/sage/sprout@2x.webp
+    sha256: c4085de640817793bdf0874b6c3cbcde30faa1b05a0d2c2a60d7828f21e5ae8d
+    sprite: {fileID: 21300000, guid: 5fdddd8cd38ea614b8a35899cb5e8988, type: 3}
+  - id: sage-growing
+    source: public/assets/sprites/plants/sage/growing@2x.webp
+    sha256: bf1abd0bb507de2e944d50838a6d5c658a618518a52c0cfa2229b71bb9be5bed
+    sprite: {fileID: 21300000, guid: 23097fa99e5b3f146ae0a3cf27ac5539, type: 3}
+  - id: sage-bud
+    source: public/assets/sprites/plants/sage/bud@2x.webp
+    sha256: 3dfc86478a4223d5b4ca24d0c7361750811f266b66ba9a107f2ae7a0c0c619aa
+    sprite: {fileID: 21300000, guid: 77910fc93c8e3b942a6f902405adb1c3, type: 3}
+  - id: sage-ready
+    source: public/assets/sprites/plants/sage/ready@2x.webp
+    sha256: 462326c906ab6d96ec060512df8970e5e44a50497366244bc35ceb0bbf32a3d2
+    sprite: {fileID: 21300000, guid: 971c6126412f9a541a6b4d1797d40cc8, type: 3}
+  - id: sage-weak
+    source: public/assets/sprites/plants/sage/weak@2x.webp
+    sha256: 3318c42bab1ca02cfcd6e038b013ba1f1ce6023f74b9d8a6a1a17e9c0ee75d3f
+    sprite: {fileID: 21300000, guid: 8fe508ec6e34add44a4765dbc70c3e35, type: 3}
+  - id: sapphire_iris-sprout
+    source: public/assets/sprites/plants/sapphire_iris/sprout@2x.webp
+    sha256: 97c280a3d43e3999e36d85ab64c7d74554e391132d9a55a474c5511c18aadbdf
+    sprite: {fileID: 21300000, guid: 53c94224e60bbc74e91f56f7ee011d27, type: 3}
+  - id: sapphire_iris-growing
+    source: public/assets/sprites/plants/sapphire_iris/growing@2x.webp
+    sha256: 21ac5941defa6366d80816e69c62f1c96df1fafd072aa556206344216980b2df
+    sprite: {fileID: 21300000, guid: e2e5048826dfd234083cf8849af49af1, type: 3}
+  - id: sapphire_iris-bud
+    source: public/assets/sprites/plants/sapphire_iris/bud@2x.webp
+    sha256: 62fa3edcfe6b365d9c05f8b7c65437333160ec91b389bab9c969891af9ffe94e
+    sprite: {fileID: 21300000, guid: b2dd3a74c83d23e4a978ab0e500940cf, type: 3}
+  - id: sapphire_iris-ready
+    source: public/assets/sprites/plants/sapphire_iris/ready@2x.webp
+    sha256: 26f4e82923f4b54b7c0905b40450aa4aca79307009b008c0ba47208184a62a52
+    sprite: {fileID: 21300000, guid: 70aa61c36f318b34e82cbbd24266cfae, type: 3}
+  - id: sapphire_iris-weak
+    source: public/assets/sprites/plants/sapphire_iris/weak@2x.webp
+    sha256: d74f70952c321fa926f69f6c8b88429c4ea26e64d4444acd2436df1277a1d388
+    sprite: {fileID: 21300000, guid: 3a2f2c0f63d15154fa29645bcfa32ad8, type: 3}
+  - id: scarlet_amaryllis-sprout
+    source: public/assets/sprites/plants/scarlet_amaryllis/sprout@2x.webp
+    sha256: 7c246bf1ac5a179802f96a512c51bf76ed7def4b0dcef969ec5ee2d6fcb43575
+    sprite: {fileID: 21300000, guid: dbdd946b8adb6cd4ebf86f1cba309ba3, type: 3}
+  - id: scarlet_amaryllis-growing
+    source: public/assets/sprites/plants/scarlet_amaryllis/growing@2x.webp
+    sha256: d974d576ff0be57f6fa2bb305c30a12b07591314d99270a049d52ef41670afd5
+    sprite: {fileID: 21300000, guid: 6ea53acad42c7ac489657202b7112b63, type: 3}
+  - id: scarlet_amaryllis-bud
+    source: public/assets/sprites/plants/scarlet_amaryllis/bud@2x.webp
+    sha256: 8ff715cb9113d03006b4525bb3f07d0f0b7855f2e7587c4b8e631d5ea7ba9571
+    sprite: {fileID: 21300000, guid: 296714097f0c7374a837bf4e7179c2ba, type: 3}
+  - id: scarlet_amaryllis-ready
+    source: public/assets/sprites/plants/scarlet_amaryllis/ready@2x.webp
+    sha256: c8ed0a6f0099faeb5a8c4876d1d4f50f5a99b4cf836f7c7742ac7c30f19d70f9
+    sprite: {fileID: 21300000, guid: ebc071e9221162345bfac9989157050b, type: 3}
+  - id: scarlet_amaryllis-weak
+    source: public/assets/sprites/plants/scarlet_amaryllis/weak@2x.webp
+    sha256: 693aa4a9a2d5307e8ffb1dd0462f0f4650e87a96717541f8529037e80937480f
+    sprite: {fileID: 21300000, guid: 2f13b918bc6916e42a4620aac68a73d8, type: 3}
+  - id: silver_edelweiss-sprout
+    source: public/assets/sprites/plants/silver_edelweiss/sprout@2x.webp
+    sha256: 4c6987416ec40f02403ce53d3324182620f08174f722635dd1263798b3bd0b4f
+    sprite: {fileID: 21300000, guid: e5469e13759abe641b895e21631bd14e, type: 3}
+  - id: silver_edelweiss-growing
+    source: public/assets/sprites/plants/silver_edelweiss/growing@2x.webp
+    sha256: b840db54794a1f58bb6f0fe8a08408caa996dd1d02fc7e87b37a2cb5c8b7c67b
+    sprite: {fileID: 21300000, guid: 96503e4686880cc40a035574d9cab7f1, type: 3}
+  - id: silver_edelweiss-bud
+    source: public/assets/sprites/plants/silver_edelweiss/bud@2x.webp
+    sha256: dcf878fe128712cf8679e1a7280618e1daaa2954a1b527390b31ba7e49a2b2d7
+    sprite: {fileID: 21300000, guid: 849b45dbd92efe94dbe82383e56a8e6f, type: 3}
+  - id: silver_edelweiss-ready
+    source: public/assets/sprites/plants/silver_edelweiss/ready@2x.webp
+    sha256: a66906deab6508caaa2bd10bf85bab5c8fac8adc23bcaf3530ab2fcd3862328e
+    sprite: {fileID: 21300000, guid: b96a3f461a04fe04aaeacc378bb031cc, type: 3}
+  - id: silver_edelweiss-weak
+    source: public/assets/sprites/plants/silver_edelweiss/weak@2x.webp
+    sha256: ddfcfff8356afbad55dd8fd0c7bd955ebe4f3af7678e9dabab7083424780f31e
+    sprite: {fileID: 21300000, guid: a810c4a2b5786534e9b8fe5bd96e0ab9, type: 3}
+  - id: star_jasmine-sprout
+    source: public/assets/sprites/plants/star_jasmine/sprout@2x.webp
+    sha256: 4c386030785a4a512ed8525b71c878a3585ce22f48a26e369c79151aad6abeed
+    sprite: {fileID: 21300000, guid: ef42b04f712da144ba7efb72f93ffa5f, type: 3}
+  - id: star_jasmine-growing
+    source: public/assets/sprites/plants/star_jasmine/growing@2x.webp
+    sha256: 4e8226505474157df84866cd72933953802f661fbf85b4be1be6ec962e667543
+    sprite: {fileID: 21300000, guid: 8cfcc2cebcc89ca468d63a5889ab5193, type: 3}
+  - id: star_jasmine-bud
+    source: public/assets/sprites/plants/star_jasmine/bud@2x.webp
+    sha256: ed3c05e820d2625c74828766bddb0eba7c084e0eb9608371fd03e0ef87fe6b01
+    sprite: {fileID: 21300000, guid: a0ce8a0fb4b972b43b5b055a5c06deb7, type: 3}
+  - id: star_jasmine-ready
+    source: public/assets/sprites/plants/star_jasmine/ready@2x.webp
+    sha256: 183bcea3b52bc868b6d4888729244de2da3f5b92b7023fd8278b3ca5926238cb
+    sprite: {fileID: 21300000, guid: 2dca912cb9efc404c894956ac26bfd75, type: 3}
+  - id: star_jasmine-weak
+    source: public/assets/sprites/plants/star_jasmine/weak@2x.webp
+    sha256: 6066916273fad436df2fc4ca654dad3e0790dbb7111613a2fc07a13b737493dc
+    sprite: {fileID: 21300000, guid: ac1887e5337bb804f880a61982447f96, type: 3}
+  - id: strawberry-sprout
+    source: public/assets/sprites/plants/strawberry/sprout@2x.webp
+    sha256: c27ada81c5902c4330831e0c96d8e0037a41e3cb3ae534495adf1b71d09663e7
+    sprite: {fileID: 21300000, guid: 837ae952f92fcc64883ec3dc8c2e5872, type: 3}
+  - id: strawberry-growing
+    source: public/assets/sprites/plants/strawberry/growing@2x.webp
+    sha256: 670506f60221ffd0afa492f318db73f2622b011e6d5416e81540501cc1dbb9f2
+    sprite: {fileID: 21300000, guid: 8d31ee8d000df864b8794e6fdd5d5d6d, type: 3}
+  - id: strawberry-bud
+    source: public/assets/sprites/plants/strawberry/bud@2x.webp
+    sha256: 66b08a3cb3974a5af8ba728cbe00888d86ce0b34a78e345af0f107118e104083
+    sprite: {fileID: 21300000, guid: c525c6afae7f01644866380f3fd83d7c, type: 3}
+  - id: strawberry-ready
+    source: public/assets/sprites/plants/strawberry/ready@2x.webp
+    sha256: b12d125450d5f4377ad5f981a520b6810a3ea479a29533dc4162a5e3990099d7
+    sprite: {fileID: 21300000, guid: ad59e8b69967ee942a3d8fc2baa2df36, type: 3}
+  - id: strawberry-weak
+    source: public/assets/sprites/plants/strawberry/weak@2x.webp
+    sha256: f9ddcea06c772b4293d8a3d48cb9319e8f865aa9b638f1d97103c977c15f8c0c
+    sprite: {fileID: 21300000, guid: 839f5d26c8e4e1d4eb6873fe507c06a2, type: 3}
+  - id: sun_rose-sprout
+    source: public/assets/sprites/plants/sun_rose/sprout@2x.webp
+    sha256: 794f406a41685a64eaf9a0f7fceb7401f3cf1d09a33e028432e0f39c33c1ac30
+    sprite: {fileID: 21300000, guid: 9344d9c68c4f03b4f8defa66ca0ca34c, type: 3}
+  - id: sun_rose-growing
+    source: public/assets/sprites/plants/sun_rose/growing@2x.webp
+    sha256: 4b06e655d932f4823ee0ec7e1bb0d95e41de92fe904e800632a83fa0aad7da50
+    sprite: {fileID: 21300000, guid: 24741e844a6e5af4994e0a715825a717, type: 3}
+  - id: sun_rose-bud
+    source: public/assets/sprites/plants/sun_rose/bud@2x.webp
+    sha256: f0467452705ab4d65dbc9c11f6bed30f92cce7ed061e044d8a2980784e5651b4
+    sprite: {fileID: 21300000, guid: b0300a74679194c40b1b9cc980a46d83, type: 3}
+  - id: sun_rose-ready
+    source: public/assets/sprites/plants/sun_rose/ready@2x.webp
+    sha256: 8ac3aae98fc3c4c22dcd8e5270ea97fa92d6977a75657aded9010f2f2451918f
+    sprite: {fileID: 21300000, guid: 950406561358caa44919474af01835b4, type: 3}
+  - id: sun_rose-weak
+    source: public/assets/sprites/plants/sun_rose/weak@2x.webp
+    sha256: 0d509968566e2c5de9e66869d80b325b49479e8093705576051ec1e5b5d18054
+    sprite: {fileID: 21300000, guid: 98dbcec83bd5e2044ae028052ed73c2d, type: 3}
+  - id: tomato-sprout
+    source: public/assets/sprites/plants/tomato/sprout@2x.webp
+    sha256: 7c7697ebad0b71ef42d130de328eb581c94815043ae083e544c0920142901d0d
+    sprite: {fileID: 21300000, guid: 3decd1c7c43bf5d4b887b079e620cb9c, type: 3}
+  - id: tomato-growing
+    source: public/assets/sprites/plants/tomato/growing@2x.webp
+    sha256: 7be9fc95e18595784056e03a399d975b34a71e21f35959d9d4f79c60ef0811aa
+    sprite: {fileID: 21300000, guid: 77cf61932895e3d4c87696780727ac6c, type: 3}
+  - id: tomato-bud
+    source: public/assets/sprites/plants/tomato/bud@2x.webp
+    sha256: 3d91ac14564fe1a40ab6ebf8c1f9d79d740468c34abb75d4bfd1a238c5003a43
+    sprite: {fileID: 21300000, guid: 717812b205a69314ca9ad8fff3d76b78, type: 3}
+  - id: tomato-ready
+    source: public/assets/sprites/plants/tomato/ready@2x.webp
+    sha256: c047e9caa6532225db0c30bc36d4b86174d2bdbc515ac8ef0f3e6200bb1b0e05
+    sprite: {fileID: 21300000, guid: 1a2132af2f441c34790750fa2f50e757, type: 3}
+  - id: tomato-weak
+    source: public/assets/sprites/plants/tomato/weak@2x.webp
+    sha256: 131e87dcc5ab53cb51d8c713f201cf3c9dce416103bb03ab7c775adc48057ecb
+    sprite: {fileID: 21300000, guid: 744d5e975a74e5f43be38a9e1376cdad, type: 3}
+  - id: wild_rose-sprout
+    source: public/assets/sprites/plants/wild_rose/sprout@2x.webp
+    sha256: 3ca25cbda57c72a2d8f7e0572aa47e151a978bf704af340edf2552b715400652
+    sprite: {fileID: 21300000, guid: 35e332f8fc9e3fc4fbec6ad930790e06, type: 3}
+  - id: wild_rose-growing
+    source: public/assets/sprites/plants/wild_rose/growing@2x.webp
+    sha256: babf73467f2647373377d1b475af5046223f20e23e400bbe7857eaf484d93f43
+    sprite: {fileID: 21300000, guid: b57356f59bcdab341bd75f1911f19fab, type: 3}
+  - id: wild_rose-bud
+    source: public/assets/sprites/plants/wild_rose/bud@2x.webp
+    sha256: 2eb4eca72fe7582cb1f4133739964b51f0101186ee1e81644985c6e423360801
+    sprite: {fileID: 21300000, guid: 87b87ffc725e0644bb5b553b2052d01c, type: 3}
+  - id: wild_rose-ready
+    source: public/assets/sprites/plants/wild_rose/ready@2x.webp
+    sha256: e01316ccc98f7b5e66e2736ac1d7792f4e3a8b0184551d7d3bafed8272845da9
+    sprite: {fileID: 21300000, guid: d12e69b619ad1754b84576ec104b1900, type: 3}
+  - id: wild_rose-weak
+    source: public/assets/sprites/plants/wild_rose/weak@2x.webp
+    sha256: 8d3df8246afbd5390d2582d0396501c7bb22a7d3745ed1a57f13f61ae101f6e7
+    sprite: {fileID: 21300000, guid: 8269e33552183024d840f4854aa8b1bc, type: 3}
+  - id: wildstrawberry-sprout
+    source: public/assets/sprites/plants/wildstrawberry/sprout@2x.webp
+    sha256: 6a38192cf3451cf219d487698cc94538cb1c879f1c4ccb725fa14d418a57fea0
+    sprite: {fileID: 21300000, guid: 08bedea08c60f984985ab0e2732ae48f, type: 3}
+  - id: wildstrawberry-growing
+    source: public/assets/sprites/plants/wildstrawberry/growing@2x.webp
+    sha256: 401df874edc17d732668d68429361a08eca3df76608da0f5fa0989605728a1eb
+    sprite: {fileID: 21300000, guid: 38e22b3da09358f43a14135048298a37, type: 3}
+  - id: wildstrawberry-bud
+    source: public/assets/sprites/plants/wildstrawberry/bud@2x.webp
+    sha256: 3bab2f82f4f1bd456da97b2f26eab17cebfed3eab7e8edb63a35d7558c08a0ec
+    sprite: {fileID: 21300000, guid: e6720ffd70c78814c9cc4db50d6777af, type: 3}
+  - id: wildstrawberry-ready
+    source: public/assets/sprites/plants/wildstrawberry/ready@2x.webp
+    sha256: 9c6e1eeeddcfff3d0e224cc64c060261693ed12abb9905f30bce5c4dfdf4128a
+    sprite: {fileID: 21300000, guid: 382be4f3e1e3a24479baa75bffb583c9, type: 3}
+  - id: wildstrawberry-weak
+    source: public/assets/sprites/plants/wildstrawberry/weak@2x.webp
+    sha256: 3b608d8872634959cac9806b43f97572d8be0e9d0ca10400589c0bfbd0c9df45
+    sprite: {fileID: 21300000, guid: 7940d7e9d57599d40a2784808323b43f, type: 3}
+  - id: zinnia-sprout
+    source: public/assets/sprites/plants/zinnia/sprout@2x.webp
+    sha256: 770937874c333f23eb084e90b3d3d3262d764887b276f18aecdb9a475d3bb978
+    sprite: {fileID: 21300000, guid: 9634bd8289245eb4fbf071a093e952d8, type: 3}
+  - id: zinnia-growing
+    source: public/assets/sprites/plants/zinnia/growing@2x.webp
+    sha256: 5d3dc85ce229c01b8130eb2fee1e30a8e72fd8405712d571bd31b2071049eaed
+    sprite: {fileID: 21300000, guid: 60f1f355041ad57449854105ad3d780d, type: 3}
+  - id: zinnia-bud
+    source: public/assets/sprites/plants/zinnia/bud@2x.webp
+    sha256: c58bea059770e7105f9034d51df4558a75af54bbc57c300b1bd6e95cf156de58
+    sprite: {fileID: 21300000, guid: 203b3174314839e46add9d1365947b0a, type: 3}
+  - id: zinnia-ready
+    source: public/assets/sprites/plants/zinnia/ready@2x.webp
+    sha256: e5f67c68a421023bafe8dbba88b7b00e9f3b6e74867991f6b0dc75df6a2c16c5
+    sprite: {fileID: 21300000, guid: 310516e9100df544e822a6a656a705bc, type: 3}
+  - id: zinnia-weak
+    source: public/assets/sprites/plants/zinnia/weak@2x.webp
+    sha256: 5bb9c9ea714a8a277ec1afebd46901317fa0f0b360aa461e0b04afa5bbf9fbc8
+    sprite: {fileID: 21300000, guid: ec931a02453de1e4eb7afd55034380c6, type: 3}
+  - id: estate:a5-03p2-apple-spring
+    source: public/assets/sprites/a5-03p2/a5-03p2-apple-spring@2x.webp
+    sha256: 92c1e0c3a04e35b09b43c7c00fe65a9cb0230e6845d04efdb1d745a1d498d274
+    sprite: {fileID: 21300000, guid: a5dcb246f23b7b74d9a6be914d41443d, type: 3}
+  - id: estate:a5-03p2-apple-summer
+    source: public/assets/sprites/a5-03p2/a5-03p2-apple-summer@2x.webp
+    sha256: de4d2b999289a15ebffe19b09301ff60434e6c8c041896ef541d64bf42113127
+    sprite: {fileID: 21300000, guid: 16cd7caa3e7e7c94c83a24a59f669d7f, type: 3}
+  - id: estate:a5-03p2-apple-autumn
+    source: public/assets/sprites/a5-03p2/a5-03p2-apple-autumn@2x.webp
+    sha256: 98f93b54289916dc311f72f9e25e25f8705f58debbe34724426a3cfcc0b57a16
+    sprite: {fileID: 21300000, guid: 040d8c5b1ea50db49a06976a6869cff5, type: 3}
+  - id: estate:a5-03p2-apple-winter
+    source: public/assets/sprites/a5-03p2/a5-03p2-apple-winter@2x.webp
+    sha256: d221becb39935553fedc8f1f25a1a1c4d3b1e3267b144a822cc03f37d1a315ab
+    sprite: {fileID: 21300000, guid: fc2e7c1d9485e1d4b989a57aebb83d56, type: 3}
+  - id: estate:a5-03p2-cherry-spring
+    source: public/assets/sprites/a5-03p2/a5-03p2-cherry-spring@2x.webp
+    sha256: 054e3b9ceb114d7b443e37609d0ee0e359d857876fcea1499a8c0fe5744b619a
+    sprite: {fileID: 21300000, guid: 9ca69c1369850e74ea7f148a9cec8c05, type: 3}
+  - id: estate:a5-03p2-cherry-summer
+    source: public/assets/sprites/a5-03p2/a5-03p2-cherry-summer@2x.webp
+    sha256: 76a81752e2854ff9c2250f9e2d70ae48bb1d961df7c963521eb29b9415fe9801
+    sprite: {fileID: 21300000, guid: 3fe3b5f9f6146e04a952a49a4c717993, type: 3}
+  - id: estate:a5-03p2-cherry-autumn
+    source: public/assets/sprites/a5-03p2/a5-03p2-cherry-autumn@2x.webp
+    sha256: 4175a56eb5fba2cdb300943afa2f8baf8f9ad291b87365d77f673551f28a9342
+    sprite: {fileID: 21300000, guid: d3a48abc968496b43a4a27191c68697b, type: 3}
+  - id: estate:a5-03p2-cherry-winter
+    source: public/assets/sprites/a5-03p2/a5-03p2-cherry-winter@2x.webp
+    sha256: 3e68f84f05565475d76c183ae1472bfde410fdcf99d88573341ecc00aa3c242a
+    sprite: {fileID: 21300000, guid: fad57dd836f44884d9a62a76a234ba55, type: 3}
+  - id: estate:w7-tr-1-pear-spring
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-pear-spring@2x.webp
+    sha256: c9547f2fcaf27135f4e03d30d2bc0fdafdc519800420095fb6a8e2f1be70abb1
+    sprite: {fileID: 21300000, guid: 23e01c5952b5d7d4192c71322bac144f, type: 3}
+  - id: estate:w7-tr-1-pear-summer
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-pear-summer@2x.webp
+    sha256: fbdeec74bec76dc60b7cae329d6af3ad236a5ac1330b959ac3d18924ad0ce361
+    sprite: {fileID: 21300000, guid: 504e0b8e0aadcee45acd69ae52e36a10, type: 3}
+  - id: estate:w7-tr-1-pear-autumn
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-pear-autumn@2x.webp
+    sha256: 1908f7db26e1d862b8d05178849b1691c7993cc5ff3f613575bd5c3b2696408a
+    sprite: {fileID: 21300000, guid: d1dd03dd3b8ce25409fba5b95d3e0f22, type: 3}
+  - id: estate:w7-tr-1-pear-winter
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-pear-winter@2x.webp
+    sha256: 8df985330368366f7d26523b3176dff205bd9d0d1449bbaba20ee6352206a449
+    sprite: {fileID: 21300000, guid: 9238847d9b9974a4188477eb9d92519e, type: 3}
+  - id: estate:w7-tr-1-plum-spring
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-plum-spring@2x.webp
+    sha256: af3660d9f0da39601dd73376795ae7239f94b76b57501818c5deea9de0c5c5c2
+    sprite: {fileID: 21300000, guid: e0ddbdf95306b2040bb83fc2cf2af899, type: 3}
+  - id: estate:w7-tr-1-plum-summer
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-plum-summer@2x.webp
+    sha256: 77b79e1d3a9c7aad58dddc95ecdd0efae1d9f93d1614dbce162ff8050e146135
+    sprite: {fileID: 21300000, guid: e3c78bf3a843cce4fb0e316692586b3f, type: 3}
+  - id: estate:w7-tr-1-plum-autumn
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-plum-autumn@2x.webp
+    sha256: cf392f7fe6d372f5b288b0f4a1bed1b8088324baf480abfbac520017400b8f20
+    sprite: {fileID: 21300000, guid: 5e9cec16f3d4696489246108cbd18ed0, type: 3}
+  - id: estate:w7-tr-1-plum-winter
+    source: public/assets/sprites/w7-tr-1/w7-tr-1-plum-winter@2x.webp
+    sha256: c484c19c34864d2d0202eb5fb7c61388f634c34897d9a8289a6a53b95562f7da
+    sprite: {fileID: 21300000, guid: aff79757c825c1a46a7f2bd17a517af4, type: 3}
+  - id: estate:w7-tr-2-wild_rose_bush-spring
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-wild_rose_bush-spring@2x.webp
+    sha256: 7aad92afa067e522a0fd4437b44d7dbaa0726f9f7303888545f0b6ecec5e1ed0
+    sprite: {fileID: 21300000, guid: 037e170a13b7dea41abab79ef688e154, type: 3}
+  - id: estate:w7-tr-2-wild_rose_bush-summer
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-wild_rose_bush-summer@2x.webp
+    sha256: 95d2744357c17b7b1223a321bf90a821efe61a71d9ce028559e63f127a046968
+    sprite: {fileID: 21300000, guid: 6d8209e9f3852364ab68dd86a371412b, type: 3}
+  - id: estate:w7-tr-2-wild_rose_bush-autumn
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-wild_rose_bush-autumn@2x.webp
+    sha256: 3a361d4ed66e049b028108614c50013f939c24190bd31cee0b740074a1b54809
+    sprite: {fileID: 21300000, guid: 117985a0989eb9141972bf8183b0d4a6, type: 3}
+  - id: estate:w7-tr-2-wild_rose_bush-winter
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-wild_rose_bush-winter@2x.webp
+    sha256: 4228afb4566d4d48c2e15d03f52dbf064f3afc45f099df3d5c68657ae1b46455
+    sprite: {fileID: 21300000, guid: cf74527ed8b929c43835ced042632297, type: 3}
+  - id: estate:w7-tr-2-quince_bush-spring
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-quince_bush-spring@2x.webp
+    sha256: b40422fbedf77d76bf785cf0abb87e546b9a68f838819366714188b0af02ba5a
+    sprite: {fileID: 21300000, guid: 197eecf8d18cbe847a6dab02a0d3f218, type: 3}
+  - id: estate:w7-tr-2-quince_bush-summer
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-quince_bush-summer@2x.webp
+    sha256: ffd8ce010437473445795499a7c312f45e18b702912daa2c1c4153a78b63a6ac
+    sprite: {fileID: 21300000, guid: 005da60cc8225e04494b444647551888, type: 3}
+  - id: estate:w7-tr-2-quince_bush-autumn
+    source: public/assets/sprites/w7-tr-2/w7-tr-2-quince_bush-autumn@2x.webp
+    sha256: 8e188c0fd0aa491585d5595dc1af9bc89ab47df8209111859634cba4ce8464c5
+    sprite: {fileID: 21300000, guid: 191cfef65f626f14c8c269a8e078d404, type: 3}
+  - id: estate:gold-tree-summer
+    source: public/assets/sprites/golden-v1/gold-tree-summer@2x.webp
+    sha256: 191700ab4b9ce501979f5df9eda8b37000a13007b666276eb75997e483c62f0f
+    sprite: {fileID: 21300000, guid: c8c0c05dd6a8dc846a87e2c79c0ab390, type: 3}
+  - id: estate:a5-04-pen-chicken
+    source: public/assets/sprites/a5-04/a5-04-pen-chicken@2x.webp
+    sha256: e959b962ffd51e92dc10ed820ef6c742598ccb5c16ddead3dd90d3b0a68222f9
+    sprite: {fileID: 21300000, guid: 3af5a1ce842542c4e9d65d3a10de6f2d, type: 3}
+  - id: estate:a5-04-pen-rabbit
+    source: public/assets/sprites/a5-04/a5-04-pen-rabbit@2x.webp
+    sha256: f29810581bc2db083248d43501e97cb2343375a5481b3c011b503cc25949f2ab
+    sprite: {fileID: 21300000, guid: d7ca4d75cf43af240b1e9af744c582de, type: 3}
+  - id: estate:a5-04-pen-sheep
+    source: public/assets/sprites/a5-04/a5-04-pen-sheep@2x.webp
+    sha256: ee5573766cda652362ebbc7a6516f68c4397abee3fb9c3362f61dfcda4352ed1
+    sprite: {fileID: 21300000, guid: 080576b1a3b28c54f8f15a1d491f13b4, type: 3}
+  - id: estate:s9-art-animal-chicken
+    source: public/assets/sprites/s9-art/s9-art-animal-chicken@2x.webp
+    sha256: 31ac5ca4166a7d2de512600368aa7084e003a0566ca694f974a1b50ccf2a4c0e
+    sprite: {fileID: 21300000, guid: fc7bb18c00d19bc49869815bf28ae9bf, type: 3}
+  - id: estate:s9-art-animal-rabbit
+    source: public/assets/sprites/s9-art/s9-art-animal-rabbit@2x.webp
+    sha256: 388ad7d20f52461d10d271b5c43f7822e72121cc37350a5cd5ecdacd3b2fc51d
+    sprite: {fileID: 21300000, guid: a544324bbdf311b44b769b20a43c91e0, type: 3}
+  - id: estate:s9-art-animal-sheep
+    source: public/assets/sprites/s9-art/s9-art-animal-sheep@2x.webp
+    sha256: d1921dbec8e112c33f3a973b6bfdf9bb007275b47c437bfc25c60a9b382b8125
+    sprite: {fileID: 21300000, guid: 3ff1b16bfbfd4e741907cbc3915a9e2e, type: 3}
+  - id: estate:a5-04-well
+    source: public/assets/sprites/a5-04/a5-04-well@2x.webp
+    sha256: 6f10bb30fc684dfb1e1602200c481bb1ff12563cdc591001ede6245776c7e4e5
+    sprite: {fileID: 21300000, guid: 6868fff08e7c1ea46b68016314b9ede3, type: 3}
+  - id: estate:stall
+    source: public/assets/sprites/w7-gf-stallui/stall@2x.webp
+    sha256: 5806ee1da74a533ff1620cc529a6364340b4b314c8cf1ec41c9ecec2b13e8bde
+    sprite: {fileID: 21300000, guid: d0eaf3b4df45c8d458f181bff9edbff0, type: 3}
+  - id: estate:customer-0
+    source: public/assets/sprites/w7-gf-stallui/customer-0@2x.webp
+    sha256: f02ceb1f06afba66268322a88dc592bee2e2bac6a906e7e7533e63d6052b4ae0
+    sprite: {fileID: 21300000, guid: 52ab51764387b414c89a0a30e7be726a, type: 3}
+  - id: estate:customer-1
+    source: public/assets/sprites/w7-gf-stallui/customer-1@2x.webp
+    sha256: 6410b61f7ff3c7707fa63b9a770d55f354cb2d2af5d36f381d8353464b25a4f0
+    sprite: {fileID: 21300000, guid: f22770ca1296006419b77aa3a1dbf275, type: 3}
+  - id: estate:customer-2
+    source: public/assets/sprites/w7-gf-stallui/customer-2@2x.webp
+    sha256: 227ee0da49d0d7cb626b240c64c46483f56315c858d419346f5d3dba8a3a785d
+    sprite: {fileID: 21300000, guid: 97d0920e8fa63bd4fa395719245fc1cb, type: 3}
+  - id: estate:customer-3
+    source: public/assets/sprites/w7-gf-stallui/customer-3@2x.webp
+    sha256: 8944b910766d6c5559d6b16947fff3da914564bed61ca166ad6fd9f29da18295
+    sprite: {fileID: 21300000, guid: bc17375dbd6c1ba4f9d595b31024ecb6, type: 3}
+  - id: estate:customer-4
+    source: public/assets/sprites/w7-gf-stallui/customer-4@2x.webp
+    sha256: e818024dec4f0434337d9d3cac0b9314252b2f7e4156a061b848b026964fe2c4
+    sprite: {fileID: 21300000, guid: 3cd17c0e86274f54db578bfcf09097c1, type: 3}
+  - id: estate:customer-5
+    source: public/assets/sprites/w7-gf-stallui/customer-5@2x.webp
+    sha256: e0935fc60dc3990999e182c3329460b41dd72c8eefdc2d3ff8797f7f8722dbed
+    sprite: {fileID: 21300000, guid: 23313f06bbf9dc447bc37f69f3ccf241, type: 3}
+  - id: estate:customer-6
+    source: public/assets/sprites/w7-gf-stallui/customer-6@2x.webp
+    sha256: 5e728c830ef8d037aea8a410773ff449f8d61eb90fbad6b24c4ba85e238ab551
+    sprite: {fileID: 21300000, guid: b16b746c5e3234947a216607df45b667, type: 3}
+  - id: estate:customer-7
+    source: public/assets/sprites/w7-gf-stallui/customer-7@2x.webp
+    sha256: ccd1944af2d534f973835f019786872f05573ac950c126a9b345b3ea8510a7da
+    sprite: {fileID: 21300000, guid: 50a1ca4123e5fc84d95b0703e05fe640, type: 3}
+  - id: estate:customer-8
+    source: public/assets/sprites/w7-gf-stallui/customer-8@2x.webp
+    sha256: fed415f3a3c010ba294aa67915a8636202c172768f5279840861d5f72ca5ffce
+    sprite: {fileID: 21300000, guid: b8fe70f2036916d40888371977dac66f, type: 3}
+  - id: estate:customer-9
+    source: public/assets/sprites/w7-gf-stallui/customer-9@2x.webp
+    sha256: 7d5cb23353e5239b0fa93cf8ba3c1ffef87d0d34405940b5297c3cfa701ad4b6
+    sprite: {fileID: 21300000, guid: ea89a25e19acf3d4493c16356c318259, type: 3}
+  - id: decorations:bench:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-bench-default@2x.webp
+    sha256: c6381fa19f7f6376fc5601e9403338ceb7e3cfaf09e9e02e54e4a8ed1fafbe09
+    sprite: {fileID: 21300000, guid: 5c1a04376747d834b8dbe5d5aa0511c0, type: 3}
+  - id: decorations:bench:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-bench-sage@2x.webp
+    sha256: 8bd3c4b75c21b315058a2b814bf171cc69d77f80fd2981aa7f81db9d1b409243
+    sprite: {fileID: 21300000, guid: 060f0b6c1aae9b44cb3a719f80f669b7, type: 3}
+  - id: decorations:fence:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-fence-default@2x.webp
+    sha256: 98f95318bbdf7a65dbdc29118484a84ee70adc655fe9734836d05591c815f861
+    sprite: {fileID: 21300000, guid: fc84693779ab40244b3f4b6dac548dd5, type: 3}
+  - id: decorations:fence:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-fence-sage@2x.webp
+    sha256: cc074e8513aabbf7e4b0c2ec9b23c097f7a42f411b9e5e2f071a2431a1022147
+    sprite: {fileID: 21300000, guid: 4d32511926ee0c44fa2b69c17ee1416f, type: 3}
+  - id: decorations:table:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-table-default@2x.webp
+    sha256: 9967cd75f641147b8ba54edd81253d2d3b98fab67232da3adb9396497201ed04
+    sprite: {fileID: 21300000, guid: 21a0be98fbadd5f41a4fc27048ff97b1, type: 3}
+  - id: decorations:table:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-table-sage@2x.webp
+    sha256: ec0ad3e176cc4d0c57a8e489350035300adfbadb903aa2c7bde2ddffec255eed
+    sprite: {fileID: 21300000, guid: 1b34c317ba3f80445af0fa6909cc8c29, type: 3}
+  - id: decorations:stone:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-stone-default@2x.webp
+    sha256: 3a27cab6f842403d15b0c7a114011257ddbe846afe488aa04da280b82f6d45f7
+    sprite: {fileID: 21300000, guid: 38a73712586f55046bc1d08831eb348c, type: 3}
+  - id: decorations:stone:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-stone-sage@2x.webp
+    sha256: 7f274d71b88c313c0e0b41e9b48ce39c545bedba5880709dd396ac5ca8d66ede
+    sprite: {fileID: 21300000, guid: 7a658790458b67144b957426ef4b4072, type: 3}
+  - id: decorations:lantern:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-lantern-default@2x.webp
+    sha256: 5bbb4264a7d46d75644de31626ca99d678b2d6d08e4ce2f2f27e86d1589d5e2e
+    sprite: {fileID: 21300000, guid: dcf7bb4f6a082b94f95ad16a721b6457, type: 3}
+  - id: decorations:lantern:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-lantern-sage@2x.webp
+    sha256: 0b5324913f36d495eba6d2600ae96f6d8defb66a620c70018ddf745967b43bbb
+    sprite: {fileID: 21300000, guid: 2898e0cbcf22c6e44bae495bdf59abd6, type: 3}
+  - id: decorations:feeder:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-feeder-default@2x.webp
+    sha256: 3744d18bfa2d6eb4b5ca60e7844d680f9e5a1cd53cd7cef45a7eb5abf1a170c9
+    sprite: {fileID: 21300000, guid: e30b8bad4ad9e404b9ce0fa6bb09071f, type: 3}
+  - id: decorations:feeder:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-feeder-sage@2x.webp
+    sha256: f65c77be67c0271b3f896c17c4653839dab8b6e5c020200052f9d5aae3fd548b
+    sprite: {fileID: 21300000, guid: f563a19f21857c340ae882efc1f03d60, type: 3}
+  - id: decorations:pond:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-pond-default@2x.webp
+    sha256: fc734cee7f91f35f1e0e080def2336174cbc5687e42d8c0dbbddefde86c651b7
+    sprite: {fileID: 21300000, guid: dd1b6ce84ea848d48ba72d5f273dc315, type: 3}
+  - id: decorations:pond:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-pond-sage@2x.webp
+    sha256: e614225f0af5f6a646104e2f92464d8709d3d9781ace67fdbd4a31ee36531e76
+    sprite: {fileID: 21300000, guid: 10518a1fae8b29344af9470832b53335, type: 3}
+  - id: decorations:pergola:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-pergola-default@2x.webp
+    sha256: 7ce77b45f1f169e30ed6cf438d4fcb58ad0fa61dc334e8c3cad75bcf314f2e25
+    sprite: {fileID: 21300000, guid: a44eab73650f52e408d7f3543cd708ca, type: 3}
+  - id: decorations:pergola:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-pergola-sage@2x.webp
+    sha256: 5452c65b0f01ce1bd910434ec38d9aae16e0c8af16a2f82fc50632eac63f15ea
+    sprite: {fileID: 21300000, guid: feeaa22870d70dc469433fd9d13c97a3, type: 3}
+  - id: decorations:herbarium_stand:default
+    source: public/assets/sprites/w7-or-2/w7-or-2-herbarium_stand-default@2x.webp
+    sha256: f71401b73eb40441c36dd10556596e23a3c9dd8265d2db8d5f074756b80b0632
+    sprite: {fileID: 21300000, guid: 87faedda054a87b4fb613705a2e075b6, type: 3}
+  - id: decorations:herbarium_stand:sage
+    source: public/assets/sprites/w7-or-2/w7-or-2-herbarium_stand-sage@2x.webp
+    sha256: e9baabcd312025e375cd8cf0f9e0da1d1dd32395cba270abb045806bd49b2eb1
+    sprite: {fileID: 21300000, guid: 27ca354e5cf07434ca8314875f3bcf93, type: 3}
+  - id: decorations:stone_bed:default
+    source: public/assets/sprites/w7-or-3/stone-bed@2x.webp
+    sha256: 33bfb4ee453fc961e02a7098f2b7db553f5b0e52cf0a036db968d164bf1ace27
+    sprite: {fileID: 21300000, guid: 4ffa1f8d448c8b646bbbae4509a6fda8, type: 3}
+  - id: decorations:stone_bed:variant
+    source: public/assets/sprites/w7-or-3/stone-bed-variant@2x.webp
+    sha256: d815dafa75796030259fc86eb91a7070ee7aea04dcdf127fd849c01dad83c8d3
+    sprite: {fileID: 21300000, guid: c190c501b0633eb40832f6d1bc821b6f, type: 3}
+  - id: decorations:festival_garland:default
+    source: public/assets/sprites/w7-or-3/festival-garland@2x.webp
+    sha256: 294e63e618d9fb8493d49c684290cb1d0a49af4957e92274df5e0949601c919a
+    sprite: {fileID: 21300000, guid: ec412988c00f97340bf28d7ea83bcb20, type: 3}
+  - id: decorations:festival_garland:variant
+    source: public/assets/sprites/w7-or-3/festival-garland-variant@2x.webp
+    sha256: 5b35cb71f8ea18e6e9a4a4df4212dcbdacf799fc6c4537833b2711e3f7abb2cc
+    sprite: {fileID: 21300000, guid: 0719b58781d86fa449faba396b1b4ddf, type: 3}
+  - id: decorations:wild_rose_arch:default
+    source: public/assets/sprites/w7-or-3/wild-rose-arch@2x.webp
+    sha256: cb06d2889af39e3d567daaeed87a784da10b1889a23def7e8cb4b8cd007c4e5e
+    sprite: {fileID: 21300000, guid: 54b7c4e718305284181e3d4dcc3c5faa, type: 3}
+  - id: decorations:wild_rose_arch:variant
+    source: public/assets/sprites/w7-or-3/wild-rose-arch-variant@2x.webp
+    sha256: 42262bee3905f86a75468bbcd2eb7f947619a4ca0227a0dc2bfc171d5d0e6253
+    sprite: {fileID: 21300000, guid: 670d1e8bcd994d349977bfa2531433e4, type: 3}
+  - id: decorations:seed_chest:default
+    source: public/assets/sprites/w7-or-3/seed-chest@2x.webp
+    sha256: 073e03a6c07a596d4a051e772500b51fec589573b165d3ff834a013a86dca68d
+    sprite: {fileID: 21300000, guid: 59db7089607ab254eb10e4d81aed08dc, type: 3}
+  - id: decorations:seed_chest:variant
+    source: public/assets/sprites/w7-or-3/seed-chest-variant@2x.webp
+    sha256: e6cd4138ec308618ba1cfc473b2076ed5bd8dd2127fb7d1c4922660803b27086
+    sprite: {fileID: 21300000, guid: 198332b753c334942a7efc3c9ef34af1, type: 3}
+  - id: decorations:exchange_box:default
+    source: public/assets/sprites/w7-or-3/exchange-box@2x.webp
+    sha256: 509040539172007d540887a9b507b3555fdf06387a5344eecd2cc826f09ca17d
+    sprite: {fileID: 21300000, guid: 126e643c8917f464e855665581c3199d, type: 3}
+  - id: decorations:exchange_box:variant
+    source: public/assets/sprites/w7-or-3/exchange-box-variant@2x.webp
+    sha256: 2f6a364e02398c3588ac0b8db21515b100e2aa1a30706998c1361666f4572251
+    sprite: {fileID: 21300000, guid: 1cbb96f13141c9149a228b89470fd6e3, type: 3}
+  - id: decorations:rose_mailbox:default
+    source: public/assets/sprites/w7-or-3/rose-mailbox@2x.webp
+    sha256: cc8f15fe70fe26ebbe8b256a684df66275cdba1eeb9be672d4cbd17c25815f58
+    sprite: {fileID: 21300000, guid: 4b338f00a0bdc1448a3c9836f24ae4f0, type: 3}
+  - id: decorations:rose_mailbox:variant
+    source: public/assets/sprites/w7-or-3/rose-mailbox-variant@2x.webp
+    sha256: 04c0df4de0deb9ee6cddc02119524d62dc36613c95859170da768a926a437145
+    sprite: {fileID: 21300000, guid: 3ab39e5e3ef2fc243ad0ed73ae5a81a5, type: 3}
+  - id: decorations:sundial:default
+    source: public/assets/sprites/w7-or-3/sundial@2x.webp
+    sha256: 955ec3de6941bd30bc4cc0ec8db3c9eb955d4ecdb133f92e5c41e1b032423779
+    sprite: {fileID: 21300000, guid: a98137621a3562b4eb7e1386c400d4c4, type: 3}
+  - id: decorations:sundial:variant
+    source: public/assets/sprites/w7-or-3/sundial-variant@2x.webp
+    sha256: 00cf4d3271511d0841d394bcba664a0a117cb50acdf4278bd47e7317f52cec4f
+    sprite: {fileID: 21300000, guid: 3d96344ff08ffc14ca0b2274842afac9, type: 3}
+  - id: decorations:specimen:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-specimen-default@2x.webp
+    sha256: 29dde26d1602b6034d9a24a7b46ed7a814063a1e764d26d6868dc50ee9bc09d2
+    sprite: {fileID: 21300000, guid: 235878b5524a95e4aa383ec55aba7db7, type: 3}
+  - id: decorations:specimen:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-specimen-sage@2x.webp
+    sha256: 9c88a6b8a38175747766d3a6244f13dd516fd629ba1a5752e23406d89a00dcb7
+    sprite: {fileID: 21300000, guid: 155609bf401b7564895b9bf7c63448c8, type: 3}
+  - id: decorations:gate:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-gate-default@2x.webp
+    sha256: e63a71bfc590bdb537ba75e9495b5224da1cf393ba1ed774d321402c32ca73b6
+    sprite: {fileID: 21300000, guid: b972621b7234880498fb3328ed26f55a, type: 3}
+  - id: decorations:gate:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-gate-sage@2x.webp
+    sha256: 81611d1b5b7784abed04fcca36e00d82ef8fa4abf2b458e6f9342948ff19886c
+    sprite: {fileID: 21300000, guid: 792097b91a08d354295ab75e7149ef37, type: 3}
+  - id: decorations:path:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-path-default@2x.webp
+    sha256: 631fe479e7412ac6c5e70ec0304d61b78e27c96b7248f79ed9bef9e1ee15c791
+    sprite: {fileID: 21300000, guid: c7d0c19226b599a43871a3611566d6f3, type: 3}
+  - id: decorations:path:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-path-sage@2x.webp
+    sha256: 7a920713413f5f41c2f0b11dd48ca429f010319c3a6ea8184e7d4c8e99ca274a
+    sprite: {fileID: 21300000, guid: 1f32b9018de463c4a99f5198c9f04454, type: 3}
+  - id: decorations:planter:default
+    source: public/assets/sprites/w7-or-1/w7-or-1-planter-default@2x.webp
+    sha256: 9bf8d14a128f79197f5af8f3c467ac9a8e72c3a558f9ecb67e7a608f58fe1dcc
+    sprite: {fileID: 21300000, guid: 6a3de85ef4fb9a7438c83b139c2b2b6f, type: 3}
+  - id: decorations:planter:sage
+    source: public/assets/sprites/w7-or-1/w7-or-1-planter-sage@2x.webp
+    sha256: f683fe03fb5ab2779e5f5ebf36420bdf676b3ca89ec904d136dbfbd4a9fcb4bb
+    sprite: {fileID: 21300000, guid: 847c79cd86205b942ad1ae4c04ab4575, type: 3}
+  - id: decorations:can:default
+    source: public/assets/sprites/s9-art/s9-art-can-default@2x.webp
+    sha256: 79e04b1390885087c0f379daf483f308ee58a1aed6fe1fe1960211bb9f1c2564
+    sprite: {fileID: 21300000, guid: 72b35bd09ddf6244290e9e69121abb1e, type: 3}
+  - id: decorations:wheat_sheaf:default
+    source: public/assets/sprites/w7-or-3/wheat-sheaf@2x.webp
+    sha256: d324899aad4e3a4346b8353267acb4df19bc4f1af8ec3c940a9f054994aa576a
+    sprite: {fileID: 21300000, guid: 9fee9a32187bcc841bfc1618ae42fa46, type: 3}
+  - id: decorations:harvest_crate:default
+    source: public/assets/sprites/w7-or-3/harvest-crate@2x.webp
+    sha256: dbf16ceb104556cf4461fee0edb5548263009b36c77b31fe15b64e376543fe95
+    sprite: {fileID: 21300000, guid: 876a5a78ab81dc74f91c16c4333c3f4b, type: 3}
+  - id: decorations:harvest_garland:default
+    source: public/assets/sprites/w7-or-3/harvest-garland@2x.webp
+    sha256: a7c59bf6e15a08a43081add0c343c629073ca35b5c923a7d9c8971e01559b8f3
+    sprite: {fileID: 21300000, guid: 9fe506f1dfc7e964fbef47dc5fc11509, type: 3}
+  - id: decorations:stall_bunting:default
+    source: public/assets/sprites/w7-or-3/stall-bunting@2x.webp
+    sha256: f78e216c11135333b637c5e0d3187565131100ab800ed9e373586596153c9e3f
+    sprite: {fileID: 21300000, guid: ca0753a4292620641824f8c96d79f877, type: 3}
+  - id: decorations:beehive:default
+    source: public/assets/sprites/w7-or-3/beehive@2x.webp
+    sha256: a6b99d4096de3ecdb69c446a2218b4916884afafa2acd8ec48df99acc27485ec
+    sprite: {fileID: 21300000, guid: 1368eb395aeaabb4c88c05c9408f6f20, type: 3}
+  - id: products:forest_preserve:default
+    source: public/assets/sprites/a5-02ar2/apple-preserve@2x.webp
+    sha256: 740e8dd6184e8c457e7fd335966ce03b789c330d5f0b167dad6fd273f649df94
+    sprite: {fileID: 21300000, guid: 70665aabdac1b3e468cc8539bc002668, type: 3}
+  - id: products:orchard_sapling:default
+    source: public/assets/sprites/w7-cr-1/antonovka-apple@2x.webp
+    sha256: 50f92202bfc3e53f8d4f72b3bc12e63296e103fd55c021ec510b9430ce8365f5
+    sprite: {fileID: 21300000, guid: 500d20ec563bfda4e93ac0769c46a481, type: 3}
+  - id: products:eggs:default
+    source: public/assets/sprites/w7-cr-1/eggs@2x.webp
+    sha256: 79f544138e48041e33e68ce5b9f72cd1e1366eabf8d01a030e37be67bba51336
+    sprite: {fileID: 21300000, guid: e8213a9f763e41f4d9a142fffbc35bf5, type: 3}
+  - id: products:wool:default
+    source: public/assets/sprites/w7-cr-1/wool@2x.webp
+    sha256: 62625ea336e98e14ef0b10886a49c389272a0cad62374a3d228a613da69de6c7
+    sprite: {fileID: 21300000, guid: 36fc7e24b680db14483081696cf56202, type: 3}
+  - id: products:antonovka_apple:default
+    source: public/assets/sprites/w7-cr-1/antonovka-apple@2x.webp
+    sha256: 50f92202bfc3e53f8d4f72b3bc12e63296e103fd55c021ec510b9430ce8365f5
+    sprite: {fileID: 21300000, guid: 5aa13910cfc5f8a4986780fdc8b06762, type: 3}
+  - id: products:klapsa_pear:default
+    source: public/assets/sprites/w7-cr-1/klapsa-pear@2x.webp
+    sha256: 9a1f6c619679acc20834e7c15bab5c5cffd9e2542dd2818178cd75178794fdf5
+    sprite: {fileID: 21300000, guid: 3ec14cc9879f16742bdde237c07631d1, type: 3}
+  - id: products:cherry:default
+    source: public/assets/sprites/w7-cr-1/cherry@2x.webp
+    sha256: 6b3b3ffe2c8d6e1427e1d91496e4716d311d43891aadef97d58341b308e05236
+    sprite: {fileID: 21300000, guid: a284ca80a7b480e4daef8405fb9e5a31, type: 3}
+  - id: products:plum:default
+    source: public/assets/sprites/w7-cr-1/plum@2x.webp
+    sha256: 2d31f6ea5fb5d40f7a1b4690f8a5bf8fdf9482ae7834d897ab6ecedb28dd8681
+    sprite: {fileID: 21300000, guid: 96fdfe65223c51943bef67a3e6b58769, type: 3}
+  - id: products:rosehip:default
+    source: public/assets/sprites/w7-cr-1/rosehip@2x.webp
+    sha256: 1c43b8b88717aee9ed799415cbbdebcd5c0cedd6dd98a921e3f232d56fc0e474
+    sprite: {fileID: 21300000, guid: c6bd10b9eaee46841bc2c45416ede49e, type: 3}
+  - id: products:quince:default
+    source: public/assets/sprites/w7-cr-1/quince@2x.webp
+    sha256: 7d3c935cc73b7a369d89d4937f13f4f65a5f56b00d8bb6d9127cf65a0ebdf23a
+    sprite: {fileID: 21300000, guid: 265fea1ebda58cb4bb1b3e4615e36877, type: 3}
+  - id: products:oak_leaf:default
+    source: public/assets/sprites/w7-cr-2/oak-leaf@2x.webp
+    sha256: 82cd3132b62e405d42cc001b0fa9ffb7372c1b8a42c89d64b926294402fcf91a
+    sprite: {fileID: 21300000, guid: 1999c81bcc8175345af4d03766d8bc69, type: 3}
+  - id: products:mushrooms_forest:default
+    source: public/assets/sprites/w7-cr-2/mushrooms-forest@2x.webp
+    sha256: b9f36a111d90a9afc31f9ca524bbc47eb44e746113956d03851e07836a708189
+    sprite: {fileID: 21300000, guid: 6593cc99430f8e9469ded468d9e4826b, type: 3}
+  - id: products:honey:default
+    source: public/assets/sprites/w7-cr-2/honey@2x.webp
+    sha256: 5ba98cd7b7795956e08ef89ccdd44031d61810d45f116aebd61170eba73dd0cc
+    sprite: {fileID: 21300000, guid: 5688f72c4fd63d540a331c223e088abc, type: 3}
+  - id: products:cherry_jam:default
+    source: public/assets/sprites/w7-cr-2/cherry-jam@2x.webp
+    sha256: a88c6fad8c8a83f7386bf8c779f9d9ac20d62daceeb27e83e3a7b3ac1c382d58
+    sprite: {fileID: 21300000, guid: fc94347d5af4cc14badddf50b29c3ae3, type: 3}
+  - id: products:plum_jam:default
+    source: public/assets/sprites/a5-02ar2/plum-jam@2x.webp
+    sha256: 792bb871e55bec8fb548737e1f9a62ad03e9ba875eac76fc43a71ccb65788d9a
+    sprite: {fileID: 21300000, guid: 59921940569421f409b70b61dd0edc55, type: 3}
+  - id: products:apple_cider:default
+    source: public/assets/sprites/a5-02ar2/apple-cider@2x.webp
+    sha256: 5fbc9a416b351397510d81c6dceba87ae878c163620a3f8e3b809de7dae35f68
+    sprite: {fileID: 21300000, guid: 19c9094284a91604195064f0f477ecbc, type: 3}
+  - id: products:quince_syrup:default
+    source: public/assets/sprites/a5-02ar2/quince-syrup@2x.webp
+    sha256: c06257f21b2b1843d59ab9a9f82fa18dd03423efe0f2bf68d0c97988c283e265
+    sprite: {fileID: 21300000, guid: 402ba82326706fd41a84efb0acab66e8, type: 3}
+  - id: products:rosehip_tea:default
+    source: public/assets/sprites/a5-02ar2/rosehip-tea@2x.webp
+    sha256: bf9276cbe36197403c2f0e2cdaeaba91fd7e25c8fe84cfeb66b5947d571ad3fc
+    sprite: {fileID: 21300000, guid: 82811cc742055724caf0596a4a2857cd, type: 3}
+  - id: products:strawberry_jam:default
+    source: public/assets/sprites/w7-cr-3/strawberry-jam@2x.webp
+    sha256: 579aa9360fcf2cb3d3976190a29c64fd07a1c7d71133723778bde0fdc4196594
+    sprite: {fileID: 21300000, guid: f9d41d892897b6341932cb1b7a9039d5, type: 3}
+  - id: products:mint_tea:default
+    source: public/assets/sprites/a5-02ar2/mint-tea@2x.webp
+    sha256: bd0c497a2d7cd08011e5048c4f8079752b1829f237f4217d808ec4bc40214374
+    sprite: {fileID: 21300000, guid: 915a302fead33374f9280a7881cb3f55, type: 3}
+  - id: products:chamomile_tea:default
+    source: public/assets/sprites/a5-02ar2/chamomile-tea@2x.webp
+    sha256: d199fc6249a25dc324b7c69ff3fa074575ec1c061d7cff5e0f67ae16e00327a2
+    sprite: {fileID: 21300000, guid: 49cad678a90835e4db576f569f24823a, type: 3}
+  - id: products:lavender_sachet:default
+    source: public/assets/sprites/a5-02ar2/lavender-sachet@2x.webp
+    sha256: 40a5e531d02920e76aac80ff92b6f0709b261afd6ad5bd0ee505699582b74225
+    sprite: {fileID: 21300000, guid: 5d048c395f000af40abe0ba80720cc1b, type: 3}
+  - id: products:herbal_blend:default
+    source: public/assets/sprites/a5-02ar2/herbal-blend@2x.webp
+    sha256: e6e045244fef8a85be0f37afa7c02bd244e54ee88680b492629bdf32f4d9dc5b
+    sprite: {fileID: 21300000, guid: d08bdb7676f726549a27a0fa958414fb, type: 3}
+  - id: products:apple_preserve:default
+    source: public/assets/sprites/a5-02ar2/apple-preserve@2x.webp
+    sha256: 740e8dd6184e8c457e7fd335966ce03b789c330d5f0b167dad6fd273f649df94
+    sprite: {fileID: 21300000, guid: bc2bf5acbc0b0fb408cc7768990c059f, type: 3}
+  - id: products:raspberry_syrup:default
+    source: public/assets/sprites/a5-02ar2/raspberry-syrup@2x.webp
+    sha256: 9909e87b6b8a9187a9ddfbc48ffcad8876d64b7d4f8c9dbd23a1ea028ca58e89
+    sprite: {fileID: 21300000, guid: 48d7a17a68e56e2409adf7dba81f83d3, type: 3}
+  - id: bouquets:ribbon-wild:default
+    source: public/assets/sprites/w7-cr-4/bouquet-ribbon-wild@2x.webp
+    sha256: f03cd56083ef9605e3dffb65cd00c6ba4f367ef1de5a90cadd60827f98e83658
+    sprite: {fileID: 21300000, guid: 9479947d544c9094094e120c527d966b, type: 3}
+  - id: bouquets:ribbon-round:default
+    source: public/assets/sprites/w7-cr-4/bouquet-ribbon-round@2x.webp
+    sha256: 096ba86188327850672202ee0c1c430f51b16017320fbcc76cd1e31dd124e777
+    sprite: {fileID: 21300000, guid: fab7f9b7231c68446bf02121965fd0b5, type: 3}
+  - id: bouquets:jar-wild:default
+    source: public/assets/sprites/w7-cr-4/bouquet-jar-wild@2x.webp
+    sha256: b9671583a585f813b37e59b1de8d01707ecf19234ae75f43a3d088adbbf32f68
+    sprite: {fileID: 21300000, guid: 1bae9ffd51f4c1445a92d807767c51d8, type: 3}
+  - id: bouquets:jar-round:default
+    source: public/assets/sprites/w7-cr-4/bouquet-jar-round@2x.webp
+    sha256: 2d48edcfbb5f83fb4cef797625cedea0e1c7a16f6c2725a8e008cfb6258cf506
+    sprite: {fileID: 21300000, guid: 6e78cb57b6f639144965be5fc2544e85, type: 3}
+  - id: character:resident-halina
+    source: public/assets/sprites/art-characters-r01/resident-halina@2x.webp
+    sha256: 60210566d75aca1ba1ba02b4674a7805f0e684fd5fbcb6b9c184acc85e4cf452
+    sprite: {fileID: 21300000, guid: 54db76894cf39d94c8dee294223c5464, type: 3}
+  - id: character:resident-zdzislaw
+    source: public/assets/sprites/art-characters-r01/resident-zdzislaw@2x.webp
+    sha256: 406876d62ebbe45832625347e619d215eeba77aa6c57fb115babdb442f602cd2
+    sprite: {fileID: 21300000, guid: 43c52866c5bcbff409bacab3ec124723, type: 3}
+  - id: character:resident-basia
+    source: public/assets/sprites/art-characters-r01/resident-basia@2x.webp
+    sha256: 7265913c519be016331ab2d0b3acaacef35ab67b7592e56b7423a76b7c8c1c8b
+    sprite: {fileID: 21300000, guid: 1ffbf61cbfed3194389fb3b10118d329, type: 3}
+  - id: watering-can
+    source: AI-generated via built-in ImageGen
+    sha256: 
+    sprite: {fileID: 21300000, guid: 33f897ba901c14642b478293f63efdeb, type: 3}
+  - id: generated-butterfly
+    source: 'Built-in ImageGen: hand-painted butterfly'
+    sha256: 
+    sprite: {fileID: -1089719106, guid: d0ba758595920364b9a5d0fb8c7f57a2, type: 3}
+  - id: seed-packet:rose
+    source: public/assets/icons/sprite25/seed-rose@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: 2eeadc38925852a48a77f0eaa1c4208e, type: 3}
+  - id: seed-packet:daisy
+    source: public/assets/icons/sprite25/seed-daisy@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: 0a630752bb929e349a6633f697bd2e02, type: 3}
+  - id: seed-packet:sunflower
+    source: public/assets/icons/sprite25/seed-sunflower@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: 9d9ca054da52089439c05d23f73e5db2, type: 3}
+  - id: seed-packet:lavender
+    source: public/assets/icons/sprite25/seed-lavender@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: aff41bc926ffe9a42994e410cbe875c3, type: 3}
+  - id: seed-packet:pansy
+    source: public/assets/icons/sprite25/seed-pansy@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: b5ec1d4f408a15548a8c364e4079a0bb, type: 3}
+  - id: seed-packet:tulip
+    source: public/assets/icons/sprite25/seed-tulip@2x.webp
+    sha256: 
+    sprite: {fileID: 21300000, guid: fff840f60d5de8145a675efedd146493, type: 3}

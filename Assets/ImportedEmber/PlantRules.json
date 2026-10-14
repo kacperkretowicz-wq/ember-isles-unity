@@ -1,0 +1,88 @@
+{
+  "rules": [
+    {
+      "id": "rose",
+      "name": "Róża Angielska",
+      "growMinutes": 300,
+      "dryRate": 7,
+      "moistureMin": 30,
+      "moistureMax": 70,
+      "seedPrice": 35,
+      "productPrice": 16,
+      "yieldMin": 2,
+      "yieldMax": 4,
+      "sun": "sun",
+      "family": "crop"
+    },
+    {
+      "id": "daisy",
+      "name": "Stokrotka",
+      "growMinutes": 15,
+      "dryRate": 6,
+      "moistureMin": 25,
+      "moistureMax": 75,
+      "seedPrice": 0,
+      "productPrice": 2,
+      "yieldMin": 1,
+      "yieldMax": 2,
+      "sun": "any",
+      "family": "crop"
+    },
+    {
+      "id": "sunflower",
+      "name": "Słonecznik",
+      "growMinutes": 240,
+      "dryRate": 10,
+      "moistureMin": 30,
+      "moistureMax": 65,
+      "seedPrice": 18,
+      "productPrice": 22,
+      "yieldMin": 1,
+      "yieldMax": 2,
+      "sun": "sun",
+      "family": "crop"
+    },
+    {
+      "id": "lavender",
+      "name": "Lawenda",
+      "growMinutes": 480,
+      "dryRate": 4,
+      "moistureMin": 15,
+      "moistureMax": 50,
+      "seedPrice": 30,
+      "productPrice": 12,
+      "yieldMin": 3,
+      "yieldMax": 5,
+      "sun": "sun",
+      "family": "perennial"
+    },
+    {
+      "id": "pansy",
+      "name": "Bratek",
+      "growMinutes": 90,
+      "dryRate": 7,
+      "moistureMin": 35,
+      "moistureMax": 75,
+      "seedPrice": 10,
+      "productPrice": 4,
+      "yieldMin": 3,
+      "yieldMax": 6,
+      "sun": "half",
+      "family": "crop"
+    },
+    {
+      "id": "tulip",
+      "name": "Tulipan",
+      "growMinutes": 30,
+      "dryRate": 7,
+      "moistureMin": 30,
+      "moistureMax": 70,
+      "seedPrice": 8,
+      "productPrice": 5,
+      "yieldMin": 2,
+      "yieldMax": 4,
+      "sun": "sun",
+      "family": "crop"
+    }
+  ]
+}

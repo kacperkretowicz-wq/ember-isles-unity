@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": 24,
+  "evidence": [
+    "PASS The active flower catalog has the actual source rose care threshold, rarity and base price.",
+    "PASS Legacy aggregate stock becomes one plain unknown-age lot, preserving all products and seeds.",
+    "PASS Repeated normalization never counts the compatibility mirror twice.",
+    "PASS Fine and grand crops remain distinct owned lots and their aggregate mirror stays exact.",
+    "PASS Merging fresh crops preserves the oldest known harvest time.",
+    "PASS Merging a fresh plain crop into legacy plain stock keeps its unknown age and correct quantity.",
+    "PASS Source unit rounding values three grand roses at 27 each, 81 total.",
+    "PASS Quality boundaries retain source strict thresholds and remove grand chance after one stress hour.",
+    "PASS Stress exactly at half tolerance still rolls; strictly greater stress forces plain quality.",
+    "PASS Existing source weakness/nibbling fields reduce quantity once and preserve the exact quality semantics.",
+    "PASS An existing source hardened flag promotes fine to grand by one tier.",
+    "PASS Halina-style consumption takes lowest actual unit prices first and preserves valuable crops and seeds.",
+    "PASS Preview groups exact selected lots in first-use order without consuming any crops.",
+    "PASS A missing selected lot rejects the whole composition without partial consumption.",
+    "PASS Composition consumes exactly the previewed grand/fine stems and updates the aggregate once.",
+    "PASS A mixed-quality two-rose round jar bouquet keeps source whole-bouquet rounding and is worth 71.",
+    "PASS Actual fixed cultivation steps accumulate two hours of severe dryness into persisted care history.",
+    "PASS An hour of good moisture recovers current stress twice as fast while retaining total stress for crop quality.",
+    "PASS A pre-quality crop gains a stable ID but no fabricated healthy care history.",
+    "PASS A real newly planted cycle gets a new persisted RNG identity and clean tracked care history.",
+    "PASS Perennial reset matches the actual source: clears weakness, retains existing nibbling/hardening flags.",
+    "PASS Reloading a crop preserves its care and produces the same deterministic quantity/quality.",
+    "PASS A real isolated save file preserves care history, crop identity and migrated stock without changing quantities.",
+    "PASS A corrupt compatibility total is rejected and recovers the valid atomic lot backup."
+  ],
+  "errors": []
+}

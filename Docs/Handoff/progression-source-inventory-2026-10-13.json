@@ -1,0 +1,1626 @@
+{
+  "kind": "Read-only source audit; not implemented Unity progression",
+  "sourceCommit": "ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff",
+  "visualCount": 52,
+  "levels": [
+    {
+      "level": 1,
+      "points": 0,
+      "title": "Początkująca Ogrodniczka"
+    },
+    {
+      "level": 2,
+      "points": 30,
+      "title": "Cierpliwa Sadowniczka"
+    },
+    {
+      "level": 3,
+      "points": 75,
+      "title": "Znawczyni Grządek"
+    },
+    {
+      "level": 4,
+      "points": 135,
+      "title": "Czuła Opiekunka"
+    },
+    {
+      "level": 5,
+      "points": 210,
+      "title": "Doświadczona Gospodyni"
+    },
+    {
+      "level": 6,
+      "points": 300,
+      "title": "Miłośniczka Natury"
+    },
+    {
+      "level": 7,
+      "points": 410,
+      "title": "Mistrzyni Ziół"
+    },
+    {
+      "level": 8,
+      "points": 540,
+      "title": "Królowa Rabat"
+    },
+    {
+      "level": 9,
+      "points": 690,
+      "title": "Pani na Włościach"
+    },
+    {
+      "level": 10,
+      "points": 860,
+      "title": "Złota Ogrodniczka"
+    },
+    {
+      "level": 11,
+      "points": 1050,
+      "title": "Gospodyni Szklarni"
+    },
+    {
+      "level": 12,
+      "points": 1260,
+      "title": "Opiekunka Oranżerii"
+    },
+    {
+      "level": 13,
+      "points": 1500,
+      "title": "Zaklinaczka Kwiatów"
+    },
+    {
+      "level": 14,
+      "points": 1770,
+      "title": "Znawczyni Mikroklimatu"
+    },
+    {
+      "level": 15,
+      "points": 2070,
+      "title": "Mistrzyni Rebusów"
+    },
+    {
+      "level": 16,
+      "points": 2400,
+      "title": "Kolekcjonerka Rzadkości"
+    },
+    {
+      "level": 17,
+      "points": 2760,
+      "title": "Botaniczna Dama"
+    },
+    {
+      "level": 18,
+      "points": 3150,
+      "title": "Strażniczka Gajów"
+    },
+    {
+      "level": 19,
+      "points": 3570,
+      "title": "Mędrczyni Ogrodów"
+    },
+    {
+      "level": 20,
+      "points": 4020,
+      "title": "Królowa Oranżerii"
+    },
+    {
+      "level": 21,
+      "points": 4500,
+      "title": "Czarodziejka Flory"
+    },
+    {
+      "level": 22,
+      "points": 5010,
+      "title": "Żywa Legenda Ogrodu"
+    },
+    {
+      "level": 23,
+      "points": 5550,
+      "title": "Wieczna Ogrodniczka"
+    },
+    {
+      "level": 24,
+      "points": 6120,
+      "title": "Mistrzyni Harmonii"
+    },
+    {
+      "level": 25,
+      "points": 6720,
+      "title": "Arcymistrzyni Botaniki"
+    },
+    {
+      "level": 26,
+      "points": 7350,
+      "title": "Właścicielka Kwitnącego Sadu"
+    },
+    {
+      "level": 27,
+      "points": 8010,
+      "title": "Opiekunka Starych Drzew"
+    },
+    {
+      "level": 28,
+      "points": 8700,
+      "title": "Złota Zbieraczka Owoców"
+    },
+    {
+      "level": 29,
+      "points": 9420,
+      "title": "Mistrzyni Wiosennego Cięcia"
+    },
+    {
+      "level": 30,
+      "points": 10170,
+      "title": "Gospodyni Sadów i Rabat"
+    },
+    {
+      "level": 31,
+      "points": 10950,
+      "title": "Znawczyni Starych Odmian"
+    },
+    {
+      "level": 32,
+      "points": 11760,
+      "title": "Królowa Letnich Plonów"
+    },
+    {
+      "level": 33,
+      "points": 12600,
+      "title": "Czuła Strażniczka Pszczół"
+    },
+    {
+      "level": 34,
+      "points": 13470,
+      "title": "Mistrzyni Miodowego Gaju"
+    },
+    {
+      "level": 35,
+      "points": 14370,
+      "title": "Dama Wiejskiej Posiadłości"
+    },
+    {
+      "level": 36,
+      "points": 15300,
+      "title": "Kolekcjonerka Zapachów"
+    },
+    {
+      "level": 37,
+      "points": 16260,
+      "title": "Znawczyni Ziół Leczniczych"
+    },
+    {
+      "level": 38,
+      "points": 17250,
+      "title": "Opiekunka Oczek Wodnych"
+    },
+    {
+      "level": 39,
+      "points": 18270,
+      "title": "Czarodziejka Lilii Wodnych"
+    },
+    {
+      "level": 40,
+      "points": 19320,
+      "title": "Królowa Słonecznego Ganku"
+    },
+    {
+      "level": 41,
+      "points": 20400,
+      "title": "Gospodyni Srebrzystych Ros"
+    },
+    {
+      "level": 42,
+      "points": 21510,
+      "title": "Mistrzyni Domowych Przetworów"
+    },
+    {
+      "level": 43,
+      "points": 22650,
+      "title": "Kustoszka Chłodnej Piwniczki"
+    },
+    {
+      "level": 44,
+      "points": 23820,
+      "title": "Koneserka Szlachetnych Miodów"
+    },
+    {
+      "level": 45,
+      "points": 25020,
+      "title": "Architektka Zielonych Ścieżek"
+    },
+    {
+      "level": 46,
+      "points": 26250,
+      "title": "Strażniczka Barw Natury"
+    },
+    {
+      "level": 47,
+      "points": 27510,
+      "title": "Mistrzyni Cichej Cierpliwości"
+    },
+    {
+      "level": 48,
+      "points": 28800,
+      "title": "Dama Wielkiego Kiermaszu"
+    },
+    {
+      "level": 49,
+      "points": 30120,
+      "title": "Królowa Różanego Ogrodu"
+    },
+    {
+      "level": 50,
+      "points": 31470,
+      "title": "Mistrzyni Pszczelarstwa i Sadu"
+    },
+    {
+      "level": 51,
+      "points": 32850,
+      "title": "Właścicielka Wielkich Włości"
+    },
+    {
+      "level": 52,
+      "points": 34260,
+      "title": "Opiekunka Stuletnich Dębów"
+    },
+    {
+      "level": 53,
+      "points": 35700,
+      "title": "Pani Dworkowego Parku"
+    },
+    {
+      "level": 54,
+      "points": 37170,
+      "title": "Znawczyni Tajemnic Ziemi"
+    },
+    {
+      "level": 55,
+      "points": 38670,
+      "title": "Mistrzyni Rzadkich Hybryd"
+    },
+    {
+      "level": 56,
+      "points": 40200,
+      "title": "Odkrywczyni Płomiennych Barw"
+    },
+    {
+      "level": 57,
+      "points": 41760,
+      "title": "Czarodziejka Nocnych Kwiatów"
+    },
+    {
+      "level": 58,
+      "points": 43350,
+      "title": "Królowa Bursztynowych Kropli"
+    },
+    {
+      "level": 59,
+      "points": 44970,
+      "title": "Gospodyni Szlachetnych Drzew"
+    },
+    {
+      "level": 60,
+      "points": 46620,
+      "title": "Kustoszka Wielkiego Herbarium"
+    },
+    {
+      "level": 61,
+      "points": 48300,
+      "title": "Dama Wiosennych Przebudzeń"
+    },
+    {
+      "level": 62,
+      "points": 50010,
+      "title": "Mistrzyni Letnich Nektarów"
+    },
+    {
+      "level": 63,
+      "points": 51750,
+      "title": "Strażniczka Złotej Jesieni"
+    },
+    {
+      "level": 64,
+      "points": 53520,
+      "title": "Opiekunka Zimowej Szklarni"
+    },
+    {
+      "level": 65,
+      "points": 55320,
+      "title": "Pani na Czterech Porach Roku"
+    },
+    {
+      "level": 66,
+      "points": 57150,
+      "title": "Królowa Kwiatowych Festiwali"
+    },
+    {
+      "level": 67,
+      "points": 59010,
+      "title": "Znawczyni Tajników Zapylania"
+    },
+    {
+      "level": 68,
+      "points": 60900,
+      "title": "Czarodziejka Błękitnych Róż"
+    },
+    {
+      "level": 69,
+      "points": 62820,
+      "title": "Mistrzyni Czarnego Tulipana"
+    },
+    {
+      "level": 70,
+      "points": 64770,
+      "title": "Kustoszka Pałacowej Oranżerii"
+    },
+    {
+      "level": 71,
+      "points": 66750,
+      "title": "Dama Wiktoriańskiego Rosarium"
+    },
+    {
+      "level": 72,
+      "points": 68760,
+      "title": "Strażniczka Leśnych Gajów"
+    },
+    {
+      "level": 73,
+      "points": 70800,
+      "title": "Pani Botanicznego Spokoju"
+    },
+    {
+      "level": 74,
+      "points": 72870,
+      "title": "Królowa Porannych Mgieł"
+    },
+    {
+      "level": 75,
+      "points": 74970,
+      "title": "Arcymistrzyni Wielkiej Posiadłości"
+    },
+    {
+      "level": 76,
+      "points": 77100,
+      "title": "Strażniczka Żywego Dziedzictwa"
+    },
+    {
+      "level": 77,
+      "points": 79260,
+      "title": "Pani Wiecznych Bylin"
+    },
+    {
+      "level": 78,
+      "points": 81450,
+      "title": "Kustoszka Starych Kronik"
+    },
+    {
+      "level": 79,
+      "points": 83670,
+      "title": "Mistrzyni Złotego Jabłka"
+    },
+    {
+      "level": 80,
+      "points": 85920,
+      "title": "Czarodziejka Drzewa Życia"
+    },
+    {
+      "level": 81,
+      "points": 88200,
+      "title": "Królowa Feniksowych Płatków"
+    },
+    {
+      "level": 82,
+      "points": 90510,
+      "title": "Dama Kryształowego Lotosu"
+    },
+    {
+      "level": 83,
+      "points": 92850,
+      "title": "Strażniczka Szmaragdowych Paproci"
+    },
+    {
+      "level": 84,
+      "points": 95220,
+      "title": "Pani Gwiezdnego Jaśminu"
+    },
+    {
+      "level": 85,
+      "points": 97620,
+      "title": "Mistrzyni Błękitnej Magnolii"
+    },
+    {
+      "level": 86,
+      "points": 100050,
+      "title": "Kustoszka Panteonu Flory"
+    },
+    {
+      "level": 87,
+      "points": 102510,
+      "title": "Opiekunka Rajskich Nasion"
+    },
+    {
+      "level": 88,
+      "points": 105000,
+      "title": "Dama Wiecznej Wiosny"
+    },
+    {
+      "level": 89,
+      "points": 107520,
+      "title": "Czarodziejka Złotego Słońca"
+    },
+    {
+      "level": 90,
+      "points": 110070,
+      "title": "Pani Harmonii z Naturą"
+    },
+    {
+      "level": 91,
+      "points": 112650,
+      "title": "Mistrzyni Mistrzów Ogrodnictwa"
+    },
+    {
+      "level": 92,
+      "points": 115260,
+      "title": "Strażniczka Zielonego Płomienia"
+    },
+    {
+      "level": 93,
+      "points": 117900,
+      "title": "Dama Stuletniego Dziedzictwa"
+    },
+    {
+      "level": 94,
+      "points": 120570,
+      "title": "Królowa Wszystkich Rabat"
+    },
+    {
+      "level": 95,
+      "points": 123270,
+      "title": "Pani Wiecznego Rozkwitu"
+    },
+    {
+      "level": 96,
+      "points": 126000,
+      "title": "Czarodziejka Czasu i Ziemi"
+    },
+    {
+      "level": 97,
+      "points": 128760,
+      "title": "Strażniczka Niebiańskich Ogrodów"
+    },
+    {
+      "level": 98,
+      "points": 131550,
+      "title": "Wielka Dama Zielonego Świata"
+    },
+    {
+      "level": 99,
+      "points": 134370,
+      "title": "Matka Żywej Przyrody"
+    },
+    {
+      "level": 100,
+      "points": 137220,
+      "title": "Legenda Wiecznego Ogrodu"
+    }
+  ],
+  "plants": [
+    {
+      "id": "daisy",
+      "name": "Stokrotka",
+      "visual": true,
+      "harvests": 0,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 0,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "radish",
+      "name": "Rzodkiewka",
+      "visual": true,
+      "harvests": 0,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 4,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "lettuce",
+      "name": "Sałata",
+      "visual": true,
+      "harvests": 8,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 6,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "pansy",
+      "name": "Bratek",
+      "visual": true,
+      "harvests": 20,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 10,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "carrot",
+      "name": "Marchew",
+      "visual": true,
+      "harvests": 28,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 10,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "sunflower",
+      "name": "Słonecznik",
+      "visual": true,
+      "harvests": 60,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 18,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "cucumber",
+      "name": "Ogórek Gruntowy",
+      "visual": true,
+      "harvests": 5,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 8,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "marigold",
+      "name": "Aksamitka",
+      "visual": true,
+      "harvests": 10,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 6,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "chamomile",
+      "name": "Rumianek",
+      "visual": true,
+      "harvests": 15,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 5,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "mint",
+      "name": "Mięta Pieprzowa",
+      "visual": true,
+      "harvests": 20,
+      "level": 3,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 12,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "chives",
+      "name": "Szczypiorek",
+      "visual": true,
+      "harvests": 4,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 7,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "basil",
+      "name": "Bazylia Wołowa",
+      "visual": true,
+      "harvests": 7,
+      "level": 2,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 9,
+      "dew": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "tulip",
+      "name": "Tulipan",
+      "visual": true,
+      "harvests": 3,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 8,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "daffodil",
+      "name": "Żonkil",
+      "visual": true,
+      "harvests": 13,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 12,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "strawberry",
+      "name": "Truskawka",
+      "visual": true,
+      "harvests": 45,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 16,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "tomato",
+      "name": "Pomidor",
+      "visual": true,
+      "harvests": 80,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 24,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "lavender",
+      "name": "Lawenda",
+      "visual": true,
+      "harvests": 105,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 30,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "wildstrawberry",
+      "name": "Poziomka",
+      "visual": true,
+      "harvests": 140,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 28,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "rose",
+      "name": "Róża Angielska",
+      "visual": true,
+      "harvests": 50,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 35,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "hydrangea",
+      "name": "Hortensja Bukietowa",
+      "visual": true,
+      "harvests": 65,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 40,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Dynia Olbrzymia",
+      "visual": true,
+      "harvests": 75,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 32,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "blueberry",
+      "name": "Borówka Amerykańska",
+      "visual": false,
+      "harvests": 95,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 45,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "peony",
+      "name": "Piwonia Chińska",
+      "visual": true,
+      "harvests": 85,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 38,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "iris",
+      "name": "Irys Syberyjski",
+      "visual": true,
+      "harvests": 70,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 30,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "raspberry",
+      "name": "Malina Polana",
+      "visual": false,
+      "harvests": 90,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 34,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "sage",
+      "name": "Szałwia Lekarska",
+      "visual": true,
+      "harvests": 100,
+      "level": 10,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 28,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "dill",
+      "name": "Koper Ogrodowy",
+      "visual": true,
+      "harvests": 23,
+      "level": 3,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 14,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "zinnia",
+      "name": "Cynia Wytworna",
+      "visual": true,
+      "harvests": 36,
+      "level": 4,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 18,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "dahlia",
+      "name": "Dalia Kaktusowa",
+      "visual": true,
+      "harvests": 48,
+      "level": 5,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 26,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "wild_rose",
+      "name": "Dzika Róża",
+      "visual": true,
+      "harvests": 35,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 20,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "bellflower",
+      "name": "Dzwonek Karpacki",
+      "visual": true,
+      "harvests": 52,
+      "level": 6,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 22,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "redcurrant",
+      "name": "Porzeczka Czerwona",
+      "visual": false,
+      "harvests": 68,
+      "level": 7,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 42,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "carnation",
+      "name": "Goździk Ogrodowy",
+      "visual": true,
+      "harvests": 75,
+      "level": 8,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 28,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "gooseberry",
+      "name": "Agrest Cukrowy",
+      "visual": false,
+      "harvests": 82,
+      "level": 9,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 46,
+      "dew": 0,
+      "rarity": "rare"
+    },
+    {
+      "id": "orchid",
+      "name": "Storczyk Falenopsis",
+      "visual": true,
+      "harvests": 115,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 60,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "vanilla",
+      "name": "Wanilia Pnąca",
+      "visual": false,
+      "harvests": 130,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 75,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "lemon",
+      "name": "Cytryna Karłowa",
+      "visual": false,
+      "harvests": 145,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 85,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "bird_of_paradise",
+      "name": "Strelicja Królewska",
+      "visual": true,
+      "harvests": 160,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 95,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "night_cactus",
+      "name": "Królowa Nocy",
+      "visual": true,
+      "harvests": 175,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 110,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "hibiscus",
+      "name": "Hibiskus Różany",
+      "visual": true,
+      "harvests": 125,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 65,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "passionfruit",
+      "name": "Passiflora",
+      "visual": false,
+      "harvests": 135,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 70,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "bonsai_ficus",
+      "name": "Fikus Bonsai",
+      "visual": false,
+      "harvests": 190,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 120,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "coffee",
+      "name": "Kawowiec Arabski",
+      "visual": false,
+      "harvests": 155,
+      "level": 1,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 90,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "carnivorous_plant",
+      "name": "Muchołówka",
+      "visual": true,
+      "harvests": 170,
+      "level": 12,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 80,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "avocado",
+      "name": "Awokado Karłowe",
+      "visual": false,
+      "harvests": 160,
+      "level": 11,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 95,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "ginger",
+      "name": "Imbir Lekarski",
+      "visual": true,
+      "harvests": 145,
+      "level": 10,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 75,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "lucky_bamboo",
+      "name": "Bambus Szczęścia",
+      "visual": true,
+      "harvests": 165,
+      "level": 12,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 85,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "eucalyptus",
+      "name": "Eukaliptus Niebieski",
+      "visual": false,
+      "harvests": 175,
+      "level": 13,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 110,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "fig",
+      "name": "Figa Pospolita",
+      "visual": false,
+      "harvests": 185,
+      "level": 14,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 130,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "aloe",
+      "name": "Aloes Drzewiasty",
+      "visual": true,
+      "harvests": 150,
+      "level": 10,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 70,
+      "dew": 0,
+      "rarity": "exotic"
+    },
+    {
+      "id": "damask_rose",
+      "name": "Róża Damasceńska",
+      "visual": true,
+      "harvests": 210,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 200,
+      "dew": 3,
+      "rarity": "mythic"
+    },
+    {
+      "id": "moon_fern",
+      "name": "Paproć Księżycowa",
+      "visual": true,
+      "harvests": 230,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 250,
+      "dew": 4,
+      "rarity": "mythic"
+    },
+    {
+      "id": "blue_magnolia",
+      "name": "Błękitna Magnolia",
+      "visual": true,
+      "harvests": 250,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 300,
+      "dew": 5,
+      "rarity": "mythic"
+    },
+    {
+      "id": "golden_apple",
+      "name": "Złote Jabłko",
+      "visual": false,
+      "harvests": 280,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 400,
+      "dew": 7,
+      "rarity": "mythic"
+    },
+    {
+      "id": "crystal_lotus",
+      "name": "Kryształowy Lotos",
+      "visual": true,
+      "harvests": 270,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 350,
+      "dew": 6,
+      "rarity": "mythic"
+    },
+    {
+      "id": "star_jasmine",
+      "name": "Gwiezdny Jaśmin",
+      "visual": true,
+      "harvests": 240,
+      "level": 1,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 280,
+      "dew": 5,
+      "rarity": "mythic"
+    },
+    {
+      "id": "phoenix_blossom",
+      "name": "Kwiat Feniksa",
+      "visual": true,
+      "harvests": 300,
+      "level": 25,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 500,
+      "dew": 8,
+      "rarity": "mythic"
+    },
+    {
+      "id": "golden_waterlily",
+      "name": "Złota Lilia Wodna",
+      "visual": true,
+      "harvests": 275,
+      "level": 18,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 380,
+      "dew": 6,
+      "rarity": "mythic"
+    },
+    {
+      "id": "tree_of_life",
+      "name": "Drzewo Życia Bonsai",
+      "visual": false,
+      "harvests": 290,
+      "level": 20,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 480,
+      "dew": 8,
+      "rarity": "mythic"
+    },
+    {
+      "id": "scarlet_amaryllis",
+      "name": "Szkarłatny Amarylis",
+      "visual": true,
+      "harvests": 260,
+      "level": 17,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 320,
+      "dew": 5,
+      "rarity": "mythic"
+    },
+    {
+      "id": "sun_rose",
+      "name": "Róża Słoneczna",
+      "visual": true,
+      "harvests": 9999,
+      "level": 99,
+      "greenhouse": false,
+      "storyOnly": true,
+      "seed": 0,
+      "dew": 3,
+      "rarity": "mythic"
+    },
+    {
+      "id": "amber_drop",
+      "name": "Kropla Bursztynu",
+      "visual": true,
+      "harvests": 100,
+      "level": 15,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 220,
+      "dew": 4,
+      "rarity": "mythic"
+    },
+    {
+      "id": "sapphire_iris",
+      "name": "Szafir Północy",
+      "visual": true,
+      "harvests": 120,
+      "level": 16,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 260,
+      "dew": 4,
+      "rarity": "mythic"
+    },
+    {
+      "id": "grandma_orchid",
+      "name": "Rajska Orchidea Królewska",
+      "visual": true,
+      "harvests": 140,
+      "level": 17,
+      "greenhouse": true,
+      "storyOnly": false,
+      "seed": 310,
+      "dew": 5,
+      "rarity": "mythic"
+    },
+    {
+      "id": "silver_edelweiss",
+      "name": "Srebrzysty Szarotnik",
+      "visual": true,
+      "harvests": 160,
+      "level": 18,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 340,
+      "dew": 6,
+      "rarity": "mythic"
+    },
+    {
+      "id": "fire_crocus",
+      "name": "Ognisty Krokus",
+      "visual": true,
+      "harvests": 180,
+      "level": 19,
+      "greenhouse": false,
+      "storyOnly": false,
+      "seed": 420,
+      "dew": 7,
+      "rarity": "mythic"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "first_spring",
+      "tasks": [
+        {
+          "kind": "plant",
+          "count": 3
+        },
+        {
+          "kind": "water",
+          "count": 4
+        },
+        {
+          "kind": "harvest",
+          "count": 2
+        }
+      ],
+      "reward": {
+        "coins": 60,
+        "wisdom": 20,
+        "text": "Dobre słowo od sąsiadki i monety na pierwsze nasiona"
+      }
+    },
+    {
+      "id": "first_coins",
+      "tasks": [
+        {
+          "kind": "harvest",
+          "count": 4
+        },
+        {
+          "kind": "sell",
+          "count": 60
+        },
+        {
+          "kind": "plots",
+          "count": 8
+        }
+      ],
+      "reward": {
+        "coins": 90,
+        "wisdom": 25,
+        "text": "Monety na dalsze urządzanie ogrodu"
+      }
+    },
+    {
+      "id": "garden_friends",
+      "tasks": [
+        {
+          "kind": "decor",
+          "count": 2
+        },
+        {
+          "kind": "observe",
+          "count": 2
+        },
+        {
+          "kind": "species",
+          "count": 6
+        }
+      ],
+      "reward": {
+        "coins": 120,
+        "wisdom": 30,
+        "dew": 1,
+        "text": "Kropla Rosy i monety na nowe ozdoby"
+      }
+    },
+    {
+      "id": "first_animals",
+      "tasks": [
+        {
+          "kind": "animals",
+          "count": 1
+        },
+        {
+          "kind": "feed",
+          "count": 4
+        },
+        {
+          "kind": "order",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "wisdom": 35,
+        "text": "Zaufanie sąsiadek i monety na opiekę nad zwierzętami"
+      }
+    },
+    {
+      "id": "stall_opens",
+      "tasks": [
+        {
+          "kind": "serve",
+          "count": 3
+        },
+        {
+          "kind": "sell",
+          "count": 300
+        },
+        {
+          "kind": "harvest",
+          "count": 15
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "wisdom": 45,
+        "text": "Dobre imię w dolinie i zarobek ze straganu"
+      }
+    },
+    {
+      "id": "kitchen_smells",
+      "tasks": [
+        {
+          "kind": "cook",
+          "count": 2
+        },
+        {
+          "kind": "cellar",
+          "count": 1
+        },
+        {
+          "kind": "wisdom",
+          "count": 6
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "wisdom": 55,
+        "text": "Monety i doświadczenie po pierwszych przetworach"
+      }
+    },
+    {
+      "id": "around_valley",
+      "tasks": [
+        {
+          "kind": "trip",
+          "count": 2
+        },
+        {
+          "kind": "market",
+          "count": 1
+        },
+        {
+          "kind": "journal",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "wisdom": 60,
+        "dew": 1,
+        "text": "Monety, Mądrość i Kropla Rosy po wyprawie"
+      }
+    },
+    {
+      "id": "house_grows",
+      "tasks": [
+        {
+          "kind": "house",
+          "count": 2
+        },
+        {
+          "kind": "decor",
+          "count": 5
+        },
+        {
+          "kind": "sell",
+          "count": 900
+        }
+      ],
+      "reward": {
+        "coins": 380,
+        "wisdom": 70,
+        "text": "Monety na dalszą rozbudowę domu"
+      }
+    },
+    {
+      "id": "under_glass",
+      "tasks": [
+        {
+          "kind": "greenhouse",
+          "count": 1
+        },
+        {
+          "kind": "species",
+          "count": 20
+        },
+        {
+          "kind": "wisdom",
+          "count": 9
+        }
+      ],
+      "reward": {
+        "coins": 450,
+        "wisdom": 90,
+        "dew": 2,
+        "text": "Monety i Krople Rosy na szklarniowe uprawy"
+      }
+    },
+    {
+      "id": "orchard_years",
+      "tasks": [
+        {
+          "kind": "orchard",
+          "count": 3
+        },
+        {
+          "kind": "exhibition",
+          "count": 1
+        },
+        {
+          "kind": "cook",
+          "count": 6
+        }
+      ],
+      "reward": {
+        "coins": 520,
+        "wisdom": 110,
+        "text": "Monety na kolejne drzewa w sadzie"
+      }
+    },
+    {
+      "id": "more_land",
+      "tasks": [
+        {
+          "kind": "land",
+          "count": 2
+        },
+        {
+          "kind": "plots",
+          "count": 28
+        },
+        {
+          "kind": "serve",
+          "count": 20
+        }
+      ],
+      "reward": {
+        "coins": 600,
+        "wisdom": 130,
+        "dew": 2,
+        "text": "Monety i Krople Rosy na zagospodarowanie łąki"
+      }
+    },
+    {
+      "id": "whole_valley",
+      "tasks": [
+        {
+          "kind": "land",
+          "count": 4
+        },
+        {
+          "kind": "extension",
+          "count": 2
+        },
+        {
+          "kind": "exhibition",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "coins": 900,
+        "wisdom": 200,
+        "dew": 3,
+        "text": "Uznanie całej doliny i Krople Rosy"
+      }
+    },
+    {
+      "id": "famous_garden",
+      "tasks": [
+        {
+          "kind": "species",
+          "count": 45
+        },
+        {
+          "kind": "extension",
+          "count": 4
+        },
+        {
+          "kind": "journal",
+          "count": 20
+        },
+        {
+          "kind": "trip",
+          "count": 20
+        }
+      ],
+      "reward": {
+        "coins": 1500,
+        "wisdom": 320,
+        "dew": 5,
+        "text": "Uznanie gości i Krople Rosy"
+      }
+    },
+    {
+      "id": "seasons_round",
+      "tasks": [
+        {
+          "kind": "wisdom",
+          "count": 30
+        },
+        {
+          "kind": "species",
+          "count": 64
+        },
+        {
+          "kind": "dew",
+          "count": 30
+        },
+        {
+          "kind": "market",
+          "count": 25
+        }
+      ],
+      "reward": {
+        "coins": 3000,
+        "wisdom": 600,
+        "dew": 10,
+        "text": "Zakończenie opowieści i Krople Rosy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+four entrances match the approved product contract
+original fourteen chapters and twenty-five task kinds retained
+first chapter uses original plant3 water4 harvest2
+first chapter reward matches source
+uncompleted chapter cannot be rewarded
+watering uses original warm-outline icon
+approved flowers retain density and scale
+visible pointer reaches Kronika
+journal displays actual chapter instead of invented rose checkbox
+journal renders saved action counters
+visible pointer reaches Podlej
+touch watering settles within its native clip
+watering never moves Halina out of her NPC position
+saved native watering curve visibly changes tool angle
+native particle stream emits ten moving drops
+water particles reach ten soil contacts
+tool hides and stops pouring after completion
+source watering is free and adds thirty moisture
+successful touch watering records story progress
+flowers continue moving during care
+visible pointer reaches Zbierz
+harvest enters existing rose inventory
+visible pointer reaches Okolica
+visible pointer reaches Inna prośba
+visible pointer reaches Inna prośba
+voluntary order exchange has no cost
+third deterministic order equals JS rose2 reward53
+neighbor requests harvested produce rather than NPC labor
+visible pointer reaches Przekaż kwiaty
+fulfilling consumes two roses and pays exact source reward
+order coins begin at world position and counter waits for arrival
+order currency settles to saved balance
+visible pointer reaches Zbierz
+visible pointer reaches Zbierz
+visible pointer reaches Zbierz
+visible pointer reaches Zbierz
+visible pointer reaches Zbierz
+real planting and harvest actions reach capped source requirements
+visible pointer reaches Podlej
+care completes for bed 1
+visible pointer reaches Podlej
+care completes for bed 2
+visible pointer reaches Podlej
+care completes for bed 3
+four real watering actions complete the first chapter
+visible pointer reaches Kronika
+visible pointer reaches Odbierz nagrodę
+chapter grants sixty coins and twenty wisdom once
+next chapter cannot duplicate the first reward
+chapter reward preserves animated counter progression
+chapter counter settles to ledger
+missing expansion is not replaced with false eight-bed progress
+visible pointer reaches 
+basket owns produce sale button
+visible pointer reaches Sprzedaj
+orthographic gesture math pans and zooms without a hero
+visible pointer reaches Deszcz
+rain continues with independent animated guest
+visitor reward cannot be claimed twice
+weather toggle cannot reset two-hour visit reward
+visitor reward window survives save
+sufficient produce fulfills later order 0
+sufficient produce fulfills later order 1
+third source order grants first owned decoration gift
+story/order/gifts survive JSON serialization
+frames=623
+fps=24
+Source claims and functional checks do not assert Cats & Soup visual parity.

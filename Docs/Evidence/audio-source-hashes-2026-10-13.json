@@ -1,0 +1,26 @@
+[
+  {
+    "effect": "plant",
+    "source": "source-snapshot\\ember-isles\\public\\assets\\audio\\sfx\\plant.mp3",
+    "sha256": "24394E5A1302BF4DBBFEE1A35EC87A95588B0C8E7DB621D3BE9A3651B8966816",
+    "equal": true
+  },
+  {
+    "effect": "harvest",
+    "source": "source-snapshot\\ember-isles\\public\\assets\\audio\\sfx\\harvest.mp3",
+    "sha256": "54AAA6160B6989A9B70E0207A2FF0E2E3450C453ECAE924881BCACB15089C9D9",
+    "equal": true
+  },
+  {
+    "effect": "water",
+    "source": "source-snapshot\\ember-isles\\public\\assets\\audio\\touch\\water.mp3",
+    "sha256": "13837DE42E4ECABD4933D428948B14C3EA3D95F876C792F9951DDC6C0E7DD1A7",
+    "equal": true
+  },
+  {
+    "effect": "unlock",
+    "source": "source-snapshot\\ember-isles\\public\\assets\\audio\\sfx\\unlock.mp3",
+    "sha256": "2BC1D68DB54E93005A18D95A95BD9D6C046B97DFB5D38F42CF1F1BB77F4C00DE",
+    "equal": true
+  }
+]

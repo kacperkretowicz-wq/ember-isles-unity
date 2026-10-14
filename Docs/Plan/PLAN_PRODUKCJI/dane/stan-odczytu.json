@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-14",
+  "unityRoot": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity",
+  "unityGitRoot": "C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity",
+  "unityBranch": "unity/port-2026-10-13",
+  "unityHead": "ef6423f30a4da3eac452cb7135572af9141052c2",
+  "dirtyEntries": 390,
+  "unityPng": 524,
+  "unityCs": 83,
+  "unityAnimations": 27,
+  "unityControllers": 11,
+  "sourceCandidates": 1316,
+  "sourceHashes": {
+    "ProjectSettings\\ProjectVersion.txt": "b3402f9d37aab37e8ad7676fff8d2f3b1333d857d2fade3fae888482e59d42ad",
+    "Packages\\manifest.json": "ef031f6968e5178cb7ca729408b964a41f8cd02891d25bd9bee4853d9d55dc46",
+    "ProjectSettings\\GraphicsSettings.asset": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816",
+    "Assets\\Scenes\\MojOgrodekSprite.unity": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+    "AGENTS.md": "a72e9dfc5ec8565cde4e474a5b137c2172edeaac2d6059b3c8ac780580945bcf",
+    "UNITY_RULES.md": "a72e9dfc5ec8565cde4e474a5b137c2172edeaac2d6059b3c8ac780580945bcf",
+    "Assets\\Scripts\\NativeGarden.cs": "d92dc15a30903e6942ecdb40afe3751892b6c488403a8d95f260f77bb0ec54b1",
+    "Assets\\Scripts\\GardenSaveRepository.cs": "5ccd3b219ea2536f1412f0e48e92fbf5fb32f2e34f81ef623bf664dd825c2460"
+  },
+  "scope": "odczyt plików; bez uruchamiania Unity, testów i importów"
+}

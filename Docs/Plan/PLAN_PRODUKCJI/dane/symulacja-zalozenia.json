@@ -1,0 +1,34 @@
+{
+  "kind": "uproszczony model planistyczny, nie symulacja kompletnej gry",
+  "days": 90,
+  "initialCoins": 120,
+  "beds": 6,
+  "species": "radish",
+  "seedCost": 4,
+  "meanYield": 4,
+  "unitPrice": 2,
+  "growMinutes": 12,
+  "sessionLengthMinutes": 10,
+  "sessions": {
+    "10min": [
+      "09:00"
+    ],
+    "30min": [
+      "09:00",
+      "15:00",
+      "21:00"
+    ]
+  },
+  "assumptions": [
+    "Stała pogoda i wilgotność; brak stresu",
+    "Natychmiastowa sprzedaż przy ręcznym zbiorze",
+    "Brak opłat straganu, bonusów, limitów popytu, zakupów rozbudowy i questów",
+    "Wariant płatny to kosmetyk bez wpływu na stan monet; koszt realny poza modelem",
+    "Model nie służy do określenia ceny IAP ani daty odblokowania domu"
+  ],
+  "checks": [
+    "Bilans monet we wszystkich dniach raportowych",
+    "Dochód poza sesją wynosi 0",
+    "Wariant kosmetyczny ma identyczny stan zasobów jak bezpłatny przy tym samym czasie"
+  ]
+}

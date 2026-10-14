@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-13\\1\\work\\visual-audit\\ReadCloudBindingMetadata.cs",
+      "entry": "ReadCloudBindingMetadata.Read"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 151,
+      "executeMs": 10,
+      "assemblyName": "PipelineRunScript_ReadCloudBindingMetadata_3c79b5b1d0dc40c49462bee57bcbcc9b",
+      "success": true,
+      "result": "editorIsPlaying=False\r\nTYPE UnityEditor.Connect.UnityConnect found=True\r\nMETHOD UnbindProject public=True static=False return=System.Void args=\r\nMETHOD BindProject_Internal public=False static=True return=System.Void args=System.String projectGUID, System.String projectName, System.String organizationId\r\nMETHOD BindProject public=True static=False return=System.Void args=System.String projectGUID, System.String projectName, System.String organizationId\r\nMETHOD UnbindProject_Internal public=False static=True return=System.Void args=\r\nMETHOD UnbindCloudProject public=False static=False return=System.Void args=\r\nMETHOD BindProject_Internal_Injected public=False static=True return=System.Void args=UnityEngine.Bindings.ManagedSpanWrapper& projectGUID, UnityEngine.Bindings.ManagedSpanWrapper& projectName, UnityEngine.Bindings.ManagedSpanWrapper& organizationId\r\nTYPE UnityEditor.CloudProjectSettings found=True\r\nPROPERTY projectId type=System.String readable=True writable=False\r\nPROPERTY projectName type=System.String readable=True writable=False\r\nPROPERTY organizationId type=System.String readable=True writable=False\r\nPROPERTY organizationName type=System.String readable=True writable=False\r\nPROPERTY organizationKey type=System.String readable=True writable=False\r\nPROPERTY projectBound type=System.Boolean readable=True writable=False\r\nDATA TYPE AiEditorToolsSdk.Components.Organization.Responses.PointsBalanceResult\r\nPROPERTY OrgId type=System.String\r\nPROPERTY PointsAllocated type=System.Int64\r\nPROPERTY PointsAvailable type=System.Int64\r\nPROPERTY FreeCreditsGranted type=System.Boolean\r\nPROPERTY W3CTraceId type=System.String\r\nDATA TYPE AiEditorToolsSdk.Components.Organization.Responses.SettingsResult\r\nPROPERTY OrgId type=System.String\r\nPROPERTY UserId type=System.String\r\nPROPERTY IsAiAssistantEnabled type=System.Boolean\r\nPROPERTY IsAiGeneratorsEnabled type=System.Boolean\r\nPROPERTY IsDataSharingEnabled type=System.Boolean\r\nPROPERTY IsTermsOfServiceAccepted type=System.Boolean\r\nPROPERTY W3CTraceId type=System.String\r\nPROPERTY IsMcpProEnabled type=System.Boolean\r\nPROPERTY AllowedGatewayConnections type=System.Int32\r\nPROPERTY AllowedMcpConnections type=System.Int32\r\nPROPERTY CanSpendPoints type=System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]\r\nPROPERTY HasAiSubscription type=System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]\r\nPROPERTY OptedInBillingOrgId type=System.String\r\nPROPERTY EligibleForFreeGrant type=System.Boolean\r\nPROPERTY SeatExempt type=System.Boolean\r\nDATA TYPE Unity.AI.Toolkit.Accounts.Services.Data.SettingsRecord\r\nFIELD OrgId type=System.String\r\nFIELD IsAiAssistantEnabled type=System.Boolean\r\nFIELD IsAiGeneratorsEnabled type=System.Boolean\r\nFIELD IsDataSharingEnabled type=System.Boolean\r\nFIELD IsTermsOfServiceAccepted type=System.Boolean\r\nFIELD IsMcpProEnabled type=System.Boolean\r\nFIELD CanSpendPoints type=System.Boolean\r\nFIELD HasAiSubscription type=System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]\r\nFIELD OptedInBillingOrgId type=System.String\r\nFIELD AllowedGatewayConnections type=System.Int32\r\nFIELD AllowedMcpConnections type=System.Int32\r\nDATA TYPE Unity.AI.Toolkit.Accounts.Services.Data.PointsBalanceRecord\r\nFIELD OrgId type=System.String\r\nFIELD PointsAllocated type=System.Int64\r\nFIELD PointsAvailable type=System.Int64\r\n"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

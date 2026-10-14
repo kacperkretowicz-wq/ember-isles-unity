@@ -1,0 +1,11 @@
+{
+  "status": "candidate-needs-visual-review",
+  "model": "gpt-image-1-5",
+  "quotedCredits": 5,
+  "reportedCredits": 5,
+  "reference": "Assets/Art/CozyReferences/Player-wardrobe-reference.png",
+  "path": "Assets/Art/Cozy/Player-Reference-Body.png",
+  "messages": [],
+  "prompt": "Extract and reproduce the ORIGINAL full-body girl from the supplied wardrobe reference as one isolated game sprite. Match this image's exact silhouette, chestnut wavy hair, tiny dark oval eyes, rosy cheeks, white short-sleeve T-shirt, muted blue-green short overalls with two brass buttons and a front pocket, brown boots, warm uniform dark-brown outlines and flat soft pastel shading. Keep the large head and small body proportions of the reference. Identical relaxed standing pose, front three-quarter view, both arms slightly apart, feet at the same baseline. Transparent background. No paper panel, floor shadow, other objects, text, frame or UI. Do not add jewelry or change the clothing, face, hair or color palette. Entire character visible with a narrow clean margin. Crisp clean cutout edges suitable for later separate clothing and skeletal layers.",
+  "finishedUtc": "2026-10-14T07:41:12.2375387Z"
+}

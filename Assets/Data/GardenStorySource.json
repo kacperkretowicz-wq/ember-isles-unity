@@ -1,0 +1,631 @@
+{
+  "sourcePath": "src/core/garden/story.js",
+  "sourceCommit": "ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff",
+  "sourceSha256": "4702faa6be73011ffb7d2bcd0de659aadd226f1d10ddc96ff0020a9ee9edfc4f",
+  "chapters": [
+    {
+      "id": "first_spring",
+      "title": "Pierwsza wiosna",
+      "teller": "Pani Halina",
+      "letter": "Tu Pani Halina. Ten ogródek długo czekał na kogoś takiego jak Ty. Zacznij od najprostszej rzeczy: posadź, podlej i doczekaj pierwszych kwiatów. Reszta przyjdzie sama.",
+      "tasks": [
+        {
+          "kind": "plant",
+          "count": 3,
+          "icon": "seed",
+          "text": "Posadź 3 rośliny",
+          "stateCheck": false
+        },
+        {
+          "kind": "water",
+          "count": 4,
+          "icon": "drop",
+          "text": "Podlej 4 razy",
+          "stateCheck": false
+        },
+        {
+          "kind": "harvest",
+          "count": 2,
+          "icon": "scissors",
+          "text": "Zbierz 2 plony",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 60,
+        "wisdom": 20,
+        "text": "Dobre słowo od sąsiadki i monety na pierwsze nasiona"
+      }
+    },
+    {
+      "id": "first_coins",
+      "title": "Bukiet na sprzedaż",
+      "teller": "Pani Halina",
+      "letter": "Twoje kwiaty są śliczne — szkoda, żeby stały tylko dla Ciebie. Zanieś koszyk do spiżarni i sprzedaj pierwszy bukiet. Pierwsze własne monety smakują najlepiej.",
+      "tasks": [
+        {
+          "kind": "harvest",
+          "count": 4,
+          "icon": "scissors",
+          "text": "Zbierz 4 plony",
+          "stateCheck": false
+        },
+        {
+          "kind": "sell",
+          "count": 60,
+          "icon": "coin",
+          "text": "Zarób 60 monet",
+          "stateCheck": false
+        },
+        {
+          "kind": "plots",
+          "count": 8,
+          "icon": "seed",
+          "text": "Miej 8 rabatek w gruncie",
+          "stateCheck": true
+        }
+      ],
+      "reward": {
+        "coins": 90,
+        "wisdom": 25,
+        "text": "Monety na dalsze urządzanie ogrodu"
+      }
+    },
+    {
+      "id": "garden_friends",
+      "title": "Ogród pełen gości",
+      "teller": "Pani Halina",
+      "letter": "Zauważyłaś motyle nad rabatą? Gdzie kwiaty, tam życie. Postaw coś, co przyciąga wzrok, i przyjrzyj się, kto przylatuje.",
+      "tasks": [
+        {
+          "kind": "decor",
+          "count": 2,
+          "icon": "decor",
+          "text": "Postaw 2 ozdoby w ogrodzie",
+          "stateCheck": true
+        },
+        {
+          "kind": "observe",
+          "count": 2,
+          "icon": "guest",
+          "text": "Przyjrzyj się 2 gościom ogrodu",
+          "stateCheck": false
+        },
+        {
+          "kind": "species",
+          "count": 6,
+          "icon": "album",
+          "text": "Miej 6 gatunków w Zielniku",
+          "stateCheck": true
+        }
+      ],
+      "reward": {
+        "coins": 120,
+        "wisdom": 30,
+        "dew": 1,
+        "text": "Kropla Rosy i monety na nowe ozdoby"
+      }
+    },
+    {
+      "id": "first_animals",
+      "title": "Gdacze na podwórku",
+      "teller": "Pani Halina",
+      "letter": "W ogrodzie powinno coś gdakać albo chrupać marchewkę. Przygarnij zwierzątko i karm je regularnie — odwdzięczy się towarzystwem i jajkami.",
+      "tasks": [
+        {
+          "kind": "animals",
+          "count": 1,
+          "icon": "chicken",
+          "text": "Przygarnij 1 zwierzątko",
+          "stateCheck": true
+        },
+        {
+          "kind": "feed",
+          "count": 4,
+          "icon": "bowl",
+          "text": "Nakarm zwierzątka 4 razy",
+          "stateCheck": false
+        },
+        {
+          "kind": "order",
+          "count": 1,
+          "icon": "basket",
+          "text": "Oddaj 1 zamówienie sąsiadce",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "wisdom": 35,
+        "text": "Zaufanie sąsiadek i monety na opiekę nad zwierzętami"
+      }
+    },
+    {
+      "id": "stall_opens",
+      "title": "Stragan przy furtce",
+      "teller": "Pani Halina",
+      "letter": "Powiedziałam we wsi, że masz najładniejsze bukiety w dolinie. Nie gniewaj się — ludzie zaczną przychodzić. Postaw stragan i obsłuż pierwszych klientów.",
+      "tasks": [
+        {
+          "kind": "serve",
+          "count": 3,
+          "icon": "stall",
+          "text": "Obsłuż 3 klientów przy straganie",
+          "stateCheck": false
+        },
+        {
+          "kind": "sell",
+          "count": 300,
+          "icon": "coin",
+          "text": "Zarób 300 monet",
+          "stateCheck": false
+        },
+        {
+          "kind": "harvest",
+          "count": 15,
+          "icon": "scissors",
+          "text": "Zbierz 15 plonów",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "wisdom": 45,
+        "text": "Dobre imię w dolinie i zarobek ze straganu"
+      }
+    },
+    {
+      "id": "kitchen_smells",
+      "title": "Pachnie w całej chatce",
+      "teller": "Pani Halina",
+      "letter": "Plony to nie tylko bukiety. Zrób konfiturę albo napar — zimą będziesz mi dziękować. Przepis mojej mamy masz w kuchni.",
+      "tasks": [
+        {
+          "kind": "cook",
+          "count": 2,
+          "icon": "jar",
+          "text": "Przygotuj 2 przetwory w kuchni",
+          "stateCheck": false
+        },
+        {
+          "kind": "cellar",
+          "count": 1,
+          "icon": "jar",
+          "text": "Odstaw 1 słoik do piwniczki",
+          "stateCheck": true
+        },
+        {
+          "kind": "wisdom",
+          "count": 6,
+          "icon": "star",
+          "text": "Osiągnij 6. stopień Mądrości",
+          "stateCheck": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "wisdom": 55,
+        "text": "Monety i doświadczenie po pierwszych przetworach"
+      }
+    },
+    {
+      "id": "around_valley",
+      "title": "Za furtkę, w dolinę",
+      "teller": "Pani Halina",
+      "letter": "Nie siedź ciągle za płotem! W brzozowym lasku rosną rzeczy, których nie kupisz. Wybierz się na spacer z koszykiem, a w drodze powrotnej zajrzyj na targ.",
+      "tasks": [
+        {
+          "kind": "trip",
+          "count": 2,
+          "icon": "basket",
+          "text": "Wróć z 2 wypraw po okolicy",
+          "stateCheck": false
+        },
+        {
+          "kind": "market",
+          "count": 1,
+          "icon": "shop",
+          "text": "Zrób 1 zakup na targu",
+          "stateCheck": false
+        },
+        {
+          "kind": "journal",
+          "count": 3,
+          "icon": "album",
+          "text": "Odbierz 3 kartek Dziennika",
+          "stateCheck": true
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "wisdom": 60,
+        "dew": 1,
+        "text": "Monety, Mądrość i Kropla Rosy po wyprawie"
+      }
+    },
+    {
+      "id": "house_grows",
+      "title": "Dom się rozrasta",
+      "teller": "Pani Halina",
+      "letter": "Chatka jest przytulna, ale ganek się chwieje. Odnów dom — zima idzie, a Ty zasługujesz na ciepły kąt i miejsce na przetwory.",
+      "tasks": [
+        {
+          "kind": "house",
+          "count": 2,
+          "icon": "house",
+          "text": "Odnów dom do poziomu 2",
+          "stateCheck": true
+        },
+        {
+          "kind": "decor",
+          "count": 5,
+          "icon": "decor",
+          "text": "Postaw 5 ozdób w ogrodzie",
+          "stateCheck": true
+        },
+        {
+          "kind": "sell",
+          "count": 900,
+          "icon": "coin",
+          "text": "Zarób 900 monet",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 380,
+        "wisdom": 70,
+        "text": "Monety na dalszą rozbudowę domu"
+      }
+    },
+    {
+      "id": "under_glass",
+      "title": "Pod szkłem",
+      "teller": "Pani Halina",
+      "letter": "Storczyki i cytryny nie przetrwają naszej zimy w gruncie. Postaw tunel albo szklarnię — zobaczysz, jak to zmienia ogród.",
+      "tasks": [
+        {
+          "kind": "greenhouse",
+          "count": 1,
+          "icon": "greenhouse",
+          "text": "Postaw szklarnię (poziom 1)",
+          "stateCheck": true
+        },
+        {
+          "kind": "species",
+          "count": 20,
+          "icon": "album",
+          "text": "Miej 20 gatunków w Zielniku",
+          "stateCheck": true
+        },
+        {
+          "kind": "wisdom",
+          "count": 9,
+          "icon": "star",
+          "text": "Osiągnij 9. stopień Mądrości",
+          "stateCheck": true
+        }
+      ],
+      "reward": {
+        "coins": 450,
+        "wisdom": 90,
+        "dew": 2,
+        "text": "Monety i Krople Rosy na szklarniowe uprawy"
+      }
+    },
+    {
+      "id": "orchard_years",
+      "title": "Sad na lata",
+      "teller": "Pani Halina",
+      "letter": "Drzewo sadzi się nie dla siebie, tylko dla wnuków. Posadź kilka starych odmian przy płocie — za parę lat będą rodzić jabłka jak pięści.",
+      "tasks": [
+        {
+          "kind": "orchard",
+          "count": 3,
+          "icon": "orchard",
+          "text": "Posadź 3 drzewa w sadzie",
+          "stateCheck": true
+        },
+        {
+          "kind": "exhibition",
+          "count": 1,
+          "icon": "trophy",
+          "text": "Zorganizuj 1 kiermasz",
+          "stateCheck": false
+        },
+        {
+          "kind": "cook",
+          "count": 6,
+          "icon": "jar",
+          "text": "Przygotuj 6 przetworów w kuchni",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 520,
+        "wisdom": 110,
+        "text": "Monety na kolejne drzewa w sadzie"
+      }
+    },
+    {
+      "id": "more_land",
+      "title": "Łąka sąsiadki",
+      "teller": "Pani Halina",
+      "letter": "Mam propozycję: pas łąki za Twoim płotem i tak zarasta. Weź go, obsiej — będzie z niego więcej pożytku niż ze mnie kosiarki.",
+      "tasks": [
+        {
+          "kind": "land",
+          "count": 2,
+          "icon": "land",
+          "text": "Dokup ziemię (parcela 2)",
+          "stateCheck": true
+        },
+        {
+          "kind": "plots",
+          "count": 28,
+          "icon": "seed",
+          "text": "Miej 28 rabatek w gruncie",
+          "stateCheck": true
+        },
+        {
+          "kind": "serve",
+          "count": 20,
+          "icon": "stall",
+          "text": "Obsłuż 20 klientów przy straganie",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 600,
+        "wisdom": 130,
+        "dew": 2,
+        "text": "Monety i Krople Rosy na zagospodarowanie łąki"
+      }
+    },
+    {
+      "id": "whole_valley",
+      "title": "Cała dolina",
+      "teller": "Pani Halina",
+      "letter": "Ludzie przyjeżdżają już z miasteczka, żeby zobaczyć Twój ogród. Weź pole przy strumieniu i zagajnik — niech ta dolina wreszcie ma gospodynię z prawdziwego zdarzenia.",
+      "tasks": [
+        {
+          "kind": "land",
+          "count": 4,
+          "icon": "land",
+          "text": "Dokup ziemię (parcela 4)",
+          "stateCheck": true
+        },
+        {
+          "kind": "extension",
+          "count": 2,
+          "icon": "house",
+          "text": "Dobuduj 2 części domu",
+          "stateCheck": true
+        },
+        {
+          "kind": "exhibition",
+          "count": 5,
+          "icon": "trophy",
+          "text": "Zorganizuj 5 kiermaszy",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 900,
+        "wisdom": 200,
+        "dew": 3,
+        "text": "Uznanie całej doliny i Krople Rosy"
+      }
+    },
+    {
+      "id": "famous_garden",
+      "title": "Ogród, o którym się mówi",
+      "teller": "Pani Halina",
+      "letter": "Przyszedł list z miasteczka: chcą wpisać Twój ogród do przewodnika. Pokaż im pełen Zielnik, dom z wieżyczką i spiżarnię, która ugości pół doliny.",
+      "tasks": [
+        {
+          "kind": "species",
+          "count": 45,
+          "icon": "album",
+          "text": "Miej 45 gatunków w Zielniku",
+          "stateCheck": true
+        },
+        {
+          "kind": "extension",
+          "count": 4,
+          "icon": "house",
+          "text": "Dobuduj 4 części domu",
+          "stateCheck": true
+        },
+        {
+          "kind": "journal",
+          "count": 20,
+          "icon": "album",
+          "text": "Odbierz 20 kartek Dziennika",
+          "stateCheck": true
+        },
+        {
+          "kind": "trip",
+          "count": 20,
+          "icon": "basket",
+          "text": "Wróć z 20 wypraw po okolicy",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 1500,
+        "wisdom": 320,
+        "dew": 5,
+        "text": "Uznanie gości i Krople Rosy"
+      }
+    },
+    {
+      "id": "seasons_round",
+      "title": "Cztery pory, jeden ogród",
+      "teller": "Pani Halina",
+      "letter": "Najtrudniejsze jest to, czego nie widać: wytrwać rok przy jednym ogrodzie. Doczekaj wszystkich pór roku, a nie będę miała Cię już czego uczyć.",
+      "tasks": [
+        {
+          "kind": "wisdom",
+          "count": 30,
+          "icon": "star",
+          "text": "Osiągnij 30. stopień Mądrości",
+          "stateCheck": true
+        },
+        {
+          "kind": "species",
+          "count": 64,
+          "icon": "album",
+          "text": "Miej 64 gatunków w Zielniku",
+          "stateCheck": true
+        },
+        {
+          "kind": "dew",
+          "count": 30,
+          "icon": "dew",
+          "text": "Zbierz 30 Kropli Rosy",
+          "stateCheck": true
+        },
+        {
+          "kind": "market",
+          "count": 25,
+          "icon": "shop",
+          "text": "Zrób 25 zakupów na targu",
+          "stateCheck": false
+        }
+      ],
+      "reward": {
+        "coins": 3000,
+        "wisdom": 600,
+        "dew": 10,
+        "text": "Zakończenie opowieści i Krople Rosy"
+      }
+    }
+  ],
+  "taskKinds": [
+    {
+      "id": "plant",
+      "icon": "seed",
+      "stateCheck": false
+    },
+    {
+      "id": "water",
+      "icon": "drop",
+      "stateCheck": false
+    },
+    {
+      "id": "harvest",
+      "icon": "scissors",
+      "stateCheck": false
+    },
+    {
+      "id": "sell",
+      "icon": "coin",
+      "stateCheck": false
+    },
+    {
+      "id": "serve",
+      "icon": "stall",
+      "stateCheck": false
+    },
+    {
+      "id": "order",
+      "icon": "basket",
+      "stateCheck": false
+    },
+    {
+      "id": "cook",
+      "icon": "jar",
+      "stateCheck": false
+    },
+    {
+      "id": "feed",
+      "icon": "bowl",
+      "stateCheck": false
+    },
+    {
+      "id": "observe",
+      "icon": "guest",
+      "stateCheck": false
+    },
+    {
+      "id": "species",
+      "icon": "album",
+      "stateCheck": true
+    },
+    {
+      "id": "plots",
+      "icon": "seed",
+      "stateCheck": true
+    },
+    {
+      "id": "animals",
+      "icon": "chicken",
+      "stateCheck": true
+    },
+    {
+      "id": "decor",
+      "icon": "decor",
+      "stateCheck": true
+    },
+    {
+      "id": "house",
+      "icon": "house",
+      "stateCheck": true
+    },
+    {
+      "id": "extension",
+      "icon": "house",
+      "stateCheck": true
+    },
+    {
+      "id": "greenhouse",
+      "icon": "greenhouse",
+      "stateCheck": true
+    },
+    {
+      "id": "land",
+      "icon": "land",
+      "stateCheck": true
+    },
+    {
+      "id": "orchard",
+      "icon": "orchard",
+      "stateCheck": true
+    },
+    {
+      "id": "cellar",
+      "icon": "jar",
+      "stateCheck": true
+    },
+    {
+      "id": "journal",
+      "icon": "album",
+      "stateCheck": true
+    },
+    {
+      "id": "wisdom",
+      "icon": "star",
+      "stateCheck": true
+    },
+    {
+      "id": "trip",
+      "icon": "basket",
+      "stateCheck": false
+    },
+    {
+      "id": "market",
+      "icon": "shop",
+      "stateCheck": false
+    },
+    {
+      "id": "exhibition",
+      "icon": "trophy",
+      "stateCheck": false
+    },
+    {
+      "id": "dew",
+      "icon": "dew",
+      "stateCheck": true
+    }
+  ]
+}

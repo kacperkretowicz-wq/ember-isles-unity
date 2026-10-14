@@ -1,0 +1,32 @@
+{
+  "source": "Assets/Art/Cozy/Player-Exact-Reference.png",
+  "width": 248,
+  "height": 434,
+  "parts": [
+    "Face",
+    "Hair",
+    "Body",
+    "Outfit",
+    "UpperArmL",
+    "ForearmL",
+    "UpperArmR",
+    "ForearmR",
+    "LegL",
+    "LegR"
+  ],
+  "ownedPixels": [
+    10797,
+    21927,
+    4884,
+    15338,
+    2290,
+    2301,
+    2266,
+    2285,
+    3741,
+    3760
+  ],
+  "mismatches": 0,
+  "passed": true,
+  "note": "Exact rest-pose source partition. Joint overlap/hidden artwork must be reviewed in movement; this does not prove final wardrobe variants."
+}

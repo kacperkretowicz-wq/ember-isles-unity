@@ -1,0 +1,7535 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "points": 0,
+      "title": "Początkująca Ogrodniczka",
+      "currentLevelPoints": 0,
+      "nextLevelPoints": 30,
+      "progress": 0
+    },
+    {
+      "level": 1,
+      "points": 0,
+      "title": "Początkująca Ogrodniczka",
+      "currentLevelPoints": 0,
+      "nextLevelPoints": 30,
+      "progress": 0
+    },
+    {
+      "level": 1,
+      "points": 1,
+      "title": "Początkująca Ogrodniczka",
+      "currentLevelPoints": 0,
+      "nextLevelPoints": 30,
+      "progress": 0.03333333333333333
+    },
+    {
+      "level": 1,
+      "points": 29,
+      "title": "Początkująca Ogrodniczka",
+      "currentLevelPoints": 0,
+      "nextLevelPoints": 30,
+      "progress": 0.9666666666666667
+    },
+    {
+      "level": 2,
+      "points": 30,
+      "title": "Cierpliwa Sadowniczka",
+      "currentLevelPoints": 30,
+      "nextLevelPoints": 75,
+      "progress": 0
+    },
+    {
+      "level": 2,
+      "points": 31,
+      "title": "Cierpliwa Sadowniczka",
+      "currentLevelPoints": 30,
+      "nextLevelPoints": 75,
+      "progress": 0.022222222222222223
+    },
+    {
+      "level": 2,
+      "points": 74,
+      "title": "Cierpliwa Sadowniczka",
+      "currentLevelPoints": 30,
+      "nextLevelPoints": 75,
+      "progress": 0.9777777777777777
+    },
+    {
+      "level": 3,
+      "points": 75,
+      "title": "Znawczyni Grządek",
+      "currentLevelPoints": 75,
+      "nextLevelPoints": 135,
+      "progress": 0
+    },
+    {
+      "level": 3,
+      "points": 76,
+      "title": "Znawczyni Grządek",
+      "currentLevelPoints": 75,
+      "nextLevelPoints": 135,
+      "progress": 0.016666666666666666
+    },
+    {
+      "level": 3,
+      "points": 134,
+      "title": "Znawczyni Grządek",
+      "currentLevelPoints": 75,
+      "nextLevelPoints": 135,
+      "progress": 0.9833333333333333
+    },
+    {
+      "level": 4,
+      "points": 135,
+      "title": "Czuła Opiekunka",
+      "currentLevelPoints": 135,
+      "nextLevelPoints": 210,
+      "progress": 0
+    },
+    {
+      "level": 4,
+      "points": 136,
+      "title": "Czuła Opiekunka",
+      "currentLevelPoints": 135,
+      "nextLevelPoints": 210,
+      "progress": 0.013333333333333334
+    },
+    {
+      "level": 4,
+      "points": 209,
+      "title": "Czuła Opiekunka",
+      "currentLevelPoints": 135,
+      "nextLevelPoints": 210,
+      "progress": 0.9866666666666667
+    },
+    {
+      "level": 5,
+      "points": 210,
+      "title": "Doświadczona Gospodyni",
+      "currentLevelPoints": 210,
+      "nextLevelPoints": 300,
+      "progress": 0
+    },
+    {
+      "level": 5,
+      "points": 211,
+      "title": "Doświadczona Gospodyni",
+      "currentLevelPoints": 210,
+      "nextLevelPoints": 300,
+      "progress": 0.011111111111111112
+    },
+    {
+      "level": 5,
+      "points": 299,
+      "title": "Doświadczona Gospodyni",
+      "currentLevelPoints": 210,
+      "nextLevelPoints": 300,
+      "progress": 0.9888888888888889
+    },
+    {
+      "level": 6,
+      "points": 300,
+      "title": "Miłośniczka Natury",
+      "currentLevelPoints": 300,
+      "nextLevelPoints": 410,
+      "progress": 0
+    },
+    {
+      "level": 6,
+      "points": 301,
+      "title": "Miłośniczka Natury",
+      "currentLevelPoints": 300,
+      "nextLevelPoints": 410,
+      "progress": 0.00909090909090909
+    },
+    {
+      "level": 6,
+      "points": 409,
+      "title": "Miłośniczka Natury",
+      "currentLevelPoints": 300,
+      "nextLevelPoints": 410,
+      "progress": 0.990909090909091
+    },
+    {
+      "level": 7,
+      "points": 410,
+      "title": "Mistrzyni Ziół",
+      "currentLevelPoints": 410,
+      "nextLevelPoints": 540,
+      "progress": 0
+    },
+    {
+      "level": 7,
+      "points": 411,
+      "title": "Mistrzyni Ziół",
+      "currentLevelPoints": 410,
+      "nextLevelPoints": 540,
+      "progress": 0.007692307692307693
+    },
+    {
+      "level": 7,
+      "points": 539,
+      "title": "Mistrzyni Ziół",
+      "currentLevelPoints": 410,
+      "nextLevelPoints": 540,
+      "progress": 0.9923076923076923
+    },
+    {
+      "level": 8,
+      "points": 540,
+      "title": "Królowa Rabat",
+      "currentLevelPoints": 540,
+      "nextLevelPoints": 690,
+      "progress": 0
+    },
+    {
+      "level": 8,
+      "points": 541,
+      "title": "Królowa Rabat",
+      "currentLevelPoints": 540,
+      "nextLevelPoints": 690,
+      "progress": 0.006666666666666667
+    },
+    {
+      "level": 8,
+      "points": 689,
+      "title": "Królowa Rabat",
+      "currentLevelPoints": 540,
+      "nextLevelPoints": 690,
+      "progress": 0.9933333333333333
+    },
+    {
+      "level": 9,
+      "points": 690,
+      "title": "Pani na Włościach",
+      "currentLevelPoints": 690,
+      "nextLevelPoints": 860,
+      "progress": 0
+    },
+    {
+      "level": 9,
+      "points": 691,
+      "title": "Pani na Włościach",
+      "currentLevelPoints": 690,
+      "nextLevelPoints": 860,
+      "progress": 0.0058823529411764705
+    },
+    {
+      "level": 9,
+      "points": 859,
+      "title": "Pani na Włościach",
+      "currentLevelPoints": 690,
+      "nextLevelPoints": 860,
+      "progress": 0.9941176470588236
+    },
+    {
+      "level": 10,
+      "points": 860,
+      "title": "Złota Ogrodniczka",
+      "currentLevelPoints": 860,
+      "nextLevelPoints": 1050,
+      "progress": 0
+    },
+    {
+      "level": 10,
+      "points": 861,
+      "title": "Złota Ogrodniczka",
+      "currentLevelPoints": 860,
+      "nextLevelPoints": 1050,
+      "progress": 0.005263157894736842
+    },
+    {
+      "level": 10,
+      "points": 1049,
+      "title": "Złota Ogrodniczka",
+      "currentLevelPoints": 860,
+      "nextLevelPoints": 1050,
+      "progress": 0.9947368421052631
+    },
+    {
+      "level": 11,
+      "points": 1050,
+      "title": "Gospodyni Szklarni",
+      "currentLevelPoints": 1050,
+      "nextLevelPoints": 1260,
+      "progress": 0
+    },
+    {
+      "level": 11,
+      "points": 1051,
+      "title": "Gospodyni Szklarni",
+      "currentLevelPoints": 1050,
+      "nextLevelPoints": 1260,
+      "progress": 0.004761904761904762
+    },
+    {
+      "level": 11,
+      "points": 1259,
+      "title": "Gospodyni Szklarni",
+      "currentLevelPoints": 1050,
+      "nextLevelPoints": 1260,
+      "progress": 0.9952380952380953
+    },
+    {
+      "level": 12,
+      "points": 1260,
+      "title": "Opiekunka Oranżerii",
+      "currentLevelPoints": 1260,
+      "nextLevelPoints": 1500,
+      "progress": 0
+    },
+    {
+      "level": 12,
+      "points": 1261,
+      "title": "Opiekunka Oranżerii",
+      "currentLevelPoints": 1260,
+      "nextLevelPoints": 1500,
+      "progress": 0.004166666666666667
+    },
+    {
+      "level": 12,
+      "points": 1499,
+      "title": "Opiekunka Oranżerii",
+      "currentLevelPoints": 1260,
+      "nextLevelPoints": 1500,
+      "progress": 0.9958333333333333
+    },
+    {
+      "level": 13,
+      "points": 1500,
+      "title": "Zaklinaczka Kwiatów",
+      "currentLevelPoints": 1500,
+      "nextLevelPoints": 1770,
+      "progress": 0
+    },
+    {
+      "level": 13,
+      "points": 1501,
+      "title": "Zaklinaczka Kwiatów",
+      "currentLevelPoints": 1500,
+      "nextLevelPoints": 1770,
+      "progress": 0.003703703703703704
+    },
+    {
+      "level": 13,
+      "points": 1769,
+      "title": "Zaklinaczka Kwiatów",
+      "currentLevelPoints": 1500,
+      "nextLevelPoints": 1770,
+      "progress": 0.9962962962962963
+    },
+    {
+      "level": 14,
+      "points": 1770,
+      "title": "Znawczyni Mikroklimatu",
+      "currentLevelPoints": 1770,
+      "nextLevelPoints": 2070,
+      "progress": 0
+    },
+    {
+      "level": 14,
+      "points": 1771,
+      "title": "Znawczyni Mikroklimatu",
+      "currentLevelPoints": 1770,
+      "nextLevelPoints": 2070,
+      "progress": 0.0033333333333333335
+    },
+    {
+      "level": 14,
+      "points": 2069,
+      "title": "Znawczyni Mikroklimatu",
+      "currentLevelPoints": 1770,
+      "nextLevelPoints": 2070,
+      "progress": 0.9966666666666667
+    },
+    {
+      "level": 15,
+      "points": 2070,
+      "title": "Mistrzyni Rebusów",
+      "currentLevelPoints": 2070,
+      "nextLevelPoints": 2400,
+      "progress": 0
+    },
+    {
+      "level": 15,
+      "points": 2071,
+      "title": "Mistrzyni Rebusów",
+      "currentLevelPoints": 2070,
+      "nextLevelPoints": 2400,
+      "progress": 0.0030303030303030303
+    },
+    {
+      "level": 15,
+      "points": 2399,
+      "title": "Mistrzyni Rebusów",
+      "currentLevelPoints": 2070,
+      "nextLevelPoints": 2400,
+      "progress": 0.996969696969697
+    },
+    {
+      "level": 16,
+      "points": 2400,
+      "title": "Kolekcjonerka Rzadkości",
+      "currentLevelPoints": 2400,
+      "nextLevelPoints": 2760,
+      "progress": 0
+    },
+    {
+      "level": 16,
+      "points": 2401,
+      "title": "Kolekcjonerka Rzadkości",
+      "currentLevelPoints": 2400,
+      "nextLevelPoints": 2760,
+      "progress": 0.002777777777777778
+    },
+    {
+      "level": 16,
+      "points": 2759,
+      "title": "Kolekcjonerka Rzadkości",
+      "currentLevelPoints": 2400,
+      "nextLevelPoints": 2760,
+      "progress": 0.9972222222222222
+    },
+    {
+      "level": 17,
+      "points": 2760,
+      "title": "Botaniczna Dama",
+      "currentLevelPoints": 2760,
+      "nextLevelPoints": 3150,
+      "progress": 0
+    },
+    {
+      "level": 17,
+      "points": 2761,
+      "title": "Botaniczna Dama",
+      "currentLevelPoints": 2760,
+      "nextLevelPoints": 3150,
+      "progress": 0.002564102564102564
+    },
+    {
+      "level": 17,
+      "points": 3149,
+      "title": "Botaniczna Dama",
+      "currentLevelPoints": 2760,
+      "nextLevelPoints": 3150,
+      "progress": 0.9974358974358974
+    },
+    {
+      "level": 18,
+      "points": 3150,
+      "title": "Strażniczka Gajów",
+      "currentLevelPoints": 3150,
+      "nextLevelPoints": 3570,
+      "progress": 0
+    },
+    {
+      "level": 18,
+      "points": 3151,
+      "title": "Strażniczka Gajów",
+      "currentLevelPoints": 3150,
+      "nextLevelPoints": 3570,
+      "progress": 0.002380952380952381
+    },
+    {
+      "level": 18,
+      "points": 3569,
+      "title": "Strażniczka Gajów",
+      "currentLevelPoints": 3150,
+      "nextLevelPoints": 3570,
+      "progress": 0.9976190476190476
+    },
+    {
+      "level": 19,
+      "points": 3570,
+      "title": "Mędrczyni Ogrodów",
+      "currentLevelPoints": 3570,
+      "nextLevelPoints": 4020,
+      "progress": 0
+    },
+    {
+      "level": 19,
+      "points": 3571,
+      "title": "Mędrczyni Ogrodów",
+      "currentLevelPoints": 3570,
+      "nextLevelPoints": 4020,
+      "progress": 0.0022222222222222222
+    },
+    {
+      "level": 19,
+      "points": 4019,
+      "title": "Mędrczyni Ogrodów",
+      "currentLevelPoints": 3570,
+      "nextLevelPoints": 4020,
+      "progress": 0.9977777777777778
+    },
+    {
+      "level": 20,
+      "points": 4020,
+      "title": "Królowa Oranżerii",
+      "currentLevelPoints": 4020,
+      "nextLevelPoints": 4500,
+      "progress": 0
+    },
+    {
+      "level": 20,
+      "points": 4021,
+      "title": "Królowa Oranżerii",
+      "currentLevelPoints": 4020,
+      "nextLevelPoints": 4500,
+      "progress": 0.0020833333333333333
+    },
+    {
+      "level": 20,
+      "points": 4499,
+      "title": "Królowa Oranżerii",
+      "currentLevelPoints": 4020,
+      "nextLevelPoints": 4500,
+      "progress": 0.9979166666666667
+    },
+    {
+      "level": 21,
+      "points": 4500,
+      "title": "Czarodziejka Flory",
+      "currentLevelPoints": 4500,
+      "nextLevelPoints": 5010,
+      "progress": 0
+    },
+    {
+      "level": 21,
+      "points": 4501,
+      "title": "Czarodziejka Flory",
+      "currentLevelPoints": 4500,
+      "nextLevelPoints": 5010,
+      "progress": 0.00196078431372549
+    },
+    {
+      "level": 21,
+      "points": 5009,
+      "title": "Czarodziejka Flory",
+      "currentLevelPoints": 4500,
+      "nextLevelPoints": 5010,
+      "progress": 0.9980392156862745
+    },
+    {
+      "level": 22,
+      "points": 5010,
+      "title": "Żywa Legenda Ogrodu",
+      "currentLevelPoints": 5010,
+      "nextLevelPoints": 5550,
+      "progress": 0
+    },
+    {
+      "level": 22,
+      "points": 5011,
+      "title": "Żywa Legenda Ogrodu",
+      "currentLevelPoints": 5010,
+      "nextLevelPoints": 5550,
+      "progress": 0.001851851851851852
+    },
+    {
+      "level": 22,
+      "points": 5549,
+      "title": "Żywa Legenda Ogrodu",
+      "currentLevelPoints": 5010,
+      "nextLevelPoints": 5550,
+      "progress": 0.9981481481481481
+    },
+    {
+      "level": 23,
+      "points": 5550,
+      "title": "Wieczna Ogrodniczka",
+      "currentLevelPoints": 5550,
+      "nextLevelPoints": 6120,
+      "progress": 0
+    },
+    {
+      "level": 23,
+      "points": 5551,
+      "title": "Wieczna Ogrodniczka",
+      "currentLevelPoints": 5550,
+      "nextLevelPoints": 6120,
+      "progress": 0.0017543859649122807
+    },
+    {
+      "level": 23,
+      "points": 6119,
+      "title": "Wieczna Ogrodniczka",
+      "currentLevelPoints": 5550,
+      "nextLevelPoints": 6120,
+      "progress": 0.9982456140350877
+    },
+    {
+      "level": 24,
+      "points": 6120,
+      "title": "Mistrzyni Harmonii",
+      "currentLevelPoints": 6120,
+      "nextLevelPoints": 6720,
+      "progress": 0
+    },
+    {
+      "level": 24,
+      "points": 6121,
+      "title": "Mistrzyni Harmonii",
+      "currentLevelPoints": 6120,
+      "nextLevelPoints": 6720,
+      "progress": 0.0016666666666666668
+    },
+    {
+      "level": 24,
+      "points": 6719,
+      "title": "Mistrzyni Harmonii",
+      "currentLevelPoints": 6120,
+      "nextLevelPoints": 6720,
+      "progress": 0.9983333333333333
+    },
+    {
+      "level": 25,
+      "points": 6720,
+      "title": "Arcymistrzyni Botaniki",
+      "currentLevelPoints": 6720,
+      "nextLevelPoints": 7350,
+      "progress": 0
+    },
+    {
+      "level": 25,
+      "points": 6721,
+      "title": "Arcymistrzyni Botaniki",
+      "currentLevelPoints": 6720,
+      "nextLevelPoints": 7350,
+      "progress": 0.0015873015873015873
+    },
+    {
+      "level": 25,
+      "points": 7349,
+      "title": "Arcymistrzyni Botaniki",
+      "currentLevelPoints": 6720,
+      "nextLevelPoints": 7350,
+      "progress": 0.9984126984126984
+    },
+    {
+      "level": 26,
+      "points": 7350,
+      "title": "Właścicielka Kwitnącego Sadu",
+      "currentLevelPoints": 7350,
+      "nextLevelPoints": 8010,
+      "progress": 0
+    },
+    {
+      "level": 26,
+      "points": 7351,
+      "title": "Właścicielka Kwitnącego Sadu",
+      "currentLevelPoints": 7350,
+      "nextLevelPoints": 8010,
+      "progress": 0.0015151515151515152
+    },
+    {
+      "level": 26,
+      "points": 8009,
+      "title": "Właścicielka Kwitnącego Sadu",
+      "currentLevelPoints": 7350,
+      "nextLevelPoints": 8010,
+      "progress": 0.9984848484848485
+    },
+    {
+      "level": 27,
+      "points": 8010,
+      "title": "Opiekunka Starych Drzew",
+      "currentLevelPoints": 8010,
+      "nextLevelPoints": 8700,
+      "progress": 0
+    },
+    {
+      "level": 27,
+      "points": 8011,
+      "title": "Opiekunka Starych Drzew",
+      "currentLevelPoints": 8010,
+      "nextLevelPoints": 8700,
+      "progress": 0.0014492753623188406
+    },
+    {
+      "level": 27,
+      "points": 8699,
+      "title": "Opiekunka Starych Drzew",
+      "currentLevelPoints": 8010,
+      "nextLevelPoints": 8700,
+      "progress": 0.9985507246376811
+    },
+    {
+      "level": 28,
+      "points": 8700,
+      "title": "Złota Zbieraczka Owoców",
+      "currentLevelPoints": 8700,
+      "nextLevelPoints": 9420,
+      "progress": 0
+    },
+    {
+      "level": 28,
+      "points": 8701,
+      "title": "Złota Zbieraczka Owoców",
+      "currentLevelPoints": 8700,
+      "nextLevelPoints": 9420,
+      "progress": 0.001388888888888889
+    },
+    {
+      "level": 28,
+      "points": 9419,
+      "title": "Złota Zbieraczka Owoców",
+      "currentLevelPoints": 8700,
+      "nextLevelPoints": 9420,
+      "progress": 0.9986111111111111
+    },
+    {
+      "level": 29,
+      "points": 9420,
+      "title": "Mistrzyni Wiosennego Cięcia",
+      "currentLevelPoints": 9420,
+      "nextLevelPoints": 10170,
+      "progress": 0
+    },
+    {
+      "level": 29,
+      "points": 9421,
+      "title": "Mistrzyni Wiosennego Cięcia",
+      "currentLevelPoints": 9420,
+      "nextLevelPoints": 10170,
+      "progress": 0.0013333333333333333
+    },
+    {
+      "level": 29,
+      "points": 10169,
+      "title": "Mistrzyni Wiosennego Cięcia",
+      "currentLevelPoints": 9420,
+      "nextLevelPoints": 10170,
+      "progress": 0.9986666666666667
+    },
+    {
+      "level": 30,
+      "points": 10170,
+      "title": "Gospodyni Sadów i Rabat",
+      "currentLevelPoints": 10170,
+      "nextLevelPoints": 10950,
+      "progress": 0
+    },
+    {
+      "level": 30,
+      "points": 10171,
+      "title": "Gospodyni Sadów i Rabat",
+      "currentLevelPoints": 10170,
+      "nextLevelPoints": 10950,
+      "progress": 0.001282051282051282
+    },
+    {
+      "level": 30,
+      "points": 10949,
+      "title": "Gospodyni Sadów i Rabat",
+      "currentLevelPoints": 10170,
+      "nextLevelPoints": 10950,
+      "progress": 0.9987179487179487
+    },
+    {
+      "level": 31,
+      "points": 10950,
+      "title": "Znawczyni Starych Odmian",
+      "currentLevelPoints": 10950,
+      "nextLevelPoints": 11760,
+      "progress": 0
+    },
+    {
+      "level": 31,
+      "points": 10951,
+      "title": "Znawczyni Starych Odmian",
+      "currentLevelPoints": 10950,
+      "nextLevelPoints": 11760,
+      "progress": 0.0012345679012345679
+    },
+    {
+      "level": 31,
+      "points": 11759,
+      "title": "Znawczyni Starych Odmian",
+      "currentLevelPoints": 10950,
+      "nextLevelPoints": 11760,
+      "progress": 0.9987654320987654
+    },
+    {
+      "level": 32,
+      "points": 11760,
+      "title": "Królowa Letnich Plonów",
+      "currentLevelPoints": 11760,
+      "nextLevelPoints": 12600,
+      "progress": 0
+    },
+    {
+      "level": 32,
+      "points": 11761,
+      "title": "Królowa Letnich Plonów",
+      "currentLevelPoints": 11760,
+      "nextLevelPoints": 12600,
+      "progress": 0.0011904761904761906
+    },
+    {
+      "level": 32,
+      "points": 12599,
+      "title": "Królowa Letnich Plonów",
+      "currentLevelPoints": 11760,
+      "nextLevelPoints": 12600,
+      "progress": 0.9988095238095238
+    },
+    {
+      "level": 33,
+      "points": 12600,
+      "title": "Czuła Strażniczka Pszczół",
+      "currentLevelPoints": 12600,
+      "nextLevelPoints": 13470,
+      "progress": 0
+    },
+    {
+      "level": 33,
+      "points": 12601,
+      "title": "Czuła Strażniczka Pszczół",
+      "currentLevelPoints": 12600,
+      "nextLevelPoints": 13470,
+      "progress": 0.0011494252873563218
+    },
+    {
+      "level": 33,
+      "points": 13469,
+      "title": "Czuła Strażniczka Pszczół",
+      "currentLevelPoints": 12600,
+      "nextLevelPoints": 13470,
+      "progress": 0.9988505747126437
+    },
+    {
+      "level": 34,
+      "points": 13470,
+      "title": "Mistrzyni Miodowego Gaju",
+      "currentLevelPoints": 13470,
+      "nextLevelPoints": 14370,
+      "progress": 0
+    },
+    {
+      "level": 34,
+      "points": 13471,
+      "title": "Mistrzyni Miodowego Gaju",
+      "currentLevelPoints": 13470,
+      "nextLevelPoints": 14370,
+      "progress": 0.0011111111111111111
+    },
+    {
+      "level": 34,
+      "points": 14369,
+      "title": "Mistrzyni Miodowego Gaju",
+      "currentLevelPoints": 13470,
+      "nextLevelPoints": 14370,
+      "progress": 0.9988888888888889
+    },
+    {
+      "level": 35,
+      "points": 14370,
+      "title": "Dama Wiejskiej Posiadłości",
+      "currentLevelPoints": 14370,
+      "nextLevelPoints": 15300,
+      "progress": 0
+    },
+    {
+      "level": 35,
+      "points": 14371,
+      "title": "Dama Wiejskiej Posiadłości",
+      "currentLevelPoints": 14370,
+      "nextLevelPoints": 15300,
+      "progress": 0.001075268817204301
+    },
+    {
+      "level": 35,
+      "points": 15299,
+      "title": "Dama Wiejskiej Posiadłości",
+      "currentLevelPoints": 14370,
+      "nextLevelPoints": 15300,
+      "progress": 0.9989247311827957
+    },
+    {
+      "level": 36,
+      "points": 15300,
+      "title": "Kolekcjonerka Zapachów",
+      "currentLevelPoints": 15300,
+      "nextLevelPoints": 16260,
+      "progress": 0
+    },
+    {
+      "level": 36,
+      "points": 15301,
+      "title": "Kolekcjonerka Zapachów",
+      "currentLevelPoints": 15300,
+      "nextLevelPoints": 16260,
+      "progress": 0.0010416666666666667
+    },
+    {
+      "level": 36,
+      "points": 16259,
+      "title": "Kolekcjonerka Zapachów",
+      "currentLevelPoints": 15300,
+      "nextLevelPoints": 16260,
+      "progress": 0.9989583333333333
+    },
+    {
+      "level": 37,
+      "points": 16260,
+      "title": "Znawczyni Ziół Leczniczych",
+      "currentLevelPoints": 16260,
+      "nextLevelPoints": 17250,
+      "progress": 0
+    },
+    {
+      "level": 37,
+      "points": 16261,
+      "title": "Znawczyni Ziół Leczniczych",
+      "currentLevelPoints": 16260,
+      "nextLevelPoints": 17250,
+      "progress": 0.00101010101010101
+    },
+    {
+      "level": 37,
+      "points": 17249,
+      "title": "Znawczyni Ziół Leczniczych",
+      "currentLevelPoints": 16260,
+      "nextLevelPoints": 17250,
+      "progress": 0.998989898989899
+    },
+    {
+      "level": 38,
+      "points": 17250,
+      "title": "Opiekunka Oczek Wodnych",
+      "currentLevelPoints": 17250,
+      "nextLevelPoints": 18270,
+      "progress": 0
+    },
+    {
+      "level": 38,
+      "points": 17251,
+      "title": "Opiekunka Oczek Wodnych",
+      "currentLevelPoints": 17250,
+      "nextLevelPoints": 18270,
+      "progress": 0.000980392156862745
+    },
+    {
+      "level": 38,
+      "points": 18269,
+      "title": "Opiekunka Oczek Wodnych",
+      "currentLevelPoints": 17250,
+      "nextLevelPoints": 18270,
+      "progress": 0.9990196078431373
+    },
+    {
+      "level": 39,
+      "points": 18270,
+      "title": "Czarodziejka Lilii Wodnych",
+      "currentLevelPoints": 18270,
+      "nextLevelPoints": 19320,
+      "progress": 0
+    },
+    {
+      "level": 39,
+      "points": 18271,
+      "title": "Czarodziejka Lilii Wodnych",
+      "currentLevelPoints": 18270,
+      "nextLevelPoints": 19320,
+      "progress": 0.0009523809523809524
+    },
+    {
+      "level": 39,
+      "points": 19319,
+      "title": "Czarodziejka Lilii Wodnych",
+      "currentLevelPoints": 18270,
+      "nextLevelPoints": 19320,
+      "progress": 0.9990476190476191
+    },
+    {
+      "level": 40,
+      "points": 19320,
+      "title": "Królowa Słonecznego Ganku",
+      "currentLevelPoints": 19320,
+      "nextLevelPoints": 20400,
+      "progress": 0
+    },
+    {
+      "level": 40,
+      "points": 19321,
+      "title": "Królowa Słonecznego Ganku",
+      "currentLevelPoints": 19320,
+      "nextLevelPoints": 20400,
+      "progress": 0.000925925925925926
+    },
+    {
+      "level": 40,
+      "points": 20399,
+      "title": "Królowa Słonecznego Ganku",
+      "currentLevelPoints": 19320,
+      "nextLevelPoints": 20400,
+      "progress": 0.9990740740740741
+    },
+    {
+      "level": 41,
+      "points": 20400,
+      "title": "Gospodyni Srebrzystych Ros",
+      "currentLevelPoints": 20400,
+      "nextLevelPoints": 21510,
+      "progress": 0
+    },
+    {
+      "level": 41,
+      "points": 20401,
+      "title": "Gospodyni Srebrzystych Ros",
+      "currentLevelPoints": 20400,
+      "nextLevelPoints": 21510,
+      "progress": 0.0009009009009009009
+    },
+    {
+      "level": 41,
+      "points": 21509,
+      "title": "Gospodyni Srebrzystych Ros",
+      "currentLevelPoints": 20400,
+      "nextLevelPoints": 21510,
+      "progress": 0.9990990990990991
+    },
+    {
+      "level": 42,
+      "points": 21510,
+      "title": "Mistrzyni Domowych Przetworów",
+      "currentLevelPoints": 21510,
+      "nextLevelPoints": 22650,
+      "progress": 0
+    },
+    {
+      "level": 42,
+      "points": 21511,
+      "title": "Mistrzyni Domowych Przetworów",
+      "currentLevelPoints": 21510,
+      "nextLevelPoints": 22650,
+      "progress": 0.0008771929824561404
+    },
+    {
+      "level": 42,
+      "points": 22649,
+      "title": "Mistrzyni Domowych Przetworów",
+      "currentLevelPoints": 21510,
+      "nextLevelPoints": 22650,
+      "progress": 0.9991228070175439
+    },
+    {
+      "level": 43,
+      "points": 22650,
+      "title": "Kustoszka Chłodnej Piwniczki",
+      "currentLevelPoints": 22650,
+      "nextLevelPoints": 23820,
+      "progress": 0
+    },
+    {
+      "level": 43,
+      "points": 22651,
+      "title": "Kustoszka Chłodnej Piwniczki",
+      "currentLevelPoints": 22650,
+      "nextLevelPoints": 23820,
+      "progress": 0.0008547008547008547
+    },
+    {
+      "level": 43,
+      "points": 23819,
+      "title": "Kustoszka Chłodnej Piwniczki",
+      "currentLevelPoints": 22650,
+      "nextLevelPoints": 23820,
+      "progress": 0.9991452991452991
+    },
+    {
+      "level": 44,
+      "points": 23820,
+      "title": "Koneserka Szlachetnych Miodów",
+      "currentLevelPoints": 23820,
+      "nextLevelPoints": 25020,
+      "progress": 0
+    },
+    {
+      "level": 44,
+      "points": 23821,
+      "title": "Koneserka Szlachetnych Miodów",
+      "currentLevelPoints": 23820,
+      "nextLevelPoints": 25020,
+      "progress": 0.0008333333333333334
+    },
+    {
+      "level": 44,
+      "points": 25019,
+      "title": "Koneserka Szlachetnych Miodów",
+      "currentLevelPoints": 23820,
+      "nextLevelPoints": 25020,
+      "progress": 0.9991666666666666
+    },
+    {
+      "level": 45,
+      "points": 25020,
+      "title": "Architektka Zielonych Ścieżek",
+      "currentLevelPoints": 25020,
+      "nextLevelPoints": 26250,
+      "progress": 0
+    },
+    {
+      "level": 45,
+      "points": 25021,
+      "title": "Architektka Zielonych Ścieżek",
+      "currentLevelPoints": 25020,
+      "nextLevelPoints": 26250,
+      "progress": 0.0008130081300813008
+    },
+    {
+      "level": 45,
+      "points": 26249,
+      "title": "Architektka Zielonych Ścieżek",
+      "currentLevelPoints": 25020,
+      "nextLevelPoints": 26250,
+      "progress": 0.9991869918699187
+    },
+    {
+      "level": 46,
+      "points": 26250,
+      "title": "Strażniczka Barw Natury",
+      "currentLevelPoints": 26250,
+      "nextLevelPoints": 27510,
+      "progress": 0
+    },
+    {
+      "level": 46,
+      "points": 26251,
+      "title": "Strażniczka Barw Natury",
+      "currentLevelPoints": 26250,
+      "nextLevelPoints": 27510,
+      "progress": 0.0007936507936507937
+    },
+    {
+      "level": 46,
+      "points": 27509,
+      "title": "Strażniczka Barw Natury",
+      "currentLevelPoints": 26250,
+      "nextLevelPoints": 27510,
+      "progress": 0.9992063492063492
+    },
+    {
+      "level": 47,
+      "points": 27510,
+      "title": "Mistrzyni Cichej Cierpliwości",
+      "currentLevelPoints": 27510,
+      "nextLevelPoints": 28800,
+      "progress": 0
+    },
+    {
+      "level": 47,
+      "points": 27511,
+      "title": "Mistrzyni Cichej Cierpliwości",
+      "currentLevelPoints": 27510,
+      "nextLevelPoints": 28800,
+      "progress": 0.0007751937984496124
+    },
+    {
+      "level": 47,
+      "points": 28799,
+      "title": "Mistrzyni Cichej Cierpliwości",
+      "currentLevelPoints": 27510,
+      "nextLevelPoints": 28800,
+      "progress": 0.9992248062015504
+    },
+    {
+      "level": 48,
+      "points": 28800,
+      "title": "Dama Wielkiego Kiermaszu",
+      "currentLevelPoints": 28800,
+      "nextLevelPoints": 30120,
+      "progress": 0
+    },
+    {
+      "level": 48,
+      "points": 28801,
+      "title": "Dama Wielkiego Kiermaszu",
+      "currentLevelPoints": 28800,
+      "nextLevelPoints": 30120,
+      "progress": 0.0007575757575757576
+    },
+    {
+      "level": 48,
+      "points": 30119,
+      "title": "Dama Wielkiego Kiermaszu",
+      "currentLevelPoints": 28800,
+      "nextLevelPoints": 30120,
+      "progress": 0.9992424242424243
+    },
+    {
+      "level": 49,
+      "points": 30120,
+      "title": "Królowa Różanego Ogrodu",
+      "currentLevelPoints": 30120,
+      "nextLevelPoints": 31470,
+      "progress": 0
+    },
+    {
+      "level": 49,
+      "points": 30121,
+      "title": "Królowa Różanego Ogrodu",
+      "currentLevelPoints": 30120,
+      "nextLevelPoints": 31470,
+      "progress": 0.0007407407407407407
+    },
+    {
+      "level": 49,
+      "points": 31469,
+      "title": "Królowa Różanego Ogrodu",
+      "currentLevelPoints": 30120,
+      "nextLevelPoints": 31470,
+      "progress": 0.9992592592592593
+    },
+    {
+      "level": 50,
+      "points": 31470,
+      "title": "Mistrzyni Pszczelarstwa i Sadu",
+      "currentLevelPoints": 31470,
+      "nextLevelPoints": 32850,
+      "progress": 0
+    },
+    {
+      "level": 50,
+      "points": 31471,
+      "title": "Mistrzyni Pszczelarstwa i Sadu",
+      "currentLevelPoints": 31470,
+      "nextLevelPoints": 32850,
+      "progress": 0.0007246376811594203
+    },
+    {
+      "level": 50,
+      "points": 32849,
+      "title": "Mistrzyni Pszczelarstwa i Sadu",
+      "currentLevelPoints": 31470,
+      "nextLevelPoints": 32850,
+      "progress": 0.9992753623188406
+    },
+    {
+      "level": 51,
+      "points": 32850,
+      "title": "Właścicielka Wielkich Włości",
+      "currentLevelPoints": 32850,
+      "nextLevelPoints": 34260,
+      "progress": 0
+    },
+    {
+      "level": 51,
+      "points": 32851,
+      "title": "Właścicielka Wielkich Włości",
+      "currentLevelPoints": 32850,
+      "nextLevelPoints": 34260,
+      "progress": 0.0007092198581560284
+    },
+    {
+      "level": 51,
+      "points": 34259,
+      "title": "Właścicielka Wielkich Włości",
+      "currentLevelPoints": 32850,
+      "nextLevelPoints": 34260,
+      "progress": 0.999290780141844
+    },
+    {
+      "level": 52,
+      "points": 34260,
+      "title": "Opiekunka Stuletnich Dębów",
+      "currentLevelPoints": 34260,
+      "nextLevelPoints": 35700,
+      "progress": 0
+    },
+    {
+      "level": 52,
+      "points": 34261,
+      "title": "Opiekunka Stuletnich Dębów",
+      "currentLevelPoints": 34260,
+      "nextLevelPoints": 35700,
+      "progress": 0.0006944444444444445
+    },
+    {
+      "level": 52,
+      "points": 35699,
+      "title": "Opiekunka Stuletnich Dębów",
+      "currentLevelPoints": 34260,
+      "nextLevelPoints": 35700,
+      "progress": 0.9993055555555556
+    },
+    {
+      "level": 53,
+      "points": 35700,
+      "title": "Pani Dworkowego Parku",
+      "currentLevelPoints": 35700,
+      "nextLevelPoints": 37170,
+      "progress": 0
+    },
+    {
+      "level": 53,
+      "points": 35701,
+      "title": "Pani Dworkowego Parku",
+      "currentLevelPoints": 35700,
+      "nextLevelPoints": 37170,
+      "progress": 0.0006802721088435374
+    },
+    {
+      "level": 53,
+      "points": 37169,
+      "title": "Pani Dworkowego Parku",
+      "currentLevelPoints": 35700,
+      "nextLevelPoints": 37170,
+      "progress": 0.9993197278911564
+    },
+    {
+      "level": 54,
+      "points": 37170,
+      "title": "Znawczyni Tajemnic Ziemi",
+      "currentLevelPoints": 37170,
+      "nextLevelPoints": 38670,
+      "progress": 0
+    },
+    {
+      "level": 54,
+      "points": 37171,
+      "title": "Znawczyni Tajemnic Ziemi",
+      "currentLevelPoints": 37170,
+      "nextLevelPoints": 38670,
+      "progress": 0.0006666666666666666
+    },
+    {
+      "level": 54,
+      "points": 38669,
+      "title": "Znawczyni Tajemnic Ziemi",
+      "currentLevelPoints": 37170,
+      "nextLevelPoints": 38670,
+      "progress": 0.9993333333333333
+    },
+    {
+      "level": 55,
+      "points": 38670,
+      "title": "Mistrzyni Rzadkich Hybryd",
+      "currentLevelPoints": 38670,
+      "nextLevelPoints": 40200,
+      "progress": 0
+    },
+    {
+      "level": 55,
+      "points": 38671,
+      "title": "Mistrzyni Rzadkich Hybryd",
+      "currentLevelPoints": 38670,
+      "nextLevelPoints": 40200,
+      "progress": 0.00065359477124183
+    },
+    {
+      "level": 55,
+      "points": 40199,
+      "title": "Mistrzyni Rzadkich Hybryd",
+      "currentLevelPoints": 38670,
+      "nextLevelPoints": 40200,
+      "progress": 0.9993464052287582
+    },
+    {
+      "level": 56,
+      "points": 40200,
+      "title": "Odkrywczyni Płomiennych Barw",
+      "currentLevelPoints": 40200,
+      "nextLevelPoints": 41760,
+      "progress": 0
+    },
+    {
+      "level": 56,
+      "points": 40201,
+      "title": "Odkrywczyni Płomiennych Barw",
+      "currentLevelPoints": 40200,
+      "nextLevelPoints": 41760,
+      "progress": 0.000641025641025641
+    },
+    {
+      "level": 56,
+      "points": 41759,
+      "title": "Odkrywczyni Płomiennych Barw",
+      "currentLevelPoints": 40200,
+      "nextLevelPoints": 41760,
+      "progress": 0.9993589743589744
+    },
+    {
+      "level": 57,
+      "points": 41760,
+      "title": "Czarodziejka Nocnych Kwiatów",
+      "currentLevelPoints": 41760,
+      "nextLevelPoints": 43350,
+      "progress": 0
+    },
+    {
+      "level": 57,
+      "points": 41761,
+      "title": "Czarodziejka Nocnych Kwiatów",
+      "currentLevelPoints": 41760,
+      "nextLevelPoints": 43350,
+      "progress": 0.0006289308176100629
+    },
+    {
+      "level": 57,
+      "points": 43349,
+      "title": "Czarodziejka Nocnych Kwiatów",
+      "currentLevelPoints": 41760,
+      "nextLevelPoints": 43350,
+      "progress": 0.9993710691823899
+    },
+    {
+      "level": 58,
+      "points": 43350,
+      "title": "Królowa Bursztynowych Kropli",
+      "currentLevelPoints": 43350,
+      "nextLevelPoints": 44970,
+      "progress": 0
+    },
+    {
+      "level": 58,
+      "points": 43351,
+      "title": "Królowa Bursztynowych Kropli",
+      "currentLevelPoints": 43350,
+      "nextLevelPoints": 44970,
+      "progress": 0.0006172839506172839
+    },
+    {
+      "level": 58,
+      "points": 44969,
+      "title": "Królowa Bursztynowych Kropli",
+      "currentLevelPoints": 43350,
+      "nextLevelPoints": 44970,
+      "progress": 0.9993827160493827
+    },
+    {
+      "level": 59,
+      "points": 44970,
+      "title": "Gospodyni Szlachetnych Drzew",
+      "currentLevelPoints": 44970,
+      "nextLevelPoints": 46620,
+      "progress": 0
+    },
+    {
+      "level": 59,
+      "points": 44971,
+      "title": "Gospodyni Szlachetnych Drzew",
+      "currentLevelPoints": 44970,
+      "nextLevelPoints": 46620,
+      "progress": 0.0006060606060606061
+    },
+    {
+      "level": 59,
+      "points": 46619,
+      "title": "Gospodyni Szlachetnych Drzew",
+      "currentLevelPoints": 44970,
+      "nextLevelPoints": 46620,
+      "progress": 0.9993939393939394
+    },
+    {
+      "level": 60,
+      "points": 46620,
+      "title": "Kustoszka Wielkiego Herbarium",
+      "currentLevelPoints": 46620,
+      "nextLevelPoints": 48300,
+      "progress": 0
+    },
+    {
+      "level": 60,
+      "points": 46621,
+      "title": "Kustoszka Wielkiego Herbarium",
+      "currentLevelPoints": 46620,
+      "nextLevelPoints": 48300,
+      "progress": 0.0005952380952380953
+    },
+    {
+      "level": 60,
+      "points": 48299,
+      "title": "Kustoszka Wielkiego Herbarium",
+      "currentLevelPoints": 46620,
+      "nextLevelPoints": 48300,
+      "progress": 0.9994047619047619
+    },
+    {
+      "level": 61,
+      "points": 48300,
+      "title": "Dama Wiosennych Przebudzeń",
+      "currentLevelPoints": 48300,
+      "nextLevelPoints": 50010,
+      "progress": 0
+    },
+    {
+      "level": 61,
+      "points": 48301,
+      "title": "Dama Wiosennych Przebudzeń",
+      "currentLevelPoints": 48300,
+      "nextLevelPoints": 50010,
+      "progress": 0.0005847953216374269
+    },
+    {
+      "level": 61,
+      "points": 50009,
+      "title": "Dama Wiosennych Przebudzeń",
+      "currentLevelPoints": 48300,
+      "nextLevelPoints": 50010,
+      "progress": 0.9994152046783625
+    },
+    {
+      "level": 62,
+      "points": 50010,
+      "title": "Mistrzyni Letnich Nektarów",
+      "currentLevelPoints": 50010,
+      "nextLevelPoints": 51750,
+      "progress": 0
+    },
+    {
+      "level": 62,
+      "points": 50011,
+      "title": "Mistrzyni Letnich Nektarów",
+      "currentLevelPoints": 50010,
+      "nextLevelPoints": 51750,
+      "progress": 0.0005747126436781609
+    },
+    {
+      "level": 62,
+      "points": 51749,
+      "title": "Mistrzyni Letnich Nektarów",
+      "currentLevelPoints": 50010,
+      "nextLevelPoints": 51750,
+      "progress": 0.9994252873563219
+    },
+    {
+      "level": 63,
+      "points": 51750,
+      "title": "Strażniczka Złotej Jesieni",
+      "currentLevelPoints": 51750,
+      "nextLevelPoints": 53520,
+      "progress": 0
+    },
+    {
+      "level": 63,
+      "points": 51751,
+      "title": "Strażniczka Złotej Jesieni",
+      "currentLevelPoints": 51750,
+      "nextLevelPoints": 53520,
+      "progress": 0.0005649717514124294
+    },
+    {
+      "level": 63,
+      "points": 53519,
+      "title": "Strażniczka Złotej Jesieni",
+      "currentLevelPoints": 51750,
+      "nextLevelPoints": 53520,
+      "progress": 0.9994350282485875
+    },
+    {
+      "level": 64,
+      "points": 53520,
+      "title": "Opiekunka Zimowej Szklarni",
+      "currentLevelPoints": 53520,
+      "nextLevelPoints": 55320,
+      "progress": 0
+    },
+    {
+      "level": 64,
+      "points": 53521,
+      "title": "Opiekunka Zimowej Szklarni",
+      "currentLevelPoints": 53520,
+      "nextLevelPoints": 55320,
+      "progress": 0.0005555555555555556
+    },
+    {
+      "level": 64,
+      "points": 55319,
+      "title": "Opiekunka Zimowej Szklarni",
+      "currentLevelPoints": 53520,
+      "nextLevelPoints": 55320,
+      "progress": 0.9994444444444445
+    },
+    {
+      "level": 65,
+      "points": 55320,
+      "title": "Pani na Czterech Porach Roku",
+      "currentLevelPoints": 55320,
+      "nextLevelPoints": 57150,
+      "progress": 0
+    },
+    {
+      "level": 65,
+      "points": 55321,
+      "title": "Pani na Czterech Porach Roku",
+      "currentLevelPoints": 55320,
+      "nextLevelPoints": 57150,
+      "progress": 0.000546448087431694
+    },
+    {
+      "level": 65,
+      "points": 57149,
+      "title": "Pani na Czterech Porach Roku",
+      "currentLevelPoints": 55320,
+      "nextLevelPoints": 57150,
+      "progress": 0.9994535519125683
+    },
+    {
+      "level": 66,
+      "points": 57150,
+      "title": "Królowa Kwiatowych Festiwali",
+      "currentLevelPoints": 57150,
+      "nextLevelPoints": 59010,
+      "progress": 0
+    },
+    {
+      "level": 66,
+      "points": 57151,
+      "title": "Królowa Kwiatowych Festiwali",
+      "currentLevelPoints": 57150,
+      "nextLevelPoints": 59010,
+      "progress": 0.0005376344086021505
+    },
+    {
+      "level": 66,
+      "points": 59009,
+      "title": "Królowa Kwiatowych Festiwali",
+      "currentLevelPoints": 57150,
+      "nextLevelPoints": 59010,
+      "progress": 0.9994623655913979
+    },
+    {
+      "level": 67,
+      "points": 59010,
+      "title": "Znawczyni Tajników Zapylania",
+      "currentLevelPoints": 59010,
+      "nextLevelPoints": 60900,
+      "progress": 0
+    },
+    {
+      "level": 67,
+      "points": 59011,
+      "title": "Znawczyni Tajników Zapylania",
+      "currentLevelPoints": 59010,
+      "nextLevelPoints": 60900,
+      "progress": 0.0005291005291005291
+    },
+    {
+      "level": 67,
+      "points": 60899,
+      "title": "Znawczyni Tajników Zapylania",
+      "currentLevelPoints": 59010,
+      "nextLevelPoints": 60900,
+      "progress": 0.9994708994708995
+    },
+    {
+      "level": 68,
+      "points": 60900,
+      "title": "Czarodziejka Błękitnych Róż",
+      "currentLevelPoints": 60900,
+      "nextLevelPoints": 62820,
+      "progress": 0
+    },
+    {
+      "level": 68,
+      "points": 60901,
+      "title": "Czarodziejka Błękitnych Róż",
+      "currentLevelPoints": 60900,
+      "nextLevelPoints": 62820,
+      "progress": 0.0005208333333333333
+    },
+    {
+      "level": 68,
+      "points": 62819,
+      "title": "Czarodziejka Błękitnych Róż",
+      "currentLevelPoints": 60900,
+      "nextLevelPoints": 62820,
+      "progress": 0.9994791666666667
+    },
+    {
+      "level": 69,
+      "points": 62820,
+      "title": "Mistrzyni Czarnego Tulipana",
+      "currentLevelPoints": 62820,
+      "nextLevelPoints": 64770,
+      "progress": 0
+    },
+    {
+      "level": 69,
+      "points": 62821,
+      "title": "Mistrzyni Czarnego Tulipana",
+      "currentLevelPoints": 62820,
+      "nextLevelPoints": 64770,
+      "progress": 0.0005128205128205128
+    },
+    {
+      "level": 69,
+      "points": 64769,
+      "title": "Mistrzyni Czarnego Tulipana",
+      "currentLevelPoints": 62820,
+      "nextLevelPoints": 64770,
+      "progress": 0.9994871794871795
+    },
+    {
+      "level": 70,
+      "points": 64770,
+      "title": "Kustoszka Pałacowej Oranżerii",
+      "currentLevelPoints": 64770,
+      "nextLevelPoints": 66750,
+      "progress": 0
+    },
+    {
+      "level": 70,
+      "points": 64771,
+      "title": "Kustoszka Pałacowej Oranżerii",
+      "currentLevelPoints": 64770,
+      "nextLevelPoints": 66750,
+      "progress": 0.000505050505050505
+    },
+    {
+      "level": 70,
+      "points": 66749,
+      "title": "Kustoszka Pałacowej Oranżerii",
+      "currentLevelPoints": 64770,
+      "nextLevelPoints": 66750,
+      "progress": 0.9994949494949495
+    },
+    {
+      "level": 71,
+      "points": 66750,
+      "title": "Dama Wiktoriańskiego Rosarium",
+      "currentLevelPoints": 66750,
+      "nextLevelPoints": 68760,
+      "progress": 0
+    },
+    {
+      "level": 71,
+      "points": 66751,
+      "title": "Dama Wiktoriańskiego Rosarium",
+      "currentLevelPoints": 66750,
+      "nextLevelPoints": 68760,
+      "progress": 0.0004975124378109452
+    },
+    {
+      "level": 71,
+      "points": 68759,
+      "title": "Dama Wiktoriańskiego Rosarium",
+      "currentLevelPoints": 66750,
+      "nextLevelPoints": 68760,
+      "progress": 0.9995024875621891
+    },
+    {
+      "level": 72,
+      "points": 68760,
+      "title": "Strażniczka Leśnych Gajów",
+      "currentLevelPoints": 68760,
+      "nextLevelPoints": 70800,
+      "progress": 0
+    },
+    {
+      "level": 72,
+      "points": 68761,
+      "title": "Strażniczka Leśnych Gajów",
+      "currentLevelPoints": 68760,
+      "nextLevelPoints": 70800,
+      "progress": 0.0004901960784313725
+    },
+    {
+      "level": 72,
+      "points": 70799,
+      "title": "Strażniczka Leśnych Gajów",
+      "currentLevelPoints": 68760,
+      "nextLevelPoints": 70800,
+      "progress": 0.9995098039215686
+    },
+    {
+      "level": 73,
+      "points": 70800,
+      "title": "Pani Botanicznego Spokoju",
+      "currentLevelPoints": 70800,
+      "nextLevelPoints": 72870,
+      "progress": 0
+    },
+    {
+      "level": 73,
+      "points": 70801,
+      "title": "Pani Botanicznego Spokoju",
+      "currentLevelPoints": 70800,
+      "nextLevelPoints": 72870,
+      "progress": 0.0004830917874396135
+    },
+    {
+      "level": 73,
+      "points": 72869,
+      "title": "Pani Botanicznego Spokoju",
+      "currentLevelPoints": 70800,
+      "nextLevelPoints": 72870,
+      "progress": 0.9995169082125603
+    },
+    {
+      "level": 74,
+      "points": 72870,
+      "title": "Królowa Porannych Mgieł",
+      "currentLevelPoints": 72870,
+      "nextLevelPoints": 74970,
+      "progress": 0
+    },
+    {
+      "level": 74,
+      "points": 72871,
+      "title": "Królowa Porannych Mgieł",
+      "currentLevelPoints": 72870,
+      "nextLevelPoints": 74970,
+      "progress": 0.0004761904761904762
+    },
+    {
+      "level": 74,
+      "points": 74969,
+      "title": "Królowa Porannych Mgieł",
+      "currentLevelPoints": 72870,
+      "nextLevelPoints": 74970,
+      "progress": 0.9995238095238095
+    },
+    {
+      "level": 75,
+      "points": 74970,
+      "title": "Arcymistrzyni Wielkiej Posiadłości",
+      "currentLevelPoints": 74970,
+      "nextLevelPoints": 77100,
+      "progress": 0
+    },
+    {
+      "level": 75,
+      "points": 74971,
+      "title": "Arcymistrzyni Wielkiej Posiadłości",
+      "currentLevelPoints": 74970,
+      "nextLevelPoints": 77100,
+      "progress": 0.00046948356807511736
+    },
+    {
+      "level": 75,
+      "points": 77099,
+      "title": "Arcymistrzyni Wielkiej Posiadłości",
+      "currentLevelPoints": 74970,
+      "nextLevelPoints": 77100,
+      "progress": 0.9995305164319249
+    },
+    {
+      "level": 76,
+      "points": 77100,
+      "title": "Strażniczka Żywego Dziedzictwa",
+      "currentLevelPoints": 77100,
+      "nextLevelPoints": 79260,
+      "progress": 0
+    },
+    {
+      "level": 76,
+      "points": 77101,
+      "title": "Strażniczka Żywego Dziedzictwa",
+      "currentLevelPoints": 77100,
+      "nextLevelPoints": 79260,
+      "progress": 0.000462962962962963
+    },
+    {
+      "level": 76,
+      "points": 79259,
+      "title": "Strażniczka Żywego Dziedzictwa",
+      "currentLevelPoints": 77100,
+      "nextLevelPoints": 79260,
+      "progress": 0.999537037037037
+    },
+    {
+      "level": 77,
+      "points": 79260,
+      "title": "Pani Wiecznych Bylin",
+      "currentLevelPoints": 79260,
+      "nextLevelPoints": 81450,
+      "progress": 0
+    },
+    {
+      "level": 77,
+      "points": 79261,
+      "title": "Pani Wiecznych Bylin",
+      "currentLevelPoints": 79260,
+      "nextLevelPoints": 81450,
+      "progress": 0.00045662100456621003
+    },
+    {
+      "level": 77,
+      "points": 81449,
+      "title": "Pani Wiecznych Bylin",
+      "currentLevelPoints": 79260,
+      "nextLevelPoints": 81450,
+      "progress": 0.9995433789954338
+    },
+    {
+      "level": 78,
+      "points": 81450,
+      "title": "Kustoszka Starych Kronik",
+      "currentLevelPoints": 81450,
+      "nextLevelPoints": 83670,
+      "progress": 0
+    },
+    {
+      "level": 78,
+      "points": 81451,
+      "title": "Kustoszka Starych Kronik",
+      "currentLevelPoints": 81450,
+      "nextLevelPoints": 83670,
+      "progress": 0.00045045045045045046
+    },
+    {
+      "level": 78,
+      "points": 83669,
+      "title": "Kustoszka Starych Kronik",
+      "currentLevelPoints": 81450,
+      "nextLevelPoints": 83670,
+      "progress": 0.9995495495495496
+    },
+    {
+      "level": 79,
+      "points": 83670,
+      "title": "Mistrzyni Złotego Jabłka",
+      "currentLevelPoints": 83670,
+      "nextLevelPoints": 85920,
+      "progress": 0
+    },
+    {
+      "level": 79,
+      "points": 83671,
+      "title": "Mistrzyni Złotego Jabłka",
+      "currentLevelPoints": 83670,
+      "nextLevelPoints": 85920,
+      "progress": 0.00044444444444444447
+    },
+    {
+      "level": 79,
+      "points": 85919,
+      "title": "Mistrzyni Złotego Jabłka",
+      "currentLevelPoints": 83670,
+      "nextLevelPoints": 85920,
+      "progress": 0.9995555555555555
+    },
+    {
+      "level": 80,
+      "points": 85920,
+      "title": "Czarodziejka Drzewa Życia",
+      "currentLevelPoints": 85920,
+      "nextLevelPoints": 88200,
+      "progress": 0
+    },
+    {
+      "level": 80,
+      "points": 85921,
+      "title": "Czarodziejka Drzewa Życia",
+      "currentLevelPoints": 85920,
+      "nextLevelPoints": 88200,
+      "progress": 0.0004385964912280702
+    },
+    {
+      "level": 80,
+      "points": 88199,
+      "title": "Czarodziejka Drzewa Życia",
+      "currentLevelPoints": 85920,
+      "nextLevelPoints": 88200,
+      "progress": 0.999561403508772
+    },
+    {
+      "level": 81,
+      "points": 88200,
+      "title": "Królowa Feniksowych Płatków",
+      "currentLevelPoints": 88200,
+      "nextLevelPoints": 90510,
+      "progress": 0
+    },
+    {
+      "level": 81,
+      "points": 88201,
+      "title": "Królowa Feniksowych Płatków",
+      "currentLevelPoints": 88200,
+      "nextLevelPoints": 90510,
+      "progress": 0.0004329004329004329
+    },
+    {
+      "level": 81,
+      "points": 90509,
+      "title": "Królowa Feniksowych Płatków",
+      "currentLevelPoints": 88200,
+      "nextLevelPoints": 90510,
+      "progress": 0.9995670995670995
+    },
+    {
+      "level": 82,
+      "points": 90510,
+      "title": "Dama Kryształowego Lotosu",
+      "currentLevelPoints": 90510,
+      "nextLevelPoints": 92850,
+      "progress": 0
+    },
+    {
+      "level": 82,
+      "points": 90511,
+      "title": "Dama Kryształowego Lotosu",
+      "currentLevelPoints": 90510,
+      "nextLevelPoints": 92850,
+      "progress": 0.00042735042735042735
+    },
+    {
+      "level": 82,
+      "points": 92849,
+      "title": "Dama Kryształowego Lotosu",
+      "currentLevelPoints": 90510,
+      "nextLevelPoints": 92850,
+      "progress": 0.9995726495726496
+    },
+    {
+      "level": 83,
+      "points": 92850,
+      "title": "Strażniczka Szmaragdowych Paproci",
+      "currentLevelPoints": 92850,
+      "nextLevelPoints": 95220,
+      "progress": 0
+    },
+    {
+      "level": 83,
+      "points": 92851,
+      "title": "Strażniczka Szmaragdowych Paproci",
+      "currentLevelPoints": 92850,
+      "nextLevelPoints": 95220,
+      "progress": 0.0004219409282700422
+    },
+    {
+      "level": 83,
+      "points": 95219,
+      "title": "Strażniczka Szmaragdowych Paproci",
+      "currentLevelPoints": 92850,
+      "nextLevelPoints": 95220,
+      "progress": 0.9995780590717299
+    },
+    {
+      "level": 84,
+      "points": 95220,
+      "title": "Pani Gwiezdnego Jaśminu",
+      "currentLevelPoints": 95220,
+      "nextLevelPoints": 97620,
+      "progress": 0
+    },
+    {
+      "level": 84,
+      "points": 95221,
+      "title": "Pani Gwiezdnego Jaśminu",
+      "currentLevelPoints": 95220,
+      "nextLevelPoints": 97620,
+      "progress": 0.0004166666666666667
+    },
+    {
+      "level": 84,
+      "points": 97619,
+      "title": "Pani Gwiezdnego Jaśminu",
+      "currentLevelPoints": 95220,
+      "nextLevelPoints": 97620,
+      "progress": 0.9995833333333334
+    },
+    {
+      "level": 85,
+      "points": 97620,
+      "title": "Mistrzyni Błękitnej Magnolii",
+      "currentLevelPoints": 97620,
+      "nextLevelPoints": 100050,
+      "progress": 0
+    },
+    {
+      "level": 85,
+      "points": 97621,
+      "title": "Mistrzyni Błękitnej Magnolii",
+      "currentLevelPoints": 97620,
+      "nextLevelPoints": 100050,
+      "progress": 0.00041152263374485596
+    },
+    {
+      "level": 85,
+      "points": 100049,
+      "title": "Mistrzyni Błękitnej Magnolii",
+      "currentLevelPoints": 97620,
+      "nextLevelPoints": 100050,
+      "progress": 0.9995884773662551
+    },
+    {
+      "level": 86,
+      "points": 100050,
+      "title": "Kustoszka Panteonu Flory",
+      "currentLevelPoints": 100050,
+      "nextLevelPoints": 102510,
+      "progress": 0
+    },
+    {
+      "level": 86,
+      "points": 100051,
+      "title": "Kustoszka Panteonu Flory",
+      "currentLevelPoints": 100050,
+      "nextLevelPoints": 102510,
+      "progress": 0.0004065040650406504
+    },
+    {
+      "level": 86,
+      "points": 102509,
+      "title": "Kustoszka Panteonu Flory",
+      "currentLevelPoints": 100050,
+      "nextLevelPoints": 102510,
+      "progress": 0.9995934959349594
+    },
+    {
+      "level": 87,
+      "points": 102510,
+      "title": "Opiekunka Rajskich Nasion",
+      "currentLevelPoints": 102510,
+      "nextLevelPoints": 105000,
+      "progress": 0
+    },
+    {
+      "level": 87,
+      "points": 102511,
+      "title": "Opiekunka Rajskich Nasion",
+      "currentLevelPoints": 102510,
+      "nextLevelPoints": 105000,
+      "progress": 0.00040160642570281126
+    },
+    {
+      "level": 87,
+      "points": 104999,
+      "title": "Opiekunka Rajskich Nasion",
+      "currentLevelPoints": 102510,
+      "nextLevelPoints": 105000,
+      "progress": 0.9995983935742971
+    },
+    {
+      "level": 88,
+      "points": 105000,
+      "title": "Dama Wiecznej Wiosny",
+      "currentLevelPoints": 105000,
+      "nextLevelPoints": 107520,
+      "progress": 0
+    },
+    {
+      "level": 88,
+      "points": 105001,
+      "title": "Dama Wiecznej Wiosny",
+      "currentLevelPoints": 105000,
+      "nextLevelPoints": 107520,
+      "progress": 0.0003968253968253968
+    },
+    {
+      "level": 88,
+      "points": 107519,
+      "title": "Dama Wiecznej Wiosny",
+      "currentLevelPoints": 105000,
+      "nextLevelPoints": 107520,
+      "progress": 0.9996031746031746
+    },
+    {
+      "level": 89,
+      "points": 107520,
+      "title": "Czarodziejka Złotego Słońca",
+      "currentLevelPoints": 107520,
+      "nextLevelPoints": 110070,
+      "progress": 0
+    },
+    {
+      "level": 89,
+      "points": 107521,
+      "title": "Czarodziejka Złotego Słońca",
+      "currentLevelPoints": 107520,
+      "nextLevelPoints": 110070,
+      "progress": 0.000392156862745098
+    },
+    {
+      "level": 89,
+      "points": 110069,
+      "title": "Czarodziejka Złotego Słońca",
+      "currentLevelPoints": 107520,
+      "nextLevelPoints": 110070,
+      "progress": 0.9996078431372549
+    },
+    {
+      "level": 90,
+      "points": 110070,
+      "title": "Pani Harmonii z Naturą",
+      "currentLevelPoints": 110070,
+      "nextLevelPoints": 112650,
+      "progress": 0
+    },
+    {
+      "level": 90,
+      "points": 110071,
+      "title": "Pani Harmonii z Naturą",
+      "currentLevelPoints": 110070,
+      "nextLevelPoints": 112650,
+      "progress": 0.0003875968992248062
+    },
+    {
+      "level": 90,
+      "points": 112649,
+      "title": "Pani Harmonii z Naturą",
+      "currentLevelPoints": 110070,
+      "nextLevelPoints": 112650,
+      "progress": 0.9996124031007751
+    },
+    {
+      "level": 91,
+      "points": 112650,
+      "title": "Mistrzyni Mistrzów Ogrodnictwa",
+      "currentLevelPoints": 112650,
+      "nextLevelPoints": 115260,
+      "progress": 0
+    },
+    {
+      "level": 91,
+      "points": 112651,
+      "title": "Mistrzyni Mistrzów Ogrodnictwa",
+      "currentLevelPoints": 112650,
+      "nextLevelPoints": 115260,
+      "progress": 0.0003831417624521073
+    },
+    {
+      "level": 91,
+      "points": 115259,
+      "title": "Mistrzyni Mistrzów Ogrodnictwa",
+      "currentLevelPoints": 112650,
+      "nextLevelPoints": 115260,
+      "progress": 0.9996168582375479
+    },
+    {
+      "level": 92,
+      "points": 115260,
+      "title": "Strażniczka Zielonego Płomienia",
+      "currentLevelPoints": 115260,
+      "nextLevelPoints": 117900,
+      "progress": 0
+    },
+    {
+      "level": 92,
+      "points": 115261,
+      "title": "Strażniczka Zielonego Płomienia",
+      "currentLevelPoints": 115260,
+      "nextLevelPoints": 117900,
+      "progress": 0.0003787878787878788
+    },
+    {
+      "level": 92,
+      "points": 117899,
+      "title": "Strażniczka Zielonego Płomienia",
+      "currentLevelPoints": 115260,
+      "nextLevelPoints": 117900,
+      "progress": 0.9996212121212121
+    },
+    {
+      "level": 93,
+      "points": 117900,
+      "title": "Dama Stuletniego Dziedzictwa",
+      "currentLevelPoints": 117900,
+      "nextLevelPoints": 120570,
+      "progress": 0
+    },
+    {
+      "level": 93,
+      "points": 117901,
+      "title": "Dama Stuletniego Dziedzictwa",
+      "currentLevelPoints": 117900,
+      "nextLevelPoints": 120570,
+      "progress": 0.0003745318352059925
+    },
+    {
+      "level": 93,
+      "points": 120569,
+      "title": "Dama Stuletniego Dziedzictwa",
+      "currentLevelPoints": 117900,
+      "nextLevelPoints": 120570,
+      "progress": 0.999625468164794
+    },
+    {
+      "level": 94,
+      "points": 120570,
+      "title": "Królowa Wszystkich Rabat",
+      "currentLevelPoints": 120570,
+      "nextLevelPoints": 123270,
+      "progress": 0
+    },
+    {
+      "level": 94,
+      "points": 120571,
+      "title": "Królowa Wszystkich Rabat",
+      "currentLevelPoints": 120570,
+      "nextLevelPoints": 123270,
+      "progress": 0.00037037037037037035
+    },
+    {
+      "level": 94,
+      "points": 123269,
+      "title": "Królowa Wszystkich Rabat",
+      "currentLevelPoints": 120570,
+      "nextLevelPoints": 123270,
+      "progress": 0.9996296296296296
+    },
+    {
+      "level": 95,
+      "points": 123270,
+      "title": "Pani Wiecznego Rozkwitu",
+      "currentLevelPoints": 123270,
+      "nextLevelPoints": 126000,
+      "progress": 0
+    },
+    {
+      "level": 95,
+      "points": 123271,
+      "title": "Pani Wiecznego Rozkwitu",
+      "currentLevelPoints": 123270,
+      "nextLevelPoints": 126000,
+      "progress": 0.0003663003663003663
+    },
+    {
+      "level": 95,
+      "points": 125999,
+      "title": "Pani Wiecznego Rozkwitu",
+      "currentLevelPoints": 123270,
+      "nextLevelPoints": 126000,
+      "progress": 0.9996336996336996
+    },
+    {
+      "level": 96,
+      "points": 126000,
+      "title": "Czarodziejka Czasu i Ziemi",
+      "currentLevelPoints": 126000,
+      "nextLevelPoints": 128760,
+      "progress": 0
+    },
+    {
+      "level": 96,
+      "points": 126001,
+      "title": "Czarodziejka Czasu i Ziemi",
+      "currentLevelPoints": 126000,
+      "nextLevelPoints": 128760,
+      "progress": 0.00036231884057971015
+    },
+    {
+      "level": 96,
+      "points": 128759,
+      "title": "Czarodziejka Czasu i Ziemi",
+      "currentLevelPoints": 126000,
+      "nextLevelPoints": 128760,
+      "progress": 0.9996376811594203
+    },
+    {
+      "level": 97,
+      "points": 128760,
+      "title": "Strażniczka Niebiańskich Ogrodów",
+      "currentLevelPoints": 128760,
+      "nextLevelPoints": 131550,
+      "progress": 0
+    },
+    {
+      "level": 97,
+      "points": 128761,
+      "title": "Strażniczka Niebiańskich Ogrodów",
+      "currentLevelPoints": 128760,
+      "nextLevelPoints": 131550,
+      "progress": 0.00035842293906810036
+    },
+    {
+      "level": 97,
+      "points": 131549,
+      "title": "Strażniczka Niebiańskich Ogrodów",
+      "currentLevelPoints": 128760,
+      "nextLevelPoints": 131550,
+      "progress": 0.9996415770609319
+    },
+    {
+      "level": 98,
+      "points": 131550,
+      "title": "Wielka Dama Zielonego Świata",
+      "currentLevelPoints": 131550,
+      "nextLevelPoints": 134370,
+      "progress": 0
+    },
+    {
+      "level": 98,
+      "points": 131551,
+      "title": "Wielka Dama Zielonego Świata",
+      "currentLevelPoints": 131550,
+      "nextLevelPoints": 134370,
+      "progress": 0.0003546099290780142
+    },
+    {
+      "level": 98,
+      "points": 134369,
+      "title": "Wielka Dama Zielonego Świata",
+      "currentLevelPoints": 131550,
+      "nextLevelPoints": 134370,
+      "progress": 0.999645390070922
+    },
+    {
+      "level": 99,
+      "points": 134370,
+      "title": "Matka Żywej Przyrody",
+      "currentLevelPoints": 134370,
+      "nextLevelPoints": 137220,
+      "progress": 0
+    },
+    {
+      "level": 99,
+      "points": 134371,
+      "title": "Matka Żywej Przyrody",
+      "currentLevelPoints": 134370,
+      "nextLevelPoints": 137220,
+      "progress": 0.0003508771929824561
+    },
+    {
+      "level": 99,
+      "points": 137219,
+      "title": "Matka Żywej Przyrody",
+      "currentLevelPoints": 134370,
+      "nextLevelPoints": 137220,
+      "progress": 0.9996491228070176
+    },
+    {
+      "level": 100,
+      "points": 137220,
+      "title": "Legenda Wiecznego Ogrodu",
+      "currentLevelPoints": 137220,
+      "nextLevelPoints": -1,
+      "progress": 1
+    },
+    {
+      "level": 100,
+      "points": 137221,
+      "title": "Legenda Wiecznego Ogrodu",
+      "currentLevelPoints": 137220,
+      "nextLevelPoints": -1,
+      "progress": 1
+    }
+  ],
+  "unlocks": [
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 0,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 1,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 7,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 7,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 7,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 8,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 8,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 8,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 19,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 19,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 19,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 20,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 20,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 20,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 21,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 21,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 21,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 27,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 27,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 27,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 28,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 28,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 28,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 29,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 29,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 29,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 59,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 59,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 59,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 60,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 60,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 60,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 61,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 61,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 61,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 6,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 6,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 6,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 9,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 10,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 10,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 10,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 11,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 11,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 11,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 15,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 15,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 15,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 16,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 16,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 16,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 19,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 19,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 19,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 20,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 20,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 20,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 21,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 21,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 21,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 5,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 6,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 29,
+      "harvests": 6,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives"
+      ]
+    },
+    {
+      "points": 30,
+      "harvests": 6,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 7,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 29,
+      "harvests": 7,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 30,
+      "harvests": 7,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 8,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 29,
+      "harvests": 8,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 30,
+      "harvests": 8,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 2,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 2,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 2,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 3,
+      "level": 1,
+      "fresh": [
+        "radish"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 4,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "chives"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 12,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 12,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 12,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 13,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 13,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 13,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 14,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 44,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 44,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 44,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 45,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 45,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 45,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 46,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 46,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 46,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 79,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 79,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 79,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 80,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 80,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 80,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 81,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 81,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 81,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 104,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 104,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 104,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 105,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 105,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 105,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 106,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 106,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 106,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 139,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 139,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 139,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 140,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 140,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 140,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 141,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 141,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 141,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "wildstrawberry",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 49,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 49,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 49,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 50,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 50,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 50,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 51,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 51,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 51,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 64,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 64,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 64,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 65,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 65,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 65,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 66,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 66,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 66,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 74,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 74,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 74,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 75,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 75,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 75,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 76,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 76,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 76,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 84,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 84,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 84,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 85,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 85,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 85,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 86,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 86,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 86,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 69,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 69,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 69,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 70,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 70,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 70,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 71,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 71,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 71,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 99,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 859,
+      "harvests": 99,
+      "level": 9,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 860,
+      "harvests": 99,
+      "level": 10,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 100,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 859,
+      "harvests": 100,
+      "level": 9,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 860,
+      "harvests": 100,
+      "level": 10,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 101,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 859,
+      "harvests": 101,
+      "level": 9,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 860,
+      "harvests": 101,
+      "level": 10,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "tomato",
+        "hydrangea",
+        "pumpkin",
+        "peony",
+        "iris",
+        "sage",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 22,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 22,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 22,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 23,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 23,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 23,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 24,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 74,
+      "harvests": 24,
+      "level": 2,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 75,
+      "harvests": 24,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 35,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 134,
+      "harvests": 35,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 135,
+      "harvests": 35,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 36,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 134,
+      "harvests": 36,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 135,
+      "harvests": 36,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 37,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 134,
+      "harvests": 37,
+      "level": 3,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 135,
+      "harvests": 37,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 47,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 209,
+      "harvests": 47,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 210,
+      "harvests": 47,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 48,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 209,
+      "harvests": 48,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 210,
+      "harvests": 48,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 49,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 209,
+      "harvests": 49,
+      "level": 4,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 210,
+      "harvests": 49,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 34,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 34,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 34,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 35,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 35,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 35,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 36,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 36,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 36,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "dill",
+        "zinnia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 51,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 299,
+      "harvests": 51,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose"
+      ]
+    },
+    {
+      "points": 300,
+      "harvests": 51,
+      "level": 6,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 52,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 299,
+      "harvests": 52,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 300,
+      "harvests": 52,
+      "level": 6,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 53,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 299,
+      "harvests": 53,
+      "level": 5,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 300,
+      "harvests": 53,
+      "level": 6,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 74,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 539,
+      "harvests": 74,
+      "level": 7,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower"
+      ]
+    },
+    {
+      "points": 540,
+      "harvests": 74,
+      "level": 8,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 75,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 539,
+      "harvests": 75,
+      "level": 7,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 540,
+      "harvests": 75,
+      "level": 8,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 0,
+      "harvests": 76,
+      "level": 1,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 539,
+      "harvests": 76,
+      "level": 7,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    },
+    {
+      "points": 540,
+      "harvests": 76,
+      "level": 8,
+      "fresh": [
+        "radish",
+        "lettuce",
+        "carrot",
+        "cucumber",
+        "marigold",
+        "chamomile",
+        "mint",
+        "chives",
+        "basil",
+        "daffodil",
+        "strawberry",
+        "hydrangea",
+        "pumpkin",
+        "iris",
+        "dill",
+        "zinnia",
+        "dahlia",
+        "wild_rose",
+        "bellflower",
+        "carnation"
+      ]
+    }
+  ]
+}

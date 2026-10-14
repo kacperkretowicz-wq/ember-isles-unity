@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "id": "w7-an-1-rabbit",
+  "species": "rabbit",
+  "label_pl": "Królik",
+  "canvas_px_1x": [
+    120,
+    148
+  ],
+  "ground_anchor_px_1x": [
+    72,
+    122
+  ],
+  "coordinate_system": "piksele @1x, początek lewy górny róg; pozycje przegubów absolutne w płótnie",
+  "draw_order": "rosnący order; parent opisuje zależność, pozycje pozostają absolutne",
+  "layers": [
+    {
+      "id": "foreleg-far",
+      "label_pl": "Łapa przednia dalsza",
+      "order": 10,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-foreleg-far@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-foreleg-far@2x.webp",
+      "size_px_1x": [
+        29,
+        33
+      ],
+      "pivot_px_1x": [
+        12.5,
+        6.06
+      ],
+      "position_px_1x": [
+        75,
+        90
+      ],
+      "offset_px_1x": [
+        62.5,
+        83.94
+      ]
+    },
+    {
+      "id": "hindleg-far",
+      "label_pl": "Łapa tylna dalsza",
+      "order": 15,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-hindleg-far@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-hindleg-far@2x.webp",
+      "size_px_1x": [
+        36,
+        43
+      ],
+      "pivot_px_1x": [
+        26.32,
+        8.24
+      ],
+      "position_px_1x": [
+        50,
+        91
+      ],
+      "offset_px_1x": [
+        23.68,
+        82.76
+      ]
+    },
+    {
+      "id": "tail",
+      "label_pl": "Ogon",
+      "order": 20,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-tail@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-tail@2x.webp",
+      "size_px_1x": [
+        24,
+        23
+      ],
+      "pivot_px_1x": [
+        16.4,
+        12.07
+      ],
+      "position_px_1x": [
+        34,
+        84
+      ],
+      "offset_px_1x": [
+        17.6,
+        71.93
+      ]
+    },
+    {
+      "id": "foreleg-near",
+      "label_pl": "Łapa przednia bliższa",
+      "order": 25,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-foreleg-near@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-foreleg-near@2x.webp",
+      "size_px_1x": [
+        30,
+        33
+      ],
+      "pivot_px_1x": [
+        11.1,
+        6.06
+      ],
+      "position_px_1x": [
+        70,
+        91
+      ],
+      "offset_px_1x": [
+        58.9,
+        84.94
+      ]
+    },
+    {
+      "id": "body",
+      "label_pl": "Tułów",
+      "order": 30,
+      "parent": null,
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-body@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-body@2x.webp",
+      "size_px_1x": [
+        48,
+        42
+      ],
+      "pivot_px_1x": [
+        35.88,
+        10.74
+      ],
+      "position_px_1x": [
+        69,
+        70
+      ],
+      "offset_px_1x": [
+        33.12,
+        59.26
+      ]
+    },
+    {
+      "id": "ear-far",
+      "label_pl": "Ucho dalsze",
+      "order": 40,
+      "parent": "head",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-ear-far@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-ear-far@2x.webp",
+      "size_px_1x": [
+        30,
+        48
+      ],
+      "pivot_px_1x": [
+        15.0,
+        40.72
+      ],
+      "position_px_1x": [
+        77,
+        44
+      ],
+      "offset_px_1x": [
+        62.0,
+        3.28
+      ]
+    },
+    {
+      "id": "ear-near",
+      "label_pl": "Ucho bliższe",
+      "order": 45,
+      "parent": "head",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-ear-near@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-ear-near@2x.webp",
+      "size_px_1x": [
+        32,
+        41
+      ],
+      "pivot_px_1x": [
+        22.44,
+        34.93
+      ],
+      "position_px_1x": [
+        64,
+        43
+      ],
+      "offset_px_1x": [
+        41.56,
+        8.07
+      ]
+    },
+    {
+      "id": "head",
+      "label_pl": "Głowa",
+      "order": 50,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-head@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-head@2x.webp",
+      "size_px_1x": [
+        38,
+        37
+      ],
+      "pivot_px_1x": [
+        19.0,
+        31.04
+      ],
+      "position_px_1x": [
+        71,
+        71
+      ],
+      "offset_px_1x": [
+        52.0,
+        39.96
+      ]
+    },
+    {
+      "id": "hindleg-near",
+      "label_pl": "Łapa tylna bliższa",
+      "order": 55,
+      "parent": "body",
+      "file_1x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-hindleg-near@1x.webp",
+      "file_2x": "/assets/sprites/w7-an-1/rabbit/w7-an-1-rabbit-hindleg-near@2x.webp",
+      "size_px_1x": [
+        36,
+        44
+      ],
+      "pivot_px_1x": [
+        8.4,
+        8.0
+      ],
+      "position_px_1x": [
+        38,
+        86
+      ],
+      "offset_px_1x": [
+        29.6,
+        78.0
+      ]
+    }
+  ]
+}

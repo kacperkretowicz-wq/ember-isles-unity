@@ -1,0 +1,1473 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae32d44972750d4a9459cf5b6fa9520, type: 3}
+  m_Name: GardenSpeciesCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::GardenSpeciesCatalog
+  sourceCommit: ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff
+  sourceSha256: 5d2a72b7a56eb83e270a50fb1d25295545739d38007b902168d5967a9664a8bf
+  entries:
+  - rule:
+      id: daisy
+      name: Stokrotka
+      product: Bukiet stokrotek
+      sun: any
+      family: crop
+      rarity: common
+      group: flower
+      growMinutes: 15
+      dryRate: 6
+      moistureMin: 25
+      moistureMax: 75
+      tolerance: 24
+      seedPrice: 0
+      productPrice: 2
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 0
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: d82e9a0af45700141a1e11e0207eda96, type: 3}
+    - {fileID: 21300000, guid: 82148fc3ab80e45498018457fb514e63, type: 3}
+    - {fileID: 21300000, guid: 14609afccb9e39e4c91e25543aa460c9, type: 3}
+    - {fileID: 21300000, guid: e9be3c8b6c41e4a4dac1d77e75e686d8, type: 3}
+    seedPacket: {fileID: 21300000, guid: 0a630752bb929e349a6633f697bd2e02, type: 3}
+  - rule:
+      id: radish
+      name: Rzodkiewka
+      product: "P\u0119czek rzodkiewek"
+      sun: any
+      family: crop
+      rarity: common
+      group: veg
+      growMinutes: 12
+      dryRate: 8
+      moistureMin: 35
+      moistureMax: 80
+      tolerance: 20
+      seedPrice: 4
+      productPrice: 2
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 0
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 86a3c4d72d6ef4847b861bfa471533cd, type: 3}
+    - {fileID: 21300000, guid: aefbe011522e2fe469d06c009350d7c4, type: 3}
+    - {fileID: 21300000, guid: 6d55902ad48d92b48b7e71b4def469e0, type: 3}
+    - {fileID: 21300000, guid: 51f55af428e209c48bec7f847af79367, type: 3}
+    seedPacket: {fileID: 21300000, guid: aee2044cdd53bc34486f85689b608ae4, type: 3}
+  - rule:
+      id: lettuce
+      name: "Sa\u0142ata"
+      product: "G\u0142\xF3wka sa\u0142aty"
+      sun: half
+      family: crop
+      rarity: common
+      group: veg
+      growMinutes: 30
+      dryRate: 9
+      moistureMin: 45
+      moistureMax: 85
+      tolerance: 14
+      seedPrice: 6
+      productPrice: 6
+      yieldMin: 2
+      yieldMax: 3
+      unlockHarvests: 8
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 9d15fe428c9ec41479778b23453d1300, type: 3}
+    - {fileID: 21300000, guid: 434d5f204fff01047b7f2fe386293484, type: 3}
+    - {fileID: 21300000, guid: 41abb7a214f9f434d84564540b0a2b13, type: 3}
+    - {fileID: 21300000, guid: 95fe53b4b6e356f4e93c805b4244d9e3, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: pansy
+      name: Bratek
+      product: "Bukiet bratk\xF3w"
+      sun: half
+      family: crop
+      rarity: common
+      group: flower
+      growMinutes: 90
+      dryRate: 7
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 22
+      seedPrice: 10
+      productPrice: 4
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 20
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: e890dcbf9ea7cd540b5ec81f09daf023, type: 3}
+    - {fileID: 21300000, guid: 4cd8364dc73b4f64a8fc34161cf5ea62, type: 3}
+    - {fileID: 21300000, guid: d2ac470f49b136f4ebc7320cc57bee3d, type: 3}
+    - {fileID: 21300000, guid: 7426b016f1a07d3489f69f03a060d810, type: 3}
+    seedPacket: {fileID: 21300000, guid: b5ec1d4f408a15548a8c364e4079a0bb, type: 3}
+  - rule:
+      id: carrot
+      name: Marchew
+      product: "P\u0119czek marchwi"
+      sun: any
+      family: crop
+      rarity: common
+      group: veg
+      growMinutes: 150
+      dryRate: 7
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 22
+      seedPrice: 10
+      productPrice: 4
+      yieldMin: 4
+      yieldMax: 6
+      unlockHarvests: 28
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: c0907af03735ae849b8ce870a7ee709f, type: 3}
+    - {fileID: 21300000, guid: e360f79ad0b8da44caaff595d4230a14, type: 3}
+    - {fileID: 21300000, guid: 1e074cffb0ee524458c2001099c9fb84, type: 3}
+    - {fileID: 21300000, guid: be14ba7a4c921bd469934dcf507e2ef9, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: sunflower
+      name: "S\u0142onecznik"
+      product: "G\u0142owa s\u0142onecznika"
+      sun: sun
+      family: crop
+      rarity: common
+      group: flower
+      growMinutes: 240
+      dryRate: 10
+      moistureMin: 30
+      moistureMax: 65
+      tolerance: 14
+      seedPrice: 18
+      productPrice: 22
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 60
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 9ccf16e137a6e1745b9331d998d21d21, type: 3}
+    - {fileID: 21300000, guid: a0d30cda42f1e8545971e389e2480d75, type: 3}
+    - {fileID: 21300000, guid: 3a71610d170a5624fa941154cae70661, type: 3}
+    - {fileID: 21300000, guid: 7bd1db34b3fdfa5478f8f624642aebac, type: 3}
+    seedPacket: {fileID: 21300000, guid: 9d9ca054da52089439c05d23f73e5db2, type: 3}
+  - rule:
+      id: cucumber
+      name: "Og\xF3rek Gruntowy"
+      product: "Kosz og\xF3rk\xF3w"
+      sun: sun
+      family: crop
+      rarity: common
+      group: veg
+      growMinutes: 25
+      dryRate: 8
+      moistureMin: 40
+      moistureMax: 80
+      tolerance: 18
+      seedPrice: 8
+      productPrice: 4
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 5
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: a43751dffba2b8e4bbc5641535e96f6c, type: 3}
+    - {fileID: 21300000, guid: 2f098dc8f9e53654a882418452bf4000, type: 3}
+    - {fileID: 21300000, guid: 2eebb0c665ba1b547ae05b62694a4a42, type: 3}
+    - {fileID: 21300000, guid: 0e5cd8ad9e386544da12a5ea6b6f0049, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: marigold
+      name: Aksamitka
+      product: Bukiet aksamitek
+      sun: sun
+      family: crop
+      rarity: common
+      group: flower
+      growMinutes: 36
+      dryRate: 6
+      moistureMin: 25
+      moistureMax: 70
+      tolerance: 22
+      seedPrice: 6
+      productPrice: 4
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 10
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: d101863a9b9d90046920d64db1ec8e52, type: 3}
+    - {fileID: 21300000, guid: 14505e10508361340a570e5a51026451, type: 3}
+    - {fileID: 21300000, guid: 16af033657399d94ba5e5c148e78cf9a, type: 3}
+    - {fileID: 21300000, guid: 6ad5dc707a0a07441a62186d954fa04d, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: chamomile
+      name: Rumianek
+      product: "Kobia\u0142ka rumianku"
+      sun: sun
+      family: crop
+      rarity: common
+      group: flower
+      growMinutes: 30
+      dryRate: 5
+      moistureMin: 20
+      moistureMax: 65
+      tolerance: 24
+      seedPrice: 5
+      productPrice: 3
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 15
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 4f4e61715bfce5645a3fac17a4be73a8, type: 3}
+    - {fileID: 21300000, guid: b48bfae8d9d1a264ab07a72143b628f3, type: 3}
+    - {fileID: 21300000, guid: 5536526d1068b7e459796f406e127bfd, type: 3}
+    - {fileID: 21300000, guid: f53361687e3e826449d52f7e983aae4e, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: mint
+      name: "Mi\u0119ta Pieprzowa"
+      product: "P\u0119czek mi\u0119ty"
+      sun: half
+      family: perennial
+      rarity: common
+      group: flower
+      growMinutes: 60
+      dryRate: 7
+      moistureMin: 40
+      moistureMax: 85
+      tolerance: 24
+      seedPrice: 12
+      productPrice: 5
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 20
+      reqLevel: 3
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 5971921641e5b564b8b7ba964f1034a3, type: 3}
+    - {fileID: 21300000, guid: 86a019666a1939b48827f8292cb9366b, type: 3}
+    - {fileID: 21300000, guid: e1e48dfb03f72f547b1ea9ca0b4bbaec, type: 3}
+    - {fileID: 21300000, guid: 52bfe9691e8ddbe4c869cea75c667005, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: chives
+      name: Szczypiorek
+      product: "P\u0119czek szczypiorku"
+      sun: any
+      family: perennial
+      rarity: common
+      group: veg
+      growMinutes: 18
+      dryRate: 7
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 22
+      seedPrice: 7
+      productPrice: 3
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 4
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 86961a16c86ef574cbae937ae37e4cf2, type: 3}
+    - {fileID: 21300000, guid: 939e073986044494c8448007eab93725, type: 3}
+    - {fileID: 21300000, guid: abec115d0cf2d7244b088668812e39d9, type: 3}
+    - {fileID: 21300000, guid: 8eba87beb7c15064a90897588c3a4e22, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: basil
+      name: "Bazylia Wo\u0142owa"
+      product: Bukiet bazylii
+      sun: sun
+      family: crop
+      rarity: common
+      group: veg
+      growMinutes: 26
+      dryRate: 8
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 18
+      seedPrice: 9
+      productPrice: 5
+      yieldMin: 2
+      yieldMax: 5
+      unlockHarvests: 7
+      reqLevel: 2
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 020d10c364cfccd409b0ec17d640741a, type: 3}
+    - {fileID: 21300000, guid: f5fc0f51c425d5d498595f9d0d286641, type: 3}
+    - {fileID: 21300000, guid: 0d3b94d638b27b141a978fac0583e405, type: 3}
+    - {fileID: 21300000, guid: a49abab6f764e9444811490e5f2db98f, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: tulip
+      name: Tulipan
+      product: "Bukiet tulipan\xF3w"
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 30
+      dryRate: 7
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 16
+      seedPrice: 8
+      productPrice: 5
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 3
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: a291cda1bdd867948919e3c993951821, type: 3}
+    - {fileID: 21300000, guid: 8f0c535ad72f51345b01c73b06ac9124, type: 3}
+    - {fileID: 21300000, guid: 37250468f95d95b4c95c53d4fbdbf3fc, type: 3}
+    - {fileID: 21300000, guid: 9b3cabc398e03424a9590167e1ad94a0, type: 3}
+    seedPacket: {fileID: 21300000, guid: fff840f60d5de8145a675efedd146493, type: 3}
+  - rule:
+      id: daffodil
+      name: "\u017Bonkil"
+      product: "Bukiet \u017Conkili"
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 120
+      dryRate: 6
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 24
+      seedPrice: 12
+      productPrice: 6
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 13
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: be0bd1df8abf3da45b457bab2ead2b1d, type: 3}
+    - {fileID: 21300000, guid: 2b6cd96ba19aedf438b4a52313e7f56c, type: 3}
+    - {fileID: 21300000, guid: 56e42dab62e8d9149b13e324cd7a168e, type: 3}
+    - {fileID: 21300000, guid: 13603b5720c52674099aaa35e342b043, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: strawberry
+      name: Truskawka
+      product: Miseczka truskawek
+      sun: sun
+      family: crop
+      rarity: rare
+      group: fruit
+      growMinutes: 180
+      dryRate: 9
+      moistureMin: 40
+      moistureMax: 80
+      tolerance: 14
+      seedPrice: 16
+      productPrice: 5
+      yieldMin: 4
+      yieldMax: 7
+      unlockHarvests: 45
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 837ae952f92fcc64883ec3dc8c2e5872, type: 3}
+    - {fileID: 21300000, guid: 8d31ee8d000df864b8794e6fdd5d5d6d, type: 3}
+    - {fileID: 21300000, guid: c525c6afae7f01644866380f3fd83d7c, type: 3}
+    - {fileID: 21300000, guid: ad59e8b69967ee942a3d8fc2baa2df36, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: tomato
+      name: Pomidor
+      product: "Koszyk pomidor\xF3w"
+      sun: sun
+      family: crop
+      rarity: rare
+      group: veg
+      growMinutes: 360
+      dryRate: 10
+      moistureMin: 45
+      moistureMax: 75
+      tolerance: 8
+      seedPrice: 24
+      productPrice: 7
+      yieldMin: 4
+      yieldMax: 8
+      unlockHarvests: 80
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 3decd1c7c43bf5d4b887b079e620cb9c, type: 3}
+    - {fileID: 21300000, guid: 77cf61932895e3d4c87696780727ac6c, type: 3}
+    - {fileID: 21300000, guid: 717812b205a69314ca9ad8fff3d76b78, type: 3}
+    - {fileID: 21300000, guid: 1a2132af2f441c34790750fa2f50e757, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: lavender
+      name: Lawenda
+      product: "Wi\u0105zka lawendy"
+      sun: sun
+      family: perennial
+      rarity: rare
+      group: flower
+      growMinutes: 480
+      dryRate: 4
+      moistureMin: 15
+      moistureMax: 50
+      tolerance: 10
+      seedPrice: 30
+      productPrice: 12
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 105
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 59d397489293989468245cfd33fa9a61, type: 3}
+    - {fileID: 21300000, guid: c24142c9c00ab67488f64066e077fa07, type: 3}
+    - {fileID: 21300000, guid: e272c833de23c014ebb8e1f1c2bc6b4a, type: 3}
+    - {fileID: 21300000, guid: f9f094101d7ad314ca4a73c64816a15d, type: 3}
+    seedPacket: {fileID: 21300000, guid: aff41bc926ffe9a42994e410cbe875c3, type: 3}
+  - rule:
+      id: wildstrawberry
+      name: Poziomka
+      product: Koszyczek poziomek
+      sun: half
+      family: crop
+      rarity: rare
+      group: fruit
+      growMinutes: 600
+      dryRate: 6
+      moistureMin: 40
+      moistureMax: 80
+      tolerance: 18
+      seedPrice: 28
+      productPrice: 8
+      yieldMin: 5
+      yieldMax: 9
+      unlockHarvests: 140
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 08bedea08c60f984985ab0e2732ae48f, type: 3}
+    - {fileID: 21300000, guid: 38e22b3da09358f43a14135048298a37, type: 3}
+    - {fileID: 21300000, guid: e6720ffd70c78814c9cc4db50d6777af, type: 3}
+    - {fileID: 21300000, guid: 382be4f3e1e3a24479baa75bffb583c9, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: rose
+      name: "R\xF3\u017Ca Angielska"
+      product: "P\u0142atki r\xF3\u017Cane"
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 300
+      dryRate: 7
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 14
+      seedPrice: 35
+      productPrice: 16
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 50
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: fcdc51851bf95e147b95af6faf195dd3, type: 3}
+    - {fileID: 21300000, guid: c583f49cc5eb9eb4f9b181c9a687db32, type: 3}
+    - {fileID: 21300000, guid: ff35844b4605555469c7e1415c7e8ede, type: 3}
+    - {fileID: 21300000, guid: 8bb96c4f4bf20a94385e1bcf23d2338d, type: 3}
+    seedPacket: {fileID: 21300000, guid: 2eeadc38925852a48a77f0eaa1c4208e, type: 3}
+  - rule:
+      id: hydrangea
+      name: Hortensja Bukietowa
+      product: Kula hortensji
+      sun: half
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 360
+      dryRate: 9
+      moistureMin: 45
+      moistureMax: 85
+      tolerance: 12
+      seedPrice: 40
+      productPrice: 18
+      yieldMin: 2
+      yieldMax: 3
+      unlockHarvests: 65
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: f17579f4afbeb7c4ab0f91314202b50a, type: 3}
+    - {fileID: 21300000, guid: 2e746aa1931146d44a22bae5bf35f52f, type: 3}
+    - {fileID: 21300000, guid: cf8ba07d1ce7c354cb75146d790a56c8, type: 3}
+    - {fileID: 21300000, guid: de829bd216cfc8b4ca631310175ad78a, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: pumpkin
+      name: Dynia Olbrzymia
+      product: Dynia jesienna
+      sun: sun
+      family: crop
+      rarity: rare
+      group: veg
+      growMinutes: 420
+      dryRate: 10
+      moistureMin: 40
+      moistureMax: 80
+      tolerance: 16
+      seedPrice: 32
+      productPrice: 35
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 75
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 25c66a1ea52b82148a6e6c352010f8d1, type: 3}
+    - {fileID: 21300000, guid: 5c0066ff565667144bd9b31dab698317, type: 3}
+    - {fileID: 21300000, guid: 9ee08efdc87c9b0479bb956fb3597012, type: 3}
+    - {fileID: 21300000, guid: 8c464e1eb564d064a9fd36c475795309, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: peony
+      name: "Piwonia Chi\u0144ska"
+      product: "P\u0105ki piwonii"
+      sun: sun
+      family: perennial
+      rarity: rare
+      group: flower
+      growMinutes: 340
+      dryRate: 7
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 16
+      seedPrice: 38
+      productPrice: 15
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 85
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 762a0402209d28d49ba661b0c9903e12, type: 3}
+    - {fileID: 21300000, guid: 5f8e7802504810243b369e4638e9593b, type: 3}
+    - {fileID: 21300000, guid: 254800529096e3b429512a6b40960669, type: 3}
+    - {fileID: 21300000, guid: 2ed3f2737a721e04db0370814389a139, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: iris
+      name: Irys Syberyjski
+      product: "Bukiet irys\xF3w"
+      sun: half
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 260
+      dryRate: 8
+      moistureMin: 45
+      moistureMax: 85
+      tolerance: 20
+      seedPrice: 30
+      productPrice: 9
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 70
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: fbad91796c474044ba85f9d310a638c0, type: 3}
+    - {fileID: 21300000, guid: 3ff2afea770269440ae5fd534565cdc3, type: 3}
+    - {fileID: 21300000, guid: b95d951ed1e499e42a57d91d873b8940, type: 3}
+    - {fileID: 21300000, guid: 29f8e4c734e7c194c9abd9f6bc5aeb32, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: sage
+      name: "Sza\u0142wia Lekarska"
+      product: "Wi\u0105zka sza\u0142wii"
+      sun: sun
+      family: perennial
+      rarity: rare
+      group: flower
+      growMinutes: 320
+      dryRate: 5
+      moistureMin: 20
+      moistureMax: 55
+      tolerance: 20
+      seedPrice: 28
+      productPrice: 11
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 100
+      reqLevel: 10
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 5fdddd8cd38ea614b8a35899cb5e8988, type: 3}
+    - {fileID: 21300000, guid: 23097fa99e5b3f146ae0a3cf27ac5539, type: 3}
+    - {fileID: 21300000, guid: 77910fc93c8e3b942a6f902405adb1c3, type: 3}
+    - {fileID: 21300000, guid: 971c6126412f9a541a6b4d1797d40cc8, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: dill
+      name: Koper Ogrodowy
+      product: Baldach koperku
+      sun: sun
+      family: crop
+      rarity: rare
+      group: veg
+      growMinutes: 65
+      dryRate: 7
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 20
+      seedPrice: 14
+      productPrice: 6
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 23
+      reqLevel: 3
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 4af520ab7fa8a614f9eb9f9316c9e9cb, type: 3}
+    - {fileID: 21300000, guid: f750272bb3e98f04bba89e46867b3bbf, type: 3}
+    - {fileID: 21300000, guid: 464da8512f4bd7f4282e921c1fe443eb, type: 3}
+    - {fileID: 21300000, guid: 0e1e6f39e3407544d8bf969c80135491, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: zinnia
+      name: Cynia Wytworna
+      product: Bukiet cynii
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 110
+      dryRate: 8
+      moistureMin: 25
+      moistureMax: 65
+      tolerance: 22
+      seedPrice: 18
+      productPrice: 8
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 36
+      reqLevel: 4
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 9634bd8289245eb4fbf071a093e952d8, type: 3}
+    - {fileID: 21300000, guid: 60f1f355041ad57449854105ad3d780d, type: 3}
+    - {fileID: 21300000, guid: 203b3174314839e46add9d1365947b0a, type: 3}
+    - {fileID: 21300000, guid: 310516e9100df544e822a6a656a705bc, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: dahlia
+      name: Dalia Kaktusowa
+      product: Kosz dalii
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 180
+      dryRate: 8
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 16
+      seedPrice: 26
+      productPrice: 12
+      yieldMin: 2
+      yieldMax: 5
+      unlockHarvests: 48
+      reqLevel: 5
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 3b4672c8e26bae84295af4b3a332dcdf, type: 3}
+    - {fileID: 21300000, guid: 7aa4498904bedbc4db52bf2752865070, type: 3}
+    - {fileID: 21300000, guid: 4ea4dbf5c8d2e2e49bb067bd9f48de2c, type: 3}
+    - {fileID: 21300000, guid: b3b53fba76c75a14499f1d154044e766, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: wild_rose
+      name: "Dzika R\xF3\u017Ca"
+      product: "P\u0142atki dzikiej r\xF3\u017Cy"
+      sun: sun
+      family: perennial
+      rarity: rare
+      group: flower
+      growMinutes: 180
+      dryRate: 6
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 22
+      seedPrice: 20
+      productPrice: 14
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 35
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 35e332f8fc9e3fc4fbec6ad930790e06, type: 3}
+    - {fileID: 21300000, guid: b57356f59bcdab341bd75f1911f19fab, type: 3}
+    - {fileID: 21300000, guid: 87b87ffc725e0644bb5b553b2052d01c, type: 3}
+    - {fileID: 21300000, guid: d12e69b619ad1754b84576ec104b1900, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: bellflower
+      name: Dzwonek Karpacki
+      product: "K\u0119pka dzwonk\xF3w"
+      sun: half
+      family: perennial
+      rarity: rare
+      group: flower
+      growMinutes: 130
+      dryRate: 6
+      moistureMin: 30
+      moistureMax: 70
+      tolerance: 22
+      seedPrice: 22
+      productPrice: 9
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 52
+      reqLevel: 6
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: c7d308ab2c514074e97e8a44cb74450f, type: 3}
+    - {fileID: 21300000, guid: 7e0e7af65a33c3e48b89b683e4bca13d, type: 3}
+    - {fileID: 21300000, guid: eacd0814d18b98b43a5fc2e129c5f88c, type: 3}
+    - {fileID: 21300000, guid: 90d198cbb450b6c46be4f45d690b4745, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: carnation
+      name: "Go\u017Adzik Ogrodowy"
+      product: "Wi\u0105zanka go\u017Adzik\xF3w"
+      sun: sun
+      family: crop
+      rarity: rare
+      group: flower
+      growMinutes: 200
+      dryRate: 6
+      moistureMin: 25
+      moistureMax: 65
+      tolerance: 22
+      seedPrice: 28
+      productPrice: 14
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 75
+      reqLevel: 8
+      dewPrice: 0
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: a9b69af493665544a960c37b1c9f6d89, type: 3}
+    - {fileID: 21300000, guid: 1a3ed4e9ff6ea374b9b51172d7595d66, type: 3}
+    - {fileID: 21300000, guid: aa2713b3a61c9cc40b824dd7620608b7, type: 3}
+    - {fileID: 21300000, guid: ce8444d5e1f1b9d4fa1183fcd9bccc6e, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: orchid
+      name: Storczyk Falenopsis
+      product: "P\u0119d storczyka"
+      sun: half
+      family: crop
+      rarity: exotic
+      group: flower
+      growMinutes: 600
+      dryRate: 5
+      moistureMin: 30
+      moistureMax: 60
+      tolerance: 10
+      seedPrice: 60
+      productPrice: 30
+      yieldMin: 2
+      yieldMax: 3
+      unlockHarvests: 115
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 7a013a400dbcc8c48aa5acdbbe0150ab, type: 3}
+    - {fileID: 21300000, guid: 9a3abf9f3c75c0b47a9a597c09559d73, type: 3}
+    - {fileID: 21300000, guid: 7ac687bbd822e9e4497710b75759a7f3, type: 3}
+    - {fileID: 21300000, guid: aa8a2e81acd444b499ffb4ac10f7aa7d, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: bird_of_paradise
+      name: "Strelicja Kr\xF3lewska"
+      product: Kwiat rajskiego ptaka
+      sun: sun
+      family: crop
+      rarity: exotic
+      group: flower
+      growMinutes: 960
+      dryRate: 8
+      moistureMin: 40
+      moistureMax: 75
+      tolerance: 10
+      seedPrice: 95
+      productPrice: 65
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 160
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: a6d70192bd8b1a34fbeada9d6739802c, type: 3}
+    - {fileID: 21300000, guid: 79e8f204bc437f44ea8964db5f759cce, type: 3}
+    - {fileID: 21300000, guid: 19f1626acc71fa449a8576f01cc2962f, type: 3}
+    - {fileID: 21300000, guid: d6b39ec52f1f77e41843f47ef7494824, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: night_cactus
+      name: "Kr\xF3lowa Nocy"
+      product: "Kwiat kr\xF3lowej nocy"
+      sun: sun
+      family: crop
+      rarity: exotic
+      group: flower
+      growMinutes: 1440
+      dryRate: 3
+      moistureMin: 15
+      moistureMax: 45
+      tolerance: 14
+      seedPrice: 110
+      productPrice: 120
+      yieldMin: 1
+      yieldMax: 1
+      unlockHarvests: 175
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 2855f2fdc2b4c7e4e930df08e931fe22, type: 3}
+    - {fileID: 21300000, guid: 29949dc433f3db84289c3ee7b9a4b5d1, type: 3}
+    - {fileID: 21300000, guid: 48f7d890b3263cb4f8e829fa073ef4ec, type: 3}
+    - {fileID: 21300000, guid: 3d21dad82b38b0847aaae91056038e75, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: hibiscus
+      name: "Hibiskus R\xF3\u017Cany"
+      product: Kielichy hibiskusa
+      sun: sun
+      family: crop
+      rarity: exotic
+      group: flower
+      growMinutes: 540
+      dryRate: 8
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 14
+      seedPrice: 65
+      productPrice: 24
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 125
+      reqLevel: 1
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 857203dc2db42de428a5fa800ad434c6, type: 3}
+    - {fileID: 21300000, guid: d213bcd89fa4b2846863f9fc776b84b3, type: 3}
+    - {fileID: 21300000, guid: c67616dbf8a721349a097395f193d8ed, type: 3}
+    - {fileID: 21300000, guid: f2a6680626b0e154997e58af863384a0, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: carnivorous_plant
+      name: "Mucho\u0142\xF3wka"
+      product: "Pucharki mucho\u0142\xF3wki"
+      sun: sun
+      family: crop
+      rarity: exotic
+      group: flower
+      growMinutes: 780
+      dryRate: 6
+      moistureMin: 50
+      moistureMax: 90
+      tolerance: 10
+      seedPrice: 80
+      productPrice: 38
+      yieldMin: 2
+      yieldMax: 3
+      unlockHarvests: 170
+      reqLevel: 12
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 02162bd23a9bed54c805c7d57a8136e3, type: 3}
+    - {fileID: 21300000, guid: 900597f0505b4184f976fa49de2d0515, type: 3}
+    - {fileID: 21300000, guid: 98e5fa5a89495f44db681c95d01128ec, type: 3}
+    - {fileID: 21300000, guid: 3aa7c6468bc077440a046b81e77f8aae, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: ginger
+      name: Imbir Lekarski
+      product: "K\u0142\u0105cze imbiru"
+      sun: half
+      family: crop
+      rarity: exotic
+      group: veg
+      growMinutes: 720
+      dryRate: 6
+      moistureMin: 45
+      moistureMax: 80
+      tolerance: 16
+      seedPrice: 75
+      productPrice: 28
+      yieldMin: 3
+      yieldMax: 5
+      unlockHarvests: 145
+      reqLevel: 10
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 25aaef2a1dea40e408026a8dd944fc8f, type: 3}
+    - {fileID: 21300000, guid: 3bebd98d4af0fb9438d1f5d8a970e948, type: 3}
+    - {fileID: 21300000, guid: 2be727c7545b7b241b355dfe09a4397a, type: 3}
+    - {fileID: 21300000, guid: eb678191ce5a77248aef8c2124fdbcb1, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: lucky_bamboo
+      name: "Bambus Szcz\u0119\u015Bcia"
+      product: "P\u0119dy bambusa"
+      sun: half
+      family: perennial
+      rarity: exotic
+      group: flower
+      growMinutes: 840
+      dryRate: 5
+      moistureMin: 50
+      moistureMax: 90
+      tolerance: 22
+      seedPrice: 85
+      productPrice: 35
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 165
+      reqLevel: 12
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: f826546e63640994faafbd4f31734513, type: 3}
+    - {fileID: 21300000, guid: 2ce7d7ecd80a94b4a818de7bf12817ca, type: 3}
+    - {fileID: 21300000, guid: 24b3cf5bfd93fde48bbf7d1b0f90cc71, type: 3}
+    - {fileID: 21300000, guid: 91d11cd4c205c3c4ba69313160976895, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: aloe
+      name: Aloes Drzewiasty
+      product: "Li\u015Bcie aloesu"
+      sun: sun
+      family: perennial
+      rarity: exotic
+      group: flower
+      growMinutes: 660
+      dryRate: 4
+      moistureMin: 15
+      moistureMax: 50
+      tolerance: 26
+      seedPrice: 70
+      productPrice: 30
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 150
+      reqLevel: 10
+      dewPrice: 0
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: e5fabcf21470d4243aacab9f50dcb885, type: 3}
+    - {fileID: 21300000, guid: 1413c3eef8486e3478f7733878a64f3e, type: 3}
+    - {fileID: 21300000, guid: d33848d1382c35d4eb714751ddd3ec3c, type: 3}
+    - {fileID: 21300000, guid: 9cb04d7deb6babd4ba6195b1a9e4fe42, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: damask_rose
+      name: "R\xF3\u017Ca Damasce\u0144ska"
+      product: "Olejek damasce\u0144ski"
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 1440
+      dryRate: 6
+      moistureMin: 30
+      moistureMax: 65
+      tolerance: 10
+      seedPrice: 200
+      productPrice: 150
+      yieldMin: 2
+      yieldMax: 3
+      unlockHarvests: 210
+      reqLevel: 1
+      dewPrice: 3
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 58a451df71ed83d429673ed71f3a5979, type: 3}
+    - {fileID: 21300000, guid: 9af40e5bc6d0df946bcee11a929c9db3, type: 3}
+    - {fileID: 21300000, guid: 1f5ad1d9e93467a4298ed610d02c535b, type: 3}
+    - {fileID: 21300000, guid: d955a6fc914ef324a8fd732e1e98f227, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: moon_fern
+      name: "Papro\u0107 Ksi\u0119\u017Cycowa"
+      product: "\u015Awietliste zarodniki"
+      sun: half
+      family: perennial
+      rarity: mythic
+      group: flower
+      growMinutes: 1800
+      dryRate: 5
+      moistureMin: 50
+      moistureMax: 85
+      tolerance: 12
+      seedPrice: 250
+      productPrice: 200
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 230
+      reqLevel: 1
+      dewPrice: 4
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: b7a6f16ccf274164e983f73e4cde035c, type: 3}
+    - {fileID: 21300000, guid: 11b0ec95003a24f4e841c7850c79f2c6, type: 3}
+    - {fileID: 21300000, guid: 97910a54fd6c18944aa7a412d9a4aa00, type: 3}
+    - {fileID: 21300000, guid: 6f1b4fc0a4fe64746a9c9a07a3f95bb9, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: blue_magnolia
+      name: "B\u0142\u0119kitna Magnolia"
+      product: "Kielich b\u0142\u0119kitnej magnolii"
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2160
+      dryRate: 6
+      moistureMin: 35
+      moistureMax: 70
+      tolerance: 10
+      seedPrice: 300
+      productPrice: 260
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 250
+      reqLevel: 1
+      dewPrice: 5
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 7d9a93ab9775e9f4896f3730baa2c357, type: 3}
+    - {fileID: 21300000, guid: dc9344c7904b72f4f9b6e08bb2bb83f1, type: 3}
+    - {fileID: 21300000, guid: faf11594d98f99b4792dbeea9f6f1be9, type: 3}
+    - {fileID: 21300000, guid: 9098ef6c7ac7a324fbe15af0c50507d1, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: crystal_lotus
+      name: "Kryszta\u0142owy Lotos"
+      product: "P\u0142atki kryszta\u0142owe"
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2400
+      dryRate: 8
+      moistureMin: 60
+      moistureMax: 95
+      tolerance: 8
+      seedPrice: 350
+      productPrice: 320
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 270
+      reqLevel: 1
+      dewPrice: 6
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: e4be1e4bf68248d488c541b397d3f473, type: 3}
+    - {fileID: 21300000, guid: cbc7d84e7cd6e6b4682040cfd11f886c, type: 3}
+    - {fileID: 21300000, guid: d6c3e7fa1ea49004491d3a90bd13b7c8, type: 3}
+    - {fileID: 21300000, guid: 5a2fbb80c6c5f574ab30bd9bda76ec5e, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: star_jasmine
+      name: "Gwiezdny Ja\u015Bmin"
+      product: "Wi\u0105zka gwiezdnego ja\u015Bminu"
+      sun: half
+      family: perennial
+      rarity: mythic
+      group: flower
+      growMinutes: 1920
+      dryRate: 5
+      moistureMin: 30
+      moistureMax: 65
+      tolerance: 14
+      seedPrice: 280
+      productPrice: 70
+      yieldMin: 3
+      yieldMax: 6
+      unlockHarvests: 240
+      reqLevel: 1
+      dewPrice: 5
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: ef42b04f712da144ba7efb72f93ffa5f, type: 3}
+    - {fileID: 21300000, guid: 8cfcc2cebcc89ca468d63a5889ab5193, type: 3}
+    - {fileID: 21300000, guid: a0ce8a0fb4b972b43b5b055a5c06deb7, type: 3}
+    - {fileID: 21300000, guid: 2dca912cb9efc404c894956ac26bfd75, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: phoenix_blossom
+      name: Kwiat Feniksa
+      product: "P\u0142omie\u0144 feniksa"
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 3600
+      dryRate: 3
+      moistureMin: 10
+      moistureMax: 40
+      tolerance: 20
+      seedPrice: 500
+      productPrice: 600
+      yieldMin: 1
+      yieldMax: 1
+      unlockHarvests: 300
+      reqLevel: 25
+      dewPrice: 8
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 40eb3f8baab467748a715fec0ed3a739, type: 3}
+    - {fileID: 21300000, guid: 376b4c72c2dcfbf4d84e0a3a52e9ed81, type: 3}
+    - {fileID: 21300000, guid: 1a2f8f97ea5bfb34b9187949a72b7639, type: 3}
+    - {fileID: 21300000, guid: 17ebff33b1a7ba84cbe2b01d5c948309, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: golden_waterlily
+      name: "Z\u0142ota Lilia Wodna"
+      product: "Z\u0142oty kielich lilii"
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2600
+      dryRate: 7
+      moistureMin: 65
+      moistureMax: 95
+      tolerance: 10
+      seedPrice: 380
+      productPrice: 380
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 275
+      reqLevel: 18
+      dewPrice: 6
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 5905b65fef2fe4940b3489d503c57531, type: 3}
+    - {fileID: 21300000, guid: 4ba992615093d9b4a9247eca55ff0abf, type: 3}
+    - {fileID: 21300000, guid: 17b5b2d3f22d37f41ae39b1d9c57f12f, type: 3}
+    - {fileID: 21300000, guid: 9ea4bb4d42225f44982483652d2aac0b, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: scarlet_amaryllis
+      name: "Szkar\u0142atny Amarylis"
+      product: Kielich amarylisa
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2200
+      dryRate: 6
+      moistureMin: 30
+      moistureMax: 65
+      tolerance: 12
+      seedPrice: 320
+      productPrice: 290
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 260
+      reqLevel: 17
+      dewPrice: 5
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: dbdd946b8adb6cd4ebf86f1cba309ba3, type: 3}
+    - {fileID: 21300000, guid: 6ea53acad42c7ac489657202b7112b63, type: 3}
+    - {fileID: 21300000, guid: 296714097f0c7374a837bf4e7179c2ba, type: 3}
+    - {fileID: 21300000, guid: ebc071e9221162345bfac9989157050b, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: sun_rose
+      name: "R\xF3\u017Ca S\u0142oneczna"
+      product: "P\u0105k R\xF3\u017Cy S\u0142onecznej"
+      sun: sun
+      family: perennial
+      rarity: mythic
+      group: flower
+      growMinutes: 300
+      dryRate: 6
+      moistureMin: 35
+      moistureMax: 75
+      tolerance: 24
+      seedPrice: 0
+      productPrice: 500
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 9999
+      reqLevel: 99
+      dewPrice: 3
+      needsGreenhouse: 0
+      storyOnly: 1
+    phases:
+    - {fileID: 21300000, guid: 9344d9c68c4f03b4f8defa66ca0ca34c, type: 3}
+    - {fileID: 21300000, guid: 24741e844a6e5af4994e0a715825a717, type: 3}
+    - {fileID: 21300000, guid: b0300a74679194c40b1b9cc980a46d83, type: 3}
+    - {fileID: 21300000, guid: 950406561358caa44919474af01835b4, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: amber_drop
+      name: Kropla Bursztynu
+      product: Bursztynowy nektar
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 1500
+      dryRate: 5
+      moistureMin: 30
+      moistureMax: 65
+      tolerance: 15
+      seedPrice: 220
+      productPrice: 210
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 100
+      reqLevel: 15
+      dewPrice: 4
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: c801d03b965142644a46add585514130, type: 3}
+    - {fileID: 21300000, guid: 9cfbac488c747bd4aa908299323b16e7, type: 3}
+    - {fileID: 21300000, guid: 9658c0aa4be9d2b43af5e338075e7bd3, type: 3}
+    - {fileID: 21300000, guid: 51c225094d7220c4883771c3365a41b4, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: sapphire_iris
+      name: "Szafir P\xF3\u0142nocy"
+      product: Szafirowy kwiat
+      sun: half
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 1700
+      dryRate: 6
+      moistureMin: 45
+      moistureMax: 80
+      tolerance: 14
+      seedPrice: 260
+      productPrice: 240
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 120
+      reqLevel: 16
+      dewPrice: 4
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 53c94224e60bbc74e91f56f7ee011d27, type: 3}
+    - {fileID: 21300000, guid: e2e5048826dfd234083cf8849af49af1, type: 3}
+    - {fileID: 21300000, guid: b2dd3a74c83d23e4a978ab0e500940cf, type: 3}
+    - {fileID: 21300000, guid: 70aa61c36f318b34e82cbbd24266cfae, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: grandma_orchid
+      name: "Rajska Orchidea Kr\xF3lewska"
+      product: "Kr\xF3lewski kwiat orchidei"
+      sun: half
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2000
+      dryRate: 5
+      moistureMin: 35
+      moistureMax: 70
+      tolerance: 12
+      seedPrice: 310
+      productPrice: 280
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 140
+      reqLevel: 17
+      dewPrice: 5
+      needsGreenhouse: 1
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: d3bf6e1eeda681541bd722c2b0015678, type: 3}
+    - {fileID: 21300000, guid: 38dadfa126616ee4cb7126c0db691af3, type: 3}
+    - {fileID: 21300000, guid: 61a47a84722f69e46a9ba4b9478fa40b, type: 3}
+    - {fileID: 21300000, guid: 4e94759460ab3884089e16b5e220b5c7, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: silver_edelweiss
+      name: Srebrzysty Szarotnik
+      product: Wianek szarotki
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2100
+      dryRate: 4
+      moistureMin: 15
+      moistureMax: 45
+      tolerance: 22
+      seedPrice: 340
+      productPrice: 300
+      yieldMin: 1
+      yieldMax: 2
+      unlockHarvests: 160
+      reqLevel: 18
+      dewPrice: 6
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: e5469e13759abe641b895e21631bd14e, type: 3}
+    - {fileID: 21300000, guid: 96503e4686880cc40a035574d9cab7f1, type: 3}
+    - {fileID: 21300000, guid: 849b45dbd92efe94dbe82383e56a8e6f, type: 3}
+    - {fileID: 21300000, guid: b96a3f461a04fe04aaeacc378bb031cc, type: 3}
+    seedPacket: {fileID: 0}
+  - rule:
+      id: fire_crocus
+      name: Ognisty Krokus
+      product: Szafran ognisty
+      sun: sun
+      family: crop
+      rarity: mythic
+      group: flower
+      growMinutes: 2500
+      dryRate: 6
+      moistureMin: 25
+      moistureMax: 60
+      tolerance: 16
+      seedPrice: 420
+      productPrice: 180
+      yieldMin: 2
+      yieldMax: 4
+      unlockHarvests: 180
+      reqLevel: 19
+      dewPrice: 7
+      needsGreenhouse: 0
+      storyOnly: 0
+    phases:
+    - {fileID: 21300000, guid: 7b0323dc947b4c944b6ca10b78684c6a, type: 3}
+    - {fileID: 21300000, guid: fb23076e2cd67b04f8bb2778ff1c806a, type: 3}
+    - {fileID: 21300000, guid: a7fed50a2c0b1da438c675373b1c1ea6, type: 3}
+    - {fileID: 21300000, guid: ca65da02f07b0974e9cb0f7030aefa3b, type: 3}
+    seedPacket: {fileID: 0}

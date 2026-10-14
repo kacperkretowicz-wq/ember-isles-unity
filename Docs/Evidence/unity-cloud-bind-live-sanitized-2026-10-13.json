@@ -1,0 +1,25 @@
+{
+  "checkedAtUtc": "2026-10-13T15:45:37.7604409Z",
+  "source": "Allowlisted initial binding CLI result + read-only saved ProjectSettings + root post-refresh live confirmation",
+  "initialToolSuccess": true,
+  "initialBound": true,
+  "initialProjectId": "56034907-f55e-4e5f-8e9a-aa427ef2da7b",
+  "initialProjectName": "",
+  "initialOrganizationKey": "",
+  "persistedCloudProjectId": "56034907-f55e-4e5f-8e9a-aa427ef2da7b",
+  "persistedProjectName": "Mój ogrodek",
+  "persistedOrganizationId": "kacperkretowicz",
+  "persistedCloudEnabled": "0",
+  "rootReportedAfterRefresh": {
+    "bound": true,
+    "projectId": "56034907-f55e-4e5f-8e9a-aa427ef2da7b",
+    "projectName": "Mój ogrodek",
+    "organizationId": "kacperkretowicz",
+    "organizationKey": "7972631262179"
+  },
+  "rawAiReadSuccess": true,
+  "rawAiReadFinishedUtc": "2026-10-13T15:40:54.8856512Z",
+  "rawSettingsOrgId": "7972631262179",
+  "rawPointsOrgId": "7972631262179",
+  "note": "Initial native binding response preceded asynchronous name/org refresh. Saved metadata and root live confirmation describe the later state; cloudEnabled remains0. No code/auth payload or tokens copied."
+}

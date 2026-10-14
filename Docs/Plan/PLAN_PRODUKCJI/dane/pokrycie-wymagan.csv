@@ -1,0 +1,91 @@
+﻿id;source;requirement;document;section;tasks;planning_evidence
+R01;A;Jeden główny dokument po polsku, 30 rozdziałów i numerowany spis;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;1–30;T01;"Zapisano pełny dokument; brakujące nazwy D5–D30 jawnie odtworzono"
+R02;A/D;Zakończenie, kontrola spójności E7 i otwarte decyzje;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;30;T01;"Kontrola i KONIEC DOKUMENTU; O01–O07 w rejestrze"
+R03;B1;Hierarchia właściciel, repo, decyzje i propozycje;01_DECYZJE_I_AKTUALIZACJE.md;Hierarchia;T01;"D01–D28 rozstrzygają konflikty; Aktualizacja 14.10 i nowa koncepcja mają pierwszeństwo"
+R04;B2;Brak twarzy roślin, owoców i kropli;01_DECYZJE_I_AKTUALIZACJE.md;D03;T05;Nakaz i konkretna wymiana istniejącym weather-rain
+R05;B3/C4;Najpierw istniejące źródła i statusy assetów;05_ASSETY_I_IMPORT.md;"Wszystkie lokalne plansze; import";T06;"10 obrazów obejrzanych; 524 PNG i 1316 kandydatów opisanych"
+R06;B4;Liczby, jednostki, ceny, założenia i weryfikacja;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"3;5;9;12–14;28";T24;Tabele źródłowe oraz założenia oddzielone od wyników
+R07;B5/B6;Spójność i brak zgadywania stanu;08_ZRODLA_I_WERYFIKACJA.md;Cały dokument;T01;Live odczyt, historia i niezweryfikowane stany oddzielnie
+R08;B7;Brak płatnej losowości, kar za nieobecność i presji utraty;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;7;11;17";T31,T32,T37;"Koło bezpłatne/reklamowe; ratunek roślin i brak automatycznej sprzedaży"
+R09;B8/D1;Odbiorczynie 30–65+, wizja i inspiracje;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"1;22;28";T10,T40;Sześć filarów, cztery inspiracje, język i plan playtestu
+R10;B9;Minimum 2 propozycje w każdym wymaganym rozdziale;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2–9;12–14;20–21;29";T01;26 oznaczonych elementów P02A–P21B, plus miejsca i minigry
+R11;B10/C6;Rozszerzanie istniejącego Unity zamiast nowego szkieletu;07_KONTEKST_UNITY.md;Istniejące systemy;T01,T15,T18;Wskazane klasy, rzeczywisty pipeline i schema 5
+R12;B11/C5/C8.3;Modele, interfejs i moc każdego zadania;03_PLAN_WYKONAWCZY.md;T00–T51;T00;"Grok Bot kolejka/merge; Codex 1 Editor; Grok Build (zapas: Cursor) port; datowane review; zapas Codex 2/3"
+R13;C1/C2;Samouczek, pierwsza stokrotka i sprzedaż Basi;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;6;T13,T14;4 etapy, prezent 25 s oddzielnie od zwykłych 15 min
+R14;C1/D2;Pętla pielęgnacja, sprzedaż, sąsiedzi, rozbudowa;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;2;T03,T14,T21,T23;Jeden właściciel stanu i jawne transakcje
+R15;C1/C8.2;Nowe miejsca z odblokowaniem, nagrodami i assetami;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;5;T29,T44,T45,T46,T47,T48;Siedem miejsc, koszty, rozdział historii, reguły i animacja odsłonięcia
+R16;C1;Sobotnia wymiana sadzonek;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;7/P07A;T30;Jedna z trzech jawnych ofert, zapis odbioru
+R17;C1;Tęcza do zebrania;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;13/P13B;T20;"Garnuszek 20–40 min po realnym deszcz→słońce, jeden eventId; źródłowa jakość zostaje"
+R18;C1;Łowienie ryb;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"5;9;14";T45;"T45 w F2: proste łowienie 3 ryb w 1.0; pełna przystań po premierze"
+R19;C1;Płatny super nawóz;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;11;T24,T36,T37;"Paczki 5/15/40; darmowo Halina/tęcza/reklamy 1–3; siła 20% pozostaje założeniem O09"
+R20;C2/D2;Uprawa, stany, woda i jakość;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;3;16";T03,T18,T19;6 stanów obrazu, dawka 30, jakość 0,6/1/1,3/1,7
+R21;C2/D2;Podłoża, nawozy, hybrydy, bukiety;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;3;16";T18,T25,T29;"Pola soil/climate w pełnym eksporcie; integracja istniejących bukietów"
+R22;C2/D2;Stragan, targ, bazar i wystawy;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;7";T14,T30;Ceny, niedziela, okres 7 dni, wagi jury i jednorazowe nagrody
+R23;C2;14 rozdziałów Haliny i obsada;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"4;6";T07,T08,T23;"NPC oraz dialogi; Pan Jan jako jawna propozycja"
+R24;C2;Mapa wsi i wyprawy;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;5;T27;7 punktów, 10 źródłowych wypraw, mapowanie modułów
+R25;C2/D3;Koszt rabat i limit gruntu;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"3;5";T21;"1.0 maks. 24, pierwsze 9 par za 1800; po premierze pojemność 40 na parcelach, odrębny cennik"
+R26;C2/D3;Parcele, materiały, dom i szklarnia;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"3;5";T21,T22;"Pełne tabele 4/4/3 poziomów; ceny szklarni 420/950/2400"
+R27;C2;Personalizacja domu i bonusy;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;5;9";T22,T26,T49;"Warstwy/style domu i szklarni; bonusy za monety, kupowane style kosmetyczne"
+R28;C2/D3;Pełna tabela gatunków;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;3/tabele A i B;T18;66 rzeczywistych gatunków, koszty, plon, odblokowanie, pielęgnacja i sezony
+R29;C2/D3;100 poziomów i 4 epoki;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;3;T18,T23;100 progów i tytułów z danych, bez skracania tabeli
+R30;C2;Cele dnia, 12 kamieni milowych, 30 kartek;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;6";T23,T28;Trwałe ID/claim, brak utraty serii za przerwę
+R31;C2;Sezony rzeczywiste i dynamiczne;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;7;T20;14 dni, tabela sezonów, zachowanie stanu i rozdzielenie rzeczywistej pogody
+R32;C2;Sześć minigier, rebusy i zwierzęta;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2.4;4;12";T31;Wszystkie 6 ID i reguły dotyku, brak sterowania pszczołą jak awatarem
+R33;C2;Kuchnia, przetwory i piwniczka;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;5";T25;Proces może dojrzeć offline, lecz wymaga ręcznego odbioru
+R34;C2;10 placementów reklam i port IAP;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"11;17";T36,T37;"Mock oddzielony od SDK; wspólny adapter, walidacja i zgody"
+R35;C3;Referencyjny styl, kontur, światło i cienie;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"8;12–13";T02,T06,T07;Krem, szałwia, brązowy kontur, światło lewy górny róg, alpha 0,28
+R36;C3;Atkinson Hyperlegible Next i kremowe UI;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"9;22";T51;Tabela PL, port plural.js, duży tekst i font/licencja w T51
+R37;C4;Plansze nie są atlasami produkcyjnymi;05_ASSETY_I_IMPORT.md;Wszystkie lokalne plansze;T06;"5 nazw, wymiary, RGB; mapa oryginalnych katalogów"
+R38;C4;Przejęcie rzeczy z niescalonych branchy;05_ASSETY_I_IMPORT.md;Materiał spoza mastera;T06,T18;"Wskazane źródła; ekstrakcja selektywna po potwierdzeniu commitów"
+R39;C5;Tylko posiadane narzędzia i ograniczony budżet;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;25;T01;"997 pozostałe; rozliczone wszystkie 1000 z rezerwą; bez kosztu importu i animacji natywnych"
+R40;C5;Linux bez GPU kontra lokalny Editor i telefon;04_INSTRUKCJE_DLA_AGENTOW.md;Interfejsy i modele;T16,T17,T41;Oddzielne role, brak akceptacji obrazu na podstawie batchmode
+R41;C5;Jeden branch/PR, jeden właściciel plików i LFS;04_INSTRUKCJE_DLA_AGENTOW.md;Pliki, Git i Editor;T01;Snapshot dirty, blokady, brak resetu i przepisywania historii
+R42;C5;Krótki STATE i rejestr decyzji;STATE.md;Całość;T01;"Aktualny status planu i kolejny krok; decyzje D01–D20"
+R43;C6/C7.1;Ochrona 6 rabat, 36 kwiatów i stołu Basi;03_PLAN_WYKONAWCZY.md;T02;T02;"GUID, transformaty, parenty, PPU i importer; dry-run"
+R44;C6;Ochrona zapisu QA i Editor API;06_QA_I_ODBIOR.md;"1;3;7";T15,T16;Oddzielna ścieżka przed Play, SHA256 profilu, usunięcie Evidence/override
+R45;C6/C7.1;Audyt istniejących narzędzi edytorowych;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;15;T02,T06,T07,T34;Rozszerzenia konkretnych istniejących klas, bez duplikatów
+R46;C6;Basia: kontakt, jeden obrys i powrót ręki;03_PLAN_WYKONAWCZY.md;T07;T07;Pełne fazy z czasami, A/B, 3 pętle i przerwania
+R47;C6;Zdzisław i pełne autonomiczne czynności;03_PLAN_WYKONAWCZY.md;T08–T09;T08,T09;Gaze, mruganie, cooldown, stacje bez dochodu
+R48;C6/C7.1;Kompaktowy HUD i widoczny dach;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;9;T10;4 wejścia, kapsuły, target zajęcia UI, bez skalowania ogrodu
+R49;C7.2;Gesty grupowe i strefa kciuka;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"2;9";T11;Powyżej 6 rabat, hold 350 ms, 12 dp, dolne 35%, duża alternatywa
+R50;C7.3;Endgame D90+ i nieskończone ujścia;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"3/P03B;7/P07B";T33;66 mistrzostw, koszty kolejnych edycji i renowacji
+R51;C7.3;24 rabaty i miejsca bez mikroskopijnej skali;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"5;9";T21;Przesuwane strefy i zakładki parcel, chroniona skala
+R52;C7.3;Fallback 2500 ms i bezpiecznik 48–72 h;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;7;T20;Deterministyczne segmenty, region, 1 kryzys / 72 h
+R53;C7.4;Pause/focus, tmp, SHA256, atomowa podmiana;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;17;T15;"Rozszerzenie istniejącego save; stary i przyszły schema"
+R54;C7.4;Chunked catch-up powyżej 15 min;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;17;T19;2 ms/klatkę, cursor, seed, oracle, limit 72 h, brak dochodu
+R55;C7.4;60 FPS aktywnie / 30 po 5 s;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;19;T34;Polityka i rzeczywisty profil urządzenia, nie sam target
+R56;C7.4;Safe area i 21:9 do 4:3;06_QA_I_ODBIOR.md;5;T10,T17,T41;Macierz ekranów i fizyczne urządzenia
+R57;C7.4;Atlas, ASTC, PaintedPlant i QuietGround;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;19;T34;"396 kombinacji, remap UV, Built-in; URP osobna propozycja"
+R58;C7.4;Opcjonalny cloud save i tożsamość;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;17;T38;CAS, wybór całej wersji, odmowa logowania, bez sumowania monet
+R59;C7.5;StoreKit i Google Play Billing;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"11;17";T36;Unity IAP 5.4.4 jako obecna baza, aktualne wymogi przy wydaniu
+R60;C7.5;Restore, usuwanie konta, privacy, support;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"9;23";T38,T39;Dwuetapowe kasowanie, web path, ID wsparcia i jawne różnice platform
+R61;C7.5;CMP/UMP i ATT;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"11;23";T37;"Aktualizacja zgód i CanRequestAds; ATT tylko przy trackingu"
+R62;C7.5;Koło bez płatnej losowości i jawne szanse;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;11;T31,T37;"50/30/15/5 = 100%; wynik przed animacją"
+R63;C7.5;Backend pogody, IAP i remote config;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"17;21";T35,T36,T43;"Cache nie przechowuje transakcji; uprawnienia/rewizje i runbook"
+R64;C7.5;AI provenance i brak Runtime AI;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"11;23";T06,T39;"Manifest licencji Inbox versus wydanie; pełny aktualny zbiór używany w release"
+R65;C8.1/aktualizacja;Animacje wszystkiego natywnie w Unity;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;12–14;T04,T07,T08,T09,T12,T31;"Tylko animacje realnej obsady/roślin/UI; wycofana postać usunięta z produkcji i budżetu"
+R66;D3;Przepływy D1/3/7/14/30/90 i trzy profile;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;3.4;T24;"18 obliczonych wierszy; jawne ograniczenia modelu, bez udawania pełnego balansu"
+R67;D4;Pełna obsada człowieka i zwierząt;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"4;12";T07,T08,T23,T31;"NPC i kompan pies z czerwoną obrożą; żadnej wycofanej postaci gracza ani mieszkanki"
+R68;Aktualizacja końcowa;Całkowite usunięcie wycofanej postaci, również jako mieszkanki;01_DECYZJE_I_AKTUALIZACJE.md;"D01–D02;D20";T03,T04;Całkowite usunięcie z obsady, assetów, animacji, budgetu i builda, nie tylko wyłączenie roli
+R69;Aktualizacja końcowa;Cats & Soup jako poziom animacji;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;"1;12";T07,T08,T09;"Pełne czynności zamiast ruchu całej bitmapy; kontakt i powrót"
+R70;Aktualizacja końcowa;Istniejące jakościowe grafiki obowiązkowo użyć;05_ASSETY_I_IMPORT.md;Całość;T06;Cały zatwierdzony katalog około 700 do Inbox, wszystkie pominięte grupy i gałęzie
+R71;Aktualizacja końcowa;Połączyć wersje gry i oba prompty;07_KONTEKST_UNITY.md;Całość;T01,T18;Właściwy root, snapshot banku, rozbieżności i aktualne narzędzia
+R72;Aktualizacja końcowa;Pełne instrukcje kto, co i jak robi;03_PLAN_WYKONAWCZY.md;Całość;T01;52 karty T00–T51 z zakresami MVP/aktualizacje i niezmienionymi starymi ID, wcześniejsze T45
+R73;Aktualizacja końcowa;Gotowe polecenie startowe dla wykonawcy;04_INSTRUKCJE_DLA_AGENTOW.md;"Prompt T01; szablony";T01;Właściwa ścieżka Unity, kroki T01 i format oddania
+R74;Zakres bieżącego zlecenia;Dostarczyć pliki planu i instrukcji;../00_ZACZNIJ_TUTAJ.md;Całość;T01;Indeks, 8 dokumentów głównych, STATE, dane, skrypty i walidacja
+R75;Zakres bieżącego zlecenia;Zachować oryginalne materiały i grę;08_ZRODLA_I_WERYFIKACJA.md;Zakres odczytu;T01;"15 niezmienionych materiałów, w tym nowa koncepcja; hashe źródeł i wybranych plików Unity"
+R76;C4/C8.3;Pełny rejestr repo i licencje przed importem/wydaniem;05_ASSETY_I_IMPORT.md;Źródła i procedura;T06,T39;"Obecny indeks nie udaje kompletnego audytu 10 tys. wpisów; przyszła pełna kwalifikacja"
+R77;Aktualizacja 14.10;Pełne usunięcie postaci z produkcji;01_DECYZJE_I_AKTUALIZACJE.md;D02 / Aktualizacja 14.10;T04;"Brak obsady/rigów/assetów/animacji/budżetu; techniczna karta usunięcia pozostałości"
+R78;Aktualizacja 14.10;Zatwierdzony masowy import około 700 do Inbox;05_ASSETY_I_IMPORT.md;Procedura jednej paczki importu;T06;Menu Ogrodek AI, pełny manifest, wznowienie, deduplikacja, gałęzie i PR #714
+R79;Aktualizacja 14.10;Wszystkie pominięte rodziny;05_ASSETY_I_IMPORT.md;Paczki źródeł;T06;a2-04/a5-02ar2/w7-cr-*/art-composition/art-scale/house-l2-default/.tint
+R80;Aktualizacja 14.10;Produkty z nowej koncepcji;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;11;T22,T36,T48;Karnet, Klub, style obu budynków, pakiety 5/15/40 i ceny jako otwarte
+R81;Aktualizacja 14.10;Tęcza i źródła nawozu według koncepcji;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;11 / 13/P13B;T20,T24,T36,T37;"Garnuszek 20–40 min, jakość, wybór nagrody; Halina/tęcza/reklamy"
+R82;Aktualizacja 14.10;Maks. 2 powiadomienia dziennie;06_QA_I_ODBIOR.md;Testy mechaniki i danych;T32;Opt-in, wspólny licznik wszystkich powodów, cisza i brak zaległości
+R83;Aktualizacja 14.10;Jawne MVP i aktualizacje, łowienie wcześniej;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;10 / 27;T42,T45;"4–6 miesięcy, 22 gatunki, 24/4 pola; T45 F2, lista rzeczy po premierze"
+R84;Aktualizacja 14.10;Pełne 1000 kredytów, saldo 997 i rezerwa;02_BIBLIA_GRY_I_PLAN_PRODUKCJI.md;25;T06;"3 zużyte + 997 rozpisane; rezerwa 197, animacje natywne i import 0"
+R85;Aktualizacja 14.10;Role zgodnie z aktualizacją;04_INSTRUKCJE_DLA_AGENTOW.md;Interfejsy i modele;T01;"Grok Bot merge/kolejka, Codex 1 Editor, Grok Build (zapas: Cursor) port; review datowane, Gemini film"
+R86;Aktualizacja 14.10;Zadania Canvas ręcznie dla właściciela;04_INSTRUKCJE_DLA_AGENTOW.md;Interfejsy i modele;T01;Karta wejściowa (opcjonalna), Gemini 4 Argon w przeglądarce, eksport i odbiór bez sterowania Unity
+R87;Aktualizacja 14.10;Maski i shader przebarwiania;03_PLAN_WYKONAWCZY.md;T49;T49;"Kolejka 762; konwersja .rgba do PNG z metadanymi, tint Built-in i A/B"
+R88;Aktualizacja 14.10;Bank około 200 plików testów JS do UTF;03_PLAN_WYKONAWCZY.md;T50;T50;Manifest plik/przypadki/odpowiednik C#, MVP przed premierą, reszta z modułami
+R89;Aktualizacja 14.10;Polska lokalizacja plural.js;03_PLAN_WYKONAWCZY.md;T51;T51;Tabela PL, port plural.js i oracle dla końcówek oraz tekst +25%
+R90;Aktualizacja 14.10;Grządki, kolor konturu i rola psa;01_DECYZJE_I_AKTUALIZACJE.md;D09/D27/D28;T21,T31;"24 MVP / 40 docelowo; nowe #5c3d2e, istniejący zakres; pies autonomiczny kompan"

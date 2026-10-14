@@ -1,0 +1,65 @@
+scene starts with six real beds and retained 52-species data
+catalog does not grant unported rare-species unlocks
+pointer reaches Podlej
+source watering works at zero coins and legacy water, adds thirty moisture and two care points
+wet soil offers source free draining instead of further watering
+pointer reaches Podlej
+draining restores source safe upper range and two care points
+well retains source hundred-litre statistic, sixty-second cooldown and five care points without finite water currency
+source first pair price is forty
+pointer reaches Rozbudowa · dwie rabatki
+expansion creates two real beds and charges exactly once
+new beds are empty and next source price is eighty
+accepted flower layout preserved for bed 0
+accepted flower layout preserved for bed 1
+accepted flower layout preserved for bed 2
+accepted flower layout preserved for bed 3
+accepted flower layout preserved for bed 4
+accepted flower layout preserved for bed 5
+additional bed has real touch collider 6
+additional bed has real touch collider 7
+pointer reaches Wybór gatunku w rabatce
+pointer reaches Wybierz · rose
+empty bed species, price and growth graphics agree
+pointer reaches Nasiona · rose
+shop buys a global rose seed independently of plot
+owned seed enables planting even with zero coins
+pointer reaches Zbierz
+planting new rose bed consumes global seed without charging again
+pointer reaches Zbierz
+pointer reaches Zbierz
+pointer reaches Zbierz
+harvest stock retains exact source minimum amounts
+pointer reaches 
+basket renders actual global rose stock
+pointer reaches Łodyga · rose
+pointer reaches Łodyga · rose
+two repeated rose stems compose a valid bouquet
+pointer reaches Ułóż wybrane łodygi
+composition consumes two stems without a coin fee
+jar round two-rose value matches source fifty-three
+pointer reaches Postaw na stole
+table transfer changes ownership exactly once
+owned bouquet renders two original stems and selected glass vessel on source table
+returning table bouquet refunds bouquet, not consumed stems
+pointer reaches Podaruj Halinie
+gift flight runs after closing the sheet
+gift has one owner and one source Halina bond increment
+NPC stays independent and gift flight cleans up
+pointer reaches Łodyga · daisy
+pointer reaches Łodyga · sunflower
+pointer reaches Ułóż wybrane łodygi
+pointer reaches Sprzedaj bukiet
+selling bouquet pays exact source value once
+bouquet sale retains coin flight counter progression
+bouquet coins settle to ledger
+expanded layout, bouquet outcomes and global stock survive state restore
+three repeated stems are atomically consumed
+missing stems cannot create a free bouquet
+unported rare unlock cannot be selected for an active bed
+selection clamps when a selected extra bed is removed by restore
+restored layout survives deferred destruction and two weather changes without runtime errors
+frames=497
+fps=24
+runtimeErrors=0
+Live scene evidence; visual quality is evaluated separately.

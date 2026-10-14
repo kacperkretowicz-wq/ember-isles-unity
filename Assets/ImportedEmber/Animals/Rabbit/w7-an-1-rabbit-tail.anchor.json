@@ -1,0 +1,73 @@
+{
+  "anchor": [
+    11.5,
+    21.0
+  ],
+  "size": [
+    24,
+    23
+  ],
+  "anchor_2x": [
+    23.0,
+    42.0
+  ],
+  "size_2x": [
+    48,
+    46
+  ],
+  "anchor_uv": [
+    0.4792,
+    0.913
+  ],
+  "scale": {
+    "px_per_cell": null,
+    "cells": null,
+    "axis": "height",
+    "target_px_1x": 19.0,
+    "pad_1x": 2
+  },
+  "files": {
+    "1x": "w7-an-1-rabbit-tail@1x.webp",
+    "2x": "w7-an-1-rabbit-tail@2x.webp"
+  },
+  "source": {
+    "file": "art-source/sprites/w7-an-1-rabbit/source.png",
+    "size": [
+      239,
+      232
+    ],
+    "crop": [
+      41,
+      28,
+      232,
+      211
+    ],
+    "background": "alfa z pliku",
+    "sheet_rect": [
+      940,
+      922,
+      1179,
+      1154
+    ]
+  },
+  "post": {
+    "version": 1,
+    "snap": 0.75,
+    "snap_light": 0.85,
+    "palette": "palette.json",
+    "shadow": "drop",
+    "mean_delta_e76_to_palette_before": 6.16,
+    "outline_px_2x": 2,
+    "outline_px_1x": 1,
+    "final_snap": 0.65
+  },
+  "kind": "animal-part",
+  "pivot_px_1x": [
+    16.4,
+    12.07
+  ],
+  "pivot_px_2x": [
+    32.8,
+    24.14
+  ]
+}

@@ -1,0 +1,41 @@
+{
+    "asset": "aee2044cdd53bc34486f85689b608ae4",
+    "fileName": "01a13927-8bd8-74f9-9efb-9ea732f2fd47.png",
+    "prompt": "Create one original radish seed packet icon matching the supplied packet's exact shape, warm kraft-paper colors, brown outline and hand-painted cozy garden illustration. Replace only the daisy flower emblem with a small pink-red radish with two green leaves. Keep the same packet framing, clean silhouette, transparent background and generous margins. No words, no numbers, no faces, no extra objects. Output a single packet, not a sheet.",
+    "negativePrompt": "",
+    "model": "gpt-image-1-5",
+    "modelName": "GPT Image 1.5",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": [
+            {
+                "doodleReferenceType": 7,
+                "doodle": [],
+                "label": "Image",
+                "strength": 0.25,
+                "invertStrength": false,
+                "assetReferenceGuid": "0a630752bb929e349a6633f697bd2e02",
+                "unlabeledIndex": -1
+            }
+        ]
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": 22,
+  "evidence": [
+    "Source layout supplied and valid.",
+    "A missing temporary profile returns no save.",
+    "Legacy six-bed file loads into one canonical crop owner without losing products or seeds.",
+    "Legacy stock aggregates repeated species: seven products and seven seeds.",
+    "Legacy per-bed counters migrate once into a single global owner.",
+    "Repeated stock reads do not duplicate legacy inventory.",
+    "Migrated global stock persists and reloads exactly.",
+    "A source pair creates two real additional bed objects.",
+    "Eight scene beds have eight states; added beds are empty.",
+    "Eight distinct bed transforms occupy the original eight source positions.",
+    "Adding beds preserves all six initial fixture identities, positions and scales.",
+    "An invalid second slot leaves no first-slot orphan or partial bed purchase.",
+    "An expanded eight-bed profile persists with exact coins and global stock.",
+    "Atomic replacement retains a backup and consumes its temporary file.",
+    "Corrupt primary JSON recovers the previous valid eight-bed backup.",
+    "Invalid odd plot count recovers the valid backup.",
+    "Duplicate global stock rejects the primary and recovers a single-owner backup.",
+    "An unavailable planted species rejects the primary and recovers known backup plants.",
+    "The optional catalog predicate preserves repository use without a species filter.",
+    "Catalog validation retains unknown inventory and seeds without deleting ownership.",
+    "Unknown retained stock survives a subsequent atomic write and reload.",
+    "Future schema still rejects explicitly and leaves both primary and backup unchanged."
+  ],
+  "errors": []
+}
