@@ -1,23 +1,24 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 17:20 (Europe/Warsaw), Grok Bot (koordynator) — T02 scalone (#5), T49-logika odświeżona względem main, start T03.
+> Ostatnia aktualizacja: 14.10.2026 19:20 (Europe/Warsaw), Grok Bot (koordynator) - T49-logika scalona (#4), start T49-Editor (Codex 1), wznowienie T03 (Grok Build).
 
 ## Bieżąca faza
-**M0 - zabezpieczony start.** T01 (#1), T06 (#2) i T02 (#5) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. Otwarte: PR #4 T49-logika (konflikt STAN rozwiązany, oczekuje CI). W toku: T03 (Grok Build). Następne po T03: T49-Editor (Codex 1) oraz T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela |
-| T03 | akcje bez zależności od postaci | w toku – Grok Build, gałąź grok/t03-akcje-bez-awatara |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
+| T03 | akcje bez zaleznosci od postaci | w toku - Grok Build, PR #8 (CI czerwone: CS1061 GardenActionResult.bed - naprawa zlecona 20:05) + decyzja wlasciciela: widoczna zmiana koloru ziemi po podlaniu i mozliwe przelanie |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
-| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
-| T49 | konwersja masek i shader przebarwiania | logika scalona; Editor PR #10, lokalne 26/26 EditMode + 1/1 PlayMode PASS; CI PlayMode ponowione po exit 137 |
+| T06 | masowy import wszystkich zatwierdzonych assetow 2D do Inbox | **narzedzie scalone** - PR #2; 1063 PNG w Inbox; **decyzja 14.10: commit Inbox do repo przez Git LFS** (osobny PR), integracja w calej grze = T53 |
+| T49 | konwersja masek i shader przebarwiania | logika scalona; Editor PR #10, lokalne 26/26 EditMode + 1/1 PlayMode PASS; CI końcowego HEAD w toku |
 | T52 | porządek układu ogrodu | PR #12; scena zapisana, 19/19 EditMode + 1/1 PlayMode PASS; WYMAGA AKCEPTACJI WLASCICIELA, CI w toku |
+| T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -82,6 +83,14 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 15. **GitHub Pro nie kupiony** → brak ochrony gałęzi main (dyscyplina: merge tylko po zielonym CI).
 16. Gatunki spoza 22 z wersji 1.0 zostają w danych, ukryte flagą, odblokowywane w aktualizacjach.
 
+17. **(14.10, lista 19:30)** Baseline T02 zaakceptowany wylacznie jako ochrona techniczna. Wlasciciel: scena wyglada jak rano - losowe ustawienie, rozne skale, zbedne obiekty. Porzadek ukladu = karta T52 (Codex 1, przed/po do akceptacji).
+18. **Podlewanie:** ziemia po podlaniu widocznie ciemnieje (mokra) i przesycha z czasem; **mozna przelac** rabate - widoczny efekt i konsekwencja dla rosliny (T03, Grok Build).
+19. **Reklamy:** tylko dobrowolne za nagrode, bez pelnoekranowych.
+20. **Pies z czerwona obroza zostaje** w wersji 1.0.
+21. **Limit rabat w 1.0 = 24.**
+22. **Karnet sezonowy i Klub Ogrodniczki poza 1.0**, ukryte flaga do czasu testow.
+23. **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.
+
 ## Kluczowe ścieżki (PC BOK-016)
 - **Kopia repo z T00 (historyczna kopia startowa):** `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean` → https://github.com/kacperkretowicz-wq/ember-isles-unity (prywatne, `main`).
 - **Żywy projekt otwarty w edytorze:** `C:\Users\kretowicz_k\Documents\Codex\2026-10-12\new-chat\work\ember-unity` (od T01: `origin`=ember-isles-unity; dawny origin zachowany jako `web-archive`; praca na gałęziach codex/t01-stan-lokalny i codex/t06-import-assetow). To jest aktywny folder roboczy, bez przenoszenia Editora na kopię T00.
@@ -92,7 +101,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Otwarte pytania
 - Rozstrzygnięte zleceniem właściciela T01: pracujemy w żywym folderze, origin wskazuje ember-isles-unity.
 - Build Android w CI — odłożony (wymaga pliku .ulf / UNITY_LICENSE dla unity-builder).
-- Potwierdzenie: brak reklam interstitial.
+- Rozstrzygniete 14.10: brak reklam interstitial, tylko rewarded.
 - GitHub Pro (ochrona gałęzi) — na razie nie.
 - Codemagic / Mac do iOS — później (T41).
 
@@ -157,6 +166,12 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pakiet GDK sam usuwał śledzone pliki GeneratedAutoGen po Play Mode; przywrócono kopie z HEAD, niczego celowo nie usunięto. Obecny snapshot obejmuje tę samą konfigurację co baza.
 - Reguły awatara i twarzy są zaktualizowane; nie deklarujemy ukończenia T02/T04/T05, odbioru wizualnego ani licencji. Bez kredytów, merge, bezpośredniego push main i zmian webowego repo.
 
+### 14.10.2026 19:20 - Grok Bot (koordynator)
+- PR #4 (T49-logika, tylko kod, asmdef bez silnika) i PR #6 (STAN) zielone w CI na bazie a91940e; scalone squash do main (9d9d7ce, a263ebd).
+- T03: poprzednia sesja Grok Build zakończyła się o 17:45 w trakcie lokalnego testu Unity, bez commita (zmiany w CozyPlayerWork/GardenCareEffects/NativeGarden + GardenActionCommit i T03ActionCommitTests na dysku). Wznowiono 19:15 z poleceniem rebase na main, bez lokalnego Unity; testy weryfikuje CI na PR.
+- Codex 1 bezczynny od 16:26 (po T02) - zlecono 19:15 T49-Editor w żywym projekcie (menu konwersji masek, import 503 masek do Inbox/Masks, shader Built-in, dowody wizualne do odbioru właściciela). Logi: %USERPROFILE%\ember-agent-logs (codex1-t49-editor.log, grok-t03-resume.log).
+- Box Grok Bota chwilowo nie odpowiadał (Shell timeout); koordynacja przez GitHub i PC BOK-016.
+
 ### 14.10.2026 17:20 - Grok Bot (koordynator)
 - PR #5 (T02) CI zielone (EditMode 11/11, PlayMode 1/1): scalony squash do main `a91940e`. Brak zmian wizualnych sceny (rendery przed/po identyczne); podpis baseline authored-before.png zostaje na listę tak/nie 19:30.
 - PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
@@ -179,3 +194,5 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - PPU propsów 100; jawne zachowane wyjątki tła trawy i światła latarni 61.42857. Baseline T02 zmieniony tylko za jawnie udzieloną zgodą na layout. Nowy układ/baseline WYMAGA AKCEPTACJI WLASCICIELA. Nie wykonano T04, odbioru telefonu ani merge. Poprawka CI zachowuje swap runnera po potwierdzonym Killed/137; wyniki nowych PR do sprawdzenia.
 
 - PR T52 #12: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/12; osobna gałąź od main, obrazy przed/po i WYMAGA AKCEPTACJI WLASCICIELA w opisie. T49 Editor #10: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/10. Niczego nie scalono. CI końcowych commitów oczekuje; nie deklarujemy zielonego przed wynikiem.
+
+- Rozwiązanie konfliktu dokumentacji: zachowano decyzje właściciela i wpisy koordynatora z origin/main f5a4bb7 oraz końcowe wyniki T52. Nie scalano gałęzi/PR ani nie przepisywano historii. Paczka Inbox dodana równolegle przez PR #9 pozostaje nietknięta; nie jest częścią zmian T52.
