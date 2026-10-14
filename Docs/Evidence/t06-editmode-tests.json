@@ -1,6 +1,6 @@
 {
   "status": "completed",
-  "duration": 5.05,
+  "duration": 3.28,
   "summary": {
     "total": 5,
     "passed": 5,
@@ -12,35 +12,35 @@
     {
       "FullName": "T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene",
       "Status": "Passed",
-      "Duration": 3.6211367,
+      "Duration": 2.7209341,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "T06InboxTests.CorruptSourceIsReportedWithoutCreatingAnAsset",
       "Status": "Passed",
-      "Duration": 0.0272551,
+      "Duration": 0.0216511,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "T06InboxTests.MissingPinnedSourceRemainsExplicitlyUnavailable",
       "Status": "Passed",
-      "Duration": 0.0043955,
+      "Duration": 0.0036383,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "T06InboxTests.PathTraversalCannotLeaveCache",
       "Status": "Passed",
-      "Duration": 0.0051205,
+      "Duration": 0.0042064,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "T06InboxTests.RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings",
       "Status": "Passed",
-      "Duration": 1.268652,
+      "Duration": 0.2972165,
       "Message": null,
       "StackTrace": null
     }

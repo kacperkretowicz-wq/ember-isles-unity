@@ -1,0 +1,20 @@
+{
+  "sceneSha256": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+  "protectedTrackedChanges": [],
+  "candidateFiles": 1063,
+  "sourceCatalogRows": 1644,
+  "spriteEntries": 1141,
+  "deferredMasks": 503,
+  "repeatNewFiles": 0,
+  "repeatChangedImagesOrMetas": 0,
+  "localSnapshot": "00189e6660c804e5c875bf0c9c8e01d0804bb798",
+  "snapshotBranch": "backup/t06-inbox-local",
+  "backupZip": "C:/Users/kretowicz_k/Documents/ember-unity-t01-backup-20261014/t06-inbox-and-sources.zip",
+  "backupSha256": "36bf5cba2cf8fc53281a735cc4ee3efd308498995fb2ac4dc6f1e4147c9a7d89",
+  "releaseStatus": "Inbox candidates only; licenses/art QA not accepted",
+  "ciT01": "38570874887: editmode 1/1, playmode 1/1 PASS",
+  "ciT06": "38571804043: editmode 5/5, playmode 1/1 PASS",
+  "consoleErrorsAtFinalRead": 0,
+  "compilationFailed": false,
+  "sceneDirty": false
+}
