@@ -12,7 +12,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | implementacja gotowa; lokalne testy i CI weryfikowane w PR |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | implementacja na codex/t02-ochrona-ogrodu; lokalne EditMode 7/7 PASS; baseline i CI do odbioru |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | PR #5 do main; lokalne EditMode 7/7 PASS; baseline do podpisu, CI w toku |
 | T03 | akcje bez zależności od postaci | do zrobienia |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
@@ -137,3 +137,4 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Nowe dowody: Docs/Evidence/T02/README.md, manifest, dry-run/apply i lokalne EditMode. Proponowany baseline: authored-before.png, obecna zapisana scena SHA256 a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50. Authored-before/after po dwukrotnym Apply identyczne bajtowo (SHA256 4ecc0f32850c80278582d8f50905996285af5993da4b6674aa4bc6b0546e6530). Kompilacja completed/failed=false, Edit Mode/dirty=false. Historyczny T01 kadr obejrzano; fazy Play Mode nie zastępują authored baseline'u.
 - Odbiór właściciela baseline'u OCZEKUJE; review i CI na końcowym PR także. Obecność wycofanej postaci w zapisanej scenie pozostaje T03/T04, twarze kropli T05. Nie deklarujemy odbioru telefonu, produkcyjnych licencji ani pełnego ukończenia M0.
 - Finalne lokalne EditMode 7/7 PASS (T01 1 + T02 6), 38.91 s: 0 chronionych zmian po dry-run/Apply/ponownym Apply, ochrona parentów/potomków/215 importerów, reimport stołu, uszkodzony manifest, raport i odrzucenie driftu bez rollbacku. Raport: 394 pozycje sceny + 2149 importów/kompensacji. Wyniki w editmode-tests-final.json; compilation.json i scenes-final.json potwierdzają kompilację i dirty=false.
+- PR #5: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/5 do main. Commit implementacji 7528d3f, gałąź wypchnięta; baseline wskazany w PR do podpisu. CI uruchomione, wynik końcowego HEAD do sprawdzenia. Nie scalono PR ani nie wypchnięto main.
