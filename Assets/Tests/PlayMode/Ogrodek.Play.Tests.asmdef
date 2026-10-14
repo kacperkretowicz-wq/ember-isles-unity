@@ -1,0 +1,4 @@
+{
+  "name": "Ogrodek.Play.Tests",
+  "optionalUnityReferences": ["TestAssemblies"]
+}

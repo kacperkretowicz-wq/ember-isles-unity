@@ -1,0 +1,5 @@
+{
+  "name": "Ogrodek.Editor.Tests",
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -11,7 +11,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | Karta | Nazwa | Status |
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
-| T01 | zabezpieczenie pracy i aktualne reguły | do zrobienia |
+| T01 | zabezpieczenie pracy i aktualne reguły | implementacja gotowa; lokalne testy i CI weryfikowane w PR |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | do zrobienia |
 | T03 | akcje bez zależności od postaci | do zrobienia |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
@@ -90,7 +90,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - CI: `.github/workflows/ci.yml` (GameCI, Unity 6000.6.5f1).
 
 ## Otwarte pytania
-- Który folder jest roboczy dla Codexa 1: przełączyć edytor na czystą kopię repo czy podpiąć żywy folder pod nowe repo?
+- Rozstrzygnięte zleceniem właściciela T01: pracujemy w żywym folderze, origin wskazuje ember-isles-unity.
 - Build Android w CI — odłożony (wymaga pliku .ulf / UNITY_LICENSE dla unity-builder).
 - Potwierdzenie: brak reklam interstitial.
 - GitHub Pro (ochrona gałęzi) — na razie nie.
@@ -113,3 +113,13 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 3. Edytor Unity: tylko Codex 1. Inni — kod/dane na gałęziach, bez sceny i prefabów.
 4. Nic nie usuwaj bez kopii; nie przepisuj historii; nie wysyłaj wiadomości w imieniu właściciela.
 5. Po skończeniu: zaktualizuj status karty i Dziennik w tym pliku w tym samym PR.
+### 14.10.2026 — Codex 1, T01
+- Operator: wyłącznie Codex 1, model sesji bez zmiany konfiguracji. Blokady: AGENTS.md, UNITY_RULES.md, SceneAutoFixer.cs, Assets/Tests, Docs/STAN_PROJEKTU.md, Docs/Evidence/t01-*, Docs/Handoff/t01-*; T06 osobno Assets/Editor/importer, Inbox i jego testy. Nie blokujemy całego repo.
+- Root i otwarty Editor potwierdzone: żywy ember-unity, Unity 6000.6.5f1, PID 17636. Start HEAD ef6423f, branch unity/port-2026-10-13; 489 plików w commicie bezpieczeństwa b41b91b. Ten commit przechowuje lokalną pracę i nowe pliki, nie został wysłany do starego repo.
+- Kopia odtwarzalna: C:/Users/kretowicz_k/Documents/ember-unity-t01-backup-20261014/source-complete.zip (1617 istniejących plików, SHA256 792c0c1f2fafd056d4d4b0ee6cd2807a74a707527c2a87a4c318baaefdb8ba0e); history.bundle zachowuje całą lokalną historię. Branch backup/t01-before-sync. Odtworzenie: rozpakować zip do nowego folderu; historię sklonować z bundle. Nie nadpisywać otwartego projektu.
+- Remote unity przemianowany na origin; dawny origin zachowany jako web-archive. Fetch wykonany. Nowa gałąź codex/t01-stan-lokalny oparta na origin/main; historia webowa nie jest scalana. Porównanie bajtów po normalizacji LFS: repo T00 zawierało już prawie cały bieżący kod i grafikę; odzyskano brakujące dokumenty planu/CI z main. W PR trafiają aktualne reguły, zabezpieczenie i dowody, bez bezpośredniego push main.
+- Stare sprzeczne AGENTS/UNITY_RULES zachowane w Docs/Handoff/t01-history; aktualne zasady: bez awatara, bez twarzy roślin/owoców/kropel. SceneAutoFixer.Apply blokuje przed mutacją do odbioru T02. To nie pełne wykonanie T02/T04/T05.
+- Editor zastano w Play Mode. Zapisano t01-scene-before.png oraz t01-game-before.png, następnie zatrzymano Play Mode. Nie zapisano runtime do sceny.
+- Świeża kompilacja ukończona bez błędów C#. Konsola zawiera osobne problemy usług UnityConnect/AI Assistant (Token Exchange / odświeżanie rozmów), więc nie deklarujemy konsoli wolnej od wszystkich błędów usług. Nie wydano kredytów.
+- Dodano test blokady starego auto-fix oraz test ładowania sceny 6/36 na osobnym profilu; wyniki poniżej po wykonaniu. Pełny odbiór wizualny i brak dziewczynki w runtime pozostają T02–T05.
+- Nowe wyniki T01: EditMode 1/1 PASS (blokada Apply), PlayMode 1/1 PASS (6 rabat/36 kwiatów, izolowany zapis), recompile completed/failed=false. Zrzut wykazał istniejącą dziewczynkę w historycznej scenie: do usunięcia w T04, nie udajemy wdrożenia. CI oczekuje na PR.
