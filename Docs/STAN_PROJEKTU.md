@@ -17,7 +17,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
 | T49 | konwersja masek i shader przebarwiania | logika scalona; Editor PR #10, lokalne 26/26 EditMode + 1/1 PlayMode PASS; CI PlayMode ponowione po exit 137 |
-| T52 | porządek układu ogrodu | zapisany nowy układ, A/B i baseline do akceptacji właściciela; testy/PR w toku |
+| T52 | porządek układu ogrodu | PR #12; scena zapisana, 19/19 EditMode + 1/1 PlayMode PASS; WYMAGA AKCEPTACJI WLASCICIELA, CI w toku |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -177,3 +177,5 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ### 14.10.2026 — Codex 1, T52 walidacja końcowa
 - EditMode 19/19 PASS (w tym wszystkie T02 i trzy nowe testy układu), PlayMode smoke 1/1 PASS, compilationFailed=false. Raport verification.json: 43 ID i wszystkie chronione importery identyczne; 20 obiektów odłożonych, zero usuniętych ID sceny. Zapisany układ i Game view przed/po w Docs/Evidence/T52; nowa karta Docs/Plan/PLAN_PRODUKCJI/T52_UKLAD_OGRODU.md.
 - PPU propsów 100; jawne zachowane wyjątki tła trawy i światła latarni 61.42857. Baseline T02 zmieniony tylko za jawnie udzieloną zgodą na layout. Nowy układ/baseline WYMAGA AKCEPTACJI WLASCICIELA. Nie wykonano T04, odbioru telefonu ani merge. Poprawka CI zachowuje swap runnera po potwierdzonym Killed/137; wyniki nowych PR do sprawdzenia.
+
+- PR T52 #12: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/12; osobna gałąź od main, obrazy przed/po i WYMAGA AKCEPTACJI WLASCICIELA w opisie. T49 Editor #10: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/10. Niczego nie scalono. CI końcowych commitów oczekuje; nie deklarujemy zielonego przed wynikiem.
