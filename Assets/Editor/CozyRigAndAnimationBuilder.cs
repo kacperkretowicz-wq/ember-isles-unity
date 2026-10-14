@@ -13,10 +13,6 @@ public static class CozyRigAndAnimationBuilder
     public static void Menu()
     {
         Debug.Log(Apply());
-        if(UnityEngine.Object.FindAnyObjectByType<CozyPlayerRoutine>()){
-            Debug.Log(CozyLayeredRigBuilder.Apply());
-            Debug.Log(CozyWorkInstaller.Apply());
-        }
         Debug.Log(CozyStationLayerBuilder.Apply());
     }
     public static string Apply()
@@ -25,7 +21,7 @@ public static class CozyRigAndAnimationBuilder
         EnsureFolder("Assets/Animations", "CozyDirector");
         Material shadow=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/CozyBlobShadow.mat");
         if(!shadow){shadow=new Material(Shader.Find("Sprites/Default"));AssetDatabase.CreateAsset(shadow,"Assets/Materials/CozyBlobShadow.mat");}
-        var actors=world.GetComponentsInChildren<Animator>(true).Where(a=>a.GetComponent<GardenResidentActivity>()||a.transform==garden.halina||a.name=="Pan Zdzisław").Select(a=>a.transform).Concat(new[]{garden.visitor}).Concat(world.GetComponentsInChildren<CozyPlayerRoutine>(true).Select(p=>p.transform)).Distinct().ToArray();
+        var actors=world.GetComponentsInChildren<Animator>(true).Where(a=>a.GetComponent<GardenResidentActivity>()||a.transform==garden.halina||a.name=="Pan Zdzisław").Select(a=>a.transform).Concat(new[]{garden.visitor}).Distinct().ToArray();
         int built=0;
         foreach(var root in actors){if(!root)continue;
             var motion=root.GetComponent<CozyProceduralAnimator>();if(motion){Undo.RecordObject(motion,"Creature idle motion");motion.idleHop=root==garden.visitor;GroundShadow(root,motion.blobShadow.GetComponent<GardenContactShadow>());EditorUtility.SetDirty(motion);continue;}

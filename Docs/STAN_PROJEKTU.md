@@ -15,7 +15,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
 | T03 | akcje bez zależności od postaci | w toku – PR #8, CI PlayMode ponowione; wizual na tak/nie |
 | T03 | akcje bez zależności od postaci | w toku – PR #8 przebazowane na main; CI do ponowienia; wizual ziemia/przelanie na tak/nie |
-| T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
+| T04 | usunięcie pozostałości awatara z produkcji | implementacja; lokalne EditMode 30/30 i PlayMode 2/2 PASS; PR stacked po #8 i #12 |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
@@ -235,3 +235,12 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Zlecenie 22:35: codex/t04-bez-awatara od T52 401cb85 + merge T03 305503a; oba wpisy dokumentacji zachowane. PR #8 i #12 mają zielone CI; bez merge do main i bez zmiany ich gałęzi.
 - Kolizja nieśledzonego Inbox: 2239 plików zgodnych z T03 (PNG SHA256, tekst po normalizacji CRLF). Dopasowano wyłącznie indeks Git i commit rozpoznający istniejące pliki; żadnego zapisu/usuwania w Inbox.
 - Operator Editor wyłącznie Codex 1, PID 17636, 6000.6.5f1. Scena T52 czysta. Zakres T04: wycofana postać, dedykowane assety/instalatory, binding NativeGarden, testy i Docs/Evidence/T04. Model sesji bez przełączania; 0 kredytów/pakietów. NPC, pies i układ T52 chronione.
+
+### 14.10.2026 — Codex 1, T04 implementacja
+- Editor API: usunięto 30 obiektów dziewczynki i 45 plików/meta; pełny spis i hashe w Docs/Evidence/T04/removal.json, kopia Library/T04/Backup oraz historia Git. Binding NativeGarden usunięty, dedykowane instalatory/generator i garderoba poza Assets. Wspólne rig/shadow/animacje NPC zachowane.
+- Układ ogrodu zgodny przed/po; jedyna różnica odczytu Transform to sterowana przez Canvas skala HUD (bez zmiany zapisanego transformu). Diff sceny przed rekompilacją: usunięta hierarchia/binding oraz nowe pola serializacji T03, bez innych zmian. Baseline T02 waliduje. GeneratedAssets automatycznie usunięte przez Unity zostały odtworzone z Git jako historyczne źródła poza Assets. Lokalna weryfikacja w toku.
+
+### 14.10.2026 — Codex 1, T04 lokalnie PASS
+- EditMode 30/30, PlayMode 2/2 PASS; rzeczywista zapisana scena water/harvest bez awatara, normalny profil bez zmian. Kompilacja bez błędów; scena zapisana, dirty=false. Zrzut after.png 1000x1000 w kadrze T52 sprawdzony wizualnie.
+- Brak bazowy: pies nie występował w scenie T52 ani w jej sprite rendererach; T04 zachowuje stan, ale nie deklaruje jego działania (D28/T31 do implementacji). Halina/Basia/Zdzisław zachowują komponenty; biblioteka NPC i wspólny runtime pozostają. Dowody Docs/Evidence/T04/README.md.
+- PR do main i zielone CI oczekują; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.

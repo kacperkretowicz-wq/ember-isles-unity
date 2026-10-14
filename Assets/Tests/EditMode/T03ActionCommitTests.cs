@@ -65,21 +65,13 @@ public class T03ActionCommitTests
         Assert.That(TypeOf("GardenCultivationRules").GetField("WaterDose", Static).GetValue(null), Is.EqualTo(30d));
         Assert.That(File.ReadAllText(ProjectFile("Assets/Scripts/GardenCultivationRules.cs")), Does.Contain("WaterDose = 30"));
         Assert.That(File.ReadAllText(ProjectFile("Assets/Scripts/NativeGarden.cs")), Does.Not.Contain("Idziesz podlać"));
-        Assert.That(File.ReadAllText(ProjectFile("Assets/Scripts/CozyPlayerWork.cs")), Does.Not.Contain("Idziesz podlać"));
 
         var garden = NewGarden();
-        var work = EmptyWork(garden);
         int expected = ExpectedYield(garden);
         var water = Call(garden, "ReceiveCareCallback", null, "water", 0, false);
         var harvest = Call(garden, "ReceiveCareCallback", null, "harvest", 0, false);
         var plant = Plant(garden);
 
-        Assert.That(Field(garden, "cozyPlayerWork"), Is.Null);
-        Assert.That(garden.GetComponent(TypeOf("CozyPlayerWork")), Is.Null);
-        Assert.That(garden.GetComponentInChildren(TypeOf("CozyLayeredCharacter"), true), Is.Null);
-        Assert.That(Field(work, "character"), Is.Null);
-        Assert.That(Prop(work, "CanPresent"), Is.False);
-        Assert.That(Prop(work, "Running"), Is.False);
         Assert.That(Field(water, "committed"), Is.True);
         Assert.That(Field(water, "reducedMotion"), Is.False);
         Assert.That(Field(plant, "moisture"), Is.EqualTo(70f));
@@ -225,15 +217,6 @@ public class T03ActionCommitTests
         return garden;
     }
 
-    static Component EmptyWork(Component garden)
-    {
-        var host = new GameObject("T03 bez postaci");
-        host.SetActive(false);
-        var work = host.AddComponent(TypeOf("CozyPlayerWork"));
-        Set(work, "garden", garden);
-        host.SetActive(true);
-        return work;
-    }
 
     static object Rose()
     {

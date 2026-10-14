@@ -1,0 +1,1048 @@
+{
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "dirty": false,
+  "playing": false,
+  "actors": [
+    {
+      "name": "Dziewczynka · referencja Garderoby",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1721533151-0",
+      "components": [
+        "Transform",
+        "CozyPlayerRoutine",
+        "CozyProceduralAnimator",
+        "SortingGroup",
+        "GardenResidentDepth",
+        "CozyLayeredCharacter",
+        "CozyPlayerWork"
+      ],
+      "descendants": [
+        "Dziewczynka · referencja Garderoby",
+        "Visuals",
+        "Body",
+        "Outfit",
+        "Hair",
+        "Hat",
+        "ToolSocket",
+        "Skeleton",
+        "Hips",
+        "Spine",
+        "Head",
+        "UpperArmL",
+        "ForearmL",
+        "UpperArmR",
+        "ForearmR",
+        "ToolSocket",
+        "Konewka",
+        "LegL",
+        "LegR",
+        "Layer_Face",
+        "Layer_Hair",
+        "Layer_Body",
+        "Layer_Outfit",
+        "Layer_UpperArmL",
+        "Layer_ForearmL",
+        "Layer_UpperArmR",
+        "Layer_ForearmR",
+        "Layer_LegL",
+        "Layer_LegR",
+        "BlobShadow"
+      ],
+      "dependencies": [
+        "Resources/unity_builtin_extra",
+        "Assets/Scripts/GardenResidentDepth.cs",
+        "Packages/com.unity.2d.animation/Runtime/SpriteSkin.cs",
+        "Assets/Materials/CozyBlobShadow.mat",
+        "Assets/Art/Cozy/VFX/HappyDrop.png",
+        "Assets/Art/Cozy/PlayerLayers/UpperArmR.png",
+        "Assets/Art/Cozy/PlayerLayers/Outfit.png",
+        "Assets/Art/Cozy/Player-Exact-Reference.png",
+        "Assets/Art/Cozy/PlayerLayers/LegR.png",
+        "Assets/Art/Cozy/Reference-Watering-Can.png",
+        "Assets/Art/Cozy/PlayerLayers/UpperArmL.png",
+        "Assets/Art/Cozy/PlayerLayers/Hair.png",
+        "Assets/Art/Cozy/PlayerLayers/Face.png",
+        "Assets/Art/Cozy/PlayerLayers/ForearmL.png",
+        "Assets/Art/Cozy/PlayerLayers/Body.png",
+        "Assets/Art/Cozy/PlayerLayers/ForearmR.png",
+        "Assets/Art/Cozy/PlayerLayers/LegL.png",
+        "Assets/Scripts/GardenContactShadow.cs",
+        "Assets/Scripts/CozyPlayerRoutine.cs",
+        "Assets/Scripts/CozyProceduralAnimator.cs",
+        "Assets/Scripts/CozyPlayerWork.cs",
+        "Assets/Scripts/CozyLayeredCharacter.cs"
+      ]
+    }
+  ],
+  "assets": [
+    "Assets/Art/Cozy/PlayerLayers/ForearmL.png",
+    "Assets/Art/Cozy/PlayerLayers/Face.png",
+    "Assets/Art/CozyReferences/Player-wardrobe-reference.png",
+    "Assets/Art/Cozy/PlayerLayers/UpperArmL.png",
+    "Assets/Art/Cozy/PlayerLayers/ForearmR.png",
+    "Assets/Art/Cozy/PlayerLayers/LegL.png",
+    "Assets/Art/Cozy/PlayerLayers/Outfit.png",
+    "Assets/Editor/CozyRigAndAnimationBuilder.cs",
+    "Assets/Art/Cozy/PlayerLayers/Hair.png",
+    "Assets/Art/Cozy/Player-Reference-Body.png",
+    "Assets/Editor/CozyReferencePlayerInstaller.cs",
+    "Assets/Scripts/CozyPlayerWork.cs",
+    "Assets/Art/Cozy/PlayerLayers/UpperArmR.png",
+    "Assets/Art/Cozy/PlayerLayers/LegR.png",
+    "Assets/Scripts/CozyPlayerRoutine.cs",
+    "Assets/Scripts/CozyLayeredCharacter.cs",
+    "Assets/Art/Cozy/Player-Exact-Reference.png",
+    "Assets/Art/CozyReferences",
+    "Assets/Art/Cozy/PlayerLayers/Body.png",
+    "Assets/Art/Cozy/PlayerLayers"
+  ],
+  "references": [
+    {
+      "owner": "Mój Ogródek · oryginalne sprite’y Ember Isles",
+      "type": "NativeGarden",
+      "field": "cozyPlayerWork",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Świat 2.5D",
+      "type": "Transform",
+      "field": "m_Children.Array.data[27]",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "Transform",
+      "field": "m_Children.Array.data[1]",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyPlayerRoutine",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyProceduralAnimator",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyProceduralAnimator",
+      "field": "visuals",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyProceduralAnimator",
+      "field": "blobShadow",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "SortingGroup",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "GardenResidentDepth",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "spine",
+      "target": "Spine"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "head",
+      "target": "Head"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "upperL",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "foreL",
+      "target": "ForearmL"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "upperR",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "foreR",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "legL",
+      "target": "LegL"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "legR",
+      "target": "LegR"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "toolSocket",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "tool",
+      "target": "Konewka"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "presentation",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyLayeredCharacter",
+      "field": "routine",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyPlayerWork",
+      "field": "m_GameObject",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyPlayerWork",
+      "field": "routine",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Dziewczynka · referencja Garderoby",
+      "type": "CozyPlayerWork",
+      "field": "character",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Body"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[1]",
+      "target": "Outfit"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[2]",
+      "target": "Hair"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[3]",
+      "target": "Hat"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[4]",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[5]",
+      "target": "Skeleton"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[6]",
+      "target": "Layer_Face"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[7]",
+      "target": "Layer_Hair"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[8]",
+      "target": "Layer_Body"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[9]",
+      "target": "Layer_Outfit"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[10]",
+      "target": "Layer_UpperArmL"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[11]",
+      "target": "Layer_ForearmL"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[12]",
+      "target": "Layer_UpperArmR"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[13]",
+      "target": "Layer_ForearmR"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[14]",
+      "target": "Layer_LegL"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Children.Array.data[15]",
+      "target": "Layer_LegR"
+    },
+    {
+      "owner": "Visuals",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "Body",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Body"
+    },
+    {
+      "owner": "Body",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Body",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Body"
+    },
+    {
+      "owner": "Outfit",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Outfit"
+    },
+    {
+      "owner": "Outfit",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Hair",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Hair"
+    },
+    {
+      "owner": "Hair",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Hat",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Hat"
+    },
+    {
+      "owner": "Hat",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "ToolSocket",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "ToolSocket",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Skeleton",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Skeleton"
+    },
+    {
+      "owner": "Skeleton",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Hips"
+    },
+    {
+      "owner": "Skeleton",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Hips",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Hips"
+    },
+    {
+      "owner": "Hips",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Spine"
+    },
+    {
+      "owner": "Hips",
+      "type": "Transform",
+      "field": "m_Children.Array.data[1]",
+      "target": "LegL"
+    },
+    {
+      "owner": "Hips",
+      "type": "Transform",
+      "field": "m_Children.Array.data[2]",
+      "target": "LegR"
+    },
+    {
+      "owner": "Hips",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Skeleton"
+    },
+    {
+      "owner": "Spine",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Spine"
+    },
+    {
+      "owner": "Spine",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Head"
+    },
+    {
+      "owner": "Spine",
+      "type": "Transform",
+      "field": "m_Children.Array.data[1]",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "Spine",
+      "type": "Transform",
+      "field": "m_Children.Array.data[2]",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "Spine",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Hips"
+    },
+    {
+      "owner": "Head",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Head"
+    },
+    {
+      "owner": "Head",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Spine"
+    },
+    {
+      "owner": "UpperArmL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "UpperArmL",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "ForearmL"
+    },
+    {
+      "owner": "UpperArmL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Spine"
+    },
+    {
+      "owner": "ForearmL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "ForearmL"
+    },
+    {
+      "owner": "ForearmL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "UpperArmR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "UpperArmR",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "UpperArmR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Spine"
+    },
+    {
+      "owner": "ForearmR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "ForearmR",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "ForearmR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "ToolSocket",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "ToolSocket",
+      "type": "Transform",
+      "field": "m_Children.Array.data[0]",
+      "target": "Konewka"
+    },
+    {
+      "owner": "ToolSocket",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "Konewka",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Konewka"
+    },
+    {
+      "owner": "Konewka",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "ToolSocket"
+    },
+    {
+      "owner": "Konewka",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Konewka"
+    },
+    {
+      "owner": "LegL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "LegL"
+    },
+    {
+      "owner": "LegL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Hips"
+    },
+    {
+      "owner": "LegR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "LegR"
+    },
+    {
+      "owner": "LegR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Hips"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_Face"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_Face"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_Face"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "Head"
+    },
+    {
+      "owner": "Layer_Face",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "Head"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_Hair"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_Hair"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_Hair"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "Head"
+    },
+    {
+      "owner": "Layer_Hair",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "Head"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_Body"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_Body"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_Body"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "Spine"
+    },
+    {
+      "owner": "Layer_Body",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "Spine"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_Outfit"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_Outfit"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_Outfit"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "Spine"
+    },
+    {
+      "owner": "Layer_Outfit",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "Spine"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmL"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmL"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmL"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "Layer_UpperArmL",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "UpperArmL"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmL"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmL"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmL"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "ForearmL"
+    },
+    {
+      "owner": "Layer_ForearmL",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "ForearmL"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmR"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmR"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_UpperArmR"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "Layer_UpperArmR",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "UpperArmR"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmR"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmR"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_ForearmR"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "Layer_ForearmR",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "ForearmR"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_LegL"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_LegL"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_LegL"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "LegL"
+    },
+    {
+      "owner": "Layer_LegL",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "LegL"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "Layer_LegR"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Visuals"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "SpriteRenderer",
+      "field": "m_GameObject",
+      "target": "Layer_LegR"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "SpriteSkin",
+      "field": "m_GameObject",
+      "target": "Layer_LegR"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "SpriteSkin",
+      "field": "m_RootBone",
+      "target": "LegR"
+    },
+    {
+      "owner": "Layer_LegR",
+      "type": "SpriteSkin",
+      "field": "m_BoneTransforms.Array.data[0]",
+      "target": "LegR"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "Transform",
+      "field": "m_GameObject",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "Transform",
+      "field": "m_Father",
+      "target": "Dziewczynka · referencja Garderoby"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "MeshFilter",
+      "field": "m_GameObject",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "MeshRenderer",
+      "field": "m_GameObject",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "GardenContactShadow",
+      "field": "m_GameObject",
+      "target": "BlobShadow"
+    },
+    {
+      "owner": "BlobShadow",
+      "type": "GardenContactShadow",
+      "field": "groundTarget",
+      "target": "Dziewczynka · referencja Garderoby"
+    }
+  ]
+}

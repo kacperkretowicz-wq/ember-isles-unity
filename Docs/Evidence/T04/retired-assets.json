@@ -1,0 +1,94 @@
+[
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/Body.png",
+    "guid": "ac2bda893f328ae4b844babcceb37e17"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/Face.png",
+    "guid": "b0207182b20ba764ea22c92888019fad"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/ForearmL.png",
+    "guid": "3053b6eec4a4b7d43937d5d2e6b4b479"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/ForearmR.png",
+    "guid": "42bab6fe46c852242b848721c1872383"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/Hair.png",
+    "guid": "7515a816780c7a441939b4a270101627"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/LegL.png",
+    "guid": "5232b8a04a046134ab8ef3747f6ae659"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/LegR.png",
+    "guid": "a7593ed2b5b04ca41a0e9134ab66aaf2"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/Outfit.png",
+    "guid": "f233084ef5d797b4fa60e75d1d871695"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/UpperArmL.png",
+    "guid": "f13949ae029bfe24cb4dc3252543216f"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers/UpperArmR.png",
+    "guid": "578e4f7b1f7cf8b45896623bf07d2235"
+  },
+  {
+    "path": "Assets/Art/Cozy/PlayerLayers",
+    "guid": "bd9e672accc49044dbf4fda285dc07e3"
+  },
+  {
+    "path": "Assets/Art/Cozy/Player-Exact-Reference.png",
+    "guid": "fa2b6c449d95b6049b31edd8e556d24e"
+  },
+  {
+    "path": "Assets/Art/Cozy/Player-Reference-Body.png",
+    "guid": "d5f338d1cb2e7de4b97985412b138ce7"
+  },
+  {
+    "path": "Assets/Art/CozyReferences/Player-wardrobe-reference.png",
+    "guid": "31a230ca9b764f14ba082234a16356f0"
+  },
+  {
+    "path": "Assets/Art/Cozy/Reference-Watering-Can.png",
+    "guid": "77b2e23e9f563f44485210af3be5f492"
+  },
+  {
+    "path": "Assets/Scripts/CozyPlayerRoutine.cs",
+    "guid": "d98f62e57c6b26d4d8f6d6d3e7d1db83"
+  },
+  {
+    "path": "Assets/Scripts/CozyLayeredCharacter.cs",
+    "guid": "5a71dd7a11ca7f9449aa64a07bb8b9a0"
+  },
+  {
+    "path": "Assets/Scripts/CozyPlayerWork.cs",
+    "guid": "862bec9392b752141b7c0d1deef4d209"
+  },
+  {
+    "path": "Assets/Editor/CozyReferencePlayerInstaller.cs",
+    "guid": "368333a38591e634b8ce8415929dcf73"
+  },
+  {
+    "path": "Assets/Editor/CozyReferenceLayerCutter.cs",
+    "guid": "6d42798bd7c538f4eac98f7bd496ccac"
+  },
+  {
+    "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+    "guid": "50e9666b527eee34cbf376b349171fe1"
+  },
+  {
+    "path": "Assets/Editor/CozyWorkInstaller.cs",
+    "guid": "61d258686ddee1a4982e226c03d734a4"
+  },
+  {
+    "path": "Assets/Editor/CozyAiAssetPipeline.cs",
+    "guid": "e2c7dce6ad8960c44a0fd66ceda21772"
+  }
+]
