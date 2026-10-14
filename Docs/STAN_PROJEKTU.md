@@ -98,6 +98,15 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Plan:** `Docs/Plan/` w repo (oryginał: `Desktop\Mój ogródek`). Stara gra webowa: repo `ember-isles` (ostatni commit `ef5bec0`).
 - CI: `.github/workflows/ci.yml` (GameCI, Unity 6000.6.5f1).
 
+## Zasada CI - oszczedzanie minut GitHub Actions (od 14.10.2026)
+
+- Limit darmowy: 2000 min/miesiac dla prywatnego repo. Minuty sa prawie zuzyte.
+- **Przed kazdym pushem agent uruchamia testy Unity lokalnie na PC** (Unity 6000.6.5f1, batchmode) na zywym projekcie lub w kopii `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean`:
+  `Unity.exe -batchmode -nographics -projectPath <projekt> -runTests -testPlatform EditMode -testResults <plik>.xml`  (PlayMode analogicznie, `-testPlatform PlayMode`). Wynik (liczba testow / bledow) wpisz w opis PR.
+- Na zywym projekcie, gdy edytor jest otwarty, uzyj kopii clean (Unity nie otworzy dwa razy tego samego projektu).
+- CI: brak przebiegu na push do main; PR tylko z Docs/** lub *.md nie odpala Unity; drafty nie odpalaja Unity; na PR tylko EditMode. PlayMode: etykieta `playmode` na PR albo reczny workflow_dispatch.
+- Pracuj na drafcie PR, oznacz jako ready dopiero gdy lokalne testy przeszly. Nie pushuj co commit - grupuj zmiany.
+
 ## Otwarte pytania
 - Rozstrzygnięte zleceniem właściciela T01: pracujemy w żywym folderze, origin wskazuje ember-isles-unity.
 - Build Android w CI — odłożony (wymaga pliku .ulf / UNITY_LICENSE dla unity-builder).
