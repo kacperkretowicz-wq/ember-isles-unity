@@ -1,10 +1,10 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 22:35 (Europe/Warsaw), Grok Bot (koordynator) - #8/#10/#12 CI zielone, czekaja na tak/nie; Codex 1 zlecony T04 (stacked na #12+#8), potem T05.
+> Ostatnia aktualizacja: 14.10.2026 23:32 (Europe/Warsaw), Grok Bot (koordynator) - godzina nocna; #8/#10/#12/#14 CI zielone (wizual), #13/#15 docs/stack OOM-rerun; tak/nie 15.10 19:30: T52,T49,T03,T04,T05; bez merge nocą.
 
 ## Bieżąca faza
-**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (#8), T49-Editor (#10), T52 (#12) — wszystkie CI zielone, czekaja na tak/nie. Codex 1 od 22:34 na T04 (galaz codex/t04-bez-awatara = T52 + T03, PR stacked), potem T05.
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. Otwarte PR z wizualem (czekają na tak/nie 15.10 19:30): T03 (#8), T49-Editor (#10), T52 (#12), T04 (#14 stacked), T05 (#15 stacked). Codex 1 zakończył T04+T05; Grok Build idle. Nocna cisza — bez merge i bez wiadomości do właściciela.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Status kart
 | Karta | Nazwa | Status |
@@ -12,13 +12,13 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
-| T03 | akcje bez zależności od postaci | w toku - PR #8 CI zielone na 305503a (po rebase na main 617891f), mergeable=clean; wizual (ziemia/podlewanie) na tak/nie 15.10 |
-| T04 | usunięcie pozostałości awatara z produkcji | w toku - Codex 1 od 14.10 22:34, galaz codex/t04-bez-awatara (stacked na #12 i #8; merge po nich) |
-| T05 | krople i rośliny bez twarzy | zlecone Codex 1 po T04 (galaz codex/t05-krople-bez-twarzy, stacked na T04; wizual na tak/nie) |
+| T03 | akcje bez zależności od postaci | PR otwarte (#8) — CI zielone EditMode 25/25 PlayMode 1/1 HEAD 305503a, mergeable=clean; **wizual** ziemia/podlewanie → tak/nie 15.10 19:30 |
+| T04 | usunięcie pozostałości awatara z produkcji | PR otwarte (#14) — CI zielone EditMode 30/30 PlayMode 2/2 HEAD 127f659, mergeable=clean; stacked na #8+#12; **wizual** właściciela; nie scalać teraz |
+| T05 | krople i rośliny bez twarzy | PR otwarte (#15) — HEAD b5a7e2b, stacked na #14; lokalnie EditMode 32/32 PlayMode 2/2; GameCI OOM/137 ponawiane; **wizual** właściciela |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
-| T49 | konwersja masek i shader przebarwiania | logika w main; Editor PR #10 CI zielone (A/B właściciela); mergeable=clean |
-| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | PR #12 otwarte, CI zielone (19/19+1/1); mergeable=clean; **WYMAGA akceptacji** przed/po |
-| T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
+| T49 | konwersja masek i shader przebarwiania | logika w main; Editor PR #10 CI zielone HEAD 473d40a, mergeable=clean; **A/B** → tak/nie 15.10 19:30 |
+| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | PR #12 otwarte, CI zielone HEAD 401cb85, mergeable=clean; **układ A/B** → tak/nie 15.10 19:30 |
+| T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | czeka po T52 (Inbox LFS już w main); Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -118,6 +118,17 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 ## Dziennik
 
+### 14.10.2026 23:32 - Grok Bot (koordynator)
+- Godzina nocna. Otwarte PRy:
+  - #8 T03: CI zielone EditMode 25/25 PlayMode 1/1 HEAD 305503a, mergeable=clean; wizual ziemia/podlewanie → tak/nie 15.10 19:30
+  - #10 T49-Editor: CI zielone HEAD 473d40a, mergeable=clean; A/B tak/nie
+  - #12 T52 układ: CI zielone HEAD 401cb85, mergeable=clean; układ A/B tak/nie
+  - #13 STAN docs: EditMode exit 137 OOM (nie kod); PlayMode później PASS po ponowieniu; docs-only; scalać gdy CI zielone
+  - #14 T04 bez awatara: CI zielone EditMode 30/30 PlayMode 2/2 HEAD 127f659, mergeable=clean; stacked na #8+#12; brama wizualna właściciela; nie scalać teraz
+  - #15 T05 krople bez twarzy: HEAD b5a7e2b, stacked na #14; lokalnie EditMode 32/32 PlayMode 2/2; GameCI OOM/137 ponawiane; brama właściciela
+- PC BOK-016 online; Unity PID 17636; Codex 1 zakończył T04+T05 (log %USERPROFILE%\ember-agent-logs\codex1-t04-t05.log), nadal monitoruje CI #15; Grok Build idle.
+- Kolejka tak/nie 15.10 19:30: T52, T49, T03, T04, T05 (plik Documents\ember-isles-yesno-queue.md już zaktualizowany).
+- Brak zielonych PR bez wizualu do merge tej nocy. Cisza nocna — bez wiadomości do właściciela.
 ### 14.10.2026 22:35 - Grok Bot (koordynator)
 - Otwarte PRy: #8 T03 CI zielone (305503a, po rebase), #10 T49-Editor CI zielone, #12 T52 CI zielone - wszystkie z wizualem, bez auto-merge, na liste tak/nie 15.10 19:30.
 - CI #13 (ten dokument) i push main 617891f: PlayMode "Unexpected exit code 137 / Killed" - awaria runnera (pamiec), nie kod. EditMode zielone. Ponowienie przez ten commit.
