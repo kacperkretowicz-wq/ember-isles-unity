@@ -1,7 +1,7 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026, 14:50 (Europe/Warsaw), Grok Bot.
+> Ostatnia aktualizacja: 14.10.2026, Grok Build (T49, sama logika).
 
 ## Bieżąca faza
 **M0 — start.** T00 (repo + CI) zrobione. Następne: T01 → T02 → T06 → T49 → T03–T05 (plan: `Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`).
@@ -17,7 +17,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | do zrobienia |
-| T49 | konwersja masek i shader przebarwiania | do zrobienia |
+| T49 | konwersja masek i shader przebarwiania | logika w PR (C# + testy EditMode); menu, shader i import zostają dla Codex 1 |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -107,6 +107,10 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Decyzja właściciela:** build Android w CI odłożony — job tylko ręcznie (workflow_dispatch). Testy EditMode/PlayMode w CI działają i aktywują licencję Personal samym `UNITY_EMAIL`+`UNITY_PASSWORD` (bez .ulf). Na razie projekt ma 0 testów. Nie zajmujemy się teraz `UNITY_LICENSE`.
 - CI: `permissions: checks: write` (raport testów), `free-disk-space` przed obrazem Unity.
 - CI zielone na `7d131de` (run 38566151558, po ponowieniu): pierwsza próba padła na kodzie 137 (brak pamięci na runnerze) — przy powtórce ponowić joby (`gh run rerun --failed`).
+
+### 14.10.2026 — Grok Build, T49 logika
+- Port czystej logiki tint-mask z JS do `Assets/Scripts/Ember/TintMask` (asmdef `Ember.TintMask`, bez UnityEngine) i testów EditMode z oracle JS: metadane `.tint`/`.rgba`, bufor PNG bez korekcji sRGB, alfa sprite’u osobno, kanały dach/ściany/ganek oraz kwiaty i budynki. Bez sceny, prefabów, shadera i importu.
+- Dla Codex 1 zostaje: menu „Ogrodek AI/Konwertuj maski i sprawdź tint”, shader tint-mask Built-in, import do `Assets/ImportedEmber/Inbox/Masks`, suchy bieg i odbiór wizualny.
 
 ## Jak przejąć pracę (dla nowego agenta)
 1. Przeczytaj ten plik, potem `Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DLA_AGENTOW.md` i kartę, którą bierzesz z `03_PLAN_WYKONAWCZY.md`.
