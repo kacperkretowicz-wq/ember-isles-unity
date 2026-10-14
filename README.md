@@ -1,3 +1,5 @@
+> **Stan projektu i przekazanie pracy: [Docs/STAN_PROJEKTU.md](Docs/STAN_PROJEKTU.md) — czytaj najpierw.**
+
 # ember-isles-unity — Mój Ogródek (Unity 6000.6.5f1)
 
 > **Repozytorium (T00, 14.10.2026).** Nowa, czysta historia od stanu projektu z 14.10.2026

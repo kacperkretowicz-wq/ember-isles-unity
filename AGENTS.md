@@ -1,3 +1,5 @@
+> **Stan projektu i przekazanie pracy: [Docs/STAN_PROJEKTU.md](Docs/STAN_PROJEKTU.md) — czytaj najpierw.**
+
 # ROLA: AUTONOMICZNY LEAD GAME DIRECTOR, TECHNICAL ARTIST & UNITY TOOLING ENGINEER
 # PROJEKT: "MÓJ OGRÓDEK" (2.5D Cozy Simulation Game w stylu "Cats & Soup" / "Cozy Grove")
 
