@@ -93,3 +93,13 @@ Delikatne poprawki na polecenie właściciela, wykonane przez Grok Bot. Numeracj
 | 5 | Role: Grok Build = główny autor portu JS→C#, testów UTF i lokalizacji PL; Cursor wyłącznie zastępczo/pomocniczo, gdy Grok Build niedostępny. Zadania Gemini 4 Argon Canvas dla właściciela są opcjonalne i niczego nie blokują | D25, 02 r.25, 03 (wstęp i autorzy kart), 04, STATE, pokrycie-wymagan.csv |
 | 6 | `waliduj_plan.py` działa na Windows i Linux: ścieżki z `\` normalizowane, katalogi Unity/źródeł JS można wskazać zmiennymi `OGRODEK_UNITY_ROOT` / `OGRODEK_SOURCE_DIR`. Walidacja na kopiach 16 plików kontrolnych z BOK-016: pełny PASS | narzedzia/waliduj_plan.py, WALIDACJA.md, dane/wynik-walidacji.json, AGENTS |
 | 7 | Przegląd spójności: usunięto ostatnią wzmiankę o „dziewczynce” (00: „dawny komponent ruchu postaci”); start od T00–T06; kolejki i liczby kart zaktualizowane; saldo 1000 = 3 + 997 sprawdzone we wszystkich plikach — spójne. Tytuły poziomów „…Ogrodniczka” i słowo „graczka” (osoba grająca) pozostają celowo | 00, 02, 03, STATE |
+
+
+## Decyzje wlasciciela 14.10.2026 (lista 19:30)
+- **(14.10, lista 19:30)** Baseline T02 zaakceptowany wylacznie jako ochrona techniczna. Wlasciciel: scena wyglada jak rano - losowe ustawienie, rozne skale, zbedne obiekty. Porzadek ukladu = karta T52 (Codex 1, przed/po do akceptacji).
+- **Podlewanie:** ziemia po podlaniu widocznie ciemnieje (mokra) i przesycha z czasem; **mozna przelac** rabate - widoczny efekt i konsekwencja dla rosliny (T03, Grok Build).
+- **Reklamy:** tylko dobrowolne za nagrode, bez pelnoekranowych.
+- **Pies z czerwona obroza zostaje** w wersji 1.0.
+- **Limit rabat w 1.0 = 24.**
+- **Karnet sezonowy i Klub Ogrodniczki poza 1.0**, ukryte flaga do czasu testow.
+- **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.- Nowe karty: T52 porzadek ukladu ogrodu (Codex 1, wysoki priorytet), T53 integracja assetow z Inbox (Grok Build + Codex 1).

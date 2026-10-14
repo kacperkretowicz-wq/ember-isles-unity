@@ -11,12 +11,14 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela |
-| T03 | akcje bez zależności od postaci | w toku - Grok Build, gałąź grok/t03-akcje-bez-awatara (wznowione 19:15; testy przez CI) |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
+| T03 | akcje bez zaleznosci od postaci | w toku - Grok Build, PR #8 (CI czerwone: CS1061 GardenActionResult.bed - naprawa zlecona 20:05) + decyzja wlasciciela: widoczna zmiana koloru ziemi po podlaniu i mozliwe przelanie |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
-| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
+| T06 | masowy import wszystkich zatwierdzonych assetow 2D do Inbox | **narzedzie scalone** - PR #2; 1063 PNG w Inbox; **decyzja 14.10: commit Inbox do repo przez Git LFS** (osobny PR), integracja w calej grze = T53 |
 | T49 | konwersja masek i shader przebarwiania | logika **scalona** - PR #4 (squash) 14.10, CI zielone (EditMode 16/16, PlayMode 1/1); część Editor w toku - Codex 1, gałąź codex/t49-editor |
+| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
+| T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -81,6 +83,14 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 15. **GitHub Pro nie kupiony** → brak ochrony gałęzi main (dyscyplina: merge tylko po zielonym CI).
 16. Gatunki spoza 22 z wersji 1.0 zostają w danych, ukryte flagą, odblokowywane w aktualizacjach.
 
+17. **(14.10, lista 19:30)** Baseline T02 zaakceptowany wylacznie jako ochrona techniczna. Wlasciciel: scena wyglada jak rano - losowe ustawienie, rozne skale, zbedne obiekty. Porzadek ukladu = karta T52 (Codex 1, przed/po do akceptacji).
+18. **Podlewanie:** ziemia po podlaniu widocznie ciemnieje (mokra) i przesycha z czasem; **mozna przelac** rabate - widoczny efekt i konsekwencja dla rosliny (T03, Grok Build).
+19. **Reklamy:** tylko dobrowolne za nagrode, bez pelnoekranowych.
+20. **Pies z czerwona obroza zostaje** w wersji 1.0.
+21. **Limit rabat w 1.0 = 24.**
+22. **Karnet sezonowy i Klub Ogrodniczki poza 1.0**, ukryte flaga do czasu testow.
+23. **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.
+
 ## Kluczowe ścieżki (PC BOK-016)
 - **Kopia repo z T00 (historyczna kopia startowa):** `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean` → https://github.com/kacperkretowicz-wq/ember-isles-unity (prywatne, `main`).
 - **Żywy projekt otwarty w edytorze:** `C:\Users\kretowicz_k\Documents\Codex\2026-10-12\new-chat\work\ember-unity` (od T01: `origin`=ember-isles-unity; dawny origin zachowany jako `web-archive`; praca na gałęziach codex/t01-stan-lokalny i codex/t06-import-assetow). To jest aktywny folder roboczy, bez przenoszenia Editora na kopię T00.
@@ -91,7 +101,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Otwarte pytania
 - Rozstrzygnięte zleceniem właściciela T01: pracujemy w żywym folderze, origin wskazuje ember-isles-unity.
 - Build Android w CI — odłożony (wymaga pliku .ulf / UNITY_LICENSE dla unity-builder).
-- Potwierdzenie: brak reklam interstitial.
+- Rozstrzygniete 14.10: brak reklam interstitial, tylko rewarded.
 - GitHub Pro (ochrona gałęzi) — na razie nie.
 - Codemagic / Mac do iOS — później (T41).
 
