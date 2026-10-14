@@ -1,7 +1,7 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026, 14:50 (Europe/Warsaw), Grok Bot.
+> Ostatnia aktualizacja: 14.10.2026 (Europe/Warsaw), Codex 1 — T01/T06.
 
 ## Bieżąca faza
 **M0 — zabezpieczony start.** T01 w PR #1, importer T06 w PR #2; kod obu przeszedł CI. Pełna paczka Inbox jest lokalnym kandydatem z kopią, nie została scalona ani dopuszczona do wydania. Następne: T02 → T49 → T03–T05.
