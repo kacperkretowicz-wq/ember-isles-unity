@@ -1,23 +1,23 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 (Europe/Warsaw), Codex 1 — T01/T06.
+> Ostatnia aktualizacja: 14.10.2026 16:25 (Europe/Warsaw), Grok Bot (koordynator) - scalenie T01/T06, start T02 i T49-logika.
 
 ## Bieżąca faza
-**M0 — zabezpieczony start.** T01 w PR #1, importer T06 w PR #2; kod obu przeszedł CI. Pełna paczka Inbox jest lokalnym kandydatem z kopią, nie została scalona ani dopuszczona do wydania. Następne: T02 → T49 → T03–T05.
+**M0 - zabezpieczony start.** T01 (PR #1) i importer T06 (PR #2) scalone do main. Import Inbox wykonany lokalnie w żywym projekcie (1063 PNG, nieśledzony, kopia jest). W toku: T02 (Codex 1) i T49-logika (Grok Build). Następne: T49-Editor → T03–T05.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
-| T01 | zabezpieczenie pracy i aktualne reguły | gotowe do review: PR #1, CI 1/1 EditMode + 1/1 PlayMode PASS |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | do zrobienia |
+| T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | w toku – Codex 1, gałąź codex/t02-ochrona-ogrodu |
 | T03 | akcje bez zależności od postaci | do zrobienia |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
-| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie PR #2; CI 5/5 EditMode + 1/1 PlayMode PASS; 1063 PNG lokalnie, ponowny import 0 zmian |
-| T49 | konwersja masek i shader przebarwiania | do zrobienia |
+| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
+| T49 | konwersja masek i shader przebarwiania | w toku – logika JS→C# Grok Build (grok/t49-tint-mask-logic); część Editor dla Codex 1 po T02 |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -97,7 +97,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Codemagic / Mac do iOS — później (T41).
 
 ### 14.10.2026 — Codex 1, T02
-**Aktualny status T02: PR #5 do main, implementacja i lokalne EditMode 7/7 PASS; podpis baseline'u i CI oczekują.** Ten wpis aktualizuje T02 względem historycznej tabeli z bazy T06. Wiersz tabeli pozostawiono koordynatorowi, aby uniknąć konfliktu jego równoległych zmian; nie oznacza braku wykonanej implementacji.
+**Aktualny status T02: PR #5 do main, implementacja i lokalne EditMode 7/7 PASS; podpis baseline'u i CI oczekują.** Tabela koordynatora opisuje rozpoczęcie T02; szczegółowy aktualny wynik zapisano w tym wpisie.
 - Fetch origin i gałąź codex/t02-ochrona-ogrodu od origin/main f27de85 (T01 scalony). Koordynator scalił T06 PR #2 do main 1f1495a w trakcie pracy T02; lokalna baza kodu T02 nadal f27de85, bez merge/rebase. Nieśledzone Inbox/Inbox.meta oraz Docs/AssetImport/t06-*.json nie są usuwane ani commitowane. Dodatkowe pliki usług Unity poza T02 pozostają lokalnie.
 - Zakres własności: Assets/Editor/SceneAutoFixer.cs, CozyAssetPostprocessor.cs, Assets/AgentScripts/ProtectedGarden, Assets/Tests/EditMode/T02ProtectedGardenTests.cs, AgentScripts/T02*, Docs/Evidence/T02 i ten wpis. Operator otwartego Unity: tylko Codex 1, Unity CLI/Pipeline, PID 17636, 6000.6.5f1. Model sesji bez zmiany konfiguracji; 0 kredytów i pakietów.
 - Manifest z zapisanej sceny Edit Mode: 43 korzenie (6 rabat, 36 kwiatów, stół), potomne renderery i wszystkie parenty; GlobalObjectId/GUID/path, sprite, local/world transforms, PPU/pivot i hashe meta 215 współdzielonych tekstur/faz. Guard obejmuje parenty i nieaktywne fazy katalogu. Brak/uszkodzenie manifestu blokuje normalizację importów.
@@ -156,3 +156,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pełne kandydaty/raporty zachowane w lokalnej gałęzi backup/t06-inbox-local, commit 00189e6660c804e5c875bf0c9c8e01d0804bb798 (bez push). ZIP C:/Users/kretowicz_k/Documents/ember-unity-t01-backup-20261014/t06-inbox-and-sources.zip: 4958 plików, CRC wszystkich poprawne, SHA256 36bf5cba2cf8fc53281a735cc4ee3efd308498995fb2ac4dc6f1e4147c9a7d89. Zawiera Inbox, pełne raporty i cache oryginałów/PNG; można odtworzyć do osobnego folderu, bez nadpisywania żywego projektu. Pozostają w żywym folderze jako zabezpieczone pliki poza małym PR kodu.
 - Pakiet GDK sam usuwał śledzone pliki GeneratedAutoGen po Play Mode; przywrócono kopie z HEAD, niczego celowo nie usunięto. Obecny snapshot obejmuje tę samą konfigurację co baza.
 - Reguły awatara i twarzy są zaktualizowane; nie deklarujemy ukończenia T02/T04/T05, odbioru wizualnego ani licencji. Bez kredytów, merge, bezpośredniego push main i zmian webowego repo.
+
+### 14.10.2026 16:25 - Grok Bot (koordynator)
+- Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
+- Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
