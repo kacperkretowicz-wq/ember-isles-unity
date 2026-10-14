@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Newtonsoft.Json.Linq;
 
 public static class SceneAutoFixer
 {
@@ -14,6 +15,61 @@ public static class SceneAutoFixer
     public static Bounds BoundsOf(Transform root){var parts=root.GetComponentsInChildren<SpriteRenderer>(true).Where(s=>s.sprite&&s.enabled&&s.name!="Blask").ToArray();if(parts.Length==0)throw new InvalidOperationException("No authored sprite bounds: "+root.name);var bounds=parts[0].bounds;foreach(var sr in parts.Skip(1))bounds.Encapsulate(sr.bounds);return bounds;}
     static void Height(Transform root,float wanted){var bounds=BoundsOf(root);if(bounds.size.y<.001f)throw new InvalidOperationException("Empty bounds.");Undo.RecordObject(root,"Reference height in world units");root.localScale*=wanted/bounds.size.y;}
     static void RequireProtectedSceneAcceptance() => throw new InvalidOperationException("T01: masowy SceneAutoFixer zablokowany do odbioru ochrony T02. Nie modyfikowano sceny ani importerow.");
+    [MenuItem("Ogrodek AI/Auto-Naprawa Sceny (dry-run)")]
+    public static void DryRunMenu() => Debug.Log(DryRun().ToString());
+    public static JObject DryRun()
+    {
+        var garden = Garden();
+        var world = garden.GetComponent<CozyWorldLayout>()?.world ?? garden.halina.parent;
+        var changes = new JArray();
+        void Skip(Transform target, string field, object wanted)
+        {
+            changes.Add(JObject.FromObject(new { target = ProtectedGarden.PathOf(target), id = ProtectedGarden.Id(target), field, proposed = wanted, status = "skipped", reason = ProtectedGarden.BlocksTransform(target, garden) ? "protected object/descendant/ancestor" : "legacy Apply blocked pending owner T02 acceptance" }));
+        }
+        Skip(world, "localScale", "normalize projection to house height 3.8");
+        Skip(garden.transform, "CozyWorldLayout", "world, normalized, sourceToWorldScale, bedVisualScale, pathsNormalized");
+        Skip(garden.gardenCamera.transform, "position", "multiply x/y by projection factor");
+        Skip(garden.gardenCamera.transform, "Camera.orthographicSize", "multiply by projection factor");
+        Skip(garden.gardenCamera.transform, "GardenCameraGesture.worldScale", "projection factor");
+        Skip(garden.gardenCamera.transform, "Camera.transparencySortMode", "CustomAxis");
+        Skip(garden.gardenCamera.transform, "Camera.transparencySortAxis", "0,1,0");
+        foreach (Transform root in world)
+        {
+            float height = root.name.StartsWith("Domek") ? 3.8f : root.name.StartsWith("tree") ? 2.4f : root.name == "table" || root == garden.well ? 1.1f : root.name == "chair" ? .85f : root.name.StartsWith("Latarnia") ? .75f : 0;
+            if (height > 0) Skip(root, "localScale", "renderer height " + height);
+            if (root.name.StartsWith("Latarnia")) Skip(root, "position", "house bounds min + porch clearance");
+            if (root.name.StartsWith("Płot")) foreach (Transform section in root) Skip(section, "localScale", "renderer height 0.75");
+            if (root.GetComponentsInChildren<SpriteRenderer>(true).Any(s => s.sprite && s.enabled) && !root.GetComponent<CozyProceduralAnimator>() && root.name != "Malowana trawa" && root.name != "Kontakt z ziemią · ciepłe cienie")
+            {
+                var targets = root.name.StartsWith("Płot") ? root.Cast<Transform>() : new[] { root };
+                foreach (var target in targets) foreach (var field in new[] { "SortingGroup", "CozyWorldDepth.footOffset", "sortingOrder" }) Skip(target, field, "install measured foot sorting");
+            }
+        }
+        foreach (var bed in garden.beds) Skip(bed.root, "localScale", "soil renderer height 0.75");
+        foreach (var sr in world.GetComponentsInChildren<SpriteRenderer>(true)) Skip(sr.transform, "SpriteRenderer.spriteSortPoint", "Pivot");
+        foreach (var actor in world.GetComponentsInChildren<Animator>(true).Where(a => a.transform == garden.halina || a.GetComponent<GardenResidentActivity>() || a.name == "Pan Zdzisław"))
+        {
+            Skip(actor.transform, "localScale", "renderer height 1.45");
+            if (actor.GetComponent<GardenResidentActivity>()) Skip(actor.transform, "position", "table bounds min + standing clearance");
+        }
+        if (garden.visitor)
+        {
+            Skip(garden.visitor.Find("Visuals") ?? garden.visitor, "localScale", "rabbit renderer height 0.45");
+            Skip(garden.visitor, "BoxCollider2D.size", "measured rabbit bounds");
+            Skip(garden.visitor, "BoxCollider2D.offset", "measured rabbit center");
+        }
+        var butterfly = garden.GetComponentInChildren<GardenButterfly>(true);
+        if (butterfly) Skip(butterfly.transform, "localScale", "renderer height 0.22");
+        foreach (var line in world.GetComponentsInChildren<LineRenderer>(true).Where(l => l.useWorldSpace))
+        {
+            for (int i = 0; i < line.positionCount; i++) Skip(line.transform, "LineRenderer.positions[" + i + "]", "multiply x/y by sourceToWorldScale");
+            Skip(line.transform, "LineRenderer.widthMultiplier", "multiply by sourceToWorldScale");
+        }
+        foreach (var field in new[] { "bedHalfSize", "groundCenterOffset", "footClearance" }) Skip(garden.transform, "GardenNavigation." + field, "measured garden scale");
+        Skip(world, "CozyRigAndAnimationBuilder.Apply", "disabled opaque legacy rig installer; no invocation");
+        var imports = CozyAssetPostprocessor.NormalizeSceneSpritesDryRun(garden);
+        return new JObject { ["mode"] = "dry-run", ["legacyApplyEnabled"] = false, ["changes"] = changes, ["imports"] = imports, ["sceneWrites"] = 0 };
+    }
     public static string Apply()
     {
         RequireProtectedSceneAcceptance();

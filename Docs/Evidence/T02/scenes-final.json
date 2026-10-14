@@ -1,0 +1,28 @@
+﻿{
+  "success": true,
+  "command": "command list_open_scenes",
+  "data": {
+    "command": "list_open_scenes",
+    "parameters": {},
+    "result": {
+      "count": 1,
+      "scenes": [
+        {
+          "name": "MojOgrodekSprite",
+          "path": "Assets/Scenes/MojOgrodekSprite.unity",
+          "isLoaded": true,
+          "isDirty": false,
+          "isActive": true,
+          "rootCount": 4
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
