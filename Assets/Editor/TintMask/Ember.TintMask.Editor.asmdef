@@ -1,0 +1,5 @@
+{
+  "name": "Ember.TintMask.Editor",
+  "references": ["Ember.TintMask", "Ember.TintMask.Rendering"],
+  "includePlatforms": ["Editor"]
+}
