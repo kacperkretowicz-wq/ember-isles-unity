@@ -13,8 +13,10 @@ public static class SceneAutoFixer
     public static NativeGarden Garden(){if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Use Edit Mode.");var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.path!="Assets/Scenes/MojOgrodekSprite.unity")throw new InvalidOperationException("Open the actual garden scene.");return UnityEngine.Object.FindObjectsByType<NativeGarden>(FindObjectsInactive.Include).Single(g=>g.gameObject.scene==scene);}
     public static Bounds BoundsOf(Transform root){var parts=root.GetComponentsInChildren<SpriteRenderer>(true).Where(s=>s.sprite&&s.enabled&&s.name!="Blask").ToArray();if(parts.Length==0)throw new InvalidOperationException("No authored sprite bounds: "+root.name);var bounds=parts[0].bounds;foreach(var sr in parts.Skip(1))bounds.Encapsulate(sr.bounds);return bounds;}
     static void Height(Transform root,float wanted){var bounds=BoundsOf(root);if(bounds.size.y<.001f)throw new InvalidOperationException("Empty bounds.");Undo.RecordObject(root,"Reference height in world units");root.localScale*=wanted/bounds.size.y;}
+    static void RequireProtectedSceneAcceptance() => throw new InvalidOperationException("T01: masowy SceneAutoFixer zablokowany do odbioru ochrony T02. Nie modyfikowano sceny ani importerow.");
     public static string Apply()
     {
+        RequireProtectedSceneAcceptance();
         var garden=Garden();var world=garden.GetComponent<CozyWorldLayout>()?.world??garden.halina.parent;
         var marker=garden.GetComponent<CozyWorldLayout>();if(!marker)marker=Undo.AddComponent<CozyWorldLayout>(garden.gameObject);Undo.RecordObject(marker,"Measured world scale");marker.world=world;
         var before=world.Cast<Transform>().Where(t=>t.GetComponentsInChildren<SpriteRenderer>(true).Any(s=>s.sprite&&s.enabled)).Select(t=>new{name=t.name,height=BoundsOf(t).size.y}).ToArray();

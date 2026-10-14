@@ -49,6 +49,7 @@ jobs:
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           testMode: ${{ matrix.testMode }}
+          customParameters: -job-worker-count 2 -nographics
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: ${{ matrix.testMode }} test results
           artifactsPath: test-results-${{ matrix.testMode }}
