@@ -1,0 +1,13 @@
+{
+  "name": "Ember.TintMask.EditModeTests",
+  "rootNamespace": "Ember.TintMask.Tests",
+  "references": ["Ember.TintMask"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
