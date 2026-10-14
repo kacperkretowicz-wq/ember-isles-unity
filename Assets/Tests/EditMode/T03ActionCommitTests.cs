@@ -15,7 +15,8 @@ public class T03ActionCommitTests
     const double Now = 1720000000000d;
     const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public;
     const BindingFlags Static = BindingFlags.Static | BindingFlags.Public;
-    Scene previous, preview;
+    Scene previous, isolated;
+    bool addedScene;
     string sceneHash;
 
     [SetUp]
@@ -24,16 +25,37 @@ public class T03ActionCommitTests
         TypeOf("GardenMotion").GetField("Reduced", Static).SetValue(null, false);
         sceneHash = Hash(ProjectFile(ScenePath));
         previous = SceneManager.GetActiveScene();
-        preview = EditorSceneManager.NewPreviewScene();
-        SceneManager.SetActiveScene(preview);
+        // Preview scenes cannot be made active. Batch mode also refuses an additive
+        // scene next to an unsaved untitled scene, so that case replaces it.
+        // An opened garden file stays loaded; the test objects go to an additive scene.
+        bool untitled = !previous.IsValid() || !previous.isLoaded || string.IsNullOrEmpty(previous.path);
+        if (untitled)
+        {
+            isolated = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            addedScene = false;
+        }
+        else
+        {
+            isolated = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            addedScene = true;
+            SceneManager.SetActiveScene(isolated);
+        }
     }
 
     [TearDown]
     public void TearDown()
     {
         TypeOf("GardenMotion").GetField("Reduced", Static).SetValue(null, false);
-        if (previous.IsValid() && previous.isLoaded) SceneManager.SetActiveScene(previous);
-        if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview);
+        if (addedScene)
+        {
+            if (previous.IsValid() && previous.isLoaded) SceneManager.SetActiveScene(previous);
+            if (isolated.IsValid() && isolated.isLoaded) EditorSceneManager.CloseScene(isolated, true);
+        }
+        else if (isolated.IsValid())
+        {
+            foreach (var root in isolated.GetRootGameObjects())
+                UnityEngine.Object.DestroyImmediate(root);
+        }
         Assert.That(Hash(ProjectFile(ScenePath)), Is.EqualTo(sceneHash));
     }
 
