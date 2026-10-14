@@ -1,0 +1,19 @@
+{
+  "codeHead": "cf4abe9e9d9d6b728e69c274014a28e769644c72",
+  "unity": "6000.6.5f1",
+  "mode": "batchmode -nographics",
+  "editMode": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "testedWorktree": "Library/T07/Validation",
+  "ownerAcceptance": "REQUIRED - AB.mp4",
+  "creditsUsed": 0,
+  "packagesInstalled": 0
+}

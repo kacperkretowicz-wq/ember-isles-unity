@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 23:38:54Z" end-time="2026-10-14 23:39:13Z" duration="18,8073848">
+  <test-suite type="TestSuite" id="1008" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 23:38:54Z" end-time="2026-10-14 23:39:13Z" duration="18.807385" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="Ogrodek.Play.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity/Library/T07/Validation/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 23:38:54Z" end-time="2026-10-14 23:39:13Z" duration="18.766539" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20304" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="T01SceneIntegrityTests" fullname="T01SceneIntegrityTests" classname="T01SceneIntegrityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-14 23:38:54Z" end-time="2026-10-14 23:38:55Z" duration="1.317536" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" fullname="T01SceneIntegrityTests.AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" methodname="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" classname="T01SceneIntegrityTests" runstate="Runnable" seed="664030056" result="Passed" start-time="2026-10-14 23:38:54Z" end-time="2026-10-14 23:38:55Z" duration="1.292954" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="T07BasiaActivityTests" fullname="T07BasiaActivityTests" classname="T07BasiaActivityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-14 23:38:55Z" end-time="2026-10-14 23:39:13Z" duration="17.446017" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" fullname="T07BasiaActivityTests.BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" methodname="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" classname="T07BasiaActivityTests" runstate="Runnable" seed="2031322678" result="Passed" start-time="2026-10-14 23:38:55Z" end-time="2026-10-14 23:39:13Z" duration="17.443478" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

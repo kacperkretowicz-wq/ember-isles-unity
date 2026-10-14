@@ -1,8 +1,8 @@
 Passed=True
 Failure=
-maxContact=0,01127815
-maxPalmStep=0,02148242
-frames=1085
+maxContact=0,01129079
+maxPalmStep=0,02148645
+frames=1004
 authored garden and Basia display exist
 isolated save selected before Play Mode
 real source stems displayed by existing bouquet service
@@ -37,6 +37,6 @@ real display cancellation accepted
 returned Idle and hand settled
 empty table refuses another activity
 no runtime errors
-work fingertip contact <= .025 world units, max=0,01127815
-visible palm frame step < .09 units, max=0,02148242
+work fingertip contact <= .025 world units, max=0,01129079
+visible palm frame step < .09 units, max=0,02148645
 normal player save unchanged

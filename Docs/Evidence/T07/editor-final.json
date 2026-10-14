@@ -1,0 +1,32 @@
+﻿{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/T07Finish.cs",
+      "entry": "T07Finish.Main"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 162,
+      "executeMs": 2264,
+      "assemblyName": "PipelineRunScript_T07Finish_22dc303ec1334d81b37e10340b7fd04f",
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+        "dirty": false,
+        "playing": false,
+        "compilationFailed": false,
+        "normalProfile": "C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

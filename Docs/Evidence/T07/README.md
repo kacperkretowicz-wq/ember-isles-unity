@@ -1,4 +1,4 @@
-﻿# T07 — Basia, czynność i powrót dłoni
+# T07 — Basia, czynność i powrót dłoni
 
 Status: WYMAGA AKCEPTACJI WLASCICIELA (film A/B). Bez merge do main.
 
@@ -15,3 +15,11 @@ Status: WYMAGA AKCEPTACJI WLASCICIELA (film A/B). Bez merge do main.
 Walidacja: A/validation.txt, B/validation.txt i telemetry.csv. Lokalne wyniki UTF będą zapisane obok przed pushem.
 
 Środowisko: Unity 6000.6.5f1 Built-in, Windows. 0 kredytów, bez nowych pakietów. PID 17636 wymagał odzyskania po timeoutach wątku głównego podczas rekompilacji; zapisane pliki i log zabezpieczono w Library/T07/Backup, nowy PID 37020. Nie uruchamiano PlayMode CI ani akcji dla #13.
+
+Finalna sekwencja B: kod cf4abe9, 1004 obserwowane klatki / 502 zapisane PNG; maxContact=0,01129079, maxPalmStep=0,02148645. Film B obejmuje wy??cznie te 502 nowe klatki. A: kod main 8ae2f4a, 1700 obserwowanych klatek.
+
+Uwaga o izolacji: pierwszy kr?tki start Play Mode po odrzuconym argumencie JSON CLI nie mia? jawnie ustawionego fixture T07; zosta? zatrzymany i nie jest dowodem. Potwierdzenie niezmienno?ci hasha normalnego profilu dotyczy kompletnych nagranych sekwencji A/B i lokalnego testu, nie ca?ej sesji startowej.
+
+Kopia clean: nieudany checkout lokalnego commitu zatrzymano po braku obiekt?w LFS (bez push). Wszystkie 95 r??nic by?y zgodne z plikami T07; po pe?nej kopii 19 istniej?cych plik?w, patcha i indeksu odtworzono poprzedni HEAD ebd5322. Oryginalny STAN zachowany. Nowe pliki T07 przeniesiono do Library/T07Backup/failed-checkout-untracked. W?a?ciwe testy wykonuje osobny worktree Library/T07/Validation.
+
+Finalne lokalne UTF na cf4abe9: EditMode 18/18 PASS; PlayMode 2/2 PASS; failed=0, skipped=0. Oba zestawy w Unity 6000.6.5f1 batchmode -nographics, worktree Library/T07/Validation. XML: editmode.xml i playmode.xml. Pierwszy start kopii cache pakiet?w by? niepe?ny i zako?czy? si? b??dami brakuj?cych plik?w pakiet?w; poprawiony cache z tego samego istniej?cego projektu, bez instalacji, doprowadzi? do powy?szych ?wie?ych PASS. Wynik?w wcze?niejszych start?w nie zaliczano.
