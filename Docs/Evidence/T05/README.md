@@ -35,3 +35,5 @@ Każda para: pełny PNG 1000×1000, do oglądania w 100%, identyczna kamera orth
 Lokalnie **EditMode 32/32 PASS**, **PlayMode 2/2 PASS**, compilationFailed=false. W zakresie: prefab/tekstury/materialy, brak zależności HappyDrop w produkcyjnym Assets, blokada odtworzenia przez factory/cutter, dotychczasowe testy 6/36/stół i układu T52, podlewanie/zbiór bez awatara na izolowanym profilu, normalny profil niezmieniony. Wyniki JSON obok. CI końcowego HEAD do potwierdzenia; odbiór wizualny właściciela i telefon pozostają oddzielne.
 
 Kopia zmienionych prefabów/materialów/wycofanej kropli z meta: `Library/T05/Backup`; dodatkowo poprzedni commit T04 w Git. Cofnięcie na osobnej gałęzi: odwrócić commit T05, przywracając te same meta i referencje; nie cofać T04/T52 ani zapisu gracza. Pomocnicze AgentScripts/T05* nie są commitowane.
+
+PR: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/15 — WYMAGA AKCEPTACJI WLASCICIELA, stacked na #14. CI właściwego HEAD sprawdzić w tym PR; nie scalono.

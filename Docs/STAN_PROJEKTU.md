@@ -264,4 +264,4 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 ### 14.10.2026 — Codex 1, T05 lokalnie PASS
 - EditMode 32/32, PlayMode 2/2 PASS; kompilacja bez błędów. 6 par klatek źródeł emisji 1000x1000 (powiększony laboratoryjny PreviewScene/BakeMesh, nie gameplay/telefon), raport 276 oryginalnych faz roślin: 0 wykrytych twarzy. HappyDrop wycofany po zabezpieczeniu; po audycie 0 referencji produkcyjnych.
-- WYMAGA AKCEPTACJI WLASCICIELA. Scena i chronione oryginały bez zmian; Rain materiał jawnie wskazuje oryginalną kroplę. Dowody Docs/Evidence/T05/README.md. 0 generacji/kredytów; bez merge. PR/CI do potwierdzenia.
+- WYMAGA AKCEPTACJI WLASCICIELA. Scena i chronione oryginały bez zmian; Rain materiał jawnie wskazuje oryginalną kroplę. Dowody Docs/Evidence/T05/README.md. 0 generacji/kredytów; bez merge. PR #15: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/15 . Stacked na #14, scalać dopiero po #14/#8/#12 i odbiorze właściciela. CI tego PR do potwierdzenia.
