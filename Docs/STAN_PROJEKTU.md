@@ -1,7 +1,7 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026, 14:30 (Europe/Warsaw), Grok Bot.
+> Ostatnia aktualizacja: 14.10.2026, 14:50 (Europe/Warsaw), Grok Bot.
 
 ## Bieżąca faza
 **M0 — start.** T00 (repo + CI) zrobione. Następne: T01 → T02 → T06 → T49 → T03–T05 (plan: `Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`).
@@ -10,7 +10,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
-| T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; licencja CI w toku) |
+| T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | do zrobienia |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | do zrobienia |
 | T03 | akcje bez zależności od postaci | do zrobienia |
@@ -91,7 +91,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 ## Otwarte pytania
 - Który folder jest roboczy dla Codexa 1: przełączyć edytor na czystą kopię repo czy podpiąć żywy folder pod nowe repo?
-- Licencja Unity dla CI (sekret `UNITY_LICENSE`) — patrz Dziennik.
+- Build Android w CI — odłożony (wymaga pliku .ulf / UNITY_LICENSE dla unity-builder).
 - Potwierdzenie: brak reklam interstitial.
 - GitHub Pro (ochrona gałęzi) — na razie nie.
 - Codemagic / Mac do iOS — później (T41).
@@ -103,6 +103,9 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - CI dodane (`14356fa`) po nadaniu zakresu `workflow`; poprawka miejsca na dysku (`2bc0b89`).
 - Ochrona gałęzi niemożliwa (prywatne repo bez Pro).
 - Sekrety `UNITY_EMAIL`, `UNITY_PASSWORD` ustawione przez właściciela; `UNITY_LICENSE` brak (brak pliku .ulf).
+
+- **Decyzja właściciela:** build Android w CI odłożony — job tylko ręcznie (workflow_dispatch). Testy EditMode/PlayMode w CI działają i aktywują licencję Personal samym `UNITY_EMAIL`+`UNITY_PASSWORD` (bez .ulf). Na razie projekt ma 0 testów. Nie zajmujemy się teraz `UNITY_LICENSE`.
+- CI: `permissions: checks: write` (raport testów), `free-disk-space` przed obrazem Unity.
 
 ## Jak przejąć pracę (dla nowego agenta)
 1. Przeczytaj ten plik, potem `Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DLA_AGENTOW.md` i kartę, którą bierzesz z `03_PLAN_WYKONAWCZY.md`.
