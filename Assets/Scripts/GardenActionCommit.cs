@@ -66,9 +66,11 @@ public readonly struct GardenActionResult
     public readonly string color;
     public readonly double atMs;
     public readonly bool reducedMotion;
+    // Plot index for presentation. Rejected before a plot is known uses -1.
+    public readonly int bed;
 
     public GardenActionResult(bool committed, bool duplicate, bool rejected, string operationId, long sourceCycleId,
-        string reason, string message, int itemDelta, string quality, string species, string color, double atMs, bool reducedMotion)
+        string reason, string message, int itemDelta, string quality, string species, string color, double atMs, bool reducedMotion, int bed)
     {
         this.committed = committed;
         this.duplicate = duplicate;
@@ -83,10 +85,11 @@ public readonly struct GardenActionResult
         this.color = color;
         this.atMs = atMs;
         this.reducedMotion = reducedMotion;
+        this.bed = bed;
     }
 
     public static GardenActionResult Rejected(string message) =>
-        new GardenActionResult(false, false, true, null, 0, null, message, 0, null, null, null, 0, false);
+        new GardenActionResult(false, false, true, null, 0, null, message, 0, null, null, null, 0, false, -1);
 }
 
 public static class GardenActionCommit
@@ -149,7 +152,7 @@ public static class GardenActionCommit
         if (!plant.planted) return GardenActionResult.Rejected("Ta rabatka jest pusta.");
         // Source dose is GardenCultivationRules.WaterDose (30). This call does not scale it.
         var watered = GardenCultivationRules.WaterPlot(true, false, plant.moisture, rule.moistureMax, false, false);
-        if (!watered.ok) return GardenActionResult.Rejected(watered.reason == "already_wet" ? "Mokra ziemia · odsącz" : "Nie można podlać tej rabatki.");
+        if (!watered.ok) return GardenActionResult.Rejected(watered.reason == "flooded" ? GardenCultivationRules.FloodStatus : "Nie można podlać tej rabatki.");
         plant.moisture = (float)watered.after;
         plant.watered++;
         var record = Remember(save, operationId, cycleId, "water", callback, 0, null, plant.species, callback.nowMs);
@@ -260,9 +263,9 @@ public static class GardenActionCommit
 
     static GardenActionResult Duplicate(GardenAcceptedAction record, bool reducedMotion) =>
         new GardenActionResult(false, true, false, record.operationId, record.sourceCycleId, record.reason,
-            "Ta czynność jest już zapisana.", record.itemDelta, record.quality, record.species, record.color, record.atMs, reducedMotion);
+            "Ta czynność jest już zapisana.", record.itemDelta, record.quality, record.species, record.color, record.atMs, reducedMotion, record.bed);
 
     static GardenActionResult Committed(GardenAcceptedAction record, bool reducedMotion) =>
         new GardenActionResult(true, false, false, record.operationId, record.sourceCycleId, record.reason,
-            null, record.itemDelta, record.quality, record.species, record.color, record.atMs, reducedMotion);
+            null, record.itemDelta, record.quality, record.species, record.color, record.atMs, reducedMotion, record.bed);
 }
