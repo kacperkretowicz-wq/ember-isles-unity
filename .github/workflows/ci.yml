@@ -49,7 +49,6 @@ jobs:
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           testMode: ${{ matrix.testMode }}
-          coverageEnabled: false
           customParameters: -job-worker-count 2 -nographics
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: ${{ matrix.testMode }} test results
