@@ -1,23 +1,22 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026, Grok Build (T49, sama logika).
+> Ostatnia aktualizacja: 14.10.2026 17:20 (Europe/Warsaw), Grok Bot (koordynator) — T02 scalone (#5), T49-logika odświeżona względem main, start T03.
 
 ## Bieżąca faza
-**M0 — start.** T00 (repo + CI) zrobione. Następne: T01 → T02 → T06 → T49 → T03–T05 (plan: `Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`).
+**M0 - zabezpieczony start.** T01 (#1), T06 (#2) i T02 (#5) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. Otwarte: PR #4 T49-logika (konflikt STAN rozwiązany, oczekuje CI). W toku: T03 (Grok Build). Następne po T03: T49-Editor (Codex 1) oraz T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
-
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
-| T01 | zabezpieczenie pracy i aktualne reguły | implementacja gotowa; lokalne testy i CI weryfikowane w PR |
-| T02 | ochrona 6 rabat, 36 kwiatów i stołu | do zrobienia |
-| T03 | akcje bez zależności od postaci | do zrobienia |
+| T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
+| T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela |
+| T03 | akcje bez zależności od postaci | w toku – Grok Build, gałąź grok/t03-akcje-bez-awatara |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
-| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | do zrobienia |
-| T49 | konwersja masek i shader przebarwiania | logika w PR (C# + testy EditMode); menu, shader i import zostają dla Codex 1 |
+| T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | **narzędzie scalone** – PR #2 (squash) 14.10; import uruchomiony lokalnie: 1063 PNG w Inbox (nieśledzone), maski → T49; commit paczki Inbox do decyzji |
+| T49 | konwersja masek i shader przebarwiania | logika w PR #4 (po merge main, CI w toku); część Editor dla Codex 1 po scaleniu logiki |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
 | T09 | autonomiczne życie NPC i obsada stacji | do zrobienia |
@@ -65,7 +64,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 
 
 ## Ustalenia z właścicielem (kuballo / kacperkretowicz-wq)
-1. **Dziewczynka usunięta** całkowicie (ani postać gracza, ani mieszkanka). Gracz działa dotykiem, bez awatara.
+1. **Wymaganie: całkowity brak dziewczynki** (ani postać gracza, ani mieszkanka). Gracz działa dotykiem, bez awatara. T01 wykazał pozostałość w starej scenie; usunięcie runtime pozostaje T04.
 2. **Wszystkie ~700 assetów 2D zatwierdzone** do importu (`Docs/Plan/brakujace-assety.md`), masowo narzędziem z menu „Ogrodek AI” (T06).
 3. **Grok Bot koordynuje** kolejkę i **scala PR-y do main tylko po zielonym CI**.
 4. **Decyzje tak/nie właściciela**: dni robocze 9:10 i 17:10, 5–8 pytań, miniatury przy rzeczach wizualnych.
@@ -83,8 +82,8 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 16. Gatunki spoza 22 z wersji 1.0 zostają w danych, ukryte flagą, odblokowywane w aktualizacjach.
 
 ## Kluczowe ścieżki (PC BOK-016)
-- **Repo (czysta kopia, źródło prawdy dla Git):** `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean` → https://github.com/kacperkretowicz-wq/ember-isles-unity (prywatne, `main`).
-- **Żywy projekt otwarty w edytorze:** `C:\Users\kretowicz_k\Documents\Codex\2026-10-12\new-chat\work\ember-unity` (stary git: gałąź `unity/port-2026-10-13`, remote `origin`=ember-isles, `unity`=nowe repo). **Uwaga: dwa foldery są rozłączne** — zmiany z żywego folderu trzeba przenieść do repo (decyzja otwarta).
+- **Kopia repo z T00 (historyczna kopia startowa):** `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean` → https://github.com/kacperkretowicz-wq/ember-isles-unity (prywatne, `main`).
+- **Żywy projekt otwarty w edytorze:** `C:\Users\kretowicz_k\Documents\Codex\2026-10-12\new-chat\work\ember-unity` (od T01: `origin`=ember-isles-unity; dawny origin zachowany jako `web-archive`; praca na gałęziach codex/t01-stan-lokalny i codex/t06-import-assetow). To jest aktywny folder roboczy, bez przenoszenia Editora na kopię T00.
 - **Kopia zapasowa:** `C:\Users\kretowicz_k\Documents\ember-unity-backup-14-10.zip` (bez Library/Temp/Logs/obj/Builds/source-snapshot).
 - **Plan:** `Docs/Plan/` w repo (oryginał: `Desktop\Mój ogródek`). Stara gra webowa: repo `ember-isles` (ostatni commit `ef5bec0`).
 - CI: `.github/workflows/ci.yml` (GameCI, Unity 6000.6.5f1).
@@ -95,6 +94,17 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Potwierdzenie: brak reklam interstitial.
 - GitHub Pro (ochrona gałęzi) — na razie nie.
 - Codemagic / Mac do iOS — później (T41).
+
+### 14.10.2026 — Codex 1, T02
+**Aktualny status T02: PR #5 do main, implementacja i lokalne EditMode 7/7 PASS; podpis baseline'u i CI oczekują.** Tabela koordynatora opisuje rozpoczęcie T02; szczegółowy aktualny wynik zapisano w tym wpisie.
+- Fetch origin i gałąź codex/t02-ochrona-ogrodu od origin/main f27de85 (T01 scalony). Koordynator scalił T06 PR #2 do main 1f1495a w trakcie pracy T02; lokalna baza kodu T02 nadal f27de85, bez merge/rebase. Nieśledzone Inbox/Inbox.meta oraz Docs/AssetImport/t06-*.json nie są usuwane ani commitowane. Dodatkowe pliki usług Unity poza T02 pozostają lokalnie.
+- Zakres własności: Assets/Editor/SceneAutoFixer.cs, CozyAssetPostprocessor.cs, Assets/AgentScripts/ProtectedGarden, Assets/Tests/EditMode/T02ProtectedGardenTests.cs, AgentScripts/T02*, Docs/Evidence/T02 i ten wpis. Operator otwartego Unity: tylko Codex 1, Unity CLI/Pipeline, PID 17636, 6000.6.5f1. Model sesji bez zmiany konfiguracji; 0 kredytów i pakietów.
+- Manifest z zapisanej sceny Edit Mode: 43 korzenie (6 rabat, 36 kwiatów, stół), potomne renderery i wszystkie parenty; GlobalObjectId/GUID/path, sprite, local/world transforms, PPU/pivot i hashe meta 215 współdzielonych tekstur/faz. Guard obejmuje parenty i nieaktywne fazy katalogu. Brak/uszkodzenie manifestu blokuje normalizację importów.
+- Menu Ogrodek AI/Ochrona ogrodu/dry-run i Apply weryfikuje baseline, raportuje pominięcia i nie zapisuje sceny. Stary masowy SceneAutoFixer.Apply pozostaje zablokowany do podpisu właściciela/odbioru T02. Nie wykonano opaque rig installera ani rollbacku sceny.
+- Nowe dowody: Docs/Evidence/T02/README.md, manifest, dry-run/apply i lokalne EditMode. Proponowany baseline: authored-before.png, obecna zapisana scena SHA256 a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50. Authored-before/after po dwukrotnym Apply identyczne bajtowo (SHA256 4ecc0f32850c80278582d8f50905996285af5993da4b6674aa4bc6b0546e6530). Kompilacja completed/failed=false, Edit Mode/dirty=false. Historyczny T01 kadr obejrzano; fazy Play Mode nie zastępują authored baseline'u.
+- Odbiór właściciela baseline'u OCZEKUJE; review i CI na końcowym PR także. Obecność wycofanej postaci w zapisanej scenie pozostaje T03/T04, twarze kropli T05. Nie deklarujemy odbioru telefonu, produkcyjnych licencji ani pełnego ukończenia M0.
+- Finalne lokalne EditMode 7/7 PASS (T01 1 + T02 6), 38.91 s: 0 chronionych zmian po dry-run/Apply/ponownym Apply, ochrona parentów/potomków/215 importerów, reimport stołu, uszkodzony manifest, raport i odrzucenie driftu bez rollbacku. Raport: 394 pozycje sceny + 2149 importów/kompensacji. Wyniki w editmode-tests-final.json; compilation.json i scenes-final.json potwierdzają kompilację i dirty=false.
+- PR #5: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/5 do main. Commit implementacji 7528d3f, gałąź wypchnięta; baseline wskazany w PR do podpisu. CI nie wystartowało przy konflikcie dokumentacji z T06; ten commit uzgadnia dokument bez merge, wynik końcowego HEAD do sprawdzenia. Nie scalono PR ani nie wypchnięto main.
 
 ## Dziennik
 ### 14.10.2026
@@ -107,10 +117,6 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Decyzja właściciela:** build Android w CI odłożony — job tylko ręcznie (workflow_dispatch). Testy EditMode/PlayMode w CI działają i aktywują licencję Personal samym `UNITY_EMAIL`+`UNITY_PASSWORD` (bez .ulf). Na razie projekt ma 0 testów. Nie zajmujemy się teraz `UNITY_LICENSE`.
 - CI: `permissions: checks: write` (raport testów), `free-disk-space` przed obrazem Unity.
 - CI zielone na `7d131de` (run 38566151558, po ponowieniu): pierwsza próba padła na kodzie 137 (brak pamięci na runnerze) — przy powtórce ponowić joby (`gh run rerun --failed`).
-
-### 14.10.2026 — Grok Build, T49 logika
-- Port czystej logiki tint-mask z JS do `Assets/Scripts/Ember/TintMask` (asmdef `Ember.TintMask`, bez UnityEngine) i testów EditMode z oracle JS: metadane `.tint`/`.rgba`, bufor PNG bez korekcji sRGB, alfa sprite’u osobno, kanały dach/ściany/ganek oraz kwiaty i budynki. Bez sceny, prefabów, shadera i importu.
-- Dla Codex 1 zostaje: menu „Ogrodek AI/Konwertuj maski i sprawdź tint”, shader tint-mask Built-in, import do `Assets/ImportedEmber/Inbox/Masks`, suchy bieg i odbiór wizualny.
 
 ## Jak przejąć pracę (dla nowego agenta)
 1. Przeczytaj ten plik, potem `Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DLA_AGENTOW.md` i kartę, którą bierzesz z `03_PLAN_WYKONAWCZY.md`.
@@ -132,3 +138,29 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - CI próba 38568880343: Linux Unity przerwany sygnałem Killed/exit 137 przed testami i bez XML. Zmiana ogranicza job workers do 2, wyłącza niezamówione code coverage i grafikę w testach. coverageEnabled=false jest wspieraną opcją GameCI v4 (action.yml); testy nadal obowiązkowe, Android nadal odłożony. Następny run weryfikuje hipotezę, nie deklarujemy PASS przed wynikiem.
 
 - Próba CI 38570130929 wykazała błąd GameCI CLI v0.1.72: Unknown argument noCoverageEnabled mimo udokumentowanego inputu akcji. Wycofano ten input; zachowano -nographics i -job-worker-count 2. Testy nie zostały pominięte.
+
+### 14.10.2026 — Codex 1, T06
+- Menu Ogrodek AI > Import assetów (+ alias Import Ember 2D do Inbox). Editor-only importer: pinned source catalog, dry-run, weryfikacja hash oryginału/PNG, import po jednym pliku, zatrzymanie/wznowienie, idempotentne aliasy z zachowaniem GUID/meta. Sprite Single/Bilinear/Uncompressed, brak mipmap i NPOT rescale, jawne metadane pivotu. Nie zapisuje scen ani nie instaluje postaci.
+- Tools/prepare_ember_inbox.py odzyskuje konkretne bloby z read-only repo webowego. Wszystkie 16 pinów z raportu dostępne lokalnie, bez fetch/merge/generacji. Pierwsza kontrola REGISTRY: 12103 wpisów, statusy present=12102/missing=1, ścieżki 0 faktycznych braków w przypiętym drzewie; status historyczny nie jest dowodem bieżącego braku.
+- Aktualna lista po usunięciu nieprodukcyjnych prób/referencji Haliny: 1644 wiersze, 1141 kandydatów Sprite (1063 różne PNG po hashu) i 503 maski/tinty deferred-T49. To nie 1644 braki gry ani historyczne 700 potwierdzone bez pomiaru. Katalog obejmuje oryginały/eksporty oraz warianty commitów z gałęzi. Golden pozostaje archiwalne.
+- PNG zachowuje piksele zdekodowanego oryginału; nie deklarujemy odzyskania informacji utraconej w źródłowym WebP. Licencje do weryfikacji przed wydaniem. Wszystko w Inbox-only, bez podpięcia do gry; dziewczynka/garderoba i 3D/RTS nie są importowane.
+- EditMode T01+T06 5/5 PASS: auto-fix blokada, ponowny import GUID/piksele/meta/kompresja, uszkodzony hash, traversal oraz brak źródła. Sprawdzenie stop/wznowienie wykonane na rzeczywistym katalogu. Nowe raporty lokalnie Docs/AssetImport; kopie w Library/T06Sources, Sprite w Assets/ImportedEmber/Inbox. Pełne katalogi i paczka binarna zostaną zabezpieczone osobnym lokalnym snapshotem; mały PR narzędzia obejmuje kod, testy, instrukcję i podsumowanie, nie tysiące plików kandydatów.
+- T02 pełne zabezpieczenie transytywne nie jest wykonane; bezpieczny zakres obecnego zlecenia T06 ograniczono do nowego Inbox. Zero zmian zaakceptowanej sceny, katalogu i importerów grafik 6/36/stołu. Nie wydano kredytów.
+### T01/T06 — końcowa walidacja 14.10.2026
+- PR #1: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/1 do main. CI 38570874887 na a95db68: XML potwierdza EditMode 1/1 oraz PlayMode 1/1 PASS, zbiorczy ci zielony.
+- PR #2: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/2, baza gałęzi T01 (osobny mały diff; po merge T01 retarget do main). CI 38571804043 na b549fcb: XML potwierdza EditMode 5/5, PlayMode 1/1 PASS, ci zielony. Android pozostał odłożony. Dokumentacyjne domknięcie powoduje jeszcze run CI na nowym HEAD.
+- Import zakończony: 1141 pozycji Sprite → 1063 różne PNG, 78 aliasów zawartości. Pełny raport 1644 wiersze: wszystkie mają wynik, maski/tinty 503 deferred-T49, błędy źródeł/konwersji 0. Liczby nie oznaczają produkcyjnego odbioru tych assetów.
+- Ponowny pełny import: imported=0, duplicate=1141. Porównano 2126 PNG/meta: added=0, changed=0, removed=0. 1141 zdekodowanych oryginałów i kopii PNG: identyczne piksele/alpha/wymiary, hashe poprawne. Po imporcie ponownie EditMode 5/5 i PlayMode 1/1 PASS.
+- Brak zmian śledzonych plików sceny, katalogu danych i dotychczasowego ImportedEmber. SHA256 sceny a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50, Editor Edit Mode/dirty=false. Na końcowym odczycie po wyczyszczeniu historycznych logów: compiling=false, compilationFailed=false, consoleErrors=0. Poprzednie problemy usług Unity pozostają udokumentowane, nie są błędami C#.
+- Pełne kandydaty/raporty zachowane w lokalnej gałęzi backup/t06-inbox-local, commit 00189e6660c804e5c875bf0c9c8e01d0804bb798 (bez push). ZIP C:/Users/kretowicz_k/Documents/ember-unity-t01-backup-20261014/t06-inbox-and-sources.zip: 4958 plików, CRC wszystkich poprawne, SHA256 36bf5cba2cf8fc53281a735cc4ee3efd308498995fb2ac4dc6f1e4147c9a7d89. Zawiera Inbox, pełne raporty i cache oryginałów/PNG; można odtworzyć do osobnego folderu, bez nadpisywania żywego projektu. Pozostają w żywym folderze jako zabezpieczone pliki poza małym PR kodu.
+- Pakiet GDK sam usuwał śledzone pliki GeneratedAutoGen po Play Mode; przywrócono kopie z HEAD, niczego celowo nie usunięto. Obecny snapshot obejmuje tę samą konfigurację co baza.
+- Reguły awatara i twarzy są zaktualizowane; nie deklarujemy ukończenia T02/T04/T05, odbioru wizualnego ani licencji. Bez kredytów, merge, bezpośredniego push main i zmian webowego repo.
+
+### 14.10.2026 17:20 - Grok Bot (koordynator)
+- PR #5 (T02) CI zielone (EditMode 11/11, PlayMode 1/1): scalony squash do main `a91940e`. Brak zmian wizualnych sceny (rendery przed/po identyczne); podpis baseline authored-before.png zostaje na listę tak/nie 19:30.
+- PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
+- PC BOK-016 online: Unity PID 17636, Codex 1 zakończył T02 (~202k tokenów), Grok Build zakończył T49-logikę. Box Shell/Read niedostępne w tej rundzie — praca przez GitHub + PC.
+- Zlecenie: Grok Build → T03 (akcje bez zależności od postaci) w worktree ember-grok-t49 po domknięciu PR #4 lub równolegle w nowej gałęzi od main. Codex 1 czeka na zielone CI #4, potem T49-Editor; T04/T05 po T03.
+### 14.10.2026 16:25 - Grok Bot (koordynator)
+- Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
+- Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
