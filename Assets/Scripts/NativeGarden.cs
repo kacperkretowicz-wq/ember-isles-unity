@@ -76,7 +76,6 @@ public class NativeGarden : MonoBehaviour
     bool busy,visitorClaimed,visitorLeaving; float tick,guestTime; int displayedCoins;
     Vector3[] flowerScale; Vector3 visitorOrigin; string savePath;
     CozyProceduralAnimator cozyVisitor;
-    public CozyPlayerWork cozyPlayerWork;
     public event Action<GardenActionResult> ActionCommitted;
     public GardenActionResult LastAction{get;private set;}
     public string LastStatus{get;private set;}
@@ -250,7 +249,6 @@ public class NativeGarden : MonoBehaviour
     bool ExpectsWaterPresentation(GardenActionResult result)
     {
         if(!result.committed||result.reason!="water"||result.reducedMotion)return false;
-        if(cozyPlayerWork&&cozyPlayerWork.CanPresent)return true;
         return careEffects&&careEffects.CanPresent;
     }
     bool CanFlyHarvest(int index)=>isActiveAndEnabled&&hud&&gardenCamera&&beds[index].root&&beds[index].phases!=null&&beds[index].phases.Length>3;
@@ -269,7 +267,6 @@ public class NativeGarden : MonoBehaviour
     {
         if(harvestFlight!=null&&isActiveAndEnabled)StopCoroutine(harvestFlight);
         harvestFlight=null;
-        if(cozyPlayerWork)cozyPlayerWork.CancelPresentation();
         if(careEffects)careEffects.CancelPresentation();
         GardenActionCommit.CancelPending(state);
         busy=false;WorkingBed=-1;activeOperationId=null;

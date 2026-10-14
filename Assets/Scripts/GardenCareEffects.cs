@@ -21,7 +21,6 @@ public class GardenCareEffects : MonoBehaviour
     void OnCommitted(GardenActionResult notice)
     {
         if(!notice.committed||notice.reason!="water"||notice.reducedMotion||presenting||!CanPresent)return;
-        if(garden.cozyPlayerWork&&garden.cozyPlayerWork.CanPresent)return;
         presentationId=notice.operationId;presenting=true;StartCoroutine(Present(notice.bed));
     }
     IEnumerator Present(int index)
