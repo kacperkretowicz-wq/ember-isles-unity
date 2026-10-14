@@ -8,7 +8,7 @@ public sealed partial class GardenResidentActivity
     SpriteRenderer sourceArmArt, returnArmArt, returnForearmArt;
     Vector3 shoulderPosition, previousPalm, interruptedPalm;
     bool t07, previousWorking, returningArm;
-    float armReturnElapsed;
+    float armReturnElapsed, previousActivityProgress;
     public bool IsReturningArm => returningArm;
 
     // Two bone solve, selecting the elbow closest to the original illustration.
@@ -101,7 +101,7 @@ public sealed partial class GardenResidentActivity
         bool working=IsArranging;
         var info=animator.GetCurrentAnimatorStateInfo(0);
         bool interrupted=previousWorking && (!working || (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash!=ActivityState));
-        if(interrupted && !returningArm && info.normalizedTime<.94f)
+        if(interrupted && !returningArm && previousActivityProgress<.94f)
         {returningArm=true;armReturnElapsed=0;interruptedPalm=previousPalm;}
         Vector3 palm=SourcePalm();bool segmented=false;
         if(returningArm)
@@ -123,5 +123,6 @@ public sealed partial class GardenResidentActivity
         if(segmented)PosePalm(palm);else returnArm.localPosition=shoulderPosition;
         sourceArmArt.enabled=!segmented;returnArmArt.enabled=returnForearmArt.enabled=segmented;
         previousPalm=palm;previousWorking=working && !returningArm;
+        if(working)previousActivityProgress=info.normalizedTime;
     }
 }
