@@ -157,7 +157,9 @@ namespace Ember.SceneBuild
             var depthType=TypeCache.GetTypesDerivedFrom<MonoBehaviour>().FirstOrDefault(t=>t.Name=="CozyWorldDepth");
             if(depthType==null) throw new InvalidOperationException("Existing CozyWorldDepth component missing");
             var depth=root.AddComponent(depthType); depthType.GetMethod("Refresh").Invoke(depth,null);
-            var built=new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=anchor,Visual=visual.bounds,Important=o.Important };
+            // Visible bounds from the registry alpha box (SpriteRenderer.bounds includes transparent canvas margins).
+            var visible=AlphaBounds(registry,e,anchor);
+            var built=new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=anchor,Visual=visible,Important=o.Important };
             if(e.Shadow!=null)
             {
                 double alpha=options.ShadowAlphaOverride.TryGetValue(o.Id,out var a)?a:e.Shadow.Alpha;
@@ -171,7 +173,7 @@ namespace Ember.SceneBuild
                 }
                 else
                 {
-                    float w=visual.bounds.size.x;
+                    float w=visible.size.x;
                     size=new Vector2((float)(e.Shadow.Width*w),(float)(e.Shadow.Height*w));
                     center=new Vector2(anchor.x+(float)(e.Shadow.OffsetX*registry.TileWidth),anchor.y-(float)(e.Shadow.OffsetY*registry.TileWidth));
                 }
@@ -183,6 +185,14 @@ namespace Ember.SceneBuild
                 built.ShadowCenter=center; built.ShadowSize=size; built.ShadowAlpha=(float)alpha;
             }
             result.Objects.Add(built);
+        }
+
+        public static Bounds AlphaBounds(AssetRegistry registry,RegistryEntry e,Vector2 anchor)
+        {
+            double upp=registry.UnitsPerPixel(e);
+            float left=(float)((e.AlphaX0-e.PivotX*e.PixelW)*upp), right=(float)((e.AlphaX1+1-e.PivotX*e.PixelW)*upp);
+            float bottom=(float)((e.PixelH-(e.AlphaY1+1)-e.PivotY*e.PixelH)*upp), top=(float)((e.PixelH-e.AlphaY0-e.PivotY*e.PixelH)*upp);
+            return new Bounds(new Vector3(anchor.x+(left+right)/2,anchor.y+(bottom+top)/2,0),new Vector3(right-left,top-bottom,0));
         }
 
         // Scale and pivot come only from the registry: canvas world width = units-per-pixel * PNG width.
@@ -225,7 +235,7 @@ namespace Ember.SceneBuild
                 for(double t=0;t<length-1e-6;t+=len+gap)
                 {
                     double t1=Math.Min(length,t+len);
-                    Ribbon(go.transform,"Dash",Point.Lerp(a,b,t/length),Point.Lerp(a,b,t1/length),thick,grid,Col(dash),SpotOrder+1,0);
+                    Ribbon(go.transform,"Dash",Point.Lerp(a,b,t/length),Point.Lerp(a,b,t1/length),thick,grid,Col(dash),SpotOrder+1,0,0);
                 }
             }
             foreach(var p in corners) Post(go.transform,"Stake",W(grid,p),(float)(e.StyleNumber("wysokosc_kolka_dom",.06)*registry.HouseHeight),(float)(e.StyleNumber("szerokosc_kolka_kafelki",.06)*registry.TileWidth),e);
@@ -250,33 +260,58 @@ namespace Ember.SceneBuild
                 else continue;
                 segments.Add((p,outward,1));
             }
-            foreach(var s in segments) Ribbon(go.transform,"Edge",s.Item1,s.Item2,s.Item3+2*border,grid,edge,PathEdgeOrder,(s.Item3+2*border)/2);
-            foreach(var s in segments) result.PathPolygons.Add(Ribbon(go.transform,"Path",s.Item1,s.Item2,s.Item3,grid,fill,PathOrder,s.Item3/2));
+            // Corners and junctions get a shared square (extend by half width); dead ends stop at their goal (ARCHITEKTURA §4).
+            var degree=new Dictionary<Point,int>();
+            foreach(var s in segments) { degree[s.Item1]=degree.TryGetValue(s.Item1,out var a)?a+1:1; degree[s.Item2]=degree.TryGetValue(s.Item2,out var b)?b+1:1; }
+            double Ext(Point p,double w)=>degree[p]>1?w/2:0;
+            foreach(var s in segments) { double w=s.Item3+2*border; Ribbon(go.transform,"Edge",s.Item1,s.Item2,w,grid,edge,PathEdgeOrder,Ext(s.Item1,w),Ext(s.Item2,w)); }
+            foreach(var s in segments) result.PathPolygons.Add(Ribbon(go.transform,"Path",s.Item1,s.Item2,s.Item3,grid,fill,PathOrder,Ext(s.Item1,s.Item3),Ext(s.Item2,s.Item3)));
         }
 
         static void Fence(Transform parent,Grid grid,AssetRegistry registry,ScenePlan plan,RegistryEntry e,BuildResult result)
         {
             var go=new GameObject("Fence"); go.transform.SetParent(parent,false);
             float postH=(float)(e.StyleNumber("wysokosc_slupka_dom",.08)*registry.HouseHeight),postW=(float)(e.StyleNumber("szerokosc_slupka_kafelki",.06)*registry.TileWidth);
-            double thick=e.StyleNumber("grubosc_belki_kafelki",.035);
+            double thick=e.StyleNumber("grubosc_belki_kafelki",.035),spacing=e.StyleNumber("rozstaw_kafelki",1);
             var rails=(e.Style?["belki"] as Newtonsoft.Json.Linq.JArray)?.Select(x=>(double)x).ToArray()??new[]{.42,.78};
             var color=Col(AssetRegistry.ParseColor(e.StyleText("kolor","#AD7B4C")));
             var outline=Col(AssetRegistry.ParseColor(e.StyleText("kontur","#5C3D2E")));
-            var posts=new HashSet<Point>();
-            foreach(var s in plan.Fence) { posts.Add(s.A); posts.Add(s.B); }
+            // PlanCore cuts the perimeter into short pieces with gaps at gates; join them into continuous runs,
+            // then place posts at corners, run ends and every 'rozstaw' so the rail is one unbroken line (L5).
+            var runs=new List<List<Point>>();
             foreach(var s in plan.Fence)
             {
-                Vector2 a=W(grid,s.A),b=W(grid,s.B); int order=DepthOrder(Mathf.Min(a.y,b.y))-1;
-                foreach(var h in rails)
-                {
-                    var up=new Vector2(0,(float)(h*postH));
-                    Strip(go.transform,"Rail outline",a+up,b+up,(float)(thick*registry.TileWidth)+.012f,outline,order-1);
-                    Strip(go.transform,"Rail",a+up,b+up,(float)(thick*registry.TileWidth),color,order);
-                }
+                var last=runs.Count>0?runs[runs.Count-1]:null;
+                if(last!=null&&last[last.Count-1].Equals(s.A)) last.Add(s.B); else runs.Add(new List<Point>{s.A,s.B});
             }
-            foreach(var p in posts)
+            // The perimeter starts at a corner; join the last run with the first when they meet there.
+            if(runs.Count>1&&runs[runs.Count-1][runs[runs.Count-1].Count-1].Equals(runs[0][0])) { runs[runs.Count-1].AddRange(runs[0].Skip(1)); runs.RemoveAt(0); }
+            foreach(var run in runs)
             {
-                var w=W(grid,p); Post(go.transform,"Post",w,postH,postW,e); result.FencePosts.Add(w);
+                var corners=new List<Point>{run[0]};
+                for(int i=1;i<run.Count-1;i++)
+                {
+                    double ax=run[i].X-run[i-1].X,ay=run[i].Y-run[i-1].Y,bx=run[i+1].X-run[i].X,by=run[i+1].Y-run[i].Y;
+                    if(Math.Abs(ax*by-ay*bx)>1e-9) corners.Add(run[i]);
+                }
+                corners.Add(run[run.Count-1]);
+                var posts=new List<Point>{corners[0]};
+                for(int i=1;i<corners.Count;i++)
+                {
+                    double len=corners[i-1].Distance(corners[i]); int n=Math.Max(1,(int)Math.Round(len/spacing));
+                    for(int k=1;k<=n;k++) posts.Add(Point.Lerp(corners[i-1],corners[i],(double)k/n));
+                }
+                for(int i=1;i<posts.Count;i++)
+                {
+                    Vector2 a=W(grid,posts[i-1]),b=W(grid,posts[i]); int order=DepthOrder(Mathf.Min(a.y,b.y))-1;
+                    foreach(var h in rails)
+                    {
+                        var up=new Vector2(0,(float)(h*postH));
+                        Strip(go.transform,"Rail outline",a+up,b+up,(float)(thick*registry.TileWidth)+.012f,outline,order-1);
+                        Strip(go.transform,"Rail",a+up,b+up,(float)(thick*registry.TileWidth),color,order);
+                    }
+                }
+                foreach(var p in posts) { var w=W(grid,p); Post(go.transform,"Post",w,postH,postW,e); result.FencePosts.Add(w); }
             }
         }
 
@@ -303,11 +338,11 @@ namespace Ember.SceneBuild
         }
 
         // Ground ribbon between two plan points: a parallelogram in screen space (iso), optionally extended past both ends.
-        static Vector2[] Ribbon(Transform parent,string name,Point a,Point b,double width,Grid grid,Color color,int order,double extend)
+        static Vector2[] Ribbon(Transform parent,string name,Point a,Point b,double width,Grid grid,Color color,int order,double extendA,double extendB)
         {
             double dx=b.X-a.X,dy=b.Y-a.Y,len=Math.Sqrt(dx*dx+dy*dy); if(len<1e-9) return Array.Empty<Vector2>();
             double ux=dx/len,uy=dy/len,nx=-uy,ny=ux,hw=width/2;
-            var a2=new Point(a.X-ux*extend,a.Y-uy*extend); var b2=new Point(b.X+ux*extend,b.Y+uy*extend);
+            var a2=new Point(a.X-ux*extendA,a.Y-uy*extendA); var b2=new Point(b.X+ux*extendB,b.Y+uy*extendB);
             var poly=new[]{W(grid,a2.X+nx*hw,a2.Y+ny*hw),W(grid,b2.X+nx*hw,b2.Y+ny*hw),W(grid,b2.X-nx*hw,b2.Y-ny*hw),W(grid,a2.X-nx*hw,a2.Y-ny*hw)};
             Poly(parent,name,poly,color,order); return poly;
         }
