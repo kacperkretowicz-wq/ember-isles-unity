@@ -1,0 +1,19 @@
+{
+  "play": false,
+  "sceneDirty": false,
+  "qaOverride": "",
+  "activeEvidenceComponents": 0,
+  "cameraPosition": [
+    0,
+    0.5,
+    -10.1
+  ],
+  "orthographicSize": 6.5,
+  "validatorPass": true,
+  "validatorChecks": 49,
+  "sceneSha256": "84a23d6602e56c2293699e2b17bca73fd98d10cf9c882242f182ca490098ba02",
+  "frameSha256": "a8fbdc5f2069ad6cabffc9acf51e34e16f0ee0680ef5359a792659c4462fa8fa",
+  "normalProfilesBefore": {},
+  "normalProfilesAfter": {},
+  "normalProfileUnchanged": true
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "card": "T52",
+  "round": "3",
+  "date": "2026-10-15T17:06:12+02:00",
+  "labels": [
+    "WZORZEC",
+    "KANDYDAT",
+    "DIFF"
+  ],
+  "images": {
+    "reference": {
+      "path": "/workspace/ember-unity/Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png",
+      "filename": "makieta-v3-start.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "1fe1f2a993ebe2d5b94123b239e9b586f5dd5c1ce3e132e02b7ccfef07cae783"
+    },
+    "candidate": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/v3r2-iter3.png",
+      "filename": "v3r2-iter3.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "a8fbdc5f2069ad6cabffc9acf51e34e16f0ee0680ef5359a792659c4462fa8fa"
+    },
+    "previous": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/v3r2-iter2.png",
+      "filename": "v3r2-iter2.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "bd672467b0fcf87b8e1c364aa98cf62f8b9a0d1ff24b78135b13ca4d53d1425d"
+    }
+  },
+  "analysis": {
+    "mode": "previous_round",
+    "quality_score": null,
+    "threshold": 16,
+    "threshold_rule": "max(abs(RGB difference)) > threshold",
+    "coordinate_space": "oriented candidate pixels; bbox [left, top, right, bottom), 8-connected",
+    "analysis_size": [
+      1080,
+      2340
+    ],
+    "changed_pixels": 17757,
+    "changed_percent": 0.702635,
+    "compared_pixels": 2527200,
+    "alignment": {
+      "method": "identity",
+      "previous_size": [
+        1080,
+        2340
+      ],
+      "mapped_size": [
+        1080,
+        2340
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "overlap_bbox": [
+        0,
+        0,
+        1080,
+        2340
+      ]
+    },
+    "bbox": [
+      765,
+      378,
+      1080,
+      1540
+    ],
+    "region_min_area": 16,
+    "regions": [
+      {
+        "bbox": [
+          923,
+          378,
+          1080,
+          648
+        ],
+        "changed_pixels": 14136
+      },
+      {
+        "bbox": [
+          765,
+          1451,
+          811,
+          1477
+        ],
+        "changed_pixels": 893
+      },
+      {
+        "bbox": [
+          835,
+          1451,
+          879,
+          1477
+        ],
+        "changed_pixels": 879
+      },
+      {
+        "bbox": [
+          1021,
+          548,
+          1080,
+          603
+        ],
+        "changed_pixels": 776
+      },
+      {
+        "bbox": [
+          925,
+          1525,
+          983,
+          1540
+        ],
+        "changed_pixels": 659
+      },
+      {
+        "bbox": [
+          813,
+          1449,
+          832,
+          1477
+        ],
+        "changed_pixels": 414
+      }
+    ],
+    "note": "Descriptive changes only. Same camera, time, seed and animation state required for interpretation. No resizing for analysis."
+  },
+  "render": {
+    "size": [
+      1265,
+      1074
+    ],
+    "panels": [
+      {
+        "image_bbox": [
+          0,
+          174,
+          415,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          425,
+          174,
+          840,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          850,
+          174,
+          1265,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      }
+    ],
+    "grid": "thirds",
+    "columns": 6
+  },
+  "output": "/workspace/ember-unity/Docs/Evidence/T52/ab-v3r2-r3.png"
+}

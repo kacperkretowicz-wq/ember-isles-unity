@@ -1,0 +1,22 @@
+{
+  "editmode": {
+    "total": "41",
+    "passed": "41",
+    "failed": "0",
+    "skipped": "0",
+    "result": "Passed",
+    "duration": "42.7586304",
+    "start-time": "2026-10-15 15:14:53Z",
+    "end-time": "2026-10-15 15:15:36Z"
+  },
+  "playmode": {
+    "total": "3",
+    "passed": "3",
+    "failed": "0",
+    "skipped": "0",
+    "result": "Passed",
+    "duration": "6.4621093",
+    "start-time": "2026-10-15 15:16:17Z",
+    "end-time": "2026-10-15 15:16:23Z"
+  }
+}

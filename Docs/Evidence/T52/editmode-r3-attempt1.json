@@ -1,0 +1,59 @@
+{
+  "id": "2",
+  "testcasecount": "29",
+  "result": "Failed(Child)",
+  "total": "29",
+  "passed": "19",
+  "failed": "10",
+  "inconclusive": "0",
+  "skipped": "0",
+  "asserts": "0",
+  "engine-version": "3.5.0.0",
+  "clr-version": "4.0.30319.42000",
+  "start-time": "2026-10-15 10:25:28Z",
+  "end-time": "2026-10-15 10:25:37Z",
+  "duration": "9,3652591",
+  "source": "isolated R3Validation, initial cache import",
+  "failures": [
+    {
+      "name": "T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T52GardenLayoutTests.ProtectedArtworkIdentityAndImporterMetadataSurviveTheExplicitLayoutChange",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T52GardenLayoutTests.SavedLayoutPassesMeasuredValidatorIncludingHudAndNeighborContinuity",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T52GardenLayoutTests.SixBedsTouchInADiamondThreeByTwoBlockWithOneFlowerScale",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    },
+    {
+      "name": "T52GardenLayoutTests.SurplusPropsAreRetainedInactiveAndCategoryScalesAreConsistent",
+      "message": "SetUp : System.InvalidOperationException : Sequence contains no matching element"
+    }
+  ]
+}

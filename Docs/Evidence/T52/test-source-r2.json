@@ -1,0 +1,23 @@
+{
+  "sourceFiles": {
+    "Assets/Editor/T52LayoutValidator.cs": "76a30f6b45780e98c869dc342c75acdbb797db8877f723f324f1c2e1d1d2ba71",
+    "Assets/Scripts/GardenHudFocus.cs": "1a385de8c8fb2c3a232205e214d46352dfd906066da00e96d3016badefd9c94e",
+    "Assets/Scripts/GardenContactShadow.cs": "2b82559be145f42bab8f8262887c97d30e19ff56cf47582476549a46d7a80b7f",
+    "Assets/Scripts/GardenCameraGesture.cs": "62d6bb2047696d7313b2295aa9a97e9613175f8bc7b45365f1c88c1a4a4252ac",
+    "Assets/Scripts/NativeGarden.cs": "bed398e6689e5ee581ce98a7bdbe470c66cb577f4772c520ce4fc2f0ba98542c",
+    "Assets/Scenes/MojOgrodekSprite.unity": "f85f3803ef61a55bf99e56a5779c2d20ca6ca6bd5f3fc65a5b2ace8fe6fa8348",
+    "Assets/AgentScripts/ProtectedGarden/protected-objects.json": "f5bc3ff0884699b046a3eb7b558798c536b7f34850fcf77204a52616c47f0c28",
+    "Assets/Materials/GardenContactShadow.mat": "a018c4028abdf80fcbcd5c752b99709de9246ae62789b94d490ff6cf7c9a332b",
+    "Assets/Shaders/GardenContactShadow.shader": "1b968205e10a283db44cdbc4f8b98175ee54e5e326489cdcd6fa49e21cb4f345",
+    "Assets/Shaders/GardenContactShadow.shader.meta": "74172490fcd47dfee7dfd86f2d8a41b6618920e5a507351c843c0915fa8151a6",
+    "Assets/Tests/PlayMode/T52HudLayoutTests.cs": "b6997e61e59250a3b9315f397ded0f0412df19e97bf8e9bfd92bc6627eb05325",
+    "ProjectSettings/GraphicsSettings.asset": "4935d83c02d4374eb4668529617e671655175748e5ce67b41d71fb98afdcc1f6"
+  },
+  "testedSourceDifferences": [],
+  "normalProfileSha256BeforePlayMode": "2fd0558dda47a4a7ede5811c0f3e36fc4a2e3c3964acf6c767370baa51968ca1",
+  "normalProfileUnchanged": true,
+  "editmode": 29,
+  "playmode": 3,
+  "layoutChecks": 42,
+  "isolatedWorktreeBase": "0e5a403"
+}

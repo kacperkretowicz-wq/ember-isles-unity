@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-15",
+  "inboxPngWithoutMasks": 1063,
+  "artPng": 26,
+  "query": "fence|picket|plot|white|sztachet",
+  "matches": [
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-04-fence_2x-7072ab0366f4.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-white-sprout_2x-4f7d0499e4d5.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-white-ready_2x-b907a39123c5.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-white-growing_2x-e46f28ec5b50.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-white-dead_2x-285ba5d23f01.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\a2-white-bud_2x-79f8fdff0d12.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-bellflower--white_2x-f0e928283883.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\w7-or-1-fence-sage_2x-ecf867e986f9.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\w7-or-1-fence-default_2x-e6de177da2ab.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-tulip--white_2x-bdf50d3f29c2.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-peony--white_2x-2f03cc1b3722.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-orchid--white_2x-8c1059429d45.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-night_cactus--white_2x-64409e5cc337.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-lavender--white_2x-d15b3db02bf7.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-daisy--white_2x-0ba035c74ac8.png",
+    "Assets/ImportedEmber/Inbox\\Icons\\plant-chamomile--white_2x-b581696afbc0.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_tint_2x-fa67f44319c1.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_tint_2x-ade3c1f86f58.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_tint_2x-943ae0463a22.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_2x-c4aba50c25d4.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_2x-6ce5f4d3ceab.png",
+    "Assets/ImportedEmber/Inbox\\House\\walls-whitewash_2x-5e4884cbf7d6.png",
+    "Assets/ImportedEmber/Inbox\\Props\\w7-or-1-fence-sage_2x-180c6f64248d.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-straight_2x-c378933525cf.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-straight-86f08082eaf6.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-gate_2x-5f33a0c65405.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-gate-b3e987eb6962.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-corner_2x-7bab711be324.png",
+    "Assets/ImportedEmber/Inbox\\Props\\fence-corner-7ce40d1b2a01.png",
+    "Assets/ImportedEmber/Inbox\\Props\\a2-04-fence_2x-096d3c46cfdf.png"
+  ],
+  "findings": {
+    "straightWhiteFence": "NOT FOUND",
+    "whiteChair": "NOT FOUND",
+    "replacement": "palest existing closed picket gate repeated as fence panels; wooden chair",
+    "earth": "native SpriteMask: existing bush silhouette and gravel texture; no generated PNG"
+  },
+  "selected": [
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/w7-or-1-gate-default_2x-2b004896af42.png",
+      "sha256": "2b004896af423b634b4197247352628b55f83479ed4b5e0d12ef6acb763cfcb2"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/a2-04-fence_2x-096d3c46cfdf.png",
+      "sha256": "096d3c46cfdfdd5deeda5120b6c35c1fb3bbcda788c442d01600e6e062e7ae40"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/bd-pebbles_2x-4e21f457a87c.png",
+      "sha256": "4e21f457a87c4958a963a3552a49d2c69cf78a898a0ef04de75467c5882c0f5c"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/gravel-f74b79cafbed.png",
+      "sha256": "f74b79cafbedfb990a1c3f6a30d3e986e0f9550c03b7d738d685b63cc85511de"
+    },
+    {
+      "path": "Assets/ImportedEmber/gold-bush.png",
+      "sha256": "e7eabf11a797924a5093e772ced97f2aaa7f17e463a4812dbb8bfd8280dbd32f"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/stone-9a0334ad8b4c.png",
+      "sha256": "9a0334ad8b4cd791cd843a3651435a2dacfed3c7c3bc89c72fd07e667b8d507e"
+    }
+  ],
+  "credits": 0,
+  "packages": 0
+}

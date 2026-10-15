@@ -20,6 +20,16 @@ public sealed class GardenHudFocus : MonoBehaviour
     public bool DrawerControlsSuppressed { get; private set; }
     public float StatusOpacity => statusVisibility ? statusVisibility.alpha : 1f;
 
+    public bool HasBedSelection { get; private set; }
+    public void ShowBedSelection(bool show)
+    {
+        HasBedSelection = show;
+        bool visible = show && !(garden && garden.sheet && garden.sheet.activeInHierarchy);
+        SetControls(selectionVisibility, visible);
+        SetControls(waterVisibility, visible);
+        SetControls(harvestVisibility, visible);
+    }
+
     static readonly string[] PersistentFragments = {
         "brakuje", "nie udało", "nie można", "nie ma poprawnego", "nie odpowiada",
         "przekracza limit", "błąd", "błędu", "nie zapis", "zegar się przestawił",
@@ -96,11 +106,10 @@ public sealed class GardenHudFocus : MonoBehaviour
         bool drawer = garden.sheet && garden.sheet.activeInHierarchy;
         KeepPersistentUiAboveDrawers();
         DrawerControlsSuppressed = drawer;
-        SetControls(selectionVisibility, !drawer);
-        SetControls(taskVisibility, !drawer);
+        SetControls(selectionVisibility, !drawer && HasBedSelection);
         SetControls(weatherVisibility, !drawer);
-        SetControls(waterVisibility, !drawer);
-        SetControls(harvestVisibility, !drawer);
+        SetControls(waterVisibility, !drawer && HasBedSelection);
+        SetControls(harvestVisibility, !drawer && HasBedSelection);
 
         string message = garden.statusLabel.text;
         if (!string.Equals(observedMessage, message, StringComparison.Ordinal))
@@ -122,6 +131,7 @@ public sealed class GardenHudFocus : MonoBehaviour
             statusVisibility.interactable = false;
             statusVisibility.blocksRaycasts = false;
         }
+        SetControls(taskVisibility, !drawer && (!statusVisibility || statusVisibility.alpha < .01f));
     }
 
     static void SetControls(CanvasGroup group, bool visible)
@@ -143,13 +153,17 @@ public sealed class GardenHudFocus : MonoBehaviour
         float currencyFit = Mathf.Min(1, width / 514f);
         Place(currencyRow, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -10), new Vector2(514, 64));
         if (currencyRow) currencyRow.localScale = Vector3.one * currencyFit;
-        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 64));
+        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 80));
         if (navigationButtons != null)
             for (int i = 0; i < navigationButtons.Length; i++) {
                 Place(navigationButtons[i], Vector2.one * .5f, Vector2.one * .5f,
                     new Vector2((i + .5f - navigationButtons.Length * .5f) * width / navigationButtons.Length, 0),
-                    new Vector2(width / navigationButtons.Length - 6, 64));
-                if (navigationTexts[i]) navigationTexts[i].rectTransform.sizeDelta = new Vector2(width / navigationButtons.Length - 12, 24);
+                    new Vector2(width / navigationButtons.Length - 6, 80));
+                if (navigationTexts[i]) {
+                    navigationTexts[i].horizontalOverflow = HorizontalWrapMode.Overflow;
+                    navigationTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
+                    navigationTexts[i].rectTransform.sizeDelta = new Vector2(width / navigationButtons.Length - 4, 28);
+                }
             }
         float actionWidth = (width - 12f) * .5f;
         Place(waterRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2(-(actionWidth + 12f) * .5f, 104), new Vector2(actionWidth, 64));
@@ -165,8 +179,8 @@ public sealed class GardenHudFocus : MonoBehaviour
         if (garden.journal && garden.journal.progressHint)
             garden.journal.progressHint.rectTransform.sizeDelta = new Vector2(taskWidth - 16, 40);
         Place(weatherRect, new Vector2(.5f, 1), Vector2.one * .5f, new Vector2(width * .5f - 50, -112), new Vector2(100, 64));
-        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -154), new Vector2(width - 20, 58));
-        if (garden.statusLabel) garden.statusLabel.rectTransform.sizeDelta = new Vector2(width - 42, 52);
+        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(-56, -80), new Vector2(taskWidth, 58));
+        if (garden.statusLabel) garden.statusLabel.rectTransform.sizeDelta = new Vector2(taskWidth - 22, 52);
         if (waterText) waterText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
         if (harvestText) harvestText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
         if (waterIcon) waterIcon.anchoredPosition = new Vector2(-(actionWidth * .5f - 34), 0);
@@ -200,7 +214,10 @@ public sealed class GardenHudFocus : MonoBehaviour
     void FitStatusCard()
     {
         if (!statusCard || !garden || !garden.statusLabel) return;
-        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 112);
+        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 64);
+        garden.statusLabel.resizeTextForBestFit = true;
+        garden.statusLabel.resizeTextMinSize = 12;
+        garden.statusLabel.resizeTextMaxSize = 18;
         statusCard.sizeDelta = new Vector2(statusCard.sizeDelta.x, height);
         var rect = garden.statusLabel.rectTransform;
         rect.anchorMin = rect.anchorMax = Vector2.one * .5f;

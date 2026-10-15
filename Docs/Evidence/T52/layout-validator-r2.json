@@ -1,0 +1,403 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "Saved scene",
+      "status": "PASS",
+      "measured": false,
+      "rule": "Authored scene must be saved"
+    },
+    {
+      "name": "Protected identities",
+      "status": "PASS",
+      "measured": 43,
+      "rule": "6 beds + 36 flowers + Basia table; baseline validates imports and IDs"
+    },
+    {
+      "name": "Six touching diamond beds",
+      "status": "PASS",
+      "measured": 0.00201040949,
+      "rule": "3x2 half-width/half-height edge lattice, maximum world-space error < 0.03"
+    },
+    {
+      "name": "Uniform category beds",
+      "status": "PASS",
+      "measured": [
+        [
+          2.026298,
+          1.55869091
+        ],
+        [
+          2.026298,
+          1.55869091
+        ],
+        [
+          2.026298,
+          1.55869091
+        ],
+        [
+          2.026298,
+          1.55869091
+        ],
+        [
+          2.026298,
+          1.55869091
+        ],
+        [
+          2.026298,
+          1.55869091
+        ]
+      ],
+      "rule": "Identical frame renderer bounds within 0.001"
+    },
+    {
+      "name": "Block portrait width",
+      "status": "PASS",
+      "measured": 0.843966365,
+      "rule": "80–86% of camera width"
+    },
+    {
+      "name": "Block portrait height",
+      "status": "PASS",
+      "measured": 0.36517778,
+      "rule": "32–39% of camera height"
+    },
+    {
+      "name": "36 original faceless flowers",
+      "status": "PASS",
+      "measured": 36,
+      "rule": "36 originals, common scale; art identity validated against T02 manifest"
+    },
+    {
+      "name": "NPC category equality",
+      "status": "PASS",
+      "measured": [
+        1.80000019,
+        1.80000019,
+        1.80000007
+      ],
+      "rule": "Equal full-canvas rig height within 0.001 world units"
+    },
+    {
+      "name": "House width",
+      "status": "PASS",
+      "measured": 0.5366667,
+      "rule": "Reference composition: 45–60% frame width"
+    },
+    {
+      "name": "Furniture waist scale",
+      "status": "PASS",
+      "measured": 0.442528665,
+      "rule": "Table renderer height 40–55% NPC full rig canvas height"
+    },
+    {
+      "name": "Chair scale",
+      "status": "PASS",
+      "measured": 0.5444444,
+      "rule": "Owner r2: chair height 48–58% full NPC canvas; seat at knee level"
+    },
+    {
+      "name": "Table beside bed block",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Table nearest bed gap < 0.30 world units, on right side"
+    },
+    {
+      "name": "Bench behind table",
+      "status": "PASS",
+      "measured": {
+        "gap": 0.08344829,
+        "y": 0.96743834
+      },
+      "rule": "Behind table with gap < 0.3"
+    },
+    {
+      "name": "Chair right of table",
+      "status": "PASS",
+      "measured": 0.167399883,
+      "rule": "Chair to right, gap < 0.6"
+    },
+    {
+      "name": "Basia at her table",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Basia full rig bounds meet tabletop activity area"
+    },
+    {
+      "name": "Halina at porch path",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Porch neighborhood < 0.6"
+    },
+    {
+      "name": "Zdzislaw at beds",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Adjacent bed neighborhood < 0.7"
+    },
+    {
+      "name": "Rear bed perimeter fence",
+      "status": "PASS",
+      "measured": 5,
+      "rule": "Five equal panels span two rear-left and three rear-right edges"
+    },
+    {
+      "name": "Brown fence continuity",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Consecutive panel bounds gap <= 0.02"
+    },
+    {
+      "name": "Pale picket continuity",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Four pale existing picket gate panels; consecutive bounds gap <= 0.02"
+    },
+    {
+      "name": "Pale picket artwork",
+      "status": "PASS",
+      "measured": [
+        "Assets/ImportedEmber/Inbox/Props/w7-or-1-gate-default_2x-2b004896af42.png",
+        "Assets/ImportedEmber/Inbox/Props/w7-or-1-gate-default_2x-2b004896af42.png",
+        "Assets/ImportedEmber/Inbox/Props/w7-or-1-gate-default_2x-2b004896af42.png",
+        "Assets/ImportedEmber/Inbox/Props/w7-or-1-gate-default_2x-2b004896af42.png"
+      ],
+      "rule": "Palest existing closed picket asset; straight white fence unavailable (documented)"
+    },
+    {
+      "name": "Tree behind beds",
+      "status": "PASS",
+      "measured": {
+        "treeMin": 1.9000001,
+        "blockCenter": 0.13992238
+      },
+      "rule": "Between house and right side of rear beds"
+    },
+    {
+      "name": "Small benches touch bed edges",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Two front-edge benches, renderer gap <= 0.03"
+    },
+    {
+      "name": "Continuous stone path",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Six existing-texture paving diamonds, gap <= 0.02"
+    },
+    {
+      "name": "Path reaches porch",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "First paving section meets porch bounds"
+    },
+    {
+      "name": "Sparse lawn accents",
+      "status": "PASS",
+      "measured": {
+        "earth": 2,
+        "rockGroups": 4
+      },
+      "rule": "2 earth patches and 4 existing three-rock groups"
+    },
+    {
+      "name": "All authored art inside camera",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Full renderer bounds within orthographic 9:16 camera"
+    },
+    {
+      "name": "HUD does not cover garden",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Top HUD <= 15%, bottom HUD <= 20.1%; includes status-on state"
+    },
+    {
+      "name": "Status stays in HUD band",
+      "status": "PASS",
+      "measured": [
+        -80.0,
+        58.0
+      ],
+      "rule": "Message top 80, height <= 64 reference pixels"
+    },
+    {
+      "name": "No active garden animals",
+      "status": "PASS",
+      "measured": [],
+      "rule": "0 active animal roots; archived intact for T31"
+    },
+    {
+      "name": "Five Polish dock entrances",
+      "status": "PASS",
+      "measured": [
+        "Sklep",
+        "Spiżarnia",
+        "Urządź",
+        "Okolica",
+        "Album"
+      ],
+      "rule": "Owner decision 15.10 11:12, in this order; existing sprites"
+    },
+    {
+      "name": "Care panel contextual and closed",
+      "status": "PASS",
+      "measured": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rule": "No selected bed panel in authored idle view"
+    },
+    {
+      "name": "Safe Area stretches",
+      "status": "PASS",
+      "measured": "(x:-270.00, y:-480.00, width:540.00, height:960.00)",
+      "rule": "Stretch anchors; runtime applies Screen.safeArea"
+    },
+    {
+      "name": "HUD / house / six beds (540, 960) safe=(0.00, 0.00)",
+      "status": "PASS",
+      "measured": {
+        "hits": [],
+        "within": true
+      },
+      "rule": "Measured saved UI rects, width-fit camera; also safe insets top44/bottom34px"
+    },
+    {
+      "name": "HUD / house / six beds (540, 960) safe=(44.00, 34.00)",
+      "status": "PASS",
+      "measured": {
+        "hits": [],
+        "within": true
+      },
+      "rule": "Measured saved UI rects, width-fit camera; also safe insets top44/bottom34px"
+    },
+    {
+      "name": "HUD / house / six beds (390, 844) safe=(0.00, 0.00)",
+      "status": "PASS",
+      "measured": {
+        "hits": [],
+        "within": true
+      },
+      "rule": "Measured saved UI rects, width-fit camera; also safe insets top44/bottom34px"
+    },
+    {
+      "name": "HUD / house / six beds (390, 844) safe=(44.00, 34.00)",
+      "status": "PASS",
+      "measured": {
+        "hits": [],
+        "within": true
+      },
+      "rule": "Measured saved UI rects, width-fit camera; also safe insets top44/bottom34px"
+    },
+    {
+      "name": "Zdzislaw grounded shadow",
+      "status": "PASS",
+      "measured": {
+        "alpha": 0.28,
+        "grounded": true
+      },
+      "rule": "Visible enabled contact mesh follows NPC foot; alpha <= .28"
+    },
+    {
+      "name": "Chair seat at Basia knees",
+      "status": "PASS",
+      "measured": {
+        "chairSeat": 1.0616,
+        "basiaKnee": 1.15399992,
+        "error": 0.0923999548
+      },
+      "rule": "Seat artwork ~42% chair height vs knee anchor ~28% rig canvas, max .16u"
+    },
+    {
+      "name": "Avatar inactive",
+      "status": "PASS",
+      "measured": 31,
+      "rule": "Girl retained only inactive in archive"
+    },
+    {
+      "name": "NPC ground separation",
+      "status": "PASS",
+      "measured": 2.67016816,
+      "rule": "Resident foot anchors separated by > 0.65"
+    },
+    {
+      "name": "No unintended prop overlaps",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Table/chair/bench/tree/well AABB intersection must be <= 0.1 on at least one axis; intended bed/flower Y-sort excluded"
+    }
+  ],
+  "measurements": {
+    "hudDeviceMatrix": [
+      {
+        "resolution": "(540, 960)",
+        "safeInsets": "(0.00, 0.00)",
+        "hud": [
+          "(x:0.02, y:0.00, width:0.95, height:0.08)",
+          "(x:0.02, y:0.92, width:0.95, height:0.07)",
+          "(x:0.02, y:0.86, width:0.74, height:0.05)",
+          "(x:0.02, y:0.86, width:0.74, height:0.06)",
+          "(x:0.79, y:0.85, width:0.19, height:0.07)"
+        ],
+        "hits": []
+      },
+      {
+        "resolution": "(540, 960)",
+        "safeInsets": "(44.00, 34.00)",
+        "hud": [
+          "(x:0.02, y:0.04, width:0.95, height:0.08)",
+          "(x:0.02, y:0.88, width:0.95, height:0.07)",
+          "(x:0.02, y:0.81, width:0.74, height:0.05)",
+          "(x:0.02, y:0.81, width:0.74, height:0.06)",
+          "(x:0.79, y:0.80, width:0.19, height:0.07)"
+        ],
+        "hits": []
+      },
+      {
+        "resolution": "(390, 844)",
+        "safeInsets": "(0.00, 0.00)",
+        "hud": [
+          "(x:0.02, y:0.00, width:0.95, height:0.07)",
+          "(x:0.02, y:0.94, width:0.95, height:0.05)",
+          "(x:0.02, y:0.89, width:0.74, height:0.04)",
+          "(x:0.02, y:0.88, width:0.74, height:0.05)",
+          "(x:0.79, y:0.88, width:0.19, height:0.05)"
+        ],
+        "hits": []
+      },
+      {
+        "resolution": "(390, 844)",
+        "safeInsets": "(44.00, 34.00)",
+        "hud": [
+          "(x:0.02, y:0.04, width:0.95, height:0.07)",
+          "(x:0.02, y:0.88, width:0.95, height:0.05)",
+          "(x:0.02, y:0.83, width:0.74, height:0.04)",
+          "(x:0.02, y:0.83, width:0.74, height:0.05)",
+          "(x:0.79, y:0.82, width:0.19, height:0.05)"
+        ],
+        "hits": []
+      }
+    ],
+    "npcRigHeightToBedWidth": 0.888319552,
+    "houseHeightToNpcRigHeight": 1.59722209,
+    "literalNpcTarget": [
+      1.2,
+      1.4
+    ],
+    "literalHouseTarget": [
+      2.5,
+      3.0
+    ]
+  },
+  "documentedExceptions": [
+    {
+      "status": "EXCEPTION",
+      "name": "Literal NPC / house ratios",
+      "reason": "Owner item 9 allows documented rig constraint. Shared transparent square rig canvases are not silhouette heights. The reference constraints are also incompatible: block width >= .8 frame => bed width >= .32 frame; NPC >=1.2 bed => >=.384 frame; house >=2.5 NPC => >=.96 frame high, while house width <=.6 frame and original 1.12 aspect => <=.536 frame high. Retain original rigs/art and 07 composition; measured values above remain below literal targets."
+    }
+  ],
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "sceneSha256": "f85f3803ef61a55bf99e56a5779c2d20ca6ca6bd5f3fc65a5b2ace8fe6fa8348"
+}

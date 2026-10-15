@@ -4,7 +4,7 @@ using UnityEngine;
 /// A small warm ellipse at an object's ground contact. Its mesh is built once;
 /// it never changes the illustrated sprite, resident rig or gameplay transform.
 /// </summary>
-[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
+[ExecuteAlways, RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public sealed class GardenContactShadow : MonoBehaviour
 {
     public Transform groundTarget;
@@ -23,11 +23,10 @@ public sealed class GardenContactShadow : MonoBehaviour
     public bool IsGrounded => groundTarget && positioned &&
         (transform.position - (groundTarget.position + new Vector3(offset.x, offset.y, 0))).sqrMagnitude < .000001f;
 
-    void OnEnable() { if (Application.isPlaying) Rebuild(); }
+    void OnEnable() => Rebuild();
 
     public void Rebuild()
     {
-        if (!Application.isPlaying) return;
         var filter = GetComponent<MeshFilter>();
         meshRenderer = GetComponent<MeshRenderer>();
         if (!mesh) mesh = new Mesh { name = "Ciepły cień kontaktowy", hideFlags = HideFlags.DontSave };

@@ -1,0 +1,500 @@
+{
+  "rows": [
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
+      "name": "Rabatka 1 · Róża Angielska",
+      "before": [
+        -1.5493052,
+        1.15219963,
+        0.0
+      ],
+      "after": [
+        -1.548556,
+        0.780004263,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
+      "name": "Rabatka 2 · Stokrotka",
+      "before": [
+        -0.149305269,
+        1.15219963,
+        0.0
+      ],
+      "after": [
+        -0.5360561,
+        0.00115811813,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
+      "name": "Rabatka 3 · Słonecznik",
+      "before": [
+        1.25069451,
+        1.15219963,
+        0.0
+      ],
+      "after": [
+        0.476443738,
+        -0.777688,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
+      "name": "Rabatka 4 · Lawenda",
+      "before": [
+        -1.5493052,
+        -0.09780037,
+        0.0
+      ],
+      "after": [
+        -0.536056042,
+        1.55885041,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
+      "name": "Rabatka 5 · Bratek",
+      "before": [
+        -0.149305269,
+        -0.09780025,
+        0.0
+      ],
+      "after": [
+        0.476443857,
+        0.7800042,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
+      "name": "Rabatka 6 · Tulipan",
+      "before": [
+        1.25069475,
+        -0.09780028,
+        0.0
+      ],
+      "after": [
+        1.488944,
+        0.00115805853,
+        0.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1754052525-0",
+      "name": "Domek · house-l2-default · 7 oryginalnych warstw",
+      "before": [
+        -1.26873934,
+        2.85272861,
+        0.0
+      ],
+      "after": [
+        -0.975621343,
+        2.64866567,
+        0.0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1297910490-0",
+      "name": "table",
+      "before": [
+        2.34999967,
+        1.89999986,
+        0.0
+      ],
+      "after": [
+        1.71999991,
+        1.32999992,
+        0.0
+      ],
+      "scale": [
+        1.65,
+        1.65,
+        1.65
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-911178066-0",
+      "name": "chair",
+      "before": [
+        3.02999973,
+        1.56999993,
+        0.0
+      ],
+      "after": [
+        2.55,
+        0.99999994,
+        0.0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-49745002-0",
+      "name": "Basia",
+      "before": [
+        1.52,
+        1.89999962,
+        0.0
+      ],
+      "after": [
+        2.19999981,
+        2.03999972,
+        0.0
+      ],
+      "scale": [
+        1.43,
+        1.43,
+        1.43
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-858928497-0",
+      "name": "Pani Halina · oryginalna wycinanka A5",
+      "before": [
+        -2.55,
+        0.995,
+        0.0
+      ],
+      "after": [
+        -2.45000029,
+        -0.511818,
+        0.0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-97533280-0",
+      "name": "Pan Zdzisław",
+      "before": [
+        -2.59999967,
+        2.05000019,
+        0.0
+      ],
+      "after": [
+        2.47999978,
+        -1.77999985,
+        0.0
+      ],
+      "scale": [
+        1.43,
+        1.43,
+        1.43
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1690935236-0",
+      "name": "Studnia · oryginalny zasób A5-04",
+      "before": [
+        0.849999964,
+        2.74999976,
+        0.0
+      ],
+      "after": [
+        2.55,
+        3.0,
+        0.0
+      ],
+      "scale": [
+        0.47,
+        0.47,
+        0.47
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-723836243-0",
+      "name": "tree-left",
+      "before": [
+        -2.79999971,
+        2.65,
+        0.0
+      ],
+      "after": [
+        -0.249999985,
+        1.29999983,
+        0.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-423879667-0",
+      "name": "tree-right",
+      "before": [
+        3.1,
+        -0.0499999933,
+        0.0
+      ],
+      "after": [
+        2.69999981,
+        4.25,
+        0.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1021944575-0",
+      "name": "bush-porch",
+      "before": [
+        -2.24999976,
+        3.39999938,
+        0.0
+      ],
+      "after": [
+        -2.65,
+        1.99999988,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1812135261-0",
+      "name": "bush-mid-right",
+      "before": [
+        2.89999986,
+        3.04999948,
+        0.0
+      ],
+      "after": [
+        2.74999976,
+        2.65,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2138329134-0",
+      "name": "bush-front-left",
+      "before": [
+        -2.49999952,
+        -0.149999976,
+        0.0
+      ],
+      "after": [
+        -2.24999976,
+        -2.89999986,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1759603995-0",
+      "name": "bush-east-1",
+      "before": [
+        3.04999948,
+        -0.8,
+        0.0
+      ],
+      "after": [
+        2.45,
+        -3.0,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  ],
+  "protectedIdsUnchanged": true,
+  "protectedImportsUnchanged": true,
+  "retired": [
+    {
+      "name": "bush-mid-left",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1631675332-0",
+      "active": false
+    },
+    {
+      "name": "bush-front-right",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2041471043-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2039307246-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-442985479-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-3",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-979263160-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1219233071-0",
+      "active": false
+    },
+    {
+      "name": "bush-east-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1560255703-0",
+      "active": false
+    },
+    {
+      "name": "bush-west-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1670521439-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-468131653-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-371628119-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-3",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-454716751-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-373618715-0",
+      "active": false
+    },
+    {
+      "name": "tree-back",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-946187137-0",
+      "active": false
+    },
+    {
+      "name": "tree-far-right",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1361093768-0",
+      "active": false
+    },
+    {
+      "name": "tree-south-east",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1076627489-0",
+      "active": false
+    },
+    {
+      "name": "tree-south-west",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1651169300-0",
+      "active": false
+    },
+    {
+      "name": "tree-north-east",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-710057995-0",
+      "active": false
+    },
+    {
+      "name": "tree-fore",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-213918096-0",
+      "active": false
+    },
+    {
+      "name": "Przęsło 4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1102405424-0",
+      "active": false
+    },
+    {
+      "name": "Przęsło 5",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2134892356-0",
+      "active": false
+    },
+    {
+      "name": "Płot · malowane przęsła",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-470136836-0",
+      "active": false
+    },
+    {
+      "name": "Ścieżka od furtki do domku",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1182457189-0",
+      "active": false
+    },
+    {
+      "name": "Furtka · wejście ścieżki",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1886423879-0",
+      "active": false
+    },
+    {
+      "name": "Latarnia przy ganku",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1008458340-0",
+      "active": false
+    },
+    {
+      "name": "Dziewczynka · referencja Garderoby",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1721533152-0",
+      "active": false
+    },
+    {
+      "name": "Ścieżka między rabatami",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-635462675-0",
+      "active": false
+    }
+  ],
+  "credits": 0
+}

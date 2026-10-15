@@ -1,0 +1,13 @@
+{
+  "play": false,
+  "dirty": false,
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "sceneSha256": "f85f3803ef61a55bf99e56a5779c2d20ca6ca6bd5f3fc65a5b2ace8fe6fa8348",
+  "protectedRoots": 43,
+  "beds": 6,
+  "flowers": 36,
+  "layoutPass": true,
+  "layoutChecks": 42,
+  "graphicsSort": "CustomAxis",
+  "axis": "(0.00, 1.00, 0.00)"
+}

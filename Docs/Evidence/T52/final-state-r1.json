@@ -1,0 +1,29 @@
+﻿{
+  "success": true,
+  "command": "command eval_file",
+  "data": {
+    "command": "eval_file",
+    "parameters": {
+      "file": "AgentScripts/T52R1Final.eval.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "play": false,
+        "dirty": false,
+        "compilationFailed": false,
+        "validator": true,
+        "protectedRoots": 43
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

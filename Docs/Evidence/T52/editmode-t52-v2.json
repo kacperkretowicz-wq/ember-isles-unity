@@ -1,0 +1,38 @@
+﻿{
+  "Summary": {
+    "Total": 3,
+    "Passed": 3,
+    "Failed": 0,
+    "Skipped": 0,
+    "Inconclusive": 0
+  },
+  "Results": [
+    {
+      "FullName": "T52GardenLayoutTests.ProtectedArtworkIdentityAndImporterMetadataSurviveTheExplicitLayoutChange",
+      "Status": "Passed",
+      "Duration": 0.6674921,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T52GardenLayoutTests.SixBedsTouchInADiamondThreeByTwoBlockWithOneFlowerScale",
+      "Status": "Passed",
+      "Duration": 0.1635549,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T52GardenLayoutTests.SurplusPropsAreRetainedInactiveAndCategoryScalesAreConsistent",
+      "Status": "Passed",
+      "Duration": 0.2056229,
+      "Message": null,
+      "StackTrace": null
+    }
+  ],
+  "Duration": 4.36,
+  "StatusPath": null,
+  "Mode": "EditMode",
+  "FilterApplied": "testname: T52GardenLayoutTests",
+  "success": true,
+  "result": null
+}

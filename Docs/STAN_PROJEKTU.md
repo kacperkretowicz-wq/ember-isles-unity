@@ -3,6 +3,33 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 15.10.2026 — T52 v3, runda 3 (testy i samoocena zakończone)
+
+- Wynik: EditMode 41/41 PASS (38,79 s), PlayMode 3/3 PASS (6,13 s), LayoutValidator 54/54 PASS. Scena r2 na nowych regułach dała FAIL (before: `/workspace/koordynacja/logs/t52-r3-validator-before.json`). Samoocena L1–L9 PASS, otwarte FAIL: brak. Kadr: `Docs/Evidence/T52/after.png`, compare lewo gra / prawo makieta, A/B `ab-v3r3-r1.png`. Publikacja jednym pushem z t52-delivery na PR #12, bez merge i bez zmiany opisu. Bez Gemini/Antigravity.
+
+## 15.10.2026 — T52 v3, runda 2 (testy i samoocena zakończone)
+
+- Wynik końcowy: EditMode 41/41 PASS (42,76 s), PlayMode 3/3 PASS (6,46 s), 0 FAIL/skip, LayoutValidator 49/49 PASS. Po obu testach 3797/3797 źródeł zgodnych, grafiki/metadane 3338/3338 bez zmian, 5880 wcześniejszych ID sceny i 43 korzenie ochrony zachowane. Żywy Editor poza Play, zapisany, QA override pusty, 0 aktywnych Evidence, normalnego profilu brak przed/po. Samoocena zakończona w iteracji 3/4, L1–L9 PASS, otwarte FAIL w tej rundzie: brak. Nadpisane after/after-empty/compare-v3/plot-v3, A/B r1–r3, XML/JSON i pełne checklisty w Docs/Evidence/T52/README.md (sekcja Runda 2); stała checklista Docs/Plan/LOGIKA_SCENY.md. Publikacja jednym pushem z t52-delivery do istniejącego PR #12; SHA i wynik zapisuje końcowy raport/receipt poza repo. Bez merge, edycji opisu PR, Gemini/Antigravity, pakietów lub kredytów.
+
+- Końcowe EditMode batchmode: 41/41 PASS, 0 FAIL/skip, 42,76 s. Walidator końcowy po reloadzie: 49/49 PASS. Po EM 3797/3797 plików źródeł zgodnych z żywym projektem. PlayMode trwa w tym samym odrębnym worktree, bez zmian żywego Editora.
+
+- Rozszerzone EditMode: 40/40 PASS (41,98 s), wszystkie L1–L9 z celową regresją. Domknięto dodatkowo pomiar rzeczywistych słupków (nie tylko środków przęseł); ostatnia wersja wymaga 41 testów i 49 pomiarów, bez zmiany kadru R3. Żywy Editor: Play=false, dirty=false, QA override pusty, 0 aktywnych komponentów Evidence, normalnego profilu i jego .bak/.tmp brak.
+
+- Pierwsze EditMode batchmode: 38/38 PASS (41,14 s), w tym 7 celowo zepsutych przypadków L1–L6/L8 odrzuconych przez walidator. Dodatkowy przegląd domknął wymaganie jawnej listy dozwolonych obiektów (34 grupy/obiekty, liczebność kategorii z makiety) i dodał negatywne przypadki L7/L9; powtórzenie EditMode wymagane dla tej wersji. Grafiki/metadane: 3338/3338 plików bez zmian; 5880/5880 starych ID sceny zachowane.
+
+- Iteracja 3: 47/47 pomiarów LayoutValidator PASS; otwarto A/B r1–r3 i render całej działki. Basia/stół, towar, dwa znaczniki, granice, ścieżki, ciągły płot i brama NE w kadrze — samoocena PASS; stare cienie zarchiwizowane, punkty dojścia rabat na rzeczywistych krawędziach. Dodano kontrolowane regresje L1–L6/L8 do testów. To wynik Editora, testy batchmode i publikacja jeszcze przed nami.
+
+- Przejęcie po limicie konta 2 (16:59): przeczytano diff, wymagane dokumenty i otwarto ponownie 12 obrazów wzorców; zachowano przejętą pracę i kopię handoff poza repo. Zastała iteracja 2 już wyrenderowana: płot/rabaty i kapsuły poprawione, nadal FAIL dojść do 3 rabat (0,497–0,617u) i nieopisanych podwójnych cieni. Kopia delivery ponownie fetch + ff-only: aktualna b6e3675. Dalej tylko iteracje 3–4; testy nadal wyłącznie w worktree.
+
+- Zlecenie poprawek PR #12, wejście b6e3675. Kopia t52-delivery zsynchronizowana z origin (ff-only, bez nowych zmian). Jeden operator istniejącego Editora xvfb :99. Otworzono 12 wzorców T52/v3 oraz bieżące compare-v3. Zakres: Basia/stragan, płot/granice/ścieżki/znaczniki, ogólny walidator L1–L9, dokumentacja i dowody; testy tylko na osobnym worktree, jeden końcowy push. Kopia wejścia poza repo: /workspace/koordynacja/backup/t52-v3r2-before. Wyniki poprzedniej rundy są historyczne.
+- Iteracja 1: Basia obok stołu i towar PASS; FAIL płotu przecinającego rabaty, małego tekstu kapsuł i dojścia przez miejsce przyszłej pary. Stary test kamery uwzględniał niewidoczne rogi pod HUD/dokiem: przy marginesie 2 kratek wykluczał pokazanie płotu w użytecznym kadrze v3. Korekta ogranicza rzeczywisty obszar świata y=0,10…0,85; margines 2 bez zmian, osobny test panoramowania. Obecne FAIL nie są odbiorem.
+
+## 15.10.2026 — T52 v3 (Linux, wypchnięte; otwarte FAIL wizualne)
+
+- Start df090fe, codex/t52-uklad-ogrodu; jeden operator. Przeczytano dokumenty T52, otwarto wszystkie 6 obrazów v3 i 6 starszych wzorców. Zakres: scena, manifest ochrony, granice parceli/kadr, walidator i dowody; 0 kredytów/pakietów.
+- CLI nie widzi PID Editora w izolacji procesów; połączenie bezpośrednim lokalnym MCP działa. Nie uruchomiono drugiego Editora ani Play/testów w żywym projekcie. Wyniki poprzednich rund pozostają historyczne.
+- Scena i manifest przebudowane przez Editor API; wejście zabezpieczone w Library/T52/v3-before. Samokontrola v3 r1: FAIL (dom/sortowanie, ikona straganu, kafle ścieżek). R2: dom i ścieżki poprawione; FAIL pozy Basi i początkowego znacznika. Nowy walidator mierzy działkę/siatkę/bramy/kadr i ograniczenie kamery. R3 po reloadzie: 27/28 PASS; FAIL wejścia ścieżki w bramę SW, korekta w r4. Zachowano 4916/4916 wejściowych ID sceny, 43/43 ID ochrony i niezmienione metadane importów. R4: 28/28 pomiarów PASS, 4 iteracje zakończone; otwarte FAIL wizualne: płot za domem, przerwy rysunku płotu w oddaleniu (AABB stykają się), wygląd fundamentu. Dowody after/after-empty/compare-v3/ab-v3-r1…r4/plot-v3 i README. Git żywego projektu tylko do odczytu; commit/push z kopii /workspace/koordynacja/t52-delivery, testowy worktree obok. EditMode na 05a4e4d: 31/31 PASS; pierwsze uruchomienie zatrzymane przed testami przez read-only UPM cache. Po kopii cache działa. Przegląd przywrócił aktywność niewidocznego narzędzia podlewania (geometria kadru bez zmian); Końcowe EM na 7770e91: 31/31 PASS, 0 FAIL/skip, 3791 źródeł zgodnych z żywym projektem; PM 3/3 PASS, 0 FAIL/skip; po obu testach 3791/3791 źródeł zgodnych. Scena zapisana, Play=false, dirty=[], profil normalny nie istniał przed i po. Publikacja z kopii t52-delivery z powodu read-only .git żywego projektu, jeden push wykonany: df090fe → b6e3675; brak merge PR i zmian opisu. Potwierdzenie publikacji dopisane lokalnie po jedynym pushu (bez kolejnego commita/pushu). Otwarte trzy FAIL wizualne opisane w README.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
@@ -317,3 +344,30 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 - **PR #29:** `Assets/Editor/AgentAutomation` (aktywne przy `agent-mode.on` / `EMBER_AGENT_MODE=1`): zapis scen przed Play, Game view „Play Unfocused”, `PrepareForExternalChange()` / `RestoreAfterExternalChange()` wokół operacji git, `AgentDialogs`.
 - **Na PC:** watchdog okien `unity-dialog-watchdog.ps1` (Reload tylko przy czystej scenie, Save przy pytaniu o zapis, reszta → `dialog-alert.txt`); HKCU `ForegroundLockTimeout` = 2147483647 (kopia w `backup-1015`); Codex 2 `[windows] sandbox = "unelevated"` (bez UAC, test 10:34). UAC systemu nie ruszany.
 - **MCP Unity (decyzja właściciela 10:33):** lokalny serwer `unity mcp --project-path <ember-unity>` (com.unity.pipeline, bez tokenu chmury) zarejestrowany w Codex 1/2 (`unity_editor`) i Grok (`unity-pipeline`). Test na żywym Editorze odpali się sam po zwolnieniu Editora przez Codex 1 (`ember-agent-logs\mcp-test\mcp-test-report.txt`).
+
+
+### 15.10.2026 — Codex 2, T52 v2 runda 2 w toku
+- Jedyny operator Unity PID 37020: Codex 2, przejęcie zlecone przez właściciela. Start 9b51b5f; scena zapisana, dirty=false, Play=false.
+- Zlecony merge origin/main d831443: konflikt wyłącznie STAN; zachowano pełną wersję main i ten wpis T52. Kod/scena bez konfliktów. Przygotowanie przez AgentAutomation.PrepareForExternalChange, bez fokusu.
+- Historyczna runda 1: LayoutValidator 32/32, EM 29/29, PM 2/2, Gemini 8/10 według koordynatora. Nowa runda: dock 5 pozycji, bez zwierząt, podgląd pustego startu, krzesło/Halina/cień Zdzisława. Wyniki nowej rundy oczekują.
+- Zakres zapisu: scena i manifest ochrony, GardenHudFocus/nawigacja, T52 validator/testy, dowody T52, STAN, opis PR12 i raport przekazania. 0 kredytów/pakietów; brak merge PR.
+
+- Runda 2: zmiany sceny i UI zapisane; samokontrola w 4 etapach (próbki diagnostyczne w etapach), 6/36 i reload po pustym podglądzie. LayoutValidator 42/42 PASS (nowy wynik); macierz 540×960/390×844, Safe Area pełna i top44/bottom34. Osobna kopia Library/T52/R2Validation z bazą 0e5a403 i jawną listą źródeł, Library przez robocopy z poprzedniej kopii T07. Testy batchmode w toku, bez Play/fokusu w żywym Editorze.
+
+- Nowy wynik rundy 2: batchmode EditMode **29/29 PASS**, 0 FAIL/skip (XML w dowodach); PlayMode uruchomiony w tej samej osobnej kopii. Pierwsza próba nie doszła do testów z powodu filtra kopiowania cache; brakujące ColorBlock/UnlockReloadAssembliesTask uzupełniono z poprzedniej Library, bez instalacji lub edycji pakietów.
+
+- Runda 2: **PlayMode 3/3 PASS**, EditMode 29/29 PASS, LayoutValidator 42/42 PASS. Samokontrola nowych punktów PASS, odziedziczony jawny wyjątek literalnych proporcji NPC/dom i braki białych mebli/płotu pozostają do odbioru. Dowody after/after-empty + porównania 07 i dodatkowe 390×844. 4902 wcześniejsze ID zachowane, +14 ID przycisku. Normalny profil SHA256 bez zmian; scena Play=false/dirty=false/6/36/43. Jeden push przygotowany; Gemini tylko koordynator, PR12 WYMAGA AKCEPTACJI WLASCICIELA.
+
+- Publikacja rundy 2: HEAD **6cb77fb**, jeden zwykły push; PR12 opis zaktualizowany. Nowy origin/main **7cbc77a** (PR32 self-hosted CI) doszedł po merge d831443: podgląd merge-tree wykazuje nowy konflikt .github/workflows/ci.yml. GitHub CONFLICTING, brak checks (nie PASS). Bez drugiego merge/pushu, restartu CI i merge PR. Ten odczyt publikacji dopisany lokalnie po jedynym pushu; koordynator uzgadnia nowy CI. Scena z dysku: Play=false/dirty=false, 6/36/43, 42/42 PASS.
+
+## T52 v2 runda 3 — w toku (15.10.2026)
+
+Codex 2, jedyny operator Editora w rundzie. Merge origin/main 7cbc77a w toku; konflikt ci.yml rozwiązany wersją main (self-hosted bok016-ember). Poprawki po ocenie koordynatora Gemini 7/10, fix_first; lokalne testy rundy 3 jeszcze niewykonane. Kopia stanu wejściowego: Library/T52/r3-backup.
+
+- Runda 3: plan PNG przed zmianami, korekta właściciela 12:06/12:07 uwzględniona. Samokontrola 3 iteracje; 49/49 LayoutValidator PASS po zapisie/reloadzie. Wszystkie ławki przy obwodzie i luźne kamienie/łaty odłożone, 2 krótkie ciągi płotów, osobne miejsce drzewa, odsłonięty kącik Basi. Rabaty bez zmian: równy zerowy odstęp, dozwolone role, 0 kolizji płot/meble–drzewo/rabaty, wolny pas dostępu .30u. Świeże 540x960/390x844 + puste podglądy; lokalny batchmode EM/PM jeszcze w toku.
+
+- Runda 3, pierwsza próba EM: 19/29 PASS, 10 błędów SetUp (brak NativeGarden po wczytaniu sceny w kopii), bez wejścia w asercje T02/T52. Hashe 3787 źródeł zgodne. Diagnostyka/reimport sceny i skryptu tylko w batch kopii, wynik próby zachowany jako editmode-r3-attempt1.*. Nie jest to końcowy wynik testów.
+
+- Runda 3: ponowiony EditMode **29/29 PASS**, 0 FAIL/skip. W pierwszym starcie po skopiowaniu cache mapowanie MonoScript było niegotowe (NativeGarden.GetClass=NULL, 6 brakujących komponentów w kopii); diagnostyczny import + kolejny start odtworzył mapowanie. Źródła produkcyjne bez zmian. PlayMode batchmode w toku.
+
+- **Końcowy wynik rundy 3: LayoutValidator 49/49 PASS, EditMode 29/29 PASS, PlayMode 3/3 PASS**. 3 iteracje samokontroli, 4916/4916 ID sceny zachowane, świeże PNG 540x960 i 390x844 (pełne/puste) oraz plan-r3 i porównania. Scena z dysku: Play=false/dirty=false, 6/36/43, normalny profil hash bez zmian, dialog-alert.txt nie istnieje. Test-source-r3: źródła zgodne; tylko automatyczne 3 pliki SDK w kopii zachowano i odtworzono po testach. Jeden końcowy commit zawiera merge 7cbc77a i poprawki, jeden push na gałąź T52; bez merge PR/main push. PR12 WYMAGA AKCEPTACJI WLASCICIELA, Gemini >=8/10 robi dopiero koordynator. Braki białych assetów T06/Scenario i jawny wyjątek proporcji NPC/dom opisane w README.

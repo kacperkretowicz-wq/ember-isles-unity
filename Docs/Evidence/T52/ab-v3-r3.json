@@ -1,0 +1,1764 @@
+{
+  "schema_version": 1,
+  "card": "T52",
+  "round": "3",
+  "date": "2026-10-15T16:23:34+02:00",
+  "labels": [
+    "WZORZEC",
+    "KANDYDAT",
+    "DIFF"
+  ],
+  "images": {
+    "reference": {
+      "path": "/workspace/ember-unity/Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png",
+      "filename": "makieta-v3-start.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "1fe1f2a993ebe2d5b94123b239e9b586f5dd5c1ce3e132e02b7ccfef07cae783"
+    },
+    "candidate": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/iter3.png",
+      "filename": "iter3.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "1fc709d26336119a3b19a4e21edd72b580bde34fae4dfdcdd65a555bc326885c"
+    },
+    "previous": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/iter2.png",
+      "filename": "iter2.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "90d4c9ee2e312a968eabe42df142526a63cee69e71ad3100cd6c68d29a357e93"
+    }
+  },
+  "analysis": {
+    "mode": "previous_round",
+    "quality_score": null,
+    "threshold": 16,
+    "threshold_rule": "max(abs(RGB difference)) > threshold",
+    "coordinate_space": "oriented candidate pixels; bbox [left, top, right, bottom), 8-connected",
+    "analysis_size": [
+      1080,
+      2340
+    ],
+    "changed_pixels": 520232,
+    "changed_percent": 20.585312,
+    "compared_pixels": 2527200,
+    "alignment": {
+      "method": "identity",
+      "previous_size": [
+        1080,
+        2340
+      ],
+      "mapped_size": [
+        1080,
+        2340
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "overlap_bbox": [
+        0,
+        0,
+        1080,
+        2340
+      ]
+    },
+    "bbox": [
+      72,
+      63,
+      1067,
+      2320
+    ],
+    "region_min_area": 16,
+    "regions": [
+      {
+        "bbox": [
+          145,
+          467,
+          935,
+          1207
+        ],
+        "changed_pixels": 242338
+      },
+      {
+        "bbox": [
+          148,
+          1378,
+          1067,
+          2127
+        ],
+        "changed_pixels": 239157
+      },
+      {
+        "bbox": [
+          838,
+          1313,
+          934,
+          1448
+        ],
+        "changed_pixels": 6322
+      },
+      {
+        "bbox": [
+          511,
+          655,
+          793,
+          815
+        ],
+        "changed_pixels": 4623
+      },
+      {
+        "bbox": [
+          588,
+          736,
+          720,
+          811
+        ],
+        "changed_pixels": 1835
+      },
+      {
+        "bbox": [
+          611,
+          591,
+          759,
+          678
+        ],
+        "changed_pixels": 1529
+      },
+      {
+        "bbox": [
+          666,
+          798,
+          743,
+          846
+        ],
+        "changed_pixels": 1243
+      },
+      {
+        "bbox": [
+          423,
+          209,
+          487,
+          235
+        ],
+        "changed_pixels": 932
+      },
+      {
+        "bbox": [
+          238,
+          2282,
+          302,
+          2320
+        ],
+        "changed_pixels": 903
+      },
+      {
+        "bbox": [
+          814,
+          1332,
+          846,
+          1379
+        ],
+        "changed_pixels": 874
+      },
+      {
+        "bbox": [
+          626,
+          999,
+          656,
+          1042
+        ],
+        "changed_pixels": 857
+      },
+      {
+        "bbox": [
+          822,
+          879,
+          851,
+          919
+        ],
+        "changed_pixels": 731
+      },
+      {
+        "bbox": [
+          822,
+          843,
+          851,
+          883
+        ],
+        "changed_pixels": 673
+      },
+      {
+        "bbox": [
+          668,
+          2280,
+          724,
+          2313
+        ],
+        "changed_pixels": 635
+      },
+      {
+        "bbox": [
+          981,
+          212,
+          1028,
+          239
+        ],
+        "changed_pixels": 595
+      },
+      {
+        "bbox": [
+          813,
+          1449,
+          832,
+          1477
+        ],
+        "changed_pixels": 417
+      },
+      {
+        "bbox": [
+          302,
+          2287,
+          348,
+          2313
+        ],
+        "changed_pixels": 414
+      },
+      {
+        "bbox": [
+          522,
+          1248,
+          546,
+          1272
+        ],
+        "changed_pixels": 412
+      },
+      {
+        "bbox": [
+          553,
+          749,
+          576,
+          777
+        ],
+        "changed_pixels": 349
+      },
+      {
+        "bbox": [
+          980,
+          2287,
+          1016,
+          2312
+        ],
+        "changed_pixels": 335
+      },
+      {
+        "bbox": [
+          589,
+          2276,
+          611,
+          2311
+        ],
+        "changed_pixels": 306
+      },
+      {
+        "bbox": [
+          470,
+          2282,
+          496,
+          2313
+        ],
+        "changed_pixels": 291
+      },
+      {
+        "bbox": [
+          370,
+          212,
+          390,
+          235
+        ],
+        "changed_pixels": 286
+      },
+      {
+        "bbox": [
+          247,
+          63,
+          275,
+          102
+        ],
+        "changed_pixels": 280
+      },
+      {
+        "bbox": [
+          960,
+          213,
+          982,
+          238
+        ],
+        "changed_pixels": 280
+      },
+      {
+        "bbox": [
+          562,
+          80,
+          587,
+          114
+        ],
+        "changed_pixels": 277
+      },
+      {
+        "bbox": [
+          938,
+          212,
+          959,
+          239
+        ],
+        "changed_pixels": 276
+      },
+      {
+        "bbox": [
+          882,
+          206,
+          911,
+          239
+        ],
+        "changed_pixels": 251
+      },
+      {
+        "bbox": [
+          912,
+          212,
+          937,
+          239
+        ],
+        "changed_pixels": 249
+      },
+      {
+        "bbox": [
+          885,
+          2282,
+          914,
+          2312
+        ],
+        "changed_pixels": 234
+      },
+      {
+        "bbox": [
+          72,
+          2282,
+          95,
+          2313
+        ],
+        "changed_pixels": 226
+      },
+      {
+        "bbox": [
+          752,
+          2280,
+          763,
+          2312
+        ],
+        "changed_pixels": 221
+      },
+      {
+        "bbox": [
+          391,
+          216,
+          422,
+          235
+        ],
+        "changed_pixels": 216
+      },
+      {
+        "bbox": [
+          547,
+          1029,
+          560,
+          1054
+        ],
+        "changed_pixels": 213
+      },
+      {
+        "bbox": [
+          954,
+          2288,
+          977,
+          2313
+        ],
+        "changed_pixels": 213
+      },
+      {
+        "bbox": [
+          589,
+          80,
+          619,
+          115
+        ],
+        "changed_pixels": 209
+      },
+      {
+        "bbox": [
+          222,
+          63,
+          242,
+          103
+        ],
+        "changed_pixels": 201
+      },
+      {
+        "bbox": [
+          724,
+          2287,
+          751,
+          2313
+        ],
+        "changed_pixels": 201
+      },
+      {
+        "bbox": [
+          539,
+          2287,
+          561,
+          2320
+        ],
+        "changed_pixels": 193
+      },
+      {
+        "bbox": [
+          134,
+          2287,
+          158,
+          2313
+        ],
+        "changed_pixels": 187
+      },
+      {
+        "bbox": [
+          927,
+          2280,
+          952,
+          2313
+        ],
+        "changed_pixels": 187
+      },
+      {
+        "bbox": [
+          279,
+          63,
+          311,
+          103
+        ],
+        "changed_pixels": 185
+      },
+      {
+        "bbox": [
+          914,
+          2280,
+          925,
+          2312
+        ],
+        "changed_pixels": 177
+      },
+      {
+        "bbox": [
+          160,
+          2287,
+          184,
+          2320
+        ],
+        "changed_pixels": 176
+      },
+      {
+        "bbox": [
+          517,
+          2288,
+          538,
+          2312
+        ],
+        "changed_pixels": 171
+      },
+      {
+        "bbox": [
+          675,
+          2287,
+          693,
+          2306
+        ],
+        "changed_pixels": 168
+      },
+      {
+        "bbox": [
+          744,
+          675,
+          802,
+          713
+        ],
+        "changed_pixels": 156
+      },
+      {
+        "bbox": [
+          499,
+          2287,
+          517,
+          2312
+        ],
+        "changed_pixels": 139
+      },
+      {
+        "bbox": [
+          889,
+          212,
+          903,
+          233
+        ],
+        "changed_pixels": 137
+      },
+      {
+        "bbox": [
+          737,
+          923,
+          765,
+          945
+        ],
+        "changed_pixels": 128
+      },
+      {
+        "bbox": [
+          766,
+          2288,
+          775,
+          2312
+        ],
+        "changed_pixels": 121
+      },
+      {
+        "bbox": [
+          270,
+          2293,
+          283,
+          2307
+        ],
+        "changed_pixels": 119
+      },
+      {
+        "bbox": [
+          650,
+          1649,
+          670,
+          1662
+        ],
+        "changed_pixels": 119
+      },
+      {
+        "bbox": [
+          265,
+          1666,
+          288,
+          1680
+        ],
+        "changed_pixels": 118
+      },
+      {
+        "bbox": [
+          454,
+          1811,
+          476,
+          1825
+        ],
+        "changed_pixels": 118
+      },
+      {
+        "bbox": [
+          273,
+          1650,
+          293,
+          1662
+        ],
+        "changed_pixels": 117
+      },
+      {
+        "bbox": [
+          642,
+          1666,
+          665,
+          1680
+        ],
+        "changed_pixels": 117
+      },
+      {
+        "bbox": [
+          839,
+          1795,
+          859,
+          1807
+        ],
+        "changed_pixels": 117
+      },
+      {
+        "bbox": [
+          831,
+          1811,
+          854,
+          1825
+        ],
+        "changed_pixels": 116
+      },
+      {
+        "bbox": [
+          288,
+          70,
+          303,
+          96
+        ],
+        "changed_pixels": 115
+      },
+      {
+        "bbox": [
+          462,
+          1504,
+          482,
+          1517
+        ],
+        "changed_pixels": 115
+      },
+      {
+        "bbox": [
+          642,
+          1956,
+          665,
+          1970
+        ],
+        "changed_pixels": 115
+      },
+      {
+        "bbox": [
+          737,
+          933,
+          763,
+          954
+        ],
+        "changed_pixels": 115
+      },
+      {
+        "bbox": [
+          650,
+          1940,
+          670,
+          1952
+        ],
+        "changed_pixels": 114
+      },
+      {
+        "bbox": [
+          454,
+          1521,
+          476,
+          1535
+        ],
+        "changed_pixels": 113
+      },
+      {
+        "bbox": [
+          462,
+          1795,
+          482,
+          1807
+        ],
+        "changed_pixels": 112
+      },
+      {
+        "bbox": [
+          801,
+          2287,
+          821,
+          2313
+        ],
+        "changed_pixels": 108
+      },
+      {
+        "bbox": [
+          396,
+          2288,
+          405,
+          2312
+        ],
+        "changed_pixels": 106
+      },
+      {
+        "bbox": [
+          777,
+          2293,
+          798,
+          2313
+        ],
+        "changed_pixels": 105
+      },
+      {
+        "bbox": [
+          586,
+          1024,
+          590,
+          1051
+        ],
+        "changed_pixels": 104
+      },
+      {
+        "bbox": [
+          502,
+          1508,
+          520,
+          1520
+        ],
+        "changed_pixels": 101
+      },
+      {
+        "bbox": [
+          882,
+          1798,
+          898,
+          1808
+        ],
+        "changed_pixels": 101
+      },
+      {
+        "bbox": [
+          316,
+          1653,
+          332,
+          1663
+        ],
+        "changed_pixels": 99
+      },
+      {
+        "bbox": [
+          563,
+          2279,
+          582,
+          2311
+        ],
+        "changed_pixels": 99
+      },
+      {
+        "bbox": [
+          693,
+          1943,
+          709,
+          1954
+        ],
+        "changed_pixels": 96
+      },
+      {
+        "bbox": [
+          504,
+          1798,
+          520,
+          1808
+        ],
+        "changed_pixels": 95
+      },
+      {
+        "bbox": [
+          731,
+          2293,
+          744,
+          2307
+        ],
+        "changed_pixels": 95
+      },
+      {
+        "bbox": [
+          571,
+          2281,
+          587,
+          2313
+        ],
+        "changed_pixels": 94
+      },
+      {
+        "bbox": [
+          407,
+          2288,
+          429,
+          2313
+        ],
+        "changed_pixels": 92
+      },
+      {
+        "bbox": [
+          124,
+          2280,
+          132,
+          2312
+        ],
+        "changed_pixels": 90
+      },
+      {
+        "bbox": [
+          456,
+          1519,
+          470,
+          1528
+        ],
+        "changed_pixels": 90
+      },
+      {
+        "bbox": [
+          644,
+          677,
+          659,
+          690
+        ],
+        "changed_pixels": 90
+      },
+      {
+        "bbox": [
+          833,
+          1810,
+          848,
+          1819
+        ],
+        "changed_pixels": 90
+      },
+      {
+        "bbox": [
+          645,
+          1664,
+          659,
+          1674
+        ],
+        "changed_pixels": 89
+      },
+      {
+        "bbox": [
+          267,
+          1664,
+          281,
+          1674
+        ],
+        "changed_pixels": 88
+      },
+      {
+        "bbox": [
+          456,
+          1810,
+          470,
+          1819
+        ],
+        "changed_pixels": 88
+      },
+      {
+        "bbox": [
+          645,
+          1955,
+          659,
+          1964
+        ],
+        "changed_pixels": 88
+      },
+      {
+        "bbox": [
+          755,
+          737,
+          776,
+          755
+        ],
+        "changed_pixels": 88
+      },
+      {
+        "bbox": [
+          370,
+          2293,
+          385,
+          2312
+        ],
+        "changed_pixels": 84
+      },
+      {
+        "bbox": [
+          569,
+          2293,
+          580,
+          2307
+        ],
+        "changed_pixels": 83
+      },
+      {
+        "bbox": [
+          775,
+          903,
+          779,
+          940
+        ],
+        "changed_pixels": 83
+      },
+      {
+        "bbox": [
+          393,
+          640,
+          415,
+          645
+        ],
+        "changed_pixels": 77
+      },
+      {
+        "bbox": [
+          106,
+          2288,
+          120,
+          2312
+        ],
+        "changed_pixels": 75
+      },
+      {
+        "bbox": [
+          934,
+          2293,
+          945,
+          2307
+        ],
+        "changed_pixels": 72
+      },
+      {
+        "bbox": [
+          167,
+          2293,
+          178,
+          2307
+        ],
+        "changed_pixels": 68
+      },
+      {
+        "bbox": [
+          734,
+          951,
+          753,
+          967
+        ],
+        "changed_pixels": 68
+      },
+      {
+        "bbox": [
+          290,
+          2278,
+          302,
+          2287
+        ],
+        "changed_pixels": 67
+      },
+      {
+        "bbox": [
+          886,
+          1457,
+          892,
+          1471
+        ],
+        "changed_pixels": 67
+      },
+      {
+        "bbox": [
+          308,
+          2277,
+          319,
+          2286
+        ],
+        "changed_pixels": 63
+      },
+      {
+        "bbox": [
+          691,
+          1653,
+          709,
+          1666
+        ],
+        "changed_pixels": 63
+      },
+      {
+        "bbox": [
+          895,
+          2288,
+          903,
+          2300
+        ],
+        "changed_pixels": 60
+      },
+      {
+        "bbox": [
+          385,
+          2288,
+          392,
+          2312
+        ],
+        "changed_pixels": 56
+      },
+      {
+        "bbox": [
+          368,
+          2287,
+          384,
+          2308
+        ],
+        "changed_pixels": 54
+      },
+      {
+        "bbox": [
+          597,
+          89,
+          607,
+          102
+        ],
+        "changed_pixels": 53
+      },
+      {
+        "bbox": [
+          760,
+          773,
+          773,
+          787
+        ],
+        "changed_pixels": 52
+      },
+      {
+        "bbox": [
+          98,
+          2280,
+          106,
+          2312
+        ],
+        "changed_pixels": 50
+      },
+      {
+        "bbox": [
+          919,
+          217,
+          930,
+          225
+        ],
+        "changed_pixels": 50
+      },
+      {
+        "bbox": [
+          331,
+          2301,
+          341,
+          2308
+        ],
+        "changed_pixels": 48
+      },
+      {
+        "bbox": [
+          183,
+          899,
+          185,
+          923
+        ],
+        "changed_pixels": 46
+      },
+      {
+        "bbox": [
+          350,
+          2292,
+          359,
+          2312
+        ],
+        "changed_pixels": 45
+      },
+      {
+        "bbox": [
+          409,
+          220,
+          417,
+          231
+        ],
+        "changed_pixels": 45
+      },
+      {
+        "bbox": [
+          765,
+          2278,
+          776,
+          2287
+        ],
+        "changed_pixels": 45
+      },
+      {
+        "bbox": [
+          546,
+          2300,
+          555,
+          2308
+        ],
+        "changed_pixels": 44
+      },
+      {
+        "bbox": [
+          799,
+          2293,
+          815,
+          2307
+        ],
+        "changed_pixels": 44
+      },
+      {
+        "bbox": [
+          718,
+          764,
+          727,
+          772
+        ],
+        "changed_pixels": 43
+      },
+      {
+        "bbox": [
+          351,
+          2287,
+          367,
+          2295
+        ],
+        "changed_pixels": 42
+      },
+      {
+        "bbox": [
+          695,
+          1653,
+          704,
+          1659
+        ],
+        "changed_pixels": 42
+      },
+      {
+        "bbox": [
+          262,
+          763,
+          277,
+          772
+        ],
+        "changed_pixels": 39
+      },
+      {
+        "bbox": [
+          462,
+          923,
+          476,
+          936
+        ],
+        "changed_pixels": 39
+      },
+      {
+        "bbox": [
+          407,
+          2293,
+          422,
+          2305
+        ],
+        "changed_pixels": 38
+      },
+      {
+        "bbox": [
+          413,
+          2300,
+          422,
+          2308
+        ],
+        "changed_pixels": 37
+      },
+      {
+        "bbox": [
+          778,
+          2287,
+          798,
+          2298
+        ],
+        "changed_pixels": 36
+      },
+      {
+        "bbox": [
+          141,
+          2292,
+          151,
+          2299
+        ],
+        "changed_pixels": 35
+      },
+      {
+        "bbox": [
+          104,
+          2284,
+          114,
+          2297
+        ],
+        "changed_pixels": 34
+      },
+      {
+        "bbox": [
+          395,
+          2278,
+          405,
+          2287
+        ],
+        "changed_pixels": 34
+      },
+      {
+        "bbox": [
+          763,
+          575,
+          773,
+          588
+        ],
+        "changed_pixels": 34
+      },
+      {
+        "bbox": [
+          806,
+          2301,
+          815,
+          2308
+        ],
+        "changed_pixels": 32
+      },
+      {
+        "bbox": [
+          801,
+          595,
+          811,
+          603
+        ],
+        "changed_pixels": 31
+      },
+      {
+        "bbox": [
+          293,
+          1692,
+          302,
+          1696
+        ],
+        "changed_pixels": 30
+      },
+      {
+        "bbox": [
+          325,
+          2288,
+          333,
+          2295
+        ],
+        "changed_pixels": 29
+      },
+      {
+        "bbox": [
+          482,
+          1547,
+          491,
+          1551
+        ],
+        "changed_pixels": 29
+      },
+      {
+        "bbox": [
+          787,
+          642,
+          796,
+          653
+        ],
+        "changed_pixels": 29
+      },
+      {
+        "bbox": [
+          257,
+          803,
+          269,
+          812
+        ],
+        "changed_pixels": 28
+      },
+      {
+        "bbox": [
+          671,
+          1692,
+          679,
+          1696
+        ],
+        "changed_pixels": 28
+      },
+      {
+        "bbox": [
+          671,
+          1982,
+          679,
+          1987
+        ],
+        "changed_pixels": 28
+      },
+      {
+        "bbox": [
+          804,
+          669,
+          823,
+          675
+        ],
+        "changed_pixels": 28
+      },
+      {
+        "bbox": [
+          628,
+          1958,
+          635,
+          1963
+        ],
+        "changed_pixels": 27
+      },
+      {
+        "bbox": [
+          817,
+          1813,
+          824,
+          1818
+        ],
+        "changed_pixels": 27
+      },
+      {
+        "bbox": [
+          859,
+          1837,
+          868,
+          1841
+        ],
+        "changed_pixels": 27
+      },
+      {
+        "bbox": [
+          250,
+          1668,
+          258,
+          1673
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          439,
+          1813,
+          446,
+          1818
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          552,
+          985,
+          562,
+          993
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          628,
+          1668,
+          635,
+          1673
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          649,
+          849,
+          659,
+          858
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          728,
+          762,
+          742,
+          767
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          743,
+          756,
+          753,
+          762
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          743,
+          792,
+          753,
+          798
+        ],
+        "changed_pixels": 26
+      },
+      {
+        "bbox": [
+          439,
+          1522,
+          447,
+          1527
+        ],
+        "changed_pixels": 25
+      },
+      {
+        "bbox": [
+          482,
+          1837,
+          490,
+          1841
+        ],
+        "changed_pixels": 25
+      },
+      {
+        "bbox": [
+          577,
+          810,
+          583,
+          818
+        ],
+        "changed_pixels": 25
+      },
+      {
+        "bbox": [
+          636,
+          681,
+          645,
+          689
+        ],
+        "changed_pixels": 24
+      },
+      {
+        "bbox": [
+          989,
+          2287,
+          1002,
+          2291
+        ],
+        "changed_pixels": 24
+      },
+      {
+        "bbox": [
+          710,
+          1961,
+          716,
+          1967
+        ],
+        "changed_pixels": 23
+      },
+      {
+        "bbox": [
+          521,
+          1526,
+          527,
+          1531
+        ],
+        "changed_pixels": 22
+      },
+      {
+        "bbox": [
+          541,
+          2288,
+          548,
+          2295
+        ],
+        "changed_pixels": 22
+      },
+      {
+        "bbox": [
+          899,
+          1816,
+          905,
+          1821
+        ],
+        "changed_pixels": 22
+      },
+      {
+        "bbox": [
+          932,
+          2280,
+          937,
+          2290
+        ],
+        "changed_pixels": 22
+      },
+      {
+        "bbox": [
+          333,
+          1671,
+          338,
+          1676
+        ],
+        "changed_pixels": 21
+      },
+      {
+        "bbox": [
+          414,
+          930,
+          427,
+          941
+        ],
+        "changed_pixels": 21
+      },
+      {
+        "bbox": [
+          521,
+          1816,
+          527,
+          1821
+        ],
+        "changed_pixels": 21
+      },
+      {
+        "bbox": [
+          710,
+          1671,
+          716,
+          1676
+        ],
+        "changed_pixels": 21
+      },
+      {
+        "bbox": [
+          808,
+          1850,
+          812,
+          1858
+        ],
+        "changed_pixels": 20
+      },
+      {
+        "bbox": [
+          431,
+          1850,
+          434,
+          1858
+        ],
+        "changed_pixels": 19
+      },
+      {
+        "bbox": [
+          446,
+          1519,
+          452,
+          1525
+        ],
+        "changed_pixels": 19
+      },
+      {
+        "bbox": [
+          660,
+          841,
+          665,
+          847
+        ],
+        "changed_pixels": 19
+      },
+      {
+        "bbox": [
+          242,
+          1705,
+          245,
+          1713
+        ],
+        "changed_pixels": 18
+      },
+      {
+        "bbox": [
+          409,
+          2287,
+          421,
+          2290
+        ],
+        "changed_pixels": 18
+      },
+      {
+        "bbox": [
+          719,
+          730,
+          727,
+          735
+        ],
+        "changed_pixels": 18
+      },
+      {
+        "bbox": [
+          258,
+          1664,
+          263,
+          1670
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          431,
+          1560,
+          434,
+          1568
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          446,
+          1810,
+          452,
+          1816
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          522,
+          1480,
+          527,
+          1485
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          619,
+          1705,
+          623,
+          1713
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          635,
+          1955,
+          640,
+          1961
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          824,
+          1810,
+          829,
+          1816
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          838,
+          650,
+          848,
+          659
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          333,
+          1625,
+          338,
+          1630
+        ],
+        "changed_pixels": 16
+      },
+      {
+        "bbox": [
+          522,
+          1771,
+          527,
+          1776
+        ],
+        "changed_pixels": 16
+      },
+      {
+        "bbox": [
+          635,
+          1665,
+          640,
+          1671
+        ],
+        "changed_pixels": 16
+      },
+      {
+        "bbox": [
+          711,
+          1916,
+          715,
+          1921
+        ],
+        "changed_pixels": 16
+      }
+    ],
+    "note": "Descriptive changes only. Same camera, time, seed and animation state required for interpretation. No resizing for analysis."
+  },
+  "render": {
+    "size": [
+      1265,
+      1074
+    ],
+    "panels": [
+      {
+        "image_bbox": [
+          0,
+          174,
+          415,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          425,
+          174,
+          840,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          850,
+          174,
+          1265,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      }
+    ],
+    "grid": "thirds",
+    "columns": 6
+  },
+  "output": "/workspace/ember-unity/Docs/Evidence/T52/ab-v3-r3.png"
+}
