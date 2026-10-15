@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "card": "T52",
+  "round": "2",
+  "date": "2026-10-15T16:17:49+02:00",
+  "labels": [
+    "WZORZEC",
+    "KANDYDAT",
+    "DIFF"
+  ],
+  "images": {
+    "reference": {
+      "path": "/workspace/ember-unity/Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png",
+      "filename": "makieta-v3-start.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "1fe1f2a993ebe2d5b94123b239e9b586f5dd5c1ce3e132e02b7ccfef07cae783"
+    },
+    "candidate": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/iter2.png",
+      "filename": "iter2.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "90d4c9ee2e312a968eabe42df142526a63cee69e71ad3100cd6c68d29a357e93"
+    },
+    "previous": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/iter1.png",
+      "filename": "iter1.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "50d712d3fe1a9176bb749b35c4eb4496f8618440a384599bd0159f1208259f6d"
+    }
+  },
+  "analysis": {
+    "mode": "previous_round",
+    "quality_score": null,
+    "threshold": 16,
+    "threshold_rule": "max(abs(RGB difference)) > threshold",
+    "coordinate_space": "oriented candidate pixels; bbox [left, top, right, bottom), 8-connected",
+    "analysis_size": [
+      1080,
+      2340
+    ],
+    "changed_pixels": 672765,
+    "changed_percent": 26.620964,
+    "compared_pixels": 2527200,
+    "alignment": {
+      "method": "identity",
+      "previous_size": [
+        1080,
+        2340
+      ],
+      "mapped_size": [
+        1080,
+        2340
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "overlap_bbox": [
+        0,
+        0,
+        1080,
+        2340
+      ]
+    },
+    "bbox": [
+      0,
+      467,
+      1080,
+      2172
+    ],
+    "region_min_area": 16,
+    "regions": [
+      {
+        "bbox": [
+          0,
+          467,
+          1080,
+          2172
+        ],
+        "changed_pixels": 604293
+      },
+      {
+        "bbox": [
+          671,
+          860,
+          1080,
+          1332
+        ],
+        "changed_pixels": 43510
+      },
+      {
+        "bbox": [
+          952,
+          1296,
+          1080,
+          1566
+        ],
+        "changed_pixels": 15322
+      },
+      {
+        "bbox": [
+          838,
+          1345,
+          907,
+          1448
+        ],
+        "changed_pixels": 4217
+      },
+      {
+        "bbox": [
+          132,
+          1491,
+          221,
+          1519
+        ],
+        "changed_pixels": 1921
+      },
+      {
+        "bbox": [
+          835,
+          1451,
+          883,
+          1478
+        ],
+        "changed_pixels": 958
+      },
+      {
+        "bbox": [
+          765,
+          1451,
+          811,
+          1478
+        ],
+        "changed_pixels": 899
+      },
+      {
+        "bbox": [
+          814,
+          1332,
+          846,
+          1379
+        ],
+        "changed_pixels": 874
+      },
+      {
+        "bbox": [
+          903,
+          1281,
+          940,
+          1312
+        ],
+        "changed_pixels": 635
+      },
+      {
+        "bbox": [
+          189,
+          1154,
+          201,
+          1160
+        ],
+        "changed_pixels": 17
+      },
+      {
+        "bbox": [
+          205,
+          1147,
+          215,
+          1153
+        ],
+        "changed_pixels": 16
+      }
+    ],
+    "note": "Descriptive changes only. Same camera, time, seed and animation state required for interpretation. No resizing for analysis."
+  },
+  "render": {
+    "size": [
+      1265,
+      1074
+    ],
+    "panels": [
+      {
+        "image_bbox": [
+          0,
+          174,
+          415,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          425,
+          174,
+          840,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          850,
+          174,
+          1265,
+          1074
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      }
+    ],
+    "grid": "thirds",
+    "columns": 6
+  },
+  "output": "/workspace/ember-unity/Docs/Evidence/T52/ab-v3-r2.png"
+}

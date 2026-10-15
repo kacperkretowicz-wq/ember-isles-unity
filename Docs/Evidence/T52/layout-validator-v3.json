@@ -1,0 +1,578 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "Saved authored scene",
+      "status": "PASS",
+      "measured": false,
+      "rule": "No unsaved scene changes"
+    },
+    {
+      "name": "T02 baseline and identities",
+      "status": "PASS",
+      "measured": 43,
+      "rule": "6 original beds + 36 original flowers + original table; exact manifest/importer match"
+    },
+    {
+      "name": "Six beds, each 2x2 cells",
+      "status": "PASS",
+      "measured": {
+        "count": 6,
+        "width": 2.026298,
+        "soilHeight": 1.55869091
+      },
+      "rule": "2x2 projected ground cells measured from original renderers"
+    },
+    {
+      "name": "V3 two by three lattice",
+      "status": "PASS",
+      "measured": 1.45024364E-06,
+      "rule": "Two down-left columns and three down-right rows; original bed scale, 3.5% post clearance"
+    },
+    {
+      "name": "Uniform bed scale",
+      "status": "PASS",
+      "measured": "(0.64, 0.64, 0.64)",
+      "rule": "Same protected frame scale for all six beds"
+    },
+    {
+      "name": "Empty authored start retains 36 flowers",
+      "status": "PASS",
+      "measured": 36,
+      "rule": "Original objects and sprites retained; renderers hidden, empty serialized plant states"
+    },
+    {
+      "name": "Uniform flower scale",
+      "status": "PASS",
+      "measured": "(0.52, 0.52, 0.52)",
+      "rule": "Original common scale"
+    },
+    {
+      "name": "House footprint 4x4",
+      "status": "PASS",
+      "measured": {
+        "cells": "(4, 4)",
+        "artWidthToBed": 2.2,
+        "groundWidth": 4.052596
+      },
+      "rule": "4x4 ground cells; eaves and porch give artwork approximately 2.2 bed widths"
+    },
+    {
+      "name": "Parcel 20x20",
+      "status": "PASS",
+      "measured": 20,
+      "rule": "400 ground cells; projected four-edge fence, not a small decorative bed enclosure"
+    },
+    {
+      "name": "Four directional gates",
+      "status": "PASS",
+      "measured": [
+        "Brama NW",
+        "Brama SW",
+        "Brama SE",
+        "Brama NE"
+      ],
+      "rule": "Exactly NE/NW/SE/SW, with retained references"
+    },
+    {
+      "name": "Fence count",
+      "status": "PASS",
+      "measured": 80,
+      "rule": "20 segments per edge including one gate each"
+    },
+    {
+      "name": "Fence follows 20x20 ground grid",
+      "status": "PASS",
+      "measured": 1.43546993E-06,
+      "rule": "Each section center lies on measured parcel edge within .003u, after upright-art height offset"
+    },
+    {
+      "name": "Continuous fence including corners",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Consecutive rendered bounds have gap <= .02u, including gate joins and four corners"
+    },
+    {
+      "name": "Four named path exits",
+      "status": "PASS",
+      "measured": [
+        "NW Zagajnik",
+        "SW Leśna Polana",
+        "SE Łowisko",
+        "NE Okolica"
+      ],
+      "rule": "Path geometry retained for the four v3 routes; destinations/unlocks belong to T21"
+    },
+    {
+      "name": "Paths cross their gates",
+      "status": "PASS",
+      "measured": [],
+      "rule": "A sampled path point within .65u of every gate"
+    },
+    {
+      "name": "Retained inactive archive",
+      "status": "PASS",
+      "measured": 66,
+      "rule": "No original object deleted; surplus remains under _Odlozone"
+    },
+    {
+      "name": "No random plot clutter",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Well, lanterns, loose stones/shrubs and old decorative tree archived"
+    },
+    {
+      "name": "No player or active animals",
+      "status": "PASS",
+      "measured": [],
+      "rule": "No player, dog, rabbit or ambient animals; T31 later"
+    },
+    {
+      "name": "Custom Y sorting",
+      "status": "PASS",
+      "measured": "(0.00, 1.00, 0.00)",
+      "rule": "CustomAxis (0,1,0), original pivots unchanged"
+    },
+    {
+      "name": "Five Polish dock entries",
+      "status": "PASS",
+      "measured": 5,
+      "rule": "Owner order retained"
+    },
+    {
+      "name": "Idle care UI closed",
+      "status": "PASS",
+      "measured": false,
+      "rule": "No care panel until a bed is selected"
+    },
+    {
+      "name": "Idle selection lines hidden",
+      "status": "PASS",
+      "measured": false,
+      "rule": "No uninitialized white marker over the path"
+    },
+    {
+      "name": "Basia beside her table",
+      "status": "PASS",
+      "measured": 0.0,
+      "rule": "Original workstation neighborhood, intentional character/table overlap"
+    },
+    {
+      "name": "Work corner right of beds",
+      "status": "PASS",
+      "measured": 0.153138757,
+      "rule": "Right of the top bed, within 1u as in v3 (old touching-block .3 rule superseded)"
+    },
+    {
+      "name": "Key art clear of camera/HUD (1080, 2340)",
+      "status": "PASS",
+      "measured": [],
+      "rule": "All key renderer bounds inside frame; above bottom 10%, below top 15%"
+    },
+    {
+      "name": "Key art clear of camera/HUD (390, 844)",
+      "status": "PASS",
+      "measured": [],
+      "rule": "All key renderer bounds inside frame; above bottom 10%, below top 15%"
+    },
+    {
+      "name": "Key art clear of camera/HUD (540, 960)",
+      "status": "PASS",
+      "measured": [],
+      "rule": "All key renderer bounds inside frame; above bottom 10%, below top 15%"
+    },
+    {
+      "name": "Camera inside parcel at zoom >= .45",
+      "status": "PASS",
+      "measured": 54,
+      "rule": "All four frustum corners inside projected diamond +2 cells; low-zoom orthographic size capped before panning"
+    }
+  ],
+  "measurements": {
+    "cameraSamples": [
+      {
+        "zoom": 0.45,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.45,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.6,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.461538464,
+        "size": 6.90180159,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.4620853,
+        "size": 6.89965963,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 0.85,
+        "aspect": 0.5625,
+        "size": 6.527672,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.461538464,
+        "size": 6.5,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.461538464,
+        "size": 6.5,
+        "center": "(0.31, 0.81, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.461538464,
+        "size": 6.5,
+        "center": "(-0.31, 0.19, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.4620853,
+        "size": 6.5,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.4620853,
+        "size": 6.5,
+        "center": "(0.31, 0.81, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.4620853,
+        "size": 6.5,
+        "center": "(-0.31, 0.19, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.5625,
+        "size": 6.5,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.5625,
+        "size": 6.5,
+        "center": "(0.02, 0.52, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.0,
+        "aspect": 0.5625,
+        "size": 6.5,
+        "center": "(-0.02, 0.48, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.461538464,
+        "size": 4.64285755,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.461538464,
+        "size": 4.64285755,
+        "center": "(1.73, 2.23, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.461538464,
+        "size": 4.64285755,
+        "center": "(-1.73, -1.23, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.4620853,
+        "size": 4.64285755,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.4620853,
+        "size": 4.64285755,
+        "center": "(1.73, 2.23, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.4620853,
+        "size": 4.64285755,
+        "center": "(-1.73, -1.23, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.5625,
+        "size": 4.64285755,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.5625,
+        "size": 4.64285755,
+        "center": "(1.53, 2.03, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.4,
+        "aspect": 0.5625,
+        "size": 4.64285755,
+        "center": "(-1.53, -1.03, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.461538464,
+        "size": 3.6111114,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.461538464,
+        "size": 3.6111114,
+        "center": "(2.52, 3.02, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.461538464,
+        "size": 3.6111114,
+        "center": "(-2.52, -2.02, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.4620853,
+        "size": 3.6111114,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.4620853,
+        "size": 3.6111114,
+        "center": "(2.52, 3.02, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.4620853,
+        "size": 3.6111114,
+        "center": "(-2.52, -2.02, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.5625,
+        "size": 3.6111114,
+        "center": "(0.00, 0.50, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.5625,
+        "size": 3.6111114,
+        "center": "(2.36, 2.86, -10.10)",
+        "pass": true
+      },
+      {
+        "zoom": 1.8,
+        "aspect": 0.5625,
+        "size": 3.6111114,
+        "center": "(-2.36, -1.86, -10.10)",
+        "pass": true
+      }
+    ],
+    "housePixelsAt540x1170": 401.207,
+    "housePixelsAt1080x2340": 802.414,
+    "cellAxis": "(0.51, 0.39)"
+  },
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "sceneSha256": "950eeecf360aae56d1d71d03d974821ecaa5687ec5bd7f1a0b737766493ca273"
+}

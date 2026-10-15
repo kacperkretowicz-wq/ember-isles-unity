@@ -3,6 +3,12 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 15.10.2026 — T52 v3 (Linux, praca w toku)
+
+- Start df090fe, codex/t52-uklad-ogrodu; jeden operator. Przeczytano dokumenty T52, otwarto wszystkie 6 obrazów v3 i 6 starszych wzorców. Zakres: scena, manifest ochrony, granice parceli/kadr, walidator i dowody; 0 kredytów/pakietów.
+- CLI nie widzi PID Editora w izolacji procesów; połączenie bezpośrednim lokalnym MCP działa. Nie uruchomiono drugiego Editora ani Play/testów w żywym projekcie. Wyniki poprzednich rund pozostają historyczne.
+- Scena i manifest przebudowane przez Editor API; wejście zabezpieczone w Library/T52/v3-before. Samokontrola v3 r1: FAIL (dom/sortowanie, ikona straganu, kafle ścieżek). R2: dom i ścieżki poprawione; FAIL pozy Basi i początkowego znacznika. Nowy walidator mierzy działkę/siatkę/bramy/kadr i ograniczenie kamery. R3 po reloadzie: 27/28 PASS; FAIL wejścia ścieżki w bramę SW, korekta w r4. Zachowano 4916/4916 wejściowych ID sceny, 43/43 ID ochrony i niezmienione metadane importów. R4: 28/28 pomiarów PASS, 4 iteracje zakończone; otwarte FAIL wizualne: płot za domem, przerwy rysunku płotu w oddaleniu (AABB stykają się), wygląd fundamentu. Dowody after/after-empty/compare-v3/ab-v3-r1…r4/plot-v3 i README. Git żywego projektu tylko do odczytu; commit/push z kopii /workspace/koordynacja/t52-delivery, testowy worktree obok. Wyniki batch jeszcze oczekują.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).

@@ -121,7 +121,7 @@ public class NativeGarden : MonoBehaviour
     {
         progressionNotice=null;LastProgression=null;
         state=new UnityGardenSave{plants=new GardenPlantState[beds.Length]};
-        for(int i=0;i<beds.Length;i++) state.plants[i]=new GardenPlantState{species=beds[i].rule.id,planted=i<6,growth=i<3?1:i<6?.68f:0,moisture=i%2==0?24:42};
+        for(int i=0;i<beds.Length;i++) state.plants[i]=new GardenPlantState{species=beds[i].rule.id,planted=false,growth=0,moisture=42};
         EnsureStock();
         GardenCultivationClock.Ensure(state,NowMs());observedSave=state;observedAtMs=state.clock.lastSeenAtMs;
         displayedCoins=state.coins;

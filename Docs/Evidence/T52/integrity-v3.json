@@ -1,0 +1,10 @@
+{
+  "inputCommit": "df090fe77c97bdbd02788402b2767dc5c03b748e",
+  "sceneIdsBefore": 4916,
+  "sceneIdsAfter": 5880,
+  "missingIds": [],
+  "protected43IdsPreserved": true,
+  "importMetadataUnchanged": true,
+  "protectedSpriteIdentitiesUnchanged": true,
+  "sceneSha256": "950eeecf360aae56d1d71d03d974821ecaa5687ec5bd7f1a0b737766493ca273"
+}

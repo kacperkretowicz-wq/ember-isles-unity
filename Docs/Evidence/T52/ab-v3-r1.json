@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "card": "T52",
+  "round": "1",
+  "date": "2026-10-15T16:14:33+02:00",
+  "labels": [
+    "WZORZEC",
+    "KANDYDAT",
+    "DIFF"
+  ],
+  "images": {
+    "reference": {
+      "path": "/workspace/ember-unity/Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png",
+      "filename": "makieta-v3-start.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "1fe1f2a993ebe2d5b94123b239e9b586f5dd5c1ce3e132e02b7ccfef07cae783"
+    },
+    "candidate": {
+      "path": "/workspace/ember-unity/Library/SelfCheck/iter1.png",
+      "filename": "iter1.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "oriented_size": [
+        1080,
+        2340
+      ],
+      "sha256": "50d712d3fe1a9176bb749b35c4eb4496f8618440a384599bd0159f1208259f6d"
+    },
+    "previous": null
+  },
+  "analysis": {
+    "mode": "reference_edges",
+    "quality_score": null,
+    "changed_pixels": null,
+    "changed_percent": null,
+    "bbox": null,
+    "regions": [],
+    "coordinate_space": "oriented candidate pixels",
+    "analysis_size": [
+      1080,
+      2340
+    ],
+    "reference_fit": {
+      "size": [
+        1080,
+        2340
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "method": "contain; centered; preserve aspect ratio"
+    },
+    "note": "Cyan reference edges over candidate. Structural aid, NOT a 1:1 comparison or quality score."
+  },
+  "render": {
+    "size": [
+      1265,
+      1049
+    ],
+    "panels": [
+      {
+        "image_bbox": [
+          0,
+          149,
+          415,
+          1049
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          425,
+          149,
+          840,
+          1049
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      },
+      {
+        "image_bbox": [
+          850,
+          149,
+          1265,
+          1049
+        ],
+        "rendered_size": [
+          415,
+          900
+        ]
+      }
+    ],
+    "grid": "thirds",
+    "columns": 6
+  },
+  "output": "/workspace/ember-unity/Docs/Evidence/T52/ab-v3-r1.png"
+}

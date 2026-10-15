@@ -10,6 +10,8 @@ public class GardenSelection : MonoBehaviour
     void LateUpdate()
     {
         if(!garden||!outline||!ink||garden.beds==null||garden.beds.Length==0)return;
+        var focus=garden.GetComponent<GardenHudFocus>();bool visible=!focus||focus.HasBedSelection;
+        outline.enabled=ink.enabled=visible;if(!visible)return;
         selectedIndex=Mathf.Clamp(selectedIndex,0,garden.beds.Length-1);
         reveal=Mathf.MoveTowards(reveal,1,Time.unscaledDeltaTime/ .18f);
         var bed=garden.beds[selectedIndex];

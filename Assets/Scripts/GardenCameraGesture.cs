@@ -7,13 +7,15 @@ public class GardenCameraGesture : MonoBehaviour
 {
     public Camera view;
     public float worldScale=1;
+    public GardenPlotBoundary parcel;
     public bool SuppressWorldTap {get;private set;}
     public float ZoomFactor {get;private set;}=1;
     Vector2 start,last;Vector3 home;bool dragging,blocked;float aspect,safeOffset;int gardenBedCount=6;
     void Awake(){view=GetComponent<Camera>();home=transform.position;Fit();}
-    void Fit(){aspect=view.aspect;view.orthographicSize=5.9f*Mathf.Max(.01f,worldScale)/Mathf.Max(.1f,aspect)/ZoomFactor;
+    public float SizeForZoom(float zoom,float viewAspect){float fitAspect=parcel?Mathf.Min(viewAspect,1080f/2340):viewAspect;float requested=5.9f*Mathf.Max(.01f,worldScale)/Mathf.Max(.1f,fitAspect)/zoom;return parcel&&zoom>=.45f?parcel.LimitSize(requested,viewAspect):requested;}
+    void Fit(){aspect=view.aspect;view.orthographicSize=SizeForZoom(ZoomFactor,aspect);
         float next=(Screen.height-Screen.safeArea.yMax)*2*view.orthographicSize/Mathf.Max(1,Screen.height);
-        transform.position+=Vector3.up*(next-safeOffset);safeOffset=next;
+        transform.position+=Vector3.up*(next-safeOffset);safeOffset=next;Clamp();
     }
     bool OverUi(int finger=-1)=>EventSystem.current&&EventSystem.current.IsPointerOverGameObject(finger);
     void Update()
@@ -27,7 +29,7 @@ public class GardenCameraGesture : MonoBehaviour
     }
     public void Pan(Vector2 screenDelta){float unit=2*view.orthographicSize/Mathf.Max(1,Screen.height);transform.position-=new Vector3(screenDelta.x*unit,screenDelta.y*unit,0);Clamp();}
     public void Zoom(float ratio,Vector2 screenPivot){if(!float.IsFinite(ratio)||ratio<=0)return;Vector3 before=view.ScreenToWorldPoint(new Vector3(screenPivot.x,screenPivot.y,20));ZoomFactor=Mathf.Clamp(ZoomFactor*ratio,.85f,1.8f);Fit();Vector3 after=view.ScreenToWorldPoint(new Vector3(screenPivot.x,screenPivot.y,20));transform.position+=before-after;Clamp();}
-    void Clamp(){Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,home.x-4*worldScale,home.x+4*worldScale);p.y=Mathf.Clamp(p.y,home.y-3*worldScale,home.y+3*worldScale);transform.position=p;}
+    void Clamp(){if(parcel&&ZoomFactor>=.45f){view.orthographicSize=parcel.LimitSize(view.orthographicSize,view.aspect);transform.position=parcel.ClampCenter(transform.position,view.orthographicSize,view.aspect);return;}Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,home.x-4*worldScale,home.x+4*worldScale);p.y=Mathf.Clamp(p.y,home.y-3*worldScale,home.y+3*worldScale);transform.position=p;}
     public void FitGarden(int bedCount){gardenBedCount=bedCount;ResetView();}
     public void ResetView(){ZoomFactor=gardenBedCount>6?.85f:1;transform.position=home;safeOffset=0;Fit();}
 }

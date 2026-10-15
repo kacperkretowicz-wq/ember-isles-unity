@@ -2,18 +2,18 @@
   "schema": 1,
   "scene": "Assets/Scenes/MojOgrodekSprite.unity",
   "sceneGuid": "2f0eaffb69d529f46abc4f1c3163db42",
-  "ownerAcceptance": "PENDING T52 v2 runda 3",
+  "ownerAcceptance": "PENDING: proposed current Edit Mode baseline; owner signature required",
   "objects": [
     {
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          -2.62704825,
-          0.729481,
+          -0.252018332,
+          -2.543558,
           0.0
         ],
         "localRotation": [
@@ -28,8 +28,8 @@
           1.08
         ],
         "worldPosition": [
-          -1.54855573,
-          0.430004269,
+          -0.148556247,
+          -1.499341,
           0.0
         ],
         "worldRotation": [
@@ -51,12 +51,12 @@
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          -0.909392655,
-          -0.5917928,
+          1.52689528,
+          -3.911953,
           0.0
         ],
         "localRotation": [
@@ -71,8 +71,8 @@
           1.08
         ],
         "worldPosition": [
-          -0.5360561,
-          -0.348841757,
+          0.9000529,
+          -2.30596352,
           0.0
         ],
         "worldRotation": [
@@ -94,12 +94,12 @@
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          0.8082632,
-          -1.91306674,
+          3.305809,
+          -5.280348,
           0.0
         ],
         "localRotation": [
@@ -114,8 +114,8 @@
           1.08
         ],
         "worldPosition": [
-          0.4764437,
-          -1.12768781,
+          1.94866216,
+          -3.11258578,
           0.0
         ],
         "worldRotation": [
@@ -137,12 +137,12 @@
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          -0.909392536,
-          2.05075479,
+          -2.03093171,
+          -3.911953,
           0.0
         ],
         "localRotation": [
@@ -157,8 +157,8 @@
           1.08
         ],
         "worldPosition": [
-          -0.536056042,
-          1.20885026,
+          -1.19716525,
+          -2.30596352,
           0.0
         ],
         "worldRotation": [
@@ -180,12 +180,12 @@
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          0.808263361,
-          0.7294809,
+          -0.2520183,
+          -5.280348,
           0.0
         ],
         "localRotation": [
@@ -200,8 +200,8 @@
           1.08
         ],
         "worldPosition": [
-          0.4764438,
-          0.430004239,
+          -0.148556232,
+          -3.11258578,
           0.0
         ],
         "worldRotation": [
@@ -223,12 +223,12 @@
       "kind": "bed",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          2.52592,
-          -0.591792941,
+          1.52689517,
+          -6.64874554,
           0.0
         ],
         "localRotation": [
@@ -243,8 +243,8 @@
           1.08
         ],
         "worldPosition": [
-          1.488944,
-          -0.348841846,
+          0.900052845,
+          -3.91920972,
           0.0
         ],
         "worldRotation": [
@@ -266,9 +266,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-410219656-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           -0.205696344,
           0.485059738,
@@ -286,8 +286,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.67950678,
-          0.7388046,
+          -0.279507339,
+          -1.19054067,
           0.0
         ],
         "worldRotation": [
@@ -321,7 +321,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -339,9 +339,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1400870220-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           0.330682278,
           0.148904085,
@@ -359,8 +359,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.33803558,
-          0.524800062,
+          0.06196381,
+          -1.40454519,
           0.0
         ],
         "worldRotation": [
@@ -394,7 +394,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -412,9 +412,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-114318514-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           0.867060959,
           -0.187251091,
@@ -432,8 +432,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.996564448,
-          0.310795844,
+          0.403435,
+          -1.61854935,
           0.0
         ],
         "worldRotation": [
@@ -467,7 +467,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -485,9 +485,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1845029182-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           -0.867060959,
           0.0262317657,
@@ -505,8 +505,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -2.100547,
-          0.44670403,
+          -0.700547457,
+          -1.48264122,
           0.0
         ],
         "worldRotation": [
@@ -540,7 +540,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -558,9 +558,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1902593057-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           -0.33068221800000003,
           -0.309923649,
@@ -578,8 +578,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.75907564,
-          0.232699633,
+          -0.3590763,
+          -1.69664562,
           0.0
         ],
         "worldRotation": [
@@ -613,7 +613,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -631,9 +631,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1680223125-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
         "localPosition": [
           0.205696344,
           -0.646079063,
@@ -651,8 +651,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.41760468,
-          0.018695252,
+          -0.0176051557,
+          -1.91065,
           0.0
         ],
         "worldRotation": [
@@ -686,7 +686,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -704,9 +704,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1549259219-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           -0.205696344,
           0.485059977,
@@ -724,8 +724,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.667007148,
-          -0.0400412567,
+          0.769101858,
+          -1.99716294,
           0.0
         ],
         "worldRotation": [
@@ -759,7 +759,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -777,9 +777,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1400595868-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           0.330682278,
           0.148904085,
@@ -797,8 +797,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.325536,
-          -0.254045933,
+          1.11057293,
+          -2.21116757,
           0.0
         ],
         "worldRotation": [
@@ -832,7 +832,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -850,9 +850,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-359144137-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           0.8670609,
           -0.187251329,
@@ -870,8 +870,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.015935123,
-          -0.4680503,
+          1.45204413,
+          -2.42517185,
           0.0
         ],
         "worldRotation": [
@@ -905,7 +905,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -923,9 +923,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1780329626-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           -0.867060959,
           0.0262320042,
@@ -943,8 +943,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.08804727,
-          -0.332141876,
+          0.348061681,
+          -2.28926349,
           0.0
         ],
         "worldRotation": [
@@ -978,7 +978,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -996,9 +996,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1493882171-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           -0.330682278,
           -0.309923768,
@@ -1016,8 +1016,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.74657613,
-          -0.546146452,
+          0.6895329,
+          -2.50326824,
           0.0
         ],
         "worldRotation": [
@@ -1051,7 +1051,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1069,9 +1069,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2031614026-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
         "localPosition": [
           0.205696344,
           -0.6460793,
@@ -1089,8 +1089,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.405105,
-          -0.7601509,
+          1.031004,
+          -2.71727276,
           0.0
         ],
         "worldRotation": [
@@ -1124,7 +1124,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1142,9 +1142,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-952145290-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           -0.205696344,
           0.4851992,
@@ -1162,8 +1162,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.3454926,
-          -0.8187987,
+          1.81771111,
+          -2.80369639,
           0.0
         ],
         "worldRotation": [
@@ -1197,7 +1197,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1215,9 +1215,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-963349364-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           0.330682278,
           0.14904356,
@@ -1235,8 +1235,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.686963737,
-          -1.0328033,
+          2.15918231,
+          -3.01770115,
           0.0
         ],
         "worldRotation": [
@@ -1270,7 +1270,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1288,9 +1288,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1103872180-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           0.867061138,
           -0.1871121,
@@ -1308,8 +1308,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.028435,
-          -1.24680781,
+          2.50065351,
+          -3.23170567,
           0.0
         ],
         "worldRotation": [
@@ -1343,7 +1343,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1361,9 +1361,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1762509111-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           -0.8670609,
           0.02637124,
@@ -1381,8 +1381,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.07554752,
-          -1.11089933,
+          1.396671,
+          -3.095797,
           0.0
         ],
         "worldRotation": [
@@ -1416,7 +1416,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1434,9 +1434,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-758481910-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           -0.330682278,
           -0.309784353,
@@ -1454,8 +1454,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.265923649,
-          -1.32490385,
+          1.738142,
+          -3.30980158,
           0.0
         ],
         "worldRotation": [
@@ -1489,7 +1489,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1507,9 +1507,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1074203620-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
         "localPosition": [
           0.205696344,
           -0.64594,
@@ -1527,8 +1527,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.6073948,
-          -1.53890836,
+          2.07961321,
+          -3.523806,
           0.0
         ],
         "worldRotation": [
@@ -1562,7 +1562,7 @@
                 192.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1580,9 +1580,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2038097262-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           -0.205696344,
           0.485059738,
@@ -1600,8 +1600,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.6670071,
-          1.5176506,
+          -1.3281163,
+          -1.997163,
           0.0
         ],
         "worldRotation": [
@@ -1635,7 +1635,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1653,9 +1653,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1621825855-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           0.330682278,
           0.148904324,
@@ -1673,8 +1673,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.325535923,
-          1.30364621,
+          -0.9866452,
+          -2.21116734,
           0.0
         ],
         "worldRotation": [
@@ -1708,7 +1708,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1726,9 +1726,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1010138287-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           0.8670609,
           -0.187251091,
@@ -1746,8 +1746,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.0159351937,
-          1.08964193,
+          -0.6451741,
+          -2.42517185,
           0.0
         ],
         "worldRotation": [
@@ -1781,7 +1781,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1799,9 +1799,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-376818258-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           -0.8670609,
           0.0262317657,
@@ -1819,8 +1819,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -1.08804715,
-          1.22555,
+          -1.74915659,
+          -2.28926373,
           0.0
         ],
         "worldRotation": [
@@ -1854,7 +1854,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1872,9 +1872,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1729087726-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           -0.330682278,
           -0.309923768,
@@ -1892,8 +1892,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.7465761,
-          1.01154554,
+          -1.4076854,
+          -2.50326824,
           0.0
         ],
         "worldRotation": [
@@ -1927,7 +1927,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -1945,9 +1945,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1623687336-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
         "localPosition": [
           0.205696344,
           -0.6460792,
@@ -1965,8 +1965,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.405104935,
-          0.7975412,
+          -1.0662142,
+          -2.71727228,
           0.0
         ],
         "worldRotation": [
@@ -2000,7 +2000,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2018,9 +2018,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-190914441-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           -0.205696344,
           0.485059857,
@@ -2038,8 +2038,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.345492721,
-          0.738804638,
+          -0.2795073,
+          -2.80378532,
           0.0
         ],
         "worldRotation": [
@@ -2073,7 +2073,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2091,9 +2091,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-591655035-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           0.330682278,
           0.1489042,
@@ -2111,8 +2111,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.686963856,
-          0.5248001,
+          0.06196383,
+          -3.01778984,
           0.0
         ],
         "worldRotation": [
@@ -2146,7 +2146,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2164,9 +2164,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-162522416-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           0.867060959,
           -0.187251449,
@@ -2184,8 +2184,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.028435,
-          0.310795575,
+          0.403435022,
+          -3.23179436,
           0.0
         ],
         "worldRotation": [
@@ -2219,7 +2219,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2237,9 +2237,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1242366843-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           -0.867061,
           0.026231885,
@@ -2257,8 +2257,8 @@
           0.815686345
         ],
         "worldPosition": [
-          -0.07554748,
-          0.44670406,
+          -0.7005475,
+          -3.095886,
           0.0
         ],
         "worldRotation": [
@@ -2292,7 +2292,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2310,9 +2310,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-46483945-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           -0.330682278,
           -0.3099237,
@@ -2330,8 +2330,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.265923738,
-          0.232699558,
+          -0.3590763,
+          -3.30989051,
           0.0
         ],
         "worldRotation": [
@@ -2365,7 +2365,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2383,9 +2383,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-886293154-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
         "localPosition": [
           0.205696344,
           -0.6460793,
@@ -2403,8 +2403,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.6073949,
-          0.0186950769,
+          -0.0176051389,
+          -3.523895,
           0.0
         ],
         "worldRotation": [
@@ -2438,7 +2438,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2456,9 +2456,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-567253634-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 0[2]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 0[2]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           -0.205696344,
           0.4850598,
@@ -2476,8 +2476,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.35799289,
-          -0.0400414355,
+          0.769101739,
+          -3.61040926,
           0.0
         ],
         "worldRotation": [
@@ -2511,7 +2511,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2529,9 +2529,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-228666500-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 1[3]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 1[3]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           0.330682278,
           0.148904175,
@@ -2549,8 +2549,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.69946408,
-          -0.254045963,
+          1.11057293,
+          -3.82441378,
           0.0
         ],
         "worldRotation": [
@@ -2584,7 +2584,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2602,9 +2602,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-721789848-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 2[4]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 2[4]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           0.867061,
           -0.187251359,
@@ -2622,8 +2622,8 @@
           0.815686345
         ],
         "worldPosition": [
-          2.04093528,
-          -0.46805042,
+          1.45204413,
+          -4.03841829,
           0.0
         ],
         "worldRotation": [
@@ -2657,7 +2657,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2675,9 +2675,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1948769574-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 3[5]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 3[5]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           -0.867060959,
           0.0262317955,
@@ -2695,8 +2695,8 @@
           0.815686345
         ],
         "worldPosition": [
-          0.9369527,
-          -0.332142085,
+          0.3480616,
+          -3.90251,
           0.0
         ],
         "worldRotation": [
@@ -2730,7 +2730,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2748,9 +2748,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1336700357-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 4[6]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 4[6]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           -0.330682278,
           -0.309923738,
@@ -2768,8 +2768,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.27842391,
-          -0.5461465,
+          0.6895328,
+          -4.116514,
           0.0
         ],
         "worldRotation": [
@@ -2803,7 +2803,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2821,9 +2821,9 @@
       "kind": "flower",
       "state": {
         "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-700573822-0",
-        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 5[7]",
+        "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 5[7]",
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+        "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
         "localPosition": [
           0.205696344,
           -0.6460792,
@@ -2841,8 +2841,8 @@
           0.815686345
         ],
         "worldPosition": [
-          1.6198951,
-          -0.7601509,
+          1.031004,
+          -4.33051872,
           0.0
         ],
         "worldRotation": [
@@ -2876,7 +2876,7 @@
                 128.0
               ]
             },
-            "enabled": true,
+            "enabled": false,
             "color": [
               1.0,
               1.0,
@@ -2898,8 +2898,8 @@
         "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
         "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
         "localPosition": [
-          2.85003638,
-          2.37503076,
+          2.663427,
+          -2.161512,
           0.0
         ],
         "localRotation": [
@@ -2914,8 +2914,8 @@
           1.46245754
         ],
         "worldPosition": [
-          1.67999959,
-          1.4,
+          1.56999981,
+          -1.27413785,
           0.0
         ],
         "worldRotation": [
@@ -2967,12 +2967,12 @@
   "nodes": [
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -2.62704825,
-        0.729481,
+        -0.252018332,
+        -2.543558,
         0.0
       ],
       "localRotation": [
@@ -2987,8 +2987,8 @@
         1.08
       ],
       "worldPosition": [
-        -1.54855573,
-        0.430004269,
+        -0.148556247,
+        -1.499341,
         0.0
       ],
       "worldRotation": [
@@ -3007,9 +3007,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-920203421-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         -0.002267778,
         -1.06814218,
@@ -3027,8 +3027,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -1.54999948,
-        -0.249999955,
+        -0.149999976,
+        -2.17934513,
         0.0
       ],
       "worldRotation": [
@@ -3077,9 +3077,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-410219656-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         -0.205696344,
         0.485059738,
@@ -3097,8 +3097,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.67950678,
-        0.7388046,
+        -0.279507339,
+        -1.19054067,
         0.0
       ],
       "worldRotation": [
@@ -3132,7 +3132,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3147,9 +3147,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1400870220-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         0.330682278,
         0.148904085,
@@ -3167,8 +3167,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.33803558,
-        0.524800062,
+        0.06196381,
+        -1.40454519,
         0.0
       ],
       "worldRotation": [
@@ -3202,7 +3202,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3217,9 +3217,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-114318514-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         0.867060959,
         -0.187251091,
@@ -3237,8 +3237,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.996564448,
-        0.310795844,
+        0.403435,
+        -1.61854935,
         0.0
       ],
       "worldRotation": [
@@ -3272,7 +3272,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3287,9 +3287,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1845029182-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         -0.867060959,
         0.0262317657,
@@ -3307,8 +3307,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -2.100547,
-        0.44670403,
+        -0.700547457,
+        -1.48264122,
         0.0
       ],
       "worldRotation": [
@@ -3342,7 +3342,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3357,9 +3357,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1902593057-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         -0.33068221800000003,
         -0.309923649,
@@ -3377,8 +3377,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.75907564,
-        0.232699633,
+        -0.3590763,
+        -1.69664562,
         0.0
       ],
       "worldRotation": [
@@ -3412,7 +3412,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3427,9 +3427,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1680223125-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         0.205696344,
         -0.646079063,
@@ -3447,8 +3447,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.41760468,
-        0.018695252,
+        -0.0176051557,
+        -1.91065,
         0.0
       ],
       "worldRotation": [
@@ -3482,7 +3482,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3497,9 +3497,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-845733823-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "localPosition": [
         -0.002267778,
         -1.06814218,
@@ -3517,8 +3517,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -1.54999948,
-        -0.249999955,
+        -0.149999976,
+        -2.17934513,
         0.0
       ],
       "worldRotation": [
@@ -3567,12 +3567,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -0.909392655,
-        -0.5917928,
+        1.52689528,
+        -3.911953,
         0.0
       ],
       "localRotation": [
@@ -3587,8 +3587,8 @@
         1.08
       ],
       "worldPosition": [
-        -0.5360561,
-        -0.348841757,
+        0.9000529,
+        -2.30596352,
         0.0
       ],
       "worldRotation": [
@@ -3607,9 +3607,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-239228976-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -3627,8 +3627,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -0.537499845,
-        -1.028846,
+        0.898609161,
+        -2.98596764,
         0.0
       ],
       "worldRotation": [
@@ -3677,9 +3677,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1549259219-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         -0.205696344,
         0.485059977,
@@ -3697,8 +3697,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.667007148,
-        -0.0400412567,
+        0.769101858,
+        -1.99716294,
         0.0
       ],
       "worldRotation": [
@@ -3732,7 +3732,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3747,9 +3747,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1400595868-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         0.330682278,
         0.148904085,
@@ -3767,8 +3767,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.325536,
-        -0.254045933,
+        1.11057293,
+        -2.21116757,
         0.0
       ],
       "worldRotation": [
@@ -3802,7 +3802,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3817,9 +3817,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-359144137-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         0.8670609,
         -0.187251329,
@@ -3837,8 +3837,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.015935123,
-        -0.4680503,
+        1.45204413,
+        -2.42517185,
         0.0
       ],
       "worldRotation": [
@@ -3872,7 +3872,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3887,9 +3887,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1780329626-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         -0.867060959,
         0.0262320042,
@@ -3907,8 +3907,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.08804727,
-        -0.332141876,
+        0.348061681,
+        -2.28926349,
         0.0
       ],
       "worldRotation": [
@@ -3942,7 +3942,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -3957,9 +3957,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1493882171-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         -0.330682278,
         -0.309923768,
@@ -3977,8 +3977,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.74657613,
-        -0.546146452,
+        0.6895329,
+        -2.50326824,
         0.0
       ],
       "worldRotation": [
@@ -4012,7 +4012,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4027,9 +4027,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2031614026-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         0.205696344,
         -0.6460793,
@@ -4047,8 +4047,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.405105,
-        -0.7601509,
+        1.031004,
+        -2.71727276,
         0.0
       ],
       "worldRotation": [
@@ -4082,7 +4082,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4097,9 +4097,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1529470897-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -4117,8 +4117,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -0.537499845,
-        -1.028846,
+        0.898609161,
+        -2.98596764,
         0.0
       ],
       "worldRotation": [
@@ -4167,12 +4167,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        0.8082632,
-        -1.91306674,
+        3.305809,
+        -5.280348,
         0.0
       ],
       "localRotation": [
@@ -4187,8 +4187,8 @@
         1.08
       ],
       "worldPosition": [
-        0.4764437,
-        -1.12768781,
+        1.94866216,
+        -3.11258578,
         0.0
       ],
       "worldRotation": [
@@ -4207,9 +4207,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-546469575-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -4227,8 +4227,8 @@
         1.53023267
       ],
       "worldPosition": [
-        0.474999934,
-        -1.80769217,
+        1.94721842,
+        -3.79259,
         0.0
       ],
       "worldRotation": [
@@ -4277,9 +4277,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-952145290-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         -0.205696344,
         0.4851992,
@@ -4297,8 +4297,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.3454926,
-        -0.8187987,
+        1.81771111,
+        -2.80369639,
         0.0
       ],
       "worldRotation": [
@@ -4332,7 +4332,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4347,9 +4347,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-963349364-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         0.330682278,
         0.14904356,
@@ -4367,8 +4367,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.686963737,
-        -1.0328033,
+        2.15918231,
+        -3.01770115,
         0.0
       ],
       "worldRotation": [
@@ -4402,7 +4402,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4417,9 +4417,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1103872180-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         0.867061138,
         -0.1871121,
@@ -4437,8 +4437,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.028435,
-        -1.24680781,
+        2.50065351,
+        -3.23170567,
         0.0
       ],
       "worldRotation": [
@@ -4472,7 +4472,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4487,9 +4487,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1762509111-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         -0.8670609,
         0.02637124,
@@ -4507,8 +4507,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.07554752,
-        -1.11089933,
+        1.396671,
+        -3.095797,
         0.0
       ],
       "worldRotation": [
@@ -4542,7 +4542,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4557,9 +4557,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-758481910-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         -0.330682278,
         -0.309784353,
@@ -4577,8 +4577,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.265923649,
-        -1.32490385,
+        1.738142,
+        -3.30980158,
         0.0
       ],
       "worldRotation": [
@@ -4612,7 +4612,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4627,9 +4627,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1074203620-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         0.205696344,
         -0.64594,
@@ -4647,8 +4647,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.6073948,
-        -1.53890836,
+        2.07961321,
+        -3.523806,
         0.0
       ],
       "worldRotation": [
@@ -4682,7 +4682,7 @@
               192.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4697,9 +4697,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1061421006-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -4717,8 +4717,8 @@
         1.53023267
       ],
       "worldPosition": [
-        0.474999934,
-        -1.80769217,
+        1.94721842,
+        -3.79259,
         0.0
       ],
       "worldRotation": [
@@ -4767,12 +4767,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -0.909392536,
-        2.05075479,
+        -2.03093171,
+        -3.911953,
         0.0
       ],
       "localRotation": [
@@ -4787,8 +4787,8 @@
         1.08
       ],
       "worldPosition": [
-        -0.536056042,
-        1.20885026,
+        -1.19716525,
+        -2.30596352,
         0.0
       ],
       "worldRotation": [
@@ -4807,9 +4807,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1445092317-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -4827,8 +4827,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -0.5374998,
-        0.5288461,
+        -1.198609,
+        -2.98596764,
         0.0
       ],
       "worldRotation": [
@@ -4877,9 +4877,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2038097262-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         -0.205696344,
         0.485059738,
@@ -4897,8 +4897,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.6670071,
-        1.5176506,
+        -1.3281163,
+        -1.997163,
         0.0
       ],
       "worldRotation": [
@@ -4932,7 +4932,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -4947,9 +4947,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1621825855-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         0.330682278,
         0.148904324,
@@ -4967,8 +4967,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.325535923,
-        1.30364621,
+        -0.9866452,
+        -2.21116734,
         0.0
       ],
       "worldRotation": [
@@ -5002,7 +5002,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5017,9 +5017,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1010138287-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         0.8670609,
         -0.187251091,
@@ -5037,8 +5037,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.0159351937,
-        1.08964193,
+        -0.6451741,
+        -2.42517185,
         0.0
       ],
       "worldRotation": [
@@ -5072,7 +5072,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5087,9 +5087,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-376818258-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         -0.8670609,
         0.0262317657,
@@ -5107,8 +5107,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -1.08804715,
-        1.22555,
+        -1.74915659,
+        -2.28926373,
         0.0
       ],
       "worldRotation": [
@@ -5142,7 +5142,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5157,9 +5157,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1729087726-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         -0.330682278,
         -0.309923768,
@@ -5177,8 +5177,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.7465761,
-        1.01154554,
+        -1.4076854,
+        -2.50326824,
         0.0
       ],
       "worldRotation": [
@@ -5212,7 +5212,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5227,9 +5227,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1623687336-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         0.205696344,
         -0.6460792,
@@ -5247,8 +5247,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.405104935,
-        0.7975412,
+        -1.0662142,
+        -2.71727228,
         0.0
       ],
       "worldRotation": [
@@ -5282,7 +5282,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5297,9 +5297,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1105561435-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -5317,8 +5317,8 @@
         1.53023267
       ],
       "worldPosition": [
-        -0.5374998,
-        0.5288461,
+        -1.198609,
+        -2.98596764,
         0.0
       ],
       "worldRotation": [
@@ -5367,12 +5367,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        0.808263361,
-        0.7294809,
+        -0.2520183,
+        -5.280348,
         0.0
       ],
       "localRotation": [
@@ -5387,8 +5387,8 @@
         1.08
       ],
       "worldPosition": [
-        0.4764438,
-        0.430004239,
+        -0.148556232,
+        -3.11258578,
         0.0
       ],
       "worldRotation": [
@@ -5407,9 +5407,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1596315081-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         -0.002267778,
         -1.06814218,
@@ -5427,8 +5427,8 @@
         1.53023267
       ],
       "worldPosition": [
-        0.475000083,
-        -0.249999985,
+        -0.149999961,
+        -3.79259,
         0.0
       ],
       "worldRotation": [
@@ -5477,9 +5477,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-190914441-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         -0.205696344,
         0.485059857,
@@ -5497,8 +5497,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.345492721,
-        0.738804638,
+        -0.2795073,
+        -2.80378532,
         0.0
       ],
       "worldRotation": [
@@ -5532,7 +5532,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5547,9 +5547,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-591655035-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         0.330682278,
         0.1489042,
@@ -5567,8 +5567,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.686963856,
-        0.5248001,
+        0.06196383,
+        -3.01778984,
         0.0
       ],
       "worldRotation": [
@@ -5602,7 +5602,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5617,9 +5617,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-162522416-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         0.867060959,
         -0.187251449,
@@ -5637,8 +5637,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.028435,
-        0.310795575,
+        0.403435022,
+        -3.23179436,
         0.0
       ],
       "worldRotation": [
@@ -5672,7 +5672,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5687,9 +5687,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1242366843-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         -0.867061,
         0.026231885,
@@ -5707,8 +5707,8 @@
         0.815686345
       ],
       "worldPosition": [
-        -0.07554748,
-        0.44670406,
+        -0.7005475,
+        -3.095886,
         0.0
       ],
       "worldRotation": [
@@ -5742,7 +5742,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5757,9 +5757,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-46483945-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         -0.330682278,
         -0.3099237,
@@ -5777,8 +5777,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.265923738,
-        0.232699558,
+        -0.3590763,
+        -3.30989051,
         0.0
       ],
       "worldRotation": [
@@ -5812,7 +5812,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5827,9 +5827,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-886293154-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         0.205696344,
         -0.6460793,
@@ -5847,8 +5847,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.6073949,
-        0.0186950769,
+        -0.0176051389,
+        -3.523895,
         0.0
       ],
       "worldRotation": [
@@ -5882,7 +5882,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -5897,9 +5897,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-693486427-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "localPosition": [
         -0.002267778,
         -1.06814218,
@@ -5917,8 +5917,8 @@
         1.53023267
       ],
       "worldPosition": [
-        0.475000083,
-        -0.249999985,
+        -0.149999961,
+        -3.79259,
         0.0
       ],
       "worldRotation": [
@@ -5967,12 +5967,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        2.52592,
-        -0.591792941,
+        1.52689517,
+        -6.64874554,
         0.0
       ],
       "localRotation": [
@@ -5987,8 +5987,8 @@
         1.08
       ],
       "worldPosition": [
-        1.488944,
-        -0.348841846,
+        0.900052845,
+        -3.91920972,
         0.0
       ],
       "worldRotation": [
@@ -6007,9 +6007,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1842657949-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Drewniane obramowanie[1]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Drewniane obramowanie[1]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -6027,8 +6027,8 @@
         1.53023267
       ],
       "worldPosition": [
-        1.48750019,
-        -1.028846,
+        0.8986091,
+        -4.599214,
         0.0
       ],
       "worldRotation": [
@@ -6077,9 +6077,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-567253634-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 0[2]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 0[2]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         -0.205696344,
         0.4850598,
@@ -6097,8 +6097,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.35799289,
-        -0.0400414355,
+        0.769101739,
+        -3.61040926,
         0.0
       ],
       "worldRotation": [
@@ -6132,7 +6132,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6147,9 +6147,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-228666500-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 1[3]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 1[3]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         0.330682278,
         0.148904175,
@@ -6167,8 +6167,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.69946408,
-        -0.254045963,
+        1.11057293,
+        -3.82441378,
         0.0
       ],
       "worldRotation": [
@@ -6202,7 +6202,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6217,9 +6217,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-721789848-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 2[4]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 2[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         0.867061,
         -0.187251359,
@@ -6237,8 +6237,8 @@
         0.815686345
       ],
       "worldPosition": [
-        2.04093528,
-        -0.46805042,
+        1.45204413,
+        -4.03841829,
         0.0
       ],
       "worldRotation": [
@@ -6272,7 +6272,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6287,9 +6287,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1948769574-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 3[5]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 3[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         -0.867060959,
         0.0262317955,
@@ -6307,8 +6307,8 @@
         0.815686345
       ],
       "worldPosition": [
-        0.9369527,
-        -0.332142085,
+        0.3480616,
+        -3.90251,
         0.0
       ],
       "worldRotation": [
@@ -6342,7 +6342,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6357,9 +6357,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1336700357-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 4[6]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 4[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         -0.330682278,
         -0.309923738,
@@ -6377,8 +6377,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.27842391,
-        -0.5461465,
+        0.6895328,
+        -4.116514,
         0.0
       ],
       "worldRotation": [
@@ -6412,7 +6412,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6427,9 +6427,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-700573822-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Kwiat 5[7]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Kwiat 5[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         0.205696344,
         -0.6460792,
@@ -6447,8 +6447,8 @@
         0.815686345
       ],
       "worldPosition": [
-        1.6198951,
-        -0.7601509,
+        1.031004,
+        -4.33051872,
         0.0
       ],
       "worldRotation": [
@@ -6482,7 +6482,7 @@
               128.0
             ]
           },
-          "enabled": true,
+          "enabled": false,
           "color": [
             1.0,
             1.0,
@@ -6497,9 +6497,9 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1808514402-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]/Ziemia[0]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]/Ziemia[0]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "localPosition": [
         -0.00226783752,
         -1.06814218,
@@ -6517,8 +6517,8 @@
         1.53023267
       ],
       "worldPosition": [
-        1.48750019,
-        -1.028846,
+        0.8986091,
+        -4.599214,
         0.0
       ],
       "worldRotation": [
@@ -6571,8 +6571,8 @@
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        2.85003638,
-        2.37503076,
+        2.663427,
+        -2.161512,
         0.0
       ],
       "localRotation": [
@@ -6587,8 +6587,8 @@
         1.46245754
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6657,8 +6657,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6697,8 +6697,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6767,8 +6767,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6807,8 +6807,8 @@
         1.0
       ],
       "worldPosition": [
-        1.42669165,
-        1.92491019,
+        1.31669188,
+        -0.7492276,
         0.0
       ],
       "worldRotation": [
@@ -6847,8 +6847,8 @@
         1.0
       ],
       "worldPosition": [
-        1.94593787,
-        1.95297754,
+        1.8359381,
+        -0.7211603,
         0.0
       ],
       "worldRotation": [
@@ -6887,8 +6887,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6927,8 +6927,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -6967,8 +6967,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -7099,12 +7099,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-421738185-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[8]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 1 · Róża Angielska[4]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -2.62704825,
-        0.729481,
+        -0.252018332,
+        -2.543558,
         0.0
       ],
       "localRotation": [
@@ -7119,8 +7119,8 @@
         1.08
       ],
       "worldPosition": [
-        -1.54855573,
-        0.430004269,
+        -0.148556247,
+        -1.499341,
         0.0
       ],
       "worldRotation": [
@@ -7139,12 +7139,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-111000521-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[9]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 2 · Stokrotka[5]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -0.909392655,
-        -0.5917928,
+        1.52689528,
+        -3.911953,
         0.0
       ],
       "localRotation": [
@@ -7159,8 +7159,8 @@
         1.08
       ],
       "worldPosition": [
-        -0.5360561,
-        -0.348841757,
+        0.9000529,
+        -2.30596352,
         0.0
       ],
       "worldRotation": [
@@ -7179,12 +7179,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1162299838-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[10]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 3 · Słonecznik[6]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        0.8082632,
-        -1.91306674,
+        3.305809,
+        -5.280348,
         0.0
       ],
       "localRotation": [
@@ -7199,8 +7199,8 @@
         1.08
       ],
       "worldPosition": [
-        0.4764437,
-        -1.12768781,
+        1.94866216,
+        -3.11258578,
         0.0
       ],
       "worldRotation": [
@@ -7219,12 +7219,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1861800661-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[11]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 4 · Lawenda[7]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        -0.909392536,
-        2.05075479,
+        -2.03093171,
+        -3.911953,
         0.0
       ],
       "localRotation": [
@@ -7239,8 +7239,8 @@
         1.08
       ],
       "worldPosition": [
-        -0.536056042,
-        1.20885026,
+        -1.19716525,
+        -2.30596352,
         0.0
       ],
       "worldRotation": [
@@ -7259,12 +7259,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1666791022-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[12]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 5 · Bratek[8]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        0.808263361,
-        0.7294809,
+        -0.2520183,
+        -5.280348,
         0.0
       ],
       "localRotation": [
@@ -7279,8 +7279,8 @@
         1.08
       ],
       "worldPosition": [
-        0.4764438,
-        0.430004239,
+        -0.148556232,
+        -3.11258578,
         0.0
       ],
       "worldRotation": [
@@ -7299,12 +7299,12 @@
     },
     {
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1763004057-0",
-      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[13]",
+      "path": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Rabatka 6 · Tulipan[9]",
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        2.52592,
-        -0.591792941,
+        1.52689517,
+        -6.64874554,
         0.0
       ],
       "localRotation": [
@@ -7319,8 +7319,8 @@
         1.08
       ],
       "worldPosition": [
-        1.488944,
-        -0.348841846,
+        0.900052845,
+        -3.91920972,
         0.0
       ],
       "worldRotation": [
@@ -7343,8 +7343,8 @@
       "parentId": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1457917836-0",
       "parentPath": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]",
       "localPosition": [
-        2.85003638,
-        2.37503076,
+        2.663427,
+        -2.161512,
         0.0
       ],
       "localRotation": [
@@ -7359,8 +7359,8 @@
         1.46245754
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -7429,8 +7429,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -7469,8 +7469,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [
@@ -7509,8 +7509,8 @@
         1.0
       ],
       "worldPosition": [
-        1.67999959,
-        1.4,
+        1.56999981,
+        -1.27413785,
         0.0
       ],
       "worldRotation": [

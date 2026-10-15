@@ -30,19 +30,19 @@ public class T52GardenLayoutTests
     }
     [TearDown] public void Cleanup(){if(previous.IsValid()&&previous.isLoaded)SceneManager.SetActiveScene(previous);if(opened.IsValid())EditorSceneManager.CloseScene(opened,true);}
 
-    [Test] public void SixBedsTouchInADiamondThreeByTwoBlockWithOneFlowerScale()
+    [Test] public void SixEmptyBedsFormTheV3TwoByThreeGridWithOriginalFlowerIdentity()
     {
         Assert.That(beds.Length,Is.EqualTo(6));
         Vector3? scale=null;int count=0;
         for(int i=0;i<6;i++){
-            var bed=beds.GetValue(i);var soil=(SpriteRenderer)Field(bed,"soil");
-            var first=(SpriteRenderer)Field(beds.GetValue(0),"soil");
-            float dx=first.bounds.size.x*.5f, dy=first.bounds.size.y*.5f;
-            Assert.That(soil.bounds.center.x-first.bounds.center.x,Is.EqualTo(((i%3)+(i/3))*dx).Within(.03f));
-            Assert.That(soil.bounds.center.y-first.bounds.center.y,Is.EqualTo(((i/3)-(i%3))*dy).Within(.06f));
+            var bed=beds.GetValue(i);var soil=((Transform)Field(bed,"root")).GetComponentsInChildren<SpriteRenderer>().Single(r=>r.sprite&&r.sprite.name=="bed-frame");
+            var first=((Transform)Field(beds.GetValue(0),"root")).GetComponentsInChildren<SpriteRenderer>().Single(r=>r.sprite&&r.sprite.name=="bed-frame");
+            float dx=first.bounds.size.x*.5f, dy=((SpriteRenderer)Field(beds.GetValue(0),"soil")).bounds.size.y*.5f;
+            Assert.That(soil.bounds.center.x-first.bounds.center.x,Is.EqualTo(((i%3)-(i/3))*dx*1.035f).Within(.03f));
+            Assert.That(soil.bounds.center.y-first.bounds.center.y,Is.EqualTo(-((i/3)+(i%3))*dy*1.035f).Within(.06f));
             foreach(SpriteRenderer flower in (Array)Field(bed,"flowers")){
                 Assert.That(flower.gameObject.activeInHierarchy,Is.True);Assert.That(flower.sprite.pixelsPerUnit,Is.EqualTo(100));
-                if(!scale.HasValue)scale=flower.transform.lossyScale;Assert.That(Vector3.Distance(flower.transform.lossyScale,scale.Value),Is.LessThan(.0001f));count++;
+                if(!scale.HasValue)scale=flower.transform.lossyScale;Assert.That(Vector3.Distance(flower.transform.lossyScale,scale.Value),Is.LessThan(.0001f));Assert.That(flower.enabled,Is.False,"Authored empty start keeps originals hidden");count++;
             }
         }
         Assert.That(count,Is.EqualTo(36));
@@ -65,10 +65,7 @@ public class T52GardenLayoutTests
         var retired=world.Find("_Odlozone");Assert.That(retired,Is.Not.Null);Assert.That(retired.gameObject.activeSelf,Is.False);Assert.That(retired.childCount,Is.GreaterThanOrEqualTo(20));
         Assert.That(retired.Cast<Transform>().Any(t=>t.name.Contains("Dziewczynka")),Is.True);
         foreach(Transform t in retired)Assert.That(t.gameObject.activeSelf,Is.False);
-        foreach(var category in new[]{"bush-","tree-"}){
-            var roots=world.Cast<Transform>().Where(t=>t.name.StartsWith(category)).ToArray();
-            Assert.That(roots.Select(t=>t.localScale).Distinct().Count(),Is.EqualTo(1));
-        }
+        Assert.That(world.Cast<Transform>().Count(t=>t.gameObject.activeInHierarchy&&(t.name.StartsWith("bush-")||t.name.StartsWith("tree-")||t.name.StartsWith("Studnia"))),Is.Zero);
         var camera=Camera.main;Assert.That(camera,Is.Not.Null);
         var house=world.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"));
         var renderers=house.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.enabled&&r.sprite).ToArray();
@@ -81,5 +78,35 @@ public class T52GardenLayoutTests
         var validator=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("T52LayoutValidator")).First(t=>t!=null);
         var report=JObject.Parse(validator.GetMethod("Validate").Invoke(null,null).ToString());
         Assert.That((bool)report["pass"],Is.True,report["checks"].ToString());
+    }
+    [Test] public void NewProfileStartsWithSixUnplantedBeds()
+    {
+        var field=garden.GetType().GetField("state");var previousState=field.GetValue(garden);
+        try{
+            garden.GetType().GetMethod("ResetState").Invoke(garden,null);
+            var plants=(Array)Field(field.GetValue(garden),"plants");Assert.That(plants.Length,Is.EqualTo(6));
+            foreach(var plant in plants){Assert.That((bool)Field(plant,"planted"),Is.False);Assert.That((float)Field(plant,"growth"),Is.Zero);}
+        }finally{field.SetValue(garden,previousState);}
+    }
+    [Test] public void ActualCameraPanKeepsFrustumCornersWithinTwentyCellsPlusTwoMargin()
+    {
+        var boundary=world.Find("T52 v3 Działka 20x20").GetComponent<MonoBehaviour>();
+        var cell=(Vector2)Field(boundary,"cellAxis");var center=(Vector2)Field(boundary,"center");
+        var cameraObject=new GameObject("T52 isolated camera");
+        try{
+            var camera=cameraObject.AddComponent<Camera>();camera.orthographic=true;
+            var gestureType=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("GardenCameraGesture")).First(t=>t!=null);
+            var gesture=cameraObject.AddComponent(gestureType);
+            gestureType.GetField("view").SetValue(gesture,camera);gestureType.GetField("parcel").SetValue(gesture,boundary);gestureType.GetField("worldScale").SetValue(gesture,3f/5.9f);
+            foreach(float zoom in new[]{.45f,.6f,1f,1.4f})foreach(float aspect in new[]{9f/19.5f,9f/16f}){
+                camera.aspect=aspect;camera.orthographicSize=(float)gestureType.GetMethod("SizeForZoom").Invoke(gesture,new object[]{zoom,aspect});
+                gestureType.GetMethod("Pan").Invoke(gesture,new object[]{new Vector2(100000,-100000)});
+                foreach(var corner in new[]{Vector2.zero,Vector2.one,Vector2.up,Vector2.right}){
+                    var point=(Vector2)camera.ViewportToWorldPoint(new Vector3(corner.x,corner.y,camera.nearClipPlane))-center;
+                    float u=(point.x/cell.x+point.y/cell.y)*.5f,v=(point.y/cell.y-point.x/cell.x)*.5f;
+                    Assert.That(Mathf.Abs(u),Is.LessThanOrEqualTo(12.0001f));Assert.That(Mathf.Abs(v),Is.LessThanOrEqualTo(12.0001f));
+                }
+            }
+        }finally{UnityEngine.Object.DestroyImmediate(cameraObject);}
     }
 }
