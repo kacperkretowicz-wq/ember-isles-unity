@@ -32,3 +32,17 @@ Przekaż zmierzone obwiednie ważnych obiektów w `options.bounds`; fallback obe
 jedynie podstawę. Cień z jednego PNG jest heurystyką i może mylić ciemny detal z cieniem:
 do odbioru użyj diagnostycznego kadru bez Visuals i skalibruj progi na podłożach.
 To narzędzie nie zastępuje kontroli artystycznej ani renderu produkcyjnego W4.
+
+## W1 — rejestr assetów (`assety.json`, 16.10)
+
+Jedyne źródło skali, kotwicy stóp (pivot), cienia kontaktowego i warstwy. `w,h` planu
+to rezerwacja gruntu, nie skala sprite'a. Skala jest względem domu (`szerokosc` albo
+`wysokosc`; stragan 0,41 szerokości, Basia 0,38 wysokości domu, grządka 2×2 = 2,0
+kafelka = dom/2,2). Siatka H/T=0,65 zmierzona na ramie grządki. `PlanSceneBuilder.Build`
+najpierw rozwiązuje wszystkie obiekty przez `AssetRegistry.Resolve`: brak wpisu,
+ikona/UI (`wzorce_ikon`, L10), status `odrzucony` albo typ niezgodny z planem =
+budowa odmówiona bez zmian w scenie. `warunkowy` przechodzi tylko z
+`AssetGate.GeometryW1` (odbiór geometrii W1/W2) i trafia do ostrzeżeń.
+
+`Tools/SceneLint/build.sh` kompiluje ten sam kod C# Mono z instalacji Unity i działa
+bez Unity (sekundy).
