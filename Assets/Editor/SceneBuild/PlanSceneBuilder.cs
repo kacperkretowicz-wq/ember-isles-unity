@@ -105,6 +105,7 @@ namespace Ember.SceneBuild
             if(errors.Count>0) throw new InvalidOperationException("Budowa odmówiona:\n- "+string.Join("\n- ",errors));
 
             var grid=settings.ToGrid();
+            PostShadowColor=registry.ShadowColor; PostShadowAlpha=(float)registry.ShadowAlpha;
             var result=new BuildResult();
             Undo.IncrementCurrentGroup(); int undo=Undo.GetCurrentGroup(); Undo.SetCurrentGroupName("Build plan scene");
             var stage=new GameObject("Ember Plan (generated)");
@@ -335,7 +336,13 @@ namespace Ember.SceneBuild
             int order=DepthOrder(foot.y);
             Box(parent,name+" outline",foot+new Vector2(0,height/2),new Vector2(width+.016f,height+.016f),outline,order);
             Box(parent,name,foot+new Vector2(0,height/2),new Vector2(width,height),color,order+1);
+            // Every standing thing gets a contact shadow, posts and stakes too (L3, 'cienie pod wszystkim').
+            var shadow=new GameObject(name+" ContactShadow"); shadow.transform.SetParent(parent,false); shadow.transform.position=foot;
+            var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; sr.sortingOrder=ShadowOrder;
+            var c=AssetRegistry.ParseColor(PostShadowColor); sr.color=new Color((float)c[0],(float)c[1],(float)c[2],PostShadowAlpha);
+            shadow.transform.localScale=new Vector3(Mathf.Max(.22f,width*3.5f),Mathf.Max(.12f,width*1.6f),1);
         }
+        static string PostShadowColor="#4A4026"; static float PostShadowAlpha=.18f;
 
         // Ground ribbon between two plan points: a parallelogram in screen space (iso), optionally extended past both ends.
         static Vector2[] Ribbon(Transform parent,string name,Point a,Point b,double width,Grid grid,Color color,int order,double extendA,double extendB)

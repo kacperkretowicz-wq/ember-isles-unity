@@ -1,15 +1,25 @@
 #!/bin/bash
-# Jeden proces Unity naraz: czeka na brak innego batchmode i free>4G, potem flock (ZASADA batchmode 15.10 21:05).
+# Jeden Unity naraz; warunki sprawdzane po zdobyciu wspólnej blokady (bez wyścigu między worktree).
 # Użycie: unity-batch.sh <logfile> <argumenty Unity...>
-LOG="$1"; shift
+set -euo pipefail
+LOG="${1:?ścieżka logu Unity}"; shift
 U="${UNITY_BIN:-/home/box/Unity/Hub/Editor/6000.6.5f1/Editor/Unity}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LOCK=/workspace/koordynacja/unity-batch.lock
-while pgrep -f '^/home/box/Unity/Hub/Editor/[^ ]*/Editor/Unity -batchmode' >/dev/null || [ "$(free -g | awk 'NR==2{print $7}')" -le 4 ]; do
-  echo "$(date +%H:%M:%S) czekam: inny Unity albo free<=4G ($(free -g | awk 'NR==2{print $7}')G)" >&2; sleep 20
+exec 9>"$LOCK"
+while true; do
+  flock 9
+  available=$(free -g | awk 'NR==2{print $7}')
+  if ! ps -eo comm= | awk '$1=="Unity" {found=1} END {exit !found}' && [ "$available" -gt 4 ]; then
+    break
+  fi
+  flock -u 9
+  echo "$(date +%H:%M:%S) czekam: inny Unity albo free<=4G (${available}G)" >&2
+  sleep 20
 done
-echo "$(date +%H:%M:%S) start Unity (free $(free -g | awk 'NR==2{print $7}')G)" >&2
-DISPLAY="${DISPLAY_UNITY:-:3}" flock "$LOCK" "$U" -batchmode -force-glcore -projectPath "$ROOT" -logFile "$LOG" "$@"
+echo "$(date +%H:%M:%S) start Unity (free ${available}G)" >&2
+set +e
+DISPLAY="${DISPLAY_UNITY:-:3}" "$U" -batchmode -force-glcore -projectPath "$ROOT" -logFile "$LOG" "$@"
 rc=$?
 echo "$(date +%H:%M:%S) koniec Unity rc=$rc" >&2
-exit $rc
+exit "$rc"

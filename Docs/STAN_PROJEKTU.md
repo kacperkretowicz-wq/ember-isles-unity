@@ -3,6 +3,12 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1: przejęcie po limicie Claude
+
+- Codex przejął `claude/w1-petla` z `f6ca711` i trzema niezacommitowanymi plikami po session limit Claude Opus ok. 00:53 Europe/Warsaw. Oryginalny diff zabezpieczony w `/workspace/koordynacja/noc/claude-w1/dirty-przed-codex.patch`.
+- Etapy 1–2 wykonane przez Claude; nowy wynik: 19/19 testów walidatora planu PASS (bez Unity). Etap 3 trwa: dokończona synchronizacja SortingGroup przed Camera.Render, diagnostyka ścieżek bez słupków/belek, cienie słupków i wybór pionowego kadru. JSON i lista błędów obejmują też układ etykiet; wrapper sprawdza RAM/proces Unity wewnątrz wspólnej blokady.
+- Historyczny obrót 1: 88 PASS / 42 FAIL. Poprawki nie są jeszcze potwierdzone renderem; następny krok to obrót 2 w osobnym worktree, bez zapisu sceny produkcyjnej i bez zmiany mapy v3.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).

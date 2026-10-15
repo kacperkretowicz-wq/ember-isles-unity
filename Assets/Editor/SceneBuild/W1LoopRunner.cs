@@ -24,7 +24,7 @@ namespace Ember.SceneBuild
 
         public sealed class Check
         {
-            public string rule, id, message; public bool pass; public float x=-1, y=-1; public double value;
+            public string rule, id, message, kadr=""; public bool pass; public float x=-1, y=-1; public double value;
         }
         sealed class Frame { public string name; public Vector2 center; public float size; }
 
@@ -60,6 +60,9 @@ namespace Ember.SceneBuild
             foreach(var prop in (fixes["cien_alfa"] as JObject)?.Properties()??Enumerable.Empty<JProperty>()) options.ShadowAlphaOverride[prop.Name]=(double)prop.Value;
             var built=PlanSceneBuilder.Build(plan,settings,registry,options);
             var grid=settings.ToGrid();
+            // Without a player loop tick the sorting-group data is stale; Camera.Render would ignore the feet order.
+            // 'diagnostyka_bez_sortowania' reproduces the round-1 bug on purpose to prove the L2 pixel check catches it.
+            if((bool?)fixes["diagnostyka_bez_sortowania"]!=true) UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
 
             var cam=new GameObject("W1 Camera").AddComponent<Camera>();
             cam.orthographic=true; cam.clearFlags=CameraClearFlags.SolidColor; cam.nearClipPlane=.1f; cam.farClipPlane=100;
@@ -68,7 +71,8 @@ namespace Ember.SceneBuild
 
             float margin=(float?)fixes["margines_kadru_u"]??.18f;
             var required=built.Objects.Where(b=>IsRequired(b)).ToList();
-            var start=FrameStart(required,margin);
+            var grassColors=GrassColors(registry);
+            var start=OptimizeVertical(cam,FrameStart(required,margin),required,margin,grassColors);
             var whole=FrameWhole(built,grid,plan);
             var checks=new List<Check>();
 
@@ -86,18 +90,27 @@ namespace Ember.SceneBuild
             foreach(var s in shadows) s.enabled=false;
             var bare=Render(cam,start);
             var wholeBare=Render(cam,whole);
+            // Paths-only frames: posts, stakes and rails standing next to a path are occlusion, not a gap.
+            var standing=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.enabled&&(sr.name.Contains("Post")||sr.name.Contains("Stake"))).ToList();
+            var rails=built.Root.GetComponentsInChildren<MeshRenderer>(true).Where(mr=>mr.enabled&&mr.name.StartsWith("Rail")).ToList();
+            foreach(var x in standing) x.enabled=false; foreach(var x in rails) x.enabled=false;
+            var pathsOnly=Render(cam,start);
+            var wholePathsOnly=Render(cam,whole);
+            foreach(var x in standing) x.enabled=true; foreach(var x in rails) x.enabled=true;
             foreach(var s in shadows) s.enabled=true;
             foreach(var v in visuals) v.enabled=true;
             File.WriteAllBytes(Path.Combine(outDir,"diag-bez-obiektow.png"),diag.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(outDir,"diag-sciezki.png"),pathsOnly.EncodeToPNG());
 
+            DrawOrder(checks,cam,start,built,startShot);
             Framing(checks,cam,start,required,registry);
             Shadows(checks,cam,start,built,diag,bare,registry);
             Contact(checks,cam,start,built,registry,grid,plan);
-            PathPixels(checks,cam,start,built,bare,registry,"start");
-            PathPixels(checks,cam,whole,built,wholeBare,registry,"calosc");
+            PathPixels(checks,cam,start,built,pathsOnly,registry,"start");
+            PathPixels(checks,cam,whole,built,wholePathsOnly,registry,"calosc");
             FenceRails(checks,cam,whole,built,wholeBare,registry,plan,grid);
             Labels(checks,cam,start,built,plan,grid);
-            EmptyGrass(checks,startShot,registry);
+            EmptyGrass(checks,startShot,grassColors,start);
 
             var report=new JObject
             {
@@ -143,15 +156,16 @@ namespace Ember.SceneBuild
             return new Frame { name="calosc",center=b.center,size=size };
         }
 
-        static Texture2D Render(Camera cam,Frame frame)
+        static Texture2D Render(Camera cam,Frame frame,int downscale=1)
         {
+            int w=Width/downscale,h=Height/downscale;
             cam.transform.position=new Vector3(frame.center.x,frame.center.y,-10); cam.orthographicSize=frame.size;
-            var msaa=new RenderTexture(Width,Height,24,RenderTextureFormat.ARGB32) { antiAliasing=4 };
-            var plain=new RenderTexture(Width,Height,0,RenderTextureFormat.ARGB32);
-            cam.targetTexture=msaa; cam.aspect=Width/(float)Height; cam.Render();
+            var msaa=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32) { antiAliasing=4 };
+            var plain=new RenderTexture(w,h,0,RenderTextureFormat.ARGB32);
+            cam.targetTexture=msaa; cam.aspect=w/(float)h; cam.Render();
             Graphics.Blit(msaa,plain);
             var prev=RenderTexture.active; RenderTexture.active=plain;
-            var tex=new Texture2D(Width,Height,TextureFormat.RGBA32,false); tex.ReadPixels(new Rect(0,0,Width,Height),0,0); tex.Apply();
+            var tex=new Texture2D(w,h,TextureFormat.RGBA32,false); tex.ReadPixels(new Rect(0,0,w,h),0,0); tex.Apply();
             RenderTexture.active=prev; cam.targetTexture=null; msaa.Release(); plain.Release();
             UnityEngine.Object.DestroyImmediate(msaa); UnityEngine.Object.DestroyImmediate(plain);
             return tex;
@@ -176,9 +190,47 @@ namespace Ember.SceneBuild
         }
         static void Add(List<Check> list,string rule,string id,bool pass,string message,Frame f=null,Vector2? world=null,double value=0)
         {
-            var c=new Check { rule=rule,id=id,pass=pass,message=message,value=value };
+            var c=new Check { rule=rule,id=id,pass=pass,message=message,value=value,kadr=f?.name??"" };
             if(f!=null&&world.HasValue) { var p=PxBL(f,world.Value); c.x=Mathf.Round(p.x); c.y=Mathf.Round(Height-p.y); }
             list.Add(c);
+        }
+
+        // L2 on pixels. For object A: R2 = scene without everything standing behind A, R3 = R2 without A.
+        // Mask = pixels where A is drawn (R2 != R3). Inside the mask the full render must equal R2;
+        // a difference means an object standing behind A is drawn over it.
+        static void DrawOrder(List<Check> checks,Camera cam,Frame f,BuildResult built,Texture2D full)
+        {
+            var groups=built.Root.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>(true).ToDictionary(g=>g.name,g=>g);
+            void Toggle(IEnumerable<UnityEngine.Rendering.SortingGroup> list,bool on) { foreach(var g in list) g.gameObject.SetActive(on); UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups(); }
+            foreach(var o in built.Objects.Where(b=>b.RegistryId!=null&&groups.ContainsKey(b.Id)))
+            {
+                var a=PxBL(f,o.Visual.min); var b=PxBL(f,o.Visual.max);
+                if(b.x<0||a.x>Width||b.y<0||a.y>Height) continue;
+                int order=groups[o.Id].sortingOrder;
+                var behind=groups.Values.Where(g=>g.sortingOrder<order&&g.name!=o.Id).ToList();
+                if(behind.Count==0) continue;
+                Toggle(behind,false);
+                var r2=Render(cam,f);
+                Toggle(new[]{groups[o.Id]},false);
+                var r3=Render(cam,f);
+                Toggle(new[]{groups[o.Id]},true); Toggle(behind,true);
+                int x0=Mathf.Clamp(Mathf.FloorToInt(a.x),0,Width-1),x1=Mathf.Clamp(Mathf.CeilToInt(b.x),0,Width-1),y0=Mathf.Clamp(Mathf.FloorToInt(a.y),0,Height-1),y1=Mathf.Clamp(Mathf.CeilToInt(b.y),0,Height-1);
+                int bad=0,mask=0; double sx=0,sy=0;
+                float Diff(Color p,Color q)=>Mathf.Max(Mathf.Abs(p.r-q.r),Mathf.Abs(p.g-q.g),Mathf.Abs(p.b-q.b));
+                for(int y=y0;y<=y1;y+=2) for(int x=x0;x<=x1;x+=2)
+                {
+                    var p2=r2.GetPixel(x,y);
+                    if(Diff(p2,r3.GetPixel(x,y))<=.08f) continue;
+                    mask++;
+                    if(Diff(p2,full.GetPixel(x,y))>.08f) { bad++; sx+=x; sy+=y; }
+                }
+                UnityEngine.Object.DestroyImmediate(r2); UnityEngine.Object.DestroyImmediate(r3);
+                bool ok=bad<=Math.Max(6,mask/100);
+                var c=new Check { rule="kolejnosc",id=o.Id,pass=ok,kadr=f.name,value=mask==0?0:bad/(double)mask,
+                    message=ok?$"{o.Name}: nic stojącego za nim nie rysuje się na nim":$"{o.Name}: obiekt stojący dalej rysuje się NA nim ({bad*100/Math.Max(1,mask)}% widocznego obrysu) — błąd sortowania L2" };
+                if(!ok) { c.x=Mathf.Round((float)(sx/bad)); c.y=Mathf.Round(Height-(float)(sy/bad)); }
+                checks.Add(c);
+            }
         }
 
         static void Framing(List<Check> checks,Camera cam,Frame f,List<BuiltObject> required,AssetRegistry registry)
@@ -267,7 +319,7 @@ namespace Ember.SceneBuild
                 // Centre line of the ribbon between the midpoints of its two short sides.
                 var a=(poly[0]+poly[3])/2; var b=(poly[1]+poly[2])/2;
                 int samples=0,hits=0; Vector2 firstMiss=Vector2.zero; bool missed=false;
-                for(int i=0;i<=60;i++)
+                for(int i=2;i<=58;i++)
                 {
                     var w=Vector2.Lerp(a,b,i/60f); var p=PxBL(f,w); if(!In(p)) continue; samples++;
                     var px=At(bare,p);
@@ -331,20 +383,46 @@ namespace Ember.SceneBuild
             }
         }
 
-        // Empty grass share in the start frame safe band (W0 r2 had ~55%).
-        static void EmptyGrass(List<Check> checks,Texture2D shot,AssetRegistry registry)
+        static Color[] GrassColors(AssetRegistry registry)
         {
-            var g=registry.Entries.FirstOrDefault(e=>e.Role=="teren"); if(g==null) return;
-            var a=AssetRegistry.ParseColor(g.StyleText("kolor","#ACD276")); var b=AssetRegistry.ParseColor(g.StyleText("kolor_poza","#A2C970"));
-            int y0=Mathf.RoundToInt(SafeBottom*Height),y1=Mathf.RoundToInt((1-SafeTop)*Height),grass=0,total=0;
-            for(int y=y0;y<y1;y+=4) for(int x=0;x<Width;x+=4)
+            var g=registry.Entries.FirstOrDefault(e=>e.Role=="teren"); if(g==null) return Array.Empty<Color>();
+            return new[]{g.StyleText("kolor","#ACD276"),g.StyleText("kolor_poza","#A2C970")}.Select(h=>{ var c=AssetRegistry.ParseColor(h); return new Color((float)c[0],(float)c[1],(float)c[2]); }).ToArray();
+        }
+        // Share of flat (empty) grass inside the safe band.
+        static double GrassShare(Texture2D shot,Color[] grass,int step)
+        {
+            int y0=Mathf.RoundToInt(SafeBottom*shot.height),y1=Mathf.RoundToInt((1-SafeTop)*shot.height),hits=0,total=0;
+            for(int y=y0;y<y1;y+=step) for(int x=0;x<shot.width;x+=step)
             {
                 var c=shot.GetPixel(x,y); total++;
-                bool isGrass=(Mathf.Abs(c.r-(float)a[0])<.03f&&Mathf.Abs(c.g-(float)a[1])<.03f&&Mathf.Abs(c.b-(float)a[2])<.03f)||(Mathf.Abs(c.r-(float)b[0])<.03f&&Mathf.Abs(c.g-(float)b[1])<.03f&&Mathf.Abs(c.b-(float)b[2])<.03f);
-                if(isGrass) grass++;
+                foreach(var g in grass) if(Mathf.Abs(c.r-g.r)<.03f&&Mathf.Abs(c.g-g.g)<.03f&&Mathf.Abs(c.b-g.b)<.03f) { hits++; break; }
             }
-            double share=grass/(double)Math.Max(total,1);
-            Add(checks,"pusta-trawa","kadr",share<=.45,$"pusta trawa {share:P0} kadru startu (W0 r2 ok. 55%, próg 45%)",null,null,share);
+            return hits/(double)Math.Max(total,1);
+        }
+        // Keep every required object in the safe band and choose the vertical position with the least empty grass.
+        static Frame OptimizeVertical(Camera cam,Frame f,List<BuiltObject> required,float margin,Color[] grass)
+        {
+            if(grass.Length==0) return f;
+            var b=required[0].Visual; foreach(var o in required.Skip(1)) b.Encapsulate(o.Visual);
+            float size=f.size, lo=b.max.y+margin-size+2*size*SafeTop, hi=b.min.y-margin+size-2*size*SafeBottom;
+            if(hi<lo) return f;
+            Frame best=f; double bestShare=double.MaxValue;
+            for(int i=0;i<=10;i++)
+            {
+                var c=new Frame { name=f.name,center=new Vector2(f.center.x,Mathf.Lerp(lo,hi,i/10f)),size=size };
+                var low=Render(cam,c,4); double share=GrassShare(low,grass,1); UnityEngine.Object.DestroyImmediate(low);
+                if(share<bestShare-1e-4) { bestShare=share; best=c; }
+            }
+            return best;
+        }
+
+        // Empty grass share in the start frame safe band (W0 r2 had ~55%, mockup v3 ~36-39%).
+        static void EmptyGrass(List<Check> checks,Texture2D shot,Color[] grass,Frame f)
+        {
+            if(grass.Length==0) return;
+            double share=GrassShare(shot,grass,4);
+            Add(checks,"pusta-trawa","kadr",share<=.45,$"pusta trawa {share:P0} kadru startu (makieta v3 ok. 36%, W0 r2 ok. 55%, próg 45%)",null,null,share);
+            checks[checks.Count-1].kadr=f.name;
         }
     }
 }

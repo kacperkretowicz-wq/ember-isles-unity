@@ -33,48 +33,12 @@ def main():
     if "--poprzednie" in args:
         previous = args[args.index("--poprzednie") + 1]
     rep = json.load(open(os.path.join(out, "renderchek.json"), encoding="utf-8"))
-    checks = rep["kontrole"]
+    # Re-running the reporter replaces its derived checks instead of duplicating them.
+    checks = [c for c in rep["kontrole"] if c["rule"] != "etykieta-uklad"]
+    rep["kontrole"] = checks
     lint = rep["walidator"]
     fails = [c for c in checks if not c["pass"]]
     lint_fails = [f for f in lint["findings"] if not f["Pass"]]
-
-    lines = []
-    lines.append(f"Iteracja: {os.path.basename(os.path.normpath(out))}")
-    lines.append(f"Kadr startu: skala {rep['kadr_start']['skala_wzgledem_makiety']}× makiety (dom 778 px = 1,0)")
-    lines.append(f"Walidator planu: {len(lint_fails)} FAIL; render: {sum(1 for c in checks if c['pass'])} PASS, {len(fails)} FAIL")
-    lines.append("Współrzędne: piksele od lewego górnego rogu obrazu 1080×2340 (w1-start.png).")
-    lines.append("")
-    n = 0
-    for f in lint_fails:
-        n += 1
-        lines.append(f"{n}. [plan {f['Rule']}] {f['Id']}: {f['Message']} (kratka x={f['X']}, y={f['Y']})")
-    for c in fails:
-        n += 1
-        where = f" — miejsce x={int(c['x'])}, y={int(c['y'])}" if c["x"] >= 0 else ""
-        lines.append(f"{n}. [{c['rule']}] {c['id']}: {c['message']}{where}")
-    if n == 0:
-        lines.append("Brak błędów: 0 FAIL w planie i renderze.")
-    warnings = rep.get("ostrzezenia_budowy", [])
-    if warnings:
-        lines.append("")
-        lines.append("Otwarte (nie FAIL, do odbioru assetów W4):")
-        for w in warnings:
-            lines.append("- " + w)
-    open(os.path.join(out, "bledy.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-
-    # Obraz z zaznaczeniami.
-    img = Image.open(os.path.join(out, "w1-start.png")).convert("RGB")
-    d = ImageDraw.Draw(img)
-    f_small = font(26)
-    n = len(lint_fails)
-    for c in fails:
-        n += 1
-        if c["x"] < 0:
-            continue
-        x, y = c["x"], c["y"]
-        d.ellipse([x - 34, y - 34, x + 34, y + 34], outline=(220, 30, 30), width=6)
-        d.text((x + 38, y - 16), str(n), fill=(220, 30, 30), font=f_small)
-    img.save(os.path.join(out, "w1-start-bledy.png"))
 
     # Etykiety miejsc to UI w ekranie (plan: 'screen-space po sprawdzeniu kolizji'): kapsuła nad kotwicą,
     # odsuwana w górę od rysunków budynków; kolizja albo wyjście pod HUD = FAIL L8.
@@ -99,7 +63,7 @@ def main():
             y0 -= 10
             shift += 10
         ok = not hits(y0) and y0 >= safe_top and y0 + h <= safe_bottom
-        c2 = {"rule": "etykieta-uklad", "id": c["id"], "pass": ok, "x": x0 + w / 2, "y": y0 + h / 2,
+        c2 = {"rule": "etykieta-uklad", "id": c["id"], "pass": ok, "kadr": "start", "x": x0 + w / 2, "y": y0 + h / 2,
               "message": (f"kapsuła '{text}' bez kolizji z dachem" + (f" (odsunięta o {shift} px)" if shift else "")) if ok else f"kapsuła '{text}' nachodzi na budynek albo HUD"}
         checks.append(c2)
         if not ok:
@@ -108,6 +72,48 @@ def main():
         od.text((x0 + 28, y0 + 13), text, fill=(70, 45, 32, 255), font=lf)
     labelled = Image.alpha_composite(world, overlay).convert("RGB")
     labelled.save(os.path.join(out, "w1-start-etykiety.png"))
+
+    lines = []
+    lines.append(f"Iteracja: {os.path.basename(os.path.normpath(out))}")
+    lines.append(f"Kadr startu: skala {rep['kadr_start']['skala_wzgledem_makiety']}× makiety (dom 778 px = 1,0)")
+    lines.append(f"Walidator planu: {len(lint_fails)} FAIL; render: {sum(1 for c in checks if c['pass'])} PASS, {len(fails)} FAIL")
+    lines.append("Współrzędne: piksele od lewego górnego rogu obrazu 1080×2340; kadr podany przy błędzie.")
+    lines.append("")
+    n = 0
+    for f in lint_fails:
+        n += 1
+        lines.append(f"{n}. [plan {f['Rule']}] {f['Id']}: {f['Message']} (kratka x={f['X']}, y={f['Y']})")
+    for c in fails:
+        n += 1
+        where = f" — miejsce x={int(c['x'])}, y={int(c['y'])} na w1-{c.get('kadr') or 'start'}.png" if c["x"] >= 0 else ""
+        lines.append(f"{n}. [{c['rule']}] {c['id']}: {c['message']}{where}")
+    if n == 0:
+        lines.append("Brak błędów: 0 FAIL w planie i renderze.")
+    warnings = rep.get("ostrzezenia_budowy", [])
+    if warnings:
+        lines.append("")
+        lines.append("Otwarte (nie FAIL, do odbioru assetów W4):")
+        for w in warnings:
+            lines.append("- " + w)
+    open(os.path.join(out, "bledy.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+    # Obrazy z zaznaczeniami: każda kontrola na swoim kadrze (start / calosc), numery jak w bledy.txt.
+    f_small = font(26)
+    for frame, src in (("start", "w1-start.png"), ("calosc", "w1-calosc.png")):
+        img = Image.open(os.path.join(out, src)).convert("RGB")
+        d = ImageDraw.Draw(img)
+        n = len(lint_fails)
+        for c in fails:
+            n += 1
+            if c["x"] < 0 or (c.get("kadr") or "start") != frame:
+                continue
+            x, y = c["x"], c["y"]
+            d.ellipse([x - 34, y - 34, x + 34, y + 34], outline=(220, 30, 30), width=6)
+            d.text((x + 38, y - 16), str(n), fill=(220, 30, 30), font=f_small)
+        img.save(os.path.join(out, src.replace(".png", "-bledy.png")))
+
+    json.dump(rep, open(os.path.join(out, "renderchek.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
 
     # Zestawienie z makietą: gra po lewej, wzorzec po prawej (ARCHITEKTURA §14).
     if mockup and os.path.exists(mockup):
@@ -142,11 +148,6 @@ def main():
             applied.append(f"kadr: margines +0,1 u ({c['id']})")
     fixes["zastosowane"] = applied
     json.dump(fixes, open(os.path.join(out, "poprawki.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    if any(c["rule"] == "etykieta-uklad" and not c["pass"] for c in checks):
-        for c in checks:
-            if c["rule"] == "etykieta-uklad" and not c["pass"]:
-                lines.insert(5, f"*. [etykieta-uklad] {c['id']}: {c['message']} — miejsce x={int(c['x'])}, y={int(c['y'])}")
-        open(os.path.join(out, "bledy.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
     if applied:
         print("\nAutomatyczne poprawki na następny obrót: " + "; ".join(applied))
