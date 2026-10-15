@@ -249,3 +249,21 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
+
+### 15.10.2026 — Codex 1, T52 v2 przygotowanie
+- F2/F3 zakonczone wg raportu koordynatora. Potwierdzony root/origin i Editor PID 37020; przed zmiana galezi Edit Mode, dirty=false, Assets/Scenes/MojOgrodekSprite.unity.
+- Lokalny STAN z T12 zabezpieczony stash codex-t52v2-preserve-t12-stan-2026-10-15. Nie sledzone AgentScripts i maski Inbox pozostawione bez zmian.
+- Galaz codex/t52-uklad-ogrodu: zwykle lokalne merge origin/main (ef39c55), potem origin/grok/t03-akcje-bez-awatara (9cddfb9). Oba konflikty tylko STAN; zachowano origin/main zgodnie ze zleceniem.
+- Przeczytano nowa karte z origin/grokbot/t52-karta-referencje i obejrzano wszystkie 6 referencji z ember-agent-logs/t52-ref. Brak przebudowy, nowych dowodow i testow v2; stare Evidence T52 to odrzucone v1.
+- BLOKADA: po zmianie galezi Pipeline status nadal ready, ale komendy glownego watku (eval/list_open_scenes/editor_status/focus/autotick) koncza sie timeoutem. Proces odpowiada; recompile_status completed. Mozliwe okno przeladowania sceny - oczekiwanie na sprawdzenie przez wlasciciela. Nie restartowano Editora, nie zapisano starej sceny z pamieci do nowej galezi. 0 push, 0 kredytow, 0 pakietow.
+
+## T52 v2 - wznowienie Codex 1 (15.10.2026)
+- Potwierdzono branch codex/t52-uklad-ogrodu, baza 9cddfb9. Ponowny modal modified externally usuniety przez Reload przy potwierdzonym czystym stanie; API play=false, dirty=false.
+- Zapisano przebudowe v2 przez Editor API; 43 tozsamosci i importery zachowane, manifest PENDING T52. Dowody v1 zabezpieczone w Library/T52/v2-backup i *-v1.png. Nowe dowody robocze w Docs/Evidence/T52.
+- Testy w toku: pierwsze uruchomienie korzystalo ze starej zaladowanej kompilacji v1; ochrona PASS, stare wspolrzedne/liczba archiwum FAIL. Odbywa sie rekompilacja nowych kryteriow v2. Brak push i odbioru Gemini/wlasciciela.
+
+### T52 v2 — wynik lokalny 15.10.2026, Codex 1
+- Scena zapisana przez Editor API, Edit Mode/dirty=false. 43 GlobalObjectId i wszystkie 4803 wcześniejsze ID sceny zachowane. Manifest PENDING T52 v2. EditMode 28/28 PASS, PlayMode 1/1 PASS; końcowy T52 3/3 PASS.
+- before/after 540×960 i compare-07 oraz pomiary/braki w Docs/Evidence/T52/README.md. Brak białego płotu/krzesła i łaty ziemi; proporcja NPC do rabaty poniżej celu. Nie jest to pełny odbiór wizualny.
+- Gemini ≥8 NIE uzyskane: automatyczna kontrola zablokowała wysłanie prywatnych obrazów do Gemini; wymagana konkretna zgoda na payload. Bez merge main, 0 kredytów/pakietów.
+- Incydent formatowania manifestu: zdiagnozowane wyłącznie uszkodzone kodowanie nazw ścieżek; odtworzono z poprawnego snapshotu API z zachowaniem PENDING, walidacja i T52 PASS.

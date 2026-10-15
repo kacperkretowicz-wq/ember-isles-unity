@@ -1,48 +1,80 @@
-# T52 — uporządkowany układ ogrodu
+# T52 v2 — przebudowa według referencji właściciela
 
-**WYMAGA AKCEPTACJI WLASCICIELA.** 14.10.2026, Codex 1, jedyny operator Unity 6000.6.5f1 / PID 17636. Gałąź `codex/t52-uklad-ogrodu` od `origin/main` a263ebd. 0 kredytów, 0 pakietów, bez merge/push main.
+**WYMAGA AKCEPTACJI WLASCICIELA. Gemini: NIE OCENIONO — blokada automatycznej kontroli udostępnienia obrazów.**
+15.10.2026, Codex 1; Unity 6000.6.5f1, PID 37020. Baza 9cddfb9 (main + T03 scalone przed wznowieniem). 0 kredytów, 0 pakietów. Wersja v1 odrzucona; jej dowody zachowane jako before-v1.png/after-v1.png, pełna lokalna kopia Library/T52/v2-backup.
 
-![Przed — Game view](before.png)
-![Po — Game view](after.png)
+![Porównanie z 07](compare-07.png)
 
-## Co zmieniono
+## Zmiana
+Te same 6 rabat i 36 kwiatów tworzą jeden ukośny blok 3×2. Nie ma ścieżki pomiędzy nimi. Powiększony dom z oryginalnymi siedmioma warstwami jest po lewej; stół Basi i drewniane krzesło przy prawym boku, ławka nad stołem. Drzewo i niski brązowy płotek za rabatami. Tylny płot przeniesiony w ciąg na prawo, z istniejącego assetu szałwiowego. Kamienna ścieżka po lewej do ganku, dwie małe dekoracje kamienne i krzewy na obrzeżach. Dziewczynka i przecinające ogród ścieżki/przęsła zachowane nieaktywne w `_Odlozone`. Nic nie usunięto; Inbox i importery bez zmian.
 
-- Sześć oryginalnych rabat w równym układzie **3×2**. Środki ziemi: X −1.55 / −0.15 / 1.25, Y 1.20 / −0.05. Odstęp X 1.40, Y 1.25. W każdej rabacie pozostaje sześć zaakceptowanych kwiatów; te same sprite’y, GUID, pivot i PPU.
-- Domek na górze po lewej, studnia przy nim; stół i krzesło w osobnej strefie wypoczynku po prawej. Basia przy stole; Halina i Zdzisław przy wejściu. Zachowano ich rigi, animacje i powiązania stołu z bukietami.
-- Istniejąca dwuwarstwowa ścieżka prowadzi od furtki do domku; nowa odnoga przechodzi między rzędami rabat do strefy stołu. Płot znajduje się poniżej upraw i nie przecina tulipanów. Krzewy i drzewa przesunięto na obrzeża. Cienie kontaktowe i Y-sort dopasowano do nowych położeń.
-- **20 propsów zachowano w nieaktywnym `_Odlozone`**: 12 nadmiarowych krzewów, 6 powielonych drzew, 2 zbędne przęsła. Zachowane obiekty, komponenty, sprite’y i ich pierwotne położenia w świecie. Niczego ze sceny nie usunięto. Pełna lista z ID i przyczyną: `changes.json` / `verification.json`.
+## Porównanie punkt po punkcie
+| Kryterium 07 | Wynik v2 |
+|---|---|
+| Duży dom lewy górny róg, ganek | Dom 60.5% szerokości kadru; ganek i warstwy zachowane |
+| Zwarty ukośny blok 3×2 | Rama bloku 84.4% szerokości i 36.5% wysokości kadru; stykanie krawędzi sprawdza test |
+| Drzewo i brązowy płotek za rabatami | Istniejące assety, bez nowych grafik |
+| Ciągły biały płot tył-prawo | Ciągły szałwiowy zamiennik; białego assetu nie znaleziono |
+| Stół, ławka, białe krzesło po prawej | Stół Basi zachowany, dodana istniejąca ławka; krzesło drewniane — brak białego |
+| Kamienie i łaty ziemi oszczędnie | Dwie drobne dekoracje z kamieniem; osobnego dobrego assetu łaty ziemi nie znaleziono |
+| HUD nie zasłania domu/rabat | Dowody końcowe z Game view w Edit Mode bez HUD. Pełnej akceptacji HUD na urządzeniu nie wykonano; T10 pozostaje osobną kartą |
+| NPC 1.2–1.4 szerokości rabaty; dom 2.5–3 wysokości NPC | **Odstępstwo**: NPC ok. 0.67–0.68 szerokości rabaty; dom ok. 2.34–2.40 wysokości NPC. Obecne proporcje nie spełniają liczbowego celu NPC; wymaga poprawki/odbioru, nie oznaczamy pełnej zgodności |
 
-## Skala i odstępstwa
+## Skale zmierzone w Editorze
+Wymiary to bounds sprite’ów, z przezroczystym marginesem; nie są pomiarem sylwetki pikselowej. Parent świata nie zmieniony. Kwiaty zachowały własną localScale, ich światowa skala zmieniła się razem z autoryzowaną zmianą rabaty. Bez zmian PPU/pivot/GUID.
 
-| Kategoria | Jednolita localScale korzenia | PPU grafik |
+| Obiekt | localScale korzenia | Bounds świata szer. × wys. |
 |---|---:|---:|
-| Rabaty | 0.51966685 | 100 |
-| Kwiaty | 0.81568635 (36/36) | 100 |
-| Meble: stół, krzesło | 1.6 | 100 |
-| Budynki: domek, studnia | 0.49 | 100 |
-| Dekoracje: aktywne drzewa, krzewy, latarnia, furtka, przęsła | 1.0 | 100 |
+| bed | 1.08 | 2.026 × 1.653 |
+| house | 0.75 | 3.627 × 3.239 |
+| table | 1.65 | 1.128 × 1.070 |
+| chair | 1.4 | 0.611 × 0.825 |
+| Halina | 0.9 | 1.382 × 1.382 |
+| Basia | 1.43 | 1.349 × 1.349 |
+| Zdzislaw | 1.43 | 1.349 × 1.349 |
 
-Wspólny parent świata zachowuje dotychczasową skalę; nie zmieniono jego pivotu, PPU ani parentów chronionych obiektów. Złożone warstwy domu/stołu i rigi zachowują wewnętrzne proporcje oryginału. Rozmiar bitmap różnych gatunków jest różny (np. słonecznik), więc jedna skala nie oznacza identycznej wysokości wszystkich roślin.
+## Ochrona i testy
+- 43 chronione GlobalObjectId zachowane. Chronione sprite’y, importer hash/GUID/PPU/pivot zgodne z baseline sprzed T52; PASS. `protected-objects.json`: ownerAcceptance PENDING T52 v2.
+- Wszystkie 4803 wcześniejszych ID serializacji zachowane; dodano dekoracje. `serialization-v2.json`.
+- EditMode **28/28 PASS**, `editmode-v2.json`; dodatkowy celowany T52 **3/3 PASS**, `editmode-t52-v2.json`.
+- PlayMode **1/1 PASS**, `playmode-v2.json`: wczytanie sceny na izolowanym profilu, brak brakujących skryptów, 6 rabat/36 kwiatów. To smoke sceny, nie pełny test dotyku/animacji.
+- Pierwszy run testów użył starej kompilacji v1 (2 FAIL); po Refresh/rekompilacji aktualne testy i pełny zestaw PASS. Async run bez wyniku anulowano; pełny sync wymagał dłuższego timeoutu CLI (56.22 s). Nie restartowano Editora ani CI.
+- Po testach przywrócono dokładne wersje niepowiązanych wyników T02 i automatycznych GDK resources; kopie skutków ubocznych Library/T52/test-side-effects.
+- before.png: zabezpieczona scena v1 otwarta tymczasowo, identyczna kamera (0,1,-10.1), ortho 5.333333, 540×960. after.png: zapisana scena v2, ten sam Game view. compare-07.png: oba obrazy w tej samej wysokości, bez retuszu sceny.
 
-Odstępstwa przed: stół/krzesło 1.69645/1.44198; kwiaty 0.815686/0.814815; krzewy 1.627907, drzewa 1.655074, latarnia 0.922164, furtka 1.627907; domek/studnia 0.88/0.765306. Szczegółowe stare/nowe wartości: `dry-run.json`, `changes.json`, `frame-refinement.json`.
+## Braki i bramki
+Brak potwierdzonego białego krzesła, białego płotu i osobnej łaty ziemi. Użyte najbliższe istniejące zamienniki. Nie generowano ani nie przemalowano plików źródłowych. Gemini CLI dostępne, ale próba oceny została odrzucona przez automatyczną kontrolę uprawnień: obrazy projektu miałyby trafić do zewnętrznej usługi. Nie wysłano obrazów. Ocena ≥8/10 NIE jest uzyskana; kandydat v2 nie jest zaakceptowany do merge. Odbiór właściciela pozostaje PENDING.
 
-Jawne wyjątki poza kategoriami propsów: tło trawy `grass-a.png` i efekt `LanternGlow.png` pozostają przy 61.42857 PPU; NPC mają istniejące proporcje rigów. Nie dokonano masowej normalizacji importów ani przemalowania oryginałów. Baseline potwierdza brak zmian importerów chronionego katalogu.
+## `_Odlozone` (26 bezpośrednich obiektów)
+Pełne ID i aktywność w verification-v2.json. Obiekty zachowane; rodzic nieaktywny.
+- bush-mid-left
+- bush-front-right
+- bush-south-1
+- bush-south-2
+- bush-south-3
+- bush-south-4
+- bush-east-2
+- bush-west-1
+- bush-fore-1
+- bush-fore-2
+- bush-fore-3
+- bush-fore-4
+- tree-back
+- tree-far-right
+- tree-south-east
+- tree-south-west
+- tree-north-east
+- tree-fore
+- Przęsło 4
+- Przęsło 5
+- Płot · malowane przęsła
+- Ścieżka od furtki do domku
+- Furtka · wejście ścieżki
+- Latarnia przy ganku
+- Dziewczynka · referencja Garderoby
+- Ścieżka między rabatami
 
-## Dowody i ochrona T02
+## Cofnięcie
+Odtworzyć scenę i manifest z jednego wcześniejszego commita gałęzi lub parę plików z Library/T52/v2-backup przez świadomy reload w Edit Mode. Nie uruchamiać SceneAutoFixer.Apply. AgentScripts nie są częścią commita.
 
-Scena `Assets/Scenes/MojOgrodekSprite.unity` została zapisana przez Editor API, odpowiednik Ctrl+S. Otwarty Editor pozostaje na tej scenie z nowym układem. Te same **43 chronione GlobalObjectId**, sześć rabat, 36 kwiatów i stół; importer metadata bez zmian. `scene-integrity.json` potwierdza zachowanie wszystkich **4798 wcześniejszych ID serializacji**, 0 usuniętych; 5 nowych ID to kontener `_Odlozone` i GameObject/Transform/LineRenderer nowej ścieżki.
-
-Właściciel jawnie dopuścił zmianę transformów chronionego ogrodu. Dlatego zaktualizowano `Assets/AgentScripts/ProtectedGarden/protected-objects.json`; jego `ownerAcceptance` pozostaje PENDING T52. Poprzedni manifest: `t02-baseline-before.json`. Nie nadpisano historycznych obrazów T02. Legacy `SceneAutoFixer.Apply` nadal zablokowany.
-
-Oba zrzuty to **rzeczywisty Game view, 1000×1000**, aspect=1, ortho=3.41216683, środek X=0.421687126 / Y=0.9533072 — ten sam kadr co authored-before T02. Pierwszy zrzut wykonano przed zmianami; końcową wersję przed odtworzono z dokładnej kopii zapisanej sceny, aby poprawić aspekt Game view aktywnej grupy Android. Tymczasową scenę i meta zabezpieczono przed usunięciem. Nie zmieniono platformy builda ani nie zapisano obiektów Play Mode do sceny.
-
-## Pozostałości T04
-
-Dziewczynka jest wciąż widoczna w odziedziczonej scenie, zgodnie z zakresem „tylko wypisz, pozostaw do T04”. To **nie jest akceptacja postaci w grze**. `Dziewczynka · referencja Garderoby`, `CozyPlayerWork`, jej Animator/SpriteSkin/warstwy, ToolSocket/konewka i cień pozostają do T04. Jej GameObject i transform są bajtowo niezmienione (`scene-integrity.json`); szczegółowe komponenty/assety w `verification.json`. T03/T04 są osobnymi PR-ami; T52 ich nie zastępuje.
-
-## Walidacja i cofnięcie
-
-Wyniki testów i kompilacji zapisujemy w `editmode-tests.json`, `playmode-tests.json` i `compilation.json`. Odbiór obrazu przez właściciela oraz urządzenie są osobnymi bramkami. CI nie pomija testów; zachowuje swap runnera po potwierdzonych Killed/137 w T49.
-
-Kopia sceny/meta: `Library/T52/Backup`; oryginał także w `origin/main` a263ebd. Bezpieczne cofnięcie: osobna gałąź przywracająca scenę i manifest razem z tej samej wersji; `_Odlozone` zachowuje propsy w obecnym pliku. Nie cofać wyłącznie manifestu ani nie uruchamiać starego auto-fix. Pomocnicze `AgentScripts/T52*.cs` nie należą do PR.
-Końcowe lokalne wyniki: **EditMode 19/19 PASS** (T01/T02/T06/T49-logika/T52), **PlayMode smoke 1/1 PASS** na izolowanym profilu, compilationFailed=false. Render w Editorze, bez odbioru fizycznego urządzenia. Pełny normalny profil gracza nie był przedmiotem odbioru.
+Końcowa kontrola po incydencie kodowania: odtworzono manifest z kanonicznego snapshotu Editor API; zmienione były wyłącznie teksty ścieżek. Importy/ID/transformy zgodne, status PENDING zachowany, T52 ponownie 3/3 PASS. Automatyczna kontrola odrzuciła bezpośrednią konwersję kodowania; użyto bezpieczniejszego snapshotu z weryfikacją.

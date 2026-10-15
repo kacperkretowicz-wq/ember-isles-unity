@@ -30,14 +30,16 @@ public class T52GardenLayoutTests
     }
     [TearDown] public void Cleanup(){if(previous.IsValid()&&previous.isLoaded)SceneManager.SetActiveScene(previous);if(opened.IsValid())EditorSceneManager.CloseScene(opened,true);}
 
-    [Test] public void SixBedsFormAnEvenThreeByTwoGridWithOneFlowerScale()
+    [Test] public void SixBedsTouchInADiamondThreeByTwoBlockWithOneFlowerScale()
     {
         Assert.That(beds.Length,Is.EqualTo(6));
         Vector3? scale=null;int count=0;
         for(int i=0;i<6;i++){
             var bed=beds.GetValue(i);var soil=(SpriteRenderer)Field(bed,"soil");
-            Assert.That(soil.bounds.center.x,Is.EqualTo(-1.55f+(i%3)*1.4f).Within(.0001f));
-            Assert.That(soil.bounds.center.y,Is.EqualTo(1.2f-(i/3)*1.25f).Within(.0001f));
+            var first=(SpriteRenderer)Field(beds.GetValue(0),"soil");
+            float dx=first.bounds.size.x*.5f, dy=first.bounds.size.y*.5f;
+            Assert.That(soil.bounds.center.x-first.bounds.center.x,Is.EqualTo(((i%3)+(i/3))*dx).Within(.03f));
+            Assert.That(soil.bounds.center.y-first.bounds.center.y,Is.EqualTo(((i/3)-(i%3))*dy).Within(.06f));
             foreach(SpriteRenderer flower in (Array)Field(bed,"flowers")){
                 Assert.That(flower.gameObject.activeInHierarchy,Is.True);Assert.That(flower.sprite.pixelsPerUnit,Is.EqualTo(100));
                 if(!scale.HasValue)scale=flower.transform.lossyScale;Assert.That(Vector3.Distance(flower.transform.lossyScale,scale.Value),Is.LessThan(.0001f));count++;
@@ -60,11 +62,18 @@ public class T52GardenLayoutTests
     }
     [Test] public void SurplusPropsAreRetainedInactiveAndCategoryScalesAreConsistent()
     {
-        var retired=world.Find("_Odlozone");Assert.That(retired,Is.Not.Null);Assert.That(retired.gameObject.activeSelf,Is.False);Assert.That(retired.childCount,Is.EqualTo(20));
+        var retired=world.Find("_Odlozone");Assert.That(retired,Is.Not.Null);Assert.That(retired.gameObject.activeSelf,Is.False);Assert.That(retired.childCount,Is.GreaterThanOrEqualTo(20));
+        Assert.That(retired.Cast<Transform>().Any(t=>t.name.Contains("Dziewczynka")),Is.True);
         foreach(Transform t in retired)Assert.That(t.gameObject.activeSelf,Is.False);
-        foreach(var root in world.Cast<Transform>().Where(t=>t.name.StartsWith("bush-")||t.name.StartsWith("tree-")||t.name.StartsWith("Latarnia")||t.name.StartsWith("Furtka")))Assert.That(root.localScale,Is.EqualTo(Vector3.one));
-        Assert.That(world.Find("table").localScale,Is.EqualTo(world.Find("chair").localScale));
-        var house=world.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"));Assert.That(house.localScale,Is.EqualTo(((Transform)Field(garden,"well")).localScale));
-        foreach(var sr in world.GetComponentsInChildren<SpriteRenderer>(false).Where(s=>s.sprite&&s.enabled&&s.name!="Blask"&&!AssetDatabase.GetAssetPath(s.sprite).EndsWith("/grass-a.png")))Assert.That(sr.sprite.pixelsPerUnit,Is.EqualTo(100));
+        foreach(var category in new[]{"bush-","tree-"}){
+            var roots=world.Cast<Transform>().Where(t=>t.name.StartsWith(category)).ToArray();
+            Assert.That(roots.Select(t=>t.localScale).Distinct().Count(),Is.EqualTo(1));
+        }
+        var camera=Camera.main;Assert.That(camera,Is.Not.Null);
+        var house=world.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"));
+        var renderers=house.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.enabled&&r.sprite).ToArray();
+        var bounds=renderers[0].bounds;foreach(var r in renderers.Skip(1))bounds.Encapsulate(r.bounds);
+        Assert.That(bounds.size.x/(camera.orthographicSize*2*.5625f),Is.GreaterThanOrEqualTo(.33f));
+        foreach(var sr in world.GetComponentsInChildren<SpriteRenderer>(false).Where(s=>s.sprite&&s.enabled&&s.name!="Blask"&&!AssetDatabase.GetAssetPath(s.sprite).EndsWith("/grass-a.png")&&!s.name.StartsWith("T52 ")))Assert.That(sr.sprite.pixelsPerUnit,Is.EqualTo(100));
     }
 }

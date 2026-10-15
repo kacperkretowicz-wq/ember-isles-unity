@@ -1,0 +1,213 @@
+﻿{
+  "Summary": {
+    "Total": 28,
+    "Passed": 28,
+    "Failed": 0,
+    "Skipped": 0,
+    "Inconclusive": 0
+  },
+  "Results": [
+    {
+      "FullName": "TintMaskLogicTests.ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings",
+      "Status": "Passed",
+      "Duration": 0.0320673,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TintMaskLogicTests.FileNamesDistinguishTintPngFromRawRgba",
+      "Status": "Passed",
+      "Duration": 0.0015323,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TintMaskLogicTests.RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha",
+      "Status": "Passed",
+      "Duration": 0.0160286,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TintMaskLogicTests.RgbaMetadataReadsStrideAndRejectsMismatchedDimensions",
+      "Status": "Passed",
+      "Duration": 0.0035662,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TintMaskLogicTests.TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes",
+      "Status": "Passed",
+      "Duration": 0.0025829,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene",
+      "Status": "Passed",
+      "Duration": 3.130684,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes",
+      "Status": "Passed",
+      "Duration": 32.8699022,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback",
+      "Status": "Passed",
+      "Duration": 0.2926352,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked",
+      "Status": "Passed",
+      "Duration": 0.1781663,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest",
+      "Status": "Passed",
+      "Duration": 3.9880451,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline",
+      "Status": "Passed",
+      "Duration": 0.6914042,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField",
+      "Status": "Passed",
+      "Duration": 8.301494,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03ActionCommitTests.CancelAfterCommitKeepsTheHarvest",
+      "Status": "Passed",
+      "Duration": 0.3244765,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03ActionCommitTests.ReducedMotionStillCommits",
+      "Status": "Passed",
+      "Duration": 0.2725153,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03ActionCommitTests.ReloadedPendingWaterDoesNotLockTheNextPour",
+      "Status": "Passed",
+      "Duration": 0.2469603,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03ActionCommitTests.TenRepeatedCallbacksProduceOneResult",
+      "Status": "Passed",
+      "Duration": 0.2766119,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03ActionCommitTests.WaterAndHarvestCommitWithoutAnAvatarObject",
+      "Status": "Passed",
+      "Duration": 0.3359069,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03SoilMoistureTests.FloodedPourNamesTheBedAndSaysSoInPolish",
+      "Status": "Passed",
+      "Duration": 0.014507,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03SoilMoistureTests.FloodSlowsGrowthUntilDryingLiftsItAndLightensTheSoil",
+      "Status": "Passed",
+      "Duration": 0.0494711,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03SoilMoistureTests.SoilColorDarkensWithMoistureAndFloodTurnsBlue",
+      "Status": "Passed",
+      "Duration": 0.0488556,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T03SoilMoistureTests.WateringCanCrossTheFloodLineAndTheNextPourWaits",
+      "Status": "Passed",
+      "Duration": 0.0079169,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T06InboxTests.CorruptSourceIsReportedWithoutCreatingAnAsset",
+      "Status": "Passed",
+      "Duration": 0.0168971,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T06InboxTests.MissingPinnedSourceRemainsExplicitlyUnavailable",
+      "Status": "Passed",
+      "Duration": 0.004808,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T06InboxTests.PathTraversalCannotLeaveCache",
+      "Status": "Passed",
+      "Duration": 0.0042499,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T06InboxTests.RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings",
+      "Status": "Passed",
+      "Duration": 0.3748138,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T52GardenLayoutTests.ProtectedArtworkIdentityAndImporterMetadataSurviveTheExplicitLayoutChange",
+      "Status": "Passed",
+      "Duration": 0.7021573,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T52GardenLayoutTests.SixBedsTouchInADiamondThreeByTwoBlockWithOneFlowerScale",
+      "Status": "Passed",
+      "Duration": 0.2002448,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "T52GardenLayoutTests.SurplusPropsAreRetainedInactiveAndCategoryScalesAreConsistent",
+      "Status": "Passed",
+      "Duration": 0.1967297,
+      "Message": null,
+      "StackTrace": null
+    }
+  ],
+  "Duration": 56.22,
+  "StatusPath": null,
+  "Mode": "EditMode",
+  "FilterApplied": null,
+  "success": true,
+  "result": null
+}

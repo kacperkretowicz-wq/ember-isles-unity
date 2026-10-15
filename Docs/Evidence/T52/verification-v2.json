@@ -1,0 +1,254 @@
+{
+  "playing": false,
+  "dirty": false,
+  "compilationFailed": false,
+  "protectedRoots": 43,
+  "frameWidth": 6.0,
+  "frameHeight": 10.666666,
+  "bedBlockWidth": 5.063798,
+  "bedBlockHeight": 3.89522934,
+  "measurements": [
+    {
+      "name": "bed",
+      "width": 2.026298,
+      "height": 1.65348935,
+      "localScale": [
+        1.08,
+        1.08,
+        1.08
+      ],
+      "position": [
+        -1.548556,
+        0.780004263,
+        0.0
+      ]
+    },
+    {
+      "name": "house",
+      "width": 3.62727261,
+      "height": 3.238636,
+      "localScale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "position": [
+        -0.9756213,
+        2.14866543,
+        0.0
+      ]
+    },
+    {
+      "name": "table",
+      "width": 1.128238,
+      "height": 1.069881,
+      "localScale": [
+        1.65,
+        1.65,
+        1.65
+      ],
+      "position": [
+        1.71999991,
+        1.32999992,
+        0.0
+      ]
+    },
+    {
+      "name": "chair",
+      "width": 0.6106868,
+      "height": 0.8252524,
+      "localScale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "position": [
+        2.55,
+        0.99999994,
+        0.0
+      ]
+    },
+    {
+      "name": "Halina",
+      "width": 1.38181829,
+      "height": 1.38181818,
+      "localScale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "position": [
+        -2.45000029,
+        -0.511818,
+        0.0
+      ]
+    },
+    {
+      "name": "Basia",
+      "width": 1.34869814,
+      "height": 1.34869814,
+      "localScale": [
+        1.43,
+        1.43,
+        1.43
+      ],
+      "position": [
+        2.19999981,
+        2.03999972,
+        0.0
+      ]
+    },
+    {
+      "name": "Zdzislaw",
+      "width": 1.34869814,
+      "height": 1.34869814,
+      "localScale": [
+        1.43,
+        1.43,
+        1.43
+      ],
+      "position": [
+        2.47999978,
+        -1.77999985,
+        0.0
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "name": "bush-mid-left",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1631675332-0",
+      "active": false
+    },
+    {
+      "name": "bush-front-right",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2041471043-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2039307246-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-442985479-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-3",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-979263160-0",
+      "active": false
+    },
+    {
+      "name": "bush-south-4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1219233071-0",
+      "active": false
+    },
+    {
+      "name": "bush-east-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1560255703-0",
+      "active": false
+    },
+    {
+      "name": "bush-west-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1670521439-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-1",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-468131653-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-2",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-371628119-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-3",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-454716751-0",
+      "active": false
+    },
+    {
+      "name": "bush-fore-4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-373618715-0",
+      "active": false
+    },
+    {
+      "name": "tree-back",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-946187137-0",
+      "active": false
+    },
+    {
+      "name": "tree-far-right",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1361093768-0",
+      "active": false
+    },
+    {
+      "name": "tree-south-east",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1076627489-0",
+      "active": false
+    },
+    {
+      "name": "tree-south-west",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1651169300-0",
+      "active": false
+    },
+    {
+      "name": "tree-north-east",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-710057995-0",
+      "active": false
+    },
+    {
+      "name": "tree-fore",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-213918096-0",
+      "active": false
+    },
+    {
+      "name": "Przęsło 4",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1102405424-0",
+      "active": false
+    },
+    {
+      "name": "Przęsło 5",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2134892356-0",
+      "active": false
+    },
+    {
+      "name": "Płot · malowane przęsła",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-470136836-0",
+      "active": false
+    },
+    {
+      "name": "Ścieżka od furtki do domku",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1182457189-0",
+      "active": false
+    },
+    {
+      "name": "Furtka · wejście ścieżki",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1886423879-0",
+      "active": false
+    },
+    {
+      "name": "Latarnia przy ganku",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1008458340-0",
+      "active": false
+    },
+    {
+      "name": "Dziewczynka · referencja Garderoby",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1721533152-0",
+      "active": false
+    },
+    {
+      "name": "Ścieżka między rabatami",
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-635462675-0",
+      "active": false
+    }
+  ],
+  "camera": {
+    "size": 5.333333,
+    "position": "(0.00, 1.00, -10.10)",
+    "aspect": 0.5625
+  }
+}
