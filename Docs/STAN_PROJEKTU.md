@@ -1,12 +1,38 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 11:35 (Europe/Warsaw), Grok Bot (koordynator) — CI na self-hosted runnerze BOK-016 (#32); wcześniej decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
+> Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 15:12 — architektura mapy v3 ZATWIERDZONA (właściciel)
+
+- Właściciel 15:12: „w końcu układ jest git, brawo”. Pliki i liczby: [`Docs/Plan/Architektura_mapy_v3/README.md`](Plan/Architektura_mapy_v3/README.md) (makieta startu, mapa oddalona, plan z legendą, `skala-v3.md`, szkic właściciela 14:47).
+- Kluczowe: ogrodzona działka 20×20 kratek; dom 4×4 kratki (~1,74×); 6 pustych grządek 2×2 w siatce 2×3 jak makieta v1; zoom 1,0 start / 1,4 maks. / 0,25 Całość, kamera trzyma się działki przy zoomie ≥ 0,45; 4 bramy do miejsc z planu (Okolica/Łąka, Zagajnik, łowisko/Pole/Młyn, Leśna Polana); Hay Day = układ i skala, styl i kolory = nasze referencje, animacje jak Cats & Soup; bez przypadkowych obiektów; propozycje spoza planu oznaczone.
+- v1 i v2 odrzucone (v1: mała mapa, mały dom, przypadkowe obiekty; v2: własny rozkład stref zamiast koncepcji właściciela).
+- Wpięte jako nadrzędny wzorzec: `WZORCE_INDEX.md` (MAPA-v3), karty **T52** i **T21** w sekcji „Wzorce (obowiązkowe)” (v3 ma pierwszeństwo nad sprzecznymi kryteriami OWN/07 co do układu).
+- **Następny krok:** przebudowa **T52 (#12)** według v3 — zleca **następny koordynator (nowy Grok Bot)** po przejęciu pracy (Codex, Editor, `-Visual`, effort xhigh, po merge main do `codex/t52-uklad-ogrodu`); obecny koordynator nie startuje budowy (prośba właściciela: przekazanie pracy). Potem grupa A → F1 → T53 → T07… wg planu.
+
+## 15.10.2026 15:10 — stan bieżący i przekazanie koordynacji (Grok Bot)
+
+- **main = `ddf452e`** (#34). Scalone 15.10: #25, #27–#34 (docs, AgentAutomation, CI self-hosted, generator A/B).
+- **Grupa A czeka na właściciela:** #8 T03 (brak 3 zrzutów ziemi), #12 T52 v2 r3 (`ca8a432`, MERGEABLE, CI zielone, Gemini 7–8/10), #14 T04 (7/10), #15 T05 (7/10), #10 T49 (5/10 — wraca do poprawki). Kolejność scalania #8 → #12 → #14 → #15 (→ #10).
+- **Stos B #17–#26 HOLD do F1** (stara baza bez T52/T04; rebase i nowe dowody po grupie A).
+- **T52 wstrzymane:** właściciel odrzucił architekturę mapy v1 i v2 i podał własną koncepcję (szkic 14:47): duża mapa przesuwana palcem, w środku ogrodzona działka z **większym domem** i 6 grządkami w siatce, dużo miejsca na rozwój, długie kręte ścieżki do miejsc do odblokowania, lasy na obrzeżach odkrywane później; zoom: przybliżenie = działka, oddalenie = cała mapa. **Hay Day = wzór układu i skali**, styl i kolory nasze (referencje), animacje jak w Cats & Soup. Trzymamy się planu (24 grządki w 1.0, ceny i poziomy z kart). Architektura v3 w przygotowaniu; budowa dopiero po akceptacji właściciela i wpisaniu do planu.
+- **Grafiki z Inbox (~1000+) używamy bez przeróbek** (decyzja właściciela 15.10). Porównania zrzutów układu ekranu (Tools/EvidenceCompare) — tak. Inspiracje Gemini: wybrane 1, 6, 8 (układ ogrodu, strefy odblokowania, targ) — tylko pomysły, nie 1:1.
+- **Przekazanie:** pełny pakiet dla następnego koordynatora (zasady pracy z właścicielem, decyzje, dostępy bez sekretów, rutyny, ryzyka, pierwsze kroki) poza repo: `Desktop\Mój ogródek\HANDOFF_GROK_BOT.md` na BOK-016 oraz `/workspace/plan/HANDOFF_GROK_BOT.md` na boxie.
+- **Ryzyko:** dysk C na BOK-016 ma ok. 7,7 GB wolnego (rano ~13 GB) — do sprzątnięcia kopii tymczasowych / decyzji właściciela.
+
+## 15.10.2026 — Codex 2: generator porównań evidence A/B
+
+- Zlecenie dodatkowe zatwierdzone o 12:25 według promptu koordynatora z ok. 12:50. Osobny worktree `ember-wt-abcompare`, gałąź `codex/evidence-ab-compare`, baza `7cbc77a`. Zakres zapisu: `Tools/EvidenceCompare/` i ten wpis; bez komend Unity, zmian Assets/ProjectSettings/.github ani zapisu w żywym projekcie.
+- Implementacja: Python 3.12 + istniejący Pillow; pasek wzorzec | kandydat | diff, metadane, siatka tercji/kolumn, manifest/katalog batch i JSON z hashami, wymiarami, procentem i obszarami zmian. Z prev: heatmapa i ramki; bez prev: krawędzie wzorca, jawnie bez oceny 1:1 i bez punktacji jakości. Istniejące pliki nie są nadpisywane.
+- Weryfikacja lokalna: 22/22 unittest PASS (syntetyczne obrazy w tmp), w tym niezależny flood-fill, metryki, batch, EXIF/alfa, Unicode i ochrona plików. Otwarto wzorce T52: OWN, R01 (oryginał i kopia), R04 panel 2, JS i wycinek R05 z płotem. To narzędzie pomocnicze, nie wykonanie/odbiór T52 ani LayoutValidator.
+- Demo z kopii plików T52 w tmp, poza repo: `%USERPROFILE%\ember-agent-logs\ab-compare-demo\`; oba tryby i puste rabaty. `after.png` 540×960 vs `after-v1.png` 1000×1000 wymaga jawnego `--prev-fit contain`: metryka tylko wspólnej części, zapisane dopasowanie i ostrzeżenie. Obejrzano wszystkie trzy paski; bez nowego renderu/testów Unity i bez Gemini. Koszt: 0 kredytów, 0 nowych pakietów.
+- Instrukcja i ślad zgody 12:25: `Tools/EvidenceCompare/README.md`. Publikacja: jeden commit i zwykły push gałęzi, osobny PR do main do oceny koordynatora; bez merge. URL/HEAD, końcowe PNG i akapit do ręcznego doklejenia w `PROMPT_VISUAL_LOOP` trafiają do `%USERPROFILE%\ember-agent-logs\codex-ab-compare-wynik.txt`; plików zasad nie edytowano.
 
 ## 15.10.2026 11:10 — CI na self-hosted runnerze BOK-016 (decyzja właściciela 11:03)
 - Pierwszy zielony run: PR #32, 15.10 11:08–11:29 (EditMode 16/16, licencja Unity OK obok otwartego Editora). Minuty GitHub-hosted wyczerpane / blokada płatności do 1.11, więc CI działa na **darmowym self-hosted runnerze na PC BOK-016**: nazwa `bok016-ember`, etykiety `self-hosted,windows,unity,bok016`, katalog `C:\actions-runner\ember`, checkout w `C:\actions-runner\ember\_work` (**nigdy** żywy `ember-unity`).
