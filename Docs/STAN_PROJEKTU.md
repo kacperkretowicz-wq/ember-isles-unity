@@ -20,7 +20,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pełna ocena: `ocena-15-10.md` (koordynator), zadania F1–F7.
 
 ### Plan naprawy F1
-1. Akceptacja właściciela grupy A: **#8 T03, #12 T52, #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
+1. Akceptacja właściciela grupy A: **#8 T03, #12 T52 (po przebudowie — pierwsza wersja odrzucona 15.10 09:32), #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
 2. Scalenie w kolejności #8 → #12 → #14 → #15 (→ #10), każdy po zielonym `ci`.
 3. Przebazowanie #17…#24 (i T15) na nowy main: konflikty rozwiązuje Codex 1, sekwencyjnie, jeden operator Editora.
 4. Ponowne nagranie dowodów T07–T14 na nowym ogrodzie bez dziewczynki; kadr T10 liczony od nowa na układzie T52.
@@ -36,7 +36,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 |---|---|---|---|
 | #8 | T03 podlewanie/zbiór | grok/t03-akcje-bez-awatara | grupa A, czeka na akceptację; brak zrzutu ziemi (F6) |
 | #10 | T49 maski (Editor) | codex/t49-editor | grupa A, czeka na obejrzenie par |
-| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | grupa A, decyzja wizualna właściciela |
+| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | **ODRZUCONY przez właściciela 15.10 09:32** („układ jest zły”); przebudowa wg referencji zatwierdzona 09:38 (karta T52 w 03_PLAN_WYKONAWCZY, Docs/Plan/Referencje/T52) |
 | #14 | T04 bez dziewczynki | codex/t04-bez-awatara | grupa A, po #8 i #12 |
 | #15 | T05 krople bez twarzy | codex/t05-krople-bez-twarzy | grupa A, po #14 |
 | #13 | STAN 23:32 (docs) | coord/stan-2130 | otwarty, nie scalać (zastąpiony tym wpisem) |
@@ -69,7 +69,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
-| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
+| T52 | układ ogrodu według referencji właściciela | **pierwsza wersja (#12) odrzucona 15.10 09:32**; przebudowa wg 07-owner-ref/R01/R04/JS (Codex 1), Gemini ≥8/10 przed pokazaniem właścicielowi |
 | T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |

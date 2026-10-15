@@ -82,6 +82,27 @@ Każda karta kończy się `Docs/Evidence/Txx/`: metadane commita, diff, wynik te
 - **Wykonaj:** zinwentaryzuj wszystkie około 762 maski z raportu (.mask/.rgba; dokładne formaty i count w manifeście). Dla każdej .rgba odczytaj wymiary/stride/kanały z metadanych, skonwertuj bezstratnie do PNG; błędy wymiarów blokują konkretny plik. Dane maski bez korekcji sRGB; alpha sprite’u i jego kontur pozostają oddzielnie. Port kolejności tintu/kanałów z JS, obsługa `.tint`, dach/ściany/ganek, kwiaty i budynki. Nie atlasuj lokalnych UV bez mapowania. Menu „Ogrodek AI/Konwertuj maski i sprawdź tint”; dry-run, wznowienie i brak duplikatów.
 - **Odbiór:** wszystkie pozycje mają konwersję albo jawny błąd/duplikat; PNG z poprawnym wymiarem i sumą kontrolną, piksele/maska zgodne z oracle JS, brak przebarwienia konturu/alpha i artefaktów na 48/72/128 px. A/B 3 rodziny (roślina, dom, szklarnia); chronione 6/36/stół bez zmian. 0 kredytów AI, powtórne uruchomienie idempotentne.
 
+### T52 — układ ogrodu według referencji właściciela (przebudowa 15.10)
+
+**Zakres:** wersja 1.0. **Status:** pierwsza wersja (#12, 14.10) **odrzucona przez właściciela 15.10 09:32** („układ jest zły”); przebudowa zatwierdzona 15.10 09:38.
+
+- **Autor:** Codex 1 (zapas: Codex 2), jedyny operator Editor; ocena Gemini przed pokazaniem właścicielowi. **Zależności:** T02, T03 (#8), T06. **Koszt:** M.
+- **Wzorzec docelowy (obowiązkowy):** `Docs/Plan/Referencje/T52/`:
+  - `07-owner-ref.jpg` — **główny wzorzec właściciela** (mobilny mockup 2.5D),
+  - `01-R01-halina-kronika-ogrodu.jpg` (R01), `02-R04-panel2-halina-dom-rabaty.jpg` (R04, Pani Halina przy domu),
+  - `04-JS-threejs-ogrod-6-rabat.png` (zrzut oryginalnej gry JS; dane: `LayoutSource.json`, siatka 3×2, rozstaw 2,7).
+  - Z referencji bierzemy **wyłącznie układ, proporcje i sąsiedztwo**. Kwiaty na referencjach mają buzie — **w grze bez twarzy** (D-decyzja). Liczby/teksty HUD z obrazów nie są regułami (D11).
+- **Układ docelowy (co koło czego):**
+  - **Dom** duży, w lewym górnym rogu kadru, z gankiem; szerokość domu **co najmniej ~1/3 szerokości kadru** (w referencjach 0,5–0,6). Kamienna ścieżka po lewej, prowadzi do ganku.
+  - **6 rabat stykających się ze sobą** w jednym zwartym, ukośnym bloku 2.5D (3×2, bez trawnika ani ścieżki między rabatami), na środku-lewo, tuż przed domem. Blok zajmuje ok. 80–85% szerokości i ok. 1/3 wysokości kadru. Przy krawędziach bloku małe ławeczki.
+  - **Niski brązowy drewniany płotek i drzewo bezpośrednio za rabatami** (między domem a blokiem rabat). **Biały sztachetowy płot z tyłu po prawej**, ciągły (bez pociętych przęseł).
+  - **Stół, ławka i białe krzesło po prawej stronie rabat**, przylegające do bloku (górna krawędź stołu na wysokości pierwszego rzędu rabat). Stół Basi zostaje stołem Basi.
+  - Wokół: łaty ziemi i kamienie rozrzucone oszczędnie po trawie, krzewy na obrzeżach. HUD u góry i dolny pasek nie zasłaniają domu ani rabat.
+  - **Skala spójna z postaciami:** wysokość NPC ≈ 1,2–1,4 szerokości jednej rabaty; wysokość domu ≈ 2,5–3 wysokości NPC; stół sięga NPC do pasa. Ta sama skala dla wszystkich obiektów jednej kategorii.
+- **Pliki:** `Assets/Scenes/MojOgrodekSprite.unity`, `protected-objects.json` (aktualizacja transformów 6/36/stół za zgodą właściciela), Docs/Evidence/T52.
+- **Wykonaj:** pozycje i skale wyłącznie z assetów już zaimportowanych do gry (Inbox/Art, bez generowania, 0 kredytów). Dziewczynka (postać gracza) nie może być widoczna. Nadmiarowe obiekty do nieaktywnego `_Odlozone`, niczego nie kasować. Edytor API, jeden operator.
+- **Odbiór:** `before.png`, `after.png` (ten sam kadr, 1000×1000 lub pionowy 9:16) oraz `compare-07.png` (obok siebie: after i 07). **Gemini ≥ 8/10** względem 07/R04/JS, zanim trafi do właściciela; decyzja wizualna właściciela. Lokalne EditMode/PlayMode PASS; ochrona T02 (6 rabat, 36 kwiatów, stół) — te same obiekty, nowe transformy.
+
 ## F1 — dopracowany działający ogród
 
 ### T07 — Basia, pełna czynność i powrót dłoni
