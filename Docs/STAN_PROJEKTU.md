@@ -8,6 +8,14 @@
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
 
+## 15.10.2026 — Codex 2: generator porównań evidence A/B
+
+- Zlecenie dodatkowe zatwierdzone o 12:25 według promptu koordynatora z ok. 12:50. Osobny worktree `ember-wt-abcompare`, gałąź `codex/evidence-ab-compare`, baza `7cbc77a`. Zakres zapisu: `Tools/EvidenceCompare/` i ten wpis; bez komend Unity, zmian Assets/ProjectSettings/.github ani zapisu w żywym projekcie.
+- Implementacja: Python 3.12 + istniejący Pillow; pasek wzorzec | kandydat | diff, metadane, siatka tercji/kolumn, manifest/katalog batch i JSON z hashami, wymiarami, procentem i obszarami zmian. Z prev: heatmapa i ramki; bez prev: krawędzie wzorca, jawnie bez oceny 1:1 i bez punktacji jakości. Istniejące pliki nie są nadpisywane.
+- Weryfikacja lokalna: 22/22 unittest PASS (syntetyczne obrazy w tmp), w tym niezależny flood-fill, metryki, batch, EXIF/alfa, Unicode i ochrona plików. Otwarto wzorce T52: OWN, R01 (oryginał i kopia), R04 panel 2, JS i wycinek R05 z płotem. To narzędzie pomocnicze, nie wykonanie/odbiór T52 ani LayoutValidator.
+- Demo z kopii plików T52 w tmp, poza repo: `%USERPROFILE%\ember-agent-logs\ab-compare-demo\`; oba tryby i puste rabaty. `after.png` 540×960 vs `after-v1.png` 1000×1000 wymaga jawnego `--prev-fit contain`: metryka tylko wspólnej części, zapisane dopasowanie i ostrzeżenie. Obejrzano wszystkie trzy paski; bez nowego renderu/testów Unity i bez Gemini. Koszt: 0 kredytów, 0 nowych pakietów.
+- Instrukcja i ślad zgody 12:25: `Tools/EvidenceCompare/README.md`. Publikacja: jeden commit i zwykły push gałęzi, osobny PR do main do oceny koordynatora; bez merge. URL/HEAD, końcowe PNG i akapit do ręcznego doklejenia w `PROMPT_VISUAL_LOOP` trafiają do `%USERPROFILE%\ember-agent-logs\codex-ab-compare-wynik.txt`; plików zasad nie edytowano.
+
 ## 15.10.2026 11:10 — CI na self-hosted runnerze BOK-016 (decyzja właściciela 11:03)
 - Pierwszy zielony run: PR #32, 15.10 11:08–11:29 (EditMode 16/16, licencja Unity OK obok otwartego Editora). Minuty GitHub-hosted wyczerpane / blokada płatności do 1.11, więc CI działa na **darmowym self-hosted runnerze na PC BOK-016**: nazwa `bok016-ember`, etykiety `self-hosted,windows,unity,bok016`, katalog `C:\actions-runner\ember`, checkout w `C:\actions-runner\ember\_work` (**nigdy** żywy `ember-unity`).
 - Uruchamianie: zadanie Harmonogramu `EmberActionsRunner` (przy logowaniu użytkownika `kretowicz_k`, ukryte przez `start-hidden.vbs`, log `runner-console.log`). Konto użytkownika (licencja Unity). Nie jest usługą Windows (brak hasła domenowego) - **działa tylko po zalogowaniu i przy włączonym PC**.
