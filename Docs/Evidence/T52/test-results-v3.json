@@ -15,6 +15,40 @@
     "end-time": "2026-10-15 14:34:11Z",
     "duration": "119.5744759"
   },
-  "testedCommit": "05a4e4d",
-  "note": "Pre-final result; final care-tool correction requires another run."
+  "testedCommit": "7770e91e87257356daba18e11e5a33243a1dbdea",
+  "note": "Final EditMode and PlayMode on identical source tree; all 3791 files match live project.",
+  "EditMode": {
+    "id": "2",
+    "testcasecount": "31",
+    "result": "Passed",
+    "total": "31",
+    "passed": "31",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-10-15 14:37:03Z",
+    "end-time": "2026-10-15 14:37:35Z",
+    "duration": "31.555926"
+  },
+  "EditModeXml": "/workspace/koordynacja/logs/t52-v3-editmode-final.xml",
+  "PlayMode": {
+    "id": "2",
+    "testcasecount": "3",
+    "result": "Passed",
+    "total": "3",
+    "passed": "3",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-10-15 14:38:27Z",
+    "end-time": "2026-10-15 14:38:33Z",
+    "duration": "6.4163388"
+  },
+  "PlayModeXml": "/workspace/koordynacja/logs/t52-v3-playmode-final.xml"
 }

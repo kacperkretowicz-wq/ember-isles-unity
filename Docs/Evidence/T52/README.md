@@ -42,7 +42,13 @@ Po czterech rundach wykonano techniczną kontrolę przywróconego narzędzia: uk
 
 ## Testy batchmode
 
-Oczekują na uruchomienie po commicie implementacji. Metadane `.git` żywego projektu są zamontowane tylko do odczytu (git add/commit: read-only filesystem); commit i jedyny push powstaną z `/workspace/koordynacja/t52-delivery`, kopii tych samych źródeł. Żywy HEAD pozostaje wejściowy; jego pliki zawierają nowy wynik. Worktree: `/workspace/koordynacja/wt-t52` (zapisywalny katalog sandboxa; wskazany w zleceniu `/workspace/wt-t52` leży poza dozwolonymi korzeniami). Library będzie kopią `cp -a` z żywego projektu. Logi/XML w `/workspace/koordynacja/logs/`. Żywy projekt nie uruchamia testów.
+Końcowy kod/scena: **7770e91**. Batchmode w osobnym detached worktree `/workspace/koordynacja/wt-t52`, Library skopiowana `cp -a` z żywego projektu. **EditMode 31 PASS / 0 FAIL / 0 skip; PlayMode 3 PASS / 0 FAIL / 0 skip**. Sam `T52LayoutValidator` w EditMode: **28 PASS / 0 FAIL**. Po obu zestawach 3791/3791 plików Assets/Packages/ProjectSettings zgodnych z żywym projektem (`test-source-v3.json`), scena SHA256 `8b288f76154ed875b9723949c91fd131a775c91670fe187248140dc92c6243c2`.
+
+XML w repo: `editmode-v3-final.xml`, `playmode-v3-final.xml`; oryginały i logi: `/workspace/koordynacja/logs/t52-v3-editmode-final.xml/.log`, `/workspace/koordynacja/logs/t52-v3-playmode-final.xml/.log`. `test-results-v3.json` podaje czasy i liczby. Wcześniejsze 31/31 na 05a4e4d to próba przed korektą narzędzia, zachowana jako `t52-v3-editmode-pre-care.xml` w logs. Pierwszy start zatrzymał się przed testami (read-only domowy UPM cache); ponowienie użyło kopii istniejącego cache i konfiguracji przez UPM_CACHE_ROOT/XDG_CONFIG_HOME/XDG_CACHE_HOME. Bez nowych pakietów. Testy T02 zmieniły wyłącznie swoje raporty apply/dry-run w kopii; nie przeniesiono ich do żywego projektu.
+
+Sandbox montuje `.git` żywego projektu tylko do odczytu (`git add/commit`: read-only filesystem). Commit i jedyny push wykonuje kopia `/workspace/koordynacja/t52-delivery`; jej worktree testowy leży w zapisywalnym korzeniu, zamiast niedozwolonego `/workspace/wt-t52`. Żywy HEAD pozostaje `df090fe`, pliki zawierają nowy wynik; koordynator może później uzgodnić metadane Git z zachowaniem AgentAutomation. Końcowy commit dokumentuje tylko dowody/testy, nie zmienia testowanego kodu/sceny.
+
+Końcowy Editor: Play=false, dirty=[], normalnego profilu brak przed i po batchmode; odczyt `editor-final-v3.json`. Tymczasowy dirty od renderu poglądowego został zapisany, ponowny hash identyczny z testowaną sceną, 28/28 ponownie PASS. Żadnych testów/Play/fokusu w żywym Editorze.
 
 ## Otwarte wzorce
 
