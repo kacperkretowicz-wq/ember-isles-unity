@@ -99,7 +99,24 @@ Delikatne poprawki na polecenie właściciela, wykonane przez Grok Bot. Numeracj
 - **(14.10, lista 19:30)** Baseline T02 zaakceptowany wylacznie jako ochrona techniczna. Wlasciciel: scena wyglada jak rano - losowe ustawienie, rozne skale, zbedne obiekty. Porzadek ukladu = karta T52 (Codex 1, przed/po do akceptacji).
 - **Podlewanie:** ziemia po podlaniu widocznie ciemnieje (mokra) i przesycha z czasem; **mozna przelac** rabate - widoczny efekt i konsekwencja dla rosliny (T03, Grok Build).
 - **Reklamy:** tylko dobrowolne za nagrode, bez pelnoekranowych.
-- **Pies z czerwona obroza zostaje** w wersji 1.0.
+- **Pies z czerwona obroza zostaje** w wersji 1.0. *(15.10 11:12: zwierzęta, w tym pies, robimy dopiero w T31, w jej miejscu w planie; nie są wymagane w bieżących kartach — patrz decyzje 15.10 11:12.)*
 - **Limit rabat w 1.0 = 24.**
 - **Karnet sezonowy i Klub Ogrodniczki poza 1.0**, ukryte flaga do czasu testow.
-- **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.- Nowe karty: T52 porzadek ukladu ogrodu (Codex 1, wysoki priorytet), T53 integracja assetow z Inbox (Grok Build + Codex 1).
+- **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.
+- Nowe karty: T52 porzadek ukladu ogrodu (Codex 1, wysoki priorytet), T53 integracja assetow z Inbox (Grok Build + Codex 1).
+
+
+## Decyzje i ustalenia 15.10.2026
+
+- **(09:32)** Pierwsza wersja T52 (#12) odrzucona przez właściciela: „układ jest zły”. Wzorzec docelowy układu: `Docs/Plan/Referencje/T52/07-owner-ref.jpg` (obraz właściciela) + R01/R04/JS. Karta T52 przebudowana (09:38).
+- **(10:32)** Każda karta wizualna: pętla samokontroli (render ↔ wzorzec, checklista, maks. 4 iteracje) i walidator `LayoutValidator`; jedna końcowa ocena Gemini (≥ 8/10) robiona przez koordynatora.
+- **(10:33)** Lokalny Unity MCP podłączony do Codex i Grok Build jako szybki podgląd sceny.
+- **(10:45–10:47)** Folder „Mój ogródek” (plan GPT 6 Astra poprawiony przez Grok Bot + materiały) ma być w repo jako jedno źródło prawdy. Wzorce z planu muszą być przypięte do kart: każda karta wizualna ma sekcję „Wzorce (obowiązkowe)”, każda karta linię „Dokumenty”, mapa w `Docs/Plan/WZORCE_INDEX.md`, audyt w `Docs/Plan/AUDYT_MOJ_OGRODEK_15-10.md`. T53 wpisana do `03_PLAN_WYKONAWCZY.md` po T52 (kolejność bez zmian).
+- **Rozstrzygnięcia techniczne koordynatora (do wglądu):** gdzie dokumenty podają dwie wartości, obowiązuje ostrzejsza: cel dotyku ≥ 52 px (STYLE_BIBLE_v1) zamiast 48, tekst roboczy 18 / minimalny 16. Kolor konturu bez zmian: `#5c3d2e` (D27; `#5c3a22` ze STYLE_BIBLE_v1 mieści się w tolerancji).
+- **Do decyzji właściciela (lista 19:30)** — punkty (1)–(3) rozstrzygnięte 15.10 11:12 (niżej), otwarty zostaje (4): (1) dolny pasek 4 wejścia (biblia r.9.1) czy 5 jak na R01/07/JS; (2) start z pustym ogrodem czy 6 rabat (`PLOT_START`, F7); (3) źródło grafiki psa (brak sprite'a w repo Unity i w zwierzętach JS; generacja = kredyty); (4) propozycje [P] z koncepcji, np. 1–2 niekupione miejsca z tabliczką „Na sprzedaż” w kadrze.
+
+## Decyzje właściciela 15.10.2026 11:12
+
+- **Dok = 5 wejść**, w kolejności: **Sklep, Spiżarnia, Urządź, Okolica, Album** (jak R01, `07-owner-ref.jpg` i gra JS). Zastępuje „4 wejścia: Sklep, Pracownia, Sąsiedzi, Więcej” z biblii r.9.1 (r.9.1 poprawiona). Dotyczy T10 i każdej karty, która pokazuje dok.
+- **Start = 6 PUSTYCH rabat.** Nowy profil zaczyna z sześcioma pustymi rabatami; graczka sadzi pierwsze nasiona w samouczku (T13, pytanie F7 zamknięte). Chronione obiekty T02 (6 rabat, 36 kwiatów, stół) zostają w scenie bez kasowania — nowy profil nie wypełnia rabat kwiatami (np. `PrepareEmptyStart`), a zasadzone rośliny pochodzą z akcji graczki.
+- **Zwierzęta, w tym pies, na razie pomijamy** — zgodnie z planem robi je T31 (F3), która zostaje na swoim miejscu. Wymóg psa usunięty z bieżących kart (T04, T52) i z zadania F4 oceny koordynatora; brak psa w scenie nie jest błędem bieżących PR. Źródło grafiki psa ustalamy dopiero przy starcie T31. D28 (rola psa) pozostaje opisem T31.

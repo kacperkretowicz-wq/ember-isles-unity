@@ -1,0 +1,38 @@
+{
+  "_opis": "Docelowe prostokąty elementów R01 w pikselach CSS przy viewport 384×688 (= oryginał 768×1376 ÷ 2). Pomiar z obrazu, tolerancja ±6 px; to wytyczna układu, nie specyfikacja do kopiowania 1:1 na innych szerokościach.",
+  "zrodlo": "docs/references/garden-storybook-2026-10-06/originals/R01-halina-dialogue.jpg",
+  "hud": {
+    "poziom": { "x": 12, "y": 11, "w": 71, "h": 48, "kolor_obrzeza": "zielony" },
+    "monety": { "x": 90, "y": 11, "w": 140, "h": 48, "kolor_obrzeza": "pomarańczowo-złoty" },
+    "krople": { "x": 236, "y": 11, "w": 72, "h": 48, "kolor_obrzeza": "niebieski" },
+    "zegar_okragly": { "x": 316, "y": 10, "w": 57, "h": 50, "kolor_obrzeza": "piaskowy" },
+    "przycisk_zadan": { "x": 322, "y": 66, "w": 50, "h": 42, "uwaga": "kółko z notesem; czerwone × na jego prawym górnym rogu, gdy okno otwarte" },
+    "godzina_pod_przyciskiem": { "x": 322, "y": 103, "w": 52, "h": 24 }
+  },
+  "kronika": {
+    "baner": { "x": 57, "y": 60, "w": 271, "h": 66, "uwaga": "kremowa wstęga z łukiem, fioletowe ogony, po dwa zielone listki przy górnych rogach, biała obwódka naklejki" },
+    "podpis": { "x": 128, "y": 108, "w": 128, "h": 22, "tekst": "– Pani Halina", "uwaga": "biały obrys liter zamiast tła" },
+    "karta_haliny": { "x": 22, "y": 144, "w": 339, "h": 145 },
+    "portret_w_ramce": { "x": 40, "y": 160, "w": 107, "h": 113, "uwaga": "ramka zdjęcia z czterema brązowymi narożnikami" },
+    "dymek": { "x": 161, "y": 170, "w": 184, "h": 93, "kolor": "brzoskwiniowy", "uwaga": "ogonek wskazuje portret" },
+    "wstega_zadan": { "x": 85, "y": 402, "w": 218, "h": 38 },
+    "karta_zadan": { "x": 41, "y": 421, "w": 303, "h": 200, "uwaga": "w R01 ucięta przez dock — w grze przewija się wewnątrz" },
+    "zamknij": { "x": 318, "y": 410, "w": 33, "h": 33, "uwaga": "w grze min. 52 px, środek w tym samym miejscu" },
+    "wiersz_1": { "x": 69, "y": 452, "w": 246, "h": 43 },
+    "wiersz_2": { "x": 69, "y": 500, "w": 246, "h": 42 },
+    "wiersz_3_aktywny": { "x": 69, "y": 547, "w": 246, "h": 42, "uwaga": "pomarańczowa obwódka" },
+    "naklejki": {
+      "fioletowa_rozeta_lewa_gora": { "cx": 35, "cy": 492, "d": 58 },
+      "notes_lewy_dol": { "cx": 37, "cy": 570, "d": 46 },
+      "zielona_rozeta_prawa_gora": { "cx": 346, "cy": 465, "d": 46 },
+      "niebieska_rozeta_prawa_srodek": { "cx": 350, "cy": 515, "d": 52 },
+      "zlota_rozeta_prawa_dol": { "cx": 350, "cy": 580, "d": 56 }
+    }
+  },
+  "dock": {
+    "taca": { "x": 6, "y": 616, "w": 372, "h": 72, "uwaga": "kremowa, obrzeże piaskowe, duży promień górnych rogów" },
+    "ikony_srodek_y": 646,
+    "podpisy_srodek_y": 671,
+    "kolejnosc": ["Sklep", "Spiżarnia", "Urządź", "Okolica", "Album"]
+  }
+}

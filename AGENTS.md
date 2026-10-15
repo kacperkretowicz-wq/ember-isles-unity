@@ -2,6 +2,8 @@
 
 Najpierw czytaj Docs/STAN_PROJEKTU.md, Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DLA_AGENTOW.md, decyzje D01–D28 oraz kartę zadania.
 
+**Przed każdą kartą (obowiązkowe od 15.10.2026):** przeczytaj kartę w `Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`, każdy dokument z jej linii „Dokumenty” i sekcję „Wzorce (obowiązkowe)”, a następnie **otwórz każdy obraz** z tej sekcji. Mapa karta → referencje: `Docs/Plan/WZORCE_INDEX.md`. Przed pushem karty wizualnej: render kadru (Unity MCP `screenshot` / Camera.Render) obok wzorców, checklista PASS/FAIL, `LayoutValidator` gdy karta go wymaga, `compare-*.png` w dowodach. Repo (`Docs/Plan/`, `ArtDirection/References/`, `Docs/Plan/Referencje/`) jest jedynym źródłem prawdy — nie pracuj z kopii z pulpitu.
+
 - Codex 1 jest jedynym operatorem otwartego Unity Editor. Bez innych agentów w Editor.
 - Gracz działa dotykiem ogrodu i UI. Nie ma awatara ani wycofanej dziewczynki jako mieszkanki. NPC są autonomiczne. Historyczne skrypty/obrazy awatara zabezpieczamy jako źródła; nie instalujemy ich. Usunięcie pozostałości runtime: T03/T04, nie uznawać planu za wdrożenie.
 - Rośliny, owoce i krople nie mają twarzy. Kontur #5c3d2e, zachować zaakceptowane oryginały.

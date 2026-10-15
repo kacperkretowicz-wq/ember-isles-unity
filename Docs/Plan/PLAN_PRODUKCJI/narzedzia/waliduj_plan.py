@@ -59,7 +59,7 @@ check('28 decyzji, 10 otwartych rozstrzygnięć i Aktualizacja 14.10',all(f'| D{
       and all(f'| O{i:02} |' in decisions for i in range(1,11)) and '## Aktualizacja 14.10' in decisions)
 
 sections=re.findall(r'^### (T\d{2}) — (.*?)(?=^### T\d{2} — |\Z)',tasks,re.M|re.S)
-check('52 karty T00–T51 bez luk i duplikatów',sorted(t for t,_ in sections)==[f'T{i:02}' for i in range(0,52)])
+check('54 karty T00–T53 bez luk i duplikatów',sorted(t for t,_ in sections)==[f'T{i:02}' for i in range(0,54)])
 missing_fields=[]
 graph={}
 for task,body in sections:

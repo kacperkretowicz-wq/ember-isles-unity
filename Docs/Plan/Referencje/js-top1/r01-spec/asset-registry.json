@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-08",
+  "policy": "Każdy zasób produkcyjny musi mieć źródło i prawa zapisane przed użyciem. Obrazy R01-R07 są wyłącznie wzorcami stylu i kompozycji; nie kopiujemy ich pikseli do gry.",
+  "assets": [
+    {
+      "id": "k1-grass-painted-v01",
+      "path": "public/assets/sprite25/k1-grass-painted-v01.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. No reference pixels were copied.",
+      "prompt": "Seamless tileable top-down lawn texture with soft watercolor gouache brush washes and subtle painted grass marks; light and low contrast so seasonal vertex colors remain authoritative.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGB"
+      },
+      "use": "Opt-in sprite25 K1 ground albedo texture; classic rendering continues to use tex_grass_garden.webp.",
+      "status": "prototype; score 7/8/7/8 below acceptance threshold; not approved for production",
+      "review": {
+        "capture": "docs/top1/review/2026-10-08/k1-grass-painted-washes-candidate.png",
+        "viewportCss": {
+          "width": 384,
+          "height": 688
+        },
+        "deviceScaleFactor": 2,
+        "errors": [],
+        "scrollWidth": 384,
+        "scores": {
+          "fidelity": 7,
+          "craft": 8,
+          "coherence": 7,
+          "readability": 8
+        },
+        "productionApproved": false,
+        "note": "Muted color and stronger luminance washes improve the existing prototype, but broad shading still reads more like clouds than R04 brush strokes and grass tufts."
+      }
+    },
+    {
+      "id": "k1-scenery-trees-v01",
+      "path": "public/assets/sprite25/k1-scenery-trees-v01.png",
+      "kind": "world-sprite-atlas-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. The 3x2 source atlas was repacked with a small transparent cell inset to prevent neighboring-cell bleed. No reference pixels were copied.",
+      "prompt": "Transparent 3x2 atlas of six isolated hand-painted storybook tree sprites: broad summer tree, tall summer tree, green conifer, broad autumn tree, tall autumn tree, and snowy bare tree.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "cells": [
+        "summer broad",
+        "summer tall",
+        "evergreen",
+        "autumn broad",
+        "autumn tall",
+        "winter bare and snow"
+      ],
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-house-furniture-v01",
+      "path": "public/assets/sprite25/k1-house-furniture-v01.png",
+      "kind": "world-sprite-atlas-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. The 3x2 source atlas was repacked with a small transparent cell inset to prevent neighboring-cell bleed. No reference pixels were copied.",
+      "prompt": "Transparent 3x2 atlas of six warm hand-painted garden-house furniture sprites: rocking chair, round tea table, pantry shelf, garden bench, stool, and cupboard.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "cells": [
+        "rocking chair",
+        "tea table",
+        "pantry shelves",
+        "bench",
+        "stool",
+        "cupboard"
+      ],
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v01",
+      "path": "public/assets/sprite25/k1-path-stone-v01.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. No reference pixels were copied.",
+      "prompt": "Seamless top-down square texture of four hand-painted pale limestone pavers in a 2x2 arrangement, with warm-brown outlined joints and watercolor-gouache shading.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGB"
+      },
+      "use": "Opt-in sprite25 texture for the default stone path in K1; classic path geometry and other path styles remain unchanged.",
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v02",
+      "path": "public/assets/sprite25/k1-path-stone-v02.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08; edited from an AI-generated path study with R04-world-and-panels.jfif used only as a style reference. No reference pixels were copied.",
+      "prompt": "Square top-down seamless texture of irregular pale gray and sage stepping stones with clear warm-brown outlines, broad simple storybook color fills, restrained watercolor shading, and muted-green grass joints; no micro-texture or extra objects.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGB"
+      },
+      "use": "Opt-in sprite25 texture for the default stone path in K1; classic path geometry and other path styles remain unchanged.",
+      "status": "prototype; in-frame art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v03",
+      "path": "public/assets/sprite25/k1-path-stone-v03.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R04-world-and-panels.jfif and the prior v02 study only as style references. No reference pixels were copied.",
+      "prompt": "Seamless square top-down storybook path texture with fewer large irregular limestone slabs, 1–1.5 CSS-pixel-equivalent warm outlines, warm neutral gray stone faces, muted sage joints, and low visual noise; designed to repeat vertically in the sprite25 world.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGB"
+      },
+      "use": "Prototype opt-in sprite25 texture for the default stone path in K1; classic path geometry and other path styles remain unchanged.",
+      "status": "prototype; art-director acceptance pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v04",
+      "path": "public/assets/sprite25/k1-path-stone-v04.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R04-world-and-panels.jfif only as a style reference. No reference pixels were copied.",
+      "prompt": "Square seamless top-down storybook path tile with four broad warm gray-beige flagstones, muted grass joints, thin warm outline, soft upper-left highlights and gentle taupe edge shading; no flowers or characters.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGB"
+      },
+      "use": "Opt-in sprite25 texture candidate for the default stone path in K1; other path styles and classic rendering remain unchanged.",
+      "status": "prototype; in-frame art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v05",
+      "path": "public/assets/sprite25/k1-path-stone-v05.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 by removing the background from v04; R04-world-and-panels.jfif was used only as a style reference. No reference pixels were copied.",
+      "prompt": "Preserve the four painted flagstones from v04 and replace all green background and grass pixels with genuine transparency; retain their shape, contour and shading.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGBA"
+      },
+      "use": "Opt-in alpha-cutout texture candidate for the default stone path in K1; other path styles and classic rendering remain unchanged.",
+      "status": "prototype; in-frame art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-path-stone-v06",
+      "path": "public/assets/sprite25/k1-path-stone-v06.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 by rearranging the v05 cutout; R04-world-and-panels.jfif was used only as a style reference. No reference pixels were copied.",
+      "prompt": "Preserve four cutout flagstones but arrange them in a loose winding trail, with varied slab shapes, stronger fine warm-brown contours, restrained contact shadows and transparent gaps.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG RGBA"
+      },
+      "use": "Opt-in alpha-cutout texture candidate for the default stone path in K1; other path styles and classic rendering remain unchanged.",
+      "status": "prototype; in-frame art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-well-v01",
+      "path": "public/assets/sprite25/k1-well-v01.png",
+      "kind": "world-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. No reference pixels were copied.",
+      "prompt": "Isolated hand-painted stone garden well with a small terracotta roof, wooden supports and a dark open mouth; bucket, rope, and crank intentionally omitted for live game animation.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1223,
+        "height": 1286,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-fence-wood-v01",
+      "path": "public/assets/sprite25/k1-fence-wood-v01.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08; the supplied transparent fence candidate was cropped into a repeat tile. No reference-image pixels were copied.",
+      "prompt": "Original generation prompt not retained in the repository. The supplied candidate shows a repeating strip of pointed honey-colored wooden pickets and two rails with painted grain, warm dark outlines, and a transparent background.",
+      "rights": "AI-generated; no third-party asset pixels are included. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1028,
+        "height": 555,
+        "format": "PNG RGBA"
+      },
+      "use": "Opt-in ?look=sprite texture for the default fence_wood; current 3D geometry remains visible until the texture loads and serves as fallback. Other fence styles and classic rendering are unchanged.",
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-fence-wood-v03",
+      "path": "public/assets/sprite25/k1-fence-wood-v03.png",
+      "kind": "world-texture-prototype",
+      "source": "Generated and refined with the built-in OpenAI image generation tool on 2026-10-08 using R04-world-and-panels.jfif only as a style and color reference. The final transparent tile was resized to 1028x555. No reference pixels were copied.",
+      "prompt": "Transparent horizontal repeat tile of six warm muted-oak pickets with slightly varied pointed tops, two thin rails, open gaps and restrained painted grain; no flowers or other objects.",
+      "rights": "AI-generated; no third-party asset pixels are included. R04 is the user's project reference and was used only for style and color. Use remains subject to the image-generation service terms; not approved for production.",
+      "size": {
+        "width": 1028,
+        "height": 555,
+        "format": "PNG RGBA"
+      },
+      "use": "Opt-in ?look=sprite texture candidate for the default fence_wood. Remains an unapproved prototype; classic rendering and other fence styles are unchanged.",
+      "status": "prototype; in-frame score below 8/10 threshold; not approved for production",
+      "review": {
+        "capture": "docs/top1/review/2026-10-08/k1-fence-v03-capture.png",
+        "viewportCss": {
+          "width": 384,
+          "height": 688
+        },
+        "deviceScaleFactor": 2,
+        "errors": [],
+        "scrollWidth": 384,
+        "scores": {
+          "fidelity": 7,
+          "craft": 7,
+          "coherence": 7
+        },
+        "productionApproved": false,
+        "note": "Repeated texture reads more consistently at small scale, but the R04 picket silhouette and irregularity are not matched closely enough for acceptance."
+      }
+    },
+    {
+      "id": "k1-exhibition-table-v01",
+      "path": "public/assets/sprite25/k1-exhibition-table-v01.png",
+      "kind": "world-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg and R04-world-and-panels.jfif as style references. No reference pixels were copied.",
+      "prompt": "Isolated long honey-brown garden display table with a warm-cream tablecloth, hand-painted in three-quarter view; deliberately empty top for live products.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style references are the user's own project references. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 758,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-cottage-v01",
+      "path": "public/assets/sprite25/k1-cottage-v01.png",
+      "kind": "world-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg only as a style reference. No reference pixels were copied.",
+      "prompt": "Isolated cream-white Polish cottage with a terracotta roof, porch and chimney; fixed elevated three-quarter view, hand-painted warm-brown outline, transparent cutout, no scenery or ground shadow.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1312,
+        "height": 1199,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-bed-frame-v01",
+      "path": "public/assets/sprite25/k1-bed-frame-v01.png",
+      "kind": "world-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg only as a style and object reference. No reference pixels were copied.",
+      "prompt": "Isolated empty square raised wooden garden bed with visible dark soil, warm hand-painted three-quarter view, softly outlined and lit from upper left, transparent background.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "status": "prototype; independent art reviews 7/7/7 and 7/8/7; not approved for production",
+      "review": {
+        "capture": "docs/top1/review/2026-10-08/k1-bed-v01-candidate.png",
+        "viewportCss": {
+          "width": 384,
+          "height": 688
+        },
+        "deviceScaleFactor": 2,
+        "errors": [],
+        "scores": {
+          "fidelity": 7,
+          "craft": 7,
+          "coherence": 7
+        },
+        "productionApproved": false,
+        "note": "A second independent review scored craft 8 and the other two categories 7. Both reviews fail the threshold; the sides and corner blocks are heavier than R04, and the embedded soil prevents state changes from appearing."
+      }
+    },
+    {
+      "id": "k1-bed-frame-v02",
+      "path": "public/assets/sprite25/k1-bed-frame-v02.png",
+      "kind": "world-sprite-prototype",
+      "source": "Edited with the built-in OpenAI image generation tool on 2026-10-08 from k1-bed-frame-v01.png; R04-world-and-panels.jfif used only as a style reference.",
+      "prompt": "Preserve the painted wooden frame and make only the bed opening transparent so runtime soil can be rendered separately.",
+      "rights": "AI-generated edit; no third-party asset pixels are included. Use remains subject to the image-generation service terms; not approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "status": "prototype; transparent opening confirmed; runtime integration failed due to mismatch with horizontal soil mesh; not approved",
+      "review": {
+        "capture": "docs/top1/review/2026-10-08/k1-bed-v02-dynamic-soil-candidate.png",
+        "viewportCss": {
+          "width": 384,
+          "height": 688
+        },
+        "deviceScaleFactor": 2,
+        "errors": [],
+        "productionApproved": false,
+        "note": "The existing horizontal soil geometry spills outside the camera-facing frame sprite. Runtime was restored to v01; use this candidate only with a correctly aligned soil layer."
+      }
+    },
+    {
+      "id": "k1-kronika-banner-v01",
+      "path": "public/assets/ui/r01/k1-kronika-banner-v01.png",
+      "kind": "ui-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg only as a style reference. No reference pixels or words were copied.",
+      "prompt": "Wide hand-painted cream storybook ribbon with lavender folded tails, sage leaves, soft upper-left lighting and transparent background; no text or icons.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1983,
+        "height": 793,
+        "format": "PNG RGBA"
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-task-ribbon-v01",
+      "path": "public/assets/ui/r01/k1-kronika-task-ribbon-v01.png",
+      "kind": "ui-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance. No reference pixels or text were copied.",
+      "prompt": "Isolated blank cream parchment task-title ribbon with peach-coral folded V-notch tails, a warm double brown outline, pale inner rim, soft upper-left painted shading, and subtle shadow. No text or icons.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 2172,
+        "height": 724,
+        "format": "PNG RGBA"
+      },
+      "status": "rejected; center panel too arched and too narrow at target size",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-task-ribbon-v02",
+      "path": "public/assets/ui/r01/k1-kronika-task-ribbon-v02.png",
+      "kind": "ui-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance. No reference pixels or text were copied.",
+      "prompt": "Isolated blank shallow cream parchment task-title ribbon with peach-coral folded V-notch tails, warm double brown outline, pale inner rim, soft upper-left painted shading, and a close shadow. No text or icons.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 2135,
+        "height": 736,
+        "format": "PNG RGBA"
+      },
+      "status": "rejected; excess transparent padding made the ribbon too thin at target size",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-task-ribbon-v03",
+      "path": "public/assets/ui/r01/k1-kronika-task-ribbon-v03.png",
+      "kind": "ui-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance, then cropped to remove transparent margins. No reference pixels or text were copied.",
+      "prompt": "Isolated blank shallow cream parchment task-title ribbon with peach-coral folded V-notch tails, warm double brown outline, pale inner rim, soft upper-left painted shading, and a close shadow. No text or icons.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 2068,
+        "height": 486,
+        "format": "PNG RGBA"
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-task-ribbon-v04",
+      "path": "public/assets/ui/r01/k1-kronika-task-ribbon-v04.png",
+      "kind": "ui-sprite-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance, then cropped to remove near-zero-alpha canvas noise. No reference pixels or text were copied.",
+      "prompt": "Extremely wide, shallow, nearly rectangular cream title plaque with restrained peach V-notched tails, warm double outline, pale inner rim, and soft hand-painted shading; no text.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 2077,
+        "height": 322,
+        "format": "PNG RGBA"
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-stickers-v02",
+      "path": "public/assets/ui/r01/k1-kronika-stickers-v02.png",
+      "kind": "ui-sprite-atlas-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance and the earlier generated sticker atlas as motif guidance. No source pixels were copied.",
+      "prompt": "Transparent 3x2 atlas: purple, green, blue and gold painted scalloped stickers with cream centers, white cutout borders, coral folded V-notch ribbon tails; one cream clipboard with green check; one empty cell.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    },
+    {
+      "id": "k1-kronika-glyphs-v01",
+      "path": "public/assets/ui/r01/k1-kronika-glyphs-v01.png",
+      "kind": "ui-icon-atlas-prototype",
+      "source": "Generated with the built-in OpenAI image generation tool on 2026-10-08 using R01-halina-dialogue.jpg as style guidance and the generated sticker atlas as material guidance. No reference pixels were copied.",
+      "prompt": "Transparent 3x2 atlas of five matching small watercolor navigation symbols: garden journal, task list, two neighbors, sealed letter, and checked clipboard; final cell empty.",
+      "rights": "AI-generated; no third-party asset pixels are included. The style reference is the user's own project reference. Use remains subject to the image-generation service terms; not yet approved for production.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG RGBA"
+      },
+      "status": "prototype; art-director review pending",
+      "review": null
+    }
+  ]
+}
