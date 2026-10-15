@@ -66,9 +66,9 @@ Wykonał: Grok Bot (koordynator), 15.10.2026 ok. 10:50–12:00 (Europe/Warsaw). 
 | # | Sprzeczność | Rozstrzygnięcie |
 |---|---|---|
 | D-a | `gemini-code-*.md` i ZRODLO C8: sterowana „Dziewczynka w ogrodniczkach” z pełnym ruchem | Nieaktualne (D01/D02, dopisek właściciela „nie ma być w ogóle postaci”). Pliki dodane jako historyczne, w WZORCE_INDEX oznaczone |
-| D-b | Biblia r.9.1: dok 4 wejścia, „nie kopiować 5-przyciskowego paska” — a R01, 07-owner-ref i gra JS mają 5 | **Decyzja właściciela** (lista 19:30), zanim T10 zostanie przebazowane |
-| D-c | Koncepcja [REPO]: 6 rabat na start (`PLOT_START`) — a pytanie F7 „start z pustym ogrodem” | **Decyzja właściciela** (już na liście F7) |
-| D-d | Decyzja 14.10 „pies zostaje w 1.0” + R05 — brak grafiki psa | **Decyzja kosztowa**: źródło grafiki (szukanie w gałęziach JS albo generacja Unity AI z R05, kredyty) |
+| D-b | Biblia r.9.1: dok 4 wejścia, „nie kopiować 5-przyciskowego paska” — a R01, 07-owner-ref i gra JS mają 5 | **Rozstrzygnięte 15.10 11:12:** dok 5 wejść (Sklep, Spiżarnia, Urządź, Okolica, Album); biblia r.9.1 i T10 poprawione |
+| D-c | Koncepcja [REPO]: 6 rabat na start (`PLOT_START`) — a pytanie F7 „start z pustym ogrodem” | **Rozstrzygnięte 15.10 11:12:** start = 6 pustych rabat, sadzenie w samouczku (T13, T52) |
+| D-d | Decyzja 14.10 „pies zostaje w 1.0” + R05 — brak grafiki psa | **Rozstrzygnięte 15.10 11:12:** zwierzęta, w tym pies, dopiero w T31 (miejsce w planie bez zmian); źródło grafiki psa przy starcie T31 |
 | D-e | STYLE_BIBLE_v1 kontur `#5c3a22` vs D27 `#5c3d2e` | D27 obowiązuje (w tolerancji) |
 | D-f | 48 vs 52 px, 18 vs 16 px | ostrzejsze (52 / 18 roboczy, 16 minimalny) — decyzja techniczna koordynatora |
 | D-g | Pierwsza wersja T52 zrobiona bez wzorca | karta przebudowana 09:38; teraz wszystkie karty mają wzorce |
@@ -87,14 +87,18 @@ Wykonał: Grok Bot (koordynator), 15.10.2026 ok. 10:50–12:00 (Europe/Warsaw). 
 |---|---|---|
 | T52 #12 | układ niezgodny z 07/R01/R04 (odrzucony 09:32) | przebudowa trwa (Codex 1) wg nowej karty |
 | T03 #8 | brak zrzutów ziemi suchej/mokrej/przelanej (decyzja 14.10, R04 panel 3); przycisk „Odsącz” — w `crises.js` jest darmowe odsączanie przy zalaniu, więc ma podstawę, ale do potwierdzenia jako UI | 3 zrzuty + pomiar L*, przy przebazowaniu |
-| T04 #14 | zgodny (brak dziewczynki); w scenie **brak psa** (D28) | pies → T31/T53 + decyzja D-d |
+| T04 #14 | zgodny (brak dziewczynki); brak psa nie jest błędem (decyzja 15.10 11:12: zwierzęta w T31) | — |
 | T05 #15 | krople bez twarzy OK, ale dowód tylko w skali laboratoryjnej; Inbox nieprzejrzany | zrzut w skali gry 390×844; przegląd Inbox w T53 |
 | T49 #10 | Gemini 5/10; para szklarni nie pokazuje zmiany wariantu (A05/estate) | nowe A/B z ΔE ≥ 10 |
 | T07 #17, T08 #18, T09 #19 | nagrania na starym ogrodzie z dziewczynką (OWN, D02); T07: dwie kopie klipu | ponowne nagrania po F1 na układzie T52 |
-| T10 #20 | kadr liczony na starym układzie; dok niezgodny z LAYOUT/R01 albo biblią (D-b) | po decyzji D-b, od nowa na T52 |
+| T10 #20 | kadr liczony na starym układzie; dok niezgodny z LAYOUT/R01 albo biblią (D-b) | od nowa na T52, dok 5 wejść (D-b rozstrzygnięte) |
 | T11 #21 | brak zrzutów; modyfikuje pliki usuwane w T04 | zrzuty menu czynności/przycisku grupowego vs pastel-ui/JS |
 | T12 #22 | 1 PNG (panel głośności), brak zrzutów efektów | klatki kropli/lotu plonu vs A02/R04 |
-| T13 #23 | brak zrzutów Kroniki; musi odpowiadać R01 + LAYOUT; pytanie F7 | zrzuty Kroniki ±6 px, po decyzji D-c |
+| T13 #23 | brak zrzutów Kroniki; musi odpowiadać R01 + LAYOUT; pytanie F7 | zrzuty Kroniki ±6 px; start z 6 pustymi rabatami (D-c rozstrzygnięte) |
 | T14 #24 | brak porównania ze straganem R04 panel 4 / JS | compare z `storybook-estate`/`stall-house` |
 | T15 (#26) | karta niewizualna — brak konfliktu | — |
 | T06 | zgodny (import); brak raportu pokrycia plansz A01–A05 pozycja po pozycji | raport w T53 |
+
+## Aktualizacja 15.10 11:12 — decyzje właściciela
+
+D-b, D-c i D-d rozstrzygnięte (dok 5 wejść; start 6 pustych rabat; zwierzęta, w tym pies, tylko w T31). Zmienione: `01_DECYZJE_I_AKTUALIZACJE.md`, biblia r.9.1, karty T04, T10, T13, T31, T52, `WZORCE_INDEX.md`, `koncepcja-gry.md` (adnotacja `PLOT_START`), `Docs/STAN_PROJEKTU.md`. Otwarte na liście 19:30 zostają propozycje [P].
