@@ -3,12 +3,14 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
-## 16.10.2026 — W1: przejęcie po limicie Claude
+## 16.10.2026 — W1: pętla zakończona po handoff Claude (Codex)
 
 - Codex przejął `claude/w1-petla` z `f6ca711` i trzema niezacommitowanymi plikami po session limit Claude Opus ok. 00:53 Europe/Warsaw. Oryginalny diff zabezpieczony w `/workspace/koordynacja/noc/claude-w1/dirty-przed-codex.patch`.
 - Etapy 1–2 wykonane przez Claude; nowy wynik: 19/19 testów walidatora planu PASS (bez Unity). Etap 3 trwa: dokończona synchronizacja SortingGroup przed Camera.Render, diagnostyka ścieżek bez słupków/belek, cienie słupków i wybór pionowego kadru. JSON i lista błędów obejmują też układ etykiet; wrapper sprawdza RAM/proces Unity wewnątrz wspólnej blokady.
 - Nowy obrót 2: Unity 6000.6.5f1 / OpenGL, kompilacja i Camera.Render zakończone rc=0: 129 PASS / 13 FAIL, dom 0,827× makiety, pusta trawa 44,6%. Obraz Basi poprawiony; pozostałe wskazania rozpoznane jako pomiar prześwitujących krawędzi oraz słupków Gate post i rasteryzacji. Dalsza poprawka pomiarów ma test celowo odwróconego sortowania, 2/2 testów raportu PASS i kompilację źródeł C# PASS; ponowiony test Unity EditMode 50/50 PASS (01:09); pierwsza próba przerwana SIGKILL przed testami, log zachowany. Następny krok: obrót 3/3.
 - Historyczny obrót 1: 88 PASS / 42 FAIL. Poprawki nie są jeszcze potwierdzone renderem; następny krok to obrót 2 w osobnym worktree, bez zapisu sceny produkcyjnej i bez zmiany mapy v3.
+
+- **Wynik końcowy pętli (01:10):** 3/3 obroty, plan 175 PASS / 0 FAIL, render 212 PASS / 0 FAIL; Unity EditMode 50/50, Python 2/2. Dowody: [`Docs/Evidence/W1/README.md`](Evidence/W1/README.md). Podgląd 1080×2340, dom 0,827× makiety, trawa 44,6%. **Odbiór wizualny NIE:** kadr odbiega od v3, stragan warunkowy, L8 na działającym UI/telefonie niezweryfikowane; Antigravity odmówiło read_file w trybie bezobsługowym (brak oceny). Scena produkcyjna nietknięta, Apply nadal false, 0 kredytów. Następny krok: draft PR, bez merge.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.

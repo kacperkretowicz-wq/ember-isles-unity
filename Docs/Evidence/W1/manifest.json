@@ -1,0 +1,31 @@
+{
+  "source_commit": "00ce7e4",
+  "round": 3,
+  "rounds_used": 3,
+  "unity": "6000.6.5f1",
+  "graphics": "OpenGLCore / Mesa llvmpipe",
+  "resolution": [
+    1080,
+    2340
+  ],
+  "inputs": {
+    "Docs/Plan/PlanSceny/ogrod.plan.json": "fbffbb06713790708e926b909f65dffcd53f601a0035c6a70f589d1e2fac0ae0",
+    "Docs/Plan/PlanSceny/assety.json": "3631695f26e0a70dd45512ffb53550c0b8a148b149cc26bc838f1569db0228ae",
+    "Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png": "1fe1f2a993ebe2d5b94123b239e9b586f5dd5c1ce3e132e02b7ccfef07cae783",
+    "Assets/Editor/SceneBuild/W1LoopRunner.cs": "4bb75bdd0cb8906905abb59c2be179571c2bf950168d03fc3ad626013945d634",
+    "Assets/Editor/SceneBuild/PlanSceneBuilder.cs": "e2aa60b2003f267dad4561a6bb4fc04daa0eda6b41139187630fa333724ef737",
+    "Tools/SceneLoop/raport.py": "c8055a07979d4811358cfddc9adb3c877271f7a761d8fd616addd3b9e712364d"
+  },
+  "artifacts": {
+    "bledy.txt": "aebfbc0af12e625540d808fc363e957b253c2a5e1454263734f8e862ce9c5992",
+    "compare-w1-v3.png": "4172e5aefea71542a91062243025e25b0815bd356169eeb214d45fe83d9a87c8",
+    "editmode-codex.xml": "d02427a4f3b34c9aa38566c9a1ea144d160ff0c1ab2e8728d46b689d3a4b2fd7",
+    "renderchek.json": "e043d054dac10ab89837ce8ead33fb733fe9b72405c1fe4107f7a2b938f4d91e",
+    "testy-raportu.txt": "538c9f5c73d1977a90183e3cd846bee77e5faa081fd6f716829b6997c4cc5161",
+    "testy-walidatora-codex.txt": "5accf2a75084ee9324d027a02aeda9120aad21c57883d1e59c38f4c1cf945262",
+    "w1-calosc.png": "7ca0174b8bbbf0fe792b18fc449096151bef95f8a8ce28e28822fd4576d385af",
+    "w1-start.png": "d64a876e56fa9446b002b0d98be00ed423f4184fe1630ed0075c5b17cd3fe409",
+    "walidator.json": "329639bcb52d8a9dfbfb9313c52fdac7e4a8aff06847fa65d9f6924f1fd8ce90"
+  },
+  "note": "Render niezapisanej sceny podglądu. Compare dodaje etykietę w Pillow; nie jest to produkcyjny HUD. Całość = działka, nie cała mapa."
+}

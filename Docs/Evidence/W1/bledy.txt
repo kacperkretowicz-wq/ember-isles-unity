@@ -1,0 +1,9 @@
+Iteracja: obrot-3
+Kadr startu: skala 0.827× makiety (dom 778 px = 1,0)
+Walidator planu: 0 FAIL; render: 212 PASS, 0 FAIL
+Współrzędne: piksele od lewego górnego rogu obrazu 1080×2340; kadr podany przy błędzie.
+
+Brak błędów: 0 FAIL w planie i renderze.
+
+Otwarte (nie FAIL, do odbioru assetów W4):
+- G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1 (Kacper 15.10 23:14 pkt 3: stragan przy domu, skala 0,41 domu obowiązkowo. Odbiór assetu otwarty: agy4 22:22 NIE dla oryginału bez cienia; cień daje system (ten rejestr). Beczki w rysunku: DO DECYZJI (ARCHITEKTURA §16 pkt 1).)

@@ -1,0 +1,7 @@
+test_overlay_failure_is_in_json_numbered_list_and_exit_code (test_raport.ReportTests.test_overlay_failure_is_in_json_numbered_list_and_exit_code) ... ok
+test_whole_plot_error_is_marked_only_on_whole_plot (test_raport.ReportTests.test_whole_plot_error_is_marked_only_on_whole_plot) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.487s
+
+OK

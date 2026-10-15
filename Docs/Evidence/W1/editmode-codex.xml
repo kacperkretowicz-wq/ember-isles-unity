@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="50" result="Passed" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:09:02Z" duration="3.2806945">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="66" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:09:02Z" duration="3.280695" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1057" name="Ember.SceneBuild.Tests.dll" fullname="/workspace/wt-claude-w1/Library/ScriptAssemblies/Ember.SceneBuild.Tests.dll" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:09:02Z" duration="3.272472" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+      <test-suite type="TestFixture" id="1001" name="AssetRegistryTests" fullname="AssetRegistryTests" classname="AssetRegistryTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.308665" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1008" name="BuildRefusesConditionalAssetInFinalGateAndChangesNothing" fullname="AssetRegistryTests.BuildRefusesConditionalAssetInFinalGateAndChangesNothing" methodname="BuildRefusesConditionalAssetInFinalGateAndChangesNothing" classname="AssetRegistryTests" runstate="Runnable" seed="674046706" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.107137" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="BuildRejectsGridDifferentFromRegistry" fullname="AssetRegistryTests.BuildRejectsGridDifferentFromRegistry" methodname="BuildRejectsGridDifferentFromRegistry" classname="AssetRegistryTests" runstate="Runnable" seed="1769686645" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.067312" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="BuildTakesScaleOnlyFromRegistry" fullname="AssetRegistryTests.BuildTakesScaleOnlyFromRegistry" methodname="BuildTakesScaleOnlyFromRegistry" classname="AssetRegistryTests" runstate="Runnable" seed="1268886968" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.088288" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="IconsAreNeverSceneObjects" fullname="AssetRegistryTests.IconsAreNeverSceneObjects" methodname="IconsAreNeverSceneObjects" classname="AssetRegistryTests" runstate="Runnable" seed="1241792987" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.001979" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="MalformedRegistriesAreRejected" fullname="AssetRegistryTests.MalformedRegistriesAreRejected" methodname="MalformedRegistriesAreRejected" classname="AssetRegistryTests" runstate="Runnable" seed="96988622" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.001449" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="RealPlanStartObjectsResolveForW1Geometry" fullname="AssetRegistryTests.RealPlanStartObjectsResolveForW1Geometry" methodname="RealPlanStartObjectsResolveForW1Geometry" classname="AssetRegistryTests" runstate="Runnable" seed="828004250" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.010933" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="RealRegistryParsesAndEveryWorldSpriteExists" fullname="AssetRegistryTests.RealRegistryParsesAndEveryWorldSpriteExists" methodname="RealRegistryParsesAndEveryWorldSpriteExists" classname="AssetRegistryTests" runstate="Runnable" seed="284854122" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.012376" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="StallIs041HouseWidthAndBasiaIs038HouseHeight" fullname="AssetRegistryTests.StallIs041HouseWidthAndBasiaIs038HouseHeight" methodname="StallIs041HouseWidthAndBasiaIs038HouseHeight" classname="AssetRegistryTests" runstate="Runnable" seed="1646754451" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.001537" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="UnknownRejectedAndConditionalAssetsAreGated" fullname="AssetRegistryTests.UnknownRejectedAndConditionalAssetsAreGated" methodname="UnknownRejectedAndConditionalAssetsAreGated" classname="AssetRegistryTests" runstate="Runnable" seed="1190798922" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.000650" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1011" name="PlanBuildW1Tests" fullname="PlanBuildW1Tests" classname="PlanBuildW1Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.493536" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+        <test-case id="1015" name="BasiaIsDrawnInFrontOfHerTableBecauseSheStandsInFrontOfItsEnd" fullname="PlanBuildW1Tests.BasiaIsDrawnInFrontOfHerTableBecauseSheStandsInFrontOfItsEnd" methodname="BasiaIsDrawnInFrontOfHerTableBecauseSheStandsInFrontOfItsEnd" classname="PlanBuildW1Tests" runstate="Runnable" seed="1947701197" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.134698" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="EveryStandingObjectHasAVisibleContactShadow" fullname="PlanBuildW1Tests.EveryStandingObjectHasAVisibleContactShadow" methodname="EveryStandingObjectHasAVisibleContactShadow" classname="PlanBuildW1Tests" runstate="Runnable" seed="1220682873" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.130026" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="RegistryProportionsHoldInTheBuiltScene" fullname="PlanBuildW1Tests.RegistryProportionsHoldInTheBuiltScene" methodname="RegistryProportionsHoldInTheBuiltScene" classname="PlanBuildW1Tests" runstate="Runnable" seed="1900597202" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.098337" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="StartContentIsComplete" fullname="PlanBuildW1Tests.StartContentIsComplete" methodname="StartContentIsComplete" classname="PlanBuildW1Tests" runstate="Runnable" seed="5448722" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:08:59Z" duration="0.116018" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1016" name="PlanLogicValidatorTests" fullname="PlanLogicValidatorTests" classname="PlanLogicValidatorTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-15 23:08:59Z" end-time="2026-10-15 23:09:00Z" duration="0.506346" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+        <test-case id="1017" name="ApprovedPlanHasZeroLogicFails" fullname="PlanLogicValidatorTests.ApprovedPlanHasZeroLogicFails" methodname="ApprovedPlanHasZeroLogicFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="88279114" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.056580" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1023" name="BasiaOnTableFails" fullname="PlanLogicValidatorTests.BasiaOnTableFails" methodname="BasiaOnTableFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="459665638" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.018151" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1024" name="BasiaOutOfReachFails" fullname="PlanLogicValidatorTests.BasiaOutOfReachFails" methodname="BasiaOutOfReachFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="858406077" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.036857" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="BedWithoutAccessFails" fullname="PlanLogicValidatorTests.BedWithoutAccessFails" methodname="BedWithoutAccessFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="1443011394" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.027231" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1025" name="ChairFacingAwayFails" fullname="PlanLogicValidatorTests.ChairFacingAwayFails" methodname="ChairFacingAwayFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="48277467" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.014665" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="DeadEndInGrassFails" fullname="PlanLogicValidatorTests.DeadEndInGrassFails" methodname="DeadEndInGrassFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="800283941" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.023577" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1019" name="DisconnectedPathFails" fullname="PlanLogicValidatorTests.DisconnectedPathFails" methodname="DisconnectedPathFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="140330218" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.035269" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1035" name="FormatRoundTripKeepsPlanFileBytes" fullname="PlanLogicValidatorTests.FormatRoundTripKeepsPlanFileBytes" methodname="FormatRoundTripKeepsPlanFileBytes" classname="PlanLogicValidatorTests" runstate="Runnable" seed="386836372" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.004602" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1027" name="GateOffFenceLineFails" fullname="PlanLogicValidatorTests.GateOffFenceLineFails" methodname="GateOffFenceLineFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="661612315" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.021401" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1028" name="GateSpriteAcrossFenceFails" fullname="PlanLogicValidatorTests.GateSpriteAcrossFenceFails" methodname="GateSpriteAcrossFenceFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="900181914" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.028018" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1020" name="GreenhousePathEndingShortOfEntryFails" fullname="PlanLogicValidatorTests.GreenhousePathEndingShortOfEntryFails" methodname="GreenhousePathEndingShortOfEntryFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="1252559665" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.039967" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1029" name="IconAssetInSceneFails" fullname="PlanLogicValidatorTests.IconAssetInSceneFails" methodname="IconAssetInSceneFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="601822809" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.014069" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1031" name="OverlappingObjectsFail" fullname="PlanLogicValidatorTests.OverlappingObjectsFail" methodname="OverlappingObjectsFail" classname="PlanLogicValidatorTests" runstate="Runnable" seed="2026242981" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.026858" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1034" name="ParaOverlayDisappearsAfterPurchase" fullname="PlanLogicValidatorTests.ParaOverlayDisappearsAfterPurchase" methodname="ParaOverlayDisappearsAfterPurchase" classname="PlanLogicValidatorTests" runstate="Runnable" seed="594948991" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.016366" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1022" name="PathUnderHouseFails" fullname="PlanLogicValidatorTests.PathUnderHouseFails" methodname="PathUnderHouseFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="722531521" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.020149" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1026" name="PlanSeatDirectionDifferentFromSpriteFails" fullname="PlanLogicValidatorTests.PlanSeatDirectionDifferentFromSpriteFails" methodname="PlanSeatDirectionDifferentFromSpriteFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="1547899648" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.023786" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1033" name="RouteUsingRemovedPathFails" fullname="PlanLogicValidatorTests.RouteUsingRemovedPathFails" methodname="RouteUsingRemovedPathFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="942109270" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.024183" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1030" name="StallFarFromHouseFails" fullname="PlanLogicValidatorTests.StallFarFromHouseFails" methodname="StallFarFromHouseFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="1827543797" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.035867" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="UnevenBedGridFails" fullname="PlanLogicValidatorTests.UnevenBedGridFails" methodname="UnevenBedGridFails" classname="PlanLogicValidatorTests" runstate="Runnable" seed="304106215" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.029564" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1036" name="SceneBuildTests" fullname="SceneBuildTests" classname="SceneBuildTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.127486" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+        <test-case id="1044" name="BackgroundUnderFeetFails" fullname="SceneBuildTests.BackgroundUnderFeetFails" methodname="BackgroundUnderFeetFails" classname="SceneBuildTests" runstate="Runnable" seed="1110990750" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.010066" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="BrokenPathFailsAndSolidPathPasses" fullname="SceneBuildTests.BrokenPathFailsAndSolidPathPasses" methodname="BrokenPathFailsAndSolidPathPasses" classname="SceneBuildTests" runstate="Runnable" seed="149713146" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.004922" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="BuildRegeneratesOnlyOwnedRootAndUndoRestoresPrevious" fullname="SceneBuildTests.BuildRegeneratesOnlyOwnedRootAndUndoRestoresPrevious" methodname="BuildRegeneratesOnlyOwnedRootAndUndoRestoresPrevious" classname="SceneBuildTests" runstate="Runnable" seed="679402247" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.079379" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1046" name="CenterBoundsFitAllProfiles" fullname="SceneBuildTests.CenterBoundsFitAllProfiles" methodname="CenterBoundsFitAllProfiles" classname="SceneBuildTests" runstate="Runnable" seed="1407873295" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.004344" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1040" name="CrossingEdgesBecomeFourGraphEdges" fullname="SceneBuildTests.CrossingEdgesBecomeFourGraphEdges" methodname="CrossingEdgesBecomeFourGraphEdges" classname="SceneBuildTests" runstate="Runnable" seed="1410899571" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.000405" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1047" name="DegenerateMappingIsRejected" fullname="SceneBuildTests.DegenerateMappingIsRejected" methodname="DegenerateMappingIsRejected" classname="SceneBuildTests" runstate="Runnable" seed="383522725" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.001418" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="DuplicateIdAndZeroEdgeAreRejected" fullname="SceneBuildTests.DuplicateIdAndZeroEdgeAreRejected" methodname="DuplicateIdAndZeroEdgeAreRejected" classname="SceneBuildTests" runstate="Runnable" seed="262592197" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.000495" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1039" name="ExampleRetainsApprovalAndGateGaps" fullname="SceneBuildTests.ExampleRetainsApprovalAndGateGaps" methodname="ExampleRetainsApprovalAndGateGaps" classname="SceneBuildTests" runstate="Runnable" seed="1294053267" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.004211" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1038" name="GraphSplitsTJunctionAndReportsDeadEnds" fullname="SceneBuildTests.GraphSplitsTJunctionAndReportsDeadEnds" methodname="GraphSplitsTJunctionAndReportsDeadEnds" classname="SceneBuildTests" runstate="Runnable" seed="324176457" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.000589" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1048" name="HudAndNotchCollisionsFailOnAllProfiles" fullname="SceneBuildTests.HudAndNotchCollisionsFailOnAllProfiles" methodname="HudAndNotchCollisionsFailOnAllProfiles" classname="SceneBuildTests" runstate="Runnable" seed="681935285" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.003170" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1049" name="ImageGridDetectsChangedCellAndWritesArtifacts" fullname="SceneBuildTests.ImageGridDetectsChangedCellAndWritesArtifacts" methodname="ImageGridDetectsChangedCellAndWritesArtifacts" classname="SceneBuildTests" runstate="Runnable" seed="1333317332" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.008521" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1043" name="MissingShadowFailsAndDarkEllipsePasses" fullname="SceneBuildTests.MissingShadowFailsAndDarkEllipsePasses" methodname="MissingShadowFailsAndDarkEllipsePasses" classname="SceneBuildTests" runstate="Runnable" seed="375973130" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.004567" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="ProjectionMatchesIsometricAxes" fullname="SceneBuildTests.ProjectionMatchesIsometricAxes" methodname="ProjectionMatchesIsometricAxes" classname="SceneBuildTests" runstate="Runnable" seed="1491315633" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:00Z" duration="0.000588" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1050" name="W1RenderOrderTests" fullname="W1RenderOrderTests" classname="W1RenderOrderTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:02Z" duration="1.832261" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+        <test-case id="1053" name="CaptureRestoresActiveRenderTexture" fullname="W1RenderOrderTests.CaptureRestoresActiveRenderTexture" methodname="CaptureRestoresActiveRenderTexture" classname="W1RenderOrderTests" runstate="Runnable" seed="77105722" result="Passed" start-time="2026-10-15 23:09:00Z" end-time="2026-10-15 23:09:01Z" duration="0.497903" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1051" name="CorrectOrderWithTransparentEdgesPasses" fullname="W1RenderOrderTests.CorrectOrderWithTransparentEdgesPasses" methodname="CorrectOrderWithTransparentEdgesPasses" classname="W1RenderOrderTests" runstate="Runnable" seed="1917781506" result="Passed" start-time="2026-10-15 23:09:01Z" end-time="2026-10-15 23:09:01Z" duration="0.468089" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1056" name="PathRasterToleranceStillRejectsAnEightPixelGap" fullname="W1RenderOrderTests.PathRasterToleranceStillRejectsAnEightPixelGap" classname="W1RenderOrderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 23:09:01Z" end-time="2026-10-15 23:09:01Z" duration="0.253167" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+]]></output>
+          <test-case id="1054" name="PathRasterToleranceStillRejectsAnEightPixelGap(False)" fullname="W1RenderOrderTests.PathRasterToleranceStillRejectsAnEightPixelGap(False)" methodname="PathRasterToleranceStillRejectsAnEightPixelGap" classname="W1RenderOrderTests" runstate="Runnable" seed="1240577013" result="Passed" start-time="2026-10-15 23:09:01Z" end-time="2026-10-15 23:09:01Z" duration="0.139201" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1055" name="PathRasterToleranceStillRejectsAnEightPixelGap(True)" fullname="W1RenderOrderTests.PathRasterToleranceStillRejectsAnEightPixelGap(True)" methodname="PathRasterToleranceStillRejectsAnEightPixelGap" classname="W1RenderOrderTests" runstate="Runnable" seed="1736654554" result="Passed" start-time="2026-10-15 23:09:01Z" end-time="2026-10-15 23:09:01Z" duration="0.108438" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1052" name="ReversedVisibleOrderFailsAndOriginalOrdersAreRestored" fullname="W1RenderOrderTests.ReversedVisibleOrderFailsAndOriginalOrdersAreRestored" methodname="ReversedVisibleOrderFailsAndOriginalOrdersAreRestored" classname="W1RenderOrderTests" runstate="Runnable" seed="1678675693" result="Passed" start-time="2026-10-15 23:09:01Z" end-time="2026-10-15 23:09:02Z" duration="0.591785" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Failed to create GICache directory at the default location: /home/box/.cache/unity3d/GiCache.
+Saving results to: /home/box/.config/unity3d/Ember Isles/Mój Ogródek — Unity Prototype/TestResults.xml
+Saving result file failed.
+UnauthorizedAccessException: Access to the path "/home/box/.config/unity3d/Ember Isles/Mój Ogródek — Unity Prototype/TestResults.xml" is denied.
+System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) (at <fe1d7a670f4f4d078f963f4439913bcb>:0)
+System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) (at <fe1d7a670f4f4d078f963f4439913bcb>:0)
+(wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) (at <fe1d7a670f4f4d078f963f4439913bcb>:0)
+System.IO.StreamWriter..ctor (System.String path, System.Boolean append) (at <fe1d7a670f4f4d078f963f4439913bcb>:0)
+(wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string,bool)
+System.IO.File.CreateText (System.String path) (at <fe1d7a670f4f4d078f963f4439913bcb>:0)
+UnityEditor.TestTools.TestRunner.Api.ResultsWriter.WriteResultToFile (UnityEditor.TestTools.TestRunner.Api.ITestResultAdaptor result, System.String filePath) (at ./Library/PackageCache/com.unity.test-framework@33f8a1e9aefd/UnityEditor.TestRunner/Api/ResultsWriter.cs:43)
+UnityEditor.TestTools.TestRunner.Api.ResultsWriter:WriteResultToFile(ITestResultAdaptor, String)
+Unity.PerformanceTesting.Editor.PerformanceTestRunSaver:UnityEditor.TestTools.TestRunner.Api.ICallbacks.RunFinished(ITestResultAdaptor) (at ./Library/PackageCache/com.unity.test-framework.performance@5a3a02a0169f/Editor/PerformanceTestRunSaver.cs:69)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+Saving results to: /workspace/koordynacja/noc/claude-w1/editmode-codex.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
