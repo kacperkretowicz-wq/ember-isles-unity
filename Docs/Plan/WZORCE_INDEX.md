@@ -24,6 +24,12 @@ Jedno źródło prawdy dla wyglądu. Pełne wymagania danej karty (co brać, cze
 | JS:… | `Docs/Plan/Referencje/js-top1/<folder>/` | Zrzuty gry JS po restylingu 6.10 (pliki `after-*`) | Jak to wyglądało i działało w JS |
 | SKALA | `Docs/Plan/gemini-code-1791970852681.md` §2 | Tabela skali w jednostkach (dom 3,8u … motyl 0,22u) | Kontrola krzyżowa skali (część o dziewczynce nieaktualna) |
 
+## Decyzje właściciela 15.10 11:12 (obowiązują we wszystkich kartach)
+
+- **Dok = 5 wejść: Sklep, Spiżarnia, Urządź, Okolica, Album** (jak R01, OWN, JS; biblia r.9.1 poprawiona). Etykiety po polsku.
+- **Start = 6 pustych rabat** (T13/T52): kadr ma działać także z pustymi rabatami.
+- **Zwierzęta, w tym pies, tylko w T31** — psa i budy z R05/OWN nie stawiamy w bieżących kartach.
+
 ## Zawsze NIE bierzemy
 
 - Twarzy/buziek roślin, owoców, warzyw i kropli (D03) — obecne na R01, R04, R07 i OWN.
@@ -47,7 +53,7 @@ Kontur nowych grafik `#5c3d2e` (tolerancja `#5b3a22`–`#6a4126`), światło z l
 | T05 | krople i rośliny bez twarzy | A02, R04, STYLE | — |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | A01, A02, A03, A04, A05, brakujace-assety | — |
 | T49 | konwersja masek i shader przebarwiania | A05, JS:sb-stall-house, JS:sb-estate | — |
-| T52 | układ ogrodu według referencji właściciela (przebudowa 15.10) | OWN, R01, R04 (wycinek), JS, CROP-pies, SKALA(gemini-code), LAYOUT | tak |
+| T52 | układ ogrodu według referencji właściciela (przebudowa 15.10) | OWN, R01, R04 (wycinek), JS, CROP-pies (tylko płot, bez psa), SKALA(gemini-code), LAYOUT | tak |
 | T53 | integracja zaimportowanych assetów z Inbox w całej grze | A01, A02, A03, A04, A05, R04, DIR, STYLE | tak |
 | T07 | Basia, pełna czynność i powrót dłoni | JS:sb-people, R04 (wycinek), OWN | tak |
 | T08 | Zdzisław i drugie pełne zachowanie | JS:sb-people, R07, R04 (wycinek) | tak |

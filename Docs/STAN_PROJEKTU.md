@@ -1,12 +1,19 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 09:35 (Europe/Warsaw), Grok Bot (koordynator) — incydent PC offline, stos B na starej bazie, plan F1, nowe zasady.
+> Ostatnia aktualizacja: 15.10.2026 11:15 (Europe/Warsaw), Grok Bot (koordynator) — decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 11:12 — decyzje właściciela: dok, start, zwierzęta
+
+- **Dok = 5 wejść: Sklep, Spiżarnia, Urządź, Okolica, Album** (biblia r.9.1 i T10 poprawione).
+- **Start = 6 pustych rabat**, graczka sadzi w samouczku (T13; T52 ma dowód z pustymi rabatami; chronione obiekty T02 zostają w scenie). Pytanie F7 zamknięte.
+- **Zwierzęta, w tym pies, na razie pomijamy** — robi je T31 na swoim miejscu w planie. Wymóg psa usunięty z T04/T52 i z zadania F4 oceny koordynatora; brak psa w #14 nie jest błędem.
+- Szczegóły: `Docs/Plan/PLAN_PRODUKCJI/01_DECYZJE_I_AKTUALIZACJE.md` (decyzje 15.10 11:12), `Docs/Plan/WZORCE_INDEX.md`.
 
 ## 15.10.2026 ~12:00 — wzorce przypięte do kart, audyt folderu „Mój ogródek” (Grok Bot)
 
@@ -14,8 +21,8 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Zrobione (PR docs): sekcja **„Wzorce (obowiązkowe)”** w 43 kartach z warstwą wizualną i linia **„Dokumenty”** w 54 kartach (`Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`), karta T53 wpisana po T52, mapa `Docs/Plan/WZORCE_INDEX.md`, audyt `Docs/Plan/AUDYT_MOJ_OGRODEK_15-10.md`.
 - Do repo dodane brakujące materiały: plansze A01–A05 (`Docs/Plan/ikony-i-assety-do-uzycia/`), R02 + manifest storybook, wybrane zrzuty gry JS (`Docs/Plan/Referencje/js-top1/`), STYLE_BIBLE_v1, layout R01, kierunek oprawy, wycinki R05/R07, `ZRODLO_prompt_dla_Astry.md`, `gemini-code-*.md`. Referencje R01/R04–R07 bez duplikatów: `ArtDirection/References/` (README z mapą).
 - Zasada dla wszystkich agentów (AGENTS.md, Docs/Plan/AGENTS.md, `ember-agent-logs\AGENT_RULES_UNITY.txt` doklejany przez start-codex/start-grok): przed kartą przeczytaj kartę, jej „Dokumenty” i „Wzorce”, otwórz każdy obraz.
-- Kandydaci do poprawki (szczegóły w audycie): T03 #8 (brak zrzutów ziemi), T05 #15 (skala dowodu), T49 #10 (szklarnia bez zmiany), T07–T14 #17–#24 (stara baza / brak porównań), T04 #14 (brak psa w scenie — D28).
-- Do decyzji właściciela (19:30): dok 4 czy 5 wejść; start pusty ogród czy 6 rabat (F7); źródło grafiki psa; propozycje [P].
+- Kandydaci do poprawki (szczegóły w audycie): T03 #8 (brak zrzutów ziemi), T05 #15 (skala dowodu), T49 #10 (szklarnia bez zmiany), T07–T14 #17–#24 (stara baza / brak porównań).
+- Do decyzji właściciela (19:30): propozycje [P] (dok, start i pies rozstrzygnięte 11:12 — sekcja wyżej).
 
 ## 15.10.2026 — incydent, stara baza stosu B, plan F1 (Grok Bot)
 
