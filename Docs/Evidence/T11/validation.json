@@ -1,0 +1,32 @@
+﻿{
+    "timestamp":  "2026-10-15T06:03:18.0369646+02:00",
+    "role":  "Codex 2 / T11 handoff",
+    "codexHome":  "C:\\Users\\kretowicz_k\\.codex2",
+    "startHead":  "d2d2408813fa033a2be998885b6a8ea0d2a0b158",
+    "unity":  "6000.6.5f1",
+    "project":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11",
+    "editMode":  {
+                     "duration":  "40,6141693",
+                     "skipped":  "0",
+                     "failed":  "0",
+                     "passed":  "44"
+                 },
+    "playMode":  {
+                     "duration":  "120,1227614",
+                     "skipped":  "0",
+                     "failed":  "0",
+                     "passed":  "8"
+                 },
+    "normalProfileBefore":  "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+    "normalProfileAfter":  "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+    "normalProfileUnchanged":  true,
+    "sourceHashesMatch":  true,
+    "liveEditorUsed":  false,
+    "credits":  0,
+    "newPackages":  0,
+    "logs":  [
+                 "Library/T11/editmode-final.log",
+                 "Library/T11/playmode-final.log"
+             ],
+    "preliminary":  "Preliminary/ contains earlier passes before cancellation recovery polish"
+}
