@@ -28,8 +28,9 @@ public sealed partial class GardenResidentActivity
     void InitializeBasiaReturn()
     {
         if(!useT07)return;
-        string prefix=transform.Find("Visuals/SourceResidentCutout")?"Visuals/":"";
-        var motion=Resources.Load<AnimationClip>("Basia/Basia_ArrangeBouquet_T07"+(prefix.Length>0?"_Visuals":""));
+        const string prefix="Visuals/";
+        if(!transform.Find(prefix+"SourceResidentCutout")) return;
+        var motion=Resources.Load<AnimationClip>("Basia/Basia_ArrangeBouquet_T07_Visuals");
         if(!motion)return;
         t07Controller=new AnimatorOverrideController(animator.runtimeAnimatorController);
         var overrides=new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip,AnimationClip>>();

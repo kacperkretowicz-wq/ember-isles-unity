@@ -1,0 +1,279 @@
+{
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "actors": [
+    {
+      "type": "GardenZdzislawObservation",
+      "name": "Pan Zdzisław",
+      "prefix": "Visuals/",
+      "controller": "Assets/Animations/CozyDirector/Pan_Zdzisław.controller",
+      "clips": []
+    },
+    {
+      "type": "GardenResidentActivity",
+      "name": "Basia",
+      "prefix": "Visuals/",
+      "controller": "Assets/Animations/CozyDirector/Basia.controller",
+      "clips": [
+        {
+          "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07.anim",
+          "bindings": [
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/head",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/right-arm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/left-arm",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/right-arm/art",
+              "resolves": false
+            },
+            {
+              "path": "SourceResidentCutout/UpperBody/right-arm/art",
+              "resolves": false
+            }
+          ]
+        },
+        {
+          "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07_Visuals.anim",
+          "bindings": [
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/head",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/right-arm/art",
+              "resolves": true
+            },
+            {
+              "path": "Visuals/SourceResidentCutout/UpperBody/right-arm/art",
+              "resolves": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prefabs": [
+    "Assets/Prefabs/CozyVFX/VFX_Watering.prefab",
+    "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab",
+    "Assets/Prefabs/CozyVFX/WorldBubbleUI.prefab",
+    "Assets/Prefabs/Imported/Butterfly.prefab",
+    "Assets/Prefabs/Imported/Cottage.prefab",
+    "Assets/Prefabs/Imported/Halina.prefab",
+    "Assets/Prefabs/Imported/Rabbit.prefab",
+    "Assets/Prefabs/Imported/RoseBed.prefab",
+    "Assets/Prefabs/Imported/TouchCare.prefab",
+    "Assets/Prefabs/Imported/WaterImpact.prefab",
+    "Assets/Prefabs/Imported/Well.prefab",
+    "Assets/Prefabs/UI/GardenJournal.prefab",
+    "Assets/Prefabs/UI/GardenWorkshopSheet.prefab",
+    "Assets/Prefabs/UI/HalinaChronicle.prefab",
+    "Assets/Prefabs/UI/SeedShopCards.prefab"
+  ]
+}

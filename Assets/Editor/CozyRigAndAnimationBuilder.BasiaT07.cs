@@ -6,7 +6,7 @@ using UnityEngine;
 
 public static partial class CozyRigAndAnimationBuilder
 {
-    public const string BasiaT07Clip = "Assets/Resources/Basia/Basia_ArrangeBouquet_T07.anim";
+    public const string BasiaT07Clip = "Assets/Resources/Basia/Basia_ArrangeBouquet_T07_Visuals.anim";
     const string BasiaUpper = "SourceResidentCutout/UpperBody";
     const string BasiaArm = BasiaUpper + "/BouquetActivityArm";
     const string BasiaForearm = BasiaArm + "/Forearm";
@@ -19,12 +19,13 @@ public static partial class CozyRigAndAnimationBuilder
         if (!resident || resident.gameObject.scene.path != "Assets/Scenes/MojOgrodekSprite.unity") throw new InvalidOperationException("Open the authored garden.");
         if(!AssetDatabase.IsValidFolder("Assets/Resources"))AssetDatabase.CreateFolder("Assets","Resources");
         if(!AssetDatabase.IsValidFolder("Assets/Resources/Basia"))AssetDatabase.CreateFolder("Assets/Resources","Basia");
-        string prefix=resident.transform.Find("Visuals/SourceResidentCutout")?"Visuals/":"";
+        const string prefix="Visuals/";
+        if (!resident.transform.Find(prefix+"SourceResidentCutout")) throw new InvalidOperationException("T07 requires the authored Visuals rig; no scene changes are performed.");
         var source = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Animations/ResidentActivities/Basia_ArrangeBouquet_SingleOutlineCandidate.anim");
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(BasiaT07Clip);
         if (!clip) { clip = UnityEngine.Object.Instantiate(source); AssetDatabase.CreateAsset(clip, BasiaT07Clip); }
         else EditorUtility.CopySerialized(source, clip);
-        clip.name = "Basia_ArrangeBouquet_T07";
+        clip.name = "Basia_ArrangeBouquet_T07_Visuals";
         foreach (var b in AnimationUtility.GetCurveBindings(clip)) AnimationUtility.SetEditorCurve(clip,b,null);
         foreach (var b in AnimationUtility.GetObjectReferenceCurveBindings(clip)) AnimationUtility.SetObjectReferenceCurve(clip,b,null);
         clip.frameRate = 60;
@@ -86,7 +87,7 @@ public static partial class CozyRigAndAnimationBuilder
             Curve(BasiaUpper,typeof(Transform),"localEulerAnglesRaw.z",AnimationCurve.Constant(0,1.8f,0));
             Curve(BasiaUpper,typeof(Transform),"localScale.y",AnimationCurve.Constant(0,1.8f,1));
             Curve(BasiaUpper+"/head",typeof(Transform),"localEulerAnglesRaw.z",AnimationCurve.EaseInOut(0,0,.46f,2));
-            var head=AnimationUtility.GetEditorCurve(clip,EditorCurveBinding.FloatCurve(BasiaUpper+"/head",typeof(Transform),"localEulerAnglesRaw.z"));
+            var head=AnimationUtility.GetEditorCurve(clip,EditorCurveBinding.FloatCurve(prefix+BasiaUpper+"/head",typeof(Transform),"localEulerAnglesRaw.z"));
             head.AddKey(new Keyframe(1.36f,2));head.AddKey(new Keyframe(1.8f,0));Curve(BasiaUpper+"/head",typeof(Transform),"localEulerAnglesRaw.z",head);
             foreach(string path in new[]{BasiaUpper+"/right-arm",BasiaUpper+"/left-arm"}) Curve(path,typeof(Transform),"localEulerAnglesRaw.z",AnimationCurve.Constant(0,1.8f,0));
             foreach(string path in new[]{BasiaArm+"/art",BasiaForearm+"/art",BasiaUpper+"/right-arm/art"})
@@ -95,21 +96,13 @@ public static partial class CozyRigAndAnimationBuilder
                 // Atomic switch at rest, where both palms coincide. No alpha overlap.
                 var keys=new[]{new Keyframe(0,segmented?0:1),new Keyframe(.008333333f,segmented?1:0),new Keyframe(1.8f,segmented?0:1)};
                 for(int i=0;i<keys.Length;i++)keys[i].inTangent=keys[i].outTangent=float.PositiveInfinity;
-                AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.DiscreteCurve(path,typeof(SpriteRenderer),"m_Enabled"),new AnimationCurve(keys));
+                AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.DiscreteCurve(prefix+path,typeof(SpriteRenderer),"m_Enabled"),new AnimationCurve(keys));
                 Curve(path,typeof(SpriteRenderer),"m_Color.a",AnimationCurve.Constant(0,1.8f,1));
             }
-            void Curve(string path,Type type,string property,AnimationCurve curve) => AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(path,type,property),curve);
+            void Curve(string path,Type type,string property,AnimationCurve curve) => AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(prefix+path,type,property),curve);
             EditorUtility.SetDirty(clip);AssetDatabase.SaveAssets();
-            string visualsPath="Assets/Resources/Basia/Basia_ArrangeBouquet_T07_Visuals.anim";
-            var visuals=AssetDatabase.LoadAssetAtPath<AnimationClip>(visualsPath);
-            if(!visuals){visuals=UnityEngine.Object.Instantiate(clip);AssetDatabase.CreateAsset(visuals,visualsPath);}else EditorUtility.CopySerialized(clip,visuals);
-            visuals.name="Basia_ArrangeBouquet_T07_Visuals";
-            var curves=AnimationUtility.GetCurveBindings(visuals).Select(b=>new{binding=b,curve=AnimationUtility.GetEditorCurve(visuals,b)}).ToArray();
-            foreach(var entry in curves)AnimationUtility.SetEditorCurve(visuals,entry.binding,null);
-            foreach(var entry in curves){var binding=entry.binding;binding.path="Visuals/"+binding.path;AnimationUtility.SetEditorCurve(visuals,binding,entry.curve);}
-            EditorUtility.SetDirty(visuals);AssetDatabase.SaveAssets();
             Directory.CreateDirectory("Docs/Evidence/T07");
-            var lines=new[]{"clip,path,type,property,keys,resolves"}.Concat(new[]{source,clip,visuals}.SelectMany(c=>AnimationUtility.GetCurveBindings(c).Select(b=>string.Join(",",c.name,b.path,b.type.Name,b.propertyName,AnimationUtility.GetEditorCurve(c,b).length,clone.transform.Find(prefix+(b.path.StartsWith("Visuals/")?b.path.Substring(8):b.path))!=null))));
+            var lines=new[]{"clip,path,type,property,keys,resolves"}.Concat(new[]{source,clip}.SelectMany(c=>AnimationUtility.GetCurveBindings(c).Select(b=>string.Join(",",c.name,b.path,b.type.Name,b.propertyName,AnimationUtility.GetEditorCurve(c,b).length,clone.transform.Find(prefix+(b.path.StartsWith("Visuals/")?b.path.Substring(8):b.path))!=null))));
             File.WriteAllLines("Docs/Evidence/T07/bindings.csv",lines);
             return "T07 built: 180/280/900/440 ms; rest="+rest+" contact="+contactAngles+". Scene/table/feet untouched; owner film acceptance pending.";
         }

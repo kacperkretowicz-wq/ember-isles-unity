@@ -1,0 +1,14 @@
+{
+  "branch": "codex/t07-basia-czynnosci",
+  "baselineHead": "dbdd3e614134a5bbc720f30be53333bdd975fad4",
+  "checkedTrackedFiles": 3781,
+  "sourceDifferencesExcludingGdkGenerated": [],
+  "gdkGeneratedExceptions": [
+    "Assets/Resources/GDKEditionAutoGen.meta",
+    "Assets/Resources/GDKEditionAutoGen/GDKEdition.asset",
+    "Assets/Resources/GDKEditionAutoGen/GDKEdition.asset.meta"
+  ],
+  "sceneSha256": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+  "sceneMatchesValidation": true,
+  "retainedClipUnchanged": true
+}

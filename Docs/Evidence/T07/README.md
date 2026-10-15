@@ -16,10 +16,18 @@ Walidacja: A/validation.txt, B/validation.txt i telemetry.csv. Lokalne wyniki UT
 
 Środowisko: Unity 6000.6.5f1 Built-in, Windows. 0 kredytów, bez nowych pakietów. PID 17636 wymagał odzyskania po timeoutach wątku głównego podczas rekompilacji; zapisane pliki i log zabezpieczono w Library/T07/Backup, nowy PID 37020. Nie uruchamiano PlayMode CI ani akcji dla #13.
 
-Finalna sekwencja B: kod cf4abe9, 1004 obserwowane klatki / 502 zapisane PNG; maxContact=0,01129079, maxPalmStep=0,02148645. Film B obejmuje wy??cznie te 502 nowe klatki. A: kod main 8ae2f4a, 1700 obserwowanych klatek.
+Finalna sekwencja B: kod cf4abe9, 1004 obserwowane klatki / 502 zapisane PNG; maxContact=0,01129079, maxPalmStep=0,02148645. Film B obejmuje wyłącznie te 502 nowe klatki. A: kod main 8ae2f4a, 1700 obserwowanych klatek.
 
-Uwaga o izolacji: pierwszy kr?tki start Play Mode po odrzuconym argumencie JSON CLI nie mia? jawnie ustawionego fixture T07; zosta? zatrzymany i nie jest dowodem. Potwierdzenie niezmienno?ci hasha normalnego profilu dotyczy kompletnych nagranych sekwencji A/B i lokalnego testu, nie ca?ej sesji startowej.
+Uwaga o izolacji: pierwszy krótki start Play Mode po odrzuconym argumencie JSON CLI nie miał jawnie ustawionego fixture T07; został zatrzymany i nie jest dowodem. Potwierdzenie niezmienności hasha normalnego profilu dotyczy kompletnych nagranych sekwencji A/B i lokalnego testu, nie całej sesji startowej.
 
-Kopia clean: nieudany checkout lokalnego commitu zatrzymano po braku obiekt?w LFS (bez push). Wszystkie 95 r??nic by?y zgodne z plikami T07; po pe?nej kopii 19 istniej?cych plik?w, patcha i indeksu odtworzono poprzedni HEAD ebd5322. Oryginalny STAN zachowany. Nowe pliki T07 przeniesiono do Library/T07Backup/failed-checkout-untracked. W?a?ciwe testy wykonuje osobny worktree Library/T07/Validation.
+Kopia clean: nieudany checkout lokalnego commitu zatrzymano po braku obiektów LFS (bez push). Wszystkie 95 różnic były zgodne z plikami T07; po pełnej kopii 19 istniejących plików, patcha i indeksu odtworzono poprzedni HEAD ebd5322. Oryginalny STAN zachowany. Nowe pliki T07 przeniesiono do Library/T07Backup/failed-checkout-untracked. Właściwe testy wykonuje osobny worktree Library/T07/Validation.
 
-Finalne lokalne UTF na cf4abe9: EditMode 18/18 PASS; PlayMode 2/2 PASS; failed=0, skipped=0. Oba zestawy w Unity 6000.6.5f1 batchmode -nographics, worktree Library/T07/Validation. XML: editmode.xml i playmode.xml. Pierwszy start kopii cache pakiet?w by? niepe?ny i zako?czy? si? b??dami brakuj?cych plik?w pakiet?w; poprawiony cache z tego samego istniej?cego projektu, bez instalacji, doprowadzi? do powy?szych ?wie?ych PASS. Wynik?w wcze?niejszych start?w nie zaliczano.
+Finalne lokalne UTF na cf4abe9: EditMode 18/18 PASS; PlayMode 2/2 PASS; failed=0, skipped=0. Oba zestawy w Unity 6000.6.5f1 batchmode -nographics, worktree Library/T07/Validation. XML: editmode.xml i playmode.xml. Pierwszy start kopii cache pakietów był niepełny i zakończył się błędami brakujących plików pakietów; poprawiony cache z tego samego istniejącego projektu, bez instalacji, doprowadził do powyższych świeżych PASS. Wyników wcześniejszych startów nie zaliczano.
+
+## F3 — 15.10.2026
+
+Historyczne filmy i bindings.csv powyżej nie są nowymi dowodami F3. Bieżący odczyt Editor API na odziedziczonym rigu T10: klip Visuals/ 29/29 bindingów, bez prefiksu 0/29. Zachowano klip Visuals/ i jego GUID; runtime i baker używają wyłącznie tej hierarchii. Oryginalne zaakceptowane animacje pozostają. Bez zmiany sceny i bez nowych filmów.
+
+Przeniesienie GardenBasiaT07Evidence do Editor sprawdzono i cofnięto: Unity odmawia dodania editor script przez AddComponent w PlayMode; pierwszy PM 1/2 FAIL. Helper pozostaje #if UNITY_EDITOR w Scripts, poza buildem gracza. Wynik nie jest pomijany; po cofnięciu wykonywana jest pełna walidacja finalnych plików.
+
+Finalna walidacja F3 po cofnięciu przeniesienia helpera: EditMode 17/17 PASS (45,1592041 s), PlayMode 2/2 PASS (18,4576096 s), 0 failed/skipped. Pliki f3-editmode.xml / f3-playmode.xml i f3-source-verification.json dotyczą tej poprawki. Scena i zachowany klip Visuals z GUID identyczne. HOLD — czeka na F1 po akceptacji grupy A.
