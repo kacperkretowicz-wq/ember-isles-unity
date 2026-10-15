@@ -68,3 +68,84 @@ Przeczytano kartę T52, WZORCE_INDEX, README i skala-v3, decyzje D01–D28/aktua
 - `Docs/Plan/Referencje/wycinki/06-R05-pies-buda-plot.jpg` (wyłącznie płot).
 
 Scena wejściowa, manifest i stary walidator dodatkowo w `Library/T52/v3-before`; trwały rollback przez zwykły commit przywracający wybrane pliki z `df090fe` (z procedurą AgentAutomation przed zmianą otwartej sceny), bez resetu i usuwania cudzej pracy. PR #12 i jego opis pozostają bez zmian; odbiór właściciela i CI nie wynikają z lokalnego PASS.
+
+
+## Runda 2 — poprawki po b6e3675 (15.10.2026)
+
+Ta sekcja zastępuje powyższe historyczne FAIL i wyniki v3 w zakresie poprawek tej rundy. Przejęto niezacommitowaną pracę po limicie konta 2 o 16:59, łącznie z dwoma zapisanymi kadrami; niczego nie budowano od zera. Zakończenie samooceny po **trzeciej z maksymalnie czterech iteracji**. `ab-v3r2-r1…r3.png/json` otwarto i oceniono, robocze kadry są w `Library/SelfCheck/v3r2-iter1…3.png` i nie trafiają do Git. Rendery Camera.Render, Edit Mode, 1080×2340, stały kadr, bez Play i bez zmiany fokusu. Zmiany A/B służą porównaniu układu, nie punktacji 1:1.
+
+### Zmiany i kryteria względem makiety
+
+| Kryterium | R1 (przejęta) | R2 (przejęta, oceniona po wznowieniu) | R3 (końcowa) |
+|---|---|---|---|
+| Dom 4×4, szerokość 2,2 rabaty, widoczny ganek | PASS | PASS | PASS; bez zmian oryginalnych warstw |
+| 6 pustych grządek 2×3, wspólna skala | PASS | PASS | PASS; odchylenie siatki <0,003 u |
+| Basia na ziemi obok stołu, poprawny Y-sort | PASS; stopy poza meblami | PASS | PASS; stopy y≈−1,466, stół y≈−1,225; Basia rysuje się przed stołem i ma osobny cień kontaktowy |
+| Płot w kadrze 1,0 i poza rabatami | FAIL: przeszedł przez blok rabat | PASS: granica przesunięta do (−1,4; −0,9) | PASS; widoczny odcinek za domem w prawym górnym rogu, brama NE przy (2,40; 3,97) |
+| Ciągłość płotu przy oddaleniu | PASS geometrii | PASS | PASS; dwie belki na każdym z 76 pełnych przęseł, rzeczywiste końce ≤0,02 u; 4 otwarcia bram |
+| Przerywane granice szklarni i następnej pary | PASS: paliki i przerywane romby zamiast kafla | PASS | PASS; szklarnia u góry po lewej, para na dole po lewej |
+| Polskie kapsuły z ikonami i cenami | FAIL: zbyt małe napisy | PASS: powiększone, skala świata 0,006 | PASS: „Szklarnia · Poziom 5 · 420” / kłódka oraz „Para · 40” / moneta, poza HUD/dokiem |
+| Towar na straganie z Inbox | PASS: 3 bukiety + koszyk owoców | PASS | PASS; 4 oryginalne sprite’y, zero edycji PNG/importerów |
+| Pętla ścieżki od ganku przy rabatach, odgałęzienia do Basi i bram | FAIL: dojście przecięło miejsce przyszłej pary | FAIL: zapisane punkty dojścia trzech grządek 0,497–0,617 u od ścieżki | PASS; dojścia na zewnętrznych krawędziach grządek, graf 10/10 ścieżek połączony, wszystkie 4 bramy przecięte ścieżkami |
+| Bez przypadkowych obiektów, zwierząt, gracza i buziek roślin | PASS obrazu; błędna rola ukrytego narzędzia w metadanych | PASS obrazu | PASS; narzędzie zachowane i oznaczone Tool, stare podwójne cienie odłożone |
+| HUD/dok i ochrona T02 | FAIL pomiaru kamery: liczono także ukryte narożniki | PASS kadru; FAIL dojść L8 | PASS w 1080×2340, 390×844, 540×960; ochrona 43 korzeni zachowana |
+
+Zmiana granicy kamery: ograniczamy użyteczny obszar świata y=0,10…0,85, bo resztę zasłaniają stały HUD/dok. Margines pozostaje 2 kratki, działka 20×20. Dawny test pełnych narożników wykluczał pokazanie płotu wymagane makietą. Test rzeczywistego panoramowania sprawdza wszystkie cztery narożniki użytecznego obszaru przy różnych zoomach/proporcjach. Pełna mapa, las, mgła i nawigacja Całość pozostają T21; `plot-v3.png` to wyłącznie pomocniczy render granicy, bez HUD.
+
+### Spis obiektów każdej iteracji
+
+Warstwy jednego obiektu są zgrupowane; powtarzalne elementy mają liczebność. Te same kategorie występują we wszystkich trzech kadrach (pełne ilości ogrodzenia/ścieżek podajemy także dla renderu oddalonego). Każdy wiersz jest oceną obecności, źródła oraz sensu fizycznego i rozgrywki w R1/R2/R3.
+
+| Obiekt i liczba | Źródło / dlaczego tutaj | R1 | R2 | R3 |
+|---|---|---|---|---|
+| Podłoże: 1 malowana trawa | MAPA-v3, ziemia pod obiektami | PASS | PASS | PASS |
+| Dom: 1 budynek / 7 oryginalnych warstw z gankiem | T22, makieta, dom 4×4 za grządkami | PASS | PASS | PASS |
+| Rabaty 1–6: 6 pustych ram z ziemią | T02/T52, zatwierdzona siatka 2×3 | PASS | PASS geometrii, dojścia trzech FAIL | PASS geometrii i dostępności |
+| Basia: 1 NPC | T07, obok stołu na trawie | PASS | PASS | PASS |
+| Stół: 1, ławka: 1, krzesło: 1 | T02/T07, stanowisko Basi na prawo od rabat | PASS | PASS | PASS; stopy NPC poza ich bounds |
+| Stragan: 1, trzy bukiety i koszyk owoców: 4 szt. | T14, makieta; istniejący wariant straganu L2 i oryginały Inbox | PASS | PASS | PASS; towar podparty w obrysie lady |
+| Ogrodzenie: 76 pełnych przęseł × 2 belki, 80 słupków, 4 bramy | MAPA-v3, granica 20×20, wyjścia NW/SW/SE/NE | FAIL: lokalizacja przecina rabaty | PASS granicy, NE poza kadrem startowym | PASS; NE w kadrze, pozostałe w renderze oddalonym |
+| Ścieżki: 10 połączonych linii (pętla, ganek, stragan, szklarnia, para, Basia i 4 wyjścia) | Makieta i szkic właściciela, dojścia do funkcji | FAIL: wejście przez przyszłą parę | FAIL L8 przy trzech rabatach | PASS |
+| Miejsca odblokowań: 2 przerywane romby + paliki, 2 kapsuły | r.3.3: szklarnia 420/poziom 5; r.2.2: para 40 | FAIL czytelności napisów | PASS | PASS |
+| Cienie: 6 nowych kontaktowych + 2 stare (R1/R2); 6 nowych (R3) | Podstawa domu, NPC, stołu, ławki, krzesła, straganu | FAIL: zdublowane stare cienie | FAIL: stare cienie bez przypisanej funkcji | PASS; stare zachowane nieaktywne w `_Odlozone` |
+| HUD: 4 górne kapsuły, Kronika, pogoda; dok: 5 wejść | D11, ustalenia 11:12, layout R01 | PASS wyglądu, FAIL pomiaru kamery | PASS | PASS |
+
+36 chronionych kwiatów, stare ogrodzenia/ścieżki/fundament i pozostałe nadmiarowe obiekty są zachowane, ale niewidoczne. Narzędzie pielęgnacji nadal aktywne funkcjonalnie, niewidoczne w idle. Nie ma dodatkowych zwierząt, awatara, studni, latarni ani losowych propsów.
+
+### L1–L9 w każdej iteracji
+
+| Punkt | R1 | R2 | R3 — końcowa |
+|---|---|---|---|
+| L1: stopy NPC na ziemi | PASS: poza meblami | PASS | PASS: obrys stóp i kotwica ≤0,08 u, w podłożu i poza bounds stołu/krzeseł/domu/rabat |
+| L2: Y-sort od kontaktu z ziemią | PASS | PASS | PASS: poprawne CozyWorldDepth i SortingGroup względem Y wszystkich obiektów |
+| L3: podparcie / cień | FAIL: stary podwójny cień oraz narzędzie błędnie opisane jako towar | FAIL: stare podwójne cienie | PASS: 6 cieni; baza ≤0,12 u od dołu alfy, cień ≤0,02 u od kotwicy, alfa ≤0,28; towary na ladzie |
+| L4: spójny graf ścieżek do celów | FAIL: ścieżka przez miejsce przyszłej pary | FAIL: trzy zapisane dojścia oddalone 0,497–0,617 u | PASS: 10/10 ścieżek, wszystkie cele ≤0,45 u, 4 bramy ≤0,02 u |
+| L5: ciągły płot, przerwy w bramach | PASS końców belek, lokalizacja FAIL w kryterium ogrodzenia | PASS | PASS w zbliżeniu i oddaleniu; końce belek, nie AABB sprite’ów |
+| L6: siatki i odstępy | PASS | PASS | PASS: wspólna siatka rabat, 20 równych odcinków na krawędź płotu |
+| L7: cel i źródło każdego obiektu | FAIL: rola narzędzia i stare cienie | FAIL: dwa cienie bez przypisanego celu | PASS: brak nieopisanych rendererów, źródła w metadanych SceneLayoutSubject i spisie powyżej |
+| L8: dostępność / HUD | FAIL: stara klamra kamery i małe kapsuły | FAIL: trzy dojścia | PASS: kadr startowy i kapsuły y=0,10…0,85, trzy proporcje ekranów, dojścia przy krawędziach rabat |
+| L9: skala kategorii | PASS | PASS | PASS: dom ok. 2,85 wysokości Basi, stół ok. 0,63; dom 2,20 szerokości rabaty |
+
+**Otwarte FAIL po R3: brak w zakresie zleconych poprawek i L1–L9.** To samoocena autora, nie odbiór właściciela. Stragan pozostaje istniejącym wariantem L2 z dodanym towarem, a ścieżki i ogrodzenie są geometrią; nie zmieniano oryginalnych grafik, PPU ani pivotów. Końcową kontrolę Gemini wykonuje koordynator po pushu.
+
+### Walidator i dowody rundy 2
+
+`SceneLayoutValidator` jest ogólny: mierzy alfy w obrębie rzeczywistego rect sprite’a, stopy/kontakt/podparcie/sortowanie, odległości i spójność grafu odcinków ścieżek (także lokalne linie i zamknięte pętle), równą siatkę dwóch osi, końce narysowanych belek, pokrycie rendererów źródłami, dozwolone liczby kategorii według jawnego spisu planu oraz safe area celów. `SceneLayoutSubject` przechowuje funkcję i źródło, kotwicę gruntu, punkt podejścia oraz cień/podparcie. `T52LayoutValidator` dodaje liczby i układ tej karty. Cel przy rabacie musi leżeć ≤0,12 u od jej rzeczywistego bounds, aby sam punkt na odległej ścieżce nie dawał fałszywego PASS. Wizualne buźki i sens źródła nadal wymagają oględzin.
+
+- `after.png`, `after-empty.png`: końcowy kadr R3, identyczny pusty start.
+- `compare-v3.png`: **lewo gra, prawo makieta-v3-start.png**.
+- `ab-v3r2-r1.png`, `ab-v3r2-r2.png`, `ab-v3r2-r3.png` (+ JSON): wszystkie otwarte i ocenione; zmiany R2/R3 7,392% / 0,703%, bez punktacji jakości.
+- `plot-v3.png`: końcowa pełna granica 20×20, cztery wyloty i ciągły płot.
+- `layout-validator-v3r2.json` i nadpisany `layout-validator-v3.json`: końcowy raport tej rundy; poprzedni raport zachowany poza repo w kopii wejścia.
+- Wzorce: ponownie otwarto **wszystkie 12 plików** z listy „Otwarte wzorce” powyżej oraz wejściowy `compare-v3.png`. Wymagane dokumenty karty i LOGIKA_SCENY przeczytane. Kopia wejścia: `/workspace/koordynacja/backup/t52-v3r2-before`; dodatkowa kopia handoff: `t52-v3r2-handoff`; dowody sprzed nadpisania: `t52-v3r2-evidence-before` w tym samym katalogu backup.
+
+Końcowy walidator: **49 PASS / 0 FAIL** na zapisanej, ponownie otwartej scenie. Samoocena R3 miała 47 punktów; późniejszy przegląd dodał dwa pomiary bez zmiany obrazu: dozwoloną liczebność kategorii i zgodność słupków z końcami przęseł. Widoczny odcinek belek poza domem/HUD: ≥3,16 u (próg 0,5 u), NE (2,40; 3,97) w kadrze dla wszystkich trzech proporcji. Siatka rabat i słupki odchylone <0,003 u. Wszystkie 16 punktów dojścia leży na ścieżkach; graf połączony 10/10. 3338/3338 plików grafik i metadanych bez zmian, wszystkie 5880 wcześniejszych ID sceny zachowane; 43 chronione korzenie (6/36/stół) przechodzą manifest T02. Duży diff sceny wynika z geometrii i zachowania poprzednich wersji w nieaktywnym archiwum; nic nie usunięto.
+
+EditMode batchmode na końcowym kodzie: **41 PASS / 0 FAIL / 0 skip**, 42,76 s, w tym 10 prób celowo psujących L1–L9 (L6: grządka oraz słupek). Wcześniejsze 38/38 i 40/40 są próbami przed uzupełnieniem listy dozwolonych obiektów/słupków; zachowane w logs jako `before-allowlist` i `before-post-check`. Końcowe XML: `/workspace/koordynacja/logs/t52-v3r2-editmode.xml`; PlayMode: **3 PASS / 0 FAIL / 0 skip**, 6,46 s; `/workspace/koordynacja/logs/t52-v3r2-playmode.xml`. Po obu zestawach **3797/3797 plików źródłowych zgodnych** z żywym projektem i nakładką testową (pełne SHA256: `test-source-v3r2.json`). XML skopiowane do dowodów jako `editmode-v3r2.xml` i `playmode-v3r2.xml`; czasy i zakres: `test-results-v3r2.json`. Scena SHA256: `84a23d6602e56c2293699e2b17bca73fd98d10cf9c882242f182ca490098ba02`. Wszystko w `/workspace/koordynacja/wt-t52`, bez Play/testów w żywym Editorze. Kod i scena były zsynchronizowaną nakładką na detached worktree 7770e91; manifest SHA256 3797 plików dokumentuje rzeczywistą wersję testowaną, nie sam historyczny HEAD.
+
+Bez Gemini, Antigravity, instalacji i wydatków; 0 kredytów.
+
+
+Końcowy stan żywego Editora: Play=false, dirty=false, QA override pusty, zero aktywnych komponentów Evidence. Normalnego profilu i kopii `.bak/.tmp` brak przed/po; `editor-final-v3r2.json`. Nie automatyzowano okien ani fokusu. Po przeładowaniach domeny lokalny MCP chwilowo rozłączał się; po kompilacji wznowiono połączenie z tym samym Editorem, bez drugiego procesu w żywym katalogu. Scena i jej SHA256 pozostały zgodne. Przegląd diff plików autorskich bez błędów whitespace; serializator Unity sam zapisuje puste pola YAML ze spacjami — pliku sceny nie poprawiano tekstowo.
+
+Publikacja tej rundy z kopii `/workspace/koordynacja/t52-delivery` (Git żywego katalogu read-only), uprzednio `fetch` i `pull --ff-only` do b6e3675. Przewidziany **jeden zwykły push** na `codex/t52-uklad-ogrodu`; bez merge, zmiany opisu PR, Gemini/Antigravity i przepisywania historii. Potwierdzenie z SHA pushu jest przekazywane w końcowym raporcie i poza repo w `/workspace/koordynacja/logs/t52-v3r2-publish.json`. Odbiór obrazu i ocena Gemini należą do koordynatora/właściciela; nie zastępuje ich zielony walidator. Rollback: zwykły commit przywracający wybrane pliki z b6e3675, z AgentAutomation przed zmianą sceny żywego projektu, bez resetu lub usuwania pracy.

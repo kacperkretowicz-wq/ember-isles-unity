@@ -18,18 +18,24 @@ public sealed class GardenPlotBoundary : MonoBehaviour
         Mathf.Abs(p.x-center.x)/((cells+2*margin)*cellAxis.x) +
         Mathf.Abs(p.y-center.y)/((cells+2*margin)*cellAxis.y) <= 1.00001f;
 
+    // Only the usable world viewport is constrained. The opaque HUD occupies
+    // y>.85 and the dock y<.10; counting their hidden corners excluded the fence
+    // required by the approved start mockup. Margin remains two ground cells.
+    public const float WorldViewportBottom=.10f, WorldViewportTop=.85f;
     public float LimitSize(float requested, float aspect) => Mathf.Min(requested,
         1f / (aspect / ((cells+2*cameraMarginCells)*cellAxis.x) +
-              1f / ((cells+2*cameraMarginCells)*cellAxis.y)));
+              (WorldViewportTop-WorldViewportBottom) / ((cells+2*cameraMarginCells)*cellAxis.y)));
 
     public Vector3 ClampCenter(Vector3 position, float size, float aspect)
     {
         float xRadius=(cells+2*cameraMarginCells)*cellAxis.x;
         float yRadius=(cells+2*cameraMarginCells)*cellAxis.y;
-        float room=Mathf.Max(0,1-size*aspect/xRadius-size/yRadius);
-        Vector2 delta=(Vector2)position-center;
+        float worldHeight=WorldViewportTop-WorldViewportBottom;
+        float verticalBias=(WorldViewportBottom+WorldViewportTop-1)*size;
+        float room=Mathf.Max(0,1-size*aspect/xRadius-size*worldHeight/yRadius);
+        Vector2 delta=(Vector2)position+Vector2.up*verticalBias-center;
         float used=Mathf.Abs(delta.x)/xRadius+Mathf.Abs(delta.y)/yRadius;
         if(used>room && used>0) delta*=room/used;
-        return new Vector3(center.x+delta.x,center.y+delta.y,position.z);
+        return new Vector3(center.x+delta.x,center.y+delta.y-verticalBias,position.z);
     }
 }

@@ -4,6 +4,8 @@ Jedno źródło prawdy dla wyglądu. Pełne wymagania danej karty (co brać, cze
 
 **Zasada dla każdego wykonawcy:** przed startem przeczytaj kartę, dokumenty z jej linii „Dokumenty” i sekcję „Wzorce”, a potem **otwórz każdy obraz** z listy. Przed pushem: samokontrola render ↔ wzorzec (Unity MCP `screenshot` lub Camera.Render), checklista PASS/FAIL, test `LayoutValidator` tam, gdzie karta go wymaga; do dowodów `compare-*.png`. Końcową ocenę Gemini (≥ 8/10) robi koordynator.
 
+**Obowiązkowa kontrola sensu sceny:** [LOGIKA_SCENY.md](LOGIKA_SCENY.md) — lista wszystkich widocznych obiektów i L1–L9 w każdej iteracji; każde FAIL blokuje zaliczenie (decyzja właściciela 15.10, 16:47).
+
 ## Legenda referencji (ścieżki w repo)
 
 | Skrót | Plik w repo | Co przedstawia | Nadrzędność |
