@@ -1,11 +1,63 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 20:40 (Europe/Warsaw), Grok Bot (koordynator) — #9+#7 scalone; #8/#10 otwarte; Codex na T52.
+> Ostatnia aktualizacja: 15.10.2026 09:35 (Europe/Warsaw), Grok Bot (koordynator) — incydent PC offline, stos B na starej bazie, plan F1, nowe zasady.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
+**15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 — incydent, stara baza stosu B, plan F1 (Grok Bot)
+
+### Incydent 15.10 rano
+- PC BOK-016 był offline ok. **08:28–09:10** (Europe/Warsaw). Koordynator **nie wysłał alertu**, właściciel sam to zauważył. W tym czasie modele na PC nie pracowały i nie dało się pobrać zrzutów.
+- Przyczyna braku alertu: nie było cyklicznego health checku z natychmiastowym powiadomieniem.
+
+### Stos B na starej bazie
+- Stos B: **#17 T07 → #18 T08 → #19 T09 → #20 T10 → #21 T11 → #22 T12 → #23 T13 → #24 T14** oraz cloud agent **T15 (bc-40854cb0)** wyrosły ze **starego main bez T52 (#12) i T04 (#14)**.
+- Skutek: ich zrzuty/filmy pokazują stary, nieuporządkowany ogród z dziewczynką; po scaleniu grupy A będą konflikty (`MojOgrodekSprite.unity`, `CozyPlayerWork.cs`/`CozyWorkInstaller.cs` usuwane w T04, `NativeGarden.cs`, `GardenActionCommit.cs`).
+- Pełna ocena: `ocena-15-10.md` (koordynator), zadania F1–F7.
+
+### Plan naprawy F1
+1. Akceptacja właściciela grupy A: **#8 T03, #12 T52, #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
+2. Scalenie w kolejności #8 → #12 → #14 → #15 (→ #10), każdy po zielonym `ci`.
+3. Przebazowanie #17…#24 (i T15) na nowy main: konflikty rozwiązuje Codex 1, sekwencyjnie, jeden operator Editora.
+4. Ponowne nagranie dowodów T07–T14 na nowym ogrodzie bez dziewczynki; kadr T10 liczony od nowa na układzie T52.
+- Do tego czasu (bez decyzji właściciela): F2 (usunięcie `AgentScripts/T10*.cs` z #20) i F3 (jeden klip animacji na akcję w #17/#18) — Codex 1 od 09:20.
+
+### Nowe zasady (od 15.10)
+- **Sprawdź bazę przed każdą kartą:** nowa karta startuje z aktualnego `origin/main` albo z gałęzi, która zawiera wszystkie wcześniejsze karty z planu (T52/T04 itd.). Koordynator weryfikuje `git merge-base` przed zleceniem; stackowanie na gałęzi bez wymaganych kart jest zabronione.
+- **Health check co 30 min:** PC online, procesy modeli żyją, logi rosną, limity. Przy awarii (PC offline, agent zawieszony, limit) **natychmiastowy alert do właściciela**, bez czekania na pytanie.
+- Dowody wizualne kart oceniane przez Gemini, zanim trafią do właściciela.
+
+### Stan PR (15.10, 09:35)
+| PR | Karta | Gałąź | Stan |
+|---|---|---|---|
+| #8 | T03 podlewanie/zbiór | grok/t03-akcje-bez-awatara | grupa A, czeka na akceptację; brak zrzutu ziemi (F6) |
+| #10 | T49 maski (Editor) | codex/t49-editor | grupa A, czeka na obejrzenie par |
+| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | grupa A, decyzja wizualna właściciela |
+| #14 | T04 bez dziewczynki | codex/t04-bez-awatara | grupa A, po #8 i #12 |
+| #15 | T05 krople bez twarzy | codex/t05-krople-bez-twarzy | grupa A, po #14 |
+| #13 | STAN 23:32 (docs) | coord/stan-2130 | otwarty, nie scalać (zastąpiony tym wpisem) |
+| #17 | T07 Basia | codex/t07-basia-czynnosci | stos B, HOLD; F3 w toku (Codex 1) |
+| #18 | T08 Zdzisław | codex/t08-zdzislaw | stos B, HOLD; F3 w toku (Codex 1) |
+| #19 | T09 życie NPC | codex/t09-zycie-npc | stos B, HOLD do F1 |
+| #20 | T10 HUD i kadr | codex/t10-hud-kadr | stos B, HOLD; F2 w toku (Codex 1) |
+| #21 | T11 dotyk/grupa | grok/t11-dotyk-grupowy | stos B, HOLD do F1 |
+| #22 | T12 dźwięki | codex/t12-audio-reakcje | stos B, HOLD do F1 |
+| #23 | T13 samouczek | grok/t13-tutorial | stos B, HOLD do F1 (+ pytanie F7) |
+| #24 | T14 stragan | grok/t14-sprzedaz | stos B, HOLD do F1 |
+| — | T15 zapis (cloud agent bc-40854cb0) | — | na starej bazie, do przebazowania w F1 |
+
+### Stan modeli (15.10, 09:35)
+- **Codex 1:** F2 + F3 (od 09:20) w żywym Editorze; jedyny operator Editora. Rano limit tygodniowy ~86% — pilnować.
+- **Codex 2:** wolny (zapas).
+- **Grok Build:** T14 skończony (#24); wstrzymany do F1 (nowe karty dopiero na nowej bazie).
+- **Cursor 2/3, cloud agents:** T15 (bc-40854cb0) na starej bazie; nowych zleceń brak do F1.
+- **Gemini:** ocena wizualna grupy A (fallback `gemini-3-flash-preview`, 3.8-flash daje 503).
+- **Claude:** logowanie właściciela po południu 15.10.
+
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
