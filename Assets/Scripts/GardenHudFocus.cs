@@ -97,7 +97,6 @@ public sealed class GardenHudFocus : MonoBehaviour
         KeepPersistentUiAboveDrawers();
         DrawerControlsSuppressed = drawer;
         SetControls(selectionVisibility, !drawer);
-        SetControls(taskVisibility, !drawer);
         SetControls(weatherVisibility, !drawer);
         SetControls(waterVisibility, !drawer);
         SetControls(harvestVisibility, !drawer);
@@ -122,6 +121,7 @@ public sealed class GardenHudFocus : MonoBehaviour
             statusVisibility.interactable = false;
             statusVisibility.blocksRaycasts = false;
         }
+        SetControls(taskVisibility, !drawer && (!statusVisibility || statusVisibility.alpha < .01f));
     }
 
     static void SetControls(CanvasGroup group, bool visible)
@@ -165,8 +165,8 @@ public sealed class GardenHudFocus : MonoBehaviour
         if (garden.journal && garden.journal.progressHint)
             garden.journal.progressHint.rectTransform.sizeDelta = new Vector2(taskWidth - 16, 40);
         Place(weatherRect, new Vector2(.5f, 1), Vector2.one * .5f, new Vector2(width * .5f - 50, -112), new Vector2(100, 64));
-        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -154), new Vector2(width - 20, 58));
-        if (garden.statusLabel) garden.statusLabel.rectTransform.sizeDelta = new Vector2(width - 42, 52);
+        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(-56, -80), new Vector2(taskWidth, 58));
+        if (garden.statusLabel) garden.statusLabel.rectTransform.sizeDelta = new Vector2(taskWidth - 22, 52);
         if (waterText) waterText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
         if (harvestText) harvestText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
         if (waterIcon) waterIcon.anchoredPosition = new Vector2(-(actionWidth * .5f - 34), 0);
@@ -200,7 +200,10 @@ public sealed class GardenHudFocus : MonoBehaviour
     void FitStatusCard()
     {
         if (!statusCard || !garden || !garden.statusLabel) return;
-        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 112);
+        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 64);
+        garden.statusLabel.resizeTextForBestFit = true;
+        garden.statusLabel.resizeTextMinSize = 12;
+        garden.statusLabel.resizeTextMaxSize = 18;
         statusCard.sizeDelta = new Vector2(statusCard.sizeDelta.x, height);
         var rect = garden.statusLabel.rectTransform;
         rect.anchorMin = rect.anchorMax = Vector2.one * .5f;

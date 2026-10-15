@@ -267,3 +267,17 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - before/after 540×960 i compare-07 oraz pomiary/braki w Docs/Evidence/T52/README.md. Brak białego płotu/krzesła i łaty ziemi; proporcja NPC do rabaty poniżej celu. Nie jest to pełny odbiór wizualny.
 - Gemini ≥8 NIE uzyskane: automatyczna kontrola zablokowała wysłanie prywatnych obrazów do Gemini; wymagana konkretna zgoda na payload. Bez merge main, 0 kredytów/pakietów.
 - Incydent formatowania manifestu: zdiagnozowane wyłącznie uszkodzone kodowanie nazw ścieżek; odtworzono z poprawnego snapshotu API z zachowaniem PENDING, walidacja i T52 PASS.
+
+- Publikacja 15.10 10:31: jeden push, HEAD a3e1f8a38bdf00943edc786056cb0c354d290741. PR #12 opis v2 z compare-07 i brakami. CI run 38706264177: plan PASS, EditMode PENDING na odczycie; brak restartow/etykiety playmode/merge. Koncowy Editor API play=false, dirty=false, 43 chronione korzenie. Ocena Gemini czeka na zgode na przeslanie obrazow.
+
+
+### T52 v2 — runda poprawek 1, start 15.10.2026 (Codex 1)
+- Root/origin/branch potwierdzone, HEAD a3e1f8a. Editor PID 37020, Edit Mode, dirty=false. Lokalny STAN i scena/dowody zabezpieczone w Library/T52/r1-backup. Nieśledzone pliki innych kart pozostają bez zmian. Karta odczytana z origin/main 6e5df5e, bez merge/rebase.
+- Zakres: wyłącznie scena, manifest ochrony, T52 walidator/testy/dowody i STAN. 0 kredytów/pakietów; samokontrola max 4 iteracje, LayoutValidator przed lokalnymi testami i jednym pushem.
+- Iterace 1–2: dopracowanie istniejących assetów i pustawego dołu; odkryta kolizja komunikatu HUD z dachem. Zakres rozszerzony o punktową korektę istniejącego GardenHudFocus: komunikat w zajmowanym przez Kronikę górnym pasie, bez nowego UI. Biblioteka T10 nie jest instalowana na nowo.
+
+### T52 v2 — runda 1, wynik lokalny 15.10.2026 (Codex 1)
+- Cztery samokontrole Camera.Render 540×960, checklisty wszystkich iteracji w Docs/Evidence/T52/README.md; after i compare-07 nadpisane, before zachowany bajtowo. Dom 53,7% szerokości kadru, meble zmniejszone, NPC przy stacjach, oba płoty/ścieżka ciągłe, 2 łaty/4 grupki kamieni, 2 ławki przy ramie; toast HUD przeniesiony do pasa Kroniki.
+- LayoutValidator 32/32 PASS; EditMode 29/29 PASS (46,23 s), PlayMode 2/2 PASS (6,47 s, izolowany profil, komunikat i powrót Kroniki). 43 chronione korzenie/importery i wszystkie 4845 wcześniejszych ID sceny zachowane. 0 kredytów/pakietów. Skutki uboczne testów T02/GDK zabezpieczone i odtworzone z HEAD.
+- Braki: białe proste przęsło i białe krzesło; wykorzystano najjaśniejszą istniejącą zamkniętą kremową furtkę jako przęsła i drewniane krzesło. NPC 1,80 / rabata 2,026 = 0,888; literalne zakresy NPC/dom nadal niespełnione, jawny EXCEPTION z uzasadnieniem rigu i sprzeczności proporcji, dopuszczony punktem 9 zlecenia. Nie jest to liczbowy PASS tych zakresów.
+- Publikacja: jeden push po lokalnych bramkach; bez force, merge, etykiety playmode. PR #12 nadal CONFLICTING z main; zgodnie ze zleceniem nie wykonywano merge/rebase. Stary CI a3e1f8a miał proces Killed/awarię runnera, nie jest nowym PASS. Nowy CI do odczytu po push; odbiór Gemini wykonuje koordynator.

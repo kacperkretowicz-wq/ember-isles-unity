@@ -1,80 +1,54 @@
-# T52 v2 — przebudowa według referencji właściciela
+# T52 v2 — runda poprawek 1
 
-**WYMAGA AKCEPTACJI WLASCICIELA. Gemini: NIE OCENIONO — blokada automatycznej kontroli udostępnienia obrazów.**
-15.10.2026, Codex 1; Unity 6000.6.5f1, PID 37020. Baza 9cddfb9 (main + T03 scalone przed wznowieniem). 0 kredytów, 0 pakietów. Wersja v1 odrzucona; jej dowody zachowane jako before-v1.png/after-v1.png, pełna lokalna kopia Library/T52/v2-backup.
+Kandydat do jednej końcowej oceny Gemini przez koordynatora i odbioru właściciela. Nie scalono. Codex 1, jedyny operator Unity 6000.6.5f1 PID 37020. Start a3e1f8a, gałąź codex/t52-uklad-ogrodu. 0 kredytów i pakietów.
 
-![Porównanie z 07](compare-07.png)
+![Wynik i główna referencja](compare-07.png)
 
-## Zmiana
-Te same 6 rabat i 36 kwiatów tworzą jeden ukośny blok 3×2. Nie ma ścieżki pomiędzy nimi. Powiększony dom z oryginalnymi siedmioma warstwami jest po lewej; stół Basi i drewniane krzesło przy prawym boku, ławka nad stołem. Drzewo i niski brązowy płotek za rabatami. Tylny płot przeniesiony w ciąg na prawo, z istniejącego assetu szałwiowego. Kamienna ścieżka po lewej do ganku, dwie małe dekoracje kamienne i krzewy na obrzeżach. Dziewczynka i przecinające ogród ścieżki/przęsła zachowane nieaktywne w `_Odlozone`. Nic nie usunięto; Inbox i importery bez zmian.
+## Wynik
 
-## Porównanie punkt po punkcie
-| Kryterium 07 | Wynik v2 |
-|---|---|
-| Duży dom lewy górny róg, ganek | Dom 60.5% szerokości kadru; ganek i warstwy zachowane |
-| Zwarty ukośny blok 3×2 | Rama bloku 84.4% szerokości i 36.5% wysokości kadru; stykanie krawędzi sprawdza test |
-| Drzewo i brązowy płotek za rabatami | Istniejące assety, bez nowych grafik |
-| Ciągły biały płot tył-prawo | Ciągły szałwiowy zamiennik; białego assetu nie znaleziono |
-| Stół, ławka, białe krzesło po prawej | Stół Basi zachowany, dodana istniejąca ławka; krzesło drewniane — brak białego |
-| Kamienie i łaty ziemi oszczędnie | Dwie drobne dekoracje z kamieniem; osobnego dobrego assetu łaty ziemi nie znaleziono |
-| HUD nie zasłania domu/rabat | Dowody końcowe z Game view w Edit Mode bez HUD. Pełnej akceptacji HUD na urządzeniu nie wykonano; T10 pozostaje osobną kartą |
-| NPC 1.2–1.4 szerokości rabaty; dom 2.5–3 wysokości NPC | **Odstępstwo**: NPC ok. 0.67–0.68 szerokości rabaty; dom ok. 2.34–2.40 wysokości NPC. Obecne proporcje nie spełniają liczbowego celu NPC; wymaga poprawki/odbioru, nie oznaczamy pełnej zgodności |
+Poprawiono istniejące v2 przez Editor API/Undo. Dom w całości w lewym górnym rogu (53,7% szerokości kadru), stykający się blok 3×2 zachowany (84,4% szerokości, ok.36,5% wysokości). Mniejsze meble przy prawej krawędzi, ławka za stołem, krzesło z prawej. Pięć niskich przęseł obejmuje całą tylną łamaną krawędź; drzewo za rabatami. Basia widoczna przy stole, Halina przy ganku/ciągłej kamiennej ścieżce, Zdzisław przy lewej krawędzi rabat. Dwie małe ławki stykają się z ramami. Na dolnym trawniku 2 łaty i 3 grupy kamieni, czwarta z tyłu. Kwiaty bez twarzy; dziewczynka nieaktywna.
 
-## Skale zmierzone w Editorze
-Wymiary to bounds sprite’ów, z przezroczystym marginesem; nie są pomiarem sylwetki pikselowej. Parent świata nie zmieniony. Kwiaty zachowały własną localScale, ich światowa skala zmieniła się razem z autoryzowaną zmianą rabaty. Bez zmian PPU/pivot/GUID.
+Podczas pętli wykryto kolizję komunikatu z dachem: punktowa korekta istniejącego GardenHudFocus umieszcza status w górnym miejscu chipu Kroniki, który ustępuje na czas komunikatu. Dolny przycisk Kroniki pozostaje dostępny. Bez instalacji T10 od nowa i bez nowego UI.
 
-| Obiekt | localScale korzenia | Bounds świata szer. × wys. |
-|---|---:|---:|
-| bed | 1.08 | 2.026 × 1.653 |
-| house | 0.75 | 3.627 × 3.239 |
-| table | 1.65 | 1.128 × 1.070 |
-| chair | 1.4 | 0.611 × 0.825 |
-| Halina | 0.9 | 1.382 × 1.382 |
-| Basia | 1.43 | 1.349 × 1.349 |
-| Zdzislaw | 1.43 | 1.349 × 1.349 |
+## Samokontrola A — 4 iteracje
 
-## Ochrona i testy
-- 43 chronione GlobalObjectId zachowane. Chronione sprite’y, importer hash/GUID/PPU/pivot zgodne z baseline sprzed T52; PASS. `protected-objects.json`: ownerAcceptance PENDING T52 v2.
-- Wszystkie 4803 wcześniejszych ID serializacji zachowane; dodano dekoracje. `serialization-v2.json`.
-- EditMode **28/28 PASS**, `editmode-v2.json`; dodatkowy celowany T52 **3/3 PASS**, `editmode-t52-v2.json`.
-- PlayMode **1/1 PASS**, `playmode-v2.json`: wczytanie sceny na izolowanym profilu, brak brakujących skryptów, 6 rabat/36 kwiatów. To smoke sceny, nie pełny test dotyku/animacji.
-- Pierwszy run testów użył starej kompilacji v1 (2 FAIL); po Refresh/rekompilacji aktualne testy i pełny zestaw PASS. Async run bez wyniku anulowano; pełny sync wymagał dłuższego timeoutu CLI (56.22 s). Nie restartowano Editora ani CI.
-- Po testach przywrócono dokładne wersje niepowiązanych wyników T02 i automatycznych GDK resources; kopie skutków ubocznych Library/T52/test-side-effects.
-- before.png: zabezpieczona scena v1 otwarta tymczasowo, identyczna kamera (0,1,-10.1), ortho 5.333333, 540×960. after.png: zapisana scena v2, ten sam Game view. compare-07.png: oba obrazy w tej samej wysokości, bez retuszu sceny.
+Camera.Render → RenderTexture 540×960 → ReadPixels → EncodeToPNG. Każdy PNG obejrzany względem 07/R04/JS. Iteracje lokalnie Library/SelfCheck/iter1…4.png, bez commita. after.png to dokładna kopia iter4.png, HUD i aktywny komunikat widoczne, bez retuszu.
 
-## Braki i bramki
-Brak potwierdzonego białego krzesła, białego płotu i osobnej łaty ziemi. Użyte najbliższe istniejące zamienniki. Nie generowano ani nie przemalowano plików źródłowych. Gemini CLI dostępne, ale próba oceny została odrzucona przez automatyczną kontrolę uprawnień: obrazy projektu miałyby trafić do zewnętrznej usługi. Nie wysłano obrazów. Ocena ≥8/10 NIE jest uzyskana; kandydat v2 nie jest zaakceptowany do merge. Odbiór właściciela pozostaje PENDING.
+| Punkt | Iteracja 1 | Iteracja 2 | Iteracja 3 | Iteracja 4, końcowa |
+|---|---|---|---|---|
+| 1. Kadr i dom | FAIL: HUD zakrywa dach, dół pod UI | PASS stałego kadru: dom cały, 53,7%; toast jeszcze do poprawy | PASS: komunikat w pasie HUD | PASS: dom i rabaty poza HUD |
+| 2. Meble i sąsiedztwo | PASS: stół 44,3% wysokości rigu, mniejsza ławka/krzesło | PASS: zestaw przy prawym boku | PASS | PASS |
+| 3. Jasny ciągły płot | FAIL: małe złote przęsła z przerwami | PASS zamiennika: kremowe zamknięte furtki w ciągu | FAIL techniczny: górny bounds pierwszego panelu w pasie HUD | PASS: ciąg obniżony o 0,16, 0 przerw bounds >0,03 |
+| 4. Tył rabat i drzewo | PASS: 5 przęseł na obu tylnych bokach, drzewo pomiędzy | PASS: płotek podniesiony z rabatami o 0,55 | PASS | PASS |
+| 5. Małe ławki | FAIL: dolna pod HUD | PASS: 2 ławki dotykają ram | PASS | PASS |
+| 6. NPC / brak gracza | FAIL: głowa Haliny za gankiem; Basia i Zdzisław widoczni | FAIL: Halina nadal zasłonięta | FAIL: zapis sortowania nie odsunął sylwetki od ganku | PASS: Halina obniżona o 0,60 przy ścieżce, twarz widoczna; Basia przy stole, Zdzisław przy krawędzi; dziewczynka inactive |
+| 7. Kamienna ścieżka | PASS: 6 stykających się kamiennych rombów | PASS: szerokość i położenie dopasowane do ganku | PASS | PASS |
+| 8. Ziemia i kamienie | FAIL: dekoracje pod UI, ziemia przypominała mini-rabaty | PASS: 2 nieregularne łaty żwiru/maski krzewu, 3 dolne grupki kamieni + 1 tylna | PASS | PASS |
+| 9. NPC / rig | PASS dokumentacji wyjątku dopuszczonego punktem 9; nadal poza literalnym zakresem | PASS wyjątku | PASS wyjątku | PASS wyjątku, nie liczbowego celu; wyjaśnienie niżej |
+| HUD, także toast | FAIL: komunikat zasłania dach | FAIL: widoczny przez 3,8 s komunikat zakrywa dach | PASS: status zastępuje górną Kronikę, dolna dostępna | PASS: after pokazuje stan z komunikatem |
 
-## `_Odlozone` (26 bezpośrednich obiektów)
-Pełne ID i aktywność w verification-v2.json. Obiekty zachowane; rodzic nieaktywny.
-- bush-mid-left
-- bush-front-right
-- bush-south-1
-- bush-south-2
-- bush-south-3
-- bush-south-4
-- bush-east-2
-- bush-west-1
-- bush-fore-1
-- bush-fore-2
-- bush-fore-3
-- bush-fore-4
-- tree-back
-- tree-far-right
-- tree-south-east
-- tree-south-west
-- tree-north-east
-- tree-fore
-- Przęsło 4
-- Przęsło 5
-- Płot · malowane przęsła
-- Ścieżka od furtki do domku
-- Furtka · wejście ścieżki
-- Latarnia przy ganku
-- Dziewczynka · referencja Garderoby
-- Ścieżka między rabatami
+## Walidator B i lokalne testy
 
-## Cofnięcie
-Odtworzyć scenę i manifest z jednego wcześniejszego commita gałęzi lub parę plików z Library/T52/v2-backup przez świadomy reload w Edit Mode. Nie uruchamiać SceneAutoFixer.Apply. AgentScripts nie są częścią commita.
+T52LayoutValidator: **32/32 PASS** na zapisanej scenie (layout-validator-r1.json). Sprawdza stykanie/równość siatki, proporcje kompozycji i mebli, sąsiedztwo stacji/NPC, ciągłość obu płotów i ścieżki, kontakt ławek, separację NPC, niezamierzone nachodzenie mebli, wszystkie aktywne authored bounds w kadrze i poza HUD. Zamierzony Y-sort kwiatów/rabat/rąk NPC nie jest kolizją brył; gleba ma ukośny obrys, prostokąty bounds są większe. Test EditMode wywołuje ten sam walidator.
 
-Końcowa kontrola po incydencie kodowania: odtworzono manifest z kanonicznego snapshotu Editor API; zmienione były wyłącznie teksty ścieżek. Importy/ID/transformy zgodne, status PENDING zachowany, T52 ponownie 3/3 PASS. Automatyczna kontrola odrzuciła bezpośrednią konwersję kodowania; użyto bezpieczniejszego snapshotu z weryfikacją.
+EditMode **29/29 PASS**, 46,23 s (editmode-r1.json). PlayMode **2/2 PASS**, 6,47 s (playmode-r1.json): 6/36 i brak missing scripts, nowy test komunikatu oraz powrotu Kroniki po fade. Izolowane profile, poprzedni profil przywrócony. Sync PlayMode nie uruchamia testów przez HTTP; wykonano poprawnie async i odczytano test_status. Nie jest to odbiór telefonu/pełnej rozgrywki.
+
+## Jawny wyjątek proporcji NPC
+
+Punkt 9 zlecenia dopuszcza udokumentowanie ograniczenia rigu. Wysokość oryginalnych kwadratowych płócien rigów = 1,80 świata, szerokość gleby = 2,026; stosunek **0,888** zamiast 1,2–1,4 (wcześniej ok.0,67–0,68). Dom / pełne płótno NPC = **1,597**. Pełne przezroczyste płótno nie jest wysokością sylwetki. Nie zmieniano kości, proporcji części, pivotów ani PPU. Walidator jawnie raportuje **EXCEPTION** dla literalnych zakresów, nie liczbowy PASS.
+
+Zakresy karty nie są jednocześnie wykonalne przy oryginalnym domu: pięć połówek rabaty w bloku >=80% kadru oznacza szerokość rabaty >=0,32 kadru. NPC >=1,2 rabaty oraz dom >=2,5 NPC wymagałyby domu >=0,96 szerokości kadru wysokości. Dom o szerokości <=0,60 kadru i oryginalnym stosunku szer./wys. ok.1,12 ma wysokość <=0,536 kadru. Zachowano oryginały i kompozycję 07; literalny cel pozostaje niespełniony do jawnej oceny.
+
+## Assety i braki
+
+Przeszukano Inbox (1063 PNG poza Masks) i Assets/Art (26 PNG) pod fence/picket/plot/white/sztachet; lista i hashe: asset-search-r1.json. Brak białego prostego przęsła i białego krzesła. Najjaśniejszy istniejący sztachetowy asset to zamknięta kremowa furtka: 4 powtórzenia, ukośne usztywnienie pozostaje. Krzesło drewniane. Łaty: natywne SpriteMask z istniejącym obrysem krzewu i teksturą gravel; ścieżka: istniejąca tekstura stone. Zero generacji i przemalowania PNG, zero zmian importerów.
+
+## Ochrona, dowody i cofnięcie
+
+43 chronione korzenie, grafiki i importery zachowane; manifest PENDING odbioru. Wszystkie **4845 ID sceny v2** zachowane, dodano 57 (serialization-r1.json). Niczego nie usunięto. Luźne stare kamienie i historyczna ścieżka zachowane nieaktywne w _Odlozone.
+
+before.png pozostaje bajtowo bez zmian: SHA256 9818f818d1945eac908f2ac856010ab141db42c4e1137e95cd9b68503d32b1dc. Kamera (0,1,-10.1), ortho 5.333333, 9:16. Historyczny before nie ma HUD; końcowy after ma HUD zgodnie z nową kontrolą. compare-07: after i 07 w tej samej wysokości, bez retuszu gry.
+
+Kopie: Library/T52/r1-backup. Cofnięcie: spójna para scena+manifest z a3e1f8a przez świadomy reload w Edit Mode, bez SceneAutoFixer.Apply. Iteracje i AgentScripts nie commitowane. Końcowa ocena Gemini zgodnie ze zleceniem należy do koordynatora.
+
+Stan publikacji przed pushem: PR #12 ma konflikt z main (nie wykonano zabronionego merge/rebase). Stary run 38706264177 na a3e1f8a kończy się Killed i błędami infrastruktury/licencji runnera, nie jest nowym PASS. Nowy CI zostanie odczytany po jednym pushu; nie dodano playmode ani nie ponawiano CI. Skutki uboczne lokalnych testów T02/GDK zachowano w kopii i odtworzono dokładnie z HEAD.

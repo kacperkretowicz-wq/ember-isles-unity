@@ -76,4 +76,10 @@ public class T52GardenLayoutTests
         Assert.That(bounds.size.x/(camera.orthographicSize*2*.5625f),Is.GreaterThanOrEqualTo(.33f));
         foreach(var sr in world.GetComponentsInChildren<SpriteRenderer>(false).Where(s=>s.sprite&&s.enabled&&s.name!="Blask"&&!AssetDatabase.GetAssetPath(s.sprite).EndsWith("/grass-a.png")&&!s.name.StartsWith("T52 ")))Assert.That(sr.sprite.pixelsPerUnit,Is.EqualTo(100));
     }
+    [Test] public void SavedLayoutPassesMeasuredValidatorIncludingHudAndNeighborContinuity()
+    {
+        var validator=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("T52LayoutValidator")).First(t=>t!=null);
+        var report=JObject.Parse(validator.GetMethod("Validate").Invoke(null,null).ToString());
+        Assert.That((bool)report["pass"],Is.True,report["checks"].ToString());
+    }
 }
