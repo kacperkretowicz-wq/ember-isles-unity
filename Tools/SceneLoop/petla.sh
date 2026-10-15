@@ -4,16 +4,28 @@
 # Automatycznie poprawia tylko to, co wolno bez zmiany planu (alfa cienia 0,12–0,28, margines kadru).
 # Błędy planu/assetu zatrzymują pętlę z listą do poprawki przez model (plan/rejestr), potem uruchom ponownie.
 #
-# Użycie: Tools/SceneLoop/petla.sh <katalog_wyników> [maks_obrotów=3]
+# Użycie: Tools/SceneLoop/petla.sh <katalog_wyników> [ostatni_obrót=3] [pierwszy_obrót=1]
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-OUT="${1:?katalog wyników}"; MAX="${2:-3}"
+OUT="${1:?katalog wyników}"; MAX="${2:-3}"; FIRST="${3:-1}"
+if [[ ! "$MAX" =~ ^[1-3]$ || ! "$FIRST" =~ ^[1-3]$ ]] || [ "$FIRST" -gt "$MAX" ]; then
+  echo "Dozwolone obroty: 1–3, pierwszy <= ostatni." >&2
+  exit 5
+fi
 PLAN="${W1_PLAN:-Docs/Plan/PlanSceny/ogrod.plan.json}"; REG="${W1_REJESTR:-Docs/Plan/PlanSceny/assety.json}"
-MAKIETA="${W1_MAKIETA:-/workspace/koordynacja/review/makieta-v3-start.png}"
+MAKIETA="${W1_MAKIETA:-$ROOT/Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png}"
 mkdir -p "$OUT"; cd "$ROOT"
 prev=""
-for i in $(seq 1 "$MAX"); do
-  IT="$OUT/obrot-$i"; mkdir -p "$IT"
+if [ "$FIRST" -gt 1 ] && [ -f "$OUT/obrot-$((FIRST-1))/poprawki.json" ]; then
+  prev="$OUT/obrot-$((FIRST-1))/poprawki.json"
+fi
+for i in $(seq "$FIRST" "$MAX"); do
+  IT="$OUT/obrot-$i"
+  if [ -e "$IT" ]; then
+    echo "STOP: $IT już istnieje; zachowuję dowody. Wskaż kolejny numer obrotu." >&2
+    exit 5
+  fi
+  mkdir -p "$IT"
   echo "== obrót $i: walidator planu (bez Unity)"
   if ! Tools/SceneLint/build.sh "$PLAN" "$REG" --json="$IT/walidator.json" > "$IT/walidator.txt" 2>&1; then
     cat "$IT/walidator.txt"; echo "STOP: plan ma FAIL logiki — popraw plan/rejestr i uruchom ponownie (render nie ma sensu)."; exit 1
@@ -30,7 +42,7 @@ for i in $(seq 1 "$MAX"); do
   if python3 "$ROOT/Tools/SceneLoop/raport.py" "${args[@]}"; then
     echo "== obrót $i: 0 FAIL — wynik do oceny: $IT"; echo "$IT" > "$OUT/WYNIK"; exit 0
   fi
-  if ! python3 -c "import json,sys; sys.exit(0 if json.load(open('$IT/poprawki.json'))['zastosowane'] else 1)"; then
+  if ! python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["zastosowane"] else 1)' "$IT/poprawki.json"; then
     echo "STOP po obrocie $i: zostały błędy, których pętla nie poprawia sama (plan/asset) — lista: $IT/bledy.txt"; echo "$IT" > "$OUT/WYNIK"; exit 3
   fi
   prev="$IT/poprawki.json"

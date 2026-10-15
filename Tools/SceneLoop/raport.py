@@ -112,6 +112,8 @@ def main():
             d.text((x + 38, y - 16), str(n), fill=(220, 30, 30), font=f_small)
         img.save(os.path.join(out, src.replace(".png", "-bledy.png")))
 
+    rep["pass"] = not fails and not lint_fails
+    rep["fail"] = len(fails) + len(lint_fails)
     json.dump(rep, open(os.path.join(out, "renderchek.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 

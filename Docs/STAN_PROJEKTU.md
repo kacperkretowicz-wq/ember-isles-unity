@@ -7,6 +7,7 @@
 
 - Codex przejął `claude/w1-petla` z `f6ca711` i trzema niezacommitowanymi plikami po session limit Claude Opus ok. 00:53 Europe/Warsaw. Oryginalny diff zabezpieczony w `/workspace/koordynacja/noc/claude-w1/dirty-przed-codex.patch`.
 - Etapy 1–2 wykonane przez Claude; nowy wynik: 19/19 testów walidatora planu PASS (bez Unity). Etap 3 trwa: dokończona synchronizacja SortingGroup przed Camera.Render, diagnostyka ścieżek bez słupków/belek, cienie słupków i wybór pionowego kadru. JSON i lista błędów obejmują też układ etykiet; wrapper sprawdza RAM/proces Unity wewnątrz wspólnej blokady.
+- Nowy obrót 2: Unity 6000.6.5f1 / OpenGL, kompilacja i Camera.Render zakończone rc=0: 129 PASS / 13 FAIL, dom 0,827× makiety, pusta trawa 44,6%. Obraz Basi poprawiony; pozostałe wskazania rozpoznane jako pomiar prześwitujących krawędzi oraz słupków Gate post i rasteryzacji. Dalsza poprawka pomiarów ma test celowo odwróconego sortowania, 2/2 testów raportu PASS i kompilację źródeł C# PASS; test Unity i obrót 3 czekają na wspólną blokadę.
 - Historyczny obrót 1: 88 PASS / 42 FAIL. Poprawki nie są jeszcze potwierdzone renderem; następny krok to obrót 2 w osobnym worktree, bez zapisu sceny produkcyjnej i bez zmiany mapy v3.
 
 ## Bieżąca faza

@@ -7,8 +7,12 @@ U="${UNITY_BIN:-/home/box/Unity/Hub/Editor/6000.6.5f1/Editor/Unity}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LOCK=/workspace/koordynacja/unity-batch.lock
 exec 9>"$LOCK"
+trap 'flock -u 9' EXIT
 while true; do
-  flock 9
+  if ! flock -w 20 9; then
+    echo "$(date +%H:%M:%S) czekam na wspólną blokadę Unity" >&2
+    continue
+  fi
   available=$(free -g | awk 'NR==2{print $7}')
   if ! ps -eo comm= | awk '$1=="Unity" {found=1} END {exit !found}' && [ "$available" -gt 4 ]; then
     break
@@ -19,7 +23,7 @@ while true; do
 done
 echo "$(date +%H:%M:%S) start Unity (free ${available}G)" >&2
 set +e
-DISPLAY="${DISPLAY_UNITY:-:3}" "$U" -batchmode -force-glcore -projectPath "$ROOT" -logFile "$LOG" "$@"
+DISPLAY="${DISPLAY_UNITY:-:3}" "$U" -batchmode -force-glcore -projectPath "$ROOT" -logFile "$LOG" "$@" 9>&-
 rc=$?
 echo "$(date +%H:%M:%S) koniec Unity rc=$rc" >&2
 exit "$rc"

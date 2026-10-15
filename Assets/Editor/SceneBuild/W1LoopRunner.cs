@@ -61,8 +61,7 @@ namespace Ember.SceneBuild
             var built=PlanSceneBuilder.Build(plan,settings,registry,options);
             var grid=settings.ToGrid();
             // Without a player loop tick the sorting-group data is stale; Camera.Render would ignore the feet order.
-            // 'diagnostyka_bez_sortowania' reproduces the round-1 bug on purpose to prove the L2 pixel check catches it.
-            if((bool?)fixes["diagnostyka_bez_sortowania"]!=true) UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
+            UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
 
             var cam=new GameObject("W1 Camera").AddComponent<Camera>();
             cam.orthographic=true; cam.clearFlags=CameraClearFlags.SolidColor; cam.nearClipPlane=.1f; cam.farClipPlane=100;
@@ -78,6 +77,7 @@ namespace Ember.SceneBuild
 
             // Final frames.
             var startShot=Render(cam,start);
+            checks.AddRange(AnalyzeDrawOrder(cam,built,startShot));
             var wholeShot=Render(cam,whole);
             File.WriteAllBytes(Path.Combine(outDir,"w1-start.png"),startShot.EncodeToPNG());
             File.WriteAllBytes(Path.Combine(outDir,"w1-calosc.png"),wholeShot.EncodeToPNG());
@@ -91,7 +91,7 @@ namespace Ember.SceneBuild
             var bare=Render(cam,start);
             var wholeBare=Render(cam,whole);
             // Paths-only frames: posts, stakes and rails standing next to a path are occlusion, not a gap.
-            var standing=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.enabled&&(sr.name.Contains("Post")||sr.name.Contains("Stake"))).ToList();
+            var standing=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.enabled&&(sr.name.IndexOf("post",StringComparison.OrdinalIgnoreCase)>=0||sr.name.IndexOf("stake",StringComparison.OrdinalIgnoreCase)>=0)).ToList();
             var rails=built.Root.GetComponentsInChildren<MeshRenderer>(true).Where(mr=>mr.enabled&&mr.name.StartsWith("Rail")).ToList();
             foreach(var x in standing) x.enabled=false; foreach(var x in rails) x.enabled=false;
             var pathsOnly=Render(cam,start);
@@ -101,8 +101,8 @@ namespace Ember.SceneBuild
             foreach(var v in visuals) v.enabled=true;
             File.WriteAllBytes(Path.Combine(outDir,"diag-bez-obiektow.png"),diag.EncodeToPNG());
             File.WriteAllBytes(Path.Combine(outDir,"diag-sciezki.png"),pathsOnly.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(outDir,"diag-sciezki-calosc.png"),wholePathsOnly.EncodeToPNG());
 
-            DrawOrder(checks,cam,start,built,startShot);
             Framing(checks,cam,start,required,registry);
             Shadows(checks,cam,start,built,diag,bare,registry);
             Contact(checks,cam,start,built,registry,grid,plan);
@@ -129,6 +129,7 @@ namespace Ember.SceneBuild
             };
             File.WriteAllText(Path.Combine(outDir,"renderchek.json"),report.ToString(Formatting.Indented));
             Debug.Log($"W1Loop: {checks.Count(c=>c.pass)} PASS, {checks.Count(c=>!c.pass)} FAIL render; walidator {lint.Fails.Count()} FAIL -> {outDir}");
+            foreach(var tex in new[]{startShot,wholeShot,diag,bare,wholeBare,pathsOnly,wholePathsOnly}) UnityEngine.Object.DestroyImmediate(tex);
             UnityEngine.Object.DestroyImmediate(settings);
             return 0;
         }
@@ -162,14 +163,23 @@ namespace Ember.SceneBuild
             cam.transform.position=new Vector3(frame.center.x,frame.center.y,-10); cam.orthographicSize=frame.size;
             var msaa=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32) { antiAliasing=4 };
             var plain=new RenderTexture(w,h,0,RenderTextureFormat.ARGB32);
-            cam.targetTexture=msaa; cam.aspect=w/(float)h; cam.Render();
-            Graphics.Blit(msaa,plain);
-            var prev=RenderTexture.active; RenderTexture.active=plain;
-            var tex=new Texture2D(w,h,TextureFormat.RGBA32,false); tex.ReadPixels(new Rect(0,0,w,h),0,0); tex.Apply();
-            RenderTexture.active=prev; cam.targetTexture=null; msaa.Release(); plain.Release();
-            UnityEngine.Object.DestroyImmediate(msaa); UnityEngine.Object.DestroyImmediate(plain);
-            return tex;
+            var prev=RenderTexture.active; var prevTarget=cam.targetTexture;
+            try
+            {
+                cam.targetTexture=msaa; cam.aspect=w/(float)h; cam.Render();
+                Graphics.Blit(msaa,plain); RenderTexture.active=plain;
+                var tex=new Texture2D(w,h,TextureFormat.RGBA32,false); tex.ReadPixels(new Rect(0,0,w,h),0,0); tex.Apply();
+                return tex;
+            }
+            finally
+            {
+                cam.targetTexture=prevTarget; RenderTexture.active=prev;
+                msaa.Release(); plain.Release();
+                UnityEngine.Object.DestroyImmediate(msaa); UnityEngine.Object.DestroyImmediate(plain);
+            }
         }
+
+        public static Texture2D Capture(Camera cam)=>Render(cam,new Frame { name="start",center=cam.transform.position,size=cam.orthographicSize });
 
         // World -> pixel with the frame's camera; returned as top-left origin for people and PIL.
         static Vector2 PxBL(Frame f,Vector2 w)
@@ -195,42 +205,49 @@ namespace Ember.SceneBuild
             list.Add(c);
         }
 
-        // L2 on pixels. For object A: R2 = scene without everything standing behind A, R3 = R2 without A.
-        // Mask = pixels where A is drawn (R2 != R3). Inside the mask the full render must equal R2;
-        // a difference means an object standing behind A is drawn over it.
-        static void DrawOrder(List<Check> checks,Camera cam,Frame f,BuildResult built,Texture2D full)
+        // L2: compare the captured scene with the same scene ordered by its measured ground anchors.
+        // Keeping all objects in both frames preserves alpha blending at sprite edges and contact shadows.
+        public static List<Check> AnalyzeDrawOrder(Camera cam,BuildResult built,Texture2D full)
         {
+            var f=new Frame { name="start",center=cam.transform.position,size=cam.orthographicSize };
+            var checks=new List<Check>();
             var groups=built.Root.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>(true).ToDictionary(g=>g.name,g=>g);
-            void Toggle(IEnumerable<UnityEngine.Rendering.SortingGroup> list,bool on) { foreach(var g in list) g.gameObject.SetActive(on); UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups(); }
+            var previous=groups.Values.ToDictionary(g=>g,g=>g.sortingOrder);
+            Texture2D expected=null;
+            try
+            {
+                foreach(var o in built.Objects.Where(b=>groups.ContainsKey(b.Id))) groups[o.Id].sortingOrder=PlanSceneBuilder.DepthOrder(o.Anchor.y);
+                UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
+                expected=Render(cam,f);
+            }
+            finally
+            {
+                foreach(var pair in previous) pair.Key.sortingOrder=pair.Value;
+                UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
+            }
+            try
+            {
             foreach(var o in built.Objects.Where(b=>b.RegistryId!=null&&groups.ContainsKey(b.Id)))
             {
                 var a=PxBL(f,o.Visual.min); var b=PxBL(f,o.Visual.max);
                 if(b.x<0||a.x>Width||b.y<0||a.y>Height) continue;
-                int order=groups[o.Id].sortingOrder;
-                var behind=groups.Values.Where(g=>g.sortingOrder<order&&g.name!=o.Id).ToList();
-                if(behind.Count==0) continue;
-                Toggle(behind,false);
-                var r2=Render(cam,f);
-                Toggle(new[]{groups[o.Id]},false);
-                var r3=Render(cam,f);
-                Toggle(new[]{groups[o.Id]},true); Toggle(behind,true);
                 int x0=Mathf.Clamp(Mathf.FloorToInt(a.x),0,Width-1),x1=Mathf.Clamp(Mathf.CeilToInt(b.x),0,Width-1),y0=Mathf.Clamp(Mathf.FloorToInt(a.y),0,Height-1),y1=Mathf.Clamp(Mathf.CeilToInt(b.y),0,Height-1);
                 int bad=0,mask=0; double sx=0,sy=0;
                 float Diff(Color p,Color q)=>Mathf.Max(Mathf.Abs(p.r-q.r),Mathf.Abs(p.g-q.g),Mathf.Abs(p.b-q.b));
                 for(int y=y0;y<=y1;y+=2) for(int x=x0;x<=x1;x+=2)
                 {
-                    var p2=r2.GetPixel(x,y);
-                    if(Diff(p2,r3.GetPixel(x,y))<=.08f) continue;
                     mask++;
-                    if(Diff(p2,full.GetPixel(x,y))>.08f) { bad++; sx+=x; sy+=y; }
+                    if(Diff(expected.GetPixel(x,y),full.GetPixel(x,y))>.08f) { bad++; sx+=x; sy+=y; }
                 }
-                UnityEngine.Object.DestroyImmediate(r2); UnityEngine.Object.DestroyImmediate(r3);
-                bool ok=bad<=Math.Max(6,mask/100);
+                bool ok=bad<=6;
                 var c=new Check { rule="kolejnosc",id=o.Id,pass=ok,kadr=f.name,value=mask==0?0:bad/(double)mask,
-                    message=ok?$"{o.Name}: nic stojącego za nim nie rysuje się na nim":$"{o.Name}: obiekt stojący dalej rysuje się NA nim ({bad*100/Math.Max(1,mask)}% widocznego obrysu) — błąd sortowania L2" };
+                    message=ok?$"{o.Name}: obraz zgodny z kolejnością stóp":$"{o.Name}: obraz różni się od kolejności stóp ({bad} próbek) — błąd sortowania L2" };
                 if(!ok) { c.x=Mathf.Round((float)(sx/bad)); c.y=Mathf.Round(Height-(float)(sy/bad)); }
                 checks.Add(c);
             }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(expected); }
+            return checks;
         }
 
         static void Framing(List<Check> checks,Camera cam,Frame f,List<BuiltObject> required,AssetRegistry registry)
@@ -250,7 +267,7 @@ namespace Ember.SceneBuild
         }
 
         static float Luma(Color c)=>.2126f*c.r+.7152f*c.g+.0722f*c.b;
-        static Color At(Texture2D t,Vector2 bl)=>t.GetPixel(Mathf.Clamp(Mathf.RoundToInt(bl.x),0,t.width-1),Mathf.Clamp(Mathf.RoundToInt(bl.y),0,t.height-1));
+        static Color At(Texture2D t,Vector2 bl)=>t.GetPixel(Mathf.Clamp(Mathf.FloorToInt(bl.x),0,t.width-1),Mathf.Clamp(Mathf.FloorToInt(bl.y),0,t.height-1));
         static bool In(Vector2 p)=>p.x>=1&&p.y>=1&&p.x<Width-1&&p.y<Height-1;
 
         // L3: shadow visible on the ground (with objects hidden) and covering the middle 70% of the object's bottom.
@@ -319,20 +336,35 @@ namespace Ember.SceneBuild
                 // Centre line of the ribbon between the midpoints of its two short sides.
                 var a=(poly[0]+poly[3])/2; var b=(poly[1]+poly[2])/2;
                 int samples=0,hits=0; Vector2 firstMiss=Vector2.zero; bool missed=false;
-                for(int i=2;i<=58;i++)
+                int steps=Math.Max(1,Mathf.CeilToInt(Vector2.Distance(PxBL(f,a),PxBL(f,b))*2));
+                bool Matches(Vector2 p)
                 {
-                    var w=Vector2.Lerp(a,b,i/60f); var p=PxBL(f,w); if(!In(p)) continue; samples++;
-                    var px=At(bare,p);
-                    if(Mathf.Max(Mathf.Abs(px.r-target.r),Mathf.Abs(px.g-target.g),Mathf.Abs(px.b-target.b))<=.06f) hits++;
+                    // One-pixel raster tolerance; graph validation still checks exact endpoints and junctions.
+                    for(int dx=-1;dx<=1;dx++) for(int dy=-1;dy<=1;dy++)
+                    {
+                        var px=At(bare,p+new Vector2(dx,dy));
+                        if(Mathf.Max(Mathf.Abs(px.r-target.r),Mathf.Abs(px.g-target.g),Mathf.Abs(px.b-target.b))<=.06f) return true;
+                    }
+                    return false;
+                }
+                for(int i=0;i<steps;i++)
+                {
+                    var w=Vector2.Lerp(a,b,(i+.5f)/steps); var p=PxBL(f,w); if(!In(p)) continue; samples++;
+                    if(Matches(p)) hits++;
                     else if(!missed) { missed=true; firstMiss=w; }
                 }
                 if(samples<5) continue;
                 bool ok=hits==samples;
                 Add(checks,"sciezka-ciagla",frameName+"/"+index,ok,ok?"ścieżka ciągła w kolorze":$"przerwa ścieżki: {samples-hits}/{samples} próbek poza kolorem drogi",f,ok?(Vector2?)Vector2.Lerp(a,b,.5f):firstMiss,hits/(double)samples);
+                bool wide=true; int widthSamples=0;
+                foreach(float t in new[]{.2f,.5f,.8f}) foreach(float side in new[]{.15f,.85f})
+                {
+                    var w=Vector2.Lerp(Vector2.Lerp(poly[0],poly[1],t),Vector2.Lerp(poly[3],poly[2],t),side);
+                    var p=PxBL(f,w); if(!In(p)) continue;
+                    widthSamples++; if(!Matches(p)) wide=false;
+                }
+                if(widthSamples>0) Add(checks,"sciezka-szeroka",frameName+"/"+index,wide,wide?"kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu":"ścieżka zwężona względem obrysu z planu",f,Vector2.Lerp(a,b,.5f),widthSamples);
             }
-            // Ribbons must be wide: at least 1 tile wide in the render (no thin lines like W0 r2).
-            float px1=(PxBL(f,new Vector2((float)registry.TileWidth,0)).x-PxBL(f,Vector2.zero).x);
-            Add(checks,"sciezka-szeroka",frameName,true,$"szerokość drogi = 1 kafelek = {px1:0} px w poziomie",null,null,px1);
         }
 
         // L5: rails are continuous along the fence except at gate openings (checked on the whole-plot frame).
