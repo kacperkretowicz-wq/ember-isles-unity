@@ -6,10 +6,12 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 public sealed class T08ZdzislawBindingsTests
 {
-    [TestCase("")][TestCase("_Visuals")]
-    public void BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership(string suffix)
+    [Test]
+    public void SingleControllerResolvesEveryBindingAndHasSeparateHeadOwnership()
     {
-        var controller=Resources.Load<AnimatorController>("Zdzislaw/Zdzislaw_T08"+suffix);Assert.That(controller,Is.Not.Null);
+        var controller=Resources.Load<AnimatorController>("Zdzislaw/Zdzislaw_T08_Visuals");Assert.That(controller,Is.Not.Null);
+        Assert.That(Resources.Load<AnimatorController>("Zdzislaw/Zdzislaw_T08"),Is.Null,"Duplicate controller must not return");
+        Assert.That(controller.animationClips.Length,Is.EqualTo(7));
         var scene=EditorSceneManager.OpenPreviewScene("Assets/Scenes/MojOgrodekSprite.unity");
         try
         {
@@ -20,8 +22,8 @@ public sealed class T08ZdzislawBindingsTests
                 foreach(var b in AnimationUtility.GetCurveBindings(clip))
                 {
                     string relative=b.path.StartsWith("Visuals/")?b.path.Substring(8):b.path;
-                    string prefix=root.Find("Visuals/SourceResidentCutout")?"Visuals/":"";
-                    Assert.That(root.Find(prefix+relative),Is.Not.Null,b.path);
+                    Assert.That(b.path.StartsWith("Visuals/"),Is.True,b.path);
+                    Assert.That(root.Find(b.path),Is.Not.Null,b.path);
                     Assert.That(relative.Contains("/head"),Is.EqualTo(gaze),clip.name+":"+b.path);
                     Assert.That(relative.Contains("leg") || relative.Length==0,Is.False,b.path);
                 }

@@ -27,8 +27,9 @@ public sealed partial class GardenZdzislawObservation
     void InitializeT08()
     {
         if(!useT08)return;
-        string prefix=animator.transform.Find("Visuals/SourceResidentCutout")?"Visuals/":"";
-        var controller=Resources.Load<RuntimeAnimatorController>("Zdzislaw/Zdzislaw_T08"+(prefix.Length>0?"_Visuals":""));
+        const string prefix="Visuals/";
+        if(!animator.transform.Find(prefix+"SourceResidentCutout"))return;
+        var controller=Resources.Load<RuntimeAnimatorController>("Zdzislaw/Zdzislaw_T08_Visuals");
         if(!controller)return;
         originalController=animator.runtimeAnimatorController;animator.runtimeAnimatorController=controller;t08=true;
         presentation=GetComponent<CozyProceduralAnimator>();if(presentation)presentation.breathing=0;

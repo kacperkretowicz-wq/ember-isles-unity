@@ -39,3 +39,9 @@ Cofnięcie przed merge: zamknąć PR T08. Lokalne odtworzenie źródeł z Librar
 - A: 726 próbek / 363 PNG, oryginalny kontroler. B i AB: 33,97 s, AB 1280×640 / 30 fps. A/B nie jest synchronizacją faz po pierwszej czynności; krótsze A zatrzymano na końcu.
 - editor-final.json: zakończone Play Mode, scena dirty=false, compilationFailed=false; ProtectedGarden.ValidateBaseline wykonał się bez wyjątku. Brak diffu sceny/oryginalnych animacji/ImportedEmber/T07.
 - local-validation.json porównuje SHA256 wszystkich nowych/zmienionych źródeł i zasobów T08 z dokładną kopią uruchomioną w batchmode.
+
+## F3 — 15.10.2026
+
+Po lokalnym merge poprawki Basi #17 do #18 zachowano wyłącznie zestaw T08 Visuals/: jeden kontroler i siedem klipów (GUID i zawartość bez zmian). Usunięto zabezpieczone 2674 linie drugiego zestawu assetów z meta. Runtime i baker używają jednej hierarchii; test sprawdza bezpośrednie bindingi. Dedykowana inspekcja Editor API T08: 22/22 bindingów trafiają w faktyczną hierarchię sceny, żaden prefab nie zawiera komponentów Basi/Zdzisława. Bez zmiany sceny i nowych filmów; wcześniejsze A/B powyżej są historyczne.
+
+Finalne EditMode 18/18 PASS (39,6715381 s), PlayMode 3/3 PASS (84,6260168 s), 0 failed/skipped; XML i JSON f3-*. Źródła zgodne z kopią poza trzema auto-generowanymi plikami GDK. HOLD — czeka na F1 po akceptacji grupy A.

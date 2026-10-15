@@ -14,9 +14,10 @@ public static class GardenZdzislawT08Builder
         Directory.CreateDirectory(Folder);AssetDatabase.Refresh();
         var observer=UnityEngine.Object.FindAnyObjectByType<GardenZdzislawObservation>();
         if(!observer || observer.gameObject.scene.isDirty)throw new InvalidOperationException("Clean authored observer required");
-        foreach(string prefix in new[]{"","Visuals/"})
+        if (!observer.transform.Find("Visuals/SourceResidentCutout")) throw new InvalidOperationException("T08 requires the authored Visuals rig; scene untouched");
+        const string prefix="Visuals/";
         {
-            string suffix=prefix.Length>0?"_Visuals":"";
+            const string suffix="_Visuals";
             string path=Folder+"/Zdzislaw_T08"+suffix+".controller";
             if(AssetDatabase.LoadAssetAtPath<AnimatorController>(path))throw new InvalidOperationException("Already built: preserve existing assets");
             var controller=AnimatorController.CreateAnimatorControllerAtPath(path);
@@ -57,7 +58,7 @@ public static class GardenZdzislawT08Builder
             BlendTree Tree(string name,AnimationClip a,AnimationClip b,string parameter){var tree=new BlendTree{name=name,blendType=BlendTreeType.Simple1D,blendParameter=parameter,useAutomaticThresholds=false};tree.AddChild(a,-1);tree.AddChild(b,1);AssetDatabase.AddObjectToAsset(tree,controller);return tree;}
             AnimatorState State(string name,Motion motion){var s=machine.AddState(name);s.motion=motion;s.writeDefaultValues=false;return s;}
         }
-        AssetDatabase.SaveAssets();return "T08 controllers and clips built for both hierarchy prefixes; scene untouched";
+        AssetDatabase.SaveAssets();return "T08 single Visuals controller and clips built; scene untouched";
     }
     static AnimationCurve Keys(params float[] values){var keys=new Keyframe[values.Length/2];for(int i=0;i<keys.Length;i++)keys[i]=new Keyframe(values[i*2],values[i*2+1]);return new AnimationCurve(keys);}
     static void Trigger(AnimatorState from,AnimatorState to,string trigger,float duration){var t=from.AddTransition(to);t.hasExitTime=false;t.duration=duration;t.hasFixedDuration=true;t.AddCondition(AnimatorConditionMode.If,0,trigger);}
