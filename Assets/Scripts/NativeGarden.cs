@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; public GardenStallSave stall; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; public GardenStallSave stall; public GardenPlantState[] preservedPlots; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -87,13 +87,16 @@ public class NativeGarden : MonoBehaviour
     UnityGardenSave observedSave;
     double observedAtMs;
     bool cultivationSuspended;
+    GardenBackgroundGate background;
+    int interruptionSaves;
+    public bool BlockedByNewerSave{get;private set;}
 
     void Awake()
     {
         Application.targetFrameRate=60;halinaHome=halina.position;halinaScale=halina.localScale;navigation=GetComponent<GardenNavigation>();selection=GetComponent<GardenSelection>();counterPulse=coinsLabel.GetComponent<GardenCounterPulse>();waterImpact=GetComponent<GardenWaterImpact>();chronicle=sheet.GetComponent<GardenChronicle>();seedShop=sheet.GetComponent<GardenSeedShop>();
         expansion=GetComponent<GardenExpansion>();bouquetService=GetComponent<GardenBouquets>();cameraGesture=gardenCamera.GetComponent<GardenCameraGesture>();
         savePath=GardenSaveRepository.ResolvePath(Path.Combine(Application.persistentDataPath,"moj-ogrodek-unity-prototype-v1.json"));saveRepository=new GardenSaveRepository(savePath,id=>speciesCatalog&&speciesCatalog.Find(id)!=null);
-        var loaded=saveRepository.Load();if(loaded!=null)state=loaded;
+        if(!RestoreLoadedProfile(out var loaded))return;
         if(state?.plants==null)ResetState();
         else if(loaded==null)GardenTutorial.BeginNewProfile(state,NowMs());
         // A quit during the pour keeps the committed result and must not block the next pour.
@@ -530,14 +533,59 @@ public class NativeGarden : MonoBehaviour
     }
     public void PersistTutorial(){UpdateHud();Save();}
     void EnsureTutorialView(){if(!hud||!coinsLabel||GetComponent<GardenTutorialView>()!=null)return;var view=gameObject.AddComponent<GardenTutorialView>();view.Configure(this);}
-    void Save(){if(saveRepository!=null)saveRepository.Write(state);}
+    bool RestoreLoadedProfile(out UnityGardenSave loaded)
+    {
+        loaded=null;
+        try{loaded=saveRepository.Load();}
+        catch(NotSupportedException){HoldNewerSave();return false;}
+        if(loaded!=null)state=loaded;
+        return true;
+    }
+    void HoldNewerSave()
+    {
+        BlockedByNewerSave=true;
+        enabled=false;
+        Status("Ten zapis pochodzi z nowszej wersji gry. Ogród nie został skasowany.");
+    }
+    void Save(){if(BlockedByNewerSave||saveRepository==null)return;saveRepository.Write(state);}
     void RefreshAfterCare(int index){if(beds!=null&&index>=0&&index<beds.Length&&beds[index]!=null&&beds[index].flowers!=null&&beds[index].soil)UpdateBed(index);UpdateHud();}
     public void RefreshState(){if(!ReferenceEquals(observedSave,state)){progressionNotice=null;GardenActionCommit.CancelPending(state);}if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore plot objects.");EnsureStock();BindSavedSpecies();if(ActiveRewardFlights==0)displayedCoins=state.coins;else displayedCoins=Mathf.Min(displayedCoins,state.coins);story?.Ensure();neighborOrders?.Ensure();bouquetService?.Ensure();CheckProgression();SelectedBed=Mathf.Clamp(SelectedBed,0,beds.Length-1);selection?.Select(SelectedBed);for(int i=0;i<beds.Length;i++)UpdateBed(i);UpdateHud();workshop?.display?.Refresh();if(isActiveAndEnabled)SettleCultivation(ReferenceEquals(observedSave,state));Save();}
-    void OnApplicationPause(bool pause)
+    void OnApplicationPause(bool pause){CommitBackground(true,pause);}
+    void OnApplicationFocus(bool focus)
     {
-        if(state?.plants==null)return;
-        if(pause){SettleCultivation(true);cultivationSuspended=true;Save();}
-        else{cultivationSuspended=false;var result=SettleCultivation(false);Save();if(result.newlyReady>0)Status("Do zbioru dojrzało "+result.newlyReady+" rabatek.");}
+        // W edytorze i batchmode fokus mruga bez pauzy telefonu. Tam zostaje sama pauza,
+        // żeby utrata fokusu nie wstrzymywała testu ani nie zapisywała drugi raz.
+        if(Application.isEditor)return;
+        CommitBackground(false,focus);
     }
-    void OnApplicationQuit(){if(state?.plants!=null){SettleCultivation(!cultivationSuspended);Save();}}
+    void CommitBackground(bool pauseEvent,bool value)
+    {
+        if(BlockedByNewerSave||state?.plants==null)return;
+        if(background==null)background=new GardenBackgroundGate();
+        bool changed=pauseEvent?background.NotePause(value):background.NoteFocus(value);
+        if(!changed)return;
+        cultivationSuspended=background.Suspended;
+        if(cultivationSuspended)
+        {
+            // W tle tylko znacznik ostatniego widzenia. Długie nadrabianie czasu
+            // czeka na powrót albo na następne uruchomienie, od tego samego lastSim.
+            if(state.clock!=null)
+            {
+                double now=NowMs();
+                if(GardenCultivationClock.ValidTimestamp(now))state.clock.lastSeenAtMs=now;
+            }
+            interruptionSaves++;
+            Save();
+            return;
+        }
+        var result=SettleCultivation(false);
+        Save();
+        if(result.newlyReady>0)Status("Do zbioru dojrzało "+result.newlyReady+" rabatek.");
+    }
+    void OnApplicationQuit()
+    {
+        if(BlockedByNewerSave||state?.plants==null)return;
+        if(!cultivationSuspended)SettleCultivation(true);
+        Save();
+    }
 }

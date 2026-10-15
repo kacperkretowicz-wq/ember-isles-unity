@@ -110,9 +110,9 @@ public static class GardenQualityEvidence
             // identifiers and quality outcomes continue to use exact assertions.
             Check(saved!=null&&saved.plants[0].careTracked&&Math.Abs(saved.plants[0].stressTotal-care.plants[0].stressTotal)<1e-12&&saved.stock[0].inventory==7&&saved.stock[0].lots[0].count==7,
                 "A real isolated save file preserves care history, crop identity and migrated stock without changing quantities.");
-            var bad=Copy(care);bad.stock[0].inventory=999;repository.Write(bad);saved=repository.Load();
-            Check(saved!=null&&saved.stock[0].inventory==7&&saved.stock[0].lots[0].count==7,
-                "A corrupt compatibility total is rejected and recovers the valid atomic lot backup.");
+            var bad=Copy(care);bad.stock[0].inventory=999;bool rejected=false;try{repository.Write(bad);}catch(FormatException){rejected=true;}saved=repository.Load();
+            Check(rejected&&saved!=null&&saved.stock[0].inventory==7&&saved.stock[0].lots[0].count==7,
+                "A corrupt compatibility total is rejected before publication and the previous valid file remains.");
         }
         catch(Exception error){errors.Add(error.GetType().Name+": "+error.Message);}
         finally
