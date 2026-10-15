@@ -102,4 +102,15 @@ Delikatne poprawki na polecenie właściciela, wykonane przez Grok Bot. Numeracj
 - **Pies z czerwona obroza zostaje** w wersji 1.0.
 - **Limit rabat w 1.0 = 24.**
 - **Karnet sezonowy i Klub Ogrodniczki poza 1.0**, ukryte flaga do czasu testow.
-- **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.- Nowe karty: T52 porzadek ukladu ogrodu (Codex 1, wysoki priorytet), T53 integracja assetow z Inbox (Grok Build + Codex 1).
+- **1063 zaimportowane grafiki** commitujemy do repo przez Git LFS (osobny PR) i integrujemy w calej grze (T53). Wlasciciel ma licencje na wszystkie assety; Codex 1 moze tworzyc wlasne narzedzia edytora.
+- Nowe karty: T52 porzadek ukladu ogrodu (Codex 1, wysoki priorytet), T53 integracja assetow z Inbox (Grok Build + Codex 1).
+
+
+## Decyzje i ustalenia 15.10.2026
+
+- **(09:32)** Pierwsza wersja T52 (#12) odrzucona przez właściciela: „układ jest zły”. Wzorzec docelowy układu: `Docs/Plan/Referencje/T52/07-owner-ref.jpg` (obraz właściciela) + R01/R04/JS. Karta T52 przebudowana (09:38).
+- **(10:32)** Każda karta wizualna: pętla samokontroli (render ↔ wzorzec, checklista, maks. 4 iteracje) i walidator `LayoutValidator`; jedna końcowa ocena Gemini (≥ 8/10) robiona przez koordynatora.
+- **(10:33)** Lokalny Unity MCP podłączony do Codex i Grok Build jako szybki podgląd sceny.
+- **(10:45–10:47)** Folder „Mój ogródek” (plan GPT 6 Astra poprawiony przez Grok Bot + materiały) ma być w repo jako jedno źródło prawdy. Wzorce z planu muszą być przypięte do kart: każda karta wizualna ma sekcję „Wzorce (obowiązkowe)”, każda karta linię „Dokumenty”, mapa w `Docs/Plan/WZORCE_INDEX.md`, audyt w `Docs/Plan/AUDYT_MOJ_OGRODEK_15-10.md`. T53 wpisana do `03_PLAN_WYKONAWCZY.md` po T52 (kolejność bez zmian).
+- **Rozstrzygnięcia techniczne koordynatora (do wglądu):** gdzie dokumenty podają dwie wartości, obowiązuje ostrzejsza: cel dotyku ≥ 52 px (STYLE_BIBLE_v1) zamiast 48, tekst roboczy 18 / minimalny 16. Kolor konturu bez zmian: `#5c3d2e` (D27; `#5c3a22` ze STYLE_BIBLE_v1 mieści się w tolerancji).
+- **Do decyzji właściciela (lista 19:30):** (1) dolny pasek 4 wejścia (biblia r.9.1) czy 5 jak na R01/07/JS; (2) start z pustym ogrodem czy 6 rabat (`PLOT_START`, F7); (3) źródło grafiki psa (brak sprite'a w repo Unity i w zwierzętach JS; generacja = kredyty); (4) propozycje [P] z koncepcji, np. 1–2 niekupione miejsca z tabliczką „Na sprzedaż” w kadrze.
