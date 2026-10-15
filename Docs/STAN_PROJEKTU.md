@@ -1,12 +1,22 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 11:35 (Europe/Warsaw), Grok Bot (koordynator) — CI na self-hosted runnerze BOK-016 (#32); wcześniej decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
+> Ostatnia aktualizacja: 15.10.2026 15:10 (Europe/Warsaw), Grok Bot (koordynator) — przekazanie pracy nowemu koordynatorowi, koncepcja mapy od właściciela (szkic 14:47, Hay Day), T52 wstrzymane do akceptacji architektury v3.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 15:10 — stan bieżący i przekazanie koordynacji (Grok Bot)
+
+- **main = `ddf452e`** (#34). Scalone 15.10: #25, #27–#34 (docs, AgentAutomation, CI self-hosted, generator A/B).
+- **Grupa A czeka na właściciela:** #8 T03 (brak 3 zrzutów ziemi), #12 T52 v2 r3 (`ca8a432`, MERGEABLE, CI zielone, Gemini 7–8/10), #14 T04 (7/10), #15 T05 (7/10), #10 T49 (5/10 — wraca do poprawki). Kolejność scalania #8 → #12 → #14 → #15 (→ #10).
+- **Stos B #17–#26 HOLD do F1** (stara baza bez T52/T04; rebase i nowe dowody po grupie A).
+- **T52 wstrzymane:** właściciel odrzucił architekturę mapy v1 i v2 i podał własną koncepcję (szkic 14:47): duża mapa przesuwana palcem, w środku ogrodzona działka z **większym domem** i 6 grządkami w siatce, dużo miejsca na rozwój, długie kręte ścieżki do miejsc do odblokowania, lasy na obrzeżach odkrywane później; zoom: przybliżenie = działka, oddalenie = cała mapa. **Hay Day = wzór układu i skali**, styl i kolory nasze (referencje), animacje jak w Cats & Soup. Trzymamy się planu (24 grządki w 1.0, ceny i poziomy z kart). Architektura v3 w przygotowaniu; budowa dopiero po akceptacji właściciela i wpisaniu do planu.
+- **Grafiki z Inbox (~1000+) używamy bez przeróbek** (decyzja właściciela 15.10). Porównania zrzutów układu ekranu (Tools/EvidenceCompare) — tak. Inspiracje Gemini: wybrane 1, 6, 8 (układ ogrodu, strefy odblokowania, targ) — tylko pomysły, nie 1:1.
+- **Przekazanie:** pełny pakiet dla następnego koordynatora (zasady pracy z właścicielem, decyzje, dostępy bez sekretów, rutyny, ryzyka, pierwsze kroki) poza repo: `Desktop\Mój ogródek\HANDOFF_GROK_BOT.md` na BOK-016 oraz `/workspace/plan/HANDOFF_GROK_BOT.md` na boxie.
+- **Ryzyko:** dysk C na BOK-016 ma ok. 7,7 GB wolnego (rano ~13 GB) — do sprzątnięcia kopii tymczasowych / decyzji właściciela.
 
 ## 15.10.2026 — Codex 2: generator porównań evidence A/B
 
