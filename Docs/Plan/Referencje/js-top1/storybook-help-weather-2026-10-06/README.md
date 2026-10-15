@@ -1,0 +1,9 @@
+# Pomoc i pogoda — czytelna książeczka ogrodu
+
+Pomoc: niewielkie powitanie, skrót do listy roślin/zwierząt, pięć ilustrowanych kart czynności, sześć natywnych rozwijanych tematów. Pełne dotychczasowe informacje są dostępne w szczegółach. Ujednolicono nazewnictwo Spiżarni i opis przycisków widoku (bez błędnego wskazania strony ekranu). Lista pokazuje rzeczywiste gatunki/odmiany, stan oraz imię zwierzęcia; dotyk nadal centruje i wybiera istniejącą encję. Lista jest także alternatywą dla trafienia w mały obiekt świata. Logo w stopce zamiast pierwszego ekranu.
+
+Pogoda: podpisane pole Nazwa miasta, duży przycisk Szukaj miasta, przestronny układ i wyniki aria-live. Natywne przyciski pogody testowej mają aria-pressed oraz etykietę Wybrana. Duży tekst układa scenariusze pionowo. Istniejące dane, sieć, region/geolokalizacja, scenariusze i reguły pozostają. Bez nowych opcji, bitmap, fontów i ikon.
+
+13 par kadrów: Pomoc/pogoda/ziemia/lista roślin i zwierząt/region/scenariusze, ciemny motyw, duży tekst, 320 px i poziom. [Pomoc](after-pomoc.png), [lista roślin](after-moje-rosliny.png), [pogoda i region](after-pogoda.png), [scenariusze](after-scenariusze.png). Chromium/SwiftShader, transient store z jedną tymczasową owcą do listy. Nie wykonano adopcji, resetu, wyszukiwania miasta, geolokalizacji, zmiany scenariusza ani zapisu użytkownika.
+
+Build PASS (3.59 s); zero błędów JS/poziomego przelewania dokumentu i panelu. Kadr tła tej próby: 157 wywołań/224624 trójkąty/179 geometrie/21 tekstur, bez wzrostu przed/po. To inny stan (jedna zagroda) niż referencyjny store bez zwierząt. Podglądy nie potwierdzają sieci, rzeczywistej geolokalizacji, wszystkich wejść klawiatury/dotyku ani FPS telefonu. Bez nowych i uruchomionych testów. Następny zakres: adapter wielomateriałowych głów kury/królika i sezonowe detale.

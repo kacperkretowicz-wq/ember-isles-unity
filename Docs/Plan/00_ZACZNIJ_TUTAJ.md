@@ -17,6 +17,8 @@ Wersja 1.0, 14 października 2026. Przygotowano na podstawie wszystkich materia�
 7. [Aktualny kontekst Unity](PLAN_PRODUKCJI/07_KONTEKST_UNITY.md) — zweryfikowany punkt startowy, odmienny od części starych opisów.
 8. [Źródła i ograniczenia](PLAN_PRODUKCJI/08_ZRODLA_I_WERYFIKACJA.md) — pochodzenie danych oraz sprawdzone wymagania zewnętrzne.
 9. [Stan pakietu](PLAN_PRODUKCJI/STATE.md) — wykonane planowanie i pierwszy krok implementacji.
+10. [Mapa wzorców kart](WZORCE_INDEX.md) — karta → referencje (od 15.10). Przed każdą kartą: przeczytaj kartę, jej „Dokumenty” i „Wzorce”, otwórz każdy obraz.
+11. [Audyt folderu „Mój ogródek” 15.10](AUDYT_MOJ_OGRODEK_15-10.md) — inwentarz, braki, sprzeczności i zmiany kart.
 
 ## Co zrobić najpierw
 
@@ -31,3 +33,5 @@ W tym zleceniu zapisano dokumentację i dane w niniejszym folderze. Nie zmienian
 - [Pokrycie wymagań](PLAN_PRODUKCJI/dane/pokrycie-wymagan.csv), [walidacja pakietu](PLAN_PRODUKCJI/WALIDACJA.md).
 
 CSV używa UTF-8 i średnika, aby dało się wygodnie otworzyć go w polskim Excelu. Tabele roślin i poziomów znajdują się również w głównym dokumencie. Oryginalne prompty i obrazy pozostawiono bez zmian.
+
+**Repo jako jedno źródło prawdy (15.10):** ten folder jest w repo jako `Docs/Plan/`. Plansze assetów: `Docs/Plan/ikony-i-assety-do-uzycia/`; referencje wizualne: `ArtDirection/References/` + `Docs/Plan/Referencje/` (T52, R02 i manifest storybook, wybrane zrzuty gry JS, wycinki, dokumenty stylu JS). `ZRODLO_prompt_dla_Astry.md` i `gemini-code-1791970852681.md` dodane jako materiał historyczny (wymaganie sterowanej dziewczynki w nich jest nieaktualne — D01/D02).

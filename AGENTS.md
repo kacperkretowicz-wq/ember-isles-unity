@@ -2,6 +2,8 @@
 
 Najpierw czytaj Docs/STAN_PROJEKTU.md, Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DLA_AGENTOW.md, decyzje D01–D28 oraz kartę zadania.
 
+**Przed każdą kartą (obowiązkowe od 15.10.2026):** przeczytaj kartę w `Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`, każdy dokument z jej linii „Dokumenty” i sekcję „Wzorce (obowiązkowe)”, a następnie **otwórz każdy obraz** z tej sekcji. Mapa karta → referencje: `Docs/Plan/WZORCE_INDEX.md`. Przed pushem karty wizualnej: render kadru (Unity MCP `screenshot` / Camera.Render) obok wzorców, checklista PASS/FAIL, `LayoutValidator` gdy karta go wymaga, `compare-*.png` w dowodach. Repo (`Docs/Plan/`, `ArtDirection/References/`, `Docs/Plan/Referencje/`) jest jedynym źródłem prawdy — nie pracuj z kopii z pulpitu.
+
 - Codex 1 jest jedynym operatorem otwartego Unity Editor. Bez innych agentów w Editor.
 - Gracz działa dotykiem ogrodu i UI. Nie ma awatara ani wycofanej dziewczynki jako mieszkanki. NPC są autonomiczne. Historyczne skrypty/obrazy awatara zabezpieczamy jako źródła; nie instalujemy ich. Usunięcie pozostałości runtime: T03/T04, nie uznawać planu za wdrożenie.
 - Rośliny, owoce i krople nie mają twarzy. Kontur #5c3d2e, zachować zaakceptowane oryginały.
@@ -14,3 +16,11 @@ Najpierw czytaj Docs/STAN_PROJEKTU.md, Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DL
 - Niczego nie usuwać bez kopii. Po każdym kroku aktualizować Docs/STAN_PROJEKTU.md. Odróżniać nowy wynik od historycznego raportu i założenia.
 
 Poprzednie sprzeczne instrukcje zachowano w Docs/Handoff/t01-history/ oraz kopii bezpieczeństwa T01; nie są instrukcjami wykonawczymi.
+
+## Praca bez przeszkadzania właścicielowi (15.10.2026)
+
+Właściciel pracuje na tym PC. Pełne zasady: `%USERPROFILE%\ember-agent-logs\AGENT_RULES_UNITY.txt`.
+- Nie wyciągaj Unity na pierwszy plan: zakaz `unity command editor_focus`, `unity recompile --focus`, computer-use/SendInput/klikania w okna.
+- Testy, buildy i nagrania PlayMode tylko w batchmode w osobnej kopii/worktree (`run-unity-batch.ps1`), nigdy `editor_play`/`run_tests` w żywym Editorze.
+- Przed git checkout/merge/pull w żywym projekcie: `Ember.EditorTools.AgentAutomation.AgentAutomation.PrepareForExternalChange()`, po: `RestoreAfterExternalChange()` (`Assets/Editor/AgentAutomation`, aktywne przy fladze `agent-mode.on` lub `EMBER_AGENT_MODE=1`).
+- Okien Unity nie klikaj sam (robi to watchdog koordynatora). Okien systemowych Windows (UAC itp.) nie automatyzuj nigdy.

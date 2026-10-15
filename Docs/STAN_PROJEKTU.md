@@ -1,12 +1,28 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 09:35 (Europe/Warsaw), Grok Bot (koordynator) — incydent PC offline, stos B na starej bazie, plan F1, nowe zasady.
+> Ostatnia aktualizacja: 15.10.2026 11:15 (Europe/Warsaw), Grok Bot (koordynator) — decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 11:12 — decyzje właściciela: dok, start, zwierzęta
+
+- **Dok = 5 wejść: Sklep, Spiżarnia, Urządź, Okolica, Album** (biblia r.9.1 i T10 poprawione).
+- **Start = 6 pustych rabat**, graczka sadzi w samouczku (T13; T52 ma dowód z pustymi rabatami; chronione obiekty T02 zostają w scenie). Pytanie F7 zamknięte.
+- **Zwierzęta, w tym pies, na razie pomijamy** — robi je T31 na swoim miejscu w planie. Wymóg psa usunięty z T04/T52 i z zadania F4 oceny koordynatora; brak psa w #14 nie jest błędem.
+- Szczegóły: `Docs/Plan/PLAN_PRODUKCJI/01_DECYZJE_I_AKTUALIZACJE.md` (decyzje 15.10 11:12), `Docs/Plan/WZORCE_INDEX.md`.
+
+## 15.10.2026 ~12:00 — wzorce przypięte do kart, audyt folderu „Mój ogródek” (Grok Bot)
+
+- Przyczyna: wzorce z planu nie były przypięte do kart, więc modele pracowały bez celu (m.in. odrzucony T52 #12). Właściciel 10:45–10:47: pełny audyt folderu, repo jako jedno źródło prawdy.
+- Zrobione (PR docs): sekcja **„Wzorce (obowiązkowe)”** w 43 kartach z warstwą wizualną i linia **„Dokumenty”** w 54 kartach (`Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`), karta T53 wpisana po T52, mapa `Docs/Plan/WZORCE_INDEX.md`, audyt `Docs/Plan/AUDYT_MOJ_OGRODEK_15-10.md`.
+- Do repo dodane brakujące materiały: plansze A01–A05 (`Docs/Plan/ikony-i-assety-do-uzycia/`), R02 + manifest storybook, wybrane zrzuty gry JS (`Docs/Plan/Referencje/js-top1/`), STYLE_BIBLE_v1, layout R01, kierunek oprawy, wycinki R05/R07, `ZRODLO_prompt_dla_Astry.md`, `gemini-code-*.md`. Referencje R01/R04–R07 bez duplikatów: `ArtDirection/References/` (README z mapą).
+- Zasada dla wszystkich agentów (AGENTS.md, Docs/Plan/AGENTS.md, `ember-agent-logs\AGENT_RULES_UNITY.txt` doklejany przez start-codex/start-grok): przed kartą przeczytaj kartę, jej „Dokumenty” i „Wzorce”, otwórz każdy obraz.
+- Kandydaci do poprawki (szczegóły w audycie): T03 #8 (brak zrzutów ziemi), T05 #15 (skala dowodu), T49 #10 (szklarnia bez zmiany), T07–T14 #17–#24 (stara baza / brak porównań).
+- Do decyzji właściciela (19:30): propozycje [P] (dok, start i pies rozstrzygnięte 11:12 — sekcja wyżej).
 
 ## 15.10.2026 — incydent, stara baza stosu B, plan F1 (Grok Bot)
 
@@ -20,7 +36,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Pełna ocena: `ocena-15-10.md` (koordynator), zadania F1–F7.
 
 ### Plan naprawy F1
-1. Akceptacja właściciela grupy A: **#8 T03, #12 T52, #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
+1. Akceptacja właściciela grupy A: **#8 T03, #12 T52 (po przebudowie — pierwsza wersja odrzucona 15.10 09:32), #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
 2. Scalenie w kolejności #8 → #12 → #14 → #15 (→ #10), każdy po zielonym `ci`.
 3. Przebazowanie #17…#24 (i T15) na nowy main: konflikty rozwiązuje Codex 1, sekwencyjnie, jeden operator Editora.
 4. Ponowne nagranie dowodów T07–T14 na nowym ogrodzie bez dziewczynki; kadr T10 liczony od nowa na układzie T52.
@@ -36,7 +52,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 |---|---|---|---|
 | #8 | T03 podlewanie/zbiór | grok/t03-akcje-bez-awatara | grupa A, czeka na akceptację; brak zrzutu ziemi (F6) |
 | #10 | T49 maski (Editor) | codex/t49-editor | grupa A, czeka na obejrzenie par |
-| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | grupa A, decyzja wizualna właściciela |
+| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | **ODRZUCONY przez właściciela 15.10 09:32** („układ jest zły”); przebudowa wg referencji zatwierdzona 09:38 (karta T52 w 03_PLAN_WYKONAWCZY, Docs/Plan/Referencje/T52) |
 | #14 | T04 bez dziewczynki | codex/t04-bez-awatara | grupa A, po #8 i #12 |
 | #15 | T05 krople bez twarzy | codex/t05-krople-bez-twarzy | grupa A, po #14 |
 | #13 | STAN 23:32 (docs) | coord/stan-2130 | otwarty, nie scalać (zastąpiony tym wpisem) |
@@ -55,8 +71,18 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Codex 2:** wolny (zapas).
 - **Grok Build:** T14 skończony (#24); wstrzymany do F1 (nowe karty dopiero na nowej bazie).
 - **Cursor 2/3, cloud agents:** T15 (bc-40854cb0) na starej bazie; nowych zleceń brak do F1.
-- **Gemini:** ocena wizualna grupy A (fallback `gemini-3-flash-preview`, 3.8-flash daje 503).
+- **Gemini:** ocena wizualna grupy A (wtedy fallback `gemini-3-flash-preview`, 3.8-flash dawał 503; od 10:18 główny `gemini-3.8-flash` z backoff).
 - **Claude:** logowanie właściciela po południu 15.10.
+
+### Modele i moc (od 15.10 10:18, decyzja właściciela; testy OK 10:20–10:30)
+| Agent | Model (dokładne id) | Moc | Gdzie ustawione |
+|---|---|---|---|
+| Codex 1 / Codex 2 (PC BOK-016, box) | `gpt-6.1-sol` | per zadanie: `high`/`xhigh` karty Edytora/scen i złożony kod, `medium` proste poprawki i docs (domyślnie `medium`) | `config.toml` w `.codex` i `.codex2` (PC i box); PC launcher `%USERPROFILE%\ember-agent-logs\start-codex.ps1 -Account 1\|2 -Effort ...` (`-c model_reasoning_effort=...`) |
+| Grok Build CLI (PC) | `grok-4.7` (backend: `grok-4.7-build`), nie `-build-fast` | `xhigh` (Extra High), okno sesji 500k | `%USERPROFILE%\.grok\config.toml`: `[models] default="grok-4.7"`, `default_reasoning_effort="xhigh"`, `[model."grok-4.7"] context_window=500000`; launcher `start-grok.ps1` |
+| Cursor (cursor-agent, box: HOME, ~/cursor2, ~/cursor3) | `auto` | — | `~/.cursor/cli-config.json` każdego konta; wywołanie `--model auto`. ~/cursor3: limit do 08.11.2026 |
+| Gemini (ocena zrzutów) | `gemini-3.8-flash` | backoff 5/10/20/40/60 s przy 429/5xx | `/workspace/review/gemini_review.py` (box); `gemini-3-flash-preview` tylko w ostateczności, logowany (`gemini_fallback.log`, pole `fallback`) |
+
+Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (stare ustawienie); nowa moc obowiązuje od następnego uruchomienia.
 
 ## Status kart
 | Karta | Nazwa | Status |
@@ -69,7 +95,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
-| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
+| T52 | układ ogrodu według referencji właściciela | **pierwsza wersja (#12) odrzucona 15.10 09:32**; przebudowa wg 07-owner-ref/R01/R04/JS (Codex 1), Gemini ≥8/10 przed pokazaniem właścicielowi |
 | T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
@@ -250,34 +276,18 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
 
-### 15.10.2026 — Codex 1, T52 v2 przygotowanie
-- F2/F3 zakonczone wg raportu koordynatora. Potwierdzony root/origin i Editor PID 37020; przed zmiana galezi Edit Mode, dirty=false, Assets/Scenes/MojOgrodekSprite.unity.
-- Lokalny STAN z T12 zabezpieczony stash codex-t52v2-preserve-t12-stan-2026-10-15. Nie sledzone AgentScripts i maski Inbox pozostawione bez zmian.
-- Galaz codex/t52-uklad-ogrodu: zwykle lokalne merge origin/main (ef39c55), potem origin/grok/t03-akcje-bez-awatara (9cddfb9). Oba konflikty tylko STAN; zachowano origin/main zgodnie ze zleceniem.
-- Przeczytano nowa karte z origin/grokbot/t52-karta-referencje i obejrzano wszystkie 6 referencji z ember-agent-logs/t52-ref. Brak przebudowy, nowych dowodow i testow v2; stare Evidence T52 to odrzucone v1.
-- BLOKADA: po zmianie galezi Pipeline status nadal ready, ale komendy glownego watku (eval/list_open_scenes/editor_status/focus/autotick) koncza sie timeoutem. Proces odpowiada; recompile_status completed. Mozliwe okno przeladowania sceny - oczekiwanie na sprawdzenie przez wlasciciela. Nie restartowano Editora, nie zapisano starej sceny z pamieci do nowej galezi. 0 push, 0 kredytow, 0 pakietow.
+## 15.10.2026 10:30–10:45 — praca bez okien i fokusu na PC właściciela (Grok Bot)
 
-## T52 v2 - wznowienie Codex 1 (15.10.2026)
-- Potwierdzono branch codex/t52-uklad-ogrodu, baza 9cddfb9. Ponowny modal modified externally usuniety przez Reload przy potwierdzonym czystym stanie; API play=false, dirty=false.
-- Zapisano przebudowe v2 przez Editor API; 43 tozsamosci i importery zachowane, manifest PENDING T52. Dowody v1 zabezpieczone w Library/T52/v2-backup i *-v1.png. Nowe dowody robocze w Docs/Evidence/T52.
-- Testy w toku: pierwsze uruchomienie korzystalo ze starej zaladowanej kompilacji v1; ochrona PASS, stare wspolrzedne/liczba archiwum FAIL. Odbywa sie rekompilacja nowych kryteriow v2. Brak push i odbioru Gemini/wlasciciela.
-
-### T52 v2 — wynik lokalny 15.10.2026, Codex 1
-- Scena zapisana przez Editor API, Edit Mode/dirty=false. 43 GlobalObjectId i wszystkie 4803 wcześniejsze ID sceny zachowane. Manifest PENDING T52 v2. EditMode 28/28 PASS, PlayMode 1/1 PASS; końcowy T52 3/3 PASS.
-- before/after 540×960 i compare-07 oraz pomiary/braki w Docs/Evidence/T52/README.md. Brak białego płotu/krzesła i łaty ziemi; proporcja NPC do rabaty poniżej celu. Nie jest to pełny odbiór wizualny.
-- Gemini ≥8 NIE uzyskane: automatyczna kontrola zablokowała wysłanie prywatnych obrazów do Gemini; wymagana konkretna zgoda na payload. Bez merge main, 0 kredytów/pakietów.
-- Incydent formatowania manifestu: zdiagnozowane wyłącznie uszkodzone kodowanie nazw ścieżek; odtworzono z poprawnego snapshotu API z zachowaniem PENDING, walidacja i T52 PASS.
-
-- Publikacja 15.10 10:31: jeden push, HEAD a3e1f8a38bdf00943edc786056cb0c354d290741. PR #12 opis v2 z compare-07 i brakami. CI run 38706264177: plan PASS, EditMode PENDING na odczycie; brak restartow/etykiety playmode/merge. Koncowy Editor API play=false, dirty=false, 43 chronione korzenie. Ocena Gemini czeka na zgode na przeslanie obrazow.
+Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (zapis, „modified externally”, zgody) odpowiadamy my.
+- **Przyczyny:** agenci wołali `unity command editor_focus` i `unity recompile --focus` (aktywuje okno Unity); `editor_play` i PlayMode `run_tests` w żywym Editorze; git checkout pod otwartą sceną dawał modal „The open scene(s) have been modified externally” (10:02 zablokował Codex 1). Poranne UAC: Codex 2 (`.codex2`) nie miał ukończonego setupu sandboxa „elevated”, więc każde polecenie odpalało `codex-windows-sandbox-setup.exe` (to też przyczyna „zawieszeń” codex2 o 04:10 i 05:15).
+- **Zasady (obowiązują):** `%USERPROFILE%\ember-agent-logs\AGENT_RULES_UNITY.txt`, doklejane automatycznie przez `start-codex.ps1` i `start-grok.ps1`; skrót w AGENTS.md (PR #29). Testy, buildy i nagrania tylko `run-unity-batch.ps1` (batchmode, ukryte okno, odmawia uruchomienia na żywym ember-unity). Launchery uruchamiać przez `run-hidden.ps1`.
+- **PR #29:** `Assets/Editor/AgentAutomation` (aktywne przy `agent-mode.on` / `EMBER_AGENT_MODE=1`): zapis scen przed Play, Game view „Play Unfocused”, `PrepareForExternalChange()` / `RestoreAfterExternalChange()` wokół operacji git, `AgentDialogs`.
+- **Na PC:** watchdog okien `unity-dialog-watchdog.ps1` (Reload tylko przy czystej scenie, Save przy pytaniu o zapis, reszta → `dialog-alert.txt`); HKCU `ForegroundLockTimeout` = 2147483647 (kopia w `backup-1015`); Codex 2 `[windows] sandbox = "unelevated"` (bez UAC, test 10:34). UAC systemu nie ruszany.
+- **MCP Unity (decyzja właściciela 10:33):** lokalny serwer `unity mcp --project-path <ember-unity>` (com.unity.pipeline, bez tokenu chmury) zarejestrowany w Codex 1/2 (`unity_editor`) i Grok (`unity-pipeline`). Test na żywym Editorze odpali się sam po zwolnieniu Editora przez Codex 1 (`ember-agent-logs\mcp-test\mcp-test-report.txt`).
 
 
-### T52 v2 — runda poprawek 1, start 15.10.2026 (Codex 1)
-- Root/origin/branch potwierdzone, HEAD a3e1f8a. Editor PID 37020, Edit Mode, dirty=false. Lokalny STAN i scena/dowody zabezpieczone w Library/T52/r1-backup. Nieśledzone pliki innych kart pozostają bez zmian. Karta odczytana z origin/main 6e5df5e, bez merge/rebase.
-- Zakres: wyłącznie scena, manifest ochrony, T52 walidator/testy/dowody i STAN. 0 kredytów/pakietów; samokontrola max 4 iteracje, LayoutValidator przed lokalnymi testami i jednym pushem.
-- Iterace 1–2: dopracowanie istniejących assetów i pustawego dołu; odkryta kolizja komunikatu HUD z dachem. Zakres rozszerzony o punktową korektę istniejącego GardenHudFocus: komunikat w zajmowanym przez Kronikę górnym pasie, bez nowego UI. Biblioteka T10 nie jest instalowana na nowo.
-
-### T52 v2 — runda 1, wynik lokalny 15.10.2026 (Codex 1)
-- Cztery samokontrole Camera.Render 540×960, checklisty wszystkich iteracji w Docs/Evidence/T52/README.md; after i compare-07 nadpisane, before zachowany bajtowo. Dom 53,7% szerokości kadru, meble zmniejszone, NPC przy stacjach, oba płoty/ścieżka ciągłe, 2 łaty/4 grupki kamieni, 2 ławki przy ramie; toast HUD przeniesiony do pasa Kroniki.
-- LayoutValidator 32/32 PASS; EditMode 29/29 PASS (46,23 s), PlayMode 2/2 PASS (6,47 s, izolowany profil, komunikat i powrót Kroniki). 43 chronione korzenie/importery i wszystkie 4845 wcześniejszych ID sceny zachowane. 0 kredytów/pakietów. Skutki uboczne testów T02/GDK zabezpieczone i odtworzone z HEAD.
-- Braki: białe proste przęsło i białe krzesło; wykorzystano najjaśniejszą istniejącą zamkniętą kremową furtkę jako przęsła i drewniane krzesło. NPC 1,80 / rabata 2,026 = 0,888; literalne zakresy NPC/dom nadal niespełnione, jawny EXCEPTION z uzasadnieniem rigu i sprzeczności proporcji, dopuszczony punktem 9 zlecenia. Nie jest to liczbowy PASS tych zakresów.
-- Publikacja: jeden push po lokalnych bramkach; bez force, merge, etykiety playmode. PR #12 nadal CONFLICTING z main; zgodnie ze zleceniem nie wykonywano merge/rebase. Stary CI a3e1f8a miał proces Killed/awarię runnera, nie jest nowym PASS. Nowy CI do odczytu po push; odbiór Gemini wykonuje koordynator.
+### 15.10.2026 — Codex 2, T52 v2 runda 2 w toku
+- Jedyny operator Unity PID 37020: Codex 2, przejęcie zlecone przez właściciela. Start 9b51b5f; scena zapisana, dirty=false, Play=false.
+- Zlecony merge origin/main d831443: konflikt wyłącznie STAN; zachowano pełną wersję main i ten wpis T52. Kod/scena bez konfliktów. Przygotowanie przez AgentAutomation.PrepareForExternalChange, bez fokusu.
+- Historyczna runda 1: LayoutValidator 32/32, EM 29/29, PM 2/2, Gemini 8/10 według koordynatora. Nowa runda: dock 5 pozycji, bez zwierząt, podgląd pustego startu, krzesło/Halina/cień Zdzisława. Wyniki nowej rundy oczekują.
+- Zakres zapisu: scena i manifest ochrony, GardenHudFocus/nawigacja, T52 validator/testy, dowody T52, STAN, opis PR12 i raport przekazania. 0 kredytów/pakietów; brak merge PR.
