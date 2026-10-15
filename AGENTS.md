@@ -14,3 +14,11 @@ Najpierw czytaj Docs/STAN_PROJEKTU.md, Docs/Plan/PLAN_PRODUKCJI/04_INSTRUKCJE_DL
 - Niczego nie usuwać bez kopii. Po każdym kroku aktualizować Docs/STAN_PROJEKTU.md. Odróżniać nowy wynik od historycznego raportu i założenia.
 
 Poprzednie sprzeczne instrukcje zachowano w Docs/Handoff/t01-history/ oraz kopii bezpieczeństwa T01; nie są instrukcjami wykonawczymi.
+
+## Praca bez przeszkadzania właścicielowi (15.10.2026)
+
+Właściciel pracuje na tym PC. Pełne zasady: `%USERPROFILE%\ember-agent-logs\AGENT_RULES_UNITY.txt`.
+- Nie wyciągaj Unity na pierwszy plan: zakaz `unity command editor_focus`, `unity recompile --focus`, computer-use/SendInput/klikania w okna.
+- Testy, buildy i nagrania PlayMode tylko w batchmode w osobnej kopii/worktree (`run-unity-batch.ps1`), nigdy `editor_play`/`run_tests` w żywym Editorze.
+- Przed git checkout/merge/pull w żywym projekcie: `Ember.EditorTools.AgentAutomation.AgentAutomation.PrepareForExternalChange()`, po: `RestoreAfterExternalChange()` (`Assets/Editor/AgentAutomation`, aktywne przy fladze `agent-mode.on` lub `EMBER_AGENT_MODE=1`).
+- Okien Unity nie klikaj sam (robi to watchdog koordynatora). Okien systemowych Windows (UAC itp.) nie automatyzuj nigdy.
