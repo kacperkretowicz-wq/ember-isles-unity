@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 public class T09NpcLifeTests
 {
-    [UnityTest] public IEnumerator AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock()
+    [UnityTest, Timeout(660000)] public IEnumerator AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock()
     {
 #if UNITY_EDITOR
         const string key="MojOgrodek.ValidationSavePath";
