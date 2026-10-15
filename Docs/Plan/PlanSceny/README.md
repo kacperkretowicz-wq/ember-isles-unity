@@ -46,3 +46,18 @@ budowa odmówiona bez zmian w scenie. `warunkowy` przechodzi tylko z
 
 `Tools/SceneLint/build.sh` kompiluje ten sam kod C# Mono z instalacji Unity i działa
 bez Unity (sekundy).
+
+## W1 — walidator logiki planu (`PlanLogicValidator`, bez Unity)
+
+`Tools/SceneLint/build.sh [plan] [rejestr] [--wszystko] [--json=plik]` — raport po polsku
+w ~1 s, kod wyjścia 1 przy FAIL. Sprawdza stan startu i stan po wszystkich zakupach:
+L4 jeden graf, końce przy celach (≤0,18 u), przerwy, ścieżka pod obiektem; L8 dojście do
+każdej grządki/budynku/bramy (≤0,30 u od brzegu drogi); L1 stopy na ziemi, Basia przy
+blacie (0,1–0,6 kratki); L2 stopy w pasie głębokości mebla; L3 nachodzące podstawy;
+L5 obwód płotu i bramy na linii; L6 równa siatka grządek; L10 asset z rejestru, bez ikon;
+L12 skrzydło bramy wzdłuż płotu; L13 siedzisko do blatu (kierunek z rejestru) i odstęp;
+stragan przy domu (≤3 kratki, klient przed ladą na ścieżce, przy drodze głównej);
+trasy NPC tylko po istniejących ścieżkach; L9 proporcje rejestru (0,41 / 0,38 / 2,2).
+Geometria: narysowana podstawa z rejestru wokół kotwicy, 1 u = szerokość kafelka.
+`Tools/SceneLint/test.sh` uruchamia testy uszkodzonych planów bez Unity.
+Poprawki planu z 16.10 są opisane w `zmiany_W1` w `ogrod.plan.json`.

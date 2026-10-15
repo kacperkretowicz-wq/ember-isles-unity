@@ -38,6 +38,7 @@ namespace Ember.SceneBuild
     }
     public sealed class ScenePlan
     {
+        public const string DefaultPath="Docs/Plan/PlanSceny/ogrod.plan.json";
         public bool ApplyAllowed;
         public List<PlanObject> Objects=new List<PlanObject>();
         public List<Segment> Paths=new List<Segment>(), Fence=new List<Segment>();

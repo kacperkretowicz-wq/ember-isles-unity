@@ -104,9 +104,9 @@
         "id": "G04",
         "nazwa": "Stół Basi",
         "typ": "mebel",
-        "x": 14,
+        "x": 14.5,
         "y": 9,
-        "w": 2,
+        "w": 1,
         "h": 1,
         "asset": "Assets/ImportedEmber/table.png",
         "chroniony": true,
@@ -136,32 +136,32 @@
         "id": "G06",
         "nazwa": "Krzeslo",
         "typ": "mebel",
-        "x": 16,
-        "y": 9,
-        "w": 1,
-        "h": 1,
+        "x": 13.81,
+        "y": 9.19,
+        "w": 0.62,
+        "h": 0.62,
         "asset": "Assets/ImportedEmber/chair.png",
         "stan": "start",
-        "kierunek_siedziska": "-x",
+        "kierunek_siedziska": "+x",
         "podejscie": [
-          16.5,
-          10
+          14.12,
+          10.0
         ],
-        "orientacja_do_oceny": true
+        "orientacja_zrodlo": "chair.png ma siedzisko w +x; widoku w -x brak w assetach (rejestr), więc krzesło stoi po stronie -x stołu"
       },
       {
         "id": "G07",
         "nazwa": "Basia przy stole",
         "typ": "npc",
-        "x": 13,
-        "y": 9,
-        "w": 1,
-        "h": 1,
+        "x": 15.65,
+        "y": 9.25,
+        "w": 0.6,
+        "h": 0.6,
         "asset": "Assets/ImportedEmber/a5-basia-whole.png",
         "stan": "start",
         "stopy": [
-          13.5,
-          9.5
+          15.95,
+          9.55
         ]
       },
       {
@@ -248,13 +248,14 @@
         "y": 0,
         "w": 1,
         "h": 1,
-        "asset": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
         "stan": "start",
         "prog": [
           14.5,
           0
         ],
-        "kierunek": "S01"
+        "kierunek": "S01",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
       },
       {
         "id": "G12",
@@ -264,13 +265,14 @@
         "y": 10,
         "w": 1,
         "h": 1,
-        "asset": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
         "stan": "start",
         "prog": [
           0,
           10.5
         ],
-        "kierunek": "S03"
+        "kierunek": "S03",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
       },
       {
         "id": "G13",
@@ -280,13 +282,14 @@
         "y": 8,
         "w": 1,
         "h": 1,
-        "asset": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
         "stan": "start",
         "prog": [
           20,
           8.5
         ],
-        "kierunek": "S05"
+        "kierunek": "S05",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
       },
       {
         "id": "G14",
@@ -296,13 +299,14 @@
         "y": 19,
         "w": 1,
         "h": 1,
-        "asset": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
         "stan": "start",
         "prog": [
           13.5,
           20
         ],
-        "kierunek": "S09"
+        "kierunek": "S09",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
       },
       {
         "id": "B",
@@ -1030,22 +1034,6 @@
         "od_zakupu": 0
       },
       {
-        "id": "P10",
-        "typ": "sciezka",
-        "szerokosc_kafelki": 1,
-        "punkty": [
-          [
-            13.5,
-            10.5
-          ],
-          [
-            13.5,
-            9.5
-          ]
-        ],
-        "od_zakupu": 0
-      },
-      {
         "id": "P11",
         "typ": "sciezka",
         "szerokosc_kafelki": 1,
@@ -1087,12 +1075,12 @@
         "szerokosc_kafelki": 1,
         "punkty": [
           [
-            16.5,
+            16,
             10.5
           ],
           [
-            16.5,
-            10
+            16,
+            9.55
           ]
         ],
         "od_zakupu": 0
@@ -1291,19 +1279,19 @@
         {
           "id": "Basia",
           "stacja": [
-            13.5,
-            9.5
+            15.95,
+            9.55
           ],
           "wejscie": [
             "NE",
             "P09",
             "P01",
-            "P10",
+            "P13",
             "BAS"
           ],
           "sprzedaz": [
             "BAS",
-            "P10",
+            "P13",
             "P01",
             "J",
             "P04",
@@ -3627,6 +3615,52 @@
       "L11",
       "L12",
       "L13"
+    ]
+  },
+  "zmiany_W1": {
+    "data": "2026-10-16",
+    "autor": "Claude (walidator logiki planu, Tools/SceneLint)",
+    "mapa_v3": "bez zmian: dom, stragan, stół z Basią, grządki, szklarnia, Para, bramy i ścieżki główne zostają w tych samych miejscach",
+    "zmiany": [
+      {
+        "co": "G06 krzesło",
+        "bylo": "x16,y9 1x1, siedzisko -x",
+        "jest": "środek (14.12,9.5), siedzisko +x",
+        "powod": "L13 FAIL: chair.png patrzy w +x (odwrócone od stołu); widoku -x brak, odbicie zmienia światło"
+      },
+      {
+        "co": "G07 Basia",
+        "bylo": "stopy (13.5,9.5), 1,07 kratki od blatu",
+        "jest": "stopy (15.95,9.55) przy prawym końcu stołu, na ścieżce P13",
+        "powod": "L1 FAIL: ręka nie sięga blatu; lewy bok zajmuje krzesło"
+      },
+      {
+        "co": "G04 stół",
+        "bylo": "rezerwacja 14,9 2x1",
+        "jest": "rezerwacja 14.5,9 1x1 (ten sam środek 15,9.5)",
+        "powod": "rysunek stołu ma kwadratowy blat 0,86 kratki; rezerwacja = rysunek"
+      },
+      {
+        "co": "P10",
+        "bylo": "(13.5,10.5)-(13.5,9.5) do starego miejsca Basi",
+        "jest": "usunięta",
+        "powod": "wchodziłaby pod krzesło; krzesło ma podejście z P01 (14.12,10)"
+      },
+      {
+        "co": "P13",
+        "bylo": "(16.5,10.5)-(16.5,10) do krzesła",
+        "jest": "(16,10.5)-(16,9.55) do stóp Basi",
+        "powod": "L4/L8: dojście do nowego stanowiska Basi"
+      },
+      {
+        "co": "G11-G14 bramy",
+        "bylo": "sprite fence-gate (skrzydło wzdłuż y)",
+        "jest": "rejestr brama-slupki: przerwa w płocie ze słupkami",
+        "powod": "L12 FAIL dla NE/SW: skrzydło w poprzek płotu; PLAN_SCENY pkt 17 opisuje przerwę ze słupkami"
+      }
+    ],
+    "do_decyzji_Kacpra": [
+      "Krzesło zwrócone do stołu z prawej strony wymaga nowego wariantu sprite (widok -x); wtedy można wrócić do układu Basia z lewej, krzesło z prawej."
     ]
   }
 }

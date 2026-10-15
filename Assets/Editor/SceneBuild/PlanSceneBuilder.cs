@@ -39,7 +39,7 @@ namespace Ember.SceneBuild
 
     public static class PlanSceneBuilder
     {
-        public const string Example="Docs/Plan/PlanSceny/ogrod.plan.json";
+        public const string Example=ScenePlan.DefaultPath;
         public const int GroundOrder=-5000, SpotOrder=-4600, PathEdgeOrder=-4010, PathOrder=-4000, ShadowOrder=-3990;
 
         [MenuItem("Tools/Ember/Plan Scene/Build")]
@@ -117,7 +117,7 @@ namespace Ember.SceneBuild
                 if(grassEntry!=null) Ground(stage.transform,grid,grassEntry,boundary,result);
                 foreach(var o in plan.Objects.Where(o=>o.Draw&&resolved.ContainsKey(o)&&resolved[o].Role=="proceduralny"&&o.Type!="granica"&&o.Type!="brama"))
                     Spot(stage.transform,grid,registry,resolved[o],o,result);
-                foreach(var o in plan.Objects.Where(o=>!o.Draw&&(o.Type=="odblokowanie"||o.Type=="obrys")&&o.State=="zamkniete"))
+                foreach(var o in plan.Objects.Where(o=>PlanSceneRules.ShowsClosedSpot(plan,o)))
                 {
                     // Closed unlock places are shown as their marked spot, never as the future building.
                     var spot=registry.Entries.FirstOrDefault(e=>e.Role=="proceduralny"&&e.Types.Contains(o.Type));
