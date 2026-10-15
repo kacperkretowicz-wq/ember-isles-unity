@@ -1,7 +1,7 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 09:35 (Europe/Warsaw), Grok Bot (koordynator) — incydent PC offline, stos B na starej bazie, plan F1, nowe zasady.
+> Ostatnia aktualizacja: 15.10.2026 11:30 (Europe/Warsaw), Grok Bot (koordynator) - CI na self-hosted runnerze BOK-016 (wcześniej: incydent PC offline, stos B, plan F1).
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
@@ -30,6 +30,13 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Sprawdź bazę przed każdą kartą:** nowa karta startuje z aktualnego `origin/main` albo z gałęzi, która zawiera wszystkie wcześniejsze karty z planu (T52/T04 itd.). Koordynator weryfikuje `git merge-base` przed zleceniem; stackowanie na gałęzi bez wymaganych kart jest zabronione.
 - **Health check co 30 min:** PC online, procesy modeli żyją, logi rosną, limity. Przy awarii (PC offline, agent zawieszony, limit) **natychmiastowy alert do właściciela**, bez czekania na pytanie.
 - Dowody wizualne kart oceniane przez Gemini, zanim trafią do właściciela.
+
+### CI na self-hosted runnerze (od 15.10 11:03, decyzja właściciela)
+- Minuty GitHub-hosted wyczerpane / blokada płatności do 1.11, więc CI działa na **darmowym self-hosted runnerze na PC BOK-016**: nazwa `bok016-ember`, etykiety `self-hosted,windows,unity,bok016`, katalog `C:\actions-runner\ember`, checkout w `C:\actions-runner\ember\_work` (**nigdy** żywy `ember-unity`).
+- Uruchamianie: zadanie Harmonogramu `EmberActionsRunner` (przy logowaniu użytkownika `kretowicz_k`, ukryte przez `start-hidden.vbs`, log `runner-console.log`). Konto użytkownika (licencja Unity). Nie jest usługą Windows (brak hasła domenowego) - **działa tylko po zalogowaniu i przy włączonym PC**.
+- Workflow `ci.yml`: plan/test/ci na `[self-hosted, windows, unity]`, Unity 6000.6.5f1 bezpośrednio (`-batchmode -nographics -runTests`, ukryte okno, `EMBER_AGENT_MODE=1`), `Library/` zostaje między runami. Reguły bez zmian: concurrency, pomijanie Docs/*.md/draftów, PlayMode tylko z etykietą `playmode` / ręcznie, wymagany check `ci`. Android ręcznie, nadal GitHub-hosted (do 1.11 nie ruszy).
+- Jeden runner = jeden job naraz (kolejka). Batch Unity runnera działa równolegle z otwartym Editorem na innym projekcie (ta sama licencja).
+- Health check co 30 min: `Get-Process Runner.Listener` + status runnera w `gh api repos/kacperkretowicz-wq/ember-isles-unity/actions/runners` (`online`); gdy nie działa: `Start-ScheduledTask EmberActionsRunner`.
 
 ### Stan PR (15.10, 09:35)
 | PR | Karta | Gałąź | Stan |
