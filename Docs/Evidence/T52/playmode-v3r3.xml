@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-15 17:34:00Z" end-time="2026-10-15 17:34:06Z" duration="6.1303832">
+  <test-suite type="TestSuite" id="1009" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-15 17:34:00Z" end-time="2026-10-15 17:34:06Z" duration="6.130383" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1006" name="Ogrodek.Play.Tests.dll" fullname="/workspace/koordynacja/wt-t52/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-15 17:34:00Z" end-time="2026-10-15 17:34:06Z" duration="6.119075" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="218893" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="T01SceneIntegrityTests" fullname="T01SceneIntegrityTests" classname="T01SceneIntegrityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 17:34:00Z" end-time="2026-10-15 17:34:01Z" duration="0.612599" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" fullname="T01SceneIntegrityTests.AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" methodname="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" classname="T01SceneIntegrityTests" runstate="Runnable" seed="1550517708" result="Passed" start-time="2026-10-15 17:34:00Z" end-time="2026-10-15 17:34:01Z" duration="0.599680" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="T52HudLayoutTests" fullname="T52HudLayoutTests" classname="T52HudLayoutTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 17:34:01Z" end-time="2026-10-15 17:34:06Z" duration="5.504790" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1005" name="FiveDockEntrancesAndCarePanelWorkWithoutAnimals" fullname="T52HudLayoutTests.FiveDockEntrancesAndCarePanelWorkWithoutAnimals" methodname="FiveDockEntrancesAndCarePanelWorkWithoutAnimals" classname="T52HudLayoutTests" runstate="Runnable" seed="372324016" result="Passed" start-time="2026-10-15 17:34:01Z" end-time="2026-10-15 17:34:01Z" duration="0.704520" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="StatusMessageFitsReservedHudBandAndChronicleReturnsAfterFade" fullname="T52HudLayoutTests.StatusMessageFitsReservedHudBandAndChronicleReturnsAfterFade" methodname="StatusMessageFitsReservedHudBandAndChronicleReturnsAfterFade" classname="T52HudLayoutTests" runstate="Runnable" seed="938520977" result="Passed" start-time="2026-10-15 17:34:01Z" end-time="2026-10-15 17:34:06Z" duration="4.795821" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /home/box/.config/unity3d/Ember Isles/Mój Ogródek — Unity Prototype/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

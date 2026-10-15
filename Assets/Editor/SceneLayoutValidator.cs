@@ -129,6 +129,11 @@ public static class SceneLayoutValidator
         Check("L7 every visible renderer has a planned purpose",unknown.Length==0,unknown,"Renderer coverage plus nonempty source references, forbidden actors checked by card");
         Check("L7 plan sources specified",subjects.All(s=>!string.IsNullOrWhiteSpace(s.planSource)),subjects.Length,"Each logical object/group has a plan or approved mockup source");
         Check("L8 interactive objects accessible from paths",targets.All(s=>s.distance<=.45f)&&detached.Length==0,new{targets,detached},"Approach points <=.45u from walkable path edge, bed anchors <=.12u from actual artwork; all connections in same graph");
+        checks.Add(ValidateContactCoverage(subjects));
+        checks.Add(ValidatePathTermini(paths,subjects,world.GetComponentInChildren<GardenPlotBoundary>()));
+        checks.Add(ValidateStandingReach(subjects,paths));
+        checks.Add(ValidateLabelsClearOfBuildings(subjects));
+        checks.Add(ValidateVisibleFence(world,camera));
         checks.Add(new JObject{["name"]="L7 object inventory",["status"]="PASS",["measured"]=JArray.FromObject(subjects.Select(s=>new{s.name,role=s.kind.ToString(),s.planSource,ground=s.Ground.ToString("F3"),approach=s.Approach.ToString("F3")})),["rule"]="Authored inventory; visual review verifies semantic truth and artwork"});
         foreach(float aspect in new[]{1080f/2340,390f/844,540f/960}) {
             float size=camera.GetComponent<GardenCameraGesture>().SizeForZoom(1,aspect);var boundary=world.GetComponentInChildren<GardenPlotBoundary>();Vector2 center=boundary.ClampCenter(camera.transform.position,size,aspect);
@@ -137,4 +142,153 @@ public static class SceneLayoutValidator
         }
         return checks;
     }
+
+    // Round 3: the r2 component-only shadow check passed while the drawn ellipse
+    // did not cover the base (parcel scale shrinks a child mesh). Coverage is the
+    // rendered world bounds, reusable for any card that uses contact shadows.
+    public static JObject ValidateContactCoverage(SceneLayoutSubject[] subjects)
+    {
+        var standing=subjects.Where(s=>s.kind is SceneLayoutSubject.Kind.Character or SceneLayoutSubject.Kind.Furniture or SceneLayoutSubject.Kind.Stall or SceneLayoutSubject.Kind.Building).ToArray();
+        var misses=new List<string>();
+        foreach(var s in standing){
+            var art=VisibleBounds(s.transform);
+            var shadow=s.contactShadow;
+            var renderer=shadow?shadow.GetComponent<Renderer>():null;
+            if(!shadow||!shadow.enabled||renderer==null||!renderer.enabled){misses.Add(s.name+": no rendered contact shadow");continue;}
+            var shade=renderer.bounds;
+            float inset=art.size.x*.15f;
+            bool covers=shade.min.x<=art.min.x+inset&&shade.max.x>=art.max.x-inset&&shade.min.y<=art.min.y+.03f&&shade.max.y>=art.min.y-.02f;
+            bool visible=shadow.tint.a>=.12f&&shadow.tint.a<=.28f&&shade.size.y>=.12f;
+            if(!covers||!visible)misses.Add(s.name+": shadow "+shade.size.x.ToString("F2")+"x"+shade.size.y.ToString("F2")+" vs base "+art.size.x.ToString("F2")+" bottom "+art.min.y.ToString("F2"));
+        }
+        return new JObject{["name"]="L3 contact shadow covers the standing base",["status"]=standing.Length>0&&misses.Count==0?"PASS":"FAIL",["measured"]=JArray.FromObject(misses),["rule"]="Character, furniture, stall and building each have a dark translucent ellipse (alpha .12–.28, height >=.12u) whose rendered bounds contain the central 70% of the opaque bottom edge"};
+    }
+
+    public static JObject ValidatePathTermini(LineRenderer[] paths,SceneLayoutSubject[] subjects,GardenPlotBoundary parcel)
+    {
+        const float connect=.08f,goal=.18f;
+        var goals=new List<Bounds>();
+        foreach(var s in subjects){
+            // Dashed unlock outlines are areas, not destinations. A spur that merely
+            // stops inside that area is still a dead end; the label, gate or edge is the goal.
+            bool label=s.kind==SceneLayoutSubject.Kind.Unlock&&s.GetComponent<Canvas>();
+            if(s.kind is SceneLayoutSubject.Kind.Character or SceneLayoutSubject.Kind.Furniture or SceneLayoutSubject.Kind.Stall or SceneLayoutSubject.Kind.Building or SceneLayoutSubject.Kind.Bed||label)
+                goals.Add(SubjectBounds(s));
+        }
+        if(parcel!=null)foreach(var gate in parcel.gates)goals.Add(new Bounds(gate.position,Vector3.one*.2f));
+        var stubs=new List<string>();var gaps=new List<string>();
+        bool Touches(Vector2 p,LineRenderer line){foreach(var seg in Segments(line))if(PointSegment(p,seg.a,seg.b)<=connect)return true;return false;}
+        float Goal(Vector2 p){float d=float.PositiveInfinity;foreach(var b in goals)d=Mathf.Min(d,Vector2.Distance(p,b.ClosestPoint(p)));return d;}
+        for(int i=0;i<paths.Length;i++){
+            var line=paths[i];if(line.positionCount<2){stubs.Add(line.name+": empty");continue;}
+            Vector2[] ends={line.GetPosition(0),line.GetPosition(line.positionCount-1)};
+            bool loop=Vector2.Distance(ends[0],ends[1])<=connect;
+            foreach(var end in ends){
+                int links=0;for(int j=0;j<paths.Length;j++)if(j!=i&&Touches(end,paths[j]))links++;
+                if(loop)links++;
+                bool exit=parcel&&!parcel.Contains(end);
+                if(links==0&&!exit&&Goal(end)>goal)stubs.Add(line.name+" @("+end.x.ToString("F2")+","+end.y.ToString("F2")+") goal "+Goal(end).ToString("F2"));
+            }
+        }
+        // Every polyline must belong to one graph. Touch uses the centerline, not the
+        // rendered width, so a ~100px grass gap is not a connection.
+        var seen=new HashSet<int>();if(paths.Length>0)seen.Add(0);bool grew;
+        do{grew=false;for(int a=0;a<paths.Length;a++)if(seen.Contains(a))for(int b=0;b<paths.Length;b++)if(!seen.Contains(b)&&paths[a].positionCount>1&&paths[b].positionCount>1){
+            bool hit=false;foreach(var seg in Segments(paths[a]))if(Touches(seg.a,paths[b])||Touches(seg.b,paths[b]))hit=true;
+            if(hit){seen.Add(b);grew=true;}}}while(grew);
+        if(seen.Count!=paths.Length)gaps.Add("connected "+seen.Count+"/"+paths.Length);
+        return new JObject{["name"]="L4 path centerlines meet and every end reaches a goal",["status"]=stubs.Count==0&&gaps.Count==0?"PASS":"FAIL",["measured"]=new JObject{["stubs"]=JArray.FromObject(stubs),["gaps"]=JArray.FromObject(gaps)},["rule"]="Centerlines touch within .08u (width does not hide a gap). A free end must lie within .18u of a building, stall, character, furniture, bed, unlock, or gate, or leave the parcel"};
+    }
+
+    public static JObject ValidateStandingReach(SceneLayoutSubject[] subjects,LineRenderer[] paths)
+    {
+        var far=new List<string>();
+        foreach(var s in subjects){
+            bool standing=s.kind is SceneLayoutSubject.Kind.Character or SceneLayoutSubject.Kind.Furniture or SceneLayoutSubject.Kind.Stall;
+            bool marker=s.kind==SceneLayoutSubject.Kind.Unlock&&s.GetComponent<Canvas>();
+            bool bed=s.kind==SceneLayoutSubject.Kind.Bed&&s.interactive;
+            if(!standing&&!marker&&!bed)continue;
+            float limit=.30f;Vector2 point=s.Ground;
+            if(bed){point=s.Approach;limit=.45f;}
+            else if(marker)point=SubjectBounds(s).ClosestPoint((Vector2)s.transform.position);
+            float distance=PathDistance(point,paths);
+            if(distance>limit)far.Add(s.name+" "+s.kind+" "+distance.ToString("F2")+">"+limit.ToString("F2"));
+        }
+        return new JObject{["name"]="L8 feet and unlock markers reach a path",["status"]=far.Count==0?"PASS":"FAIL",["measured"]=JArray.FromObject(far),["rule"]="Standing interactive feet <=.30u from the path edge; unlock-marker bounds <=.30u; bed approaches stay on the authored edge rule"};
+    }
+
+    public static JObject ValidateLabelsClearOfBuildings(SceneLayoutSubject[] subjects)
+    {
+        const float margin=.07f;
+        var labels=subjects.Where(s=>s.kind==SceneLayoutSubject.Kind.Unlock&&s.GetComponent<RectTransform>()).ToArray();
+        var buildings=subjects.Where(s=>s.kind is SceneLayoutSubject.Kind.Building or SceneLayoutSubject.Kind.Stall).ToArray();
+        var hits=new List<string>();
+        foreach(var label in labels){
+            var a=SubjectBounds(label);a.Expand(margin*2);
+            foreach(var building in buildings){
+                var b=VisibleBounds(building.transform);
+                bool overlap=a.min.x<b.max.x&&a.max.x>b.min.x&&a.min.y<b.max.y&&a.max.y>b.min.y;
+                if(overlap)hits.Add(label.name+" x "+building.name);
+            }
+        }
+        return new JObject{["name"]="L8 labels clear of building sprites",["status"]=hits.Count==0?"PASS":"FAIL",["measured"]=JArray.FromObject(hits),["rule"]="Unlock labels stay at least .07u clear of house, roof and stall opaque bounds"};
+    }
+
+    public static JObject ValidateVisibleFence(Transform world,Camera camera)
+    {
+        var parcel=world.GetComponentInChildren<GardenPlotBoundary>();
+        var fence=parcel?parcel.transform.Find("Płot obwodowy"):null;
+        if(!fence||!camera)return new JObject{["name"]="L5 one fence perimeter, no orphan fragment",["status"]="FAIL",["measured"]="missing fence",["rule"]="Fence sections form one perimeter"};
+        var sections=fence.Cast<Transform>().Where(t=>t.name.StartsWith("Przęsło ")||t.name.StartsWith("Brama ")).ToArray();
+        var gates=new HashSet<Transform>(parcel.gates??System.Array.Empty<Transform>());
+        int[] parent=Enumerable.Range(0,sections.Length).ToArray();
+        int Find(int x){while(parent[x]!=x)x=parent[x]=parent[parent[x]];return x;}
+        void Union(int a,int b){a=Find(a);b=Find(b);if(a!=b)parent[b]=a;}
+        bool RailsMeet(Transform a,Transform b){
+            var ar=a.GetComponentsInChildren<LineRenderer>().Where(l=>l.name.StartsWith("Belka ")).ToArray();
+            var br=b.GetComponentsInChildren<LineRenderer>().Where(l=>l.name.StartsWith("Belka ")).ToArray();
+            foreach(var x in ar)foreach(var y in br)if(Vector2.Distance(x.GetPosition(x.positionCount-1),y.GetPosition(0))<=.08f||Vector2.Distance(x.GetPosition(0),y.GetPosition(y.positionCount-1))<=.08f)return true;
+            return false;
+        }
+        for(int i=0;i<sections.Length;i++){
+            int j=(i+1)%sections.Length;
+            if(gates.Contains(sections[i])||gates.Contains(sections[j])||RailsMeet(sections[i],sections[j]))Union(i,j);
+        }
+        int worldComponents=Enumerable.Range(0,sections.Length).Select(Find).Distinct().Count();
+        var gesture=camera.GetComponent<GardenCameraGesture>();
+        var orphans=new List<string>();
+        foreach(float aspect in new[]{1080f/2340f,390f/844f,540f/960f}){
+            float size=gesture.SizeForZoom(1,aspect);Vector2 center=parcel.ClampCenter(camera.transform.position,size,aspect);
+            bool InFrame(Vector2 p){var v=View(new Bounds(p,Vector3.zero),camera,size,aspect,center);return v.xMin>=-.02f&&v.xMax<=1.02f&&v.yMin>=WorldBottom(aspect)&&v.yMax<=.92f;}
+            var visible=new List<int>();
+            for(int i=0;i<sections.Length;i++){
+                if(gates.Contains(sections[i]))continue;
+                var rails=sections[i].GetComponentsInChildren<LineRenderer>().Where(l=>l.name.StartsWith("Belka ")).ToArray();
+                if(rails.Any(l=>InFrame(l.GetPosition(0))||InFrame(l.GetPosition(l.positionCount-1))||InFrame((l.GetPosition(0)+l.GetPosition(1))*.5f)))visible.Add(i);
+            }
+            int[] local=Enumerable.Range(0,visible.Count).ToArray();
+            int LFind(int x){while(local[x]!=x)x=local[x]=local[local[x]];return x;}
+            void LUnion(int a,int b){a=LFind(a);b=LFind(b);if(a!=b)local[b]=a;}
+            for(int a=0;a<visible.Count;a++)for(int b=a+1;b<visible.Count;b++)if(RailsMeet(sections[visible[a]],sections[visible[b]]))LUnion(a,b);
+            var groups=Enumerable.Range(0,visible.Count).GroupBy(LFind).Select(g=>g.Select(i=>visible[i]).ToList()).ToList();
+            int largest=groups.Count==0?0:groups.Max(g=>g.Count);
+            bool CutByFrame(int sectionIndex){
+                var rails=sections[sectionIndex].GetComponentsInChildren<LineRenderer>().Where(l=>l.name.StartsWith("Belka ")).ToArray();
+                return rails.Length>0&&rails.Any(l=>!InFrame(l.GetPosition(0))||!InFrame(l.GetPosition(l.positionCount-1)));
+            }
+            // A short run that continues past the picture edge is the same perimeter
+            // cropped by the frame (top, bottom and the far jamb of a gate). A short
+            // run that sits entirely inside the picture is a separate fragment.
+            var stray=new List<string>();
+            foreach(var cluster in groups){
+                if(cluster.Count==largest||cluster.Count>2)continue;
+                if(cluster.All(CutByFrame))continue;
+                stray.Add(cluster.Count+"@"+sections[cluster[0]].name);
+            }
+            if(stray.Count>0)orphans.Add(aspect.ToString("F3")+": clusters "+string.Join(",",groups.Select(g=>g.Count).OrderByDescending(n=>n))+" visible "+visible.Count+" stray "+string.Join(",",stray));
+        }
+        bool pass=worldComponents==1&&orphans.Count==0;
+        return new JObject{["name"]="L5 one fence perimeter, no orphan fragment",["status"]=pass?"PASS":"FAIL",["measured"]=new JObject{["worldComponents"]=worldComponents,["orphans"]=JArray.FromObject(orphans)},["rule"]="Rails plus explicit gates make one perimeter. A 1–2 section run is an orphan when it sits entirely inside the picture. A run whose rails leave the picture is the same perimeter cropped by the frame, including a gate jamb that continues off the edge"};
+    }
+    static float WorldBottom(float aspect)=>GardenPlotBoundary.WorldViewportBottom;
 }

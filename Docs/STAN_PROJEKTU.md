@@ -3,6 +3,10 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 15.10.2026 — T52 v3, runda 3 (testy i samoocena zakończone)
+
+- Wynik: EditMode 41/41 PASS (38,79 s), PlayMode 3/3 PASS (6,13 s), LayoutValidator 54/54 PASS. Scena r2 na nowych regułach dała FAIL (before: `/workspace/koordynacja/logs/t52-r3-validator-before.json`). Samoocena L1–L9 PASS, otwarte FAIL: brak. Kadr: `Docs/Evidence/T52/after.png`, compare lewo gra / prawo makieta, A/B `ab-v3r3-r1.png`. Publikacja jednym pushem z t52-delivery na PR #12, bez merge i bez zmiany opisu. Bez Gemini/Antigravity.
+
 ## 15.10.2026 — T52 v3, runda 2 (testy i samoocena zakończone)
 
 - Wynik końcowy: EditMode 41/41 PASS (42,76 s), PlayMode 3/3 PASS (6,46 s), 0 FAIL/skip, LayoutValidator 49/49 PASS. Po obu testach 3797/3797 źródeł zgodnych, grafiki/metadane 3338/3338 bez zmian, 5880 wcześniejszych ID sceny i 43 korzenie ochrony zachowane. Żywy Editor poza Play, zapisany, QA override pusty, 0 aktywnych Evidence, normalnego profilu brak przed/po. Samoocena zakończona w iteracji 3/4, L1–L9 PASS, otwarte FAIL w tej rundzie: brak. Nadpisane after/after-empty/compare-v3/plot-v3, A/B r1–r3, XML/JSON i pełne checklisty w Docs/Evidence/T52/README.md (sekcja Runda 2); stała checklista Docs/Plan/LOGIKA_SCENY.md. Publikacja jednym pushem z t52-delivery do istniejącego PR #12; SHA i wynik zapisuje końcowy raport/receipt poza repo. Bez merge, edycji opisu PR, Gemini/Antigravity, pakietów lub kredytów.

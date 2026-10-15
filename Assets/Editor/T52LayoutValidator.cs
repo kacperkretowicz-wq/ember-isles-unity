@@ -70,11 +70,11 @@ public static class T52LayoutValidator
             Check("Key art clear of camera/HUD "+resolution,hits.Length==0,hits,"All key renderer bounds inside frame; above bottom 10%, below top 15%");
         }
         checks.Add(SceneLayoutValidator.ValidateAllowedSubjects(w,new Dictionary<SceneLayoutSubject.Kind,int>{
-            [SceneLayoutSubject.Kind.Character]=1,[SceneLayoutSubject.Kind.Building]=1,[SceneLayoutSubject.Kind.Furniture]=3,
-            [SceneLayoutSubject.Kind.Bed]=6,[SceneLayoutSubject.Kind.Stall]=1,[SceneLayoutSubject.Kind.Goods]=4,
+            [SceneLayoutSubject.Kind.Character]=1,[SceneLayoutSubject.Kind.Building]=1,[SceneLayoutSubject.Kind.Furniture]=5,
+            [SceneLayoutSubject.Kind.Bed]=6,[SceneLayoutSubject.Kind.Stall]=1,[SceneLayoutSubject.Kind.Goods]=3,
             [SceneLayoutSubject.Kind.Unlock]=4,[SceneLayoutSubject.Kind.Fence]=5,[SceneLayoutSubject.Kind.Path]=1,
-            [SceneLayoutSubject.Kind.Ground]=7,[SceneLayoutSubject.Kind.Tool]=1
-        })); // MAPA-v3 + T02/T07/T14 inventory documented in the round-2 evidence README.
+            [SceneLayoutSubject.Kind.Ground]=9,[SceneLayoutSubject.Kind.Tool]=1
+        })); // Round 3: table, chair, bench, flower crate, flower barrel; cherry + two flower bunches; two new contact shadows. MAPA-v3 + T02/T07/T14.
         var routeLines=paths.GetComponentsInChildren<LineRenderer>();
         checks.Merge(SceneLayoutValidator.Validate(w,w.Find("Malowana trawa").GetComponentInChildren<SpriteRenderer>(),routeLines,gates,c));
         foreach(float aspect in new[]{1080f/2340,390f/844,540f/960}){

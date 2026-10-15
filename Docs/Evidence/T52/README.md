@@ -149,3 +149,82 @@ Bez Gemini, Antigravity, instalacji i wydatków; 0 kredytów.
 Końcowy stan żywego Editora: Play=false, dirty=false, QA override pusty, zero aktywnych komponentów Evidence. Normalnego profilu i kopii `.bak/.tmp` brak przed/po; `editor-final-v3r2.json`. Nie automatyzowano okien ani fokusu. Po przeładowaniach domeny lokalny MCP chwilowo rozłączał się; po kompilacji wznowiono połączenie z tym samym Editorem, bez drugiego procesu w żywym katalogu. Scena i jej SHA256 pozostały zgodne. Przegląd diff plików autorskich bez błędów whitespace; serializator Unity sam zapisuje puste pola YAML ze spacjami — pliku sceny nie poprawiano tekstowo.
 
 Publikacja tej rundy z kopii `/workspace/koordynacja/t52-delivery` (Git żywego katalogu read-only), uprzednio `fetch` i `pull --ff-only` do b6e3675. Przewidziany **jeden zwykły push** na `codex/t52-uklad-ogrodu`; bez merge, zmiany opisu PR, Gemini/Antigravity i przepisywania historii. Potwierdzenie z SHA pushu jest przekazywane w końcowym raporcie i poza repo w `/workspace/koordynacja/logs/t52-v3r2-publish.json`. Odbiór obrazu i ocena Gemini należą do koordynatora/właściciela; nie zastępuje ich zielony walidator. Rollback: zwykły commit przywracający wybrane pliki z b6e3675, z AgentAutomation przed zmianą sceny żywego projektu, bez resetu lub usuwania pracy.
+
+## Runda 3 — poprawki po recenzji Antigravity 5/10 (15.10.2026)
+
+Wejście: HEAD `0f8bb6f`, recenzja `/workspace/koordynacja/review/agy2-r2.txt`. Walidator na **niezmienionej** scenie r2 sam dostał FAIL i ten wynik zostaje: `/workspace/koordynacja/logs/t52-r3-validator-before.json` (54 kontrole, 5 FAIL). Nowe reguły są w `Assets/Editor/SceneLayoutValidator.cs`, `Docs/Plan/LOGIKA_SCENY.md` i `PROMPT_LOGIC_CHECK.txt`. Samoocena skończona w **czwartej** iteracji pętli wizualnej (limit pętli 4; zlecenie prosiło o 3 — czwarta była potrzebna, bo bukiet w skrzynce rysował się pod nieprzezroczystą siatką skrzynki). Robocze kadry: `Library/SelfCheck/v3r3-iter1…4.png`, poza Gitem. Rendery Camera.Render, Edit Mode, 1080×2340, bez Play i bez fokusu.
+
+### Co walidator łapie nowego i czy r2 FAIL
+
+| Reguła | Co mierzy | Wynik na scenie r2 (before) |
+|---|---|---|
+| L3 cień obejmuje podstawę | Elipsa alfa 0,12–0,28, wysokość ≥0,12 u, bounds cienia zawierają środkowe 70% dolnej krawędzi | FAIL: stół, krzesło, dom, Basia, ławka, stragan — cienie ~0,09 u wysokości, węższe od podstawy |
+| L4 osie ścieżek | Styk osi ≤0,08 u (szerokość kreski nie skleja luki); wolny koniec ≤0,18 u od celu albo poza działką | FAIL: kikut „Miejsce kolejnej pary” (0,27 u) i „Szklarnia” (0,31 u) |
+| L8 stopy i znaczniki | Stopy i bounds znacznika ≤0,30 u od krawędzi ścieżki; grządki zostają na progu 0,45 u | FAIL: Basia 0,52, ławka 0,37, znacznik szklarni 1,84, znacznik pary 0,39 |
+| L8 etykiety | Odstęp ≥0,07 u od alfy domu, dachu i straganu | FAIL: kapsuła szklarni nachodziła na dom |
+| L5 jeden obwód | Jeden komponent świata; skupisko 1–2 przęseł w całości wewnątrz kadru = osierocony fragment. Bieg, którego belka wychodzi z kadru, to ten sam płot przycięty ramką | FAIL: drugi widoczny kawałek przy prawej krawędzi (urywek za bramą NE) |
+
+Stare reguły L1, L2, L6, L7, L9 oraz stary graf ścieżek „po szerokości” na r2 dalej PASS. Before JSON nie był nadpisywany.
+
+### Iteracje
+
+| Kryterium | Iter 1 Apply | Iter 2 Correct | Iter 3 Settle | Iter 4 końcowa |
+|---|---|---|---|---|
+| Ścieżka lewa: stragan → Para i dół, plus lewa kolumna grządek | dopisana, ale graf 9/10 (NW odcięty asymetrycznym stykiem) | PASS: wspólny wierzchołek (−3,10; 2,50) | PASS | PASS: kikuty puste, luki puste |
+| Cienie pod Basią, stołem, ławkami, straganem, domem, skrzynką, beczką | za słabe / za małe | dopasowane, alfa 0,18 | alfa 0,26 | PASS: pomiar L3; pod butami Basi trawa ciemnieje z ~(166,204,112) do ~(129,140,78) |
+| Płot: bez urywka przy prawej krawędzi | brama NE wyjechała poza kadr (4 kroki na zewnątrz) | brama NE lokalnie j=11, (2,91; 3,58), kadr portretu czysty | portret PASS; szeroki 16:9 łapał przycięte narożniki | PASS: portret bez urywka; narożniki ucięte ramką nie są drugim płotem |
+| Znacznik szklarni wyżej i w lewo, bez dachu i bez HUD | +0,222 u w lewo i +0,333 u w górę (40 px / 60 px), wyszedł z kadru | nadal xMin −0,022, szeroki yMax 0,868 | +0,17 u w prawo i −0,25 u w dół | PASS kadru na 3 proporcjach; odstęp od dachu ~0,13 u (~23 px). Względem r2 netto ok. 9 px w lewo i 14 px w górę — pełne 40/60 px nie mieści kapsuły 3,72×0,46 u w safe area |
+| Stragan: szyld, beczka z kwiatami, skrzynka z kwiatami, czerwone plony | szyld-kapsuła, beczka-owal, kwiaty obok | szyld na markizie, beczka 0,50×0,64 | deska drewna, kwiaty nadal zasłonięte | PASS: deska nad markizą, kwiaty w skrzynce po lewej, kwiaty na beczce po prawej, koszyk wiśni na ladzie |
+| Basia przy ścieżce, obok stołu; ławki dostępne | Basia przesunięta | środek przy krawędzi stołu +0,05 u, dojście dopięte | PASS L1/L8 | PASS: stoi na ścieżce, stopy poza stołem |
+
+### Spis obiektów kadru końcowego
+
+| Obiekt | Po co tu stoi | Sens |
+|---|---|---|
+| Trawa | podłoże działki | kontakt stóp i cieni |
+| Dom 4×4, ganek | makieta, środek-góra | bez zmian skali i warstw |
+| 6 pustych grządek 2×3 | zatwierdzona siatka | puste, równe odstępy, dojścia ≤0,45 u |
+| Basia | NPC przy stole, na ścieżce | stopy na ścieżce, nie na meblu |
+| Stół, krzesło, ławka | stanowisko Basi | cienie kontaktowe, ławka ≤0,30 u od ścieżki |
+| Stragan L2 | lewo od domu, jak makieta | oryginalny sprite, bez edycji PNG |
+| Szyld „T52 Szyld straganu” | drewniana deska nad markizą | RoundedGardenPanel, kolor drewna, bez nowej bitmapy |
+| Skrzynka kwiatów + bukiet a2-04 | lewy przód straganu | skrzynka z siatki, bukiet oryginalny na wierzchu |
+| Beczka kwiatów + bukiet | prawy bok straganu | elipsa z obręczami (brak PNG beczki), kwiaty w otworze |
+| Koszyk wiśni | czerwone plony na ladzie | oryginał cherry_2x |
+| Płot 80 odcinków, 4 bramy | obwód działki | jeden komponent; brama NE w kadrze; dalsze przęsło ucina ramka |
+| 10 ścieżek | ganek, bramy, stragan, Basia, Para, szklarnia, lewa kolumna grządek | osie stykają się ≤0,08 u, końce przy celach |
+| Kapsuła szklarni i kapsuła Para | odblokowania 420 / 40 | poza dachem i poza HUD |
+| Przerywane romby | miejsca odblokowań, nie cele ścieżki | bez zmian |
+| HUD i dok | układ R01 | bez zmian |
+| Cienie kontaktowe | pod postacią, meblami, straganem, domem, skrzynką, beczką | alfa 0,26 |
+
+Brak psa, innych zwierząt, postaci gracza i buziek na roślinach. Stare towary straganu są nieaktywne w `_Odlozone`.
+
+### L1–L9 kadru końcowego
+
+| Punkt | Wynik |
+|---|---|
+| L1 | PASS. Basia na ścieżce obok stołu; kotwica stóp w trawie, poza bounds stołu, ławki, krzesła, domu i grządek. |
+| L2 | PASS. SortingGroup idzie za Y kontaktu; Basia jest niżej na ekranie niż stół i rysuje się przed nim. |
+| L3 | PASS. Cień każdej stojącej rzeczy obejmuje środkowe 70% dolnej krawędzi; alfa 0,26; wysokość ≥0,12 u. Towary mają punkt gruntu wewnątrz podpory. |
+| L4 | PASS. Zero kikutów, zero luk osi, graf połączony. Lewa ścieżka dochodzi do strefy Para i do dolnej granicy oraz styka się z lewą kolumną grządek. |
+| L5 | PASS. `worldComponents` 1, zero osieroconych skupisk w 1080×2340, 390×844 i 540×960. Prawy urywek r2 zniknął z portretu (brama NE j=11). |
+| L6 | PASS. Siatka 2×3 i 20 odcinków na krawędź bez zmiany reguły. |
+| L7 | PASS. Spis: postać 1, budynek 1, meble 5 (stół, krzesło, ławka, skrzynka, beczka), grządki 6, stragan 1, towary 3, odblokowania 4. Brak psa, gracza i buziek. |
+| L8 | PASS. Stopy, ławka, stragan, oba znaczniki ≤0,30 u od ścieżki. Kapsuła szklarni nie wchodzi w dom. Wszystkie cele kadru w y 0,10–0,85 na trzech proporcjach. |
+| L9 | PASS. Dom / Basia = 2,85; stół / Basia = 0,63. |
+
+**Otwarte FAIL L1–L9: brak.** Ograniczenie wizualne, nie FAIL walidatora: pełne przesunięcie kapsuły o 60 px w górę i 40 px w lewo wychodziło z kadru (portret xMin −0,022, szeroki yMax 0,868). Zostało tyle, ile mieści safe area, z odstępem od dachu około 23 px. Szyld jest deską w kolorze drewna, nie ilustracją łuku z makiety — bez nowej bitmapy. Beczka jest siatką (w Inbox nie ma PNG beczki).
+
+### Walidator i dowody rundy 3
+
+Końcowy raport na zapisanej scenie: **54 PASS / 0 FAIL**. Pliki: `layout-validator-v3.json` (nadpisany) i `layout-validator-v3r3.json`. Before: `/workspace/koordynacja/logs/t52-r3-validator-before.json`.
+
+- `after.png` i `after-empty.png`: kadr iteracji 4, 1080×2340.
+- `compare-v3.png`: **lewo gra, prawo makieta-v3-start.png**.
+- `ab-v3r3-r1.png` + `ab-v3r3-r1.json`: wzorzec | kandydat | diff wobec kadru r2. Zmiana 16,287% pikseli. To nie jest ocena 1:1. Pasek otwarty: układ domu, sześciu grządek, HUD i dok bez zmian; różnice siedzą przy straganie, ścieżce lewej, Basi, kapsule i płocie.
+- Kopie przeglądu: `/workspace/koordynacja/review/after-r3.png` i `compare-r3.png`.
+- Wzorce otwarte w tej rundzie: `Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png`, `makieta-v3-mapa-oddalona.png`, `architektura-mapy-v3.png`, `szkic-wlasciciela-14-47.jpg`, `grzadki-ok-dom-za-maly.png`, `skala-v3.md`, `Docs/Plan/Referencje/T52/07-owner-ref.jpg`, `01-R01-halina-kronika-ogrodu.jpg`, `02-R04-panel2-halina-dom-rabaty.jpg`, `04-JS-threejs-ogrod-6-rabat.png`, `Docs/Plan/Referencje/wycinki/06-R05-pies-buda-plot.jpg` (tylko płot; pies, dziewczynka i ptaki nie są stawiane).
+
+Testy batchmode wyłącznie w `/workspace/koordynacja/wt-t52`, bez Play i bez Test Runnera w żywym Editorze. EditMode **41 PASS / 0 FAIL / 0 skip**, 38,79 s (`/workspace/koordynacja/logs/t52-v3r3-editmode.xml`, kopia `editmode-v3r3.xml`). PlayMode **3 PASS / 0 FAIL / 0 skip**, 6,13 s (`/workspace/koordynacja/logs/t52-v3r3-playmode.xml`, kopia `playmode-v3r3.xml`). Walidator układu jest w tym zestawie EditMode. Bez Gemini i Antigravity. Jeden push na PR #12, bez merge i bez zmiany opisu PR.
+

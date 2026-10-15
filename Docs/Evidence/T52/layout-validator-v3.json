@@ -124,7 +124,7 @@
     {
       "name": "Retained inactive archive",
       "status": "PASS",
-      "measured": 73,
+      "measured": 77,
       "rule": "No original object deleted; surplus remains under _Odlozone"
     },
     {
@@ -166,7 +166,7 @@
     {
       "name": "Basia beside her table",
       "status": "PASS",
-      "measured": 0.0,
+      "measured": 0.0499994755,
       "rule": "Original workstation neighborhood; feet separately checked outside furniture by L1"
     },
     {
@@ -209,8 +209,8 @@
         },
         {
           "kind": "Furniture",
-          "expected": 3,
-          "actual": 3
+          "expected": 5,
+          "actual": 5
         },
         {
           "kind": "Bed",
@@ -239,13 +239,13 @@
         },
         {
           "kind": "Ground",
-          "expected": 7,
-          "actual": 7
+          "expected": 9,
+          "actual": 9
         },
         {
           "kind": "Goods",
-          "expected": 4,
-          "actual": 4
+          "expected": 3,
+          "actual": 3
         },
         {
           "kind": "Tool",
@@ -282,7 +282,7 @@
         "targets": [
           {
             "name": "table",
-            "distance": 0.0
+            "distance": 0.00111736357
           },
           {
             "name": "Domek · house-l2-default · 7 oryginalnych warstw",
@@ -358,7 +358,7 @@
     {
       "name": "L7 plan sources specified",
       "status": "PASS",
-      "measured": 34,
+      "measured": 37,
       "rule": "Each logical object/group has a plan or approved mockup source"
     },
     {
@@ -368,7 +368,7 @@
         "targets": [
           {
             "name": "table",
-            "distance": 0.0
+            "distance": 0.00111736357
           },
           {
             "name": "Domek · house-l2-default · 7 oryginalnych warstw",
@@ -434,6 +434,42 @@
         "detached": []
       },
       "rule": "Approach points <=.45u from walkable path edge, bed anchors <=.12u from actual artwork; all connections in same graph"
+    },
+    {
+      "name": "L3 contact shadow covers the standing base",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Character, furniture, stall and building each have a dark translucent ellipse (alpha .12–.28, height >=.12u) whose rendered bounds contain the central 70% of the opaque bottom edge"
+    },
+    {
+      "name": "L4 path centerlines meet and every end reaches a goal",
+      "status": "PASS",
+      "measured": {
+        "stubs": [],
+        "gaps": []
+      },
+      "rule": "Centerlines touch within .08u (width does not hide a gap). A free end must lie within .18u of a building, stall, character, furniture, bed, unlock, or gate, or leave the parcel"
+    },
+    {
+      "name": "L8 feet and unlock markers reach a path",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Standing interactive feet <=.30u from the path edge; unlock-marker bounds <=.30u; bed approaches stay on the authored edge rule"
+    },
+    {
+      "name": "L8 labels clear of building sprites",
+      "status": "PASS",
+      "measured": [],
+      "rule": "Unlock labels stay at least .07u clear of house, roof and stall opaque bounds"
+    },
+    {
+      "name": "L5 one fence perimeter, no orphan fragment",
+      "status": "PASS",
+      "measured": {
+        "worldComponents": 1,
+        "orphans": []
+      },
+      "rule": "Rails plus explicit gates make one perimeter. A 1–2 section run is an orphan when it sits entirely inside the picture. A run whose rails leave the picture is the same perimeter cropped by the frame, including a gate jamb that continues off the edge"
     },
     {
       "name": "L7 object inventory",
@@ -513,8 +549,8 @@
           "name": "Basia",
           "role": "Character",
           "planSource": "T07; MAPA-v3: Basia obok stołu na ziemi",
-          "ground": "(2.368, -1.466)",
-          "approach": "(2.500, -0.550)"
+          "ground": "(2.423, -1.245)",
+          "approach": "(2.423, -1.245)"
         },
         {
           "name": "T52 Ławka przy stole",
@@ -531,32 +567,11 @@
           "approach": "(-1.900, -0.350)"
         },
         {
-          "name": "Towar · kwiaty 0",
+          "name": "T52 Skrzynka czerwonych plonów",
           "role": "Goods",
-          "planSource": "T14; makieta-v3-start: kwiaty na straganie, oryginał Inbox",
-          "ground": "(-2.462, 0.284)",
-          "approach": "(-2.462, 0.408)"
-        },
-        {
-          "name": "Towar · kwiaty 1",
-          "role": "Goods",
-          "planSource": "T14; makieta-v3-start: kwiaty na straganie, oryginał Inbox",
-          "ground": "(-2.135, 0.344)",
-          "approach": "(-2.135, 0.468)"
-        },
-        {
-          "name": "Towar · kwiaty 2",
-          "role": "Goods",
-          "planSource": "T14; makieta-v3-start: kwiaty na straganie, oryginał Inbox",
-          "ground": "(-1.820, 0.499)",
-          "approach": "(-1.820, 0.623)"
-        },
-        {
-          "name": "Towar · koszyk owoców",
-          "role": "Goods",
-          "planSource": "T14; makieta-v3-start: towar na ladzie, oryginał Inbox",
-          "ground": "(-2.000, 0.065)",
-          "approach": "(-2.000, 0.250)"
+          "planSource": "T14; makieta-v3-start: czerwone plony na ladzie",
+          "ground": "(-2.100, 0.321)",
+          "approach": "(-2.100, 0.515)"
         },
         {
           "name": "Fundament szklarni 4×4",
@@ -576,15 +591,15 @@
           "name": "Szklarnia · Poziom 5 · 420",
           "role": "Unlock",
           "planSource": "Biblia r.3.3: szklarnia L1 poziom 5, koszt 420",
-          "ground": "(-1.040, 4.480)",
-          "approach": "(-2.500, 3.000)"
+          "ground": "(-1.092, 4.563)",
+          "approach": "(-1.092, 4.563)"
         },
         {
           "name": "Para · 40",
           "role": "Unlock",
           "planSource": "Biblia r.2.2: pierwsza dodatkowa para = 40",
           "ground": "(-1.990, -4.300)",
-          "approach": "(-1.600, -3.800)"
+          "approach": "(-1.990, -4.300)"
         },
         {
           "name": "Kontakt · Domek · house-l2-default · 7 oryginalnych warstw",
@@ -604,8 +619,8 @@
           "name": "Kontakt · Basia",
           "role": "Ground",
           "planSource": "T07; MAPA-v3: Basia obok stołu na ziemi",
-          "ground": "(2.368, -1.466)",
-          "approach": "(2.368, -1.466)"
+          "ground": "(2.423, -1.245)",
+          "approach": "(2.423, -1.245)"
         },
         {
           "name": "Kontakt · chair",
@@ -660,8 +675,8 @@
           "name": "Brama NE",
           "role": "Fence",
           "planSource": "MAPA-v3: brama NE",
-          "ground": "(2.399, 3.971)",
-          "approach": "(2.399, 3.971)"
+          "ground": "(2.906, 3.581)",
+          "approach": "(2.906, 3.581)"
         },
         {
           "name": "Ścieżki do czterech bram",
@@ -669,6 +684,48 @@
           "planSource": "MAPA-v3: pętla rabat, ganek, stanowiska i cztery bramy",
           "ground": "(0.000, 0.000)",
           "approach": "(0.000, 0.000)"
+        },
+        {
+          "name": "T52 Skrzynka kwiatów",
+          "role": "Furniture",
+          "planSource": "T14; makieta-v3-start: skrzynka z kwiatami po lewej straganu",
+          "ground": "(-2.615, -0.050)",
+          "approach": "(-2.615, -0.050)"
+        },
+        {
+          "name": "Kontakt · T52 Skrzynka kwiatów",
+          "role": "Ground",
+          "planSource": "T14; makieta-v3-start: skrzynka z kwiatami po lewej straganu",
+          "ground": "(-5.750, -0.065)",
+          "approach": "(-5.750, -0.065)"
+        },
+        {
+          "name": "T52 Beczka kwiatów",
+          "role": "Furniture",
+          "planSource": "T14; makieta-v3-start: beczka z kwiatami po prawej straganu",
+          "ground": "(-1.085, -0.050)",
+          "approach": "(-1.085, -0.050)"
+        },
+        {
+          "name": "Kontakt · T52 Beczka kwiatów",
+          "role": "Ground",
+          "planSource": "T14; makieta-v3-start: beczka z kwiatami po prawej straganu",
+          "ground": "(-2.250, -0.065)",
+          "approach": "(-2.250, -0.065)"
+        },
+        {
+          "name": "T52 Kwiaty w skrzynce",
+          "role": "Goods",
+          "planSource": "T14; makieta-v3-start: kwiaty przy straganie, oryginał a2-04-flowering",
+          "ground": "(-2.615, 0.145)",
+          "approach": "(-2.615, 0.145)"
+        },
+        {
+          "name": "T52 Kwiaty na beczce",
+          "role": "Goods",
+          "planSource": "T14; makieta-v3-start: kwiaty przy straganie, oryginał a2-04-flowering",
+          "ground": "(-1.085, 0.255)",
+          "approach": "(-1.085, 0.255)"
         },
         {
           "name": "Pielęgnacja · narzędzie dotykowe",
@@ -701,37 +758,37 @@
     {
       "name": "Parcel fence visible at zoom 1.0 0.4615385",
       "status": "PASS",
-      "measured": 3.1635983,
+      "measured": 3.54706168,
       "rule": "At least .5u of rendered rails in actual safe camera bounds outside house; no hardcoded world viewport"
     },
     {
       "name": "NE gate opening visible at zoom 1.0 0.4615385",
       "status": "PASS",
-      "measured": "(2.40, 3.97, 0.00)",
+      "measured": "(2.91, 3.58, 0.00)",
       "rule": "Gate center visible outside HUD and dock in the upper-right start frame"
     },
     {
       "name": "Parcel fence visible at zoom 1.0 0.4620853",
       "status": "PASS",
-      "measured": 3.1635983,
+      "measured": 3.54706168,
       "rule": "At least .5u of rendered rails in actual safe camera bounds outside house; no hardcoded world viewport"
     },
     {
       "name": "NE gate opening visible at zoom 1.0 0.4620853",
       "status": "PASS",
-      "measured": "(2.40, 3.97, 0.00)",
+      "measured": "(2.91, 3.58, 0.00)",
       "rule": "Gate center visible outside HUD and dock in the upper-right start frame"
     },
     {
       "name": "Parcel fence visible at zoom 1.0 0.5625",
       "status": "PASS",
-      "measured": 3.483153,
+      "measured": 3.45119357,
       "rule": "At least .5u of rendered rails in actual safe camera bounds outside house; no hardcoded world viewport"
     },
     {
       "name": "NE gate opening visible at zoom 1.0 0.5625",
       "status": "PASS",
-      "measured": "(2.40, 3.97, 0.00)",
+      "measured": "(2.91, 3.58, 0.00)",
       "rule": "Gate center visible outside HUD and dock in the upper-right start frame"
     },
     {
@@ -747,8 +804,8 @@
       "name": "L9 consistent category scale",
       "status": "PASS",
       "measured": {
-        "houseToNpc": 2.85321021,
-        "tableToNpc": 0.6303299
+        "houseToNpc": 2.85321,
+        "tableToNpc": 0.630329847
       },
       "rule": "skala-v3: house ~2.6 NPC heights; table waist height; bed/house widths checked above"
     },
@@ -954,7 +1011,7 @@
         "zoom": 1.0,
         "aspect": 0.461538464,
         "size": 6.5,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -975,7 +1032,7 @@
         "zoom": 1.0,
         "aspect": 0.4620853,
         "size": 6.5,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1017,7 +1074,7 @@
         "zoom": 1.4,
         "aspect": 0.461538464,
         "size": 4.64285755,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1038,7 +1095,7 @@
         "zoom": 1.4,
         "aspect": 0.4620853,
         "size": 4.64285755,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1059,7 +1116,7 @@
         "zoom": 1.4,
         "aspect": 0.5625,
         "size": 4.64285755,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1080,7 +1137,7 @@
         "zoom": 1.8,
         "aspect": 0.461538464,
         "size": 3.6111114,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1101,7 +1158,7 @@
         "zoom": 1.8,
         "aspect": 0.4620853,
         "size": 3.6111114,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1122,7 +1179,7 @@
         "zoom": 1.8,
         "aspect": 0.5625,
         "size": 3.6111114,
-        "center": "(0.00, 0.50, -10.10)",
+        "center": "(0.01, 0.51, -10.10)",
         "pass": true
       },
       {
@@ -1145,5 +1202,5 @@
     "cellAxis": "(0.51, 0.39)"
   },
   "scene": "Assets/Scenes/MojOgrodekSprite.unity",
-  "sceneSha256": "84a23d6602e56c2293699e2b17bca73fd98d10cf9c882242f182ca490098ba02"
+  "sceneSha256": "0082f0646014256afe8f6d3fd6c6e66c958fdf5ba161918bd2f1ad7834f91e1f"
 }
