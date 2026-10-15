@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEditor.SceneManagement;
 using UnityEditor;
-using UnityEngine.SceneManagement;
 
 public class SceneBuildTests
 {
@@ -38,7 +37,8 @@ public class SceneBuildTests
     }
     [Test] public void BuildRegeneratesOnlyOwnedRootAndUndoRestoresPrevious()
     {
-        var previous=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);SceneManager.SetActiveScene(scene);
+        // Replace the runner's untitled scene; additive creation rejects unsaved scenes.
+        var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
         var settings=ScriptableObject.CreateInstance<PlanGridSettings>();settings.calibrated=true;
         try
         {
@@ -50,7 +50,7 @@ public class SceneBuildTests
             Undo.PerformUndo();Assert.That(scene.GetRootGameObjects().Count(g=>g.GetComponent<GeneratedPlanRoot>()),Is.EqualTo(1));
             p.ApplyAllowed=false;Assert.Throws<InvalidOperationException>(()=>PlanSceneBuilder.Build(p,settings));Assert.That(untouched,Is.Not.Null);
         }
-        finally { UnityEngine.Object.DestroyImmediate(settings);SceneManager.SetActiveScene(previous);EditorSceneManager.CloseScene(scene,true); }
+        finally { UnityEngine.Object.DestroyImmediate(settings);EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single); }
     }
     Texture2D shot,mock,diff;
     RenderOptions options;
