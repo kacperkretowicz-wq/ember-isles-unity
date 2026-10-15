@@ -16024,7 +16024,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &258892197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16059,7 +16059,7 @@ Transform:
   m_Children:
   - {fileID: 212778732}
   - {fileID: 1037541189}
-  m_Father: {fileID: 1205020029}
+  m_Father: {fileID: 1457917836}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &258892199
 Animator:
@@ -80693,7 +80693,6 @@ Transform:
   - {fileID: 858928497}
   - {fileID: 97533280}
   - {fileID: 1690935236}
-  - {fileID: 258892198}
   - {fileID: 507581748}
   - {fileID: 829916449}
   - {fileID: 2021914643}
@@ -96444,6 +96443,7 @@ Transform:
   - {fileID: 1205020029}
   - {fileID: 2124490283}
   - {fileID: 51891496}
+  - {fileID: 258892198}
   m_Father: {fileID: 66794274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1458686674

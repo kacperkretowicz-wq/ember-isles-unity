@@ -4,7 +4,7 @@ Nowy wynik z Linux / Unity 6000.6.5f1. Start `df090fe`, gałąź `codex/t52-ukla
 
 Zapisano układ domu, sześciu pustych grządek (2 kolumny × 3 rzędy ukośne), straganu i stanowiska Basi. Dom ma obrys ilustracji 2,2 szerokości rabaty, logiczną podstawę 4×4; rabata 2×2. Działka 20×20 ma 80 odcinków, w tym 4 bramy NE/NW/SE/SW i osobne wyjścia ścieżek. Nadmiarowe obiekty przeniesione do nieaktywnego `_Odlozone`. Oryginalne sprite'y, importery, PPU i pivoty zachowane. Ścieżki są geometrią sceny, bez nowych obrazów. Wariant straganu L2 pochodzi z Inbox; nie jest kolażowym straganem z kwiatami.
 
-`ResetState` zaczyna pustym ogrodem; istniejący zapis nadal jest wczytywany. Wyłączono początkowy biały znacznik zaznaczenia. Granica kamery ogranicza jej pozycję **i rozmiar** do rombu działki z marginesem 2 kratek. Przy małym zoomie liniowy rozmiar kadru jest ograniczony; pełny zakres 0,25–1,4, widok Całość i nawigacja pozostają T21. Dotychczasowy gest zachowuje zakres 0,85–1,8. W 9:16 zachowana minimalna wysokość kadru startowego, aby nie obcinać domu/rabat.
+`ResetState` zaczyna pustym ogrodem; istniejący zapis nadal jest wczytywany. Wyłączono początkowy biały znacznik zaznaczenia. Po przeglądzie przywrócono funkcjonalne, niewidoczne w idle narzędzie podlewania z archiwum i dodano asercję jego aktywności. Nie jest przypadkowym propsem. Granica kamery ogranicza jej pozycję **i rozmiar** do rombu działki z marginesem 2 kratek. Przy małym zoomie liniowy rozmiar kadru jest ograniczony; pełny zakres 0,25–1,4, widok Całość i nawigacja pozostają T21. Dotychczasowy gest zachowuje zakres 0,85–1,8. W 9:16 zachowana minimalna wysokość kadru startowego, aby nie obcinać domu/rabat.
 
 ## Dowody i checklista czterech iteracji
 
@@ -37,6 +37,8 @@ Otwarte FAIL pozostają do poprawy/odbioru, nie są zatwierdzeniem wizualnym. W 
 ## Liczby i ograniczenia wzorca
 
 Szerokość ilustracji domu wynosi około **401 px przy 540×1170, 802 px przy 1080×2340**; to skala odpowiadająca zatwierdzonej makiecie (jej dom też zajmuje około 3/4 szerokości obrazu). Liczby „400 px” i „183 px” z opisu skali odpowiadają mniejszemu viewportowi, nie 1080 px szerokości. Względem rzeczywistego wejścia 2,75u dom urósł do około 4,456u (**1,62×**); 1,74× z dokumentu odnosi się do wcześniejszej makiety, nie aktualnego wejścia tej sesji. Te rozbieżności podajemy jawnie.
+
+Po czterech rundach wykonano techniczną kontrolę przywróconego narzędzia: układ bez zmian, różnica 0,884% pikseli dotyczy rasteryzacji tekstu i cienia po przeładowaniu domeny (`care-frame-check-v3.json`). `after*.png` i `compare-v3.png` są z tego świeżego renderu; nie była to kolejna iteracja układu.
 
 ## Testy batchmode
 

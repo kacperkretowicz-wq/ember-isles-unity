@@ -47,7 +47,7 @@ public static class T52V3Layout
         if(W.Find("T52 v3 Działka 20x20"))throw new InvalidOperationException("V3 parcel already authored; do not apply twice.");
         BackupBefore();var g=G;var w=W;var retired=w.Find("_Odlozone");
         Undo.RegisterFullObjectHierarchyUndo(w.gameObject,"T52 map v3");
-        var keep=g.beds.Select(b=>b.root).Concat(new[]{w.Find("Malowana trawa"),w.Find("table"),w.Find("chair"),w.Find("Basia"),retired,w.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"))}).ToArray();
+        var keep=g.beds.Select(b=>b.root).Concat(new[]{w.Find("Malowana trawa"),w.Find("table"),w.Find("chair"),w.Find("Basia"),retired,w.Cast<Transform>().Single(t=>t.name.StartsWith("Pielęgnacja")),w.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"))}).ToArray();
         foreach(var t in w.Cast<Transform>().ToArray()) if(!keep.Contains(t)&&t.GetComponentsInChildren<SpriteRenderer>(true).Any())Retire(t,retired);
         var house=keep.Last();float bedWidth=Box(g.beds[0].root).size.x;
         var frame=g.beds[0].root.GetComponentsInChildren<SpriteRenderer>().Single(s=>s.sprite&&s.sprite.name=="bed-frame");bedWidth=frame.bounds.size.x;

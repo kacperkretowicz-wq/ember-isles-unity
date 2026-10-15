@@ -65,6 +65,7 @@ public class T52GardenLayoutTests
         var retired=world.Find("_Odlozone");Assert.That(retired,Is.Not.Null);Assert.That(retired.gameObject.activeSelf,Is.False);Assert.That(retired.childCount,Is.GreaterThanOrEqualTo(20));
         Assert.That(retired.Cast<Transform>().Any(t=>t.name.Contains("Dziewczynka")),Is.True);
         foreach(Transform t in retired)Assert.That(t.gameObject.activeSelf,Is.False);
+        Assert.That(world.Cast<Transform>().Single(t=>t.name.StartsWith("Pielęgnacja")).gameObject.activeInHierarchy,Is.True,"The invisible touch watering tool is functional, not decorative clutter");
         Assert.That(world.Cast<Transform>().Count(t=>t.gameObject.activeInHierarchy&&(t.name.StartsWith("bush-")||t.name.StartsWith("tree-")||t.name.StartsWith("Studnia"))),Is.Zero);
         var camera=Camera.main;Assert.That(camera,Is.Not.Null);
         var house=world.Cast<Transform>().Single(t=>t.name.StartsWith("Domek"));

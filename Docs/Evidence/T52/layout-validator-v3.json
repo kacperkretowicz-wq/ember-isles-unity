@@ -1,10 +1,10 @@
 {
-  "pass": true,
+  "pass": false,
   "checks": [
     {
       "name": "Saved authored scene",
-      "status": "PASS",
-      "measured": false,
+      "status": "FAIL",
+      "measured": true,
       "rule": "No unsaved scene changes"
     },
     {
@@ -112,7 +112,7 @@
     {
       "name": "Retained inactive archive",
       "status": "PASS",
-      "measured": 66,
+      "measured": 65,
       "rule": "No original object deleted; surplus remains under _Odlozone"
     },
     {
@@ -574,5 +574,5 @@
     "cellAxis": "(0.51, 0.39)"
   },
   "scene": "Assets/Scenes/MojOgrodekSprite.unity",
-  "sceneSha256": "950eeecf360aae56d1d71d03d974821ecaa5687ec5bd7f1a0b737766493ca273"
+  "sceneSha256": "8b288f76154ed875b9723949c91fd131a775c91670fe187248140dc92c6243c2"
 }
