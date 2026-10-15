@@ -1,0 +1,589 @@
+{
+  "copy": "C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity/Library/T07/Validation",
+  "files": [
+    {
+      "path": "Assets/AgentScripts/ProtectedGarden/Editor/ProtectedGarden.cs",
+      "sha256": "967a19ab975155c676cdbcdb79de8b61ed11e95f24e93a6fa7b4b895d1af929c"
+    },
+    {
+      "path": "Assets/Editor/CozyAiAssetPipeline.cs",
+      "sha256": "e1593cd63ca2521edc1e11d084440d6012710b9bd3445d8fb4e2682d9080606e"
+    },
+    {
+      "path": "Assets/Editor/CozyAssetPostprocessor.cs",
+      "sha256": "4922ada97565ee0fb18d2a5afbfdcdd9614dff021f310f6687bddf150243056c"
+    },
+    {
+      "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+      "sha256": "18fe92e6980a8d09deba0ef1c77ca931a7fd35e91dd204d1ca4436afa6040d01"
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceLayerCutter.cs",
+      "sha256": "bb34cf3c7f9c15624938c1caddffcbf8f011c94f621db0158dd9cceb01471b9d"
+    },
+    {
+      "path": "Assets/Editor/CozyReferencePlayerInstaller.cs",
+      "sha256": "ecf43f3d9e415cdc54525567fdcade445ade1e9942ece2e04711270394a9b999"
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceToolCutter.cs",
+      "sha256": "2a1a6ceeb2dde12c1fcc4a8a6fff31f1991afa001b0454910971eebfbebe394b"
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.BasiaT07.cs",
+      "sha256": "d4ac9290982313cc5260790e4e2c246ebd7b0063945b9d9346237aefb1944e44"
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.cs",
+      "sha256": "45da188014e96801c7eea2d90fd7bda22298b2171566455ab81e5c2b50b193f3"
+    },
+    {
+      "path": "Assets/Editor/CozyStationLayerBuilder.cs",
+      "sha256": "127174c63241a878df1e8959cb6f113678285fff837ebbafd152c0e4dfd302a1"
+    },
+    {
+      "path": "Assets/Editor/CozyVFXAndBubbleFactory.cs",
+      "sha256": "76e72089f982e791b031018bebee9fb814e1a93b9720ff458fdd6c1f96cc34ca"
+    },
+    {
+      "path": "Assets/Editor/CozyVfxReferenceCutter.cs",
+      "sha256": "d1e4bbad666ae621819814037137c6894504af043446d3422d42a2ab5252a468"
+    },
+    {
+      "path": "Assets/Editor/CozyWorkInstaller.cs",
+      "sha256": "5d99a0f887b21b7419ff59e1a4358060f83c6ef31ba37785faf5808d6695daa7"
+    },
+    {
+      "path": "Assets/Editor/EmberInboxImporter.cs",
+      "sha256": "eb3b406d312540e15b7964311f833d8bbe68bec828dc360fb39cadb9ac81e4a7"
+    },
+    {
+      "path": "Assets/Editor/EmberLibraryWindow.cs",
+      "sha256": "cb522171587147314a30a2447ade77dc303ca6489dbac7129dacad25e0a97fb1"
+    },
+    {
+      "path": "Assets/Editor/GardenCatalogCareMigration.cs",
+      "sha256": "e1aba9da4fca3b85ce3b2a109bb75f6b6bccb0797254b84c430e24e48614fdb9"
+    },
+    {
+      "path": "Assets/Editor/GardenSpriteAtlasPrebuild.cs",
+      "sha256": "494755e55eff1507db71e2ccfa2382b430e6a77360ba183ab156685cc36b647c"
+    },
+    {
+      "path": "Assets/Editor/GardenZdzislawT08Builder.cs",
+      "sha256": "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94"
+    },
+    {
+      "path": "Assets/Editor/ImproveMainResidents.cs",
+      "sha256": "1f2916ed6d3cc3d94e22d2f756dd584a3c49fefb0bb120886739064467f0b3f1"
+    },
+    {
+      "path": "Assets/Editor/ProjectAuditorWindow.cs",
+      "sha256": "77668794ae039757acb74f586bebc52a40b3b52aec5fd46fc3409d2fb2aef707"
+    },
+    {
+      "path": "Assets/Editor/SceneAutoFixer.cs",
+      "sha256": "18b056a11c61fa34d0e9032545d94b230897d8ac8f1f4d99674b9e2bcc1405d3"
+    },
+    {
+      "path": "Assets/Scenes/MojOgrodekSprite.unity",
+      "sha256": "2b232ba6836502a08be2f4dc6b49ab539e75ea33168b546612b6d40aa1695027"
+    },
+    {
+      "path": "Assets/Scripts/CozyLayeredCharacter.cs",
+      "sha256": "f9e433cc132cd07640a13a6bcf8e0ca7f6f1e793d63c5fcbe967868b7a47fc2e"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerRoutine.cs",
+      "sha256": "3e4fbd4db321fda2c2c1d7cf64354ce4f5565fe9f98bf236b0b85aa70ac20b82"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerWork.cs",
+      "sha256": "cdd115a04e20862ad18c2bbbcb08c1c6c58ab5bedabae9a6586529fab69d2ad4"
+    },
+    {
+      "path": "Assets/Scripts/CozyProceduralAnimator.cs",
+      "sha256": "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a"
+    },
+    {
+      "path": "Assets/Scripts/CozyResident.cs",
+      "sha256": "6336e621549b4e03de373d2639f7c69ee1399903868578cb9f179a10a903038d"
+    },
+    {
+      "path": "Assets/Scripts/CozyVfxController.cs",
+      "sha256": "d82ee638867c238c698b08eb313e3b7387b602b1d51bbffc567c35934a1ce342"
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldDepth.cs",
+      "sha256": "62d81a846013009ad8fe97500a657886b0a88f865ac4c0679408c47669c4b029"
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldLayout.cs",
+      "sha256": "4c01256be66d16844578e93597db105175ed6d1cf5b15077481977f5be2291bf"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/Ember.TintMask.asmdef",
+      "sha256": "878c08ba91155043f91936d8c48b76ff728bbb79a714816a94789079be756a2a"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskBuffer.cs",
+      "sha256": "4a3f237821b220b9ee7329e0d00573e4b2ad7e1016f07cbf495695689193130c"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskMetadata.cs",
+      "sha256": "0a0e7f5ad3b1e23291a422a41ca2ebe392f9d7fad84e5e818c5f66a95d9fc795"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintBlend.cs",
+      "sha256": "00b571d9c9d8a99183f453942f4d62ae5da866ca7516ca616a614cd1e50168ec"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintColor.cs",
+      "sha256": "0810a75bee83bce426e9773d8775c7c9ee742bc6be362f9b39da9f760736688b"
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintPng.cs",
+      "sha256": "1a08aa5116c00c7dd82ade08c7ba817801eeec4300ef8f71e8eb4436942827a4"
+    },
+    {
+      "path": "Assets/Scripts/EmberGardenRng.cs",
+      "sha256": "05abf881507e94ca73917ffa104c58e7fa7be2ad2e097e28e02c7f94a1f25227"
+    },
+    {
+      "path": "Assets/Scripts/EmberSpriteLibrary.cs",
+      "sha256": "6d63401f2293558401d374db3442cad95646e3cdd9a943a6fc47bb46c97cdcff"
+    },
+    {
+      "path": "Assets/Scripts/GardenActionReactions.cs",
+      "sha256": "7d825bfa89b883817c9a342fc0496b95563ab267a252d96d2504d8945e6a1b3a"
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedback.cs",
+      "sha256": "812a6c1691af04ef75dc022854f6719beaab136c4d0c0371384a99c742a60009"
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedbackEvidence.cs",
+      "sha256": "dc3ba42b2ffa55308fe869281003b512813badc4a13049b0a5c78a9de03cedf6"
+    },
+    {
+      "path": "Assets/Scripts/GardenBasiaT07Evidence.cs",
+      "sha256": "5e10dbe57798c5361fa3e8628a27d3b8d78f3eb4389a504b19d635ea169592b3"
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+      "sha256": "17f4d39a57c9e4cd1a394af439c6da6ff70e71611933dbc87d1a5cdd76893ed9"
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetFlowerCatalog.cs",
+      "sha256": "15cb0b62b8542e563e894f1485e45bddded01298bbd3ad53dd4935ab66ee26dd"
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquets.cs",
+      "sha256": "22fa9c271b0a9e298a7130b0d52200320714300d890df493c37a97ddfb0c6e74"
+    },
+    {
+      "path": "Assets/Scripts/GardenButterfly.cs",
+      "sha256": "8c9d72d579f3d79ac4c63f9671acbbcf1425f73ac159e34dca20e0e9a7b6551b"
+    },
+    {
+      "path": "Assets/Scripts/GardenButtonPress.cs",
+      "sha256": "ef1c2c782601af52522dd02988b00c339d7884f6e5c913489d3ddaf3690a11c6"
+    },
+    {
+      "path": "Assets/Scripts/GardenCameraGesture.cs",
+      "sha256": "dbdd80feefc060a78f893fb059a1905dfa39e2b2410651a0fa996b1075333fd7"
+    },
+    {
+      "path": "Assets/Scripts/GardenCareEffects.cs",
+      "sha256": "c66648777c429ff3d465449663dfc216f204225dc4b463b37796f12e484d91ed"
+    },
+    {
+      "path": "Assets/Scripts/GardenChronicle.cs",
+      "sha256": "8014043ea0f60f194af96d08ab0bdf4c53be08ec765c737b3eaa60ccd30797ab"
+    },
+    {
+      "path": "Assets/Scripts/GardenClockEvidence.cs",
+      "sha256": "121aeb8ba7a72f59046e19797a1fbb8dec13aa1636301ce214a80601a5670cf6"
+    },
+    {
+      "path": "Assets/Scripts/GardenConceptEvidence.cs",
+      "sha256": "257b9c1c035f86c8f9fc50c2377438efc6f8529522d3f5a46d5143dfe21ae7c5"
+    },
+    {
+      "path": "Assets/Scripts/GardenContactShadow.cs",
+      "sha256": "126b7c712d0e0042650d494e38678ab550be701506c47fe2c840d3f8444f939a"
+    },
+    {
+      "path": "Assets/Scripts/GardenCounterPulse.cs",
+      "sha256": "0e488a706591a46f7b74c7c54ae508526f15b597bd3012659de21065169316fd"
+    },
+    {
+      "path": "Assets/Scripts/GardenCropInventory.cs",
+      "sha256": "e79c9163942de87b9aa05e60e84c63f6ba11167bcbdb9f12dd3cb04be2e7e010"
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationClock.cs",
+      "sha256": "dcc4fed43a7305a7fe22196963eff110e86220664c9664f744fb905711a908ee"
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationRules.cs",
+      "sha256": "1391ab7813db55289ecdb2c0cd61f8e4663d33a9b9dc88d291edc0989f90957e"
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchEvidence.cs",
+      "sha256": "9445005256ca90e40c79419072f1500885bc88c88d7173a6e5f24a11a19b580c"
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchLayout.cs",
+      "sha256": "ba4da5d27ab86de8bcf456d1a71b205f07e3fb07e2b4a685a76a6024f4703453"
+    },
+    {
+      "path": "Assets/Scripts/GardenEvidence.cs",
+      "sha256": "1e56024aecaf621b3aa4e653e34ae31e31267f9460a2957ea71e46266c06201f"
+    },
+    {
+      "path": "Assets/Scripts/GardenExpansion.cs",
+      "sha256": "c4e123193a07b4533bb255eb7c44368ce975b39ea39f99cc0a5ccc2c31d0753e"
+    },
+    {
+      "path": "Assets/Scripts/GardenHudFocus.cs",
+      "sha256": "6dc996b66b138bda34e2ca4b23d17a4a979ce36d1bdc169cd5ae49ace8da6fb9"
+    },
+    {
+      "path": "Assets/Scripts/GardenJournalView.cs",
+      "sha256": "6cc62fb0cad40339c68d7911066628178a768b31196c629dfd2ea6940f2f9572"
+    },
+    {
+      "path": "Assets/Scripts/GardenLayoutData.cs",
+      "sha256": "8ec409924bbbc2670b3fe69aecc9610fdc406075d4d9ecf61bcb588c36538e6b"
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigation.cs",
+      "sha256": "f0b47b7054d05c7fd0c65d7113d217a54e6da482e99b002e1d5f2dc5725a147d"
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigationEvidence.cs",
+      "sha256": "2b7fc311b765643864434f8ceab755ed61d1ddfbf3fb05f3bf4afb53fdd09ea0"
+    },
+    {
+      "path": "Assets/Scripts/GardenNeighborOrders.cs",
+      "sha256": "5bee360b4fc6bcf38812ab2133108064dd43680ee896f3b3c844dff6fc68caa4"
+    },
+    {
+      "path": "Assets/Scripts/GardenNpcT09Evidence.cs",
+      "sha256": "649dcf2549e1bdeb7a6fa9eec7907e3876f8f65d42af5a1c6b736bae2332205e"
+    },
+    {
+      "path": "Assets/Scripts/GardenPersistenceEvidence.cs",
+      "sha256": "258f2dc21497534267c0d3a765aeffea46654bc52e655449267a13bedf5596f8"
+    },
+    {
+      "path": "Assets/Scripts/GardenPlaceMotion.cs",
+      "sha256": "2751b7c7bb6eb17404a6528cd067085f0cd676a39430bf26f5690b217ba2640b"
+    },
+    {
+      "path": "Assets/Scripts/GardenPlotArrival.cs",
+      "sha256": "7d4944b819e9c28a86004247b00aa9b883a0194676c7a0640b0f151568eca033"
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionEvidence.cs",
+      "sha256": "4ad223785f943c2055c9259b3efefffdd3b8a494928e66907389d7d96b3a10a5"
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRules.cs",
+      "sha256": "5bc806766fca9a35554aa5c81b23cec0c3d7723848ddbcae8ecc542c7fde7751"
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRuntimeEvidence.cs",
+      "sha256": "d3b43792f96f3285c97e10e1e2e721f9a761ede8a7fa2802d76a6d965208d8e1"
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionSourceData.cs",
+      "sha256": "e64b06da72c6a6d41a108edc56d346c5ea737e2541a234ebc1fae0927a55114f"
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityEvidence.cs",
+      "sha256": "0ac717701a751875b666159023356cd687f4bbff6be86bfc7aa15acefe46ce7b"
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityRuntimeEvidence.cs",
+      "sha256": "2ef118c69eea4571b320ebc7e04c86cc19672f0819bdf05c7e4b082c41d3e806"
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.BasiaReturn.cs",
+      "sha256": "fc492258755339e166a74e3ab5c6ce575ba6b3f70173491062412a1aef6d7b0d"
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.cs",
+      "sha256": "10d071f40ad961dc1fff7ab3da498a1459278a3e7242cc80c6fbeb944ed4e953"
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivityEvidence.cs",
+      "sha256": "dd0b4b180dc88ae0c9755973b991c19223a6ce0fb4d7a1fd79a56be620c9951e"
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentDepth.cs",
+      "sha256": "b9d8691c4be47a76db3f962a0e0870bdd6ae1f440f469ff020763602cb65226a"
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentSchedule.cs",
+      "sha256": "3319a9dde55f0f6e335238a3387ed875a6efe863c1e2b31c183627e5f34ec2f3"
+    },
+    {
+      "path": "Assets/Scripts/GardenSaveRepository.cs",
+      "sha256": "1106f96c9d2027cb2fb167b66c0761462066ba7dbe0deefcc2e3834028633ada"
+    },
+    {
+      "path": "Assets/Scripts/GardenSeedShop.cs",
+      "sha256": "9a161fed33dc43a3b0bb8d74ff7d3ca06705b56ba0cbe1a9df7ec4373f383550"
+    },
+    {
+      "path": "Assets/Scripts/GardenSelection.cs",
+      "sha256": "2a823f4972d1f2028398f4350ffdf8ac06ef67bfb09aad17cbe336d75f2007ca"
+    },
+    {
+      "path": "Assets/Scripts/GardenSpeciesCatalog.cs",
+      "sha256": "5fc3607e6ddc443e71af0577fb7174db56554ab59a2e4bdb786b38ce14e165d6"
+    },
+    {
+      "path": "Assets/Scripts/GardenStationReservations.cs",
+      "sha256": "fb335bf3c57c5122020ed960b944a48038961098086b4d299fcdbc207ae2e68b"
+    },
+    {
+      "path": "Assets/Scripts/GardenStory.cs",
+      "sha256": "6627876372209bdef30bad1a35419140d98bb44e3c0285ab9a7de4de354cc892"
+    },
+    {
+      "path": "Assets/Scripts/GardenStoryBook.cs",
+      "sha256": "f66af9ced0b7fd1f7c84885be325e978685ec337019903552f0053c3756ea584"
+    },
+    {
+      "path": "Assets/Scripts/GardenVisualFocusEvidence.cs",
+      "sha256": "0a0da64b27eb5ffa7f57d756c52c22cfb00ff0ef22061a2f881734ae93de66ae"
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterImpact.cs",
+      "sha256": "c3d0f8a39f090e6e9d25548609fb840d70d16deefe77e1d7fb05ea9e21ff9945"
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterSplash.cs",
+      "sha256": "eca943d297513db75694699932038e273cd43c40143d9fdc053d31f9c34d73f2"
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopEvidence.cs",
+      "sha256": "79e93dc28aef72c35f96f3343513fca1e5d2011cfc07830708bd32529c15b47c"
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopView.cs",
+      "sha256": "6fc065f34a8d6223a0ad1cd6e3fc5ffe4808cf8bb61a786579c01935dbac6a4f"
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.T08.cs",
+      "sha256": "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a"
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.cs",
+      "sha256": "16d281c879079aa8e7a25bdd65b01a8686a457662ad4d3b9174094e1e821d3c0"
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservationEvidence.cs",
+      "sha256": "ccbb5ea1460072848ab8110ee6ef1bd565311ddd2307a3b5338f32c01561ab52"
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawT08Evidence.cs",
+      "sha256": "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d"
+    },
+    {
+      "path": "Assets/Scripts/NativeGarden.cs",
+      "sha256": "d92dc15a30903e6942ecdb40afe3751892b6c488403a8d95f260f77bb0ec54b1"
+    },
+    {
+      "path": "Assets/Scripts/RoundedGardenPanel.cs",
+      "sha256": "6cdfc66c99208bfc36a2717afd2286750b1692913f35100b999b10a449672bf2"
+    },
+    {
+      "path": "Assets/Scripts/WorldBubbleUI.cs",
+      "sha256": "eeea4c84550fa0c302268b4ce7904baf0e43c48d1ff9f29148d8cc5ee564537a"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Ogrodek.Editor.Tests.asmdef",
+      "sha256": "044befb6460acb6f9a99bc3b21c54a24d1c6a2e8443592dedb9715e9d655eef8"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T01SafetyTests.cs",
+      "sha256": "afd470c94a7d72b507313a52ab3ace14d70db56e99990137075fbe895f79bfeb"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T02ProtectedGardenTests.cs",
+      "sha256": "80626e9e1a91bd27c72fb2608f3a74d5964e8d2e9a7e19f6bee9d051f912b713"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T06InboxTests.cs",
+      "sha256": "1bce590dfba27c73da974bef8d290ed06e853365b87cdadee643bd14738dcf76"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T07BasiaBindingsTests.cs",
+      "sha256": "7d901510dc182d537ca3670fe3ff7d9a6064ca279fad55414ece5cc81aa5f54c"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs",
+      "sha256": "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T09StationLeaseTests.cs",
+      "sha256": "3acdd1f556201ff73b07e6eaeaaa9212d6b4a477d94abc7dcaf31e3775cdc71f"
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/Ember.TintMask.EditModeTests.asmdef",
+      "sha256": "7bc43e0b642e94c0464d3b2b7cd527915ae399b3fce46e67e1a60430f59d0d4a"
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/TintMaskLogicTests.cs",
+      "sha256": "85c4ca07191598efb5a0ef11eab56e43e45b16a706e96747ae1ee74da87f2207"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/Ogrodek.Play.Tests.asmdef",
+      "sha256": "62f295e3f1873b00a192c1a073a76d0bb7f32b7c583f66963e82c57c8abcff24"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T01SceneIntegrityTests.cs",
+      "sha256": "d010f73b2d9d3934a7506a32cb0c8527e2199e88ad87e637d5c8256fe0606bad"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T07BasiaActivityTests.cs",
+      "sha256": "22c830aac9edda37406fad6fd0a037184d6c3b22020b94cf55b2073385e288bc"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs",
+      "sha256": "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T09NpcLifeTests.cs",
+      "sha256": "c00619744eb3d7ad7ee72f4f41cfe7ac09637fb888dd0eea3ac0808b0ad74bc0"
+    },
+    {
+      "path": "Assets/_Recovery/0.unity",
+      "sha256": "d09fc3757231c2c5869c52dbe31c744e399ec0b2103c8a469a962c110fba26e3"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "sha256": "ef031f6968e5178cb7ca729408b964a41f8cd02891d25bd9bee4853d9d55dc46"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "sha256": "e6dfa3cdfa003cdc3d88e649a3c518bde271ff68b03a919504ec84f65f4ef4df"
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "sha256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729"
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "sha256": "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "sha256": "daf51e50c29343611f86a9b996b230219051f6a00f8290018d5dc24a26e71270"
+    },
+    {
+      "path": "ProjectSettings/EditorSettings.asset",
+      "sha256": "a076bb0692de7671e8137222e5d3289947349246e6314fe70b63d6929b82ff2e"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "sha256": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816"
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "sha256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300"
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "sha256": "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4"
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "sha256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
+    },
+    {
+      "path": "ProjectSettings/PackageManagerSettings.asset",
+      "sha256": "312f6af74dd911d570e7f4b6660f4d0d37682f2146564cee297229b558a230d2"
+    },
+    {
+      "path": "ProjectSettings/Packages/com.unity.ai.assistant/Settings.json",
+      "sha256": "0458dd8377fcd691e99cb4392b6c3370666fb421948e867705dd604941d29b27"
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "sha256": "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0"
+    },
+    {
+      "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "sha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e"
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+    },
+    {
+      "path": "ProjectSettings/ProjectAuditorSettings.asset",
+      "sha256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sha256": "e0595cd125ac1d4f19692d3c80457e6c26385c5dade3992c531e0f6d5af30940"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sha256": "b3402f9d37aab37e8ad7676fff8d2f3b1333d857d2fade3fae888482e59d42ad"
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "sha256": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c"
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "sha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a"
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "sha256": "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013"
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "sha256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287"
+    },
+    {
+      "path": "ProjectSettings/UnityConnectSettings.asset",
+      "sha256": "ecbf60a15b526a7e3929ac2c0a3823fcdab6f69a9d76ddc29c536c3324ac7eeb"
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "sha256": "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858"
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "sha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b"
+    },
+    {
+      "path": "Assets/Editor/GardenHudT10Installer.cs",
+      "sha256": "6447b679be3150301e0f76aaccf4564e2acc1e4543b3dbac5ab370ddf4df47d3"
+    },
+    {
+      "path": "Assets/Tests/EditMode/T10HudBindingsTests.cs",
+      "sha256": "b16f5947e43bfca3149499287167e83555164304fe53e3696c1531189eba6185"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T10HudNavigationTests.cs",
+      "sha256": "7c4f33adbaa93cc34d17be3f40f6291a406984c8eff831ea5caa935dfe4a9365"
+    }
+  ]
+}

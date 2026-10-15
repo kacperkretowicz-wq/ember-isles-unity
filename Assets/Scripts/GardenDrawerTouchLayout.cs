@@ -40,10 +40,12 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
     {
         if(!garden||!garden.safeArea||!sheet)return;
         previousSafe=garden.safeArea.rect.size;previousExpanded=IsExpanded;
-        float width=Mathf.Min(500,Mathf.Max(320,previousSafe.x-28));
-        float height=Mathf.Min(760,Mathf.Max(360,previousSafe.y-170));
-        sheet.sizeDelta=new Vector2(width,previousExpanded?height:500);
-        Place(closeButton,width*.5f-40,(previousExpanded?height:500)*.5f-40,64,64);
+        float width=Mathf.Min(500,Mathf.Max(1,previousSafe.x-28));
+        float height=Mathf.Min(760,Mathf.Max(1,previousSafe.y-170));
+        float compactHeight=Mathf.Min(500,height);
+        height=previousExpanded?height:compactHeight;
+        sheet.sizeDelta=new Vector2(width,height);
+        Place(closeButton,width*.5f-40,height*.5f-40,64,64);
         float top=height*.5f,bottom=-height*.5f,inner=width-44;
         if(headers!=null)foreach(var header in headers)Place(header,-26,top-46,Mathf.Min(362,inner-70),60);
         if(hints!=null)foreach(var hint in hints)Place(hint,0,top-98,inner,36);
