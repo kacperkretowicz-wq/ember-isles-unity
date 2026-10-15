@@ -1,0 +1,103 @@
+{
+  "decision_date": "2026-10-06",
+  "received_date": "2026-10-06",
+  "scope": "Whole game visual direction; preserve current concept, logic, engine and saves",
+  "originals_saved": true,
+  "original_count": 6,
+  "inline_reference_set_complete": false,
+  "status": "All six images from the uploaded ZIP saved without re-encoding; previous inline radial-menu image R03 is not present in this archive",
+  "archive_name": "Gemini_Generated_Image_ulo2bqulo2bqulo2.zip",
+  "archive_sha256": "6d7cc86a996fd179718b6e135f8a91a03eb75dc9f159b0a31a706e9a6ad4c4ed",
+  "primary_style_references": [
+    "R01",
+    "R04"
+  ],
+  "references": [
+    {
+      "source_name": "ui_kawaii_dialogue_1791276325973.jpg",
+      "local_file": "originals/R01-halina-dialogue.jpg",
+      "bytes": 788657,
+      "width": 768,
+      "height": 1376,
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "40def1d073c5ff94d87b096216e550961b99b531815b2d9789e0ac4d6ce0e335",
+      "id": "R01",
+      "description": "Halina, Kronika i zadania — nadrzędna referencja portretu",
+      "status": "saved_original"
+    },
+    {
+      "source_name": "Obraz ChatGPT 6 pa½ 2026, 11_19_37.png",
+      "local_file": "originals/R02-album-and-ui.png",
+      "bytes": 2393619,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "461987793e4a871a959e72231d420ba1a34a1fa1a7ac60a35799c75ec93bac0e",
+      "id": "R02",
+      "description": "Kwiatowy poranek — pełna plansza z Albumem i kartą rośliny",
+      "status": "saved_original"
+    },
+    {
+      "id": "R03",
+      "source_name": null,
+      "description": "Róża i menu czynności z wcześniejszego obrazu w rozmowie",
+      "local_file": null,
+      "sha256": null,
+      "status": "not_in_uploaded_archive"
+    },
+    {
+      "source_name": "Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",
+      "local_file": "originals/R04-world-and-panels.jfif",
+      "bytes": 2875836,
+      "width": 1536,
+      "height": 2806,
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "b8baafa7b461e31c449fa6463d44eb261845c3f575a526ac5965040c6862d252",
+      "id": "R04",
+      "description": "Urządzanie, dom i Halina, podlewanie, sklep",
+      "status": "saved_original"
+    },
+    {
+      "source_name": "Gemini_Generated_Image_fxcwytfxcwytfxcw.jfif",
+      "local_file": "originals/R05-memories-walk-animals-workshop.jfif",
+      "bytes": 2688460,
+      "width": 1536,
+      "height": 2806,
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "d3898717c50c5058a122696c57b8318582a8a8cb8d0057eeed6f22b068d4d0c5",
+      "id": "R05",
+      "description": "Wspomnienia, spacer, zwierzęta, pracownia",
+      "status": "saved_original"
+    },
+    {
+      "source_name": "Gemini_Generated_Image_v82arqv82arqv82a.jfif",
+      "local_file": "originals/R06-festival-recipes-wardrobe.jfif",
+      "bytes": 2770763,
+      "width": 1536,
+      "height": 2752,
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "a81b7088dbdc4a3a6a60223e2e197ff91f8d87ebbff45f1c1675ba73bee7f13f",
+      "id": "R06",
+      "description": "Festiwal, przepisy, staw, garderoba — inspiracja oprawy",
+      "status": "saved_original"
+    },
+    {
+      "source_name": "Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif",
+      "local_file": "originals/R07-tasks-map-neighbors-collections.jfif",
+      "bytes": 2665817,
+      "width": 1536,
+      "height": 2806,
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "45be4f789696201b5f2a5799177101b15c5a94d89c46f23c9210fcdb06edba2c",
+      "id": "R07",
+      "description": "Zadania, mapa, sąsiedzi i kolekcje",
+      "status": "saved_original"
+    }
+  ]
+}

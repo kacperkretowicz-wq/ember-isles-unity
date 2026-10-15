@@ -1,10 +1,10 @@
 # Assety: najpierw użycie posiadanych oryginałów
 
-Przejrzano wszystkie 10 obrazów w folderze właściciela. Pięć plików w `ikony i assety do użycia` to **nieprzezroczyste plansze RGB z podpisami** (PNG color type 2), nie przezroczyste sprite sheety do automatycznego pocięcia. Ich funkcja: wskazać, co mamy i gdzie tego szukać. Produkcyjny sprite należy wziąć z oryginalnego pliku repo, zachowując jakość, alpha, maskę i anchor. Nie generować go ponownie i nie wprowadzać do gry miniatury z napisem.
+Przejrzano wszystkie 10 obrazów w folderze właściciela. Pięć plików w `ikony-i-assety-do-uzycia` to **nieprzezroczyste plansze RGB z podpisami** (PNG color type 2), nie przezroczyste sprite sheety do automatycznego pocięcia. Ich funkcja: wskazać, co mamy i gdzie tego szukać. Produkcyjny sprite należy wziąć z oryginalnego pliku repo, zachowując jakość, alpha, maskę i anchor. Nie generować go ponownie i nie wprowadzać do gry miniatury z napisem.
 
 ## Wszystkie lokalne plansze
 
-| ID | Dokładny plik w `../ikony i assety do użycia/` | Rozmiar | Co przedstawia | Status i użycie |
+| ID | Dokładny plik w `../ikony-i-assety-do-uzycia/` (w repo; na PC: `Mój ogródek\ikony i assety do użycia`) | Rozmiar | Co przedstawia | Status i użycie |
 |---|---|---:|---|---|
 | A01 | `05abb3423dbc1900a510cad885ae8f8e124ce1cb4f55b84d04f78ad44059dad1.png` | 1570×1540 | Kafelki roślin, nasion, dekoracji, przetworów | `istnieje-gotowe` jako indeks; oryginały do kwalifikacji. Sklep, album, ekwipunek |
 | A02 | `ff2afcb037605a94fd126b6f913014247934bc14e9f291232cad53758a7b0e45.png` | 1250×876 | UI kit, Kronika, rozetki, krople, plony i narzędzia | `istnieje-gotowe` jako indeks. Najwyższy priorytet importu używanych elementów |
@@ -16,7 +16,7 @@ Gwiazdka na planszach oznacza według raportu źródło poza ówczesnym masterem
 
 ## Wszystkie referencje i ich granice
 
-| Plik w `../referencje wizualne/` | Przejąć | Nie kopiować |
+| Plik w `ArtDirection/References/` (w repo; na PC: `Mój ogródek\referencje wizualne`) | Przejąć | Nie kopiować |
 |---|---|---|
 | `ui_kawaii_dialogue_1791276325973.jpg` | Halina, kartka Kroniki, krem, ramy, proporcje karty | Buźki kwiatów, angielskie nazwy, błędne teksty, stale zasłonięty dach |
 | `Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif` | Świat, dom, ogród, kształty sklepu i narzędzi | Dawny awatar, uśmiechnięte krople, sztywne ceny 150/300 |
@@ -24,7 +24,7 @@ Gwiazdka na planszach oznacza według raportu źródło poza ówczesnym masterem
 | `Gemini_Generated_Image_v82arqv82arqv82a.jfif` | Festyn, kuchnia, staw, warstwowość stroju jako materiał referencyjny | Wycofana garderoba gracza, odliczanie „znika na zawsze”, sztuczne teksty |
 | `Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif` | Mapa, sąsiedzi, Jan, kolekcje, układ kart zadań | Sterowana postać na mapie, buźki ikon, licznik 14/40 jako wartość kodu |
 
-Nazwy R01/R04 są historycznymi rolami referencji. Nie dopisujemy brakującego R03 i nie udajemy, że lokalnie znajduje się komplet siedmiu różnych plików. Jest pięć obrazów; inne repozytoryjne referencje wymagają manifestu, nie zgadywania po numerze.
+**Aktualizacja 15.10 (audyt):** w repo JS istnieje szósty oryginał **R02** (`R02-album-and-ui.png`, Album i UI); dodany do repo jako `Docs/Plan/Referencje/storybook-2026-10-06/R02-album-and-ui.png` razem z manifestem SHA-256. Mapa pliku Gemini → R04–R07 i zasady użycia każdej karty: `Docs/Plan/WZORCE_INDEX.md`. Nazwy R01/R04 są historycznymi rolami referencji. Nie dopisujemy brakującego R03 i nie udajemy, że lokalnie znajduje się komplet siedmiu różnych plików. Jest pięć obrazów; inne repozytoryjne referencje wymagają manifestu, nie zgadywania po numerze.
 
 Aktualizacja 14.10: import **wszystkich około 700 logicznych assetów 2D** z raportu A–H jest zatwierdzony, również zamknięty PR #714, `w7-pl-f-owoce-pnacza`, `w7-ha-1` i `w7-or-1`. Nie potrzebujemy ponownej zgody na sam import. Liczba jest szacunkiem raportu; manifest podaje faktyczną liczbę po deduplikacji, nie liczbę miniaturek lub plików @1x/@2x. Wycofana postać i garderoba gracza nie należą do produkcji.
 
