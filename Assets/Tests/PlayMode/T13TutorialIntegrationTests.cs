@@ -123,7 +123,7 @@ public class T13TutorialIntegrationTests
     }
 
     [UnityTest]
-    public IEnumerator BasiaPreviewRefusesPaymentAndIdleHelpDoesNotSpam()
+    public IEnumerator BasiaPreviewShowsThePriceAndIdleHelpDoesNotSpam()
     {
         string profile = Path.Combine(Application.persistentDataPath, "moj-ogrodek-unity-prototype-v1.json");
         string before = Hash(profile), beforeBak = Hash(profile + ".bak"), beforeTmp = Hash(profile + ".tmp");
@@ -177,11 +177,9 @@ public class T13TutorialIntegrationTests
         Assert.That(text, Does.Contain("2 monety"));
         Assert.That(text, Does.Not.Contain("150"));
         Assert.That(text, Does.Not.Contain("300"));
-        ((Button)Prop(view, "StallConfirmButton")).onClick.Invoke();
         Assert.That(F(save, "coins"), Is.EqualTo(coins));
         Assert.That(F(tutorial, "step"), Is.EqualTo("sell"));
         Assert.That(JsonUtility.ToJson((Array)F(save, "stock")), Is.EqualTo(lots));
-        Assert.That((string)Prop(garden, "LastStatus"), Does.Contain("monety się nie zmieniają"));
         Assert.That(root.GetComponentsInChildren<Animator>(true).Length, Is.EqualTo(0));
         Assert.That(Hash(profile), Is.EqualTo(before));
         Assert.That(Hash(profile + ".bak"), Is.EqualTo(beforeBak));

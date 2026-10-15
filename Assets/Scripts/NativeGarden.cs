@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; public GardenStallSave stall; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -511,6 +511,23 @@ public class NativeGarden : MonoBehaviour
         for(int i=0;i<weatherSprites.Length;i++){int index=previous==null?-1:Array.IndexOf(previous,weatherSprites[i]);weatherBaseColors[i]=index>=0?colors[index]:weatherSprites[i].color;}
     }
     void SetMobileSafeArea(){if(!safeArea||Screen.width<1)return;Rect area=Screen.safeArea;safeArea.anchorMin=area.position/new Vector2(Screen.width,Screen.height);safeArea.anchorMax=(area.position+area.size)/new Vector2(Screen.width,Screen.height);safeArea.offsetMin=safeArea.offsetMax=Vector2.zero;}
+    public void PrepareStallOffer(double nowMs)
+    {
+        var prepared = GardenStall.PrepareTutorialOffer(state, RuleForSpecies, nowMs);
+        if (prepared.changed) PersistTutorial();
+    }
+    public void ConfirmStallOffer()
+    {
+        var result = GardenStall.ConfirmPending(state, RuleForSpecies, NowMs());
+        if (result.changed) { displayedCoins = state.coins; PersistTutorial(); }
+        Status(result.message);
+    }
+    public void CancelStallOffer()
+    {
+        var result = GardenStall.CancelPending(state);
+        if (result.changed) { displayedCoins = state.coins; PersistTutorial(); }
+        Status(result.message);
+    }
     public void PersistTutorial(){UpdateHud();Save();}
     void EnsureTutorialView(){if(!hud||!coinsLabel||GetComponent<GardenTutorialView>()!=null)return;var view=gameObject.AddComponent<GardenTutorialView>();view.Configure(this);}
     void Save(){if(saveRepository!=null)saveRepository.Write(state);}

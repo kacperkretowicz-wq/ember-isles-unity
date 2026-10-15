@@ -3,7 +3,7 @@ using System;
 /// <summary>
 /// Four visible stages from onboarding.js: plant, water, harvest, sell.
 /// The one-time daisy gift uses GardenCultivationRules.GiftGrowMinutes (about 25 s).
-/// A normal daisy keeps the catalog 15 minutes. Sale confirmation is left for T14.
+/// A normal daisy keeps the catalog 15 minutes. GardenStall confirms the sale.
 /// This type does not spawn a player character.
 /// </summary>
 [Serializable]
@@ -19,8 +19,10 @@ public sealed class GardenTutorialSave
     public int idleDismissals;
     public bool helpAsked;
     public bool customerWaiting;
+    public bool saleClaimed;
     public string customerSpecies;
     public string customerQuality;
+    public string customerColor;
     public int customerCount;
     public int customerUnit;
     public string firstDayRevealed;
@@ -60,7 +62,6 @@ public static class GardenTutorial
     public const string CustomerWho = "basia";
     public const string CustomerName = "Basia zza płotu";
     public const string CustomerLine = "Pierwszy kwiatek z nowego ogródka? Biorę z radością!";
-    public const string SaleDeferred = "Tę sprzedaż dokończy kolejny krok. Liczba i kwota zostają na straganie, a monety się nie zmieniają.";
     // The garden is played by touch. No girl avatar is part of this tutorial.
     public const bool SpawnsPlayerAvatar = false;
 
@@ -186,6 +187,13 @@ public static class GardenTutorial
             return true;
         }
         if (tutorial.step != "sell") return false;
+        if (tutorial.saleClaimed)
+        {
+            tutorial.step = "done";
+            if (tutorial.completedAtMs <= 0) tutorial.completedAtMs = nowMs;
+            tutorial.customerWaiting = false;
+            return true;
+        }
         if (!HasCrop(save))
         {
             tutorial.step = "done";
@@ -319,13 +327,14 @@ public static class GardenTutorial
     public static bool PrepareCustomer(UnityGardenSave save, Func<string, PlantRule> ruleFor, double nowMs)
     {
         if (save?.tutorial == null || save.tutorial.step != "sell") return false;
-        if (!FirstCrop(save, out string species, out string quality, out int have) || have < 1)
+        if (!FirstCrop(save, out string species, out string quality, out string color, out int have) || have < 1)
         {
             save.tutorial.step = "done";
             save.tutorial.completedAtMs = nowMs;
             save.tutorial.customerWaiting = false;
             return true;
         }
+        if (save.tutorial.saleClaimed) return false;
         if (save.tutorial.customerWaiting) return false;
         var rule = ruleFor?.Invoke(species);
         if (rule == null || rule.productPrice < 0) return false;
@@ -333,6 +342,7 @@ public static class GardenTutorial
         save.tutorial.customerWaiting = true;
         save.tutorial.customerSpecies = species;
         save.tutorial.customerQuality = quality;
+        save.tutorial.customerColor = GardenCropSelection.EmptyColor(color);
         save.tutorial.customerCount = 1;
         save.tutorial.customerUnit = unit;
         return true;
@@ -347,9 +357,6 @@ public static class GardenTutorial
         return new GardenSalePreview(true, CustomerName, CustomerLine, tutorial.customerSpecies, tutorial.customerQuality, tutorial.customerCount, tutorial.customerUnit, total, null);
     }
 
-    // T14 performs the coin transfer. This refusal is intentional and changes nothing.
-    public static string RefuseSale(UnityGardenSave save) => SaleDeferred;
-
     static string Next(string step) => step switch
     {
         "welcome" => "plant",
@@ -361,11 +368,11 @@ public static class GardenTutorial
         _ => null
     };
 
-    static bool HasCrop(UnityGardenSave save) => FirstCrop(save, out _, out _, out int count) && count > 0;
+    static bool HasCrop(UnityGardenSave save) => FirstCrop(save, out _, out _, out _, out int count) && count > 0;
 
-    static bool FirstCrop(UnityGardenSave save, out string species, out string quality, out int count)
+    static bool FirstCrop(UnityGardenSave save, out string species, out string quality, out string color, out int count)
     {
-        species = null; quality = "plain"; count = 0;
+        species = null; quality = "plain"; color = null; count = 0;
         if (save?.stock == null) return false;
         foreach (var stock in save.stock)
         {
@@ -375,6 +382,7 @@ public static class GardenTutorial
                 if (lot == null || lot.count < 1) continue;
                 species = stock.species;
                 quality = string.IsNullOrEmpty(lot.quality) ? "plain" : lot.quality;
+                color = GardenCropSelection.EmptyColor(lot.color);
                 count = lot.count;
                 return true;
             }

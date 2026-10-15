@@ -313,7 +313,6 @@ public class T13TutorialTests
         Assert.That(F(preview, "count"), Is.EqualTo(1));
         Assert.That(F(preview, "unitCoins"), Is.EqualTo(2));
         Assert.That(F(preview, "totalCoins"), Is.EqualTo(2));
-        Assert.That(S("GardenTutorial", "RefuseSale", sale), Is.EqualTo(StatField("GardenTutorial", "SaleDeferred")));
         Assert.That(F(sale, "coins"), Is.EqualTo(coins));
         Assert.That(Step(sale), Is.EqualTo("sell"));
         Assert.That(JsonUtility.ToJson((Array)F(sale, "stock")), Is.EqualTo(lots));

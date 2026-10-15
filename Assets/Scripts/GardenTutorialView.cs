@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Runtime tutorial card, idle arrow and Basia's stall preview. Built in code, like the audio panel.
-/// It does not edit the scene, spawn a player character, or complete a sale.
+/// Runtime tutorial card, idle arrow and Basia's stall. Built in code, like the audio panel.
+/// Sprzedaj confirms the quoted lot. Anuluj and Zamknij leave the basket and the coins alone.
+/// It does not edit the scene or spawn a player character.
 /// </summary>
 public sealed class GardenTutorialView : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public sealed class GardenTutorialView : MonoBehaviour
     public Button WelcomeNextButton => welcomeNext;
     public Button ArrowDismissButton => arrowDismiss;
     public Button StallConfirmButton => stallConfirm;
+    public Button StallCancelButton => stallClose;
     public Button ParcelOpenButton => parcelOpen;
     public Text StepLabel => stepLabel;
     public int ArrowCount => arrow != null && arrow.activeSelf ? 1 : 0;
@@ -63,8 +65,9 @@ public sealed class GardenTutorialView : MonoBehaviour
         arrowDismiss = Button(arrow.transform, "Rozumiem", 0, -38, DismissArrow);
         stall = Card(root.transform, "Stragan", out stallBody);
         stallOpen = Button(guide.transform, "Stragan", 0, -68, () => { stall.SetActive(true); stall.transform.SetAsLastSibling(); });
-        stallConfirm = Button(stall.transform, "Sprzedaj", 0, -90, ConfirmSale);
-        stallClose = Button(stall.transform, "Zamknij", 0, -160, () => stall.SetActive(false));
+        stallConfirm = Button(stall.transform, "Sprzedaj", -80, -90, ConfirmSale);
+        stallClose = Button(stall.transform, "Anuluj", 80, -90, CancelSale);
+        Button(stall.transform, "Zamknij", 0, -160, CancelSale);
         parcel = Card(root.transform, "Paczuszka", out parcelBody);
         parcelOpen = Button(parcel.transform, "Otwórz paczuszkę", 0, -120, OpenParcel);
         Button(parcel.transform, "Zamknij", 0, -190, () => parcel.SetActive(false));
@@ -105,7 +108,16 @@ public sealed class GardenTutorialView : MonoBehaviour
         stallOpen.gameObject.SetActive(sell);
         if (!sell) stall.SetActive(false);
         else if (preview.ready)
-            stallBody.text = preview.customerName + "\n\n" + preview.line + "\n\nIlość: " + preview.count.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\nKwota: " + GardenTutorial.CoinPhrase(preview.totalCoins);
+        {
+            garden.PrepareStallOffer(nowMs);
+            string crop = preview.species;
+            var rule = garden.RuleForSpecies(preview.species);
+            if (rule != null && !string.IsNullOrEmpty(rule.name)) crop = rule.name;
+            stallBody.text = preview.customerName + "\n\n" + preview.line + "\n\n" + crop + " · " + GardenCropInventory.QualityName(preview.quality)
+                + "\nIlość: " + preview.count.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + "\nKwota: " + GardenTutorial.CoinPhrase(preview.totalCoins)
+                + "\n\nPotwierdź, jeśli cena i liczba się zgadzają.";
+        }
         else stallBody.text = "Basia zza płotu poczeka, aż w koszyku będzie plon.";
         var day = GardenFirstDay.Status(save, DateTime.Now);
         parcel.SetActive(day.visible);
@@ -160,7 +172,16 @@ public sealed class GardenTutorialView : MonoBehaviour
 
     void ConfirmSale()
     {
-        garden.Status(GardenTutorial.RefuseSale(garden.state));
+        if (garden == null) return;
+        garden.ConfirmStallOffer();
+        Redraw(Now());
+    }
+
+    void CancelSale()
+    {
+        if (garden == null) return;
+        garden.CancelStallOffer();
+        if (stall != null) stall.SetActive(false);
         Redraw(Now());
     }
 
