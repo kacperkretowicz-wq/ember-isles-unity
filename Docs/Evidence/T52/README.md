@@ -1,3 +1,69 @@
+# T52 v2 runda 3 — WYMAGA AKCEPTACJI WLASCICIELA
+
+Nowy kandydat po uwagach koordynatora Gemini z 15.10 ok. 12:03: **„7/10”, „recommendation=fix_first”** (cytat pól przekazanych w zleceniu; nie wykonano ponownej oceny). Końcową ocenę Gemini, wymaganą ≥8/10, wykonuje **koordynator po pushu**. Codex jej nie uruchamia. Zmiany uwzględniają nowsze decyzje właściciela 12:06/12:07: logiczny układ inspirowany 07, bez wymagania kopii 1:1 ani ławeczek przy rabatach.
+
+![Aktualny wynik i inspiracja 07](compare-07.png)
+![Tymczasowy pusty podgląd i 07](compare-07-empty.png)
+![Plan przed budową, uaktualniony przed drugim etapem](plan-r3.png)
+
+Plan: `Library/T52/plan-r3.png`, kopia w dowodach. Schemat stref i obrysów, wykonany skryptem przed zmianami sceny; po pierwszej próbie zaktualizowany przed następną zmianą. To rysunek planistyczny, nie nowy asset gry. Repo jest jedynym źródłem referencji. Koszt 0 kredytów, 0 pakietów, 0 nowych bitmap produkcyjnych.
+
+Dom i ganek po lewej, kamienne dojście przy Halinie. Identyczna siatka 3×2 zachowana, równe zerowe przerwy; dojście po obwodzie bez mebli i luźnych ozdób. Kącik Basi po prawej: oryginalny stół powiększony do szerokości 1u, ławka za stołem, krzesło po prawej na wysokości kolan. Drzewo ma osobną wolną strefę za rabatami. Brązowy płotek skrócony do dwóch przęseł za rabatami; jasny ciąg z dwóch przęseł w głębi po prawej, oba bez obrotu słupków i bez przecinania drzewa. Studnia przy prawej strefie pracy. Krzewy przy krawędziach, dolne zrównoważone po obu stronach.
+
+Wszystkie małe ławki przy rabatach, luźne kamienie, łaty ziemi, nadmiarowe przęsła, drugie drzewo i nadmiarowy krzew zachowane nieaktywne w `_Odlozone`. Niczego nie skasowano. Zachowano 6 rabat, 36 kwiatów i tożsamość stołu. `serialization-r3.json` porównuje ID ze stanem wejściowym. Importery, GUID, PPU, pivoty i oryginalna grafika chronionych obiektów bez zmian. Manifest pozostaje PENDING akceptacji.
+
+## Samokontrola — trzy iteracje
+
+Wszystkie kadry: Camera.Render → RenderTexture → ReadPixels → EncodeToPNG, bez Play/fokusu, bez retuszu. Iteracje tylko `Library/SelfCheck/iter1..3*.png`, nie commitowane. `after*.png` to dokładne kopie iteracji 3. Po pustym podglądzie renderery 36 kwiatów przywrócono w `finally`, końcowo scena otwarta ponownie z dysku. Pusty podgląd nie zmienia sceny produkcyjnej ani nie implementuje T13.
+
+| Kryterium | Iteracja 1 | Iteracja 2 | Iteracja 3, końcowa |
+|---|---|---|---|
+| Logika układu / plan | PASS: strefy wg szkicu; dom–dojście–rabaty–kącik | PASS: wydzielona wolna strefa drzewa | PASS: potwierdzone także na pustych rabatach |
+| Równa siatka i odstępy | PASS: 6 oryginalnych rabat, ten sam układ | PASS: bez zmian siatki | PASS: odchylenie osi <0,000001u; rozrzut odstępów <0,000001u |
+| Brązowy płotek bez zagrody | FAIL: dwie miniaturowe, niepołączone części | PASS: dwa większe przęsła w jednej linii, z dala od boków rabat | PASS: ciągłość bounds 0u, brak kolizji z rabatami/drzewem |
+| Jasny płot | FAIL: obrót 30° spłaszcza słupki, cztery oderwane fragmenty | PASS: dwa przęsła, oryginalny kąt i skala, ciągły bieg w głębi | PASS: brak obrotu i kolizji z drzewem, szczelina bounds 0u |
+| Dostęp do rabat / brak bałaganu | PASS: 0 ławeczek i luźnych dekoracji na obwodzie | PASS: wolna przestrzeń zamiast przypadkowych przedmiotów | PASS: wymagany pas 0,30u; zmierzone minimum ok.0,50u |
+| Kącik Basi | PASS: stół odsłonięty; ławka za daleko w lewo | PASS: ławka za stołem, krzesło po prawej; studnia obok | PASS: gap stołu do rabat ok.0,091u; siedzisko przy kolanach |
+| Drzewo / kolizje | PASS: drzewo odsunięte od domu, plan wymaga lepszego sąsiedztwa ławki | PASS: osobny punkt tła, meble i płoty rozdzielone | PASS: 0 AABB kolizji płot/meble vs drzewo/rabaty; meble między sobą też 0 |
+| Dom, ganek, Halina / ścieżka | PASS: widoczne | PASS: dom 45,83% szerokości kadru, ganek nad dojściem | PASS: Halina na ścieżce, ganek i kamienne dojście czytelne |
+| Zdzisław, cień, brak zwierząt | PASS: zachowane | PASS | PASS: 0 aktywnych zwierząt, cień kontaktowy działa |
+| Dock5 / Safe Area / panel rośliny | PASS | PASS | PASS: 540×960 i 390×844; panel domyślnie ukryty, HUD poza ogrodem |
+| Chronione obiekty / brak awatara | PASS: 6/36/stół, avatar i zwierzęta w archiwum | PASS | PASS po reloadzie |
+| Spójna skala kategorii | PASS NPC i rabat; literalny wyjątek z poprzednich rund pozostaje | PASS kategorii; dom zmniejszony punktowo dla wolnej strefy drzewa | PASS kategorii; literalne proporcje NPC/dom nadal EXCEPTION, nie liczbowy PASS |
+
+Iteracja 3 obejmuje cztery otwarte i ocenione rendery: `after.png`, `after-empty.png`, `after-390.png`, `after-empty-390.png`. Po kompilacji walidator wskazał dirty=true; zapis i reload usunęły ten FAIL. Końcowa samokontrola nowych wymagań PASS. Jawne braki assetów i literalne proporcje poniżej pozostają ograniczeniami do odbioru.
+
+## Walidator i lokalne testy
+
+`layout-validator-r3.json`: **49/49 PASS** na zapisanej scenie. Nowe asercje: równość przerw, wspólna siatka izometryczna, lista dozwolonych ról aktywnych obiektów, brak małych ławek i luźnych dekoracji, 0 kolizji płot/meble–rabaty/drzewo, dokładne odległości prostokątów rendererów od wielokąta rabat i wolny pas dostępu 0,30u. Pozostałe: 6/36/43, skale kategorii, sąsiedztwo stołu, ciągłość ścieżki i płotów, brak zwierząt, dock5, dom/rabaty poza HUD i kamera/Safe Area w obu rozdzielczościach, cień kontaktowy, panel rośliny domyślnie zamknięty. Celowy Y-sort kwiatów/rąk/NPC z ich stanowiskiem nie jest kolizją brył.
+
+Nowe lokalne wyniki: **EditMode 29/29 PASS, PlayMode 3/3 PASS**, 0 FAIL/skip. XML + JSON: `editmode-r3.*`, `playmode-r3.*`. Uruchomione tylko `run-unity-batch.ps1`, osobny detached worktree `Library/T52/R3Validation`, baza `6cb77fb` + snapshot wszystkich aktualnych śledzonych źródeł po merge main. `test-source-r3.json`: zgodność 3787 źródeł przed testami i kodu/sceny po testach. Trzy automatycznie zmienione pliki GDKEditionAutoGen w kopii zachowano w Library/r3-backup i odtworzono po testach; brak takich zmian w żywym projekcie. Library kopiowana robocopy z poprzedniej kopii R2. Żywy projekt nie uruchamiał testów ani Play Mode. Pierwsza próba EditMode miała 19/29 PASS i 10 błędów SetUp: po kopii cache `NativeGarden.GetClass()` zwracało NULL, scena w kopii miała 6 brakujących komponentów. Diagnostyczny import skryptu i sceny oraz kolejny start odtworzyły mapowanie; helper zachowano poza Assets w Library. Źródła produkcyjne nie wymagały zmian. Pierwsza próba zachowana w `editmode-r3-attempt1.*`, nie zastępuje końcowego PASS.
+
+## Git, referencje i ograniczenia
+
+Zwykły merge `origin/main` **7cbc77a** w jednym końcowym commicie z poprawkami. Konflikt `.github/workflows/ci.yml` rozwiązany dokładną wersją `main`: self-hosted `[self-hosted, windows, unity]`, BOK-016 / bok016-ember. STAN zachowuje treść main i dopiski T52. Końcowo Play=false, dirty=false, scena z dysku, 6/36/43, normalny profil SHA256 bez zmian (`2fd0558dda47a4a7ede5811c0f3e36fc4a2e3c3964acf6c767370baa51968ca1`), brak dialog-alert.txt. Bez automatyzacji okien. Bez rebase/force/merge PR/pushu main/restartu CI/etykiety playmode. `Docs/Plan` tylko odczyt; pliki `AgentScripts/*` i iteracje nie commitowane.
+
+Otwarte obrazy wzorców:
+
+- `Docs/Plan/Referencje/T52/07-owner-ref.jpg`
+- `Docs/Plan/Referencje/T52/01-R01-halina-kronika-ogrodu.jpg`
+- `ArtDirection/References/ui_kawaii_dialogue_1791276325973.jpg` (oryginał R01)
+- `Docs/Plan/Referencje/T52/02-R04-panel2-halina-dom-rabaty.jpg`
+- `Docs/Plan/Referencje/T52/04-JS-threejs-ogrod-6-rabat.png`
+- `Docs/Plan/Referencje/wycinki/06-R05-pies-buda-plot.jpg` (tylko kierunek płotu)
+
+Przeczytano kartę T52, WZORCE_INDEX i dokumenty z linii „Dokumenty” (decyzje, wskazane rozdziały biblii, QA, historyczna tabela skali, layout R01). Otworzono też istniejące warianty sprite'ów płotu przy wyborze zamiennika.
+
+Brak **białego krzesła i prostego białego przęsła** pozostaje zgłoszeniem do **T06/Scenario**. Najlepsze obecne zamienniki: oryginalne drewniane krzesło (jego sylwetka przypomina siedzisko/małą ławkę) i kremowa zamknięta furtka, powtórzona w ciąg. Nie generowano bitmap ani nie wydawano Unity AI.
+
+Literalne proporcje karty pozostają EXCEPTION odziedziczonym z wcześniejszych rund: NPC pełne płótno/rabata = 0,888 (cel 1,2–1,4), dom/NPC = 1,364 (cel 2,5–3). Pełne przezroczyste płótno rigu nie jest sylwetką; zestaw literalnych ograniczeń z szerokością bloku i oryginalną proporcją domu jest sprzeczny, wyliczenie w historii poniżej. Nowsza decyzja 12:06/12:07 stawia na sensowną kompozycję i zgodność kategorii. Walidator zachowuje jawny EXCEPTION, nie zamienia go w liczbowy PASS. To odbiór lokalny Editor/batchmode; telefonu i finalnej oceny ≥8/10 jeszcze nie potwierdzono.
+
+---
+
+## Historia — runda 2 i runda 1
+
+Poniższe wyniki i opisy są historyczne. Wspólne `after*.png` i `compare-*.png` powyżej pokazują już rundę 3; starsze wyniki techniczne mają własne nazwy r1/r2.
+
 # T52 v2 — runda 2, 15.10.2026
 
 **WYMAGA AKCEPTACJI WŁAŚCICIELA.** Codex 2 przejął rolę jedynego operatora Unity PID 37020. Start `9b51b5f`; zwykły merge `origin/main` `d831443` → `0e5a403`. Jedyny konflikt: STAN, zachowano main + wpis T52. Przygotowanie i przywrócenie scen przez AgentAutomation, bez fokusu/Play w żywym projekcie. Nie scalono PR #12. Koszt: 0 kredytów, 0 pakietów.

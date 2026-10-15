@@ -1,12 +1,19 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 11:15 (Europe/Warsaw), Grok Bot (koordynator) — decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
+> Ostatnia aktualizacja: 15.10.2026 11:35 (Europe/Warsaw), Grok Bot (koordynator) — CI na self-hosted runnerze BOK-016 (#32); wcześniej decyzje właściciela 11:12 (dok 5 wejść, start 6 pustych rabat, zwierzęta w T31).
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 11:10 — CI na self-hosted runnerze BOK-016 (decyzja właściciela 11:03)
+- Pierwszy zielony run: PR #32, 15.10 11:08–11:29 (EditMode 16/16, licencja Unity OK obok otwartego Editora). Minuty GitHub-hosted wyczerpane / blokada płatności do 1.11, więc CI działa na **darmowym self-hosted runnerze na PC BOK-016**: nazwa `bok016-ember`, etykiety `self-hosted,windows,unity,bok016`, katalog `C:\actions-runner\ember`, checkout w `C:\actions-runner\ember\_work` (**nigdy** żywy `ember-unity`).
+- Uruchamianie: zadanie Harmonogramu `EmberActionsRunner` (przy logowaniu użytkownika `kretowicz_k`, ukryte przez `start-hidden.vbs`, log `runner-console.log`). Konto użytkownika (licencja Unity). Nie jest usługą Windows (brak hasła domenowego) - **działa tylko po zalogowaniu i przy włączonym PC**.
+- Workflow `ci.yml`: plan/test/ci na `[self-hosted, windows, unity]`, Unity 6000.6.5f1 bezpośrednio (`-batchmode -nographics -runTests`, ukryte okno, `EMBER_AGENT_MODE=1`), `Library/` zostaje między runami. Reguły bez zmian: concurrency, pomijanie Docs/*.md/draftów, PlayMode tylko z etykietą `playmode` / ręcznie, wymagany check `ci`. Android ręcznie, nadal GitHub-hosted (do 1.11 nie ruszy).
+- Jeden runner = jeden job naraz (kolejka). Batch Unity runnera działa równolegle z otwartym Editorem na innym projekcie (ta sama licencja).
+- Health check co 30 min: `Get-Process Runner.Listener` + status runnera w `gh api repos/kacperkretowicz-wq/ember-isles-unity/actions/runners` (`online`); gdy nie działa: `Start-ScheduledTask EmberActionsRunner`.
 
 ## 15.10.2026 11:12 — decyzje właściciela: dok, start, zwierzęta
 
@@ -297,3 +304,17 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 - Nowy wynik rundy 2: batchmode EditMode **29/29 PASS**, 0 FAIL/skip (XML w dowodach); PlayMode uruchomiony w tej samej osobnej kopii. Pierwsza próba nie doszła do testów z powodu filtra kopiowania cache; brakujące ColorBlock/UnlockReloadAssembliesTask uzupełniono z poprzedniej Library, bez instalacji lub edycji pakietów.
 
 - Runda 2: **PlayMode 3/3 PASS**, EditMode 29/29 PASS, LayoutValidator 42/42 PASS. Samokontrola nowych punktów PASS, odziedziczony jawny wyjątek literalnych proporcji NPC/dom i braki białych mebli/płotu pozostają do odbioru. Dowody after/after-empty + porównania 07 i dodatkowe 390×844. 4902 wcześniejsze ID zachowane, +14 ID przycisku. Normalny profil SHA256 bez zmian; scena Play=false/dirty=false/6/36/43. Jeden push przygotowany; Gemini tylko koordynator, PR12 WYMAGA AKCEPTACJI WLASCICIELA.
+
+- Publikacja rundy 2: HEAD **6cb77fb**, jeden zwykły push; PR12 opis zaktualizowany. Nowy origin/main **7cbc77a** (PR32 self-hosted CI) doszedł po merge d831443: podgląd merge-tree wykazuje nowy konflikt .github/workflows/ci.yml. GitHub CONFLICTING, brak checks (nie PASS). Bez drugiego merge/pushu, restartu CI i merge PR. Ten odczyt publikacji dopisany lokalnie po jedynym pushu; koordynator uzgadnia nowy CI. Scena z dysku: Play=false/dirty=false, 6/36/43, 42/42 PASS.
+
+## T52 v2 runda 3 — w toku (15.10.2026)
+
+Codex 2, jedyny operator Editora w rundzie. Merge origin/main 7cbc77a w toku; konflikt ci.yml rozwiązany wersją main (self-hosted bok016-ember). Poprawki po ocenie koordynatora Gemini 7/10, fix_first; lokalne testy rundy 3 jeszcze niewykonane. Kopia stanu wejściowego: Library/T52/r3-backup.
+
+- Runda 3: plan PNG przed zmianami, korekta właściciela 12:06/12:07 uwzględniona. Samokontrola 3 iteracje; 49/49 LayoutValidator PASS po zapisie/reloadzie. Wszystkie ławki przy obwodzie i luźne kamienie/łaty odłożone, 2 krótkie ciągi płotów, osobne miejsce drzewa, odsłonięty kącik Basi. Rabaty bez zmian: równy zerowy odstęp, dozwolone role, 0 kolizji płot/meble–drzewo/rabaty, wolny pas dostępu .30u. Świeże 540x960/390x844 + puste podglądy; lokalny batchmode EM/PM jeszcze w toku.
+
+- Runda 3, pierwsza próba EM: 19/29 PASS, 10 błędów SetUp (brak NativeGarden po wczytaniu sceny w kopii), bez wejścia w asercje T02/T52. Hashe 3787 źródeł zgodne. Diagnostyka/reimport sceny i skryptu tylko w batch kopii, wynik próby zachowany jako editmode-r3-attempt1.*. Nie jest to końcowy wynik testów.
+
+- Runda 3: ponowiony EditMode **29/29 PASS**, 0 FAIL/skip. W pierwszym starcie po skopiowaniu cache mapowanie MonoScript było niegotowe (NativeGarden.GetClass=NULL, 6 brakujących komponentów w kopii); diagnostyczny import + kolejny start odtworzył mapowanie. Źródła produkcyjne bez zmian. PlayMode batchmode w toku.
+
+- **Końcowy wynik rundy 3: LayoutValidator 49/49 PASS, EditMode 29/29 PASS, PlayMode 3/3 PASS**. 3 iteracje samokontroli, 4916/4916 ID sceny zachowane, świeże PNG 540x960 i 390x844 (pełne/puste) oraz plan-r3 i porównania. Scena z dysku: Play=false/dirty=false, 6/36/43, normalny profil hash bez zmian, dialog-alert.txt nie istnieje. Test-source-r3: źródła zgodne; tylko automatyczne 3 pliki SDK w kopii zachowano i odtworzono po testach. Jeden końcowy commit zawiera merge 7cbc77a i poprawki, jeden push na gałąź T52; bez merge PR/main push. PR12 WYMAGA AKCEPTACJI WLASCICIELA, Gemini >=8/10 robi dopiero koordynator. Braki białych assetów T06/Scenario i jawny wyjątek proporcji NPC/dom opisane w README.

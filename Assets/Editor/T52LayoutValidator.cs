@@ -52,23 +52,23 @@ public static class T52LayoutValidator
         Check("Halina at porch path",Gap(Box(g.halina),house)<.6f,Gap(Box(g.halina),house),"Porch neighborhood < 0.6");
         Check("Zdzislaw at beds",g.beds.Min(b=>Gap(Box(Find("Pan Zdzis")),b.soil.bounds))<.7f,g.beds.Min(b=>Gap(Box(Find("Pan Zdzis")),b.soil.bounds)),"Adjacent bed neighborhood < 0.7");
         var low=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Niski płotek")).OrderBy(t=>t.name).ToArray();
-        Check("Rear bed perimeter fence",low.Length==5&&low.Select(t=>Box(t).size.x).Max()-low.Select(t=>Box(t).size.x).Min()<.01f,low.Length,"Five equal panels span two rear-left and three rear-right edges");
+        Check("Open rear garden boundary",low.Length==2&&low.Select(t=>Box(t).size.x).Max()-low.Select(t=>Box(t).size.x).Min()<.01f,low.Length,"Two equal panels behind beds; no side enclosure");
         float lowGap=Enumerable.Range(1,low.Length-1).Max(i=>Gap(Box(low[i-1]),Box(low[i])));
         Check("Brown fence continuity",lowGap<=.02f,lowGap,"Consecutive panel bounds gap <= 0.02");
         var rear=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Tylny płot")).OrderBy(t=>t.name).ToArray();
         float rearGap=Enumerable.Range(1,rear.Length-1).Max(i=>Gap(Box(rear[i-1]),Box(rear[i])));
-        Check("Pale picket continuity",rear.Length==4&&rearGap<=.02f,rearGap,"Four pale existing picket gate panels; consecutive bounds gap <= 0.02");
+        Check("Pale picket continuity",rear.Length==2&&rearGap<=.02f,rearGap,"Two pale existing picket gate panels; consecutive bounds gap <= 0.02");
         Check("Pale picket artwork",rear.All(t=>AssetDatabase.GetAssetPath(t.GetComponent<SpriteRenderer>().sprite).EndsWith("w7-or-1-gate-default_2x-2b004896af42.png")),rear.Select(t=>AssetDatabase.GetAssetPath(t.GetComponent<SpriteRenderer>().sprite)),"Palest existing closed picket asset; straight white fence unavailable (documented)");
         var tree=Box(w.Find("tree-left"));
         Check("Tree behind beds",tree.min.y>block.center.y&&tree.center.x>house.center.x,new{treeMin=tree.min.y,blockCenter=block.center.y},"Between house and right side of rear beds");
         var seats=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Ławeczka")).ToArray();
-        float seatGap=seats.Max(t=>frames.Min(b=>Gap(Box(t),b)));
-        Check("Small benches touch bed edges",seats.Length==2&&seatGap<.03f,seatGap,"Two front-edge benches, renderer gap <= 0.03");
+        Check("No benches in bed access",seats.Length==0,seats.Select(t=>t.name),"Owner 12:06/12:07: no benches before or around beds");
         var path=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Ciągła")).OrderBy(t=>t.name).ToArray();
         float pathGap=Enumerable.Range(1,path.Length-1).Max(i=>Gap(Box(path[i-1]),Box(path[i])));
         Check("Continuous stone path",path.Length==6&&pathGap<.03f,pathGap,"Six existing-texture paving diamonds, gap <= 0.02");
         Check("Path reaches porch",Gap(Box(path[0]),house)<.15f,Gap(Box(path[0]),house),"First paving section meets porch bounds");
-        Check("Sparse lawn accents",w.Cast<Transform>().Count(t=>t.name.StartsWith("T52 Łata ziemi"))==2&&w.Cast<Transform>().Count(t=>t.name.StartsWith("T52 Kamienie"))==4,new{earth=2,rockGroups=4},"2 earth patches and 4 existing three-rock groups");
+        var loose=w.Cast<Transform>().Where(t=>t.gameObject.activeInHierarchy&&(t.name.StartsWith("T52 Kamienie")||t.name.StartsWith("T52 Łata ziemi"))).ToArray();
+        Check("No loose decorative clutter",loose.Length==0,loose.Select(t=>t.name),"Owner 12:06: loose stones and earth accents archived");
         var roots=w.Cast<Transform>().Where(t=>t.gameObject.activeInHierarchy&&t.name!="Malowana trawa"&&t.GetComponentsInChildren<SpriteRenderer>().Any(r=>r.sprite&&r.enabled)).ToArray();
         var outside=roots.Select(t=>new{t.name,v=View(Box(t))}).Where(r=>r.v.xMin<0||r.v.xMax>1||r.v.yMin<0||r.v.yMax>1).ToArray();
         Check("All authored art inside camera",outside.Length==0,outside.Select(r=>new{r.name,bounds=r.v.ToString()}),"Full renderer bounds within orthographic 9:16 camera");
@@ -113,8 +113,48 @@ public static class T52LayoutValidator
         var collisionProps=new[]{w.Find("table"),w.Find("chair"),Find("T52 Ławka przy stole"),w.Find("tree-left"),g.well};
         var collisions=new List<string>();for(int a=0;a<collisionProps.Length;a++)for(int b=a+1;b<collisionProps.Length;b++){
             var aa=Box(collisionProps[a]);var bb=Box(collisionProps[b]);float x=Mathf.Min(aa.max.x,bb.max.x)-Mathf.Max(aa.min.x,bb.min.x);float y=Mathf.Min(aa.max.y,bb.max.y)-Mathf.Max(aa.min.y,bb.min.y);
-            if(x>.1f&&y>.1f)collisions.Add(collisionProps[a].name+" / "+collisionProps[b].name+" "+x.ToString("F3")+" x "+y.ToString("F3"));}
-        Check("No unintended prop overlaps",collisions.Count==0,collisions,"Table/chair/bench/tree/well AABB intersection must be <= 0.1 on at least one axis; intended bed/flower Y-sort excluded");
+            if(x>.001f&&y>.001f)collisions.Add(collisionProps[a].name+" / "+collisionProps[b].name+" "+x.ToString("F3")+" x "+y.ToString("F3"));}
+        Check("No unintended prop overlaps",collisions.Count==0,collisions,"Table/chair/bench/tree/well AABB intersection must be <= .001 on at least one axis; intended bed/flower Y-sort excluded");
+        // A shared affine lattice defines equal edge gaps and axis alignment, rather than loose visual estimates.
+        var centers=g.beds.Select(b=>(Vector2)b.soil.bounds.center).ToArray();
+        var axisA=(centers[2]-centers[0])*.5f;var axisB=centers[3]-centers[0];
+        float gridError=Enumerable.Range(0,6).Max(i=>Vector2.Distance(centers[i],centers[0]+(i%3)*axisA+(i/3)*axisB));
+        Check("Isometric bed lattice alignment",gridError<.02f,gridError,"All 6 bed centers on shared isometric axes; deviation < .02u");
+        float edgeNormalA=1f/Mathf.Sqrt(1f/(dx*dx)+1f/(dy*dy));
+        var edgeGaps=new List<float>();
+        for(int i=0;i<6;i++)foreach(int j in new[]{i%3<2?i+1:-1,i<3?i+3:-1})if(j>=0){var delta=centers[j]-centers[i];edgeGaps.Add((Mathf.Abs(delta.x)/dx+Mathf.Abs(delta.y)/dy-2)*edgeNormalA);}
+        float gapSpread=edgeGaps.Max()-edgeGaps.Min();
+        Check("Equal diamond edge gaps",gapSpread<=.02f&&edgeGaps.Min()>=-.02f&&edgeGaps.Max()<=.02f,new{gaps=edgeGaps,spread=gapSpread},"Uniform zero gap retained; spread <= .02u, no soil overlap beyond .02u");
+        var obstacles=low.Concat(rear).Concat(new[]{w.Find("table"),w.Find("chair"),Find("T52 Ławka przy stole")}).ToArray();
+        var overlap=new List<string>();
+        bool Intersects(Bounds a,Bounds b)=>Mathf.Min(a.max.x,b.max.x)-Mathf.Max(a.min.x,b.min.x)>.001f&&Mathf.Min(a.max.y,b.max.y)-Mathf.Max(a.min.y,b.min.y)>.001f;
+        foreach(var o in obstacles){foreach(var bed in g.beds)if(Intersects(Box(o),bed.soil.bounds))overlap.Add(o.name+" / "+bed.root.name);if(Intersects(Box(o),tree))overlap.Add(o.name+" / tree");}
+        Check("Fences and furniture clear of tree and beds",overlap.Count==0,overlap,"0 projected XY renderer AABB overlaps; .001u numerical epsilon");
+        // Exact XY distance from an obstacle renderer rectangle to the outer bed hull.
+        var polygon=new[]{centers[0]+new Vector2(-dx,0),centers[3]+new Vector2(0,dy),centers[5]+new Vector2(dx,0),centers[2]+new Vector2(0,-dy)};
+        float SegmentDistance(Vector2 p,Vector2 a,Vector2 b){var v=b-a;return Vector2.Distance(p,a+v*Mathf.Clamp01(Vector2.Dot(p-a,v)/v.sqrMagnitude));}
+        float Cross(Vector2 a,Vector2 b)=>a.x*b.y-a.y*b.x;
+        bool SegmentsIntersect(Vector2 a,Vector2 b,Vector2 c,Vector2 d){float den=Cross(b-a,d-c);if(Mathf.Abs(den)<.000001f)return false;float u=Cross(c-a,b-a)/den,t=Cross(c-a,d-c)/den;return u>=0&&u<=1&&t>=0&&t<=1;}
+        bool InHull(Vector2 p){bool inside=false;for(int i=0,j=polygon.Length-1;i<polygon.Length;j=i++)if((polygon[i].y>p.y)!=(polygon[j].y>p.y)&&p.x<(polygon[j].x-polygon[i].x)*(p.y-polygon[i].y)/(polygon[j].y-polygon[i].y)+polygon[i].x)inside=!inside;return inside;}
+        var accessHits=new List<string>();float minAccess=float.MaxValue;
+        foreach(var o in obstacles.Concat(new[]{w.Find("tree-left"),g.well})){
+            var b=Box(o);var rect=new[]{new Vector2(b.min.x,b.min.y),new Vector2(b.max.x,b.min.y),new Vector2(b.max.x,b.max.y),new Vector2(b.min.x,b.max.y)};
+            bool inside=rect.Any(InHull)||polygon.Any(p=>p.x>=b.min.x&&p.x<=b.max.x&&p.y>=b.min.y&&p.y<=b.max.y);float distance=float.MaxValue;
+            for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+                var a=rect[i];var aa=rect[(i+1)%4];var v=polygon[j];var vv=polygon[(j+1)%4];
+                if(SegmentsIntersect(a,aa,v,vv))inside=true;
+                distance=Mathf.Min(distance,Mathf.Min(Mathf.Min(SegmentDistance(a,v,vv),SegmentDistance(aa,v,vv)),Mathf.Min(SegmentDistance(v,a,aa),SegmentDistance(vv,a,aa))));
+            }
+            if(inside)distance=0;minAccess=Mathf.Min(minAccess,distance);if(distance<.30f)accessHits.Add(o.name+" distance="+distance);
+        }
+        Check("Bed access band unobstructed",accessHits.Count==0,new{hits=accessHits,minimumClearance=minAccess},"Outer diamond hull + .30u access band free of furniture, fences, tree and well; exact polygon/rectangle distances; porch path and working NPC are intentional access");
+        string Role(Transform t){if(t.name=="Malowana trawa")return "ground";if(t.name.StartsWith("Domek"))return "house/porch";if(g.beds.Any(b=>b.root==t))return "bed/flower";if(people.Contains(t))return "NPC";if(t.name.StartsWith("T52 Ciągła"))return "path";if(low.Contains(t)||rear.Contains(t))return "fence";if(collisionProps.Contains(t))return t==g.well?"well":t.name=="tree-left"?"tree":"seating/work corner";if(t.name.StartsWith("bush-"))return "edge shrub";return null;}
+        var roleList=roots.Select(t=>new{t.name,role=Role(t)}).ToArray();
+        Check("Only allowed garden roles",roleList.All(r=>r.role!=null),roleList,"Every active illustrated world root has an explicit allowed role; ground is the garden substrate");
+        var shrubs=roots.Where(t=>t.name.StartsWith("bush-")).ToArray();
+        Check("Shrubs remain on balanced edges",shrubs.All(t=>Mathf.Abs(Box(t).center.x)>=2.4f)&&shrubs.Count(t=>Box(t).center.x<0)>=1&&shrubs.Count(t=>Box(t).center.x>0)>=1,shrubs.Select(t=>new{t.name,x=Box(t).center.x}),"Edge shrubs abs(x)>=2.4u, both left and right sides");
+        float borderLineError=0;foreach(var line in new[]{low,rear}){var a=Box(line[0]).center;var b=Box(line[line.Length-1]).center;foreach(var t in line)borderLineError=Mathf.Max(borderLineError,SegmentDistance(Box(t).center,a,b));}
+        Check("Boundary grid alignment",borderLineError<.02f&&low.All(t=>Quaternion.Angle(t.rotation,Quaternion.identity)<.01f)&&rear.All(t=>Quaternion.Angle(t.rotation,Quaternion.identity)<.01f),borderLineError,"Straight isometric border runs, original upright posts, no arbitrary roll");
         measurements["npcRigHeightToBedWidth"]=npc/first.size.x; measurements["houseHeightToNpcRigHeight"]=house.size.y/npc;
         measurements["literalNpcTarget"]=new JArray(1.2,1.4); measurements["literalHouseTarget"]=new JArray(2.5,3.0);
         // The owner explicitly allows a documented rig exception in correction item 9.
@@ -124,5 +164,5 @@ public static class T52LayoutValidator
         return result;
     }
     public static string Hash(string path){using(var h=System.Security.Cryptography.SHA256.Create())return BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(path))).Replace("-","").ToLowerInvariant();}
-    public static JObject WriteReport(){var r=Validate();Directory.CreateDirectory("Docs/Evidence/T52");File.WriteAllText("Docs/Evidence/T52/layout-validator-r2.json",r.ToString());return r;}
+    public static JObject WriteReport(){var r=Validate();Directory.CreateDirectory("Docs/Evidence/T52");File.WriteAllText("Docs/Evidence/T52/layout-validator-r3.json",r.ToString());return r;}
 }

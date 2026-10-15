@@ -5,6 +5,10 @@ name: CI
 # - zmiany tylko w Docs/** lub *.md nie odpalaja Unity (job "ci" i tak raportuje sukces)
 # - drafty PR nie odpalaja Unity
 # - PlayMode tylko recznie (workflow_dispatch) albo z etykieta "playmode" na PR
+# Self-hosted runner na PC BOK-016 (decyzja wlasciciela 15.10 11:03, minuty GitHub wyczerpane):
+# - wszystkie joby na [self-hosted, windows, unity] (runner bok016-ember, C:\actions-runner\ember, konto uzytkownika)
+# - Unity 6000.6.5f1 wolane bezposrednio w batchmode -nographics (bez GameCI/docker, bez okien)
+# - checkout w _work runnera, NIGDY zywy projekt ember-unity; Library zostaje miedzy runami (cache lokalny)
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
@@ -27,112 +31,128 @@ concurrency:
 
 env:
   UNITY_VERSION: 6000.6.5f1
-  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+  UNITY_EXE: C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe
+  LIVE_PROJECT: C:\Users\kretowicz_k\Documents\Codex\2026-10-12\new-chat\work\ember-unity
+  EMBER_AGENT_MODE: "1"
 
 jobs:
   plan:
     name: plan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows, unity]
+    timeout-minutes: 5
     outputs:
       run_tests: ${{ steps.p.outputs.run_tests }}
       modes: ${{ steps.p.outputs.modes }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - id: p
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EVENT: ${{ github.event_name }}
           DRAFT: ${{ github.event.pull_request.draft }}
           ACTION: ${{ github.event.action }}
           LABEL: ${{ github.event.label.name }}
           LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
           PLAYMODE_INPUT: ${{ inputs.playmode }}
         run: |
-          run=true
-          if [ "$EVENT" = "pull_request" ]; then
-            if [ "$DRAFT" = "true" ]; then run=false; echo "Draft PR - pomijam Unity"; fi
-            if [ "$ACTION" = "labeled" ] && [ "$LABEL" != "playmode" ]; then run=false; echo "Inna etykieta - pomijam"; fi
-            code=$(git diff --name-only "$BASE" "$HEAD" | grep -Ev '^Docs/|\.md$' || true)
-            if [ -z "$code" ]; then run=false; echo "Tylko dokumentacja - pomijam Unity"; fi
-          fi
-          modes='["editmode"]'
-          if [ "$EVENT" = "workflow_dispatch" ] && [ "$PLAYMODE_INPUT" != "false" ]; then modes='["editmode","playmode"]'; fi
-          if echo "$LABELS" | grep -q '"playmode"'; then modes='["editmode","playmode"]'; fi
-          echo "run_tests=$run" >> "$GITHUB_OUTPUT"
-          echo "modes=$modes" >> "$GITHUB_OUTPUT"
-          echo "run_tests=$run modes=$modes"
+          $ErrorActionPreference = 'Stop'
+          $run = $true
+          if ($env:EVENT -eq 'pull_request') {
+            if ($env:DRAFT -eq 'true') { $run = $false; 'Draft PR - pomijam Unity' }
+            if ($env:ACTION -eq 'labeled' -and $env:LABEL -ne 'playmode') { $run = $false; 'Inna etykieta - pomijam' }
+            $files = @(gh api "repos/$env:REPO/pulls/$env:PR/files" --paginate --jq '.[].filename')
+            if ($LASTEXITCODE -ne 0) { throw 'Nie moge pobrac listy plikow PR' }
+            $code = @($files | Where-Object { $_ -notmatch '^Docs/' -and $_ -notmatch '\.md$' })
+            if ($code.Count -eq 0) { $run = $false; 'Tylko dokumentacja - pomijam Unity' }
+          }
+          $modes = '["editmode"]'
+          if ($env:EVENT -eq 'workflow_dispatch' -and $env:PLAYMODE_INPUT -ne 'false') { $modes = '["editmode","playmode"]' }
+          if ($env:LABELS -match '"playmode"') { $modes = '["editmode","playmode"]' }
+          $r = if ($run) { 'true' } else { 'false' }
+          "run_tests=$r" | Add-Content -Path $env:GITHUB_OUTPUT -Encoding ascii
+          "modes=$modes" | Add-Content -Path $env:GITHUB_OUTPUT -Encoding ascii
+          "run_tests=$r modes=$modes"
 
   test:
     name: Unity tests (${{ matrix.testMode }})
     needs: [plan]
     if: needs.plan.outputs.run_tests == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows, unity]
+    timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         testMode: ${{ fromJson(needs.plan.outputs.modes) }}
     steps:
-      - uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          android: false
-          tool-cache: false
-          swap-storage: false # Preserve runner swap: Unity PlayMode was killed with exit 137.
-      - name: Add memory headroom for Unity tests
-        run: |
-          swapPath="$RUNNER_TEMP/unity-tests.swap"
-          sudo fallocate -l 8G "$swapPath"
-          sudo chmod 600 "$swapPath"
-          sudo mkswap "$swapPath"
-          sudo swapon "$swapPath"
-          free -h
       - uses: actions/checkout@v4
         with:
           lfs: true
-      - uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-test-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: |
-            Library-test-
-            Library-
-      - uses: game-ci/unity-test-runner@v4
-        id: tests
-        with:
-          unityVersion: ${{ env.UNITY_VERSION }}
-          testMode: ${{ matrix.testMode }}
-          customParameters: -job-worker-count 2 -nographics
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          checkName: ${{ matrix.testMode }} test results
-          artifactsPath: test-results-${{ matrix.testMode }}
+          clean: false   # zachowaj Library/ miedzy runami (lokalny cache)
+      - name: Clean checkout (bez Library)
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          git clean -ffdx -e Library/ -e Logs/ -e UserSettings/
+          git lfs pull
+      - name: Run Unity ${{ matrix.testMode }} (batchmode, -nographics, ukryte okno)
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        env:
+          TEST_MODE: ${{ matrix.testMode }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $proj = (Get-Location).Path.TrimEnd('\')
+          if ($proj -ieq $env:LIVE_PROJECT) { throw "STOP: $proj to zywy projekt Editora" }
+          foreach ($p in Get-CimInstance Win32_Process -Filter "Name='Unity.exe'") {
+            if ($p.CommandLine -and $p.CommandLine.Replace('/','\') -match ([regex]::Escape($proj) + '(\\|"|\s|$)')) { throw "STOP: projekt $proj jest juz otwarty przez Unity PID $($p.ProcessId)" }
+          }
+          $platform = if ($env:TEST_MODE -eq 'playmode') { 'PlayMode' } else { 'EditMode' }
+          $out = Join-Path $env:RUNNER_TEMP "test-results-$env:TEST_MODE"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $log = Join-Path $out 'unity.log'
+          $res = Join-Path $out 'results.xml'
+          $a = @('-batchmode','-nographics','-accept-apiupdate','-projectPath',"`"$proj`"",'-logFile',"`"$log`"",
+                 '-runTests','-testPlatform',$platform,'-testResults',"`"$res`"")
+          $proc = Start-Process -FilePath $env:UNITY_EXE -ArgumentList $a -WindowStyle Hidden -PassThru
+          if (-not $proc.WaitForExit(80 * 60000)) { $proc.Kill(); throw 'TIMEOUT 80 min' }
+          $code = $proc.ExitCode
+          if (Test-Path $log) { Get-Content $log -Tail 40 }
+          if (-not (Test-Path $res)) { throw "Brak wynikow testow (exit=$code) - patrz unity.log w artefakcie" }
+          [xml]$x = Get-Content $res -Raw
+          $r = $x.'test-run'
+          $summary = "$platform exit=$code total=$($r.total) passed=$($r.passed) failed=$($r.failed) skipped=$($r.skipped)"
+          $summary
+          "### $summary" | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding ascii
+          foreach ($t in $x.SelectNodes("//test-case[@result='Failed']")) {
+            "::error title=$($t.fullname)::$($t.failure.message.'#cdata-section')"
+          }
+          if ($code -ne 0 -or [int]$r.failed -gt 0 -or [int]$r.total -eq 0) { exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: test-results-${{ matrix.testMode }}
-          path: ${{ steps.tests.outputs.artifactsPath }}
+          path: ${{ runner.temp }}/test-results-${{ matrix.testMode }}
           retention-days: 7
 
   # Single required status check for branch protection
   ci:
     name: ci
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows, unity]
     needs: [plan, test]
     if: always()
+    timeout-minutes: 5
     steps:
-      - run: |
-          if [ "${{ needs.plan.result }}" != "success" ]; then echo "plan failed"; exit 1; fi
-          if [ "${{ needs.plan.outputs.run_tests }}" != "true" ]; then echo "Unity pominiete (docs/draft)"; exit 0; fi
-          if [ "${{ needs.test.result }}" != "success" ]; then
-            echo "Tests failed: ${{ needs.test.result }}"; exit 1
-          fi
+      - shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          if ("${{ needs.plan.result }}" -ne "success") { "plan failed"; exit 1 }
+          if ("${{ needs.plan.outputs.run_tests }}" -ne "true") { "Unity pominiete (docs/draft)"; exit 0 }
+          if ("${{ needs.test.result }}" -ne "success") { "Tests failed: ${{ needs.test.result }}"; exit 1 }
 
   build-android:
     name: Build Android
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest   # GitHub-hosted, tylko recznie; do 1.11 zablokowane limitem minut
     needs: [test]
     if: github.event_name == 'workflow_dispatch'  # Android tylko recznie (decyzja 14.10)
     steps:
@@ -154,6 +174,10 @@ jobs:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: Android
           androidExportType: androidPackage
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: android-build
