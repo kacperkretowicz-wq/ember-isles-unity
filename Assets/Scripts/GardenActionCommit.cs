@@ -177,6 +177,7 @@ public static class GardenActionCommit
         plant.cycles++;
         plant.growth = rule.family == "perennial" ? .45f : 0;
         plant.planted = rule.family == "perennial";
+        plant.gift = false;
         if (plant.planted) GardenHarvestState.Begin(save, plant, callback.nowMs, true);
         save.harvests++;
         var record = Remember(save, operationId, cycleId, "harvest", callback, crop.count, crop.quality, species, callback.nowMs);
