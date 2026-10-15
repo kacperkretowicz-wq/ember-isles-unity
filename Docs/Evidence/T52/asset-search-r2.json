@@ -1,0 +1,23 @@
+{
+  "query": "chair across Assets/ImportedEmber incl. Inbox",
+  "openedAll": true,
+  "files": [
+    {
+      "path": "Assets/ImportedEmber/chair.png",
+      "sha256": "33ee8a03731f51c249c6863325727198323b93dfcccd87362de2fe75bad3decf",
+      "visual": "wooden chair; no white variant"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Icons/a2-04-chair_2x-677fe5560324.png",
+      "sha256": "677fe55603246d230fe4df53e2c3e411276a16a4a48c954ebcb025004f0e8914",
+      "visual": "wooden chair; no white variant"
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/a2-04-chair_2x-33ee8a03731f.png",
+      "sha256": "33ee8a03731f51c249c6863325727198323b93dfcccd87362de2fe75bad3decf",
+      "visual": "wooden chair; no white variant"
+    }
+  ],
+  "credits": 0,
+  "packagesInstalled": 0
+}

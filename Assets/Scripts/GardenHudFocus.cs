@@ -20,6 +20,16 @@ public sealed class GardenHudFocus : MonoBehaviour
     public bool DrawerControlsSuppressed { get; private set; }
     public float StatusOpacity => statusVisibility ? statusVisibility.alpha : 1f;
 
+    public bool HasBedSelection { get; private set; }
+    public void ShowBedSelection(bool show)
+    {
+        HasBedSelection = show;
+        bool visible = show && !(garden && garden.sheet && garden.sheet.activeInHierarchy);
+        SetControls(selectionVisibility, visible);
+        SetControls(waterVisibility, visible);
+        SetControls(harvestVisibility, visible);
+    }
+
     static readonly string[] PersistentFragments = {
         "brakuje", "nie udało", "nie można", "nie ma poprawnego", "nie odpowiada",
         "przekracza limit", "błąd", "błędu", "nie zapis", "zegar się przestawił",
@@ -96,10 +106,10 @@ public sealed class GardenHudFocus : MonoBehaviour
         bool drawer = garden.sheet && garden.sheet.activeInHierarchy;
         KeepPersistentUiAboveDrawers();
         DrawerControlsSuppressed = drawer;
-        SetControls(selectionVisibility, !drawer);
+        SetControls(selectionVisibility, !drawer && HasBedSelection);
         SetControls(weatherVisibility, !drawer);
-        SetControls(waterVisibility, !drawer);
-        SetControls(harvestVisibility, !drawer);
+        SetControls(waterVisibility, !drawer && HasBedSelection);
+        SetControls(harvestVisibility, !drawer && HasBedSelection);
 
         string message = garden.statusLabel.text;
         if (!string.Equals(observedMessage, message, StringComparison.Ordinal))
@@ -143,13 +153,17 @@ public sealed class GardenHudFocus : MonoBehaviour
         float currencyFit = Mathf.Min(1, width / 514f);
         Place(currencyRow, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -10), new Vector2(514, 64));
         if (currencyRow) currencyRow.localScale = Vector3.one * currencyFit;
-        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 64));
+        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 80));
         if (navigationButtons != null)
             for (int i = 0; i < navigationButtons.Length; i++) {
                 Place(navigationButtons[i], Vector2.one * .5f, Vector2.one * .5f,
                     new Vector2((i + .5f - navigationButtons.Length * .5f) * width / navigationButtons.Length, 0),
-                    new Vector2(width / navigationButtons.Length - 6, 64));
-                if (navigationTexts[i]) navigationTexts[i].rectTransform.sizeDelta = new Vector2(width / navigationButtons.Length - 12, 24);
+                    new Vector2(width / navigationButtons.Length - 6, 80));
+                if (navigationTexts[i]) {
+                    navigationTexts[i].horizontalOverflow = HorizontalWrapMode.Overflow;
+                    navigationTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
+                    navigationTexts[i].rectTransform.sizeDelta = new Vector2(width / navigationButtons.Length - 4, 28);
+                }
             }
         float actionWidth = (width - 12f) * .5f;
         Place(waterRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2(-(actionWidth + 12f) * .5f, 104), new Vector2(actionWidth, 64));

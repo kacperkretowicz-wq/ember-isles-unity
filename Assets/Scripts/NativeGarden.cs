@@ -111,7 +111,7 @@ public class NativeGarden : MonoBehaviour
         if(changeSpeciesButton)changeSpeciesButton.onClick.AddListener(()=>ShowTab(5));
         visitorOrigin=visitor.position;cozyVisitor=visitor.GetComponent<CozyProceduralAnimator>();visitor.gameObject.SetActive(false);rain.Stop();
         flowerScale=new Vector3[beds.Length]; for(int i=0;i<beds.Length;i++){flowerScale[i]=beds[i].flowers[0].transform.localScale;UpdateBed(i);}
-        SetMobileSafeArea(); SelectBed(0); UpdateHud();
+        SetMobileSafeArea(); SelectBed(0); GetComponent<GardenHudFocus>()?.ShowBedSelection(false); UpdateHud();
         var returnGrowth=SettleCultivation(false);Save();
         if(returnGrowth.clockRepaired)Status("Zegar się przestawił. Ogród liczy czas od teraz i nic nie przepadło.");
         else if(returnGrowth.newlyReady>0)Status("Witaj z powrotem! Do zbioru dojrzało "+returnGrowth.newlyReady+" rabatek.");
@@ -152,6 +152,7 @@ public class NativeGarden : MonoBehaviour
             int nearest=-1;float nearestDistance=float.PositiveInfinity;
             for(int i=0;i<beds.Length;i++)if(Array.Exists(hits,h=>h.transform.IsChildOf(beds[i].root))){float distance=((Vector2)(beds[i].root.position+Vector3.up*.35f-pos)).sqrMagnitude;if(distance<nearestDistance){nearest=i;nearestDistance=distance;}}
             if(nearest>=0){SelectBed(nearest);return;}
+            GetComponent<GardenHudFocus>()?.ShowBedSelection(false);
             if(Array.Exists(hits,h=>h.transform.IsChildOf(halina))){halinaAnimator?.SetTrigger("Greet");ShowTab(4);return;}
             var neighbour=NeighbourAnimator(hits);
             if(neighbour){neighbour.SetTrigger("Greet");Status(neighbour.gameObject.name.StartsWith("Basia")?"Basia uchyla głowę na powitanie.":"Pan Zdzisław kiwa głową.");return;}
@@ -188,7 +189,7 @@ public class NativeGarden : MonoBehaviour
         if(!IsRaining)return new GardenCultivationRules.Weather(18,0,8,45);
         return new GardenCultivationRules.Weather(16,1,14,82);
     }
-    public void SelectBed(int i){SelectedBed=Mathf.Clamp(i,0,beds.Length-1);selection?.Select(SelectedBed);UpdateHud();}
+    public void SelectBed(int i){SelectedBed=Mathf.Clamp(i,0,beds.Length-1);selection?.Select(SelectedBed);UpdateHud();GetComponent<GardenHudFocus>()?.ShowBedSelection(true);}
     public void WaterSelected(){SettleBeforeAction();if(busy||state?.plants==null||!state.plants[SelectedBed].planted)return;if(GardenCultivationRules.IsFlooded(state.plants[SelectedBed].moisture)){DrainSelected();return;}var result=ReceiveCareCallback(null,"water",SelectedBed,GardenMotion.Reduced);if(!result.committed&&!result.duplicate&&!string.IsNullOrEmpty(result.message))Status(result.message);}
     public void DrainSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;var p=state.plants[SelectedBed];var rule=beds[SelectedBed].rule;if(p.moisture<=rule.moistureMax)return;p.moisture=rule.moistureMax-5;p.stress=0;AddCarePoints(2);story?.Record("drain",1);CompletedActions++;UpdateBed(SelectedBed);UpdateHud();Save();Status("Odsączono mokrą ziemię. Wilgotność wróciła do bezpiecznego zakresu.");}
     public Vector3 WateringPosition(int index)=>GardenNavigation.World(GardenNavigation.Ground(beds[index].root.position)+new Vector2(-1.64f,-.27f));
@@ -377,7 +378,7 @@ public class NativeGarden : MonoBehaviour
         waterLabel.GetComponent<GardenCounterPulse>()?.Arrive();Destroy(o);
     }
     static long VisitorWindow()=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/7200000; // source VISITOR_WINDOW_MS: 2 hours
-    public void ToggleWeather(){SettleBeforeAction();IsRaining=!IsRaining;if(IsRaining){rain.Play();guestTime=0;visitorClaimed=state.rainRewardWindow==VisitorWindow();visitorLeaving=false;visitor.position=visitorOrigin;visitor.gameObject.SetActive(!visitorClaimed);Status(visitorClaimed?"Deszcz podlewa ogród. Gość odebrał już swój prezent.":"Pada. Do ogrodu wskoczył królik — dotknij go!");}else{rain.Stop();visitor.gameObject.SetActive(false);Status("Chmury odpływają. Kwiaty wciąż się kołyszą.");}UpdateHud();Save();}
+    public void ToggleWeather(){SettleBeforeAction();IsRaining=!IsRaining;if(IsRaining){rain.Play();guestTime=0;visitorClaimed=state.rainRewardWindow==VisitorWindow();visitorLeaving=false;visitor.position=visitorOrigin;visitor.gameObject.SetActive(!visitorClaimed && visitor.parent.gameObject.activeInHierarchy);Status(!visitor.gameObject.activeInHierarchy?"Pada. Deszcz podlewa ogród.":visitorClaimed?"Deszcz podlewa ogród. Gość odebrał już swój prezent.":"Pada. Do ogrodu wskoczył królik — dotknij go!");}else{rain.Stop();visitor.gameObject.SetActive(false);Status("Chmury odpływają. Kwiaty wciąż się kołyszą.");}UpdateHud();Save();}
     public void ClaimGuest(){if(!IsRaining||visitorClaimed||!visitor.gameObject.activeSelf||state.rainRewardWindow==VisitorWindow())return;visitorClaimed=true;state.rainRewardWindow=VisitorWindow();story?.Record("observe",1);Reward(visitor.position,12);CompletedActions++;Status("Królik zostawił prezent: 12 monet.");StartCoroutine(GuestLeave());}
     IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);}
     public void ShowTab(int tab){sheet.SetActive(true);sheetPortrait.enabled=tab==4;
@@ -388,7 +389,16 @@ public class NativeGarden : MonoBehaviour
         else dialogue.text="Narzędzia\n\nDotknij rabatki, potem wybierz Podlej lub Zbierz.\n\nPodlewaj suche rabatki. Dojrzałe kwiaty możesz zebrać i sprzedać.";
         chronicle?.Apply(tab);seedShop?.Apply(tab);journal?.Apply(tab);workshop?.Apply(tab);
     }
-    public void ShowPage(int page){if(page==0)CloseSheet();else ShowTab(page==1?3:page==2?4:0);}
+    public void ShowPage(int page)
+    {
+        // Reuse existing drawers; full decoration/album content belongs to T26/T28.
+        GetComponent<GardenHudFocus>()?.ShowBedSelection(false);
+        if(page==0) ShowTab(0);
+        else if(page==1) ShowTab(1);
+        else if(page==2){ShowTab(2);dialogue.text="Urządź\n\nStół Basi, ławki i krzesło są już w ogrodzie.\nKatalog dekoracji pojawi się w kolejnym etapie.";}
+        else if(page==3) ShowTab(4);
+        else if(page==4){ShowTab(2);dialogue.text="Album\n\nTu znajdziesz kolekcje i wspomnienia z ogrodu.\nAlbum zostanie udostępniony w kolejnym etapie.";}
+    }
     public void CloseSheet(){sheet.SetActive(false);}
     void UpdateBed(int i){var p=state.plants[i];int phase=p.growth>=1?3:p.growth>=.62f?2:p.growth>=.25f?1:0;foreach(var f in beds[i].flowers){f.enabled=p.planted;f.sprite=beds[i].phases[phase];}beds[i].soil.sprite=p.moisture< beds[i].rule.moistureMin?drySoil:p.moisture>85?wetSoil:normalSoil;GardenBedSoilTint.Paint(beds[i].soil,p.moisture,beds[i].rule.moistureMin);}
     public void RefreshBedVisual(int index){if(index>=0&&index<beds.Length)UpdateBed(index);}

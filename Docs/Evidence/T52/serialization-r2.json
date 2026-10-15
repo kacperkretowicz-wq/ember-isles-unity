@@ -1,0 +1,10 @@
+{
+  "beforeIds": 4902,
+  "afterIds": 4916,
+  "removedIds": [],
+  "addedIds": 14,
+  "sceneSha256": "f85f3803ef61a55bf99e56a5779c2d20ca6ca6bd5f3fc65a5b2ace8fe6fa8348",
+  "protectedRoots": 43,
+  "sourceCommit": "9b51b5f",
+  "mergeCommit": "0e5a403"
+}

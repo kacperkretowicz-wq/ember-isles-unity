@@ -42,9 +42,9 @@ public static class T52LayoutValidator
         Check("NPC category equality",heights.All(h=>Mathf.Abs(h-npc)<.001f),heights,"Equal full-canvas rig height within 0.001 world units");
         Check("House width",house.size.x/fw>=.45f&&house.size.x/fw<=.60f,house.size.x/fw,"Reference composition: 45–60% frame width");
         Check("Furniture waist scale",table.size.y/npc>=.40f&&table.size.y/npc<=.55f,table.size.y/npc,"Table renderer height 40–55% NPC full rig canvas height");
-        Check("Chair scale",chair.size.y/npc>=.28f&&chair.size.y/npc<=.36f,chair.size.y/npc,"Chair height 28–36% NPC full rig canvas height");
+        Check("Chair scale",chair.size.y/npc>=.48f&&chair.size.y/npc<=.58f,chair.size.y/npc,"Owner r2: chair height 48–58% full NPC canvas; seat at knee level");
         float tableGap=g.beds.Min(b=>Gap(table,b.soil.bounds));
-        Check("Table beside bed block",tableGap<.45f&&table.center.x>first.center.x,tableGap,"Table nearest bed gap < 0.45 world units, on right side");
+        Check("Table beside bed block",tableGap<.3f&&table.center.x>first.center.x,tableGap,"Table nearest bed gap < 0.30 world units, on right side");
         var bench=Box(Find("T52 Ławka przy stole"));
         Check("Bench behind table",bench.center.y>table.center.y&&Gap(bench,table)<.3f,new{gap=Gap(bench,table),y=bench.center.y-table.center.y},"Behind table with gap < 0.3");
         Check("Chair right of table",chair.center.x>table.center.x&&Gap(chair,table)<.6f,Gap(chair,table),"Chair to right, gap < 0.6");
@@ -54,10 +54,10 @@ public static class T52LayoutValidator
         var low=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Niski płotek")).OrderBy(t=>t.name).ToArray();
         Check("Rear bed perimeter fence",low.Length==5&&low.Select(t=>Box(t).size.x).Max()-low.Select(t=>Box(t).size.x).Min()<.01f,low.Length,"Five equal panels span two rear-left and three rear-right edges");
         float lowGap=Enumerable.Range(1,low.Length-1).Max(i=>Gap(Box(low[i-1]),Box(low[i])));
-        Check("Brown fence continuity",lowGap<.03f,lowGap,"Consecutive panel bounds gap < 0.03");
+        Check("Brown fence continuity",lowGap<=.02f,lowGap,"Consecutive panel bounds gap <= 0.02");
         var rear=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Tylny płot")).OrderBy(t=>t.name).ToArray();
         float rearGap=Enumerable.Range(1,rear.Length-1).Max(i=>Gap(Box(rear[i-1]),Box(rear[i])));
-        Check("Pale picket continuity",rear.Length==4&&rearGap<.03f,rearGap,"Four pale existing picket gate panels; consecutive bounds gap < 0.03");
+        Check("Pale picket continuity",rear.Length==4&&rearGap<=.02f,rearGap,"Four pale existing picket gate panels; consecutive bounds gap <= 0.02");
         Check("Pale picket artwork",rear.All(t=>AssetDatabase.GetAssetPath(t.GetComponent<SpriteRenderer>().sprite).EndsWith("w7-or-1-gate-default_2x-2b004896af42.png")),rear.Select(t=>AssetDatabase.GetAssetPath(t.GetComponent<SpriteRenderer>().sprite)),"Palest existing closed picket asset; straight white fence unavailable (documented)");
         var tree=Box(w.Find("tree-left"));
         Check("Tree behind beds",tree.min.y>block.center.y&&tree.center.x>house.center.x,new{treeMin=tree.min.y,blockCenter=block.center.y},"Between house and right side of rear beds");
@@ -66,7 +66,7 @@ public static class T52LayoutValidator
         Check("Small benches touch bed edges",seats.Length==2&&seatGap<.03f,seatGap,"Two front-edge benches, renderer gap <= 0.03");
         var path=w.Cast<Transform>().Where(t=>t.name.StartsWith("T52 Ciągła")).OrderBy(t=>t.name).ToArray();
         float pathGap=Enumerable.Range(1,path.Length-1).Max(i=>Gap(Box(path[i-1]),Box(path[i])));
-        Check("Continuous stone path",path.Length==6&&pathGap<.03f,pathGap,"Six existing-texture paving diamonds, gap < 0.03");
+        Check("Continuous stone path",path.Length==6&&pathGap<.03f,pathGap,"Six existing-texture paving diamonds, gap <= 0.02");
         Check("Path reaches porch",Gap(Box(path[0]),house)<.15f,Gap(Box(path[0]),house),"First paving section meets porch bounds");
         Check("Sparse lawn accents",w.Cast<Transform>().Count(t=>t.name.StartsWith("T52 Łata ziemi"))==2&&w.Cast<Transform>().Count(t=>t.name.StartsWith("T52 Kamienie"))==4,new{earth=2,rockGroups=4},"2 earth patches and 4 existing three-rock groups");
         var roots=w.Cast<Transform>().Where(t=>t.gameObject.activeInHierarchy&&t.name!="Malowana trawa"&&t.GetComponentsInChildren<SpriteRenderer>().Any(r=>r.sprite&&r.enabled)).ToArray();
@@ -77,6 +77,34 @@ public static class T52LayoutValidator
         Check("HUD does not cover garden",hudHits.Length==0,hudHits.Select(r=>new{r.name,bounds=r.v.ToString()}),"Top HUD <= 15%, bottom HUD <= 20.1%; includes status-on state");
         var focus=g.GetComponent<GardenHudFocus>();
         Check("Status stays in HUD band",focus&&focus.statusCard.anchoredPosition.y>=-81&&focus.statusCard.rect.height<=64.01f,focus?new[]{focus.statusCard.anchoredPosition.y,focus.statusCard.rect.height}:new float[0],"Message top 80, height <= 64 reference pixels");
+        var forbidden=UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+            .Where(t=>t.gameObject.scene==g.gameObject.scene && t.gameObject.activeInHierarchy &&
+                (t.GetComponent<GardenButterfly>() || System.Text.RegularExpressions.Regex.IsMatch(t.name,@"(?i)^(Królik|Pies|Ptak|Motyl|Butterfly|Rabbit|Dog|Bird|Animal|Zwierzę)($|[ ·_-])"))).ToArray();
+        Check("No active garden animals",forbidden.Length==0,forbidden.Select(t=>t.name),"0 active animal roots; archived intact for T31");
+        var labels=new[]{"Sklep","Spiżarnia","Urządź","Okolica","Album"};
+        Check("Five Polish dock entrances",g.tabs.Length==5&&g.tabs.Select(b=>b.GetComponentInChildren<UnityEngine.UI.Text>().text).SequenceEqual(labels),g.tabs.Select(b=>b.name),"Owner decision 15.10 11:12, in this order; existing sprites");
+        Check("Care panel contextual and closed",focus&&!focus.HasBedSelection&&focus.selectionVisibility.alpha==0&&focus.waterVisibility.alpha==0&&focus.harvestVisibility.alpha==0,new[]{focus.selectionVisibility.alpha,focus.waterVisibility.alpha,focus.harvestVisibility.alpha},"No selected bed panel in authored idle view");
+        Check("Safe Area stretches",g.safeArea.anchorMin==Vector2.zero&&g.safeArea.anchorMax==Vector2.one,g.safeArea.rect.ToString(),"Stretch anchors; runtime applies Screen.safeArea");
+        var matrix=new JArray();
+        foreach(var resolution in new[]{new Vector2Int(540,960),new Vector2Int(390,844)})foreach(var insets in new[]{Vector2.zero,new Vector2(44,34)}){
+            float scale=resolution.x/540f,viewHeight=6f*resolution.y/resolution.x;
+            float cameraY=c.transform.position.y+insets.x*6f/resolution.x;
+            Rect Project(Bounds b)=>Rect.MinMaxRect((b.min.x-c.transform.position.x)/6f+.5f,(b.min.y-cameraY)/viewHeight+.5f,(b.max.x-c.transform.position.x)/6f+.5f,(b.max.y-cameraY)/viewHeight+.5f);
+            Rect Ui(RectTransform t){var corners=new Vector3[4];t.GetWorldCorners(corners);var pts=corners.Select(p=>g.safeArea.InverseTransformPoint(p)).ToArray();
+                float bottom=t.anchorMin.y<.5f?insets.y+(pts.Min(p=>p.y)-g.safeArea.rect.yMin)*scale:resolution.y-insets.x-(g.safeArea.rect.yMax-pts.Min(p=>p.y))*scale;
+                return new Rect((pts.Min(p=>p.x)+270)*scale/resolution.x,bottom/resolution.y,(pts.Max(p=>p.x)-pts.Min(p=>p.x))*scale/resolution.x,(pts.Max(p=>p.y)-pts.Min(p=>p.y))*scale/resolution.y);}
+            var hud=new[]{focus.navigationRow,focus.currencyRow,focus.taskChip,focus.statusCard,g.weatherButton.transform as RectTransform}.Select(Ui).ToArray();
+            var subjects=new[]{new{name="house",bounds=house}}.Concat(g.beds.Select((b,i)=>new{name="bed "+(i+1),bounds=Box(b.root)}));
+            var hits=subjects.Select(x=>new{x.name,rect=Project(x.bounds)}).Where(x=>x.rect.xMin<0||x.rect.xMax>1||x.rect.yMin<0||x.rect.yMax>1||hud.Any(h=>h.Overlaps(x.rect))).Select(x=>x.name).ToArray();
+            bool within=hud.All(h=>h.yMin>=insets.y/resolution.y-.0001f&&h.yMax<=1-insets.x/resolution.y+.0001f);
+            Check("HUD / house / six beds "+resolution+" safe="+insets,hits.Length==0&&within,new{hits,within},"Measured saved UI rects, width-fit camera; also safe insets top44/bottom34px");
+            matrix.Add(new JObject{["resolution"]=resolution.ToString(),["safeInsets"]=insets.ToString(),["hud"]=JArray.FromObject(hud.Select(h=>h.ToString())),["hits"]=JArray.FromObject(hits)});
+        }
+        measurements["hudDeviceMatrix"]=matrix;
+        var contact=w.GetComponentsInChildren<GardenContactShadow>().Single(x=>x.name=="Cień Zdzisława");
+        Check("Zdzislaw grounded shadow",contact.enabled&&contact.IsGrounded&&contact.tint.a>0&&contact.tint.a<=.28f&&contact.GetComponent<MeshRenderer>().enabled&&contact.GetComponent<MeshFilter>().sharedMesh,new{alpha=contact.tint.a,grounded=contact.IsGrounded},"Visible enabled contact mesh follows NPC foot; alpha <= .28");
+        float chairSeat=chair.min.y+chair.size.y*.42f,basiaKnee=Box(w.Find("Basia")).min.y+npc*.28f;
+        Check("Chair seat at Basia knees",Mathf.Abs(chairSeat-basiaKnee)<.16f,new{chairSeat,basiaKnee,error=Mathf.Abs(chairSeat-basiaKnee)},"Seat artwork ~42% chair height vs knee anchor ~28% rig canvas, max .16u");
         var inactive=w.Find("_Odlozone");Check("Avatar inactive",inactive&&!inactive.gameObject.activeSelf&&inactive.Cast<Transform>().Any(t=>t.name.Contains("Dziewczynka")&&!t.gameObject.activeInHierarchy),inactive?inactive.childCount:0,"Girl retained only inactive in archive");
         // Ground occupancy uses the isometric soil diamond rather than its overlapping AABB.
         // Sprite alpha margins and intentional Y-sort (flowers, NPC hands, benches at beds) are not solid collisions.
@@ -96,5 +124,5 @@ public static class T52LayoutValidator
         return result;
     }
     public static string Hash(string path){using(var h=System.Security.Cryptography.SHA256.Create())return BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(path))).Replace("-","").ToLowerInvariant();}
-    public static JObject WriteReport(){var r=Validate();Directory.CreateDirectory("Docs/Evidence/T52");File.WriteAllText("Docs/Evidence/T52/layout-validator-r1.json",r.ToString());return r;}
+    public static JObject WriteReport(){var r=Validate();Directory.CreateDirectory("Docs/Evidence/T52");File.WriteAllText("Docs/Evidence/T52/layout-validator-r2.json",r.ToString());return r;}
 }

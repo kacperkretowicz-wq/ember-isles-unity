@@ -291,3 +291,9 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 - Zlecony merge origin/main d831443: konflikt wyłącznie STAN; zachowano pełną wersję main i ten wpis T52. Kod/scena bez konfliktów. Przygotowanie przez AgentAutomation.PrepareForExternalChange, bez fokusu.
 - Historyczna runda 1: LayoutValidator 32/32, EM 29/29, PM 2/2, Gemini 8/10 według koordynatora. Nowa runda: dock 5 pozycji, bez zwierząt, podgląd pustego startu, krzesło/Halina/cień Zdzisława. Wyniki nowej rundy oczekują.
 - Zakres zapisu: scena i manifest ochrony, GardenHudFocus/nawigacja, T52 validator/testy, dowody T52, STAN, opis PR12 i raport przekazania. 0 kredytów/pakietów; brak merge PR.
+
+- Runda 2: zmiany sceny i UI zapisane; samokontrola w 4 etapach (próbki diagnostyczne w etapach), 6/36 i reload po pustym podglądzie. LayoutValidator 42/42 PASS (nowy wynik); macierz 540×960/390×844, Safe Area pełna i top44/bottom34. Osobna kopia Library/T52/R2Validation z bazą 0e5a403 i jawną listą źródeł, Library przez robocopy z poprzedniej kopii T07. Testy batchmode w toku, bez Play/fokusu w żywym Editorze.
+
+- Nowy wynik rundy 2: batchmode EditMode **29/29 PASS**, 0 FAIL/skip (XML w dowodach); PlayMode uruchomiony w tej samej osobnej kopii. Pierwsza próba nie doszła do testów z powodu filtra kopiowania cache; brakujące ColorBlock/UnlockReloadAssembliesTask uzupełniono z poprzedniej Library, bez instalacji lub edycji pakietów.
+
+- Runda 2: **PlayMode 3/3 PASS**, EditMode 29/29 PASS, LayoutValidator 42/42 PASS. Samokontrola nowych punktów PASS, odziedziczony jawny wyjątek literalnych proporcji NPC/dom i braki białych mebli/płotu pozostają do odbioru. Dowody after/after-empty + porównania 07 i dodatkowe 390×844. 4902 wcześniejsze ID zachowane, +14 ID przycisku. Normalny profil SHA256 bez zmian; scena Play=false/dirty=false/6/36/43. Jeden push przygotowany; Gemini tylko koordynator, PR12 WYMAGA AKCEPTACJI WLASCICIELA.
