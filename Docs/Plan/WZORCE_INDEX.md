@@ -8,6 +8,7 @@ Jedno źródło prawdy dla wyglądu. Pełne wymagania danej karty (co brać, cze
 
 | Skrót | Plik w repo | Co przedstawia | Nadrzędność |
 |---|---|---|---|
+| MAPA-v3 | `Docs/Plan/Architektura_mapy_v3/` (README, `architektura-mapy-v3.png`, `makieta-v3-start.png`, `makieta-v3-mapa-oddalona.png`, `skala-v3.md`, `szkic-wlasciciela-14-47.jpg`) | **Architektura mapy v3, ZATWIERDZONA 15.10 15:12**: ogrodzona działka 20×20, dom 4×4 (~1,74×), 6 grządek 2×2 w siatce 2×3, 4 bramy, kręte ścieżki do miejsc z planu, lasy i mgła; zoom 1,0 / 1,4 / 0,25, kamera przy działce od 0,45; Hay Day = układ i skala | **Najwyższa dla układu mapy, działki i kamery** (nad OWN w sprawach układu; OWN zostaje dla stylu) |
 | OWN | `Docs/Plan/Referencje/T52/07-owner-ref.jpg` | Mockup ogrodu od właściciela (15.10): dom z gankiem, zwarty blok 6 rabat, płotek z drzewem, stół/ławka/krzesło, HUD i dok | **Najwyższa dla układu ogrodu** |
 | R01 | `ArtDirection/References/ui_kawaii_dialogue_1791276325973.jpg` (= `Docs/Plan/Referencje/T52/01-R01-halina-kronika-ogrodu.jpg`, = `R01-halina-dialogue.jpg` z repo JS) | Halina, Kronika ogrodu, zadania sąsiedzkie, HUD | Nadrzędny styl UI i portret Haliny |
 | R02 | `Docs/Plan/Referencje/storybook-2026-10-06/R02-album-and-ui.png` | Album i UI (pełna plansza, dwukolumnowe karty) | Układ Albumu |
@@ -53,7 +54,7 @@ Kontur nowych grafik `#5c3d2e` (tolerancja `#5b3a22`–`#6a4126`), światło z l
 | T05 | krople i rośliny bez twarzy | A02, R04, STYLE | — |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | A01, A02, A03, A04, A05, brakujace-assety | — |
 | T49 | konwersja masek i shader przebarwiania | A05, JS:sb-stall-house, JS:sb-estate | — |
-| T52 | układ ogrodu według referencji właściciela (przebudowa 15.10) | OWN, R01, R04 (wycinek), JS, CROP-pies (tylko płot, bez psa), SKALA(gemini-code), LAYOUT | tak |
+| T52 | układ ogrodu według referencji właściciela (przebudowa 15.10) | **MAPA-v3**, OWN, R01, R04 (wycinek), JS, CROP-pies (tylko płot, bez psa), SKALA(gemini-code), LAYOUT | tak |
 | T53 | integracja zaimportowanych assetów z Inbox w całej grze | A01, A02, A03, A04, A05, R04, DIR, STYLE | tak |
 | T07 | Basia, pełna czynność i powrót dłoni | JS:sb-people, R04 (wycinek), OWN | tak |
 | T08 | Zdzisław i drugie pełne zachowanie | JS:sb-people, R07, R04 (wycinek) | tak |
@@ -70,7 +71,7 @@ Kontur nowych grafik `#5c3d2e` (tolerancja `#5b3a22`–`#6a4126`), światło z l
 | T18 | pełny katalog i brakujące pola | A04, A01 | — |
 | T19 | szybki i deterministyczny czas offline | — (karta bez warstwy wizualnej; tylko „Dokumenty”) | — |
 | T20 | pogoda zastępcza, cache i bezpieczniki | JS:sb-help-weather, A02 | — |
-| T21 | parcele i kamera większego ogrodu | OWN, R07, CROP-mapa | tak |
+| T21 | parcele i kamera większego ogrodu | **MAPA-v3**, OWN, R07, CROP-mapa | tak |
 | T22 | dom, szklarnia i realne koszty | A05, A03, JS:sb-stall-house, JS:sb-estate, R04 (wycinek) | tak |
 | T23 | fabuła, sąsiedzi i cele | R01, R07, JS:neighbor-avatars, JS:halina-reference | — |
 | T24 | pełna symulacja i strojenie ekonomii | — (karta bez warstwy wizualnej; tylko „Dokumenty”) | — |
