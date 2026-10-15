@@ -95,6 +95,11 @@ public class T15SaveSafetyTests
         var plants = Array.CreateInstance(T("GardenPlantState"), plots);
         for (int i = 0; i < plots; i++) plants.SetValue(Plant(i == plots - 1 ? lastSpecies : "daisy"), i);
         Set(save, "plants", plants);
+        // Od T13 zapis schema 5 musi mieć zainicjalizowaną progresję.
+        var progression = Activator.CreateInstance(T("GardenProgressionState"));
+        Set(progression, "initialized", true);
+        Set(progression, "celebrated", 1);
+        Set(save, "progression", progression);
         return save;
     }
 
@@ -433,6 +438,8 @@ public class T15SaveSafetyTests
             var stocks = Array.CreateInstance(T("GardenStock"), 1);
             stocks.SetValue(stock, 0);
             Set(save, "stock", stocks);
+            // Zapis schema 4 ma już kanoniczne partie (T14); JsonUtility zamienia null na [].
+            T("GardenCropInventory").GetMethod("Ensure", Stat, null, new[] { T("UnityGardenSave") }, null).Invoke(null, new[] { save });
             File.WriteAllText(folder.File, JsonUtility.ToJson(save, true));
             byte[] before = Bytes(folder.File);
             var loaded = Call(Repo(folder.File), "Load");
