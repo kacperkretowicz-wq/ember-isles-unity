@@ -23,6 +23,8 @@ public sealed partial class GardenZdzislawObservation : MonoBehaviour
     bool valid, wasObserving, visible;
     float nextInspection, nextObservation, targetSide = 1, lastProgress;
 
+    public GardenResidentSchedule Schedule { get; private set; }
+
     public int StartedObservations { get; private set; }
     public int CompletedObservations { get; private set; }
     public int InterruptedObservations { get; private set; }
@@ -34,6 +36,9 @@ public sealed partial class GardenZdzislawObservation : MonoBehaviour
         valid = animator && animator.runtimeAnimatorController && butterfly && gazeOrigin && visualRig && observationCamera;
         if (!valid) return;
         InitializeT08();
+        Schedule=gameObject.AddComponent<GardenResidentSchedule>();
+        Schedule.Configure(this,transform,()=>CanSeeButterfly() && Time.time>=nextObservation,
+            ()=>IsObserving || IsNoting || animator.IsInTransition(0),RequestObservation,CancelObservation,8);
         bool trigger=false, side=false;
         foreach(var parameter in animator.parameters)
         {
@@ -46,12 +51,14 @@ public sealed partial class GardenZdzislawObservation : MonoBehaviour
 
     void OnEnable()
     {
+        if(Schedule)Schedule.Resume(firstReactionDelay);
         nextInspection=0; nextObservation=Mathf.Max(nextObservation,Time.time+firstReactionDelay);
         visible=wasObserving=false;
     }
 
     void OnDisable()
     {
+        if(Schedule)Schedule.Suspend();
         visible=false;
         if(!valid || !animator || !animator.isActiveAndEnabled) return;
         animator.ResetTrigger(Observe);
@@ -90,7 +97,7 @@ public sealed partial class GardenZdzislawObservation : MonoBehaviour
         }
         if(observing)
             animator.SetFloat(Side,targetSide,.28f,Time.deltaTime);
-        else if(visible && Time.time >= nextObservation && !animator.IsInTransition(0) &&
+        else if(!Schedule && visible && Time.time >= nextObservation && !animator.IsInTransition(0) &&
             animator.GetCurrentAnimatorStateInfo(0).fullPathHash == Idle)
             RequestObservation();
     }
@@ -99,9 +106,17 @@ public sealed partial class GardenZdzislawObservation : MonoBehaviour
     {
         if(!valid || Time.time < nextObservation || !animator.isActiveAndEnabled || animator.IsInTransition(0) ||
             animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle || !CanSeeButterfly()) return false;
+        if(Schedule && !Schedule.TryBeginRequest())return false;
         targetSide=Direction(); animator.SetFloat(Side,targetSide); animator.SetTrigger(Observe);
         nextObservation=Time.time+Mathf.Max(36f,repeatDelay);
         return true;
+    }
+
+    void CancelObservation()
+    {
+        if(!animator || !animator.isActiveAndEnabled)return;
+        animator.ResetTrigger(Observe);if(t08)animator.ResetTrigger(Note);
+        if(IsObserving || IsNoting)animator.CrossFadeInFixedTime(Idle,.35f,0);
     }
 
     bool CanSeeButterfly()

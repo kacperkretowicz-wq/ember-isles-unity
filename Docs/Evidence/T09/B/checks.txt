@@ -1,0 +1,10 @@
+PASS profile isolated before Play Mode
+PASS fixture player creates and displays real bouquet
+PASS both existing actors use shared calendar
+PASS at least ten simulated minutes observed
+PASS one hundred autonomous completed activities
+PASS both residents make progress
+PASS no timeouts or aborted calendar cycles
+PASS full garden JSON and fixture save unchanged after setup
+PASS normal player profile unchanged
+PASS disable releases all station leases
