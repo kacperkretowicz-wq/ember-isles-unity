@@ -1,4 +1,5 @@
 using System.Linq;
+using System.IO;
 using Ember.SceneBuild;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -71,5 +72,21 @@ public class W1RenderOrderTests
             Assert.That(camera.targetTexture,Is.Null);
         }
         finally { RenderTexture.active=previous; external.Release(); Object.DestroyImmediate(external); }
+    }
+    [TestCase(false)]
+    [TestCase(true)]
+    public void PathRasterToleranceStillRejectsAnEightPixelGap(bool broken)
+    {
+        var registry=AssetRegistry.Parse(File.ReadAllText(AssetRegistry.DefaultPath));
+        var path=registry.Entries.First(e=>e.Role=="proceduralny"&&e.Types.Contains("sciezka"));
+        var rgb=AssetRegistry.ParseColor(path.StyleText("kolor","#EAD8AE"));
+        var color=new Color((float)rgb[0],(float)rgb[1],(float)rgb[2]);
+        shot=new Texture2D(W1LoopRunner.Width,W1LoopRunner.Height);
+        var pixels=Enumerable.Repeat(color,shot.width*shot.height).ToArray();
+        if(broken) for(int y=0;y<shot.height;y++) for(int x=536;x<544;x++) pixels[y*shot.width+x]=Color.black;
+        shot.SetPixels(pixels); shot.Apply();
+        built.PathPolygons.Add(new[]{new Vector2(-.6f,.2f),new Vector2(.6f,.2f),new Vector2(.6f,-.2f),new Vector2(-.6f,-.2f)});
+        var checks=W1LoopRunner.AnalyzePathPixels(camera,built,shot,registry);
+        Assert.That(checks.Single(c=>c.rule=="sciezka-ciagla").pass,Is.EqualTo(!broken));
     }
 }

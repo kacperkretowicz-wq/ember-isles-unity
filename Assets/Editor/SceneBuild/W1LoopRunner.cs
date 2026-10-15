@@ -115,6 +115,7 @@ namespace Ember.SceneBuild
             var report=new JObject
             {
                 ["plan"]=planPath, ["rejestr"]=registryPath, ["obraz"]="w1-start.png", ["calosc"]="w1-calosc.png",
+                ["srodowisko"]=JObject.FromObject(new { unity=Application.unityVersion, grafika=SystemInfo.graphicsDeviceType.ToString(), batchmode=Application.isBatchMode, czas_utc=DateTime.UtcNow.ToString("O"), scena="niezapisany podgląd" }),
                 ["wspolrzedne"]="piksele od lewego górnego rogu obrazu 1080x2340",
                 ["safe_band_px"]=new JArray(Mathf.Round(SafeTop*Height),Mathf.Round((1-SafeBottom)*Height)),
                 ["nakladki"]=(JToken)(JObject.Parse(planJson)["layout_ogrodu"]?["nakladki"])??new JArray(),
@@ -227,24 +228,24 @@ namespace Ember.SceneBuild
             }
             try
             {
-            foreach(var o in built.Objects.Where(b=>b.RegistryId!=null&&groups.ContainsKey(b.Id)))
-            {
-                var a=PxBL(f,o.Visual.min); var b=PxBL(f,o.Visual.max);
-                if(b.x<0||a.x>Width||b.y<0||a.y>Height) continue;
-                int x0=Mathf.Clamp(Mathf.FloorToInt(a.x),0,Width-1),x1=Mathf.Clamp(Mathf.CeilToInt(b.x),0,Width-1),y0=Mathf.Clamp(Mathf.FloorToInt(a.y),0,Height-1),y1=Mathf.Clamp(Mathf.CeilToInt(b.y),0,Height-1);
-                int bad=0,mask=0; double sx=0,sy=0;
-                float Diff(Color p,Color q)=>Mathf.Max(Mathf.Abs(p.r-q.r),Mathf.Abs(p.g-q.g),Mathf.Abs(p.b-q.b));
-                for(int y=y0;y<=y1;y+=2) for(int x=x0;x<=x1;x+=2)
+                foreach(var o in built.Objects.Where(b=>b.RegistryId!=null&&groups.ContainsKey(b.Id)))
                 {
-                    mask++;
-                    if(Diff(expected.GetPixel(x,y),full.GetPixel(x,y))>.08f) { bad++; sx+=x; sy+=y; }
+                    var a=PxBL(f,o.Visual.min); var b=PxBL(f,o.Visual.max);
+                    if(b.x<0||a.x>Width||b.y<0||a.y>Height) continue;
+                    int x0=Mathf.Clamp(Mathf.FloorToInt(a.x),0,Width-1),x1=Mathf.Clamp(Mathf.CeilToInt(b.x),0,Width-1),y0=Mathf.Clamp(Mathf.FloorToInt(a.y),0,Height-1),y1=Mathf.Clamp(Mathf.CeilToInt(b.y),0,Height-1);
+                    int bad=0,mask=0; double sx=0,sy=0;
+                    float Diff(Color p,Color q)=>Mathf.Max(Mathf.Abs(p.r-q.r),Mathf.Abs(p.g-q.g),Mathf.Abs(p.b-q.b));
+                    for(int y=y0;y<=y1;y+=2) for(int x=x0;x<=x1;x+=2)
+                    {
+                        mask++;
+                        if(Diff(expected.GetPixel(x,y),full.GetPixel(x,y))>.08f) { bad++; sx+=x; sy+=y; }
+                    }
+                    bool ok=bad<=6;
+                    var c=new Check { rule="kolejnosc",id=o.Id,pass=ok,kadr=f.name,value=mask==0?0:bad/(double)mask,
+                        message=ok?$"{o.Name}: obraz zgodny z kolejnością stóp":$"{o.Name}: obraz różni się od kolejności stóp ({bad} próbek) — błąd sortowania L2" };
+                    if(!ok) { c.x=Mathf.Round((float)(sx/bad)); c.y=Mathf.Round(Height-(float)(sy/bad)); }
+                    checks.Add(c);
                 }
-                bool ok=bad<=6;
-                var c=new Check { rule="kolejnosc",id=o.Id,pass=ok,kadr=f.name,value=mask==0?0:bad/(double)mask,
-                    message=ok?$"{o.Name}: obraz zgodny z kolejnością stóp":$"{o.Name}: obraz różni się od kolejności stóp ({bad} próbek) — błąd sortowania L2" };
-                if(!ok) { c.x=Mathf.Round((float)(sx/bad)); c.y=Mathf.Round(Height-(float)(sy/bad)); }
-                checks.Add(c);
-            }
             }
             finally { UnityEngine.Object.DestroyImmediate(expected); }
             return checks;
@@ -325,6 +326,12 @@ namespace Ember.SceneBuild
         }
 
         // L4: every path edge is continuous in the rendered colour (objects hidden, so only the ground decides).
+        public static List<Check> AnalyzePathPixels(Camera cam,BuildResult built,Texture2D ground,AssetRegistry registry)
+        {
+            var checks=new List<Check>();
+            PathPixels(checks,cam,new Frame { name="start",center=cam.transform.position,size=cam.orthographicSize },built,ground,registry,"start");
+            return checks;
+        }
         static void PathPixels(List<Check> checks,Camera cam,Frame f,BuildResult built,Texture2D bare,AssetRegistry registry,string frameName)
         {
             var pathEntry=registry.Entries.First(e=>e.Role=="proceduralny"&&e.Types.Contains("sciezka"));
