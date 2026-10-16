@@ -1,0 +1,1 @@
+{"name":"Ember.TintMask.ImporterTests","references":["Ember.TintMask","Ember.TintMask.Editor","Ember.TintMask.Rendering"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

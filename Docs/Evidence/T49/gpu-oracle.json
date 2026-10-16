@@ -1,0 +1,31 @@
+{
+    "createdUtc": "2026-10-14T18:15:31.1736298Z",
+    "graphicsDevice": "Intel(R) HD Graphics 530",
+    "colorSpace": "Gamma",
+    "checks": [
+        {
+            "family": "plant",
+            "width": 128,
+            "height": 128,
+            "maxRgbError": 1,
+            "alphaErrors": 0,
+            "pass": true
+        },
+        {
+            "family": "house",
+            "width": 504,
+            "height": 450,
+            "maxRgbError": 1,
+            "alphaErrors": 0,
+            "pass": true
+        },
+        {
+            "family": "greenhouse",
+            "width": 590,
+            "height": 450,
+            "maxRgbError": 0,
+            "alphaErrors": 0,
+            "pass": true
+        }
+    ]
+}
