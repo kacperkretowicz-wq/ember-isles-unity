@@ -13,8 +13,8 @@ public class W1StallVisibilityTests
     public void LayoutValidator_W4_StallIsFullyVisibleAndOldPositionIsRejected(bool restoreOldPosition)
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-        var registry=AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath));
-        var plan=ScenePlan.Parse(File.ReadAllText(W1StartComposition.PlanPath));
+        var registry=AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.registry.json"));
+        var plan=ScenePlan.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.plan.json"));
         var settings=ScriptableObject.CreateInstance<PlanGridSettings>();
         settings.tileWidth=(float)registry.TileWidth;settings.tileHeight=(float)registry.TileHeight;settings.calibrated=true;
         Texture2D full=null;
@@ -44,7 +44,7 @@ public class W1StallVisibilityTests
                 Assert.That(measured.obscuredPixels,Is.Zero,"roof, counter, posts and vegetables must all be visible");
                 Assert.That(measured.Pass,Is.True);
                 Assert.That(built.Root.GetComponentsInChildren<SpriteRenderer>().Count(r=>r.name.StartsWith("G03")&&r.name.EndsWith("ContactShadow")),Is.EqualTo(1),"separate authored shadow is drawn once");
-                Assert.That(PlanLogicValidator.Validate(File.ReadAllText(W1StartComposition.PlanPath),registry).Pass,Is.True);
+                Assert.That(PlanLogicValidator.Validate(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.plan.json"),registry).Pass,Is.True);
                 Assert.That(plan.ApplyAllowed,Is.False);
             }
         }

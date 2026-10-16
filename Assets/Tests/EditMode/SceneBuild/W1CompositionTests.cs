@@ -56,9 +56,9 @@ public class W1CompositionTests
     [Test] public void LayoutValidator_W1R7_FitsAllInteractiveObjectsAtMockupScale()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-        var registry=AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath));
+        var registry=AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.registry.json"));
         var canonical=File.ReadAllText(ScenePlan.DefaultPath);
-        var source=File.ReadAllText(W1StartComposition.PlanPath);
+        var source=File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.plan.json");
         var plan=ScenePlan.Parse(source);
         var settings=ScriptableObject.CreateInstance<PlanGridSettings>();
         settings.tileWidth=(float)registry.TileWidth; settings.tileHeight=(float)registry.TileHeight; settings.calibrated=true;

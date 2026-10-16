@@ -30,6 +30,7 @@ namespace Ember.SceneBuild
         public Vector2 Anchor, ShadowCenter, ShadowSize;
         public Bounds Visual;
         public float ShadowAlpha;
+        public float? GroundY;
         public bool Important;
     }
     public sealed class BuildResult
@@ -119,7 +120,7 @@ namespace Ember.SceneBuild
             try
             {
                 var boundary=plan.Objects.FirstOrDefault(o=>o.Type=="granica");
-                if(grassEntry!=null) Ground(stage.transform,grid,grassEntry,boundary,result);
+                if(grassEntry!=null) { Ground(stage.transform,grid,grassEntry,boundary,result); W1GroundSurface.Add(stage.transform,registry); }
                 foreach(var o in plan.Objects.Where(o=>o.Draw&&resolved.ContainsKey(o)&&resolved[o].Role=="proceduralny"&&o.Type!="granica"&&o.Type!="brama"))
                     Spot(stage.transform,grid,registry,resolved[o],o,result);
                 foreach(var o in plan.Objects.Where(o=>PlanSceneRules.ShowsClosedSpot(plan,o)))
@@ -163,10 +164,12 @@ namespace Ember.SceneBuild
             root.AddComponent<SortingGroup>();
             var depthType=TypeCache.GetTypesDerivedFrom<MonoBehaviour>().FirstOrDefault(t=>t.Name=="CozyWorldDepth");
             if(depthType==null) throw new InvalidOperationException("Existing CozyWorldDepth component missing");
-            var depth=root.AddComponent(depthType); depthType.GetMethod("Refresh").Invoke(depth,null);
+            var depth=root.AddComponent(depthType);
+            if(W1GroundContact.Enabled(e)) depthType.GetField("footOffset").SetValue(depth,W1GroundContact.FootOffset(registry,e));
+            depthType.GetMethod("Refresh").Invoke(depth,null);
             // Visible bounds from the registry alpha box (SpriteRenderer.bounds includes transparent canvas margins).
             var visible=AlphaBounds(registry,e,anchor);
-            var built=new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=anchor,Visual=visible,Important=o.Important };
+            var built=new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=anchor,Visual=visible,Important=o.Important,GroundY=W1GroundContact.Enabled(e)?anchor.y+W1GroundContact.FootOffset(registry,e):(float?)null };
             if(e.Shadow!=null)
             {
                 double alpha=options.ShadowAlphaOverride.TryGetValue(o.Id,out var a)?a:(options.ReviewArtwork?.265:e.Shadow.Alpha);
@@ -189,7 +192,11 @@ namespace Ember.SceneBuild
                 var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; SceneDepth.Ground(sr,ShadowOrder);
                 var c=AssetRegistry.ParseColor(e.Shadow.Color); sr.color=new Color((float)c[0],(float)c[1],(float)c[2],(float)alpha);
                 shadow.transform.localScale=new Vector3(size.x,size.y,1);
-                if(options.ReviewArtwork || o.Id=="G03"&&options.StallContactProfile)
+                if(W1GroundContact.Enabled(e))
+                {
+                    var bounds=W1GroundContact.Apply(sr,registry,e,anchor);size=bounds.size;center=bounds.center;alpha=sr.color.a;
+                }
+                else if(options.ReviewArtwork || o.Id=="G03"&&options.StallContactProfile)
                 {
                     var bounds=W1StallShadow.Apply(sr,registry,e,anchor,options.ReviewArtwork);
                     size=bounds.size; center=bounds.center;
@@ -239,6 +246,7 @@ namespace Ember.SceneBuild
             var dash=AssetRegistry.ParseColor(e.StyleText("kreska","#9C7A50"));
             var corners=new[]{new Point(o.X,o.Y),new Point(o.X+o.W,o.Y),new Point(o.X+o.W,o.Y+o.H),new Point(o.X,o.Y+o.H)};
             var go=new GameObject(o.Id+" Spot"); go.transform.SetParent(parent,false);
+            if(o.Id=="G03" && o.State=="zamkniete") fill=AssetRegistry.ParseColor("#D6C99E");
             Poly(go.transform,"Fill",corners.Select(p=>W(grid,p)).ToArray(),Col(fill),SpotOrder);
             double len=e.StyleNumber("dlugosc_kreski_kafelki",.35),gap=e.StyleNumber("przerwa_kafelki",.25),thick=e.StyleNumber("grubosc_kafelki",.06);
             for(int i=0;i<4;i++)

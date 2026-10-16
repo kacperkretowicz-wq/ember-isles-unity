@@ -4,6 +4,7 @@ using Ember.SceneBuild;
 using NUnit.Framework;
 using System.Globalization;
 
+// Ready-stall negative fixtures explicitly retain the r7 contract; current r8 is checked separately.
 // Every broken fixture must FAIL its rule; the approved plan must pass with zero FAIL.
 public class PlanLogicValidatorTests
 {
@@ -30,14 +31,14 @@ public class PlanLogicValidatorTests
     [TestCase(1.7)] [TestCase(2.3)]
     public void FootprintMismatchFailsInBothDirections(double width)
     {
-        var p=PlanJsonEdit.SetObject(File.ReadAllText(W1StartComposition.PlanPath),"G03","w",width.ToString(CultureInfo.InvariantCulture));
-        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"L9","G03 footprint");
+        var p=PlanJsonEdit.SetObject(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.plan.json"),"G03","w",width.ToString(CultureInfo.InvariantCulture));
+        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.registry.json"))),"L9","G03 footprint");
     }
     [TestCase("Beczki obok lady")] [TestCase("BARREL accessory")]
     public void NestedRegistryMetadataCannotHideBarrels(string description)
     {
-        var r=File.ReadAllText(W1StartComposition.RegistryPath).Replace("\"id\": \"stragan\",","\"id\": \"stragan\", \"dodatkowa_metadana\": { \"opis\": \""+description+"\" },");
-        AssertFails(PlanLogicValidator.Validate(File.ReadAllText(W1StartComposition.PlanPath),AssetRegistry.Parse(r)),"L7","G03 rejestr-beczki");
+        var r=File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.registry.json").Replace("\"id\": \"stragan\",","\"id\": \"stragan\", \"dodatkowa_metadana\": { \"opis\": \""+description+"\" },");
+        AssertFails(PlanLogicValidator.Validate(File.ReadAllText("Tools/SceneLoop/Composition/w1-r7.plan.json"),AssetRegistry.Parse(r)),"L7","G03 rejestr-beczki");
     }
     [Test] public void DecorationsReturnSlotsToTheBoughtPair()
     {

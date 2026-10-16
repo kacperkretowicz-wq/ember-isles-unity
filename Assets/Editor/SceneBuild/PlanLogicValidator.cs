@@ -64,6 +64,9 @@ namespace Ember.SceneBuild
             for(int stage=0;stage<=maxPurchases;stage++)
                 Run(ScenePlan.Parse(planJson,stage),registry,report,stage==0?"start":"po "+stage+" zakupach",root);
             RegistryScale(registry,report);
+            foreach(var e in registry.Entries.Where(e=>e.Metadata?["kontakt_r8"] is JObject))
+                foreach(var error in GroundContactContract.Errors(e))
+                    report.Findings.Add(new LogicFinding { Rule="Lewitacja",Id=e.Id,Pass=false,Message=error,State="rejestr" });
             return report;
         }
 
@@ -75,7 +78,28 @@ namespace Ember.SceneBuild
             var c=new Ctx { Plan=plan,Registry=registry,Report=report,State=state,Root=root };
             c.Boundary=plan.Objects.FirstOrDefault(o=>o.Type=="granica");
             Assets(c); BuildBodies(c); Reservations(c); BuildRibbons(c);
-            Graph(c); PathCollisions(c); Access(c); Feet(c); Furniture(c); FenceAndGates(c); Grids(c); Stall(c); Overlaps(c); Routes(c);
+            Grounding(c); Graph(c); PathCollisions(c); Access(c); Feet(c); Furniture(c); FenceAndGates(c); Grids(c); Stall(c); Overlaps(c); Routes(c);
+        }
+
+        static void Grounding(Ctx c)
+        {
+            if(c.Root["zmiany_W1_r8"]==null)return;
+            var flowers=new List<Body>();
+            foreach(var body in c.Bodies.Where(b=>b.Entry?.IsSprite==true))
+            {
+                var e=body.Entry;var errors=GroundContactContract.Errors(e).ToArray();
+                double bottom=(int?)e.Metadata?["kontakt_r8"]?["dol_px"]??0;
+                double foot=(bottom-e.PivotY*e.PixelH)*c.Registry.UnitsPerPixel(e);
+                double expected=e.Anchor=="stopy"?0:-(e.BaseW+e.BaseH)/4*c.Registry.TileHeight;
+                Add(c,"Lewitacja",body.Obj.Id,errors.Length==0&&e.Shadow!=null&&e.YSort&&foot-expected<=.12&&foot-expected>=-.2,
+                    errors.Length>0?string.Join(", ",errors):"profil kontaktu i pivot przy podstawie; Y-sort aktywny",body.Cx,body.Cy);
+                if((string)e.Metadata?["rodzina"]=="kwietna")flowers.Add(body);
+            }
+            for(int i=0;i<flowers.Count;i++)for(int j=i+1;j<flowers.Count;j++)
+            {
+                var a=flowers[i];var b=flowers[j];double distance=Math.Sqrt(Math.Pow(a.Cx-b.Cx,2)+Math.Pow(a.Cy-b.Cy,2));
+                if(distance<=2.6||U(c,a.Cx,a.Cy,b.Cx,b.Cy)<=(c.Registry.VisibleWidth(a.Entry)+c.Registry.VisibleWidth(b.Entry))/2+.6)Add(c,"Roznorodnosc",a.Obj.Id+"/"+b.Obj.Id,a.Entry.Sprite!=b.Entry.Sprite,"Sąsiednie nasadzenia mają różne oryginalne gatunki/kształty",a.Cx,a.Cy);
+            }
         }
 
         // ---------- L7/L10: every drawn object resolves to an allowed asset ----------
@@ -347,6 +371,15 @@ namespace Ember.SceneBuild
             if((string)c.Root["w2_budowa"]?["kontrakt"]=="W2-r7-zachod") { WestStall(c); return; }
             var stall=c.Bodies.FirstOrDefault(b=>(b.Obj.Name??"").StartsWith("Stragan")); var house=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
             if(stall==null||house==null) { if(c.State=="start") Add(c,"Stragan","G03",false,"brak straganu albo domu w planie"); return; }
+            if(stall.Obj.Type=="odblokowanie")
+            {
+                var raw=stall.Obj.Raw;
+                bool locked=stall.Obj.State=="zamkniete"&&stall.Obj.W>=4&&stall.Obj.W*stall.Obj.H>=7&&stall.Obj.Asset==null
+                    &&(string)raw?["asset_po_otwarciu"]!=null&&(string)raw?["odblokowanie"]?["etap"]=="wczesny_samouczek"
+                    &&(string)raw?["odblokowanie"]?["stan_start"]=="Locked";
+                bool sign=c.Bodies.Any(b=>b.Obj.Registry=="r8-klodka"&&(string)b.Obj.Raw?["w_rezerwacji"]==stall.Obj.Id&&b.Obj.Draw);
+                Add(c,"Targ","G03 zamkniety plac",locked&&sign,"Duży zamknięty plac, kłódka od startu i wczesny samouczek; przyszły asset osobno",stall.Cx,stall.Cy);
+            }
             double gx=Math.Max(0,Math.Max(house.X0-stall.X1,stall.X0-house.X1)), gy=Math.Max(0,Math.Max(house.Y0-stall.Y1,stall.Y0-house.Y1));
             double gap=Math.Max(gx,gy);
             double distance=U(c,stall.Cx,stall.Cy,house.Cx,house.Cy);

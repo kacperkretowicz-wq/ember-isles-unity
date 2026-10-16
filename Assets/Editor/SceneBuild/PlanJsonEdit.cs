@@ -13,6 +13,13 @@ namespace Ember.SceneBuild
         public static string Format(JObject plan)=>plan.ToString(Formatting.Indented)+"\n";
         public static string SetObject(string json,string id,string key,string valueJson) { var p=JObject.Parse(json); Object(p,id)[key]=JToken.Parse(valueJson); return Format(p); }
         public static string RemoveObjectField(string json,string id,string key) { var p=JObject.Parse(json); Object(p,id).Remove(key); return Format(p); }
+        public static string SetRegistryContact(string json,string id,string key,string valueJson)
+        {
+            var p=JObject.Parse(json);
+            var entry=p["assety"]?.FirstOrDefault(e=>(string)e["id"]==id)??throw new ArgumentException("Brak assetu "+id);
+            var contact=entry["kontakt_r8"] as JObject??throw new ArgumentException("Brak kontakt_r8 dla "+id);
+            contact[key]=JToken.Parse(valueJson); return Format(p);
+        }
         public static string SetPath(string json,string id,string pointsJson) { var p=JObject.Parse(json); PathObj(p,id)["punkty"]=JArray.Parse(pointsJson); return Format(p); }
         public static string AddPath(string json,string id,string pointsJson,int fromPurchase=0)
         {
