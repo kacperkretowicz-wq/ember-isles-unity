@@ -84,7 +84,7 @@ namespace Ogrodek.Tests.Core
         public readonly object StallTuning;
         public readonly bool PacePlaces;
         public readonly int StartCoins;
-        public int StallLots, StallPieces, MaxBasket, LowCoinMinutes, EmptyStallSells;
+        public int StallLots, StallPieces, MaxBasket, LowCoinMinutes;
         readonly object mapBuild;
         readonly SimSession[] sessions;
         readonly int days;
@@ -342,8 +342,8 @@ namespace Ogrodek.Tests.Core
             return true;
         }
 
-        // Bez rezerwy: NativeGarden.SellInventory. Z rezerwą dla Haliny: gracz
-        // wybiera partie przez GardenStall; ConfirmStallOffer nie zapisuje zdarzenia fabuły „sell”.
+        // Stall: gra po strojeniu straganu (StallSell). Basket = wzorzec „przed” (#48, #53): bez rezerwy dawny
+        // NativeGarden.SellInventory (cały koszyk), z rezerwą dla Haliny partie przez GardenStall bez kupców i bez zdarzenia „sell”.
         public int Sell(string keepSpecies, int keep)
         {
             if (Sales == SimSales.Stall) return StallSell(keepSpecies, keep);
@@ -382,7 +382,7 @@ namespace Ogrodek.Tests.Core
         {
             EnsureStock();
             var sale = G.Call("GardenStallDemand", "SellBasket", Save, rules, now, StallTuning, keepSpecies, keep);
-            if (!G.Get<bool>(sale, "sold")) { if (G.Get<int>(sale, "leftover") > 0 && G.Get<int>(sale, "buyersLeft") == 0) EmptyStallSells++; return 0; }
+            if (!G.Get<bool>(sale, "sold")) return 0;
             int paid = G.Get<int>(sale, "coins");
             Record("sell", paid);
             Coins += paid; CoinsIn += paid; SoldCoins += paid; TapCount++;
@@ -827,7 +827,6 @@ namespace Ogrodek.Tests.Core
             }).Where(c => c.seeds > 0 || Coins >= c.price).ToList();
             // Przy sprzedaży tylko klientkom gracz nie dokupuje nasion na zapas: gatunek z ≥ 8 sztukami w koszyku czeka.
             if (Sales == SimSales.Customers) candidates = candidates.Where(c => c.seeds > 0 || c.price == 0 || Saves.Inventory(Save, c.id) < 8).ToList();
-            // Przy straganie z kupcami gracz nie kupuje nasion gatunku, którego ma w koszyku co najmniej jedną pełną partię.
             // Przy straganie z kupcami gracz nie kupuje nasion gatunku, którego ma w koszyku na dwie pełne partie.
             // Gdy w koszyku leży więcej, niż kupcy wezmą przy dwóch pełnych straganach, sadzi tylko darmowe albo posiadane nasiona.
             if (Sales == SimSales.Stall)

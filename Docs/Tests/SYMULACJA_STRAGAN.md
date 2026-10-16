@@ -93,7 +93,7 @@ Wariant liczony dodatkowo: 12 monet na start zamiast 120 (stokrotka i tak kosztu
 | plan 1.0 | 1 h dziennie | 51 / 308 / 405 / 444 | szklarnia D4, dworek D6 | 14 | OK |
 | plan 1.0 | aktywny 135 min | 360 / 853 / 1589 / 2813 | szklarnia D2, dworek D4 | 16 | OK |
 
-Start z 12 monetami nie blokuje gry (0 minut softlocka): pierwsze minuty gracz sadzi darmowe stokrotki, potem stragan daje monety. Kilkanaście–kilkadziesiąt minut z mniej niż 10 monetami przypada na dzień 1.
+Start z 12 monetami nie blokuje gry (0 minut softlocka): gracz sadzi darmowe stokrotki, a stragan daje monety. W tygodniu ma 14–29 minut gry z mniej niż 10 monetami (przy 120 monetach na start: 0–9).
 
 Rozbieżności z #55 (do decyzji, nie rozstrzygam): (1) #55 nie włącza próśb sąsiadów w D1–D7, #53 ma prośby Haliny od startu z 45 min odpoczynku; (2) #55 udostępnia rozbudowę od D2 po zapowiedzi i 600 s aktywnej gry, #53/#48 — parę 7–8 od razu po pierwszej sprzedaży (stopień 1); (3) #55 liczy 3 systemy w tygodniu 1 (uprawa, stragan, rozbudowa), plan 1.0 w #53 dokłada szklarnię i dworek; (4) #55 ma „model sprzedaży co 120 s” (`modelSaleIntervalSeconds`), a ten PR — kupca co 20 min; (5) woda 24 w #55 jest polem bez zużycia, w symulatorze podlewanie nic nie kosztuje.
 
@@ -115,7 +115,10 @@ Potwierdzenie partii w panelu (`NativeGarden.ConfirmStallOffer`) zapisuje `sell`
 | Uruchomienie | Wynik | Dowód |
 |---|---|---|
 | .NET 8 offline (`Tools/Tempo/run-offline.sh`), czyste reguły | 79/79 PASS (69 dawnych + 10 nowych) | `Docs/Evidence/STRAGAN/offline-full.log` |
-| Unity EditMode (batchmode, flock) | wpisane po uruchomieniu | XML w `Docs/Evidence/STRAGAN/` |
+| Unity EditMode em-1 (batchmode, flock; kod `e4915e0`) | **190/190 Passed** (179 dawnych + 11 nowych), 408 s | `Docs/Evidence/STRAGAN/editmode-em1.xml` |
+| Unity EditMode em-2 (kod końcowy) | wpisane po uruchomieniu | `Docs/Evidence/STRAGAN/` |
+
+Raporty symulacji z Unity (em-1) i z .NET są identyczne bajt w bajt (`symulacja-stragan.csv`, `symulacja-stragan-tabele.md`, `symulacja-odblokowania.csv`, `symulacja-tempo.csv`).
 
 ## 9. Ograniczenia
 

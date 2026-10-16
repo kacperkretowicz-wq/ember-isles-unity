@@ -412,7 +412,7 @@ public class NativeGarden : MonoBehaviour
     IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);}
     public void ShowTab(int tab){sheet.SetActive(true);sheetPortrait.enabled=tab==4;
         if(tab==4)dialogue.text="Pani Halina\n\nDzień dobry, sąsiadzie!\nOgród kwitnie w oczach.\nCzy możesz podlać róże?";
-        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();int buyers=GardenStallDemand.Buyers(state,NowMs());dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":"\nPlony: "+total+" monet\nKupcy przy straganie: "+buyers+" (każdy weźmie jedną partię, do "+GardenStallTuning.Default.lotSize+" szt.)."+(buyers<1?"\nNastępny za ok. "+GardenStallDemand.NextBuyerMinutes(state,NowMs())+" min.":""));}
+        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();int buyers=GardenStallDemand.Buyers(state,NowMs());dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":"\nPlony: "+total+" monet\nKupcy przy straganie: "+buyers+" (każdy weźmie jedną partię: do "+GardenStallTuning.Default.lotSize+" szt. i "+GardenStallTuning.Default.budget+" monet)."+(buyers<1?"\nNastępny za ok. "+GardenStallDemand.NextBuyerMinutes(state,NowMs())+" min.":""));}
         else if(tab==0)dialogue.text="Nasiona\n\n"+beds[SelectedBed].rule.name+"\nCena: "+beds[SelectedBed].rule.seedPrice+" monet\n\nWybierz pustą rabatkę i naciśnij Posadź, aby kupić i posadzić nasiona.";
         else if(tab==3)dialogue.text="Kronika ogrodu";
         else dialogue.text="Narzędzia\n\nDotknij rabatki, potem wybierz Podlej lub Zbierz.\n\nPodlewaj suche rabatki. Dojrzałe kwiaty możesz zebrać i sprzedać.";
@@ -509,7 +509,8 @@ public class NativeGarden : MonoBehaviour
             bool expanded=expansion.Expand();Status(expansion.LastResult);if(expanded)MapUnlocked?.Invoke(entry.id);return expanded;
         }
         double now=NowMs();
-        if(entry!=null){var paced=GardenMapUnlocks.Status(state,entry,MapBuild,now);if(paced.state!=GardenMapUnlockState.Buyable){Status(paced.reason.Length>0?paced.reason:entry.name+": jeszcze niedostępne.");return false;}}
+        // Tempo miejsc: katalog pozwala kupić, ale od poprzedniego miejsca nie minęło PlaceGapHours — tabliczka „Za N h”.
+        if(entry!=null&&GardenMapUnlocks.Status(state,entry,MapBuild).state==GardenMapUnlockState.Buyable){var paced=GardenMapUnlocks.Status(state,entry,MapBuild,now);if(paced.state!=GardenMapUnlockState.Buyable){Status(paced.reason);return false;}}
         var result=GardenMapUnlocks.TryBuy(state,id,MapBuild,now);
         if(result.ok){displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
         Status(result.message);return result.ok;
