@@ -10,6 +10,13 @@
 - Nowe wyniki: AutoFixLoop 78/78, SceneLogicLint 14/14 PASS; statyczna kompilacja C# PASS. Hash v3/sceny 9/9 zgodny. Unity/renderu nie uruchomiono: rejestr i zależności #39/#44/#42 nie są obecne w bazie; brak odbioru wizualnego. Dowód: `Docs/Evidence/AutoFix/2026-10-16-implementacja/weryfikacja.md`.
 - Bieżący raport i publikacja draft PR do `grok/scene-logic-lint`: `/workspace/koordynacja/review/autofix/STATUS.md`. Wspólne `.git` jest tylko do odczytu; commit/push przez niezależne metadane Git, bez zmian cudzych gałęzi ani scen.
 
+## 17.10.2026 — narzędzia polerki offline (zaimplementowane i sprawdzone bez Unity)
+
+- Gałąź `codex/narzedzia-polerki`, baza `0af8ecd`; `Tools/Polish/`: CLI Python, adaptery W1/W2, kontakt alfy z cieniem/pivot/teren/drogi/overlap, powtórzenia danych i wycinków, palety CIE76 z propozycją tintu, kompletne arkusze 2×/3×. README PL i testy zbierane przez pytest. Wejścia tylko do odczytu, wyniki bez nadpisywania i z kontrolą hashy.
+- Nowy wynik: **40/40 unittest PASS** (ta sama suite jest zgodna z pytest; pytest nie jest zainstalowany, nie instalowano pakietów). Cztery analizy: W1 r7 start/Całość i W2 **odbior-r12c** telefon/Całość; 108 artefaktów, 200 numerowanych kadrów i 40 stron powiększeń, 150 referencji na analizę. Hashe wyjść i dekodowanie PNG PASS; kod i źródła zapisane w manifestach.
+- Dowody i komendy: `/workspace/koordynacja/review/polerka/README.md`, aktualne wyniki `delivery/`. W2 analizowane na zachowanych kopiach danych/assetów r12c, bo bieżący worktree przechodził kolejne rewizje. Ograniczenia jawne: W1 cień przybliżony elipsą; W2 72 cienie bez maski/bounds; referencje segmentowane heurystyką koloru. Kandydaci do oceny, bez odbioru estetyki.
+- Bez uruchamiania Unity, zmian scen i mapy v3, commitów/merge, odczytu danych logowania i nowych pakietów/kredytów. Osiem plików v3 w tym worktree ma niezmienione hashe; równoległe zmiany w zewnętrznym W2 odnotowano osobno w `weryfikacja.json`.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
