@@ -83,6 +83,9 @@ namespace Ogrodek.Tests.Core
         // (GardenMapUnlocks.PlaceGapHours) i monety na starcie (120 = plan; 12 = start uszczuplony z PR #55).
         public readonly object StallTuning;
         public readonly bool PacePlaces;
+        public const string StallId = "stragan";
+        // Stragan od startu (świat „przed”): nie liczy się do kupionych miejsc w tabelach.
+        public readonly bool StallPreowned;
         public readonly int StartCoins;
         public int StallLots, StallPieces, MaxBasket, LowCoinMinutes;
         readonly object mapBuild;
@@ -141,6 +144,16 @@ namespace Ogrodek.Tests.Core
             G.Set(Save, "coins", startCoins);
             // Inny seed = inne plony, jakości i prośby Haliny (0 = seed zapisu 31051987, jak #48 i #53).
             if (seed != 0) G.Set(Save, "seed", seed);
+            // Świat „przed” (#48, #53): stragan działał od startu. Po zmianie (Kacper 16.10 22:39) plac targowy jest wczesnym
+            // odblokowaniem z mapy — gracz kupuje go sam (BuyMapUnlocks). Wpis bez monet i bez zdarzenia, poza licznikiem miejsc.
+            if (sales != SimSales.Stall)
+            {
+                G.Call("GardenMapUnlocks", "Ensure", Save);
+                var stall = G.New("GardenMapPurchase");
+                G.Set(stall, "id", StallId); G.Set(stall, "atMs", Start); G.Set(stall, "coins", 0);
+                G.Set(G.Get(Save, "map"), "bought", G.Arr("GardenMapPurchase", new[] { stall }));
+                StallPreowned = true;
+            }
             // GardenBouquets.Ensure inicjalizuje pusty koszyk w ogrodzie. Jawny stan
             // zapobiega też różnicy null/pusty obiekt po klonowaniu przez JsonUtility.
             G.Set(Save, "bouquets", G.New("GardenBouquetState"));
@@ -736,7 +749,8 @@ namespace Ogrodek.Tests.Core
             string id = G.Get<string>(goal, "id");
             if (id == offeredGoal || Catalog[id].Kind == "para" || StateOf(goal) != "Buyable" || !G.Get<bool>(goal, "affordable")) return;
             var last = Novelties.LastOrDefault(n => n.Kind != "poziom");
-            if (last != null && ActiveMinutes - last.ActiveMinute < (int)G.StaticField("GardenMapUnlocks", "GoalPauseMinutes")) return;
+            // Plac targowy otwiera samouczek (tabliczka od startu), nie cel Haliny — nie czeka na przerwę jednego celu.
+            if (id != StallId && last != null && ActiveMinutes - last.ActiveMinute < (int)G.StaticField("GardenMapUnlocks", "GoalPauseMinutes")) return;
             offeredGoal = id;
             if (mapOffered.Add(id)) Novelty("miejsce", id);
             MapEvent(id, "oferta");
@@ -760,7 +774,8 @@ namespace Ogrodek.Tests.Core
                 if (goal == null || StateOf(goal) != "Buyable" || !G.Get<bool>(goal, "affordable")) return;
                 OfferGoal();
                 var pick = Catalog[G.Get<string>(goal, "id")];
-                if (pick.Kind == "para" || pick.Id != offeredGoal || !WantsUnlock(pick.Coins)) return;
+                // Plac targowy kupuje od razu, gdy go stać: bez niego nie ma klientów (w grze prowadzi do niego samouczek).
+                if (pick.Kind == "para" || pick.Id != offeredGoal || pick.Id != StallId && !WantsUnlock(pick.Coins)) return;
                 // Stan „do kupienia” mógł pojawić się w tej samej minucie (awans w trakcie czynności) — zapisz go przed zakupem.
                 if (MapStateOf(pick.Id) != "Buyable") { MapEvent(pick.Id, MapStateOf(pick.Id) + "→Buyable"); mapState[pick.Id] = "Buyable"; }
                 int before = Coins;
@@ -1025,7 +1040,7 @@ namespace Ogrodek.Tests.Core
                 Novelties = Novelties.Count,
                 OrderCoins = OrderCoins, StoryCoins = StoryCoins, LevelCoins = LevelCoins, RabbitCoins = RabbitCoins, SeedCoins = SeedCoins, PairCoins = PairCoins,
                 CustomersServed = CustomersServed, CustomersDismissed = CustomersDismissed, CustomersLeft = CustomersLeft,
-                UnlockCoins = UnlockCoins, MapBought = G.Items(G.Get(G.Get(Save, "map"), "bought")).Length, HalinaOrdersAvailable = Order == null ? 0 : 1
+                UnlockCoins = UnlockCoins, MapBought = G.Items(G.Get(G.Get(Save, "map"), "bought")).Count(p => !(StallPreowned && G.Get<string>(p, "id") == StallId)), HalinaOrdersAvailable = Order == null ? 0 : 1
             };
             foreach (var status in MapStatuses())
             {

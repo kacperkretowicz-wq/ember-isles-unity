@@ -36,6 +36,11 @@ namespace Ogrodek.Tests.Core
             G.Set(story, "chapter", 1);
             G.Set(state, "story", story);
             Saves.AddCrop(state, "tulip", 12);
+            // Plac targowy odblokowany (wczesne odblokowanie z mapy, Kacper 16.10 22:39) — inaczej w kolejce nie ma klientów.
+            G.Call("GardenMapUnlocks", "Ensure", state);
+            var stall = G.New("GardenMapPurchase");
+            G.Set(stall, "id", "stragan"); G.Set(stall, "atMs", Saves.Now - 3600000d); G.Set(stall, "coins", 10);
+            G.Set(G.Get(state, "map"), "bought", G.Arr("GardenMapPurchase", stall));
             var go = new GameObject("t14-sell");
             go.SetActive(false);
             try
@@ -60,7 +65,7 @@ namespace Ogrodek.Tests.Core
                 Assert.That((sell >= 0, G.Get<int>(tasks[sell], "count")), Is.EqualTo((true, 60)));
                 int Progress() => ((int[])G.Get(story, "progress"))[sell];
 
-                // Panel straganu: partia 10 tulipanów (5 monet) dla kupca, potwierdzenie w grze.
+                // Panel straganu: partia 10 tulipanów (5 monet) dla klienta z kolejki, potwierdzenie w grze.
                 var open = G.Call("GardenStallDemand", "OpenLot", state, Rules.Rule("tulip"), "plain", null, 10, Saves.Now, G.StaticField("GardenStallTuning", "Default"));
                 Assert.That(G.Get<bool>(open, "ready"), Is.True, G.Get<string>(open, "message"));
                 G.CallOn(garden, "ConfirmStallOffer");
@@ -72,18 +77,18 @@ namespace Ogrodek.Tests.Core
                 G.CallOn(garden, "ConfirmStallOffer");
                 Assert.That((Saves.Coins(state), Progress()), Is.EqualTo((170, 50)));
 
-                // Przycisk „Sprzedaj”: drugi kupiec bierze pozostałe 2 tulipany; zadanie dochodzi do 60.
+                // Przycisk „Sprzedaj”: drugi klient kupuje pozostałe 2 tulipany; zadanie dochodzi do 60.
                 bool ignored = LogAssert.ignoreFailingMessages;
                 try { LogAssert.ignoreFailingMessages = true; G.CallOn(garden, "SellInventory"); }
                 finally { LogAssert.ignoreFailingMessages = ignored; }
                 Assert.That((Saves.Coins(state), Saves.Inventory(state, "tulip"), Progress()), Is.EqualTo((180, 0, 60)));
                 Assert.That((bool)G.Get(teller, "CanClaim"), Is.False, "rozdział 2 wymaga jeszcze 4 zbiorów i 8 rabat — sama sprzedaż go nie zamyka");
 
-                // Bez kupców przy straganie: nic nie sprzedano i nic nie zapisano.
+                // Pusta kolejka: nic nie sprzedano i nic nie zapisano.
                 Saves.AddCrop(state, "tulip", 3);
                 G.CallOn(garden, "SellInventory");
                 Assert.That((Saves.Coins(state), Saves.Inventory(state, "tulip"), Progress()), Is.EqualTo((180, 3, 60)));
-                Assert.That(G.Get<string>(garden, "LastStatus"), Does.StartWith("Przy straganie nie ma teraz kupców."));
+                Assert.That(G.Get<string>(garden, "LastStatus"), Does.StartWith("W kolejce nie ma teraz klientów."));
             }
             finally { UnityEngine.Object.DestroyImmediate(go); }
         }

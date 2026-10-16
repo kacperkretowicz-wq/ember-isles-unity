@@ -133,6 +133,7 @@ public class NativeGarden : MonoBehaviour
     }
     void Update()
     {
+        if(Time.unscaledTime>=nextQueueServe){nextQueueServe=Time.unscaledTime+2f;ServeStallQueue();}
         if(!cameraGesture)gardenCamera.orthographicSize=5.9f/gardenCamera.aspect;
         SetMobileSafeArea();
         float t=Time.time;
@@ -354,8 +355,13 @@ public class NativeGarden : MonoBehaviour
         foreach(var stock in state.stock){if(species!=null&&stock.species!=species)continue;var rule=RuleForSpecies(stock.species);if(rule==null)continue;foreach(var lot in stock.lots)total+=(long)GardenCropInventory.UnitPrice(rule,lot)*lot.count;}
         return total;
     }
-    // Strojenie straganu (Docs/Plan/MODEL_STRAGANU.md): „Sprzedaj” nie skupuje całego koszyka — każdy kupiec przy straganie bierze jedną partię.
-    public void SellInventory(){EnsureStock();var sale=GardenStallDemand.SellBasket(state,RuleForSpecies,NowMs());if(!sale.sold){Status(sale.message);return;}story?.Record("sell",sale.coins);Reward(beds[SelectedBed].root.position,sale.coins);CompletedActions++;Status(sale.message);UpdateHud();Save();}
+    // Strojenie straganu (Docs/Plan/MODEL_STRAGANU.md): stragan sprzedaje każdemu klientowi w kolejce — każdy kupuje z koszyka jedną partię,
+    // plony na bieżącą prośbę Haliny zostają. „Sprzedaj” obsługuje kolejkę od razu; poza tym gra robi to sama (ServeStallQueue w Update).
+    public void SellInventory(){EnsureStock();var sale=GardenStallDemand.ServeQueue(state,RuleForSpecies,NowMs());if(!sale.sold){Status(sale.message);return;}PaySale(sale);}
+    void PaySale(GardenStallSale sale){story?.Record("sell",sale.coins);Reward(beds[SelectedBed].root.position,sale.coins);CompletedActions++;Status(sale.message);UpdateHud();Save();}
+    float nextQueueServe;
+    // Kolejka obsługiwana automatycznie (T14, Kacper 16.10 22:36). Nie w samouczku: Basia jest jego klientką i czeka na swoją partię.
+    public bool ServeStallQueue(){if(state?.plants==null||GardenTutorial.Active(state)||!GardenStallDemand.Open(state))return false;EnsureStock();double now=NowMs();if(GardenStallDemand.Buyers(state,now)<1||InventoryValue()==0)return false;var sale=GardenStallDemand.ServeQueue(state,RuleForSpecies,now);if(!sale.sold)return false;PaySale(sale);return true;}
     public void Reward(Vector3 source,int amount)
     {
         if(amount<=0||amount>int.MaxValue-state.coins)return;
@@ -412,7 +418,7 @@ public class NativeGarden : MonoBehaviour
     IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);}
     public void ShowTab(int tab){sheet.SetActive(true);sheetPortrait.enabled=tab==4;
         if(tab==4)dialogue.text="Pani Halina\n\nDzień dobry, sąsiadzie!\nOgród kwitnie w oczach.\nCzy możesz podlać róże?";
-        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();int buyers=GardenStallDemand.Buyers(state,NowMs());dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":"\nPlony: "+total+" monet\nKupcy przy straganie: "+buyers+" (każdy weźmie jedną partię: do "+GardenStallTuning.Default.lotSize+" szt. i "+GardenStallTuning.Default.budget+" monet)."+(buyers<1?"\nNastępny za ok. "+GardenStallDemand.NextBuyerMinutes(state,NowMs())+" min.":""));}
+        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();int buyers=GardenStallDemand.Buyers(state,NowMs());dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":!GardenStallDemand.Open(state)?"\nPlony: "+total+" monet\n"+GardenStallDemand.ClosedText:"\nPlony: "+total+" monet\n"+GardenStallDemand.QueueText(state,NowMs())+" (każdy klient kupi jedną partię: do "+GardenStallTuning.Default.lotSize+" szt. i "+GardenStallTuning.Default.budget+" monet)."+(buyers<1?"\nNastępny za ok. "+GardenStallDemand.NextBuyerMinutes(state,NowMs())+" min.":""));}
         else if(tab==0)dialogue.text="Nasiona\n\n"+beds[SelectedBed].rule.name+"\nCena: "+beds[SelectedBed].rule.seedPrice+" monet\n\nWybierz pustą rabatkę i naciśnij Posadź, aby kupić i posadzić nasiona.";
         else if(tab==3)dialogue.text="Kronika ogrodu";
         else dialogue.text="Narzędzia\n\nDotknij rabatki, potem wybierz Podlej lub Zbierz.\n\nPodlewaj suche rabatki. Dojrzałe kwiaty możesz zebrać i sprzedać.";
@@ -551,7 +557,7 @@ public class NativeGarden : MonoBehaviour
     }
     public void ConfirmStallOffer()
     {
-        // Partia z panelu zajmuje kupca przy straganie (GardenStallDemand); Basia z samouczka jest swoją własną klientką.
+        // Partia z panelu obsługuje klienta z kolejki (GardenStallDemand); Basia z samouczka jest swoją własną klientką.
         var result = GardenStallDemand.ConfirmLot(state, RuleForSpecies, NowMs());
         // T14: potwierdzona partia to sprzedaż jak „Sprzedaj” — liczy się do zadania „sell” w rozdziale 2 („Bukiet na sprzedaż”).
         if (result.committed) story?.Record("sell", result.coins);

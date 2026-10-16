@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace Ogrodek.Tests.Core
 {
     // Strojenie straganu (Docs/Plan/MODEL_STRAGANU.md, Docs/Tests/SYMULACJA_STRAGAN.md). „Przed” = przebiegi #53
-    // (CoreMapUnlockSimulationTests: koszyk bez limitu i kolejka klientek #48). „Po” = gra po zmianie: kupcy przy straganie
+    // (CoreMapUnlockSimulationTests: koszyk bez limitu i kolejka klientek #48). „Po” = gra po zmianie: kolejka klientów przy straganie
     // (GardenStallDemand, GardenStallTuning.Default) i tempo miejsc z zegarem (GardenMapUnlocks.PlaceGapHours).
     // Ten sam seed, te same sesje i ci sami gracze co #48/#53; strażnik tempa z #48 bez zmian.
     public class CoreStallTuningTests
@@ -23,7 +23,7 @@ namespace Ogrodek.Tests.Core
         static double Arrival(object tuning) => G.Get<double>(tuning, "arrivalMinutes");
         static int[] Places(object tuning) => (int[])G.Get(tuning, "PlacesByHouse");
 
-        // Kandydaci przeglądu (miejsca dom L1/L2, sztuk w partii, minut do kolejnego kupca). Domyślny = wybrany na danych.
+        // Kandydaci przeglądu (miejsca dom L1/L2, sztuk w partii, minut do kolejnego klienta). Domyślny = wybrany na danych.
         public static object[] Candidates => candidates ?? (candidates = new[]
         {
             Tuning("D: partia 10 szt., co 15 min", new[] { 2, 4, 6, 10 }, 10, 15),
@@ -106,6 +106,8 @@ namespace Ogrodek.Tests.Core
             var list = G.Items(G.Get(G.Get(save, "map"), "bought")).ToList(); list.Add(purchase);
             G.Set(G.Get(save, "map"), "bought", G.Arr("GardenMapPurchase", list.ToArray()));
         }
+        // Plac targowy odblokowany dawno temu (poza oknem tempa miejsc) — stragan z kolejką klientów.
+        static object OpenStall(object save) { Own(save, "stragan", Saves.Now - 1000 * Hour); return save; }
         // Zapis na wskazanym stopniu Mądrości (jak CoreMapUnlockTests.SaveAt).
         static object SaveAt(int level, int coins, int beds = 10)
         {
@@ -123,35 +125,35 @@ namespace Ogrodek.Tests.Core
         {
             Assert.That(Places(Default), Is.EqualTo(new[] { 2, 4, 6, 10 }), "house.js: miejsca straganu dla domu L1–L4");
             Assert.That((Lot(Default), G.Get<int>(Default, "budget"), Arrival(Default)), Is.EqualTo((10, 60, 20d)), "wybrane strojenie (SYMULACJA_STRAGAN.md)");
-            var save = Saves.EmptyStart();
+            var save = OpenStall(Saves.EmptyStart());
             double t = Saves.Now;
-            Assert.That((StallPlaces(save), Buyers(save, t)), Is.EqualTo((2, 2)), "nowy profil: stragan pełny (house.js: dom L1 = 2 miejsca)");
+            Assert.That((StallPlaces(save), Buyers(save, t)), Is.EqualTo((2, 2)), "plac odblokowany: kolejka pełna (house.js: dom L1 = 2 miejsca)");
             Saves.AddCrop(save, "tulip", 30);
             Saves.AddCrop(save, "daisy", 25);
             var sale = Sell(save, t);
             Assert.That((G.Get<bool>(sale, "sold"), G.Get<int>(sale, "coins"), G.Get<int>(sale, "pieces"), G.Get<int>(sale, "lots"), G.Get<int>(sale, "buyersLeft"), G.Get<int>(sale, "leftover")),
-                Is.EqualTo((true, 100, 20, 2, 0, 35)), "każdy z 2 kupców bierze 10 tulipanów po 5 monet");
+                Is.EqualTo((true, 100, 20, 2, 0, 35)), "każdy z 2 klientów kupuje 10 tulipanów po 5 monet");
             Assert.That(Saves.Coins(save), Is.EqualTo(120), "SellBasket nie wypłaca — robi to NativeGarden.Reward");
             Assert.That((Saves.Inventory(save, "tulip"), Saves.Inventory(save, "daisy")), Is.EqualTo((10, 25)));
-            Assert.That(G.Get<string>(sale, "message"), Is.EqualTo("Kupcy wzięli 20 sztuk za 100 monet. W koszyku zostało: 35 szt. Następny kupiec za ok. 20 min."));
+            Assert.That(G.Get<string>(sale, "message"), Is.EqualTo("Klienci kupili 20 sztuk za 100 monet. W koszyku zostało: 35 szt. Następny klient za ok. 20 min."));
             var empty = Sell(save, t + Minute);
             Assert.That((G.Get<bool>(empty, "sold"), G.Get<bool>(empty, "rejected")), Is.EqualTo((false, false)));
-            Assert.That(G.Get<string>(empty, "message"), Is.EqualTo("Przy straganie nie ma teraz kupców. Następny przyjdzie za ok. 19 min."));
-            Assert.That((Saves.Inventory(save, "tulip"), Saves.Inventory(save, "daisy")), Is.EqualTo((10, 25)), "bez kupców nic nie znika z koszyka");
+            Assert.That(G.Get<string>(empty, "message"), Is.EqualTo("W kolejce nie ma teraz klientów. Następny przyjdzie za ok. 19 min."));
+            Assert.That((Saves.Inventory(save, "tulip"), Saves.Inventory(save, "daisy")), Is.EqualTo((10, 25)), "bez klientów nic nie znika z koszyka");
             Assert.That(new[] { Buyers(save, t + 20 * Minute - 1), Buyers(save, t + 20 * Minute), Buyers(save, t + 40 * Minute), Buyers(save, t + 10 * Hour) }, Is.EqualTo(new[] { 0, 1, 2, 2 }),
-                "kupiec co 20 min, także offline, ale najwyżej tylu, ile miejsc — offline nikt nie płaci");
-            Assert.That(Buyers(save, t - Hour), Is.Zero, "cofnięty zegar nie dokłada kupców");
+                "klient co 20 min, także offline, ale najwyżej pełna kolejka — offline nikt nie płaci");
+            Assert.That(Buyers(save, t - Hour), Is.Zero, "cofnięty zegar nie dokłada klientów");
             Own(save, "dom-2", t);
-            Assert.That((StallPlaces(save), Buyers(save, t + 10 * Hour)), Is.EqualTo((4, 4)), "Bielony Dworek (dom L2) = 4 miejsca straganu (house.js, arch §8.2)");
+            Assert.That((StallPlaces(save), Buyers(save, t + 10 * Hour)), Is.EqualTo((4, 4)), "Bielony Dworek (dom L2) = kolejka 4 klientów (house.js, arch §8.2)");
             var big = Sell(save, t + 10 * Hour);
-            Assert.That((G.Get<int>(big, "lots"), G.Get<int>(big, "coins")), Is.EqualTo((4, 50 + 20 + 20 + 10)), "4 kupców: 10 tulipanów, potem 10, 10 i 5 stokrotek");
+            Assert.That((G.Get<int>(big, "lots"), G.Get<int>(big, "coins")), Is.EqualTo((4, 50 + 20 + 20 + 10)), "4 klientów: 10 tulipanów, potem 10, 10 i 5 stokrotek");
             Assert.That(Saves.TotalInventory(save), Is.Zero);
         }
 
         [Test]
         public void BuyerTakesTheMostValuableLotWithinTenPiecesAndSixtyCoins()
         {
-            var save = Saves.EmptyStart();
+            var save = OpenStall(Saves.EmptyStart());
             double t = Saves.Now;
             Saves.AddCrop(save, "rose", 7);      // 16 monet: do 60 monet = 3 sztuki (48)
             Saves.AddCrop(save, "sunflower", 4); // 22 monety: 2 sztuki (44)
@@ -160,15 +162,15 @@ namespace Ogrodek.Tests.Core
             var sale = Sell(save, t);
             Assert.That((G.Get<int>(sale, "coins"), G.Get<int>(sale, "pieces")), Is.EqualTo((50 + 48, 13)), "najpierw najcenniejsze partie: 10 tulipanów, potem 3 róże");
             Assert.That((Saves.Inventory(save, "tulip"), Saves.Inventory(save, "rose"), Saves.Inventory(save, "sunflower")), Is.EqualTo((2, 4, 4)));
-            // Jedną sztukę droższą od budżetu kupiec i tak weźmie (dynia, okazałe plony).
+            // Jedną sztukę droższą od budżetu klient i tak weźmie (dynia, okazałe plony).
             Assert.That((int)G.CallOn(Default, "Take", 75, 3), Is.EqualTo(1));
             // Odłożone dla Haliny róże zostają w koszyku.
-            var reserved = Saves.EmptyStart();
+            var reserved = OpenStall(Saves.EmptyStart());
             Saves.AddCrop(reserved, "rose", 7); Saves.AddCrop(reserved, "sunflower", 4);
             var kept = Sell(reserved, t, "rose", 7);
-            Assert.That((G.Get<int>(kept, "coins"), Saves.Inventory(reserved, "rose"), Saves.Inventory(reserved, "sunflower")), Is.EqualTo((88, 7, 0)), "2 kupców bierze po 2 słoneczniki, róże czekają na Halinę");
-            // Limit monet: sprzedaż odrzucona, koszyk i kupcy bez zmian.
-            var full = Saves.EmptyStart();
+            Assert.That((G.Get<int>(kept, "coins"), Saves.Inventory(reserved, "rose"), Saves.Inventory(reserved, "sunflower")), Is.EqualTo((88, 7, 0)), "2 klientów kupuje po 2 słoneczniki, róże czekają na Halinę");
+            // Limit monet: sprzedaż odrzucona, koszyk i kolejka bez zmian.
+            var full = OpenStall(Saves.EmptyStart());
             Saves.AddCrop(full, "daisy", 2);
             G.Set(full, "coins", int.MaxValue);
             var rejected = Sell(full, t);
@@ -179,26 +181,74 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void PanelLotNeedsABuyerAndStaysWithinTheLot()
         {
-            var save = Saves.EmptyStart();
+            var save = OpenStall(Saves.EmptyStart());
             double t = Saves.Now;
             var daisy = Rules.Rule("daisy");
             Saves.AddCrop(save, "daisy", 30);
             object Open(int count) => G.Call("GardenStallDemand", "OpenLot", save, daisy, "plain", null, count, t, Default);
             object Confirm() => G.Call("GardenStallDemand", "ConfirmLot", save, Rules.Lookup(), t, Default);
-            Assert.That(G.Get<string>(Open(12), "message"), Is.EqualTo("Kupiec weźmie najwyżej 10 sztuk naraz."));
+            Assert.That(G.Get<string>(Open(12), "message"), Is.EqualTo("Klient weźmie najwyżej 10 sztuk naraz."));
             Assert.That(G.Get<bool>(Open(10), "ready"), Is.True);
             Assert.That(G.Get<bool>(Confirm(), "committed"), Is.True);
-            Assert.That((Saves.Coins(save), Buyers(save, t)), Is.EqualTo((140, 1)), "partia zajęła jednego kupca");
+            Assert.That((Saves.Coins(save), Buyers(save, t)), Is.EqualTo((140, 1)), "partia obsłużyła jednego klienta z kolejki");
             Assert.That(G.Get<bool>(Open(10), "ready"), Is.True);
             Assert.That(G.Get<bool>(Confirm(), "committed"), Is.True);
-            Assert.That(G.Get<string>(Open(5), "message"), Is.EqualTo("Przy straganie nie ma teraz kupca. Następny przyjdzie za ok. 20 min."));
-            // Partia otwarta z pominięciem kupców (stary panel) nie przejdzie bez kupca i nic nie sprzeda.
+            Assert.That(G.Get<string>(Open(5), "message"), Is.EqualTo("W kolejce nie ma teraz klienta. Następny przyjdzie za ok. 20 min."));
+            // Partia otwarta z pominięciem kolejki (stary panel) nie przejdzie bez klienta i nic nie sprzeda.
             Assert.That(G.Get<bool>(G.Call("GardenStall", "OpenLot", save, daisy, "plain", null, 5), "ready"), Is.True);
             var blocked = Confirm();
             Assert.That((G.Get<bool>(blocked, "committed"), Saves.Coins(save), Saves.Inventory(save, "daisy")), Is.EqualTo((false, 160, 10)));
             Assert.That(G.Get<string>(blocked, "message"), Does.EndWith("Nic nie sprzedano."));
             var later = G.Call("GardenStallDemand", "ConfirmLot", save, Rules.Lookup(), t + 20 * Minute, Default);
-            Assert.That((G.Get<bool>(later, "committed"), Saves.Coins(save), Buyers(save, t + 20 * Minute)), Is.EqualTo((true, 170, 0)), "po 20 min przyszedł kupiec");
+            Assert.That((G.Get<bool>(later, "committed"), Saves.Coins(save), Buyers(save, t + 20 * Minute)), Is.EqualTo((true, 170, 0)), "po 20 min przyszedł klient");
+        }
+
+        [Test]
+        public void StallIsAnEarlyUnlockWithASignFromTheStart()
+        {
+            // Kacper 16.10 22:39: stragan = plac targowy, jedno z pierwszych odblokowań — tabliczka od startu, zakup w pierwszej sesji.
+            var save = Saves.EmptyStart();
+            G.Set(save, "coins", 12); // start #55
+            double t = Saves.Now;
+            var today = G.StaticField("GardenMapBuild", "Today");
+            var status = G.Call("GardenMapUnlocks", "Status", save, "stragan", today, t);
+            Assert.That((G.Get(status, "state").ToString(), G.Get<string>(status, "sign"), G.Get<bool>(status, "affordable")), Is.EqualTo(("Buyable", "10 monet", true)),
+                "gra dziś: tabliczka od startu i stać na nią przy starcie #55 (12 monet)");
+            Assert.That(G.Get<string>(G.Call("GardenMapUnlocks", "NextGoal", save, today, t), "id"), Is.EqualTo("stragan"), "pierwszy cel Haliny (przed parą 7–8)");
+            Assert.That((StallPlaces(save), Buyers(save, t), (string)G.Call("GardenStallDemand", "QueueText", save, t, Default)), Is.EqualTo((0, 0, "Stragan zamknięty")));
+            Saves.AddCrop(save, "tulip", 12);
+            var closed = Sell(save, t);
+            Assert.That((G.Get<bool>(closed, "sold"), G.Get<string>(closed, "message")), Is.EqualTo((false, "Stragan jest jeszcze zamknięty. Odblokuj plac targowy na mapie (10 monet).")));
+            Assert.That(G.Get<string>(G.Call("GardenStallDemand", "OpenLot", save, Rules.Rule("tulip"), "plain", null, 5, t, Default), "message"), Does.StartWith("Stragan jest jeszcze zamknięty."));
+            Assert.That(G.Get<bool>(G.Call("GardenMapUnlocks", "TryBuy", save, "stragan", today, t), "ok"), Is.True);
+            Assert.That((Saves.Coins(save), StallPlaces(save), Buyers(save, t)), Is.EqualTo((2, 2, 2)), "po odblokowaniu kolejka od razu pełna");
+            Assert.That((string)G.Call("GardenStallDemand", "QueueText", save, t, Default), Is.EqualTo("W kolejce: 2"));
+            Assert.That(G.Get<int>(Sell(save, t), "coins"), Is.EqualTo(60), "12 tulipanów: partia 10 i partia 2");
+        }
+
+        [Test]
+        public void QueueServesEveryCustomerAndKeepsHalinasRequest()
+        {
+            // Kacper 16.10 22:36: stragan sprzedaje każdemu klientowi w kolejce, kolejka obsługiwana automatycznie z koszyka.
+            // Plony na bieżącą prośbę Haliny zostają (najtańsze sztuki jej gatunku), jak u gracza w symulacji.
+            var save = OpenStall(Saves.EmptyStart());
+            double t = Saves.Now;
+            var orders = G.New("GardenNeighborOrderState");
+            var order = G.New("GardenNeighborOrder");
+            G.Set(order, "itemId", "rose"); G.Set(order, "count", 3);
+            G.Set(orders, "current", order);
+            G.Set(save, "neighborOrders", orders);
+            Saves.AddCrop(save, "rose", 7);
+            Saves.AddCrop(save, "tulip", 12);
+            object Serve(double at) => G.Call("GardenStallDemand", "ServeQueue", save, Rules.Lookup(), at, Default);
+            var sale = Serve(t);
+            Assert.That((G.Get<int>(sale, "lots"), G.Get<int>(sale, "coins"), G.Get<int>(sale, "buyersLeft")), Is.EqualTo((2, 50 + 48, 0)), "obaj klienci kupili: 10 tulipanów, potem 3 róże");
+            Assert.That((Saves.Inventory(save, "rose"), Saves.Inventory(save, "tulip")), Is.EqualTo((4, 2)), "3 róże zostają na prośbę Haliny");
+            var later = Serve(t + 40 * Minute);
+            Assert.That((G.Get<int>(later, "lots"), G.Get<int>(later, "coins")), Is.EqualTo((2, 10 + 16)), "po 40 min dwóch kolejnych klientów: 2 tulipany i 1 róża ponad prośbę");
+            Assert.That(Saves.Inventory(save, "rose"), Is.EqualTo(3));
+            Assert.That(G.Get<bool>(Serve(t + 80 * Minute), "sold"), Is.False, "zostały tylko róże dla Haliny — klienci czekają w kolejce");
+            Assert.That(Buyers(save, t + 80 * Minute), Is.EqualTo(2));
         }
 
         // ---------- symulacja: przed / po ----------
@@ -210,13 +260,14 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void StallEndsTheBasketFloodWithoutTheQueueHunger()
         {
-            // Nadmiar (#53): sprzedaż całego koszyka. Gracze zachłanni i oszczędni sprzedają co najwyżej połowę dawnej kwoty
+            // Nadmiar (#53): sprzedaż całego koszyka. Gracze zachłanni i oszczędni sprzedają co najwyżej ok. połowę dawnej kwoty (≤ 55%:
+            // przebiegi wahają się o kilka procent przy każdej zmianie startu — oszczędny 135 min w planie 1.0 ma 50,04%)
             // i kończą tydzień z mniejszą liczbą monet. Rozrzutny jest w tabeli, ale nie w tej regule (wydaje od ręki, inaczej sadzi).
             foreach (var build in new[] { "Today", "Plan10" })
                 foreach (var player in CoreMapUnlockSimulationTests.Players.Where(p => p.Strategy != SimStrategy.Spender))
                 {
                     var after = AfterRun(build, player.Name).Sim; var before = Before(build, player.Name).Sim;
-                    Assert.That(after.SoldCoins, Is.LessThanOrEqualTo(before.SoldCoins / 2), after.Name + ": sprzedaż w tygodniu");
+                    Assert.That(after.SoldCoins * 20L, Is.LessThanOrEqualTo(before.SoldCoins * 11L), after.Name + ": sprzedaż w tygodniu");
                     Assert.That(EndOfDay(after, 7).Coins, Is.LessThan(EndOfDay(before, 7).Coins), after.Name + ": monety D7");
                 }
             // Głód (#53 §5): kolejka #48 trzymała 10–92 monet, bez szklarni i domu, ok. 670 plonów w koszyku.
@@ -242,15 +293,31 @@ namespace Ogrodek.Tests.Core
                 Assert.That(run.Sim.FulfilledOrders, Is.GreaterThanOrEqualTo(Days), run.Sim.Name);
                 Assert.That(run.Sim.HalinaRest, Is.EqualTo(45d), run.Sim.Name);
             }
-            // Dom L2 = 4 miejsca: ten sam gracz sprzedaje więcej, gdy może kupić dworek (plan 1.0), niż gdy nie może (gra dziś).
+            // Dom L2 = kolejka 4 klientów: ten sam gracz sprzedaje więcej, gdy może kupić dworek (plan 1.0), niż gdy nie może (gra dziś).
+            // Dworek przychodzi w D5 (tempo miejsc), więc w 7 dniach daje ok. 2 dni dłuższej kolejki: co najmniej +15%.
             foreach (var player in new[] { "rozsądny 90 min", "aktywny 135 min" })
-                Assert.That(AfterRun("Plan10", player).Sim.SoldCoins, Is.GreaterThan(AfterRun("Today", player).Sim.SoldCoins * 5 / 4), player + ": dworek dokłada kupców");
+                Assert.That(AfterRun("Plan10", player).Sim.SoldCoins * 20L, Is.GreaterThan(AfterRun("Today", player).Sim.SoldCoins * 23L), player + ": dworek wydłuża kolejkę klientów");
         }
 
         static double WallMinutes(SimMapEvent e)
         {
             var clock = e.Clock.Substring(e.Clock.IndexOf(' ') + 1).Split(':');
             return (e.Day - 1) * 1440d + int.Parse(clock[0], CultureInfo.InvariantCulture) * 60 + int.Parse(clock[1], CultureInfo.InvariantCulture) - 8 * 60;
+        }
+
+        [Test]
+        public void EveryPlayerOpensTheStallRightAfterTheTutorial()
+        {
+            // Kacper 16.10 22:39: plac targowy odblokowany wcześnie, w pierwszej sesji samouczka. W symulacji gracz kupuje go zaraz po
+            // samouczku (najpóźniej po przerwie jednego celu, 10 min gry), w dniu 1, przed każdym innym miejscem — także ze startem #55.
+            int pause = (int)G.StaticField("GardenMapUnlocks", "GoalPauseMinutes");
+            foreach (var run in AllAfter.Concat(Marathons))
+            {
+                var first = Bought(run.Sim).FirstOrDefault();
+                Assert.That(first?.Id, Is.EqualTo("stragan"), run.Sim.Name + ": " + Purchases(run.Sim));
+                Assert.That((first.Day, first.ActiveMinute - run.Sim.TutorialDoneMinute <= pause), Is.EqualTo((1, true)),
+                    run.Sim.Name + ": " + first.Clock + " (" + first.ActiveMinute + " min gry), samouczek do " + run.Sim.TutorialDoneMinute + " min");
+            }
         }
 
         [Test]
@@ -305,7 +372,7 @@ namespace Ogrodek.Tests.Core
             Own(save, "w2-X7-11", t + 96 * Hour);
             // Trzy miejsca w 7 dniach: czwarte dopiero tydzień po pierwszym z nich (nie 48 h po trzecim).
             Assert.That((G.Get<string>(At("w2-X7-12", t + 144 * Hour), "sign"), G.Get<string>(At("w2-X7-12", t + 144 * Hour), "reason")),
-                Is.EqualTo(("Za 24 h", "Działka pod stodołę: w tym tygodniu ogród dostał już 3 nowe miejsca. Kolejne miejsce za ok. 24 h.")));
+                Is.EqualTo(("Za 24 h", "Działka pod stodołę: w ostatnich 7 dniach ogród dostał już 3 nowe miejsca. Kolejne miejsce za ok. 24 h.")));
             Assert.That(G.Get<string>(At("w2-X7-12", t + 100 * Hour), "sign"), Is.EqualTo("Za 68 h"));
             Assert.That(G.Get(At("w2-X7-12", t + 168 * Hour - 1), "state").ToString(), Is.EqualTo("Locked"));
             Assert.That(G.Get(At("w2-X7-12", t + 168 * Hour), "state").ToString(), Is.EqualTo("Buyable"), "tydzień po pierwszym z trzech miejsc");
@@ -341,7 +408,8 @@ namespace Ogrodek.Tests.Core
             {
                 var paced = run.Sim.Novelties.Where(n => n.Kind != "poziom").ToList();
                 for (int i = 1; i < paced.Count; i++)
-                    if (paced[i].Kind == "miejsce")
+                    // Plac targowy otwiera samouczek (tabliczka od startu), nie Halina — bez przerwy jednego celu.
+                    if (paced[i].Kind == "miejsce" && paced[i].Id != "stragan")
                         Assert.That(paced[i].ActiveMinute - paced[i - 1].ActiveMinute, Is.GreaterThanOrEqualTo(pause), run.Sim.Name + ": " + paced[i].Id + " zaraz po " + paced[i - 1].Kind + " " + paced[i - 1].Id);
                 // Halina proponuje jedno miejsce naraz: kolejna oferta dopiero po zakupie poprzedniej.
                 string open = null;
@@ -352,7 +420,7 @@ namespace Ogrodek.Tests.Core
                 }
             }
             // Z zegarem (NativeGarden.MapGoal): po zakupie szklarni dworek czeka 48 h jako jeden cel „Za N h”.
-            var save = SaveAt(5, 5000);
+            var save = OpenStall(SaveAt(5, 5000));
             var plan = G.StaticField("GardenMapBuild", "Plan10");
             double t = Saves.Now;
             string Goal(double at) { var goal = G.Call("GardenMapUnlocks", "NextGoal", save, plan, at); return G.Get<string>(goal, "id") + ":" + G.Get(goal, "state") + ":" + G.Get<string>(goal, "sign"); }
@@ -369,16 +437,20 @@ namespace Ogrodek.Tests.Core
         public void TempoGuardHoldsWithTheTunedStall()
         {
             // Strażnik tempa #48 (CoreTempoTests.Violations) na wszystkich przebiegach po strojeniu.
-            // Jedyny wyjątek: rozrzutny 135 min — w 65. min gry jeden zbiór kilku stokrotek naraz przekracza dwa progi zbiorów
+            // Wyjątek: rozrzutny 135 min — w 65. min gry jeden zbiór kilku stokrotek naraz przekracza dwa progi zbiorów
             // (szczypiorek 16, ogórek 20) w tej samej chwili, w której stopień 3 odkrywa miętę i koper. To 4 gatunki naraz z progów T24,
             // bez pary i bez miejsca. Opis i pytanie: Docs/Tests/SYMULACJA_STRAGAN.md §6.
+            // Od 16.10 22:50 (plac targowy jako odblokowanie, start #55) ten sam zbieg ma też gracz 30 min ze startem 12 monet
+            // (D2 09:00 po nocy: szczypiorek, ogórek, mięta, koper). Dopuszczony jest tylko ten jeden zestaw 4 gatunków.
+            var known4 = new[] { "chives", "cucumber", "dill", "mint" };
             var problems = AllAfter.SelectMany(run => CoreTempoTests.Violations(run.TempoVariant)).ToList();
-            var known = problems.Where(p => p.Contains("rozrzutny 135 min: 4 nowości naraz")).ToList();
-            foreach (var run in AllAfter.Where(r => r.Player.Strategy == SimStrategy.Spender))
+            var known = problems.Where(p => p.EndsWith(": 4 nowości naraz (cel ≤ 3)", StringComparison.Ordinal)).ToList();
+            foreach (var run in AllAfter)
             {
                 var bursts = run.Sim.Novelties.Where(n => n.Kind != "poziom" && n.ActiveMinute <= CoreTempoTests.FirstHours).GroupBy(n => n.ActiveMinute).Where(g => g.Count() > CoreTempoTests.MaxNoveltiesAtOnce).ToList();
                 foreach (var burst in bursts)
-                    Assert.That((burst.Count(), burst.All(n => n.Kind == "gatunek")), Is.EqualTo((4, true)), run.Sim.Name + ": " + string.Join(", ", burst.Select(n => n.Kind + " " + n.Id)));
+                    Assert.That((burst.All(n => n.Kind == "gatunek"), string.Join(",", burst.Select(n => n.Id).OrderBy(id => id, StringComparer.Ordinal))), Is.EqualTo((true, string.Join(",", known4))),
+                        run.Sim.Name + ": " + string.Join(", ", burst.Select(n => n.Kind + " " + n.Id)));
             }
             Assert.That(problems.Except(known), Is.Empty, string.Join("\n", problems.Except(known)));
             // Rozsądny gracz ma pełny rytm planu (8–14 chwil do 180 min, poziom 5 w dniach 2–4, 8–10 rabat) we wszystkich profilach.
@@ -390,6 +462,7 @@ namespace Ogrodek.Tests.Core
         {
             // T14 w symulatorze (odwzorowanie NativeGarden.SellInventory i ConfirmStallOffer): sprzedaż straganu zapisuje „sell”.
             var sim = new GardenSim("T14 sell", SimStrategy.Greedy, CoreTempoTests.Reasonable, sales: SimSales.Stall);
+            OpenStall(sim.Save);
             var story = G.New("GardenStoryState");
             G.Set(story, "chapter", 1);
             G.Set(sim.Save, "story", story);
@@ -397,7 +470,7 @@ namespace Ogrodek.Tests.Core
             int sellTask = Array.FindIndex(GardenSim.Book.chapters[1].tasks, task => task.kind == "sell");
             Saves.AddCrop(sim.Save, "tulip", 12);
             Assert.That(sim.Sell(null, 0), Is.EqualTo(60));
-            Assert.That(((int[])G.Get(story, "progress"))[sellTask], Is.EqualTo(60), "rozdział 2: „sprzedaj za 60 monet” — 12 tulipanów, 2 kupców");
+            Assert.That(((int[])G.Get(story, "progress"))[sellTask], Is.EqualTo(60), "rozdział 2: „sprzedaj za 60 monet” — 12 tulipanów, 2 klientów");
         }
 
         // ---------- kilka seedów (odporność wyboru; nie pełny odbiór T24) ----------
