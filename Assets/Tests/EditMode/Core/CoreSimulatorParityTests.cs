@@ -53,7 +53,7 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void SimulatorDoesWhatNativeGardenDoes()
         {
-            // Strojenie straganu: NativeGarden.SellInventory sprzedaje kupcom przy straganie (GardenStallDemand) — symulator w trybie Stall.
+            // Strojenie straganu: NativeGarden.SellInventory obsługuje kolejkę klientów (GardenStallDemand) — symulator w trybie Stall.
             var sim = new GardenSim("zgodność", SimStrategy.Greedy, CoreThreeDaySimulationTests.Daily, sales: SimSales.Stall);
             var state = JsonUtility.FromJson(JsonUtility.ToJson(sim.Save), G.T("UnityGardenSave"));
             var go = new GameObject("rdzen-zgodnosc");
@@ -93,6 +93,14 @@ namespace Ogrodek.Tests.Core
                 int nextOperation = G.Get<int>(G.Get(state, "stall"), "nextOperation");
                 int receipts = G.Items(G.Get(G.Get(state, "stall"), "receipts")).Length;
 
+                // Plac targowy (Kacper 16.10 22:39): wczesne odblokowanie z mapy — w grze przez NativeGarden.BuyMapUnlock, w symulatorze przez TryBuy.
+                bool bought;
+                bool ignoredBuy = LogAssert.ignoreFailingMessages;
+                try { LogAssert.ignoreFailingMessages = true; bought = (bool)G.CallOn(garden, "BuyMapUnlock", "stragan"); }
+                finally { LogAssert.ignoreFailingMessages = ignoredBuy; }
+                Assert.That(bought, Is.True, G.Get<string>(garden, "LastStatus"));
+                Assert.That(G.Get<bool>(G.Call("GardenMapUnlocks", "TryBuy", sim.Save, "stragan", G.StaticField("GardenMapBuild", "Today"), GardenSim.Start), "ok"), Is.True);
+
                 // Zwykła gra: zmiana gatunku i zakup nasiona przy sadzeniu, podlanie, zbiór, sprzedaż.
                 G.CallOn(garden, "SelectBed", 0);
                 Assert.That((bool)G.CallOn(garden, "ChangeSelectedSpecies", "radish"), Is.True);
@@ -112,7 +120,7 @@ namespace Ogrodek.Tests.Core
                 Assert.That(G.Get<int>(G.Get(sim.Save, "stall"), "nextOperation"), Is.EqualTo(nextOperation), "SellInventory nie otwiera oferty straganu");
                 Assert.That(G.Items(G.Get(G.Get(sim.Save, "stall"), "receipts")).Length, Is.EqualTo(receipts), "SellInventory nie tworzy paragonu");
 
-                Assert.That(Saves.Coins(state), Is.GreaterThan(120 + 2 - 4), "sprzedaż rzodkiewek coś przyniosła");
+                Assert.That(Saves.Coins(state), Is.GreaterThan(120 + 2 - 4 - 10), "sprzedaż rzodkiewek coś przyniosła (10 monet poszło na plac targowy)");
                 var differences = new List<string>();
                 Compare(sim.Save, state, "save", differences);
                 Assert.That(differences, Is.Empty, "Symulator różni się od NativeGarden:\n" + string.Join("\n", differences));
