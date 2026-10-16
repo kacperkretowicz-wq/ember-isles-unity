@@ -37,3 +37,9 @@ sysinfo.txt
 Thumbs.db
 __pycache__/
 *.pyc
+
+# ReloadPixelParity — tymczasowe kopie scen / pliki testów (usuwane automatycznie)
+/[Aa]ssets/__ReloadPixelParityTemp/
+/[Aa]ssets/__ReloadPixelParityTemp.meta
+/[Aa]ssets/__RppEditModeTests/
+/[Aa]ssets/__RppEditModeTests.meta

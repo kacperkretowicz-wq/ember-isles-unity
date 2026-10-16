@@ -80,11 +80,24 @@ FAIL_XML = """<?xml version="1.0" encoding="utf-8"?>
   </test-suite>
 </test-run>
 """
+SKIP_XML = """<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="2" failed="0" inconclusive="0" skipped="1" duration="1.0">
+  <test-suite type="Assembly" name="Smoke.dll" result="Passed" total="3" passed="2" failed="0" skipped="1">
+    <test-case id="1" name="A" fullname="Smoke.Tests.A" result="Passed" duration="0.5"/>
+    <test-case id="2" name="B" fullname="Smoke.Tests.B" result="Passed" duration="0.5"/>
+    <test-case id="3" name="Gpu" fullname="Smoke.Tests.Gpu" result="Skipped" label="Ignored" duration="0">
+      <reason><message><![CDATA[Brak GPU]]></message></reason>
+    </test-case>
+  </test-suite>
+</test-run>
+"""
+INCONCLUSIVE_XML = SKIP_XML.replace('inconclusive="0" skipped="1"', 'inconclusive="1" skipped="0"', 1).replace(
+    'result="Skipped" label="Ignored"', 'result="Inconclusive"')
 results = opt("-testResults")
 kind = os.environ.get("FAKE_UNITY_XML", "pass")
 if results and rc not in (137, -9) and kind != "none":
     with open(results, "w") as fh:
-        fh.write({"pass": PASS_XML, "fail": FAIL_XML, "broken": "<test-run total=", "empty":
+        fh.write({"pass": PASS_XML, "fail": FAIL_XML, "skip": SKIP_XML, "inconclusive": INCONCLUSIVE_XML, "broken": "<test-run total=", "empty":
                   '<test-run total="0" passed="0" failed="0" result="Passed" duration="0"/>'}[kind])
 
 if events:

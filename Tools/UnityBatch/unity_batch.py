@@ -411,6 +411,27 @@ def summarize_nunit(xml_path: Path) -> dict:
     }
 
 
+def tests_verdict(s: dict, strict_skipped: bool = False) -> tuple[bool, str]:
+    """Werdykt z jawnie liczonymi pominiętymi.
+
+    FAIL: co najmniej jeden Failed, niejednoznaczny (Inconclusive) albo przypadki bez wyniku.
+    Pominięte (Skipped/Ignored, np. Assert.Ignore bez GPU) domyślnie NIE są FAIL — są raportowane
+    osobno; ``strict_skipped=True`` (``--strict-skipped``) traktuje je jak FAIL.
+    W1 po scaleniu: 143 PASS / 0 FAIL / 2 pominięte było błędnie uznane za FAIL.
+    """
+    if s["fail"] > 0:
+        return False, ""
+    if s["niejednoznaczne"]:
+        return False, f"Niejednoznaczne (Inconclusive): {s['niejednoznaczne']} — traktowane jak FAIL."
+    if s["pass"] + s["pominiete"] + s["niejednoznaczne"] < s["razem"]:
+        return False, "Część testów nie ma wyniku (pass+pominięte < razem)."
+    if s["pominiete"]:
+        if strict_skipped:
+            return False, f"Pominięte: {s['pominiete']} — --strict-skipped traktuje je jak FAIL."
+        return True, f"Pominięte: {s['pominiete']} (nie FAIL; użyj --strict-skipped, by je blokować)."
+    return True, ""
+
+
 def _float(val):
     try:
         return round(float(val), 3)
@@ -461,6 +482,8 @@ def parse_args(argv):
                    help="glcore = -force-glcore (domyślnie), nographics = -nographics")
     p.add_argument("--no-quit", action="store_true", help="tryb execute: nie dodawaj -quit")
     p.add_argument("--no-retry", action="store_true", help="nie ponawiaj po 137")
+    p.add_argument("--strict-skipped", action="store_true",
+                   help="pominięte (Skipped/Ignored) testy traktuj jak FAIL (domyślnie: raport osobno, bez FAIL)")
     p.add_argument("--dry-run", action="store_true", help="wypisz komendę i nic nie uruchamiaj")
     p.add_argument("unity_args", nargs="*", help="dodatkowe argumenty Unity (po --)")
     args = p.parse_args(argv)
@@ -612,11 +635,12 @@ def evaluate(args, rc, log_path, stdout_path, results_path, summary) -> tuple[in
             text = format_summary(s, args.mode)
             if s["razem"] == 0:
                 return EXIT_NO_RESULTS, text + "\nZero testów — filtr/asemblery nic nie wybrały."
-            if s["fail"] > 0 or s["pass"] + s["pominiete"] + s["niejednoznaczne"] < s["razem"]:
-                return EXIT_TESTS_FAILED, text
-            if s["pominiete"] or s["niejednoznaczne"]:
-                return EXIT_TESTS_FAILED, text + "\nNie wszystkie testy PASS (pominięte/niejednoznaczne)."
-            return EXIT_OK, text
+            ok, why = tests_verdict(s, strict_skipped=getattr(args, "strict_skipped", False))
+            summary["testy"]["werdykt"] = "PASS" if ok else "FAIL"
+            summary["testy"]["strict_skipped"] = bool(getattr(args, "strict_skipped", False))
+            if not ok:
+                return EXIT_TESTS_FAILED, text + ("\n" + why if why else "")
+            return EXIT_OK, text + ("\n" + why if why else "")
         # brak XML
         return _env_or_error(rc, diags, diag_txt,
                              f"Brak pliku wyników {results_path} (Unity kod {rc}).", EXIT_NO_RESULTS)
