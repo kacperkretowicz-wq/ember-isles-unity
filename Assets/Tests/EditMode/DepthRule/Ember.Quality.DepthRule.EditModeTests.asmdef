@@ -1,0 +1,15 @@
+{
+  "name": "Ember.Quality.DepthRule.EditModeTests",
+  "rootNamespace": "Ember.Quality.DepthRule.Tests",
+  "references": ["Ember.Quality.DepthRule"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
