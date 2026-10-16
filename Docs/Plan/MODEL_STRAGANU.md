@@ -1,8 +1,19 @@
-# Model straganu — kupcy, partie, dworek L2 i tempo miejsc (16.10.2026)
+# Model straganu — kolejka klientów, partie, plac targowy, dworek L2 i tempo miejsc (16.10.2026)
 
-Ten dokument opisuje, **ile i komu gracz sprzedaje na straganie** po strojeniu oraz **jak szybko dochodzą nowe miejsca na mapie**. Kod: `Assets/Scripts/GardenStallDemand.cs` (kupcy, partie, liczby strojenia), `GardenMapUnlocks.PlaceGapHours` (tempo miejsc). Wyniki: `Docs/Tests/SYMULACJA_STRAGAN.md`. Baza: model tempa T24 z #48 (przyjęty 16.10 13:14) i odblokowania z #53.
+Ten dokument opisuje, **ile i komu gracz sprzedaje na straganie** po strojeniu oraz **jak szybko dochodzą nowe miejsca na mapie**. Kod: `Assets/Scripts/GardenStallDemand.cs` (kolejka klientów, partie, liczby strojenia), `GardenMapUnlocks` (plac targowy `stragan`, tempo miejsc `PlaceGapHours`/`PlacesPerWeek`). Wyniki: `Docs/Tests/SYMULACJA_STRAGAN.md`. Baza: model tempa T24 z #48 (przyjęty 16.10 13:14) i odblokowania z #53.
 
 Oznaczenia: **plan** (PLAN_PRODUKCJI, arch §8, `house.js`, `stall.js`), **#53/#48** (wynik wcześniejszej symulacji), **założenie** (moja propozycja na danych, do decyzji Kacpra).
+
+## 0. Zmiana po decyzji Kacpra 16.10 22:36 i 22:39
+
+| Decyzja | Jak jest w modelu | Gdzie |
+|---|---|---|
+| 22:36: stragan sprzedaje **wszystkim klientom**, nie tylko kupcom; balans zachować | kolejka klientów (2 przy domu L1, 4 przy dworku L2, klient co 20 min); **każdy klient w kolejce kupuje z koszyka** jedną partię (do 10 szt. i 60 monet); kolejkę gra obsługuje **sama** (co 2 s, poza samouczkiem), plony na bieżącą prośbę Haliny zostają; „Sprzedaj” robi to od ręki; licznik „W kolejce: N” | `GardenStallDemand.ServeQueue`, `QueueText`, `NativeGarden.ServeStallQueue` |
+| 22:39: stragan = **plac targowy**, jedno z pierwszych odblokowań: kłódka od startu, odblokowanie w pierwszej sesji samouczka | wpis mapy `stragan` („Plac targowy”): stopień 1, **10 monet** (mieści się w starcie #55 = 12 monet), tabliczka od startu w każdej wersji gry, pierwszy cel Haliny; bez placu kolejka jest pusta („Stragan jest jeszcze zamknięty…”); po odblokowaniu kolejka od razu pełna | `GardenMapUnlocks.StallId/StallCoins`, `GardenStallDemand.Open` |
+| 4–7: limit działek 48 h / 3 na tydzień — utrzymać | bez zmian; plac targowy liczy się do limitu (tydzień 1 = plac, szklarnia, dworek) | `PlaceGapHours`, `PlacesPerWeek` |
+| start 12 monet / 1+5 nasion / 24 wody (#55) — utrzymać | nie zmieniam startu w kodzie (należy do #55); symulacja liczy go jako wariant „start #55” | `Docs/Tests/SYMULACJA_STRAGAN.md` §5 |
+
+Balans po zmianie (rozsądny gracz, plan 1.0): 170 / 467 / 603 / 1700 monet w D1/D3/D5/D7 (poprzedni model 180 / 477 / 613 / 1710 — różnica = 10 monet za plac), sprzedaż w tygodniu 2830 (koszyk bez limitu: 7777), plac D1, szklarnia D3, dworek D5. Nazwy w dalszych sekcjach: „kupiec” = klient w kolejce, „miejsca przy straganie” = miejsca w kolejce.
 
 ## 1. Skąd problem
 
@@ -14,26 +25,27 @@ Oznaczenia: **plan** (PLAN_PRODUKCJI, arch §8, `house.js`, `stall.js`), **#53/#
 
 Halina nie była źródłem nadmiaru (2–7% przychodu). Zostaje 45 min odpoczynku i nagroda bez zmian.
 
-## 2. Zasada: kupcy przy straganie
+## 2. Zasada: kolejka klientów przy straganie
 
-Stragan nie skupuje już całego koszyka. **Przy straganie czeka tylu kupców, ile stragan ma miejsc. Każdy kupiec bierze jedną partię.**
+Stragan nie skupuje już całego koszyka. **W kolejce czeka tylu klientów, ile stragan ma miejsc. Każdy klient w kolejce kupuje z koszyka jedną partię.**
 
 | Reguła | Wartość | Status |
 |---|---|---|
-| Miejsca przy straganie (kupcy naraz) | dom L1: **2**, Bielony Dworek (L2): **4**, L3: 6, L4: 10 | plan (`house.js stallSlots`, arch §8.2, biblia GENERATED:BUILDINGS) |
-| Jedna partia = jeden gatunek i jedna jakość | do **10 sztuk** i do **60 monet** (cena z cennika × sztuki); jedną sztukę droższą od 60 kupiec i tak weźmie | założenie (wybrane na danych, §4) |
-| Kolejny kupiec | co **20 minut**, gdy jest wolne miejsce | założenie; `stall.js` ma 22 min przy 2 miejscach — 20 i 22 min dają w symulacji ten sam wynik |
-| Offline | kupcy dochodzą także offline, ale **tylko do liczby miejsc**; płacą dopiero przy sprzedaży w sesji | plan: „nie ma dochodu offline” (arch §8, biblia r.3.4) |
+| Miejsca w kolejce (klienci naraz) | dom L1: **2**, Bielony Dworek (L2): **4**, L3: 6, L4: 10 | plan (`house.js stallSlots`, arch §8.2, biblia GENERATED:BUILDINGS) |
+| Jedna partia = jeden gatunek i jedna jakość | do **10 sztuk** i do **60 monet** (cena z cennika × sztuki); jedną sztukę droższą od 60 klient i tak weźmie | założenie (wybrane na danych, §4) |
+| Kolejny klient | co **20 minut**, gdy w kolejce jest wolne miejsce | założenie; `stall.js` ma 22 min przy 2 miejscach — 20 i 22 min dają w symulacji ten sam wynik |
+| Offline | klienci dochodzą także offline, ale **tylko do pełnej kolejki**; płacą dopiero w sesji (automatyczna obsługa) | plan: „nie ma dochodu offline” (arch §8, biblia r.3.4) |
 | Cena | z cennika × jakość — bez premii klienta, napiwków i targu | plan T14 („cena z cennika”); premia i targ później |
-| Co sprzedaje „Sprzedaj” | każdy czekający kupiec bierze najcenniejszą partię (przy równej kwocie — tę z większą liczbą sztuk); reszta zostaje w koszyku | założenie |
-| Panel partii (T14) | partia ≤ limitu i tylko gdy czeka kupiec (`GardenStallDemand.OpenLot/ConfirmLot`); Basia z samouczka jest swoją własną klientką | założenie |
-| Zegar cofnięty | nie dokłada kupców | jak odpoczynek Haliny |
+| Obsługa kolejki | **automatyczna** (gra co 2 s, poza samouczkiem) i przyciskiem „Sprzedaj”: każdy klient w kolejce kupuje najcenniejszą partię (przy równej kwocie — tę z większą liczbą sztuk); plony na bieżącą prośbę Haliny zostają; reszta czeka w koszyku | Kacper 22:36 + założenie |
+| Plac targowy | bez odblokowania (10 monet, tabliczka od startu) kolejka jest pusta | Kacper 22:39 + założenie (koszt) |
+| Panel partii (T14) | partia ≤ limitu i tylko gdy w kolejce czeka klient (`GardenStallDemand.OpenLot/ConfirmLot`); Basia z samouczka jest swoją własną klientką (bez kolejki i bez placu) | założenie |
+| Zegar cofnięty | nie dokłada klientów | jak odpoczynek Haliny |
 
 Przykłady jednej partii: 10 stokrotek = 20 monet, 10 tulipanów = 50, 10 sałat = 60, 3 róże = 48, 2 słoneczniki = 44, 5 dalii = 60.
 
-Komunikat po sprzedaży (pasek stanu, bez zmian UI): „Kupcy wzięli 20 sztuk za 100 monet. W koszyku zostało: 35 szt. Następny kupiec za ok. 20 min.” Zakładka koszyka pokazuje: „Kupcy przy straganie: 2 (każdy weźmie jedną partię, do 10 szt.)”.
+Komunikat po sprzedaży (pasek stanu, bez zmian UI): „Klienci kupili 20 sztuk za 100 monet. W koszyku zostało: 35 szt. Następny klient za ok. 20 min.” Zakładka koszyka pokazuje: „W kolejce: 2 (każdy klient kupi jedną partię: do 10 szt. i 60 monet)”, a przed odblokowaniem placu: „Stragan jest jeszcze zamknięty. Odblokuj plac targowy na mapie (10 monet).”
 
-Niesprzedane plony zostają w koszyku: czekają na kolejnych kupców, prośby Haliny i bukiety. Nic nie znika.
+Niesprzedane plony zostają w koszyku: czekają na kolejnych klientów, prośby Haliny i bukiety. Nic nie znika. Przy automatycznej obsłudze kolejki bukiety nie mają rezerwy (tylko prośba Haliny) — do decyzji przy panelu T14.
 
 ## 3. Dlaczego partia ma limit sztuk **i** monet
 
@@ -99,10 +111,13 @@ Gdzie działa: wersje z zegarem — `GardenMapUnlocks.Status/Describe/NextGoal(s
 
 | Wywołanie | Wynik | Do czego |
 |---|---|---|
-| `GardenStallDemand.Buyers(save, nowMs)` | ilu kupców czeka teraz | licznik przy straganie / w HUD |
-| `GardenStallDemand.NextBuyerMinutes(save, nowMs)` | za ile minut kolejny (0 = stragan pełny) | „Następny kupiec za ok. N min” |
-| `GardenStallDemand.Places(save)` | 2 / 4 / 6 / 10 wg domu | puste miejsca przy ladzie |
-| `GardenStallDemand.SellBasket(...)` | `GardenStallSale`: monety, sztuki, partie, ilu kupców zostało, reszta w koszyku, komunikat | przycisk „Sprzedaj” (`NativeGarden.SellInventory`) |
+| `GardenStallDemand.Open(save)` | czy plac targowy jest odblokowany | kłódka / tabliczka „10 monet” (wpis mapy `stragan`) |
+| `GardenStallDemand.QueueText(save, nowMs)` | „W kolejce: N” albo „Stragan zamknięty” | licznik w panelu straganu (T14) i w HUD |
+| `GardenStallDemand.Buyers(save, nowMs)` | ilu klientów czeka teraz w kolejce | postacie klientów przy ladzie |
+| `GardenStallDemand.NextBuyerMinutes(save, nowMs)` | za ile minut kolejny (0 = kolejka pełna albo plac zamknięty) | „Następny klient za ok. N min” |
+| `GardenStallDemand.Places(save)` | 2 / 4 / 6 / 10 wg domu (0 = plac zamknięty) | miejsca w kolejce |
+| `GardenStallDemand.ServeQueue(...)` | `GardenStallSale`: monety, sztuki, partie, ilu klientów zostało, reszta w koszyku, komunikat; zostawia plony na prośbę Haliny | automatyczna obsługa (`NativeGarden.ServeStallQueue`, co 2 s) i „Sprzedaj” (`NativeGarden.SellInventory`) |
+| `GardenStallDemand.SellBasket(...)` | to samo bez automatycznej rezerwy (rezerwę podaje wołający) | symulator, testy |
 | `GardenStallDemand.OpenLot(...)` / `ConfirmLot(...)` | `GardenStallResult` jak w T14 | panel partii (`NativeGarden.ConfirmStallOffer`) |
 | `GardenStallTuning.Default` | liczby strojenia | jedno miejsce zmiany balansu |
 

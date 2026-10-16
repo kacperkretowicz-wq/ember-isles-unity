@@ -89,6 +89,22 @@ namespace Ogrodek.Tests.Core
                 G.CallOn(garden, "SellInventory");
                 Assert.That((Saves.Coins(state), Saves.Inventory(state, "tulip"), Progress()), Is.EqualTo((180, 3, 60)));
                 Assert.That(G.Get<string>(garden, "LastStatus"), Does.StartWith("W kolejce nie ma teraz klientów."));
+
+                // Kolejka obsługiwana automatycznie (Kacper 16.10 22:36; w grze NativeGarden.Update co 2 s): w samouczku nie sprzedaje,
+                // po samouczku nowi klienci kupują sami i sprzedaż liczy się do „sell” jak przycisk.
+                var stallSave = G.Get(state, "stall");
+                G.Set(stallSave, "buyers", -1); // kolejka pełna (jak po powrocie do gry)
+                Assert.That((bool)G.Call("GardenTutorial", "Active", state), Is.True, "zapis z samouczkiem w toku");
+                Assert.That((bool)G.CallOn(garden, "ServeStallQueue"), Is.False, "w samouczku kolejka czeka");
+                Assert.That(Saves.Inventory(state, "tulip"), Is.EqualTo(3));
+                G.Set(G.Get(state, "tutorial"), "step", "done");
+                bool served;
+                try { LogAssert.ignoreFailingMessages = true; served = (bool)G.CallOn(garden, "ServeStallQueue"); }
+                finally { LogAssert.ignoreFailingMessages = ignored; }
+                Assert.That(served, Is.True);
+                Assert.That((Saves.Coins(state), Saves.Inventory(state, "tulip"), Progress()), Is.EqualTo((195, 0, 60)), "3 tulipany po 5 monet; zadanie już pełne");
+                Assert.That(G.Get<string>(garden, "LastStatus"), Is.EqualTo("Klienci kupili 3 sztuki za 15 monet."), "drugi klient czeka w kolejce na kolejne plony");
+                Assert.That((bool)G.CallOn(garden, "ServeStallQueue"), Is.False, "pusty koszyk: nic do sprzedania");
             }
             finally { UnityEngine.Object.DestroyImmediate(go); }
         }
