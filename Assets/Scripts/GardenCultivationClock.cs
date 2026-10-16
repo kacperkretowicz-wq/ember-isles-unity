@@ -119,9 +119,10 @@ public static class GardenCultivationClock
                         plant.moisture, rule.moistureMin, rule.moistureMax, hours);
                     plant.stress = stress.stress; plant.stressTotal = stress.stressTotal; plant.stressKind = stress.kind;
                 }
-                double rate = GardenCultivationRules.GrowthRate(plant.moisture, rule.moistureMin, rule.moistureMax, rule.sun, sample);
+                double rate = GardenCultivationRules.GrowthRate(plant.moisture, rule.moistureMin, rule.moistureMax, rule.sun, sample, gift: plant.gift);
                 float before = plant.growth;
-                plant.growth = (float)GardenCultivationRules.GrowthAfterStep(before, rule.growMinutes, hours, rate);
+                double minutes = GardenCultivationRules.GrowMinutes(rule.growMinutes, plant.gift);
+                plant.growth = (float)GardenCultivationRules.GrowthAfterStep(before, minutes, hours, rate);
                 if (before < 1 && plant.growth >= 1) ready++;
             }
             time += GardenCultivationRules.StepMs;

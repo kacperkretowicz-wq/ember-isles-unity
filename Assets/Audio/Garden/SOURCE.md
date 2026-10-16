@@ -19,3 +19,5 @@ nie przerywa zajętych efektów; dźwięk można wyciszyć. Normalne i QA prefer
 są osobne. Nie zmieniono DSP buffer ani globalnej głośności komputera.
 
 Sam poprawny import/AudioSource nie dowodzi odbioru słuchowego na telefonie.
+
+T12 (15.10.2026): dodatkowe zachowane klipy CC0 w Assets/Resources/GardenAudio: overwater = sfx/error, open = sfx/open, close = sfx/close, tap = touch/tap. Komplet porownania 19 plikow, hashe i sygnaly: Docs/Evidence/T12/audio-mapping.csv. Cztery istniejace pliki zachowano bez zmiany bajtow. Odbior sluchowy pozostaje T17.

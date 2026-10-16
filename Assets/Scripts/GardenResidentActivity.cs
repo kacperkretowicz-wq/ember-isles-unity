@@ -22,6 +22,8 @@ public sealed class GardenResidentActivity : MonoBehaviour
     int observedFirst, observedSecond;
     bool wasVisible, configurationValid, started, wasArranging;
 
+    public GardenResidentSchedule Schedule { get; private set; }
+
     public int StartedActivities { get; private set; }
     public int CompletedActivities { get; private set; }
     public int InterruptedActivities { get; private set; }
@@ -34,6 +36,9 @@ public sealed class GardenResidentActivity : MonoBehaviour
         if (!animator) animator = GetComponent<Animator>();
         configurationValid = animator && animator.runtimeAnimatorController && display;
         if (!configurationValid) return;
+        Schedule = gameObject.AddComponent<GardenResidentSchedule>();
+        Schedule.Configure(this, display.transform, () => HasDisplayedBouquet,
+            () => IsArranging || animator.IsInTransition(0), RequestArrangement, CancelArrangement, 7, () => Time.time >= nextActivity);
         configurationValid = false;
         foreach (var parameter in animator.parameters)
             if (parameter.nameHash == Arrange && parameter.type == AnimatorControllerParameterType.Trigger)
@@ -44,6 +49,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
 
     void OnEnable()
     {
+        if (Schedule) Schedule.Resume(firstReactionDelay);
         Subscribe();
         nextInspection = 0;
         nextActivity = Time.time + firstReactionDelay;
@@ -71,6 +77,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
 
     void OnDisable()
     {
+        if (Schedule) Schedule.Suspend();
         if (subscribed) subscribed.Changed -= DisplayChanged;
         subscribed = null;
         if (configurationValid && animator && animator.isActiveAndEnabled)
@@ -116,9 +123,16 @@ public sealed class GardenResidentActivity : MonoBehaviour
             nextInspection = Time.time + .3f;
         }
 
-        if (wasVisible && Time.time >= nextActivity && !animator.IsInTransition(0) &&
+        if (!Schedule && wasVisible && Time.time >= nextActivity && !animator.IsInTransition(0) &&
             animator.GetCurrentAnimatorStateInfo(0).fullPathHash == Idle)
             RequestArrangement();
+    }
+
+    void CancelArrangement()
+    {
+        if (!animator || !animator.isActiveAndEnabled) return;
+        animator.ResetTrigger(Arrange);
+        if (IsArranging) animator.CrossFadeInFixedTime(Idle, .22f, 0);
     }
 
     /// <summary>Presentation request for an already visible bouquet; no game-state change.</summary>
@@ -126,6 +140,7 @@ public sealed class GardenResidentActivity : MonoBehaviour
     {
         if (!configurationValid || !animator.isActiveAndEnabled || !HasDisplayedBouquet) return false;
         if (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle) return false;
+        if (Schedule && !Schedule.TryBeginRequest()) return false;
         animator.SetTrigger(Arrange);
         nextActivity = Time.time + Mathf.Max(8f, repeatDelay);
         return true;

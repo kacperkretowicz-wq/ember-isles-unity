@@ -1,0 +1,159 @@
+{
+  "unity": "6000.6.5f1",
+  "mode": "batchmode -nographics -job-worker-count 2",
+  "validationProject": "Library/T07/Validation",
+  "base": "cf4abe9e9d9d6b728e69c274014a28e769644c72",
+  "stackBase": "dbdd3e614134a5bbc720f30be53333bdd975fad4",
+  "editMode": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sources": [
+    {
+      "file": "Assets/Scripts/GardenZdzislawObservation.cs",
+      "sha256": "019ecd469919df2676db02a3122afe068e675141ab02cf1e7d8cf3b97cbce2c4",
+      "validationSha256": "019ecd469919df2676db02a3122afe068e675141ab02cf1e7d8cf3b97cbce2c4",
+      "equal": true
+    },
+    {
+      "file": "Assets/Scripts/GardenZdzislawObservation.T08.cs",
+      "sha256": "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a",
+      "validationSha256": "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a",
+      "equal": true
+    },
+    {
+      "file": "Assets/Scripts/CozyProceduralAnimator.cs",
+      "sha256": "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a",
+      "validationSha256": "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a",
+      "equal": true
+    },
+    {
+      "file": "Assets/Scripts/GardenZdzislawT08Evidence.cs",
+      "sha256": "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d",
+      "validationSha256": "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d",
+      "equal": true
+    },
+    {
+      "file": "Assets/Editor/GardenZdzislawT08Builder.cs",
+      "sha256": "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94",
+      "validationSha256": "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94",
+      "equal": true
+    },
+    {
+      "file": "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs",
+      "sha256": "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb",
+      "validationSha256": "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb",
+      "equal": true
+    },
+    {
+      "file": "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs",
+      "sha256": "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0",
+      "validationSha256": "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08.controller",
+      "sha256": "064458244d07eb72388dbaed1f71d8e2c09925415ecaff041e4098c1e88250a8",
+      "validationSha256": "064458244d07eb72388dbaed1f71d8e2c09925415ecaff041e4098c1e88250a8",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft.anim",
+      "sha256": "544554bb18568628e8526539ea22caec9e028802646826756c68de736f2b4376",
+      "validationSha256": "544554bb18568628e8526539ea22caec9e028802646826756c68de736f2b4376",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft_Visuals.anim",
+      "sha256": "4c187936760758354ac8ef5a6b19a243886fd41e1e286b5054da2968f8064c36",
+      "validationSha256": "4c187936760758354ac8ef5a6b19a243886fd41e1e286b5054da2968f8064c36",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight.anim",
+      "sha256": "2244fc43834c64c8c50fa84a8d15ddc00f0f584f3b8ccb77b57b9857463a241d",
+      "validationSha256": "2244fc43834c64c8c50fa84a8d15ddc00f0f584f3b8ccb77b57b9857463a241d",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight_Visuals.anim",
+      "sha256": "c32c612b91605da6c648d0b4b241b64713b99f6a8f434049d0e11879f48bc28e",
+      "validationSha256": "c32c612b91605da6c648d0b4b241b64713b99f6a8f434049d0e11879f48bc28e",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting.anim",
+      "sha256": "7c7c3fe591702cfc951edc648de61dbe8d9a03ceb4719d1dc153e045d63c44a8",
+      "validationSha256": "7c7c3fe591702cfc951edc648de61dbe8d9a03ceb4719d1dc153e045d63c44a8",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting_Visuals.anim",
+      "sha256": "50e585b706b000b663f31f181fd9edb5f707e88f26e39d61791d9df60246e648",
+      "validationSha256": "50e585b706b000b663f31f181fd9edb5f707e88f26e39d61791d9df60246e648",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle.anim",
+      "sha256": "ef88dc7a02a47e49bcc54f3584cbcd7b9d15d4c3bcf04f140dfb8ae40e8cb6f4",
+      "validationSha256": "ef88dc7a02a47e49bcc54f3584cbcd7b9d15d4c3bcf04f140dfb8ae40e8cb6f4",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle_Visuals.anim",
+      "sha256": "9eb486fb0f2f0f401d53c003ed312bff9a60116f1498c30e2295337ebe70dbaa",
+      "validationSha256": "9eb486fb0f2f0f401d53c003ed312bff9a60116f1498c30e2295337ebe70dbaa",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note.anim",
+      "sha256": "4689c464caf73a0ae28fdd8073242ad10e7b0f43df0324fd4372d0db75d31918",
+      "validationSha256": "4689c464caf73a0ae28fdd8073242ad10e7b0f43df0324fd4372d0db75d31918",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note_Visuals.anim",
+      "sha256": "40c087037378789caf4690959e602de207ffa32ebb10fcd9556a0579a9fcb280",
+      "validationSha256": "40c087037378789caf4690959e602de207ffa32ebb10fcd9556a0579a9fcb280",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft.anim",
+      "sha256": "a3ee3439d3d6f67726b26ac415be3ab4709244eb491705eca18d48e1f8893426",
+      "validationSha256": "a3ee3439d3d6f67726b26ac415be3ab4709244eb491705eca18d48e1f8893426",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft_Visuals.anim",
+      "sha256": "5cfe4f52222516510466ef6ea1752d7a592ff56b36acd81f2552bd1c26c038cc",
+      "validationSha256": "5cfe4f52222516510466ef6ea1752d7a592ff56b36acd81f2552bd1c26c038cc",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight.anim",
+      "sha256": "e4d432ba38989345366ed6a714cb3500e44f8164261a98ea8bb3d657812001eb",
+      "validationSha256": "e4d432ba38989345366ed6a714cb3500e44f8164261a98ea8bb3d657812001eb",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight_Visuals.anim",
+      "sha256": "dbe995d00c382b0e806ecac0b141f354b76aadd8b5f96dc5986a515533756196",
+      "validationSha256": "dbe995d00c382b0e806ecac0b141f354b76aadd8b5f96dc5986a515533756196",
+      "equal": true
+    },
+    {
+      "file": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Visuals.controller",
+      "sha256": "36850bd4dcbcbe69135e149e3140216373bde3cca9ca56e07ca07e6fc412daec",
+      "validationSha256": "36850bd4dcbcbe69135e149e3140216373bde3cca9ca56e07ca07e6fc412daec",
+      "equal": true
+    }
+  ]
+}

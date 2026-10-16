@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-15T08:35:00+02:00",
+  "unity": "6000.6.5f1",
+  "author": "Grok Build",
+  "branch": "grok/t14-sprzedaz",
+  "base": "abd2d63",
+  "stackedOn": 23,
+  "editMode": {
+    "total": 61,
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 53.54338
+  },
+  "playMode": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 127.2809965
+  },
+  "t14EditMode": 5,
+  "t14PlayMode": 1,
+  "normalProfileBefore": "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+  "normalProfileAfter": "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+  "normalProfileBak": "7D97F55762CC6940C3CF815537294E18D7BB3C0F4F589AE4AB7191F3E06DA88C",
+  "sceneDiff": [],
+  "protectedChanges": 0,
+  "schema": 5,
+  "catalogPlainDaisyCoins": 2,
+  "boardPricesIgnored": [150, 300],
+  "stallPremiumDeferred": true,
+  "ownerAcceptance": "WYMAGA AKCEPTACJI WLASCICIELA (UX straganu); pelny odbior tutorialu razem z T13"
+}

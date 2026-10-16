@@ -1,0 +1,21 @@
+{
+  "protectedSnapshotsEqual": true,
+  "sourceWhitespaceCheck": true,
+  "unitySerializedWhitespace": "Unity-generated empty m_Name field contains its normal trailing space; scene was saved through Editor API and not text edited",
+  "screens": [
+    "390x844",
+    "540x960",
+    "320x640",
+    "768x1024"
+  ],
+  "largeTextMultiplier": 1.25,
+  "insetsHudOnly": {
+    "left": 8,
+    "right": 8,
+    "top": 40,
+    "bottom": 24
+  },
+  "unityEditorPid": 37020,
+  "credits": 0,
+  "packagesInstalled": 0
+}
