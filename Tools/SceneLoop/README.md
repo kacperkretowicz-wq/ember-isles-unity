@@ -41,3 +41,23 @@ w procesie Unity i jawnie zwalnia go przy wyjściu, aby procesy pomocnicze nie b
 To podgląd geometrii działki: nie zapisuje sceny produkcyjnej, nie implementuje HUD,
 rozgrywki, całej mapy ani odbioru T52. Jedna proporcja obrazu nie potwierdza trzech urządzeń
 iPhone; osobno pozostają odbiór assetu straganu i końcowa recenzja wizualna.
+# W1-r2 — jedna kompozycja, 16.10.2026
+
+Dom w domyślnym podglądzie ma 778 px szerokości (1,000× makiety). `W1StartComposition` wylicza kadr z bounds, bez renderowanego szukania. Stragan ma jawną kotwicę podglądu `(−0,95; −7,05)` u i cień kontaktowy 0,27; źródłowa mapa, ścieżki, importery i scena produkcyjna pozostają bez zmian. Historyczny tryb runnera: `-w1Legacy true`.
+
+Do odtworzenia czterech narzędzi użyj dokładnych źródeł ich PR-ów przez `git show` (bez merge):
+
+```bash
+python3 Tools/SceneLoop/prepare-review-quality.py /tmp/w1-r2-review
+Tools/SceneLoop/review-batch.sh /tmp/w1-r2-review/editmode.log -runTests -testPlatform EditMode -assemblyNames Ember.SceneBuild.Tests -testResults /tmp/w1-r2-review/editmode.xml
+Tools/SceneLoop/review-batch.sh /tmp/w1-r2-review/render.log -job-worker-count 2 -executeMethod W1ReviewQuality.Run -r2Out /tmp/w1-r2-review -r2Stage render
+python3 /tmp/w1-r2-review/before/raport-before.py /tmp/w1-r2-review/before
+python3 Tools/SceneLoop/raport.py /tmp/w1-r2-review/after --makieta Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png
+Tools/SceneLoop/review-batch.sh /tmp/w1-r2-review/quality.log -job-worker-count 2 -executeMethod W1ReviewQuality.Run -r2Out /tmp/w1-r2-review -r2Stage reports
+```
+
+Runner sprawdza >4 GB `available` i brak Unity wewnątrz wspólnego `flock`, z `HOME=/home/box`, `DISPLAY=:3` i `-force-glcore`. Kod wyjścia Unity nie zastępuje werdyktów JSON: etap raportów zachowuje także FAIL narzędzi. `prepare-review-quality.py` tworzy tymczasowe `Assets/Editor/Quality/` i `Assets/Editor/W1ReviewQA/`; po zakończeniu zachowaj je poza repo jako kopię dowodową. Hashe i pochodzenie są w `tool-sources.json`.
+
+Nowy wynik W1-r2: [dowody i ograniczenia](../../Docs/Evidence/W1-r2/README.md). **51/51 EditMode, 3/3 Python; ShadowContact PASS.** ZoomSheet ma trzy FAIL, ogólny RenderCheck zachowuje wskazania pełnego planu, a DepthRule siedem wcześniejszych wpisów (delta r2 = 0). To podgląd W1, bez odbioru produkcyjnego UI i urządzeń. Poniższa pętla trzech obrotów opisuje historyczną sesję W1, nie proces korekty r2.
+
+Ogólny `RenderCheck` w QA analizuje zapisany obraz oraz zmierzone kotwice, w tym przesunięty G03; etap `reports` nie tworzy następnej kompozycji. DepthRule porównuje zarówno oryginalny baseline narzędzia, jak i snapshot źródeł `f9164e9`; drugi wynik jest deltą r2, a nie podmienionym baseline.

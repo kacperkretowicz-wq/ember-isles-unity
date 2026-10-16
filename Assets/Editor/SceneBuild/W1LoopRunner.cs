@@ -43,7 +43,7 @@ namespace Ember.SceneBuild
             return d;
         }
 
-        public static int Execute(Dictionary<string,string> args)
+        public static int Execute(Dictionary<string,string> args,Action<BuildResult,ScenePlan,AssetRegistry,Camera,Texture2D,string> reviewCapture=null)
         {
             string outDir=args.TryGetValue("Out",out var o)?o:throw new ArgumentException("-w1Out required");
             string planPath=args.TryGetValue("Plan",out var p)?p:ScenePlan.DefaultPath, registryPath=args.TryGetValue("Registry",out var r)?r:AssetRegistry.DefaultPath;
@@ -57,6 +57,8 @@ namespace Ember.SceneBuild
             var settings=ScriptableObject.CreateInstance<PlanGridSettings>();
             settings.tileWidth=(float)registry.TileWidth; settings.tileHeight=(float)registry.TileHeight; settings.calibrated=true;
             var options=new PlanBuildOptions { Gate=AssetGate.GeometryW1,Preview=true };
+            bool legacy=args.TryGetValue("Legacy",out var legacyArg)&&legacyArg=="true";
+            if(!legacy) W1StartComposition.Configure(options);
             foreach(var prop in (fixes["cien_alfa"] as JObject)?.Properties()??Enumerable.Empty<JProperty>()) options.ShadowAlphaOverride[prop.Name]=(double)prop.Value;
             var built=PlanSceneBuilder.Build(plan,settings,registry,options);
             var grid=settings.ToGrid();
@@ -71,12 +73,19 @@ namespace Ember.SceneBuild
             float margin=(float?)fixes["margines_kadru_u"]??.18f;
             var required=built.Objects.Where(b=>IsRequired(b)).ToList();
             var grassColors=GrassColors(registry);
-            var start=OptimizeVertical(cam,FrameStart(required,margin),required,margin,grassColors);
+            Frame start;
+            if(legacy) start=OptimizeVertical(cam,FrameStart(required,margin),required,margin,grassColors);
+            else
+            {
+                var frame=W1StartComposition.Frame(required,margin);
+                start=new Frame { name="start",center=frame.center,size=frame.size };
+            }
             var whole=FrameWhole(built,grid,plan);
             var checks=new List<Check>();
 
             // Final frames.
             var startShot=Render(cam,start);
+            reviewCapture?.Invoke(built,plan,registry,cam,startShot,outDir);
             checks.AddRange(AnalyzeDrawOrder(cam,built,startShot));
             var wholeShot=Render(cam,whole);
             File.WriteAllBytes(Path.Combine(outDir,"w1-start.png"),startShot.EncodeToPNG());
@@ -123,6 +132,7 @@ namespace Ember.SceneBuild
                 ["kadr_calosc"]=JObject.FromObject(new { srodek=new[]{whole.center.x,whole.center.y}, ortho=whole.size }),
                 ["walidator"]=JObject.Parse(lint.ToJson()),
                 ["ostrzezenia_budowy"]=JArray.FromObject(options.Warnings),
+                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r2",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=false,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="oryginalne dane mapy; override rysunku straganu wyłącznie w podglądzie",["znany_brak"]="Ścieżki: geometria W1, w tym odnoga do logicznego miejsca straganu; docelowa oprawa i integracja podejść otwarte." },
                 ["kontrole"]=JArray.FromObject(checks),
                 ["pass"]=checks.All(c=>c.pass)&&lint.Pass,
                 ["fail"]=checks.Count(c=>!c.pass)+lint.Fails.Count(),
@@ -263,7 +273,7 @@ namespace Ember.SceneBuild
             if(house!=null)
             {
                 double s=(PxBL(f,house.Visual.max).x-PxBL(f,house.Visual.min).x)/MockupHouseWidthPx;
-                Add(checks,"skala-kadru","G01",s>=.8,$"dom {s*MockupHouseWidthPx:0} px szerokości = {s:0.00}× makiety (778 px)",f,house.Visual.center,s);
+                Add(checks,"skala-kadru","G01",s>=.98&&s<=1.02,$"dom {s*MockupHouseWidthPx:0} px szerokości = {s:0.00}× makiety (778 px)",f,house.Visual.center,s);
             }
         }
 
@@ -460,7 +470,7 @@ namespace Ember.SceneBuild
         {
             if(grass.Length==0) return;
             double share=GrassShare(shot,grass,4);
-            Add(checks,"pusta-trawa","kadr",share<=.45,$"pusta trawa {share:P0} kadru startu (makieta v3 ok. 36%, W0 r2 ok. 55%, próg 45%)",null,null,share);
+            Add(checks,"pusta-trawa","kadr",share<=.39,$"pusta trawa {share:P1} kadru startu (cel W1-r2 ≤39%)",null,null,share);
             checks[checks.Count-1].kadr=f.name;
         }
     }

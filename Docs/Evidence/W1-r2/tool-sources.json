@@ -1,0 +1,162 @@
+[
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/Ember.Quality.ShadowContact.asmdef",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "59f6c9aab8a5412953ced9499ab7e9326ccf64cba1e224a249332b7d348d5576"
+  },
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/Ember.Quality.ShadowContact.asmdef.meta",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "270610643606b02e87aaad93cbc7c58d4d1d43a8a39525af2bb62db8a2328d59"
+  },
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/ShadowContactAnalyzer.cs",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "94079b12fa94922d2e72d62fb442e3b8da84fe928736f42f1858158ae5f86c2f"
+  },
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/ShadowContactAnalyzer.cs.meta",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "b4ed9734581b0b2698142d9a5b1d4e8b4f53102194cca7d340283328ff8b40e0"
+  },
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/ShadowContactEditor.cs",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "8d3b66df2900edd0be21c86ec72cb9ed36a1a1849c68d7b8be57e3f1679a12c9"
+  },
+  {
+    "path": "Assets/Editor/Quality/ShadowContact/ShadowContactEditor.cs.meta",
+    "commit": "aef395777d079c86c4f1012f1c9a1bbe56845d7a",
+    "sha256": "e939446c5a136df44511c8fda43367b003a926498a52bb48e28373ed1f77ca83"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/Ember.Quality.ZoomSheet.asmdef",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "cdad360c8c914542c01c0f13377bacc77aa60fa2003a0b70d3dad5889af27029"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/Ember.Quality.ZoomSheet.asmdef.meta",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "7fdaef862aac443a3b3bc9824667b1000e3b9d7c6cfe9c2222e0f4bb50455264"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetAnalyzer.cs",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "7a8b1eee1c488f2f1e5e7204aa5dc2a8d71cef7f48bc20b3e5cce78ac95d598d"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetAnalyzer.cs.meta",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "3e468b228723ca9b53596c1a2eae34d961131c65bef1caac9a2ed60adb7f4e67"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetEditor.cs",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "ca5d2eacf0b0339cbf3740ce81d3106bf2297a9282bcce49197d2dd33814ab54"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetEditor.cs.meta",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "9270e40cb9ac0fcb702e318861bfb7b00e60c7d4cebce079cc6be52d69239997"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetImaging.cs",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "876bd1f3c356ca4e9804f6c91a80cc69dd6180a860aaba47f113a75c99bb6577"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetImaging.cs.meta",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "17902f6d2b5554939f15829a8870e43540c7cc558c2b617179f647dc7245c8e7"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetModels.cs",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "3463e68483f435563cac00c3c4bb44450d8b9892a61336533fb7455d1fafaecd"
+  },
+  {
+    "path": "Assets/Editor/Quality/ZoomSheet/ZoomSheetModels.cs.meta",
+    "commit": "8a022d086c5ff907b70ef565f674f57fb238ca58",
+    "sha256": "ab2a895570750ed21326317fbb4e5be2f1e40ab242187e62fe087325da7609f5"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthAudit.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "2d31a045aa1d9dfb46f4aa8d29ce71cda1e0f1f5200fe846dd12f9085a724367"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthAudit.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "1c0df13cf4d7e7f6b1e8aa82ea5a52f9aad15e0e8b2a0d7762b20a5102862122"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthAuditModels.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "14dd2d6485675db9ea12d20be615f2782ff7e2b5096c0862f4086d2b500b4e1d"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthAuditModels.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "50ac70e1be921322d7024e6fa4ecdfb80faed0ce4decea833234fd16c99c88bb"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthCodeScanner.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "2497f4362c03309b78ad96dd82c910ca500ce658dfb64323639c73bdd3f13e68"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthCodeScanner.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "4602da35cc2aad3197c72060298c5db6a72465a085791d61c38e6527846470f4"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthRule.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "3bf1c3c9f3681d88d8ee4d4416fa01fdac56179429f6599435db46d942cba673"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthRule.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "f36432081a1c424b2cf29a452c9d99e8e43bbbfcf4a9e2cea17afa440ec2a435"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthRuleEditor.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "33291e15121badd3ed96bf967c1ab07862b070f50499c564a99ead585df143ad"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthRuleEditor.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "365eedb32dd3a33670b818e05e902c219ab12c56aa36f1f46af2f919c7a7a65b"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthYamlScanner.cs",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "9ceabae78c510931206216b68b3831a51cdc2bcf59d854ce20a008bbd5ced5f2"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/DepthYamlScanner.cs.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "7ee2b6ead271d6d03d94ccd8b2e8d64a0b473d6ac720749ca0dff614702df602"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/Ember.Quality.DepthRule.asmdef",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "801711f9e7a3325a4ba1fdeda193ddd8ee9f782be9f0a77f17bc3da611842efc"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/Ember.Quality.DepthRule.asmdef.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "862159ea34ed3b81e3566aec48ed8e1192d2fdbfc29daa4695f53e36c2c23ccd"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/depth-baseline.json",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "a02c7e46111500cd96953599968879a989aede81be9b82923f50a8e0c89844a0"
+  },
+  {
+    "path": "Assets/Editor/Quality/DepthRule/depth-baseline.json.meta",
+    "commit": "db7cd5ca06c09adeef221f4fa99d21583f59d0d1",
+    "sha256": "fb790832589a32475947ab990c1f118b0ebbf3d0f2c3e8fa48089df2a83f8cfb"
+  }
+]

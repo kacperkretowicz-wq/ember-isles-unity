@@ -42,9 +42,11 @@ def main():
 
     # Etykiety miejsc to UI w ekranie (plan: 'screen-space po sprawdzeniu kolizji'): kapsuła nad kotwicą,
     # odsuwana w górę od rysunków budynków; kolizja albo wyjście pod HUD = FAIL L8.
-    labels = [c for c in checks if c["rule"] == "etykieta" and c["x"] >= 0]
+    labels = [c for c in checks if c["rule"] == "etykieta"]
     texts = {n["id"]: n["tekst"] for n in rep.get("nakladki", [])}
-    buildings = [o["bounds_px"] for o in rep["obiekty"] if o["Type"] == "budynek"]
+    obstacles = [o["bounds_px"] for o in rep["obiekty"] if o["Type"] in ("budynek", "grzadka", "mebel", "npc")]
+    placed = []
+    rep["etykiety"] = []
     world = Image.open(os.path.join(out, "w1-start.png")).convert("RGBA")
     overlay = Image.new("RGBA", world.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
@@ -54,22 +56,40 @@ def main():
         text = texts.get(c["id"], c["id"])
         tw = od.textlength(text, font=lf)
         w, h = int(tw + 56), 64
-        x0, y0 = int(c["x"] - w / 2), int(c["y"] - h - 14)
-        x0 = max(8, min(world.width - 8 - w, x0))
-        shift = 0
-        def hits(y):
-            return any(not (x0 + w + 19 < bx or x0 - 19 > bx + bw or y + h + 19 < by or y - 19 > by + bh) for bx, by, bw, bh in buildings)
-        while hits(y0) and shift < 400:
-            y0 -= 10
-            shift += 10
-        ok = not hits(y0) and y0 >= safe_top and y0 + h <= safe_bottom
+        anchor = [c["x"], c["y"]]
+        offscreen = not (0 <= anchor[0] <= world.width and safe_top <= anchor[1] <= safe_bottom)
+        preferred = {"LABEL_GH": (40, 360), "LABEL_PAIR": (40, 1890)}
+        start = preferred.get(c["id"], (int(c["x"] - w / 2), int(c["y"] - h - 14)))
+        candidates = [start, (40, 1360), (40, 420), (40, safe_bottom - h - 20)]
+        def hits(x, y):
+            return any(not (x + w + 19 < bx or x - 19 > bx + bw or y + h + 19 < by or y - 19 > by + bh)
+                       for bx, by, bw, bh in obstacles + placed)
+        ok = False
+        for cx, cy in candidates:
+            x0 = max(8, min(world.width - 8 - w, cx))
+            y0 = cy
+            if y0 >= safe_top and y0 + h <= safe_bottom and not hits(x0, y0):
+                ok = True
+                break
+        bounds = [x0, y0, w, h]
+        placed.append(bounds)
+        rep["etykiety"].append({"id": c["id"], "anchor_px": anchor, "anchor_offscreen": offscreen,
+                               "bounds_px": bounds, "pass": ok})
         c2 = {"rule": "etykieta-uklad", "id": c["id"], "pass": ok, "kadr": "start", "x": x0 + w / 2, "y": y0 + h / 2,
-              "message": (f"kapsuła '{text}' bez kolizji z dachem" + (f" (odsunięta o {shift} px)" if shift else "")) if ok else f"kapsuła '{text}' nachodzi na budynek albo HUD"}
+              "bounds_px": bounds,
+              "message": f"kapsuła '{text}' w kadrze, bez kolizji z obiektami i innymi etykietami" if ok else f"kapsuła '{text}' bez wolnego miejsca w bezpiecznym pasie"}
         checks.append(c2)
         if not ok:
             fails.append(c2)
         od.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=32, fill=(255, 250, 236, 240), outline=(92, 61, 46, 255), width=4)
         od.text((x0 + 28, y0 + 13), text, fill=(70, 45, 32, 255), font=lf)
+        if offscreen:
+            # The source target has not moved: the edge arrow indicates its off-screen direction.
+            edge_x = 8 if anchor[0] < 0 else world.width - 8
+            sign = 1 if edge_x == 8 else -1
+            cy = y0 + h / 2
+            od.line([(edge_x, cy), (x0 if sign == 1 else x0+w, cy)], fill=(92, 61, 46, 255), width=3)
+            od.polygon([(edge_x, cy), (edge_x+sign*12, cy-8), (edge_x+sign*12, cy+8)], fill=(92, 61, 46, 255))
     labelled = Image.alpha_composite(world, overlay).convert("RGB")
     labelled.save(os.path.join(out, "w1-start-etykiety.png"))
 
@@ -126,7 +146,7 @@ def main():
         pair.paste(b, (a.width + 40, 120))
         dd = ImageDraw.Draw(pair)
         big = font(54)
-        dd.text((30, 30), "W1 Claude (render z planu)", fill=(60, 40, 30), font=big)
+        dd.text((30, 30), "W1-r2 (podgląd)", fill=(60, 40, 30), font=big)
         dd.text((a.width + 70, 30), "Makieta v3 (wzorzec)", fill=(60, 40, 30), font=big)
         pair = pair.resize((pair.width // 2, pair.height // 2), Image.LANCZOS)
         pair.save(os.path.join(out, "w1-vs-makieta.png"))

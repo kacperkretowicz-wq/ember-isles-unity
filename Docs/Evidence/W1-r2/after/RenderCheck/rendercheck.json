@@ -1,0 +1,1188 @@
+{
+    "coordinateSystem": "bottom-left pixels; normalized HUD rectangles",
+    "findings": [
+        {
+            "rule": "ground",
+            "id": "A01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A01",
+            "pass": true,
+            "value": 0.5236486792564392
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "A02",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A02",
+            "pass": true,
+            "value": 0.24521775543689728
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A02",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A02",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A02",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A02",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "A03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A03",
+            "pass": true,
+            "value": 0.6073382496833801
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "A04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A04",
+            "pass": true,
+            "value": 0.24614842236042023
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "A05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A05",
+            "pass": true,
+            "value": 0.6084255576133728
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "A06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "A06",
+            "pass": true,
+            "value": 0.263796329498291
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "A06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "A06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "A06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "A06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G01",
+            "pass": true,
+            "value": 0.2193068265914917
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G01",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G03",
+            "pass": true,
+            "value": 0.03408416733145714
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G03",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G04",
+            "pass": true,
+            "value": 0.37598592042922974
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G04",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G05",
+            "pass": true,
+            "value": 0.22462359070777893
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G05",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G06",
+            "pass": false,
+            "value": 0.011163612827658653
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G06",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G07",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G07",
+            "pass": true,
+            "value": 0.24106653034687042
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G07",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G07",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G07",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G07",
+            "pass": true,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G11",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G12",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G13",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "ground",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "shadow",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/iPhone SE",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Standard notch",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Pro Max",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "safe-area/Dynamic Island",
+            "id": "G14",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/2/1",
+            "pass": false,
+            "value": 0.027218934911242602
+        },
+        {
+            "rule": "path",
+            "id": "P01/3/1",
+            "pass": false,
+            "value": 0.006309148264984227
+        },
+        {
+            "rule": "path",
+            "id": "P01/4/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/5/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/6/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/6/2",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/7/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/8/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P01/9/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P02/1/1",
+            "pass": false,
+            "value": 0.04716981132075472
+        },
+        {
+            "rule": "path",
+            "id": "P03/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P03/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P03/3/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/1/2",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/3/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/4/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P04/5/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P05/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P05/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P06/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P07/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P07/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P07/3/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P08/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P09/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P09/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P09/3/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P11/1/1",
+            "pass": false,
+            "value": 0.04672897196261682
+        },
+        {
+            "rule": "path",
+            "id": "P12/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P12/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P13/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P14/1/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P14/2/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "path",
+            "id": "P14/3/1",
+            "pass": false,
+            "value": 0.0
+        },
+        {
+            "rule": "image-difference",
+            "id": "0",
+            "pass": false,
+            "value": 0.15688217131173982
+        },
+        {
+            "rule": "image-difference",
+            "id": "1",
+            "pass": false,
+            "value": 0.200385093236477
+        },
+        {
+            "rule": "image-difference",
+            "id": "2",
+            "pass": false,
+            "value": 0.16187662470675163
+        },
+        {
+            "rule": "image-difference",
+            "id": "3",
+            "pass": false,
+            "value": 0.19444201844560144
+        },
+        {
+            "rule": "image-difference",
+            "id": "4",
+            "pass": false,
+            "value": 0.23123509972532258
+        },
+        {
+            "rule": "image-difference",
+            "id": "5",
+            "pass": false,
+            "value": 0.20028331057781773
+        },
+        {
+            "rule": "image-difference",
+            "id": "6",
+            "pass": false,
+            "value": 0.19184667272463812
+        },
+        {
+            "rule": "image-difference",
+            "id": "7",
+            "pass": false,
+            "value": 0.13562559448140202
+        },
+        {
+            "rule": "image-difference",
+            "id": "8",
+            "pass": false,
+            "value": 0.09024150917620291
+        },
+        {
+            "rule": "image-difference",
+            "id": "9",
+            "pass": false,
+            "value": 0.15936169353571736
+        },
+        {
+            "rule": "image-difference",
+            "id": "10",
+            "pass": false,
+            "value": 0.18086582494949008
+        },
+        {
+            "rule": "image-difference",
+            "id": "11",
+            "pass": false,
+            "value": 0.1253423683661547
+        },
+        {
+            "rule": "image-difference",
+            "id": "12",
+            "pass": false,
+            "value": 0.1791022123852767
+        },
+        {
+            "rule": "image-difference",
+            "id": "13",
+            "pass": false,
+            "value": 0.20030710097899182
+        },
+        {
+            "rule": "image-difference",
+            "id": "14",
+            "pass": false,
+            "value": 0.1907205794787177
+        },
+        {
+            "rule": "image-difference",
+            "id": "15",
+            "pass": false,
+            "value": 0.13279921590113838
+        },
+        {
+            "rule": "image-difference",
+            "id": "16",
+            "pass": true,
+            "value": 0.07700888220688878
+        },
+        {
+            "rule": "image-difference",
+            "id": "17",
+            "pass": false,
+            "value": 0.16389648833750267
+        },
+        {
+            "rule": "image-difference",
+            "id": "18",
+            "pass": false,
+            "value": 0.13796545577342592
+        },
+        {
+            "rule": "image-difference",
+            "id": "19",
+            "pass": false,
+            "value": 0.13036974325555425
+        },
+        {
+            "rule": "image-difference",
+            "id": "20",
+            "pass": false,
+            "value": 0.10568073192499969
+        },
+        {
+            "rule": "image-difference",
+            "id": "21",
+            "pass": false,
+            "value": 0.14518829320718168
+        },
+        {
+            "rule": "image-difference",
+            "id": "22",
+            "pass": false,
+            "value": 0.20783917456126585
+        },
+        {
+            "rule": "image-difference",
+            "id": "23",
+            "pass": false,
+            "value": 0.13826608896790435
+        },
+        {
+            "rule": "image-difference",
+            "id": "24",
+            "pass": true,
+            "value": 0.051939295848145446
+        },
+        {
+            "rule": "image-difference",
+            "id": "25",
+            "pass": false,
+            "value": 0.13694027493496858
+        },
+        {
+            "rule": "image-difference",
+            "id": "26",
+            "pass": false,
+            "value": 0.08717326145436764
+        },
+        {
+            "rule": "image-difference",
+            "id": "27",
+            "pass": false,
+            "value": 0.14257007893652124
+        },
+        {
+            "rule": "image-difference",
+            "id": "28",
+            "pass": false,
+            "value": 0.11693434016775521
+        },
+        {
+            "rule": "image-difference",
+            "id": "29",
+            "pass": false,
+            "value": 0.2057722625953917
+        },
+        {
+            "rule": "image-difference",
+            "id": "30",
+            "pass": false,
+            "value": 0.2150511174280464
+        },
+        {
+            "rule": "image-difference",
+            "id": "31",
+            "pass": false,
+            "value": 0.16005498145224753
+        },
+        {
+            "rule": "image-difference",
+            "id": "32",
+            "pass": false,
+            "value": 0.1563201079356979
+        },
+        {
+            "rule": "image-difference",
+            "id": "33",
+            "pass": false,
+            "value": 0.1945651556495749
+        },
+        {
+            "rule": "image-difference",
+            "id": "34",
+            "pass": false,
+            "value": 0.19510174762214388
+        },
+        {
+            "rule": "image-difference",
+            "id": "35",
+            "pass": false,
+            "value": 0.1608225142015581
+        },
+        {
+            "rule": "image-difference",
+            "id": "36",
+            "pass": false,
+            "value": 0.18237291561460117
+        },
+        {
+            "rule": "image-difference",
+            "id": "37",
+            "pass": false,
+            "value": 0.19846996926429908
+        },
+        {
+            "rule": "image-difference",
+            "id": "38",
+            "pass": false,
+            "value": 0.18127161276342746
+        },
+        {
+            "rule": "image-difference",
+            "id": "39",
+            "pass": false,
+            "value": 0.09154599960580244
+        },
+        {
+            "rule": "image-difference",
+            "id": "40",
+            "pass": false,
+            "value": 0.10627892316072869
+        },
+        {
+            "rule": "image-difference",
+            "id": "41",
+            "pass": false,
+            "value": 0.1474476306397753
+        },
+        {
+            "rule": "image-difference",
+            "id": "42",
+            "pass": false,
+            "value": 0.1564277108978879
+        },
+        {
+            "rule": "image-difference",
+            "id": "43",
+            "pass": false,
+            "value": 0.1335797814845345
+        },
+        {
+            "rule": "image-difference",
+            "id": "44",
+            "pass": false,
+            "value": 0.0851683054975571
+        },
+        {
+            "rule": "image-difference",
+            "id": "45",
+            "pass": true,
+            "value": 0.05476397974280766
+        },
+        {
+            "rule": "image-difference",
+            "id": "46",
+            "pass": false,
+            "value": 0.13567417019226044
+        },
+        {
+            "rule": "image-difference",
+            "id": "47",
+            "pass": false,
+            "value": 0.12593683440588843
+        },
+        {
+            "rule": "image-difference",
+            "id": "48",
+            "pass": false,
+            "value": 0.08792304651376842
+        },
+        {
+            "rule": "image-difference",
+            "id": "49",
+            "pass": false,
+            "value": 0.13064621691550246
+        },
+        {
+            "rule": "image-difference",
+            "id": "50",
+            "pass": false,
+            "value": 0.14542173931645677
+        },
+        {
+            "rule": "image-difference",
+            "id": "51",
+            "pass": false,
+            "value": 0.14876752208422475
+        },
+        {
+            "rule": "image-difference",
+            "id": "52",
+            "pass": false,
+            "value": 0.13684213819919216
+        },
+        {
+            "rule": "image-difference",
+            "id": "53",
+            "pass": false,
+            "value": 0.10810862223285983
+        },
+        {
+            "rule": "image-difference",
+            "id": "54",
+            "pass": false,
+            "value": 0.1134949850462904
+        },
+        {
+            "rule": "image-difference",
+            "id": "55",
+            "pass": false,
+            "value": 0.104525495567475
+        },
+        {
+            "rule": "image-difference",
+            "id": "56",
+            "pass": false,
+            "value": 0.122586920448706
+        },
+        {
+            "rule": "image-difference",
+            "id": "57",
+            "pass": false,
+            "value": 0.1921479741696841
+        },
+        {
+            "rule": "image-difference",
+            "id": "58",
+            "pass": false,
+            "value": 0.1733962710678411
+        },
+        {
+            "rule": "image-difference",
+            "id": "59",
+            "pass": false,
+            "value": 0.1683140780009851
+        },
+        {
+            "rule": "image-difference",
+            "id": "60",
+            "pass": false,
+            "value": 0.20905568148989942
+        },
+        {
+            "rule": "image-difference",
+            "id": "61",
+            "pass": false,
+            "value": 0.17964567480611657
+        },
+        {
+            "rule": "image-difference",
+            "id": "62",
+            "pass": false,
+            "value": 0.18079359192313282
+        },
+        {
+            "rule": "image-difference",
+            "id": "63",
+            "pass": false,
+            "value": 0.15652642428803148
+        }
+    ],
+    "pass": false
+}

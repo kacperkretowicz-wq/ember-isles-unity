@@ -1,0 +1,8 @@
+test_offscreen_pair_is_placed_and_cannot_overlap_beds_or_another_label (test_raport.ReportTests.test_offscreen_pair_is_placed_and_cannot_overlap_beds_or_another_label) ... ok
+test_overlay_failure_is_in_json_numbered_list_and_exit_code (test_raport.ReportTests.test_overlay_failure_is_in_json_numbered_list_and_exit_code) ... ok
+test_whole_plot_error_is_marked_only_on_whole_plot (test_raport.ReportTests.test_whole_plot_error_is_marked_only_on_whole_plot) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.271s
+
+OK

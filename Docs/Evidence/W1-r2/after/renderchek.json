@@ -1,0 +1,4033 @@
+{
+  "plan": "Docs/Plan/PlanSceny/ogrod.plan.json",
+  "rejestr": "Docs/Plan/PlanSceny/assety.json",
+  "obraz": "w1-start.png",
+  "calosc": "w1-calosc.png",
+  "srodowisko": {
+    "unity": "6000.6.5f1",
+    "grafika": "OpenGLCore",
+    "batchmode": true,
+    "czas_utc": "2026-10-16T07:13:25.4086300Z",
+    "scena": "niezapisany podgląd"
+  },
+  "wspolrzedne": "piksele od lewego górnego rogu obrazu 1080x2340",
+  "safe_band_px": [
+    319.0,
+    2035.0
+  ],
+  "nakladki": [
+    {
+      "id": "LABEL_GH",
+      "tekst": "Szklarnia · Poziom 5 · 420",
+      "kotwica": [
+        4,
+        5
+      ],
+      "uklad": "screen-space po sprawdzeniu kolizji"
+    },
+    {
+      "id": "LABEL_PAIR",
+      "tekst": "2 grządki · 40",
+      "kotwica": [
+        5,
+        15
+      ],
+      "uklad": "screen-space po sprawdzeniu kolizji"
+    }
+  ],
+  "kadr_start": {
+    "srodek": [
+      0.920575857,
+      -6.78130674
+    ],
+    "ortho": 6.616966,
+    "skala_wzgledem_makiety": 1.0
+  },
+  "kadr_calosc": {
+    "srodek": [
+      0.0,
+      -6.5
+    ],
+    "ortho": 24.916666
+  },
+  "walidator": {
+    "pass": true,
+    "fails": 0,
+    "findings": [
+      {
+        "Rule": "L10",
+        "Id": "A01",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A02",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A03",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A04",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A05",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A06",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G01",
+        "Message": "asset z rejestru: dom (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 7.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G03",
+        "Message": "asset z rejestru: stragan (warunkowy)",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G04",
+        "Message": "asset z rejestru: stol-basi (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G05",
+        "Message": "asset z rejestru: lawka (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G06",
+        "Message": "asset z rejestru: krzeslo (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 14.120000000000001,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G07",
+        "Message": "asset z rejestru: basia (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.950000000000001,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L10",
+        "Id": "G11",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G12",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 0.5,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G13",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 19.5,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G14",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 19.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "graf",
+        "Message": "jeden spójny graf (37 krawędzi)",
+        "State": "start",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P01",
+        "Message": "koniec przy celu G12 (prog), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P01",
+        "Message": "koniec przy celu G13 (prog), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P02",
+        "Message": "koniec przy celu G01 (wejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 9.5,
+        "Y": 9.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P03",
+        "Message": "koniec przy celu G08 (wejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 5.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P04",
+        "Message": "koniec przy celu G14 (prog), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P05",
+        "Message": "koniec przy celu G03 (wejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P06",
+        "Message": "koniec przy celu G09 (podejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 5.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P09",
+        "Message": "koniec przy celu G11 (prog), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P11",
+        "Message": "koniec przy celu G04 (podejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P12",
+        "Message": "koniec przy celu G05 (podejscie), 0 u",
+        "State": "start",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P13",
+        "Message": "koniec przy celu G07 (stopy), 0.03 u",
+        "State": "start",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L8",
+        "Id": "A01",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A02",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A03",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G01",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 9.5,
+        "Y": 9.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G03",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 14.12,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G08",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 5.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G09",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 5.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G11",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G12",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G13",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G14",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L1",
+        "Id": "G07",
+        "Message": "stopy na ziemi, poza meblami i dachem",
+        "State": "start",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L8",
+        "Id": "G07 stopy",
+        "Message": "stopy 0 u od brzegu ścieżki",
+        "State": "start",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L1",
+        "Id": "Basia/stół",
+        "Message": "Basia stoi na ziemi przy stole, 0.52 kratki od blatu",
+        "State": "start",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L1",
+        "Id": "W1",
+        "Message": "zatoka NPC na ziemi",
+        "State": "start",
+        "Pass": true,
+        "X": 10.5,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L1",
+        "Id": "W2",
+        "Message": "zatoka NPC na ziemi",
+        "State": "start",
+        "Pass": true,
+        "X": 4.5,
+        "Y": 9.75
+      },
+      {
+        "Rule": "L1",
+        "Id": "W3",
+        "Message": "zatoka NPC na ziemi",
+        "State": "start",
+        "Pass": true,
+        "X": 19.25,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L13",
+        "Id": "G05",
+        "Message": "siedziskiem do blatu G04, odstęp 0.32 kratki",
+        "State": "start",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L13",
+        "Id": "G06",
+        "Message": "siedziskiem do blatu G04, odstęp 0.15 kratki",
+        "State": "start",
+        "Pass": true,
+        "X": 14.120000000000001,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "plot",
+        "Message": "obwód 80 kratek, przęsła 76, otwory 4 (bram 4)",
+        "State": "start",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L5",
+        "Id": "G11",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "start",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "G11 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "start",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L5",
+        "Id": "G12",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "start",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "G12 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "start",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "G13",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "start",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "G13 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "start",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "G14",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "G14 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "start",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L6",
+        "Id": "grzadki-rozmiar",
+        "Message": "6 grządek 2x2",
+        "State": "start",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L6",
+        "Id": "blok A",
+        "Message": "blok A: 2x3 równa siatka",
+        "State": "start",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 przy domu",
+        "Message": "stragan 2.4 kratki od domu, po drugiej stronie głównej drogi",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 klient",
+        "Message": "klient przed ladą, na ścieżce połączonej z drogą główną",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.5
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 widoczny z drogi",
+        "Message": "stragan stoi przy głównej drodze (odstęp 0.7 kratki)",
+        "State": "start",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 11.4
+      },
+      {
+        "Rule": "L10",
+        "Id": "A01",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A02",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A03",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A04",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A05",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "A06",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.0,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B01",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 2.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B02",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B03",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 2.0,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B04",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B05",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 2.0,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "B06",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C01",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 8.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C02",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C03",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C04",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.0,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C05",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 8.0,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "C06",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D01",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.0,
+        "Y": 2.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D02",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 2.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D03",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.0,
+        "Y": 4.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D04",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 4.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D05",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.0,
+        "Y": 6.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "D06",
+        "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 6.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G01",
+        "Message": "asset z rejestru: dom (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 7.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G03",
+        "Message": "asset z rejestru: stragan (warunkowy)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L10",
+        "Id": "G04",
+        "Message": "asset z rejestru: stol-basi (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G05",
+        "Message": "asset z rejestru: lawka (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G06",
+        "Message": "asset z rejestru: krzeslo (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.120000000000001,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G07",
+        "Message": "asset z rejestru: basia (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.950000000000001,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L10",
+        "Id": "G11",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G12",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.5,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G13",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 19.5,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L10",
+        "Id": "G14",
+        "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 19.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "graf",
+        "Message": "jeden spójny graf (41 krawędzi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P01",
+        "Message": "koniec przy celu G12 (prog), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P01",
+        "Message": "koniec przy celu G13 (prog), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P02",
+        "Message": "koniec przy celu G01 (wejscie), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 9.5,
+        "Y": 9.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P03",
+        "Message": "koniec przy celu G08 (wejscie), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 5.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P04",
+        "Message": "koniec przy celu G14 (prog), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P05",
+        "Message": "koniec przy celu G03 (wejscie), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P06",
+        "Message": "koniec przy celu LABEL_PAIR (etykieta), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 5.0,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P09",
+        "Message": "koniec przy celu G11 (prog), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P11",
+        "Message": "koniec przy celu G04 (podejscie), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P12",
+        "Message": "koniec przy celu G05 (podejscie), 0 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "koniec P13",
+        "Message": "koniec przy celu G07 (stopy), 0.03 u",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L8",
+        "Id": "A01",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A02",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A03",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 14.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "A06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 18.5,
+        "Y": 16.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B01",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.5,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B02",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 5.5,
+        "Y": 15.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B03",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 5.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.5,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "B06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 5.5,
+        "Y": 17.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "C01",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 8.0,
+        "Y": 13.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "C02",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 13.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "C03",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.0,
+        "Y": 13.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "C04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.0,
+        "Y": 18.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "C05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 8.0,
+        "Y": 18.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "C06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.0,
+        "Y": 18.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "D01",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.5,
+        "Y": 2.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "D02",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.5,
+        "Y": 2.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "D03",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.5,
+        "Y": 4.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "D04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.5,
+        "Y": 4.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "D05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 12.5,
+        "Y": 6.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "D06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 17.5,
+        "Y": 6.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G01",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 9.5,
+        "Y": 9.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G03",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G04",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G05",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 16.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G06",
+        "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.12,
+        "Y": 10.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G08",
+        "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.0,
+        "Y": 5.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G11",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L8",
+        "Id": "G12",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G13",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L8",
+        "Id": "G14",
+        "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L1",
+        "Id": "G07",
+        "Message": "stopy na ziemi, poza meblami i dachem",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L8",
+        "Id": "G07 stopy",
+        "Message": "stopy 0 u od brzegu ścieżki",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L1",
+        "Id": "Basia/stół",
+        "Message": "Basia stoi na ziemi przy stole, 0.52 kratki od blatu",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.95,
+        "Y": 9.55
+      },
+      {
+        "Rule": "L1",
+        "Id": "W1",
+        "Message": "zatoka NPC na ziemi",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 10.5,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L1",
+        "Id": "W2",
+        "Message": "zatoka NPC na ziemi",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 4.5,
+        "Y": 9.75
+      },
+      {
+        "Rule": "L1",
+        "Id": "W3",
+        "Message": "zatoka NPC na ziemi",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 19.25,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L13",
+        "Id": "G05",
+        "Message": "siedziskiem do blatu G04, odstęp 0.32 kratki",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 15.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L13",
+        "Id": "G06",
+        "Message": "siedziskiem do blatu G04, odstęp 0.15 kratki",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.120000000000001,
+        "Y": 9.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "plot",
+        "Message": "obwód 80 kratek, przęsła 76, otwory 4 (bram 4)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L5",
+        "Id": "G11",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "G11 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 14.5,
+        "Y": 0.0
+      },
+      {
+        "Rule": "L5",
+        "Id": "G12",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "G12 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 0.0,
+        "Y": 10.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "G13",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L4",
+        "Id": "G13 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 20.0,
+        "Y": 8.5
+      },
+      {
+        "Rule": "L5",
+        "Id": "G14",
+        "Message": "brama na linii płotu (na gruncie)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L4",
+        "Id": "G14 droga",
+        "Message": "ścieżka dochodzi do progu bramy",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 13.5,
+        "Y": 20.0
+      },
+      {
+        "Rule": "L6",
+        "Id": "grzadki-rozmiar",
+        "Message": "24 grządek 2x2",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L6",
+        "Id": "blok A",
+        "Message": "blok A: 2x3 równa siatka",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L6",
+        "Id": "blok B",
+        "Message": "blok B: 2x3 równa siatka",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L6",
+        "Id": "blok C",
+        "Message": "blok C: 3x2 równa siatka",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L6",
+        "Id": "blok D",
+        "Message": "blok D: 2x3 równa siatka",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 przy domu",
+        "Message": "stragan 2.4 kratki od domu, po drugiej stronie głównej drogi",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 12.0
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 klient",
+        "Message": "klient przed ladą, na ścieżce połączonej z drogą główną",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 13.5
+      },
+      {
+        "Rule": "Stragan",
+        "Id": "G03 widoczny z drogi",
+        "Message": "stragan stoi przy głównej drodze (odstęp 0.7 kratki)",
+        "State": "po 9 zakupach",
+        "Pass": true,
+        "X": 7.5,
+        "Y": 11.4
+      },
+      {
+        "Rule": "L9",
+        "Id": "stragan",
+        "Message": "szerokość/dom 0.41 (v3: 0.41)",
+        "State": "rejestr",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L9",
+        "Id": "basia",
+        "Message": "wysokość/dom 0.38 (v3: 0.38)",
+        "State": "rejestr",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      },
+      {
+        "Rule": "L9",
+        "Id": "grzadka-rama",
+        "Message": "dom/grządka 2.2 (v3: 2.2)",
+        "State": "rejestr",
+        "Pass": true,
+        "X": "NaN",
+        "Y": "NaN"
+      }
+    ],
+    "warnings": [
+      "G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1 (Kacper 15.10 23:14 pkt 3: stragan przy domu, skala 0,41 domu obowiązkowo. Odbiór assetu otwarty: agy4 22:22 NIE dla oryginału bez cienia; cień daje system (ten rejestr). Beczki w rysunku: DO DECYZJI (ARCHITEKTURA §16 pkt 1).)"
+    ]
+  },
+  "ostrzezenia_budowy": [
+    "G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1 (Kacper 15.10 23:14 pkt 3: stragan przy domu, skala 0,41 domu obowiązkowo. Odbiór assetu otwarty: agy4 22:22 NIE dla oryginału bez cienia; cień daje system (ten rejestr). Beczki w rysunku: DO DECYZJI (ARCHITEKTURA §16 pkt 1).)"
+  ],
+  "kompozycja": {
+    "tryb": "W1-r2",
+    "mapa_v3_zmieniona": false,
+    "sciezki_zmienione": false,
+    "stragan_kotwica_override": [
+      -0.95,
+      -7.05
+    ],
+    "walidator_planu_zakres": "oryginalne dane mapy; override rysunku straganu wyłącznie w podglądzie",
+    "znany_brak": "Ścieżki: geometria W1, w tym odnoga do logicznego miejsca straganu; docelowa oprawa i integracja podejść otwarte."
+  },
+  "kontrole": [
+    {
+      "rule": "kolejnosc",
+      "id": "A01",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "A02",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "A03",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "A04",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "A05",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "A06",
+      "message": "Grządka startowa: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G01",
+      "message": "Dom: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G03",
+      "message": "Stragan: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G04",
+      "message": "Stół Basi: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G05",
+      "message": "Ławka: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G06",
+      "message": "Krzeslo: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kolejnosc",
+      "id": "G07",
+      "message": "Basia przy stole: obraz zgodny z kolejnością stóp",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A01",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1505.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A02",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1620.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A03",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1620.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A04",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1735.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A05",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 289.0,
+      "y": 1735.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "A06",
+      "message": "Grządka startowa w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1850.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G01",
+      "message": "Dom w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 657.0,
+      "y": 850.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G03",
+      "message": "Stragan w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 193.0,
+      "y": 1179.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G04",
+      "message": "Stół Basi w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 863.0,
+      "y": 1352.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G05",
+      "message": "Ławka w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 945.0,
+      "y": 1285.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G06",
+      "message": "Krzeslo w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 787.0,
+      "y": 1289.0,
+      "value": 0.0
+    },
+    {
+      "rule": "kadr",
+      "id": "G07",
+      "message": "Basia przy stole w całości w kadrze i poza HUD/dokiem",
+      "kadr": "start",
+      "pass": true,
+      "x": 960.0,
+      "y": 1307.0,
+      "value": 0.0
+    },
+    {
+      "rule": "skala-kadru",
+      "id": "G01",
+      "message": "dom 778 px szerokości = 1.00× makiety (778 px)",
+      "kadr": "start",
+      "pass": true,
+      "x": 657.0,
+      "y": 850.0,
+      "value": 1.0
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A01",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1523.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A02",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1637.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A03",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1637.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A04",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1752.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A05",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 289.0,
+      "y": 1752.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "A06",
+      "message": "cień Grządka startowa: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1867.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G01",
+      "message": "cień Dom: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 948.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G03",
+      "message": "cień Stragan: spadek jasności 18 % (alfa 0.27)",
+      "kadr": "start",
+      "pass": true,
+      "x": 193.0,
+      "y": 1256.0,
+      "value": 0.18402715027332306
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G04",
+      "message": "cień Stół Basi: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 863.0,
+      "y": 1379.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G05",
+      "message": "cień Ławka: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 952.0,
+      "y": 1321.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G06",
+      "message": "cień Krzeslo: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 786.0,
+      "y": 1328.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "cien-widoczny",
+      "id": "G07",
+      "message": "cień Basia przy stole: spadek jasności 12 % (alfa 0.18)",
+      "kadr": "start",
+      "pass": true,
+      "x": 943.0,
+      "y": 1436.0,
+      "value": 0.11999661475419998
+    },
+    {
+      "rule": "kontakt",
+      "id": "A01",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1639.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A01",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1523.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "A02",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1754.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A02",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1637.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "A03",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1754.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A03",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1637.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "A04",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1869.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A04",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 1752.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "A05",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 289.0,
+      "y": 1869.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A05",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 289.0,
+      "y": 1752.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "A06",
+      "message": "Grządka startowa: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1984.0,
+      "value": -0.009934425354003906
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "A06",
+      "message": "cień Grządka startowa obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 466.0,
+      "y": 1867.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "G01",
+      "message": "Dom: spód rysunku na ziemi (odchyłka -0.11 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 614.0,
+      "y": 1196.0,
+      "value": -0.10560464859008789
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G01",
+      "message": "cień Dom obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 642.0,
+      "y": 948.0,
+      "value": 1.4857142565201735
+    },
+    {
+      "rule": "kontakt",
+      "id": "G03",
+      "message": "Stragan: spód rysunku na ziemi (odchyłka +0.00 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 262.0,
+      "y": 1310.0,
+      "value": -0.00244140625
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G03",
+      "message": "cień Stragan obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 193.0,
+      "y": 1256.0,
+      "value": 1.6392224531547408
+    },
+    {
+      "rule": "kontakt",
+      "id": "G04",
+      "message": "Stół Basi: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 863.0,
+      "y": 1430.0,
+      "value": -0.0071964263916015625
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G04",
+      "message": "cień Stół Basi obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 863.0,
+      "y": 1379.0,
+      "value": 1.642857185290445
+    },
+    {
+      "rule": "kontakt",
+      "id": "G05",
+      "message": "Ławka: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 975.0,
+      "y": 1368.0,
+      "value": -0.012007713317871094
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G05",
+      "message": "cień Ławka obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 952.0,
+      "y": 1321.0,
+      "value": 1.6428572919668645
+    },
+    {
+      "rule": "kontakt",
+      "id": "G06",
+      "message": "Krzeslo: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 786.0,
+      "y": 1365.0,
+      "value": -0.007083415985107422
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G06",
+      "message": "cień Krzeslo obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 786.0,
+      "y": 1328.0,
+      "value": 1.7142856345203847
+    },
+    {
+      "rule": "kontakt",
+      "id": "G07",
+      "message": "Basia przy stole: spód rysunku na ziemi (odchyłka -0.01 u)",
+      "kadr": "start",
+      "pass": true,
+      "x": 963.0,
+      "y": 1438.0,
+      "value": -0.01201629638671875
+    },
+    {
+      "rule": "cien-pokrycie",
+      "id": "G07",
+      "message": "cień Basia przy stole obejmuje środkowe 70% podstawy",
+      "kadr": "start",
+      "pass": true,
+      "x": 943.0,
+      "y": 1436.0,
+      "value": 2.204081818594119
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/2",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 112.0,
+      "y": 1005.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/2",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 112.0,
+      "y": 1005.0,
+      "value": 5.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/3",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 421.0,
+      "y": 1206.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/3",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 421.0,
+      "y": 1206.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/4",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 598.0,
+      "y": 1321.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/4",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 598.0,
+      "y": 1321.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/5",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 709.0,
+      "y": 1393.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/5",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 709.0,
+      "y": 1393.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/6",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1465.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/6",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 819.0,
+      "y": 1465.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/7",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 930.0,
+      "y": 1537.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/7",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 930.0,
+      "y": 1537.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/8",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 1040.0,
+      "y": 1609.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/8",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 1040.0,
+      "y": 1609.0,
+      "value": 5.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/9",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 1173.0,
+      "y": 1580.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/9",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 1173.0,
+      "y": 1580.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/11",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 333.0,
+      "y": 1092.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/11",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 333.0,
+      "y": 1092.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/12",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 156.0,
+      "y": 747.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/12",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 156.0,
+      "y": 747.0,
+      "value": 5.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/13",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 311.0,
+      "y": 560.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/13",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 311.0,
+      "y": 560.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/14",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 245.0,
+      "y": 517.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/14",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 245.0,
+      "y": 517.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/24",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 333.0,
+      "y": 1551.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/24",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 333.0,
+      "y": 1551.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/25",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 245.0,
+      "y": 1896.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/25",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 245.0,
+      "y": 1896.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/26",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 775.0,
+      "y": 1839.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/26",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 775.0,
+      "y": 1839.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/27",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": -21.0,
+      "y": 1781.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/27",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": -21.0,
+      "y": 1781.0,
+      "value": 3.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/28",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 996.0,
+      "y": 1005.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/28",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 996.0,
+      "y": 1005.0,
+      "value": 4.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/31",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 775.0,
+      "y": 1436.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/31",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 775.0,
+      "y": 1436.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/32",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 1084.0,
+      "y": 1523.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/32",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 1084.0,
+      "y": 1523.0,
+      "value": 3.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/33",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 1129.0,
+      "y": 1436.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/33",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 1129.0,
+      "y": 1436.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "start/34",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "start",
+      "pass": true,
+      "x": 883.0,
+      "y": 1481.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "start/34",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "start",
+      "pass": true,
+      "x": 883.0,
+      "y": 1481.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/1",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 358.0,
+      "y": 1067.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/1",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 358.0,
+      "y": 1067.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/2",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 470.0,
+      "y": 1139.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/2",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 470.0,
+      "y": 1139.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/3",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 552.0,
+      "y": 1193.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/3",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 552.0,
+      "y": 1193.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/4",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 599.0,
+      "y": 1223.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/4",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 599.0,
+      "y": 1223.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/5",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 628.0,
+      "y": 1242.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/5",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 628.0,
+      "y": 1242.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/6",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 657.0,
+      "y": 1262.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/6",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 657.0,
+      "y": 1262.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/7",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 687.0,
+      "y": 1281.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/7",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 687.0,
+      "y": 1281.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/8",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 716.0,
+      "y": 1300.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/8",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 716.0,
+      "y": 1300.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/9",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 751.0,
+      "y": 1292.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/9",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 751.0,
+      "y": 1292.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/10",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 792.0,
+      "y": 1288.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/10",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 792.0,
+      "y": 1288.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/11",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 528.0,
+      "y": 1162.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/11",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 528.0,
+      "y": 1162.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/12",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 481.0,
+      "y": 1071.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/12",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 481.0,
+      "y": 1071.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/13",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 522.0,
+      "y": 1021.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/13",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 522.0,
+      "y": 1021.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/14",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 505.0,
+      "y": 1010.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/14",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 505.0,
+      "y": 1010.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/15",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 411.0,
+      "y": 1117.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/15",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 411.0,
+      "y": 1117.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/16",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 376.0,
+      "y": 1139.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/16",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 376.0,
+      "y": 1139.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/17",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 335.0,
+      "y": 1166.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/17",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 335.0,
+      "y": 1166.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/18",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 276.0,
+      "y": 1204.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/18",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 276.0,
+      "y": 1204.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/19",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 329.0,
+      "y": 1292.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/19",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 329.0,
+      "y": 1292.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/20",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 405.0,
+      "y": 1365.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/20",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 405.0,
+      "y": 1365.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/21",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 376.0,
+      "y": 1170.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/21",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 376.0,
+      "y": 1170.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/22",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 399.0,
+      "y": 1185.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/22",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 399.0,
+      "y": 1185.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/23",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 317.0,
+      "y": 1178.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/23",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 317.0,
+      "y": 1178.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/24",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 528.0,
+      "y": 1284.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/24",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 528.0,
+      "y": 1284.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/25",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 505.0,
+      "y": 1376.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/25",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 505.0,
+      "y": 1376.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/26",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 646.0,
+      "y": 1361.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/26",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 646.0,
+      "y": 1361.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/27",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 434.0,
+      "y": 1346.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/27",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 434.0,
+      "y": 1346.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/28",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 704.0,
+      "y": 1139.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/28",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 704.0,
+      "y": 1139.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/29",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 845.0,
+      "y": 1078.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/29",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 845.0,
+      "y": 1078.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/30",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 875.0,
+      "y": 1090.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/30",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 875.0,
+      "y": 1090.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/31",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 646.0,
+      "y": 1254.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/31",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 646.0,
+      "y": 1254.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/32",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 728.0,
+      "y": 1277.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/32",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 728.0,
+      "y": 1277.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/33",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 740.0,
+      "y": 1254.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/33",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 740.0,
+      "y": 1254.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/34",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 674.0,
+      "y": 1266.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/34",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 674.0,
+      "y": 1266.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/35",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 340.0,
+      "y": 1086.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/35",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 340.0,
+      "y": 1086.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/36",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 200.0,
+      "y": 1101.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/36",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 200.0,
+      "y": 1101.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/37",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 176.0,
+      "y": 1193.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/37",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 176.0,
+      "y": 1193.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/38",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 910.0,
+      "y": 1067.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/38",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 910.0,
+      "y": 1067.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/39",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 264.0,
+      "y": 1006.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/39",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 264.0,
+      "y": 1006.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/40",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 839.0,
+      "y": 1319.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/40",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 839.0,
+      "y": 1319.0,
+      "value": 6.0
+    },
+    {
+      "rule": "sciezka-ciagla",
+      "id": "calosc/41",
+      "message": "ścieżka ciągła w kolorze",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 358.0,
+      "y": 1395.0,
+      "value": 1.0
+    },
+    {
+      "rule": "sciezka-szeroka",
+      "id": "calosc/41",
+      "message": "kolor wypełnia co najmniej środkowe 70% szerokości drogi z planu",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 358.0,
+      "y": 1395.0,
+      "value": 6.0
+    },
+    {
+      "rule": "plot-ciagly",
+      "id": "G10",
+      "message": "belki płotu ciągłe (912 próbek, przerwy tylko w bramach)",
+      "kadr": "",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 1.0
+    },
+    {
+      "rule": "brama-na-gruncie",
+      "id": "G11",
+      "message": "brama w linii płotu, ścieżka przechodzi przez otwór",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 880.0,
+      "y": 1086.0,
+      "value": 0.0
+    },
+    {
+      "rule": "brama-na-gruncie",
+      "id": "G12",
+      "message": "brama w linii płotu, ścieżka przechodzi przez otwór",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 293.0,
+      "y": 1025.0,
+      "value": 0.0
+    },
+    {
+      "rule": "brama-na-gruncie",
+      "id": "G13",
+      "message": "brama w linii płotu, ścieżka przechodzi przez otwór",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 810.0,
+      "y": 1300.0,
+      "value": 0.0
+    },
+    {
+      "rule": "brama-na-gruncie",
+      "id": "G14",
+      "message": "brama w linii płotu, ścieżka przechodzi przez otwór",
+      "kadr": "calosc",
+      "pass": true,
+      "x": 387.0,
+      "y": 1376.0,
+      "value": 0.0
+    },
+    {
+      "rule": "etykieta",
+      "id": "LABEL_GH",
+      "message": "etykieta 'Szklarnia · Poziom 5 · 420' w kadrze startu",
+      "kadr": "start",
+      "pass": true,
+      "x": 289.0,
+      "y": 488.0,
+      "value": 0.0
+    },
+    {
+      "rule": "etykieta",
+      "id": "LABEL_PAIR",
+      "message": "etykieta '2 grządki · 40' poza kadrem startu (widoczna po przesunięciu)",
+      "kadr": "start",
+      "pass": true,
+      "x": -507.0,
+      "y": 1120.0,
+      "value": 0.0
+    },
+    {
+      "rule": "pusta-trawa",
+      "id": "kadr",
+      "message": "pusta trawa 30.1 % kadru startu (cel W1-r2 ≤39%)",
+      "kadr": "start",
+      "pass": true,
+      "x": -1.0,
+      "y": -1.0,
+      "value": 0.3012950012950013
+    },
+    {
+      "rule": "etykieta-uklad",
+      "id": "LABEL_GH",
+      "pass": true,
+      "kadr": "start",
+      "x": 315.5,
+      "y": 392.0,
+      "bounds_px": [
+        40,
+        360,
+        551,
+        64
+      ],
+      "message": "kapsuła 'Szklarnia · Poziom 5 · 420' w kadrze, bez kolizji z obiektami i innymi etykietami"
+    },
+    {
+      "rule": "etykieta-uklad",
+      "id": "LABEL_PAIR",
+      "pass": true,
+      "kadr": "start",
+      "x": 198.5,
+      "y": 1392.0,
+      "bounds_px": [
+        40,
+        1360,
+        317,
+        64
+      ],
+      "message": "kapsuła '2 grządki · 40' w kadrze, bez kolizji z obiektami i innymi etykietami"
+    }
+  ],
+  "pass": true,
+  "fail": 0,
+  "obiekty": [
+    {
+      "Id": "G08",
+      "Type": "odblokowanie",
+      "RegistryId": "fundament",
+      "Name": "Miejsce szklarni",
+      "px": [
+        466.0,
+        373.0
+      ],
+      "bounds_px": [
+        112.0,
+        143.0,
+        707.0,
+        460.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    },
+    {
+      "Id": "G09",
+      "Type": "obrys",
+      "RegistryId": "fundament",
+      "Name": "Miejsce pierwszych dwóch grządek",
+      "px": [
+        -684.0,
+        1005.0
+      ],
+      "bounds_px": [
+        -949.0,
+        833.0,
+        530.0,
+        345.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    },
+    {
+      "Id": "A01",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        642.0,
+        1523.0
+      ],
+      "bounds_px": [
+        466.0,
+        1370.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        459.0,
+        1408.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "A02",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        819.0,
+        1637.0
+      ],
+      "bounds_px": [
+        642.0,
+        1485.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        635.0,
+        1523.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "A03",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        466.0,
+        1637.0
+      ],
+      "bounds_px": [
+        289.0,
+        1485.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        282.0,
+        1523.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "A04",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        642.0,
+        1752.0
+      ],
+      "bounds_px": [
+        466.0,
+        1600.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        459.0,
+        1637.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "A05",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        289.0,
+        1752.0
+      ],
+      "bounds_px": [
+        112.0,
+        1600.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        105.0,
+        1637.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "A06",
+      "Type": "grzadka",
+      "RegistryId": "grzadka-rama",
+      "Name": "Grządka startowa",
+      "px": [
+        466.0,
+        1867.0
+      ],
+      "bounds_px": [
+        289.0,
+        1715.0,
+        354.0,
+        269.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        282.0,
+        1752.0,
+        368.0,
+        230.0
+      ]
+    },
+    {
+      "Id": "G01",
+      "Type": "budynek",
+      "RegistryId": "dom",
+      "Name": "Dom",
+      "px": [
+        642.0,
+        948.0
+      ],
+      "bounds_px": [
+        268.0,
+        503.0,
+        778.0,
+        693.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        275.0,
+        718.0,
+        736.0,
+        460.0
+      ]
+    },
+    {
+      "Id": "G03",
+      "Type": "budynek",
+      "RegistryId": "stragan",
+      "Name": "Stragan",
+      "px": [
+        209.0,
+        1218.0
+      ],
+      "bounds_px": [
+        34.0,
+        1047.0,
+        319.0,
+        263.0
+      ],
+      "ShadowAlpha": 0.27,
+      "shadow_px": [
+        31.0,
+        1193.0,
+        325.0,
+        125.0
+      ]
+    },
+    {
+      "Id": "G04",
+      "Type": "mebel",
+      "RegistryId": "stol-basi",
+      "Name": "Stół Basi",
+      "px": [
+        863.0,
+        1379.0
+      ],
+      "bounds_px": [
+        782.0,
+        1275.0,
+        163.0,
+        154.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        776.0,
+        1329.0,
+        175.0,
+        99.0
+      ]
+    },
+    {
+      "Id": "G05",
+      "Type": "mebel",
+      "RegistryId": "lawka",
+      "Name": "Ławka",
+      "px": [
+        952.0,
+        1321.0
+      ],
+      "bounds_px": [
+        860.0,
+        1202.0,
+        171.0,
+        166.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        873.0,
+        1277.0,
+        158.0,
+        89.0
+      ]
+    },
+    {
+      "Id": "G06",
+      "Type": "mebel",
+      "RegistryId": "krzeslo",
+      "Name": "Krzeslo",
+      "px": [
+        786.0,
+        1328.0
+      ],
+      "bounds_px": [
+        733.0,
+        1213.0,
+        109.0,
+        152.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        721.0,
+        1293.0,
+        129.0,
+        70.0
+      ]
+    },
+    {
+      "Id": "G07",
+      "Type": "npc",
+      "RegistryId": "basia",
+      "Name": "Basia przy stole",
+      "px": [
+        943.0,
+        1436.0
+      ],
+      "bounds_px": [
+        896.0,
+        1175.0,
+        127.0,
+        263.0
+      ],
+      "ShadowAlpha": 0.18,
+      "shadow_px": [
+        886.0,
+        1417.0,
+        115.0,
+        38.0
+      ]
+    },
+    {
+      "Id": "G11",
+      "Type": "brama",
+      "RegistryId": "brama-slupki",
+      "Name": "Brama NE",
+      "px": [
+        1659.0,
+        804.0
+      ],
+      "bounds_px": [
+        1615.0,
+        699.0,
+        88.0,
+        134.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    },
+    {
+      "Id": "G12",
+      "Type": "brama",
+      "RegistryId": "brama-slupki",
+      "Name": "Brama NW",
+      "px": [
+        -551.0,
+        574.0
+      ],
+      "bounds_px": [
+        -595.0,
+        469.0,
+        88.0,
+        134.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    },
+    {
+      "Id": "G13",
+      "Type": "brama",
+      "RegistryId": "brama-slupki",
+      "Name": "Brama SE",
+      "px": [
+        1394.0,
+        1609.0
+      ],
+      "bounds_px": [
+        1350.0,
+        1504.0,
+        88.0,
+        134.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    },
+    {
+      "Id": "G14",
+      "Type": "brama",
+      "RegistryId": "brama-slupki",
+      "Name": "Brama SW",
+      "px": [
+        -197.0,
+        1896.0
+      ],
+      "bounds_px": [
+        -242.0,
+        1791.0,
+        88.0,
+        134.0
+      ],
+      "ShadowAlpha": 0.0,
+      "shadow_px": null
+    }
+  ],
+  "etykiety": [
+    {
+      "id": "LABEL_GH",
+      "anchor_px": [
+        289.0,
+        488.0
+      ],
+      "anchor_offscreen": false,
+      "bounds_px": [
+        40,
+        360,
+        551,
+        64
+      ],
+      "pass": true
+    },
+    {
+      "id": "LABEL_PAIR",
+      "anchor_px": [
+        -507.0,
+        1120.0
+      ],
+      "anchor_offscreen": true,
+      "bounds_px": [
+        40,
+        1360,
+        317,
+        64
+      ],
+      "pass": true
+    }
+  ]
+}

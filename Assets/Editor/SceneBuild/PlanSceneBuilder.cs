@@ -17,6 +17,8 @@ namespace Ember.SceneBuild
         public double GateRoadTiles=3;
         public List<string> Warnings=new List<string>();
         public Dictionary<string,double> ShadowAlphaOverride=new Dictionary<string,double>();
+        public Dictionary<string,Vector2> AnchorOverride=new Dictionary<string,Vector2>();
+        public bool StallContactProfile;
     }
 
     // What the builder actually placed, in world units. RenderCheck and the loop read this instead of guessing from the plan.
@@ -145,6 +147,7 @@ namespace Ember.SceneBuild
         {
             Point anchorPoint=e.Anchor=="stopy"?o.Feet:o.BaseCenter;
             var anchor=W(grid,anchorPoint);
+            if(options.AnchorOverride.TryGetValue(o.Id,out var reviewAnchor)) anchor=reviewAnchor;
             var root=new GameObject(o.Id); root.transform.SetParent(parent,false); root.transform.position=anchor;
             var visual=Visual(root.transform,"Visuals",registry,e,sprite,0);
             if(o.Soil!=null||o.SoilRegistry!=null)
@@ -183,6 +186,11 @@ namespace Ember.SceneBuild
                 var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; sr.sortingOrder=ShadowOrder;
                 var c=AssetRegistry.ParseColor(e.Shadow.Color); sr.color=new Color((float)c[0],(float)c[1],(float)c[2],(float)alpha);
                 shadow.transform.localScale=new Vector3(size.x,size.y,1);
+                if(o.Id=="G03"&&options.StallContactProfile)
+                {
+                    var bounds=W1StallShadow.Apply(sr,registry,e,anchor);
+                    size=bounds.size; center=bounds.center;
+                }
                 built.ShadowCenter=center; built.ShadowSize=size; built.ShadowAlpha=(float)alpha;
             }
             result.Objects.Add(built);

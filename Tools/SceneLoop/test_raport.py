@@ -32,6 +32,7 @@ class ReportTests(unittest.TestCase):
     def test_overlay_failure_is_in_json_numbered_list_and_exit_code(self):
         self.report['kontrole'] = [{'rule': 'etykieta', 'id': 'locked', 'pass': True,
                                     'x': 400, 'y': 330, 'kadr': 'start'}]
+        self.report['obiekty'] = [{'Id': 'block', 'ShadowAlpha': .18, 'Type': 'budynek', 'bounds_px': [0, 0, 1080, 2340]}]
         self.save()
         self.assertEqual(self.run_report().returncode, 1)
         result = json.loads((self.out / 'renderchek.json').read_text())
@@ -42,6 +43,27 @@ class ReportTests(unittest.TestCase):
         repeated = json.loads((self.out / 'renderchek.json').read_text())
         self.assertEqual(len(repeated['kontrole']), 2)
         self.assertEqual(repeated['fail'], 1)
+
+    def test_offscreen_pair_is_placed_and_cannot_overlap_beds_or_another_label(self):
+        self.report['kontrole'] = [
+            {'rule': 'etykieta', 'id': 'LABEL_PAIR', 'pass': True, 'x': -700, 'y': 1200},
+            {'rule': 'etykieta', 'id': 'other', 'pass': True, 'x': -600, 'y': 1200}]
+        self.report['nakladki'] = [{'id': 'LABEL_PAIR', 'tekst': '2 grządki · 40'}]
+        self.report['obiekty'] = [{'Id': 'bed', 'ShadowAlpha': .18, 'Type': 'grzadka', 'bounds_px': [100, 1800, 700, 180]}]
+        self.save()
+        self.assertEqual(self.run_report().returncode, 0)
+        result = json.loads((self.out / 'renderchek.json').read_text())
+        labels = result['etykiety']
+        self.assertEqual(len(labels), 2, 'negative screen X must not drop the label')
+        for label in labels:
+            self.assertTrue(label['anchor_offscreen'])
+            self.assertTrue(label['pass'])
+            x, y, w, h = label['bounds_px']
+            self.assertGreaterEqual(x, 0)
+            self.assertLessEqual(x + w, 1080)
+            self.assertGreaterEqual(y, 319)
+            self.assertLessEqual(y + h, 2035)
+        self.assertNotEqual(labels[0]['bounds_px'], labels[1]['bounds_px'])
 
     def test_whole_plot_error_is_marked_only_on_whole_plot(self):
         self.report['kontrole'] = [{'rule': 'sciezka-ciagla', 'id': 'calosc/1',

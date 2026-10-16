@@ -1,0 +1,1926 @@
+{
+    "schema": 1,
+    "generatedUtc": "2026-10-16T07:17:32.6748100Z",
+    "name": "w1-start-etykiety",
+    "sourcePath": "/workspace/koordynacja/review/w1-r2/after/w1-start-etykiety.png",
+    "sheetPath": "/workspace/koordynacja/review/w1-r2/after/ZoomSheet/w1-start-etykiety.zoomsheet.png",
+    "sourceWidth": 1080,
+    "sourceHeight": 2340,
+    "sheetWidth": 1994,
+    "sheetHeight": 4308,
+    "verdict": "FAIL",
+    "description": "FAIL: regiony 14, FAIL 3, WARN 0.",
+    "devices": [
+        "iPhone SE",
+        "Standard notch",
+        "Pro Max",
+        "Dynamic Island"
+    ],
+    "thresholds": {
+        "warnDetailRatio": 0.5,
+        "failDetailRatio": 0.30000001192092896,
+        "warnContrastRatio": 0.5,
+        "failContrastRatio": 0.30000001192092896,
+        "warnMinSizePoints": 16.0,
+        "failMinSizePoints": 12.0,
+        "devicePanelWidth": 430,
+        "sheetColumns": 3,
+        "sheetGap": 20,
+        "sheetMargin": 20,
+        "panelBorder": 4
+    },
+    "panels": [
+        {
+            "name": "100%",
+            "rect": {
+                "x": 20,
+                "y": 20,
+                "width": 1088,
+                "height": 2348
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2340
+            },
+            "scale": 1.0
+        },
+        {
+            "name": "50%",
+            "rect": {
+                "x": 1128,
+                "y": 20,
+                "width": 548,
+                "height": 1178
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2340
+            },
+            "scale": 0.5
+        },
+        {
+            "name": "25%",
+            "rect": {
+                "x": 1696,
+                "y": 20,
+                "width": 278,
+                "height": 593
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2340
+            },
+            "scale": 0.25
+        },
+        {
+            "name": "iPhone SE",
+            "rect": {
+                "x": 20,
+                "y": 2388,
+                "width": 438,
+                "height": 773
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 210,
+                "width": 1080,
+                "height": 1921
+            },
+            "scale": 0.39814814925193787
+        },
+        {
+            "name": "Standard notch",
+            "rect": {
+                "x": 478,
+                "y": 2388,
+                "width": 438,
+                "height": 939
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 2,
+                "width": 1080,
+                "height": 2337
+            },
+            "scale": 0.39814814925193787
+        },
+        {
+            "name": "Pro Max",
+            "rect": {
+                "x": 936,
+                "y": 2388,
+                "width": 438,
+                "height": 940
+            },
+            "sourceCrop": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2340
+            },
+            "scale": 0.39814814925193787
+        },
+        {
+            "name": "Dynamic Island",
+            "rect": {
+                "x": 20,
+                "y": 3348,
+                "width": 438,
+                "height": 940
+            },
+            "sourceCrop": {
+                "x": 1,
+                "y": 0,
+                "width": 1079,
+                "height": 2340
+            },
+            "scale": 0.3985171318054199
+        }
+    ],
+    "regions": [
+        {
+            "id": "A01",
+            "sourceRect": {
+                "x": 466,
+                "y": 1370,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "PASS",
+            "description": "A01: przy 25% zostaje 54% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.4557013511657715,
+                    "edgeEnergyRestored": 3.4067983627319336,
+                    "edgeRatio": 0.7645930647850037,
+                    "contrastOriginal": 40.48942184448242,
+                    "contrastRestored": 38.81414794921875,
+                    "contrastRatio": 0.9586244225502014,
+                    "preservedDetailRatio": 0.7645930647850037,
+                    "description": "A01: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 96%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.4557013511657715,
+                    "edgeEnergyRestored": 2.4227583408355713,
+                    "edgeRatio": 0.5437434315681458,
+                    "contrastOriginal": 40.48942184448242,
+                    "contrastRestored": 36.65043258666992,
+                    "contrastRatio": 0.9051854014396667,
+                    "preservedDetailRatio": 0.5437434315681458,
+                    "description": "A01: przy 25% zostaje 54% detalu (krawędzie 54%, kontrast 91%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 161.8055419921875,
+                        "y": 402.7694091796875,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A01 na iPhone SE: 122.9×93.4 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 168.27777099609375,
+                        "y": 494.0487976074219,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A01 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 185.5370330810547,
+                        "y": 545.6581420898438,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A01 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 169.3651580810547,
+                        "y": 498.8205261230469,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A01 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "A02",
+            "sourceRect": {
+                "x": 642,
+                "y": 1485,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "PASS",
+            "description": "A02: przy 25% zostaje 56% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 3.987820863723755,
+                    "edgeEnergyRestored": 3.056887626647949,
+                    "edgeRatio": 0.766555905342102,
+                    "contrastOriginal": 41.05311965942383,
+                    "contrastRestored": 39.79254913330078,
+                    "contrastRatio": 0.9692941904067993,
+                    "preservedDetailRatio": 0.766555905342102,
+                    "description": "A02: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 97%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 3.987820863723755,
+                    "edgeEnergyRestored": 2.2267417907714844,
+                    "edgeRatio": 0.5583856105804443,
+                    "contrastOriginal": 41.05311965942383,
+                    "contrastRestored": 38.31624221801758,
+                    "contrastRatio": 0.9333332777023315,
+                    "preservedDetailRatio": 0.5583856105804443,
+                    "description": "A02: przy 25% zostaje 56% detalu (krawędzie 56%, kontrast 93%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 222.91665649414063,
+                        "y": 442.6991271972656,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A02 na iPhone SE: 122.9×93.4 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 231.8333282470703,
+                        "y": 535.5806884765625,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A02 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 255.61111450195313,
+                        "y": 591.4615478515625,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A02 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 233.4689483642578,
+                        "y": 540.6923217773438,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A02 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "A03",
+            "sourceRect": {
+                "x": 289,
+                "y": 1485,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "PASS",
+            "description": "A03: przy 25% zostaje 54% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.608940124511719,
+                    "edgeEnergyRestored": 3.473388195037842,
+                    "edgeRatio": 0.7536197304725647,
+                    "contrastOriginal": 35.776123046875,
+                    "contrastRestored": 34.04362869262695,
+                    "contrastRatio": 0.9515739679336548,
+                    "preservedDetailRatio": 0.7536197304725647,
+                    "description": "A03: przy 50% zostaje 75% detalu (krawędzie 75%, kontrast 95%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.608940124511719,
+                    "edgeEnergyRestored": 2.4826879501342773,
+                    "edgeRatio": 0.5386677980422974,
+                    "contrastOriginal": 35.776123046875,
+                    "contrastRestored": 31.68741226196289,
+                    "contrastRatio": 0.8857139348983765,
+                    "preservedDetailRatio": 0.5386677980422974,
+                    "description": "A03: przy 25% zostaje 54% detalu (krawędzie 54%, kontrast 89%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 100.34722137451172,
+                        "y": 442.6991271972656,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A03 na iPhone SE: 122.9×93.4 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 104.3611068725586,
+                        "y": 535.5806884765625,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A03 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 115.06481170654297,
+                        "y": 591.4615478515625,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A03 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 104.89712524414063,
+                        "y": 540.6923217773438,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A03 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "A04",
+            "sourceRect": {
+                "x": 466,
+                "y": 1600,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "PASS",
+            "description": "A04: przy 25% zostaje 55% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.292433261871338,
+                    "edgeEnergyRestored": 3.250504493713379,
+                    "edgeRatio": 0.7572638392448425,
+                    "contrastOriginal": 35.86589050292969,
+                    "contrastRestored": 34.463623046875,
+                    "contrastRatio": 0.9609025120735168,
+                    "preservedDetailRatio": 0.7572638392448425,
+                    "description": "A04: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 96%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.292433261871338,
+                    "edgeEnergyRestored": 2.3693227767944336,
+                    "edgeRatio": 0.5519766211509705,
+                    "contrastOriginal": 35.86589050292969,
+                    "contrastRestored": 32.76767349243164,
+                    "contrastRatio": 0.9136165976524353,
+                    "preservedDetailRatio": 0.5519766211509705,
+                    "description": "A04: przy 25% zostaje 55% detalu (krawędzie 55%, kontrast 91%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 161.8055419921875,
+                        "y": 482.62884521484375,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A04 na iPhone SE: 122.9×93.4 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 168.27777099609375,
+                        "y": 577.112548828125,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A04 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 185.5370330810547,
+                        "y": 637.2649536132813,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A04 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 169.3651580810547,
+                        "y": 582.5640869140625,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A04 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "A05",
+            "sourceRect": {
+                "x": 112,
+                "y": 1600,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "PASS",
+            "description": "A05: przy 25% zostaje 55% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.0544047355651855,
+                    "edgeEnergyRestored": 3.078150510787964,
+                    "edgeRatio": 0.7592114806175232,
+                    "contrastOriginal": 39.39019775390625,
+                    "contrastRestored": 38.07600784301758,
+                    "contrastRatio": 0.9666366577148438,
+                    "preservedDetailRatio": 0.7592114806175232,
+                    "description": "A05: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 97%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 4.0544047355651855,
+                    "edgeEnergyRestored": 2.219296932220459,
+                    "edgeRatio": 0.5473792552947998,
+                    "contrastOriginal": 39.39019775390625,
+                    "contrastRestored": 36.375423431396484,
+                    "contrastRatio": 0.9234638214111328,
+                    "preservedDetailRatio": 0.5473792552947998,
+                    "description": "A05: przy 25% zostaje 55% detalu (krawędzie 55%, kontrast 92%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 38.888885498046875,
+                        "y": 482.62884521484375,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A05 na iPhone SE: 122.9×93.4 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 40.44444274902344,
+                        "y": 577.112548828125,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A05 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 44.592594146728516,
+                        "y": 637.2649536132813,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A05 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 40.429100036621094,
+                        "y": 582.5640869140625,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A05 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "A06",
+            "sourceRect": {
+                "x": 289,
+                "y": 1715,
+                "width": 354,
+                "height": 269
+            },
+            "verdict": "FAIL",
+            "description": "A06: FAIL — detal jest zasłonięty lub zbyt mały na urządzeniu.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 3.846999168395996,
+                    "edgeEnergyRestored": 2.943197250366211,
+                    "edgeRatio": 0.7650631666183472,
+                    "contrastOriginal": 39.66111373901367,
+                    "contrastRestored": 38.56761932373047,
+                    "contrastRatio": 0.972429096698761,
+                    "preservedDetailRatio": 0.7650631666183472,
+                    "description": "A06: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 97%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 3.846999168395996,
+                    "edgeEnergyRestored": 2.1693384647369385,
+                    "edgeRatio": 0.5639040470123291,
+                    "contrastOriginal": 39.66111373901367,
+                    "contrastRestored": 37.26100540161133,
+                    "contrastRatio": 0.9394846558570862,
+                    "preservedDetailRatio": 0.5639040470123291,
+                    "description": "A06: przy 25% zostaje 56% detalu (krawędzie 56%, kontrast 94%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "FAIL",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 100.34722137451172,
+                        "y": 522.55859375,
+                        "width": 122.91666412353516,
+                        "height": 93.40083312988281
+                    },
+                    "minSizePoints": 93.40083312988281,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": true,
+                    "underCutout": false,
+                    "description": "A06 na iPhone SE: 122.9×93.4 pt, pod HUD."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 104.3611068725586,
+                        "y": 618.6444091796875,
+                        "width": 127.83332824707031,
+                        "height": 97.14848327636719
+                    },
+                    "minSizePoints": 97.14848327636719,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A06 na Standard notch: 127.8×97.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 115.06481170654297,
+                        "y": 683.068359375,
+                        "width": 140.94444274902344,
+                        "height": 107.14017486572266
+                    },
+                    "minSizePoints": 107.14017486572266,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A06 na Pro Max: 140.9×107.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 104.89712524414063,
+                        "y": 624.4359130859375,
+                        "width": 128.93605041503906,
+                        "height": 97.94358825683594
+                    },
+                    "minSizePoints": 97.94358825683594,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "A06 na Dynamic Island: 128.9×97.9 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G01",
+            "sourceRect": {
+                "x": 268,
+                "y": 503,
+                "width": 778,
+                "height": 693
+            },
+            "verdict": "PASS",
+            "description": "G01: przy 25% zostaje 62% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 2.8088889122009277,
+                    "edgeEnergyRestored": 2.2978813648223877,
+                    "edgeRatio": 0.8180748820304871,
+                    "contrastOriginal": 36.79623794555664,
+                    "contrastRestored": 35.46246337890625,
+                    "contrastRatio": 0.9637524485588074,
+                    "preservedDetailRatio": 0.8180748820304871,
+                    "description": "G01: przy 50% zostaje 82% detalu (krawędzie 82%, kontrast 96%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 2.8088889122009277,
+                    "edgeEnergyRestored": 1.7377771139144897,
+                    "edgeRatio": 0.6186707019805908,
+                    "contrastOriginal": 36.79623794555664,
+                    "contrastRestored": 33.68800735473633,
+                    "contrastRatio": 0.9155286550521851,
+                    "preservedDetailRatio": 0.6186707019805908,
+                    "description": "G01: przy 25% zostaje 62% detalu (krawędzie 62%, kontrast 92%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 93.05554962158203,
+                        "y": 101.73399353027344,
+                        "width": 270.1388854980469,
+                        "height": 240.6199951171875
+                    },
+                    "minSizePoints": 240.6199951171875,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G01 na iPhone SE: 270.1×240.6 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 96.77777862548828,
+                        "y": 180.93453979492188,
+                        "width": 280.9444274902344,
+                        "height": 250.27471923828125
+                    },
+                    "minSizePoints": 250.27471923828125,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G01 na Standard notch: 280.9×250.3 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 106.70370483398438,
+                        "y": 200.34017944335938,
+                        "width": 309.7592468261719,
+                        "height": 276.015380859375
+                    },
+                    "minSizePoints": 276.015380859375,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G01 na Pro Max: 309.8×276.0 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 97.24837493896484,
+                        "y": 183.1436004638672,
+                        "width": 283.367919921875,
+                        "height": 252.32308959960938
+                    },
+                    "minSizePoints": 252.32308959960938,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G01 na Dynamic Island: 283.4×252.3 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G03",
+            "sourceRect": {
+                "x": 34,
+                "y": 1047,
+                "width": 319,
+                "height": 263
+            },
+            "verdict": "FAIL",
+            "description": "G03: przy 25% zostaje 30% detalu — nieczytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 9.571547508239746,
+                    "edgeEnergyRestored": 5.002692699432373,
+                    "edgeRatio": 0.522662878036499,
+                    "contrastOriginal": 43.903446197509766,
+                    "contrastRestored": 39.729522705078125,
+                    "contrastRatio": 0.9049294590950012,
+                    "preservedDetailRatio": 0.522662878036499,
+                    "description": "G03: przy 50% zostaje 52% detalu (krawędzie 52%, kontrast 90%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "FAIL",
+                    "edgeEnergyOriginal": 9.571547508239746,
+                    "edgeEnergyRestored": 2.8586313724517822,
+                    "edgeRatio": 0.2986592650413513,
+                    "contrastOriginal": 43.903446197509766,
+                    "contrastRestored": 37.0556526184082,
+                    "contrastRatio": 0.8440261483192444,
+                    "preservedDetailRatio": 0.2986592650413513,
+                    "description": "G03: przy 25% zostaje 30% detalu (krawędzie 30%, kontrast 84%) — nieczytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 11.80555534362793,
+                        "y": 290.61895751953125,
+                        "width": 110.76388549804688,
+                        "height": 91.31754302978516
+                    },
+                    "minSizePoints": 91.31754302978516,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G03 na iPhone SE: 110.8×91.3 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 12.277777671813965,
+                        "y": 377.39837646484375,
+                        "width": 115.19444274902344,
+                        "height": 94.98160552978516
+                    },
+                    "minSizePoints": 94.98160552978516,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G03 na Standard notch: 115.2×95.0 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 13.537036895751953,
+                        "y": 417.01025390625,
+                        "width": 127.00926208496094,
+                        "height": 104.75042724609375
+                    },
+                    "minSizePoints": 104.75042724609375,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G03 na Pro Max: 127.0×104.8 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 12.019462585449219,
+                        "y": 381.21539306640625,
+                        "width": 116.1881332397461,
+                        "height": 95.75897979736328
+                    },
+                    "minSizePoints": 95.75897979736328,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G03 na Dynamic Island: 116.2×95.8 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G04",
+            "sourceRect": {
+                "x": 782,
+                "y": 1275,
+                "width": 163,
+                "height": 154
+            },
+            "verdict": "PASS",
+            "description": "G04: przy 25% zostaje 53% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 9.045164108276367,
+                    "edgeEnergyRestored": 6.870108604431152,
+                    "edgeRatio": 0.7595338821411133,
+                    "contrastOriginal": 47.767189025878906,
+                    "contrastRestored": 43.72154998779297,
+                    "contrastRatio": 0.9153050780296326,
+                    "preservedDetailRatio": 0.7595338821411133,
+                    "description": "G04: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 92%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 9.045164108276367,
+                    "edgeEnergyRestored": 4.7960381507873535,
+                    "edgeRatio": 0.530232310295105,
+                    "contrastOriginal": 47.767189025878906,
+                    "contrastRestored": 38.81602096557617,
+                    "contrastRatio": 0.8126084208488464,
+                    "preservedDetailRatio": 0.530232310295105,
+                    "description": "G04: przy 25% zostaje 53% detalu (krawędzie 53%, kontrast 81%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 271.52777099609375,
+                        "y": 369.7839660644531,
+                        "width": 56.59722137451172,
+                        "height": 53.47111129760742
+                    },
+                    "minSizePoints": 53.47111129760742,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G04 na iPhone SE: 56.6×53.5 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 282.3888854980469,
+                        "y": 459.7398376464844,
+                        "width": 58.86111068725586,
+                        "height": 55.61660385131836
+                    },
+                    "minSizePoints": 55.61660385131836,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G04 na Standard notch: 58.9×55.6 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 311.35186767578125,
+                        "y": 507.8205261230469,
+                        "width": 64.89814758300781,
+                        "height": 61.336753845214844
+                    },
+                    "minSizePoints": 61.336753845214844,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G04 na Pro Max: 64.9×61.3 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 284.4606018066406,
+                        "y": 464.23077392578125,
+                        "width": 59.368858337402344,
+                        "height": 56.07179641723633
+                    },
+                    "minSizePoints": 56.07179641723633,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G04 na Dynamic Island: 59.4×56.1 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G05",
+            "sourceRect": {
+                "x": 860,
+                "y": 1202,
+                "width": 171,
+                "height": 166
+            },
+            "verdict": "PASS",
+            "description": "G05: przy 25% zostaje 51% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 8.92532730102539,
+                    "edgeEnergyRestored": 6.6663947105407715,
+                    "edgeRatio": 0.7469075918197632,
+                    "contrastOriginal": 47.50935745239258,
+                    "contrastRestored": 43.85309982299805,
+                    "contrastRatio": 0.9230413436889648,
+                    "preservedDetailRatio": 0.7469075918197632,
+                    "description": "G05: przy 50% zostaje 75% detalu (krawędzie 75%, kontrast 92%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 8.92532730102539,
+                    "edgeEnergyRestored": 4.573266983032227,
+                    "edgeRatio": 0.5123921036720276,
+                    "contrastOriginal": 47.50935745239258,
+                    "contrastRestored": 39.14106750488281,
+                    "contrastRatio": 0.823860228061676,
+                    "preservedDetailRatio": 0.5123921036720276,
+                    "description": "G05: przy 25% zostaje 51% detalu (krawędzie 51%, kontrast 82%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 298.6111145019531,
+                        "y": 344.4372863769531,
+                        "width": 59.374996185302734,
+                        "height": 57.63768768310547
+                    },
+                    "minSizePoints": 57.63768768310547,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G05 na iPhone SE: 59.4×57.6 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 310.5555419921875,
+                        "y": 433.3761291503906,
+                        "width": 61.75,
+                        "height": 59.95036697387695
+                    },
+                    "minSizePoints": 59.95036697387695,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G05 na Standard notch: 61.8×60.0 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 342.40740966796875,
+                        "y": 478.74530029296875,
+                        "width": 68.08333587646484,
+                        "height": 66.11624145507813
+                    },
+                    "minSizePoints": 66.11624145507813,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G05 na Pro Max: 68.1×66.1 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 312.8702392578125,
+                        "y": 437.65130615234375,
+                        "width": 62.28266906738281,
+                        "height": 60.4410285949707
+                    },
+                    "minSizePoints": 60.4410285949707,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G05 na Dynamic Island: 62.3×60.4 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G06",
+            "sourceRect": {
+                "x": 733,
+                "y": 1213,
+                "width": 109,
+                "height": 152
+            },
+            "verdict": "PASS",
+            "description": "G06: przy 25% zostaje 51% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 8.584942817687988,
+                    "edgeEnergyRestored": 6.573877334594727,
+                    "edgeRatio": 0.7657450437545776,
+                    "contrastOriginal": 43.36478805541992,
+                    "contrastRestored": 39.0194091796875,
+                    "contrastRatio": 0.8997948169708252,
+                    "preservedDetailRatio": 0.7657450437545776,
+                    "description": "G06: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 90%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 8.584942817687988,
+                    "edgeEnergyRestored": 4.421072483062744,
+                    "edgeRatio": 0.5149798393249512,
+                    "contrastOriginal": 43.36478805541992,
+                    "contrastRestored": 33.50727462768555,
+                    "contrastRatio": 0.7726839780807495,
+                    "preservedDetailRatio": 0.5149798393249512,
+                    "description": "G06: przy 25% zostaje 51% detalu (krawędzie 51%, kontrast 77%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 254.51388549804688,
+                        "y": 348.25665283203125,
+                        "width": 37.84722137451172,
+                        "height": 52.77667999267578
+                    },
+                    "minSizePoints": 37.84722137451172,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G06 na iPhone SE: 37.8×52.8 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 264.6944274902344,
+                        "y": 437.3487548828125,
+                        "width": 39.36111068725586,
+                        "height": 54.894309997558594
+                    },
+                    "minSizePoints": 39.36111068725586,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G06 na Standard notch: 39.4×54.9 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 291.84259033203125,
+                        "y": 483.1264953613281,
+                        "width": 43.39814758300781,
+                        "height": 60.5401725769043
+                    },
+                    "minSizePoints": 43.39814758300781,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G06 na Pro Max: 43.4×60.5 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 266.613525390625,
+                        "y": 441.65643310546875,
+                        "width": 39.70064926147461,
+                        "height": 55.343589782714844
+                    },
+                    "minSizePoints": 39.70064926147461,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G06 na Dynamic Island: 39.7×55.3 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "G07",
+            "sourceRect": {
+                "x": 896,
+                "y": 1175,
+                "width": 127,
+                "height": 263
+            },
+            "verdict": "PASS",
+            "description": "G07: przy 25% zostaje 59% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 7.764315128326416,
+                    "edgeEnergyRestored": 6.274763584136963,
+                    "edgeRatio": 0.8081541657447815,
+                    "contrastOriginal": 47.999183654785156,
+                    "contrastRestored": 45.151458740234375,
+                    "contrastRatio": 0.9406713843345642,
+                    "preservedDetailRatio": 0.8081541657447815,
+                    "description": "G07: przy 50% zostaje 81% detalu (krawędzie 81%, kontrast 94%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 7.764315128326416,
+                    "edgeEnergyRestored": 4.542219638824463,
+                    "edgeRatio": 0.5850123167037964,
+                    "contrastOriginal": 47.999183654785156,
+                    "contrastRestored": 40.689002990722656,
+                    "contrastRatio": 0.8477020263671875,
+                    "preservedDetailRatio": 0.5850123167037964,
+                    "description": "G07: przy 25% zostaje 59% detalu (krawędzie 59%, kontrast 85%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 311.111083984375,
+                        "y": 335.0624694824219,
+                        "width": 44.09722137451172,
+                        "height": 91.31754302978516
+                    },
+                    "minSizePoints": 44.09722137451172,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G07 na iPhone SE: 44.1×91.3 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 323.5555419921875,
+                        "y": 423.62518310546875,
+                        "width": 45.86111068725586,
+                        "height": 94.98160552978516
+                    },
+                    "minSizePoints": 45.86111068725586,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G07 na Standard notch: 45.9×95.0 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 356.7407531738281,
+                        "y": 467.991455078125,
+                        "width": 50.564815521240234,
+                        "height": 104.75042724609375
+                    },
+                    "minSizePoints": 50.564815521240234,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G07 na Pro Max: 50.6×104.8 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 325.9823913574219,
+                        "y": 427.8205261230469,
+                        "width": 46.256717681884766,
+                        "height": 95.75897979736328
+                    },
+                    "minSizePoints": 46.256717681884766,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "G07 na Dynamic Island: 46.3×95.8 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "LABEL_GH",
+            "sourceRect": {
+                "x": 40,
+                "y": 360,
+                "width": 551,
+                "height": 64
+            },
+            "verdict": "FAIL",
+            "description": "LABEL_GH: FAIL — detal jest zasłonięty lub zbyt mały na urządzeniu.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 9.828487396240234,
+                    "edgeEnergyRestored": 9.446335792541504,
+                    "edgeRatio": 0.9611179232597351,
+                    "contrastOriginal": 80.50254821777344,
+                    "contrastRestored": 70.50342559814453,
+                    "contrastRatio": 0.8757912516593933,
+                    "preservedDetailRatio": 0.8757912516593933,
+                    "description": "LABEL_GH: przy 50% zostaje 88% detalu (krawędzie 96%, kontrast 88%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 9.828487396240234,
+                    "edgeEnergyRestored": 8.808785438537598,
+                    "edgeRatio": 0.8962503671646118,
+                    "contrastOriginal": 80.50254821777344,
+                    "contrastRestored": 55.55144500732422,
+                    "contrastRatio": 0.6900582313537598,
+                    "preservedDetailRatio": 0.6900582313537598,
+                    "description": "LABEL_GH: przy 25% zostaje 69% detalu (krawędzie 90%, kontrast 69%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "FAIL",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 13.888888359069824,
+                        "y": 52.08224868774414,
+                        "width": 191.31944274902344,
+                        "height": 22.221759796142578
+                    },
+                    "minSizePoints": 22.221759796142578,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": true,
+                    "underCutout": false,
+                    "description": "LABEL_GH na iPhone SE: 191.3×22.2 pt, pod HUD."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 14.44444465637207,
+                        "y": 129.29054260253906,
+                        "width": 198.9722137451172,
+                        "height": 23.113393783569336
+                    },
+                    "minSizePoints": 23.113393783569336,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_GH na Standard notch: 199.0×23.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 15.925926208496094,
+                        "y": 143.38461303710938,
+                        "width": 219.37962341308594,
+                        "height": 25.490598678588867
+                    },
+                    "minSizePoints": 25.490598678588867,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_GH na Pro Max: 219.4×25.5 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 14.204818725585938,
+                        "y": 131.07691955566406,
+                        "width": 200.6885986328125,
+                        "height": 23.30256462097168
+                    },
+                    "minSizePoints": 23.30256462097168,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_GH na Dynamic Island: 200.7×23.3 pt, widoczny."
+                }
+            ]
+        },
+        {
+            "id": "LABEL_PAIR",
+            "sourceRect": {
+                "x": 40,
+                "y": 1360,
+                "width": 317,
+                "height": 64
+            },
+            "verdict": "PASS",
+            "description": "LABEL_PAIR: przy 25% zostaje 69% detalu — czytelny.",
+            "scales": [
+                {
+                    "scalePercent": 50,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 10.135645866394043,
+                    "edgeEnergyRestored": 9.579243659973145,
+                    "edgeRatio": 0.9451044201850891,
+                    "contrastOriginal": 79.88297271728516,
+                    "contrastRestored": 69.7823257446289,
+                    "contrastRatio": 0.873556911945343,
+                    "preservedDetailRatio": 0.873556911945343,
+                    "description": "LABEL_PAIR: przy 50% zostaje 87% detalu (krawędzie 95%, kontrast 87%) — czytelny."
+                },
+                {
+                    "scalePercent": 25,
+                    "verdict": "PASS",
+                    "edgeEnergyOriginal": 10.135645866394043,
+                    "edgeEnergyRestored": 8.739457130432129,
+                    "edgeRatio": 0.8622496724128723,
+                    "contrastOriginal": 79.88297271728516,
+                    "contrastRestored": 55.409385681152344,
+                    "contrastRatio": 0.6936320066452026,
+                    "preservedDetailRatio": 0.6936320066452026,
+                    "description": "LABEL_PAIR: przy 25% zostaje 69% detalu (krawędzie 86%, kontrast 69%) — czytelny."
+                }
+            ],
+            "devices": [
+                {
+                    "device": "iPhone SE",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 210,
+                        "width": 1080,
+                        "height": 1921
+                    },
+                    "regionOnDevice": {
+                        "x": 13.888888359069824,
+                        "y": 399.2972412109375,
+                        "width": 110.06944274902344,
+                        "height": 22.221759796142578
+                    },
+                    "minSizePoints": 22.221759796142578,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_PAIR na iPhone SE: 110.1×22.2 pt, widoczny."
+                },
+                {
+                    "device": "Standard notch",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1080,
+                        "height": 2337
+                    },
+                    "regionOnDevice": {
+                        "x": 14.44444465637207,
+                        "y": 490.43731689453125,
+                        "width": 114.47222137451172,
+                        "height": 23.113393783569336
+                    },
+                    "minSizePoints": 23.113393783569336,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_PAIR na Standard notch: 114.5×23.1 pt, widoczny."
+                },
+                {
+                    "device": "Pro Max",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1080,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 15.925926208496094,
+                        "y": 541.6752319335938,
+                        "width": 126.21296691894531,
+                        "height": 25.490598678588867
+                    },
+                    "minSizePoints": 25.490598678588867,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_PAIR na Pro Max: 126.2×25.5 pt, widoczny."
+                },
+                {
+                    "device": "Dynamic Island",
+                    "verdict": "PASS",
+                    "sourceCrop": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1079,
+                        "height": 2340
+                    },
+                    "regionOnDevice": {
+                        "x": 14.204818725585938,
+                        "y": 495.17950439453125,
+                        "width": 115.45968627929688,
+                        "height": 23.30256462097168
+                    },
+                    "minSizePoints": 23.30256462097168,
+                    "outsideScreen": false,
+                    "outsideSafeArea": false,
+                    "underHud": false,
+                    "underCutout": false,
+                    "description": "LABEL_PAIR na Dynamic Island: 115.5×23.3 pt, widoczny."
+                }
+            ]
+        }
+    ]
+}

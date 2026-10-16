@@ -3,6 +3,13 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1-r2: poprawki draft PR #40 (Codex)
+
+- Nowy wynik po werdykcie 8:30 NIE: dom **643 → 778 px (0,827 → 1,000× makiety)**, trawa **44,6% → 30,1295%**, etykieta pary w kadrze `(40,1360,317,64)`. Stragan przy ganku, szerokość **0,410 domu**, cień **0,27**; **ShadowContact PASS: 100% styku, 0% wycieku, ΔL*=8,568**.
+- Jedna implementacja i jedna ukończona seria renderów; pierwszy start SIGKILL przed obrazem, ponowienie bez zmiany kompozycji. Plan przed implementacją i dowody: [`Docs/Evidence/W1-r2/README.md`](Evidence/W1-r2/README.md); pełne logi `/workspace/koordynacja/review/w1-r2/`. EditMode **51/51 PASS** (LayoutValidator_W1R2, identyczne poligony ścieżek), Python **3/3 PASS**, kontrole W1 **195/195 PASS**, oryginalny plan **175/175 PASS**.
+- **Pełny odbiór wizualny/UI nadal NIE:** ZoomSheet 3 FAIL (A06 i LABEL_GH pod HUD w cropie SE; stragan 29,8659% detalu przy 25%, próg 30%). Ogólny RenderCheck 74 PASS /123 FAIL pełnego planu na częściowym kadrze i porównania do kolażu. DepthRule 7 wcześniejszych wpisów poza baseline, **0 nowych przez r2**; progów/baseline nie zmieniano.
+- **Znany brak: ścieżki pozostają geometrią W1**, w tym stara odnoga do logicznego miejsca straganu; docelowa oprawa i integracja podejść otwarte. Zmiana kotwicy G03 dotyczy wyłącznie rysunku podglądu. Mapa v3, PlanSceny, scena produkcyjna, importery i chronione oryginały nietknięte; Apply false. Narzędzia QA użyte przez git show, bez merge; 0 kredytów, 0 pakietów, bez subagentów. Pakiet przygotowany do commit/push na tej samej gałęzi `claude/w1-petla`.
+
 ## 16.10.2026 — W1: pętla zakończona po handoff Claude (Codex)
 
 - Codex przejął `claude/w1-petla` z `f6ca711` i trzema niezacommitowanymi plikami po session limit Claude Opus ok. 00:53 Europe/Warsaw. Oryginalny diff zabezpieczony w `/workspace/koordynacja/noc/claude-w1/dirty-przed-codex.patch`.

@@ -1,0 +1,84 @@
+{
+    "schema": 1,
+    "generatedUtc": "2026-10-16T07:13:21.4803720Z",
+    "name": "stragan",
+    "spritePath": "/workspace/koordynacja/review/w1-r2/before/stragan.png",
+    "shadowPath": "/workspace/koordynacja/review/w1-r2/before/stragan_shadow.png",
+    "result": {
+        "verdict": "FAIL",
+        "problems": [
+            {
+                "severity": "FAIL",
+                "code": "CONTACT_GAP",
+                "description": "brak cienia pod spodem obiektu: x=35–94, spód y≈300–326 (obiekt wisi)"
+            },
+            {
+                "severity": "FAIL",
+                "code": "CONTACT_GAP",
+                "description": "brak cienia pod spodem obiektu: x=466–477, spód y≈322–349 (obiekt wisi)"
+            },
+            {
+                "severity": "FAIL",
+                "code": "CONTACT_POINT",
+                "description": "jawny punkt styku „lewa beczka” bez cienia: x=84, y=321, alfa 9/255"
+            },
+            {
+                "severity": "FAIL",
+                "code": "PIVOT_OUTSIDE_SHADOW",
+                "description": "pivot nie leży w cieniu: x=277, y=269, alfa 0/255"
+            },
+            {
+                "severity": "FAIL",
+                "code": "SHADOW_SPILL",
+                "description": "wyciek cienia 22.4% powierzchni cienia, limit FAIL 20.0%"
+            },
+            {
+                "severity": "FAIL",
+                "code": "INVISIBLE_SHADOW",
+                "description": "cień niewidoczny: ΔL*=5.5 przy typowej alfie 0.180; próg 8.0, potrzebna alfa ≈0.254 (do decyzji Kacpra)"
+            }
+        ],
+        "contactGaps": [
+            {
+                "xFrom": 35,
+                "xTo": 94,
+                "bottomYMin": 300,
+                "bottomYMax": 326
+            },
+            {
+                "xFrom": 466,
+                "xTo": 477,
+                "bottomYMin": 322,
+                "bottomYMax": 349
+            }
+        ],
+        "spillRegions": [
+            {
+                "xMin": 84,
+                "yMin": 348,
+                "xMax": 314,
+                "yMax": 423,
+                "pixels": 8566,
+                "shadowPercent": 20.748455047607422
+            },
+            {
+                "xMin": 345,
+                "yMin": 392,
+                "xMax": 412,
+                "yMax": 418,
+                "pixels": 677,
+                "shadowPercent": 1.6398208141326904
+            }
+        ],
+        "dimensionsMatch": true,
+        "contactCoveragePercent": 82.07964324951172,
+        "spillPercent": 22.388277053833008,
+        "deltaLStar": 5.529292583465576,
+        "typicalShadowAlpha": 0.18039216101169586,
+        "requiredAlphaForDeltaLStar": 0.2541930079460144,
+        "evaluatedContactColumns": 452,
+        "coveredContactColumns": 371,
+        "shadowPixels": 41285,
+        "spillPixels": 9243
+    }
+}
