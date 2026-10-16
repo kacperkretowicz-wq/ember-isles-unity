@@ -1,0 +1,429 @@
+{
+  "apply": false,
+  "deletedObjects": [
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1721533151-0",
+      "name": "Dziewczynka · referencja Garderoby",
+      "components": [
+        "Transform",
+        "CozyPlayerRoutine",
+        "CozyProceduralAnimator",
+        "SortingGroup",
+        "GardenResidentDepth",
+        "CozyLayeredCharacter",
+        "CozyPlayerWork"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-655552067-0",
+      "name": "Visuals",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1690886061-0",
+      "name": "Body",
+      "components": [
+        "Transform",
+        "SpriteRenderer"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-598192924-0",
+      "name": "Outfit",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1311899593-0",
+      "name": "Hair",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1056943299-0",
+      "name": "Hat",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-552401045-0",
+      "name": "ToolSocket",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1601290166-0",
+      "name": "Skeleton",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1472236912-0",
+      "name": "Hips",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1820518815-0",
+      "name": "Spine",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1904323397-0",
+      "name": "Head",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1900343193-0",
+      "name": "UpperArmL",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1748658287-0",
+      "name": "ForearmL",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1099666104-0",
+      "name": "UpperArmR",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1920882555-0",
+      "name": "ForearmR",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1091247500-0",
+      "name": "ToolSocket",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1833470476-0",
+      "name": "Konewka",
+      "components": [
+        "Transform",
+        "SpriteRenderer"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1139676433-0",
+      "name": "LegL",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-28219446-0",
+      "name": "LegR",
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1372115784-0",
+      "name": "Layer_Face",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1383064909-0",
+      "name": "Layer_Hair",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-87637847-0",
+      "name": "Layer_Body",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1975476502-0",
+      "name": "Layer_Outfit",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-325195984-0",
+      "name": "Layer_UpperArmL",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-543095798-0",
+      "name": "Layer_ForearmL",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1430566464-0",
+      "name": "Layer_UpperArmR",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-112988394-0",
+      "name": "Layer_ForearmR",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-2097791173-0",
+      "name": "Layer_LegL",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-861930690-0",
+      "name": "Layer_LegR",
+      "components": [
+        "Transform",
+        "SpriteRenderer",
+        "SpriteSkin"
+      ]
+    },
+    {
+      "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-533612221-0",
+      "name": "BlobShadow",
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer",
+        "GardenContactShadow"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Body.png",
+      "sha256": "f9d16ff0565661adc6d6313f84c22f9111381fc06b94d581e19b0a3e74d4b21b"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Body.png.meta",
+      "sha256": "725f8aa2588827255ccd5caf55d1965f164296b035df5f93f6d1f76172807b0a"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Face.png",
+      "sha256": "f9593700c2e8c3d579ed99f95d1e66cd0b59b3fe0af51f5bf1fb683030fb76cf"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Face.png.meta",
+      "sha256": "bcbd21f6db70a2b845f62ae5fcdff26e29ee28056c5602a3e3172ddcc5183c83"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\ForearmL.png",
+      "sha256": "23b676502005bba0512181ef74604662e92d975d06eab9275259cfd3f55c3c9c"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\ForearmL.png.meta",
+      "sha256": "c4d864e2574d69c340e23f84ad2699d3efecde11e8bbc255d6d41fb02f91f068"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\ForearmR.png",
+      "sha256": "52479594dfda980cb9a295c909b07673ef6a6271cabd5fb38896025b578db59e"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\ForearmR.png.meta",
+      "sha256": "0023a16eba8ec13d0fd562a61b066d7460399b31707ab583250b69df10658e5d"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Hair.png",
+      "sha256": "d250d406e0f53c7381c16a02030cd156fea0ad410139f8bdd49f91a1994dba91"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Hair.png.meta",
+      "sha256": "0de381bd11434d75451c418d84291eee0e296311dafef1118ef341011426e9c6"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\LegL.png",
+      "sha256": "67078704c628a836f4c62fab4d83dfa11593a2c37274e4f5fcb8f8b4d66a6ecd"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\LegL.png.meta",
+      "sha256": "4d455d5a91843799c5f459de225d49aa4b737fb58c35e53d51c2fc16020d7073"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\LegR.png",
+      "sha256": "b53265e03f4ef46c6b0c10a8261c8ff618bfec995587a44c98b0589c8059b3bf"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\LegR.png.meta",
+      "sha256": "2a1b2412c74321ffbdc23af25b4af4518787810384d9848f7a66f6cbad309dd9"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Outfit.png",
+      "sha256": "bdcb81812a262e4f1064e671fbd2f873ded820c2f4955bac81c11d04c4bedb3a"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\Outfit.png.meta",
+      "sha256": "71d1022c82df50e51ac7eed5584410aea37e675a118520f237d44c150d5d4ea7"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\UpperArmL.png",
+      "sha256": "623ea76d27ad013cbf33859caa2d15dca791f9450ac9414081964c84aaaed4a2"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\UpperArmL.png.meta",
+      "sha256": "5ab1dffb006a1ef7c0a30380bbe27a3c19cc22bbd49e83403e2f6c5bfb212722"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\UpperArmR.png",
+      "sha256": "3ccb4505eac0b538b9ce6269abe3ae81e9c00cdffc92b651152c89ddc87a6c27"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers\\UpperArmR.png.meta",
+      "sha256": "cfc28d2fba87b650b00ff8dbdde6126f68ba570af6ef286abcebfa8ff8aa8274"
+    },
+    {
+      "path": "Assets/Art/Cozy/PlayerLayers.meta",
+      "sha256": "ab0778f97bd3023c166deb0d88ee1fb6d5b6523e1d4668b2407be72f62ad728e"
+    },
+    {
+      "path": "Assets/Art/Cozy/Player-Exact-Reference.png",
+      "sha256": "3b3079af367e2601405fb4ba7a2f8440cb39bcd60e83ec7ed2a2329ca7947584"
+    },
+    {
+      "path": "Assets/Art/Cozy/Player-Exact-Reference.png.meta",
+      "sha256": "e85963799df0c418b26b596a7f1ecc6ff9d85969076f81f5bb2453ae455b4e17"
+    },
+    {
+      "path": "Assets/Art/Cozy/Player-Reference-Body.png",
+      "sha256": "100b6d79862a0cf83478497a95d460ea64361b4bb8847145eb09da24d5293e86"
+    },
+    {
+      "path": "Assets/Art/Cozy/Player-Reference-Body.png.meta",
+      "sha256": "4452659c7180a2ccedcd9d4f1f18d500bf83224e420f3ad94d847003856bd660"
+    },
+    {
+      "path": "Assets/Art/CozyReferences/Player-wardrobe-reference.png",
+      "sha256": "d0237fa65c5f280cfe267fdef5506c9c7cfe7aa2843979eb73f3149601ec8c01"
+    },
+    {
+      "path": "Assets/Art/CozyReferences/Player-wardrobe-reference.png.meta",
+      "sha256": "73d28e5a8208c44bf0dbd1d72dfddd9a7235f93011b454da9b7f5de8e3ca4911"
+    },
+    {
+      "path": "Assets/Art/Cozy/Reference-Watering-Can.png",
+      "sha256": "8c183cf518313b364148953b2e934c054b8b2069b91fafcc051bb3484665f7f5"
+    },
+    {
+      "path": "Assets/Art/Cozy/Reference-Watering-Can.png.meta",
+      "sha256": "aed2b2d08602c3c13b51ccfc9e5e2ddf73103be5d5e022b7c55912e606a5081f"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerRoutine.cs",
+      "sha256": "911fd69f8a3ebb74257dbfab78625b1db57ef1a8e4fc924b9d6e537b2c142e93"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerRoutine.cs.meta",
+      "sha256": "58bb44edc492ea00e75d67a578374a32a9ca6ca4a2970155d26c4998c842a927"
+    },
+    {
+      "path": "Assets/Scripts/CozyLayeredCharacter.cs",
+      "sha256": "5c101fdc6336e28cbbcfb0304cdd5674330ce1cd5c4b30aaef6229ad6cace18b"
+    },
+    {
+      "path": "Assets/Scripts/CozyLayeredCharacter.cs.meta",
+      "sha256": "63f0ab9a628d5eccb8f4b8755ee04524f7c96966d8825652f6982f2e4faf3144"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerWork.cs",
+      "sha256": "c52500ce10b7bdab273d787104e7d3a1ffcfeeca44268ace3cb4df378542eb80"
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerWork.cs.meta",
+      "sha256": "52081d40a556a13d7a39a40cd0924a80285381486aafd7b455fdd39db55d3369"
+    },
+    {
+      "path": "Assets/Editor/CozyReferencePlayerInstaller.cs",
+      "sha256": "1377869e13399e0ff57060a0019219535a6067890072e016de9878ccc739defb"
+    },
+    {
+      "path": "Assets/Editor/CozyReferencePlayerInstaller.cs.meta",
+      "sha256": "2ef0b7e603dc3fdfaa0b2ceceefc26e919edec8f51e35c6fc21ceb4e9bc2c46b"
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceLayerCutter.cs",
+      "sha256": "3f2ffa982c0c2f66dc5415624f91ca1d1daed100a618c4fe50371a487d9a0fca"
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceLayerCutter.cs.meta",
+      "sha256": "43f38f4824caa4226ab01e2c96c62c8a756e920e340ca9692797716cca8afed0"
+    },
+    {
+      "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+      "sha256": "eaaaf61cd9bba0598e3ec130adba2415981c28c29ef8edfa2a609db7040dad6d"
+    },
+    {
+      "path": "Assets/Editor/CozyLayeredRigBuilder.cs.meta",
+      "sha256": "1fb2ffefff5f5e8d24e612f6b07a3a2b463320488508059e6b65a31f9d25aab7"
+    },
+    {
+      "path": "Assets/Editor/CozyWorkInstaller.cs",
+      "sha256": "6a98f1cf39725aa67bd1144e3d0e5f0613e3df4e7e146d65467fcb6a183e0409"
+    },
+    {
+      "path": "Assets/Editor/CozyWorkInstaller.cs.meta",
+      "sha256": "fd30da629134452e6454f253ec78350f4215d29b5ff1ac008111eec070d99ce8"
+    },
+    {
+      "path": "Assets/Editor/CozyAiAssetPipeline.cs",
+      "sha256": "f4caedd1eb5624464822172b065ddf7b7d5ee0ef468f3ad4979bc5153a39a484"
+    },
+    {
+      "path": "Assets/Editor/CozyAiAssetPipeline.cs.meta",
+      "sha256": "fe03db42e5d693ca001d4fef0b8214f4b7211d3c31eb496b637fa2ec1981b6a8"
+    }
+  ],
+  "remainingTransformCount": 1157
+}

@@ -1,0 +1,59 @@
+{
+  "remainingTransformCount": 1157,
+  "beforeSha256": "f37015bc397e90e689a88b471063b1336ac47c7e371f6fca64b2665cf9b08fb5",
+  "afterSha256": "9ff018c1f074b5fc971ff646af1119cb2a215e8724e0c6d7a0e4527491dceb0b",
+  "runtimeReadDifferences": [
+    {
+      "before": {
+        "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1304147110-0",
+        "name": "HUD · płótno mobilne",
+        "parent": null,
+        "position": {
+          "x": 0.421687126,
+          "y": 0.9533072,
+          "z": -2.10000038
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.0485285968,
+          "y": 0.0485285968,
+          "z": 0.0485285968
+        }
+      },
+      "after": {
+        "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1304147110-0",
+        "name": "HUD · płótno mobilne",
+        "parent": null,
+        "position": {
+          "x": 0.421687126,
+          "y": 0.9533072,
+          "z": -2.10000038
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.0126376543,
+          "y": 0.0126376543,
+          "z": 0.0126376543
+        }
+      }
+    }
+  ],
+  "note": "Only driven HUD Canvas scale differs in runtime reads. Persisted scene blocks compared below.",
+  "changedExistingBlocks": [
+    "!u!4 &1457917836",
+    "!u!114 &66794273"
+  ],
+  "removedBlockCount": 91,
+  "addedBlockCount": 0,
+  "persistedTransformsUnchanged": true
+}

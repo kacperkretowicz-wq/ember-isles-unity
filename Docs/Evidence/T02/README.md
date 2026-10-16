@@ -24,3 +24,8 @@ Menu: `Ogrodek AI/Ochrona ogrodu/dry-run` i `Apply`. Apply instaluje politykę p
 Pierwsze techniczne próby screenshot API (`scene-before`, `garden-before`, `baseline-*`, `protected-*`) utrzymano lokalnie bez usuwania. Pokazywały niewłaściwy widok/kamerę i **nie są baseline'em ani dowodem odbioru**; do PR trafiają tylko sprawdzone `authored-*`.
 
 Otwarte: podpis właściciela baseline'u, review i zielone CI na końcowym commicie. Testy nie zastępują odbioru telefonu. Cofnięcie kodu: revert PR na osobnej gałęzi przez koordynatora; scena nie wymaga rollbacku, bo nie była zapisywana.
+
+## T52 — jawna zmiana baseline’u na zlecenie właściciela
+14.10.2026 właściciel dopuścił przestawienie i skalowanie 6 rabat, 36 kwiatów oraz stołu. Nowy manifest ochrony dotyczy zapisanego układu T52; poprzedni zachowano w `../T52/t02-baseline-before.json` oraz historii main a263ebd. Historyczne authored-before/after T02 pozostają dowodami poprzedniego układu, bez nadpisywania.
+
+Nowe Game view i raport: [T52](../T52/README.md). Te same 43 GlobalObjectId oraz oryginalne sprite’y/GUID/PPU/pivot i importery; zmiany transformów/sortowania jawnie w raporcie. Akceptacja nowego baseline’u **OCZEKUJE — WYMAGA AKCEPTACJI WLASCICIELA**. Stary masowy SceneAutoFixer.Apply nadal zablokowany.
