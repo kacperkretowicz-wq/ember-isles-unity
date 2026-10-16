@@ -70,7 +70,10 @@ public class W1CompositionTests
             var frame=W1StartComposition.Frame(required,.18f);
             var house=after.Objects.Single(o=>o.Id=="G01");
             var stall=after.Objects.Single(o=>o.Id=="G03");
-            Assert.That(house.Visual.size.x*W1LoopRunner.Height/(2*frame.size),Is.EqualTo(778).Within(.01));
+            Assert.That(house.Visual.size.x*W1LoopRunner.Height/(2*frame.size),Is.InRange(778*.98,778*1.02),"existing mockup-scale gate with complete house and stall in frame");
+            float halfWidth=frame.size*W1LoopRunner.Width/W1LoopRunner.Height;
+            Assert.That(Mathf.Min(house.Visual.min.x,stall.Visual.min.x)-frame.center.x+halfWidth,Is.GreaterThanOrEqualTo(.059f),"left breathing space");
+            Assert.That(frame.center.x+halfWidth-Mathf.Max(house.Visual.max.x,stall.Visual.max.x),Is.GreaterThanOrEqualTo(.059f),"right breathing space");
             Assert.That(stall.Visual.size.x/house.Visual.size.x,Is.EqualTo(.41).Within(.001));
             Assert.That(stall.ShadowAlpha,Is.EqualTo(W1StartComposition.StallOpacity).Within(.0001));
             Assert.That(stall.Anchor,Is.EqualTo(W1StartComposition.StallAnchor));

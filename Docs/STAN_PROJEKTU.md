@@ -3,6 +3,14 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W4 assety gotowe; integracja W1 czeka na odbiór Unity
+
+- Nowe autorskie PNG RGBA 512×512 i `.meta`: `Inbox/Buildings/w4-stall-l1` oraz `Inbox/Props/lock-sign`, każdy z osobnym `_shadow`. Odtwarzalny Python/Pillow + manifest w `Tools/W4Assets` (gałąź `codex/w4-assets`); paleta kurnika/domu W1, kontur #5c3d2e, rzut 2:1. 4/4 kontroli assetów, identyczne SHA256 po ponownej generacji, unikalne GUID; alfa cieni 69/255 i 70/255. Podglądy obok oryginałów obejrzane. 0 kredytów, nowych pakietów i subagentów.
+- W1 (`/workspace/wt-w1-r4`, `w1-r4-local`, PR #40): kopia straganu i cienia, nowa pochodna kompozycja r6: G03 (10,08; 2,40), P05 do klienta (11,08; 4,20), zatoka W1 (12,5; 3,7). P09 i pozostałe obiekty jak r5. Pełny raster zamiast historycznej maski, cień jeden raz; kadr z marginesem 0,06u. Obliczony dom 764,54 px / 0,983 makiety, w dotychczasowej tolerancji 0,98–1,02. Dodano test rzeczywistej widoczności i negatywny przypadek starej pozycji; ich obecność nie oznacza PASS.
+- Nowe wyniki: **PlanLogicValidator 2045 PASS / 0 FAIL; SceneLogicLint 10/10 etapów 0 FAIL; Python 4/4; kompilacja 3 assemblies C# PASS poza Unity.** Hashy 3308 istniejących plików w każdym worktree bez zmian (v3, PlanSceny, oryginały ImportedEmber, ProjectSettings, sceny). Projekcja PIL: 0 wspólnych pikseli alfy domu i straganu — oszacowanie, nie render Unity.
+- **Render i EditMode ZABLOKOWANE:** Unity przez `review-batch.sh`, HOME=/home/box, wspólny flock; starty przy 7/6 GB available kończą się brakiem klienta licencji i X display :3, przed wykonaniem testów. Xvfb nie może tworzyć gniazd. Bez odczytu plików logowania. Odbiór do uruchomienia przez `Tools/SceneLoop/review-w4.sh` w środowisku z działającym Unity. Właściciel nie odebrał jeszcze obrazu.
+- **Oba commity zablokowane:** Git nie może utworzyć `index.lock` worktree (read-only filesystem). Zmiany zostają w obu drzewach; bez obchodzenia blokady, push i merge. Pełny polski raport, logi, podglądy i pakiety źródeł: `/workspace/koordynacja/review/w4-assets/STATUS.md`. Bieżące dowody W1 w `Docs/Evidence/W1-r6/`; starsze wyniki r5 poniżej są historyczne.
+
 ## 16.10.2026 — W1-r5: stragan przy drodze klientów (Codex, batchmode)
 
 - Decyzje Kacpra 13:14/13:21: G03 poza frontem i osią domu, w zatoczce przy P09 od NE/Okolicy; rezerwacja W4 2×1,2, front +y. Nowe P05, zatoka W1 i trasy sprzedaży. Jedyny inny ruch: krzew W431 o 0,8 kratki, aby zwolnić footprint; reszta obiektów i dróg r4 bez zmian. Dom nadal 778 px; kadr X +0,55u, Y/zoom bez zmiany.

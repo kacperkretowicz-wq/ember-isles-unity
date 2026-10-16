@@ -84,6 +84,8 @@ namespace Ember.SceneBuild
 
         public static Bounds Apply(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor,bool illustrated=false)
         {
+            string authored=(string)entry.Metadata?["cien_asset"];
+            if(!string.IsNullOrEmpty(authored)) return Authored(renderer,registry,entry,anchor,authored);
             if(illustrated) return Illustrated(renderer,registry,entry,anchor);
             var source=new Texture2D(2,2,TextureFormat.RGBA32,false);
             source.LoadImage(File.ReadAllBytes(entry.Sprite));
@@ -127,6 +129,26 @@ namespace Ember.SceneBuild
             Object.DestroyImmediate(source);
             float upp=scale/100;
             return new Bounds(anchor+new Vector2(((x0+x1)/2f-pivot.x*width)*upp,((y0+y1)/2f-pivot.y*height)*upp),new Vector3((x1-x0)*upp,(y1-y0)*upp,0));
+        }
+
+        static Bounds Authored(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor,string path)
+        {
+            var texture=new Texture2D(2,2,TextureFormat.RGBA32,false) { filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp };
+            if(!texture.LoadImage(File.ReadAllBytes(path))||texture.width!=entry.PixelW||texture.height!=entry.PixelH)
+                throw new System.InvalidOperationException("Authored shadow must share its object's canvas: "+path);
+            var pivot=new Vector2((float)entry.PivotX,(float)entry.PivotY);
+            renderer.sprite=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),pivot,100,0,SpriteMeshType.FullRect);
+            renderer.color=Color.white; // Colour and <=.28 alpha are already authored in the separate PNG.
+            renderer.transform.position=anchor;
+            float upp=(float)registry.UnitsPerPixel(entry);
+            renderer.transform.localScale=Vector3.one*(upp*100);
+            int x0=texture.width,y0=texture.height,x1=0,y1=0;
+            var pixels=texture.GetPixels32();
+            for(int y=0;y<texture.height;y++) for(int x=0;x<texture.width;x++)
+                if(pixels[y*texture.width+x].a>=4)
+                { x0=Mathf.Min(x0,x);x1=Mathf.Max(x1,x+1);y0=Mathf.Min(y0,y);y1=Mathf.Max(y1,y+1); }
+            return new Bounds(anchor+new Vector2((x0+x1)/2f-pivot.x*texture.width,(y0+y1)/2f-pivot.y*texture.height)*upp,
+                new Vector3((x1-x0)*upp,(y1-y0)*upp,0));
         }
     }
 }

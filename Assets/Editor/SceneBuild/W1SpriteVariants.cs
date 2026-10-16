@@ -15,7 +15,9 @@ namespace Ember.SceneBuild
         {
             var texture=new Texture2D(2,2,TextureFormat.RGBA32,false);
             texture.LoadImage(File.ReadAllBytes(entry.Sprite));
-            if(!variant||entry.Id!="stragan") return texture;
+            // The historic alpha crop is specific to estate_stall.png. W4 is already
+            // a complete original; applying the old polygon would cut off its roof.
+            if(!variant||entry.Id!="stragan"||entry.Sprite!="Assets/ImportedEmber/estate_stall.png") return texture;
             var pixels=texture.GetPixels32();
             for(int y=0;y<texture.height;y++) for(int x=0;x<texture.width;x++)
                 if(!Inside(new Vector2(x,texture.height-1-y))) pixels[y*texture.width+x].a=0;
