@@ -1,4 +1,27 @@
-# W2 — budowa r9 na planie r8
+# W2 — budowa r10 na planie r8
+
+## Runda r10 — dokładnie trzy korekty, bez Unity
+
+- Generator nie tworzy etykiet kosztów ani znaczników przeszkód. Wszystkie 50
+  rekordów oczyszczania i ich koszty/czas/nagrody pozostają w danych. Dawne PNG
+  kosztów są zachowane jako nieużywane pochodne. Walidator odrzuca także
+  nieaktywne i pozbawione referencji sprite'y kosztów, również po reload/prefabie.
+- Oryginalny W4 bez beczek, z niezmienionym cieniem i skalą, stoi przy zewnętrznej
+  `P7-zachod-laka`, podstawa `(-12,75; 0)`. Minimum od środka domu: **2 D**;
+  punkt klienta przed frontem `+y` najwyżej **0,25 D** od drogi. Przebudowana tylko
+  własna odnoga `P-stall`; wszystkie pozostałe pozycje i główne drogi jak w r9.
+- Poziomy **8–27** wynikają z sortowania odległości **w kratkach** od środka
+  rdzenia `(10,10)` (remis: ordinal ID), nie z odległości w spłaszczonym rzucie.
+  Kolejny poziom = `max(minimum_r8, poprzedni+1)`. Minima r8, harmonogram,
+  ceny i Soon pozostają. Indeks, katalog i liczby tabliczek są zgodne.
+
+Bramka wymaga teraz **48 EditMode** i czterech metod regresji r10; tych testów
+tutaj tylko kompilujemy. Poprawka lintu dotyczy wyłącznie kontraktu W2 z `runda>=10`.
+`Validation/POCHODZENIE.json` zachowuje hashe upstream i osobno hashe lokalnej
+poprawki; korpus i reguły W1 bez zmiany. Offline: `compile.py --rules`,
+`verify.py`, vendored lint/korpus oraz `python3 -m unittest discover -s Tools/SceneLoop/W2/tests`.
+Dowody i końcowy raport: `/workspace/koordynacja/review/w2-budowa/r10/` i nadrzędny
+`STATUS.md`. **Unity nie uruchamiano; brak nowego odbioru obrazu.** Poniżej historia.
 
 ## Runda r9 — 16.10.2026, bez Unity
 

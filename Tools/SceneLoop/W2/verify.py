@@ -66,7 +66,7 @@ def verify():
     added=[o for o in objects if o['id'] not in source_ids]
     check('only explicit landscape additions',len(added)==350 and len(objects)<=1300 and all(o.get('w2_dosadzenie') and o['typ']=='dekoracja' for o in added))
     original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
-    check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony') or o['id']=='S'))
+    check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony')))
     check('GH archived with exact source geometry',any(o['id']=='GH' and all(o.get(k)==original['GH'].get(k) for k in ('x','y','w','h','asset')) for o in p['w2_odlozone']) and 'GH' not in ids)
     check('30 landscape replacements archived',len(archived)==31 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
     check('r8 schedule exact',p['harmonogram_odblokowan']==read(HERE/'Source/r8/harmonogram-r8.json'))
@@ -105,7 +105,7 @@ def verify():
         else:continue
         a,b,c,d=box
         check('full phone + 18px '+o['id'],a>=left+pad and c<=right-pad and b>=-bottom+pad and d<=-top-pad,str(box))
-    ordered=sorted(lots,key=lambda o:(math.dist(project(center(o)),project(center(ids['G01']))),o['id']))
+    ordered=sorted(lots,key=lambda o:(math.dist(center(o),(10,10)),o['id']))
     levels=[o['poziom_propozycja_W7'] for o in ordered]
     check('unique increasing levels',len(set(levels))==20 and all(a<b for a,b in zip(levels,levels[1:])),str([(o['id'],o['poziom_propozycja_W7']) for o in ordered]))
     check('catalogue consistent',all(next(e for e in p['katalog_odblokowan']['wpisy'] if e.get('w2')==o['id'])['stopien']==o['poziom_propozycja_W7']>=o['poziom_r8'] for o in lots))
@@ -131,7 +131,14 @@ def verify():
         check('cluster radius '+role,max(distances)<radius+.0001,str(max(distances)))
         check('clearings in '+role,all(abs(math.atan2(project(center(o))[1]-source_centres[o['gaj_w2']][1],project(center(o))[0]-source_centres[o['gaj_w2']][0]))>.35 for o in members))
     s,h=ids['S'],ids['G01'];sx,sy=project(center(s));hx,hy=project(center(h))
-    check('west stall outside house axis',s['x']+s['w']<h['x'] and sx<hx-2.2 and math.dist((sx,sy),(hx,hy))<=1.4*4.4)
+    check('west stall separated from house',s['x']+s['w']<h['x'] and sx<hx-2.2 and math.dist((sx,sy),(hx,hy))>=2*4.4)
+    def segment_distance(q,a,b):
+        q,a,b=project(q),project(a),project(b);vx,vy=b[0]-a[0],b[1]-a[1]
+        t=max(0,min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/(vx*vx+vy*vy)))
+        return math.dist(q,(a[0]+t*vx,a[1]+t*vy))
+    west=next(path for path in newpaths if path['id']=='P7-zachod-laka')['punkty']
+    distance=min(segment_distance(s['klient'],a,b) for a,b in zip(west,west[1:]))
+    check('west stall close to road and facing it',distance<=4.4/4 and s['klient'][1]>s['y']+s['h'] and s['rezerwacja_W4']['droga']=='P7-zachod-laka',str(distance))
     check('west stall owned W4 asset',s['asset']=='Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png' and s['rezerwacja_W4']['brama_klientow']=='G-SW')
     # Different road curvature/length, no parallel or mirrored pair of trunks.
     paths={o['id']:o for o in p['layout_ogrodu']['sciezki']}
@@ -166,6 +173,10 @@ def verify():
     check('empty grass 45-60 percent',grass['pass'],str(grass))
     provenance=read(HERE/'Validation/POCHODZENIE.json')
     for rel,digest in provenance['pliki'].items():
+        overlay=provenance.get('lokalne_poprawki_r10',{}).get(rel)
+        if overlay:
+            check('r10 overlay origin '+rel,overlay['upstream_sha256']==digest)
+            digest=overlay['sha256']
         check('pinned validator '+rel,sha(HERE/'Validation'/rel)==digest)
     return checks
 

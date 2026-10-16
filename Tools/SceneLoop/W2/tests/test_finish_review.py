@@ -93,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='41')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='48')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -109,12 +109,28 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'R9LevelsScheduleBedsAndObstaclesMatchPinnedR8',
                  'LayoutValidatorRejectsClippedParcelOrSignAtEveryPhoneEdge',
                  'LayoutValidatorRejectsDuplicateSceneLevel',
-                 'LayoutValidatorRejectsChangedObstacleContract']
-        for i in range(41):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
+                 'LayoutValidatorRejectsChangedObstacleContract',
+                 'R10SceneHasNoObstacleCostLabels',
+                 'R10RejectsCostLabelEvenInactiveOrUnreferenced',
+                 'R10CoreDistanceLevelsAreStrictlyIncreasing',
+                 'R10StallRejectsHouseCornerAndDistanceFromWestRoad']
+        for i in range(48):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
 
     def test_complete_nested_metadata_passes(self):
         check_editmode(self.metadata())
+
+    def test_historical_r9_count_rejected(self):
+        xml=self.metadata();xml.set('total','41')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_r10_methods_rejected(self):
+        for method in ('R10SceneHasNoObstacleCostLabels','R10RejectsCostLabelEvenInactiveOrUnreferenced',
+                       'R10CoreDistanceLevelsAreStrictlyIncreasing','R10StallRejectsHouseCornerAndDistanceFromWestRoad'):
+            xml=self.metadata()
+            for case in xml.findall('.//test-case'):
+                if case.get('methodname')==method:case.set('methodname','OldRegression')
+            with self.assertRaises(AssertionError,msg=method):check_editmode(xml)
 
     def test_skipped_regression_fails(self):
         xml=self.metadata();xml.find('.//test-case').set('result','Skipped')

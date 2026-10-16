@@ -385,16 +385,21 @@ namespace Ember.SceneBuild
             Add(c,"Stragan","W2 rezerwacja W4",footprint?.Count==2&&Math.Abs((double)footprint[0]-s.Obj.W)<1e-6&&Math.Abs((double)footprint[1]-s.Obj.H)<1e-6&&(string)reservation["front"]=="+y",
                 "podstawa W4 i front +y muszą być zapisane jawnie",s.Cx,s.Cy);
             double dx=((s.Cx-s.Cy)-(h.Cx-h.Cy))*c.Registry.TileWidth/2;
-            Add(c,"Stragan","W2 zachod i os domu",s.X1<h.X0&&dx<=-c.Registry.HouseWidth/2&&U(c,s.Cx,s.Cy,h.Cx,h.Cy)<=1.4*c.Registry.HouseWidth,
-                "stragan po zachodniej stronie, poza osią domu, w promieniu 1,4 D",s.Cx,s.Cy);
+            bool r10=(int?)c.Root["w2_budowa"]?["runda"]>=10;
+            double houseDistance=U(c,s.Cx,s.Cy,h.Cx,h.Cy);
+            Add(c,"Stragan","W2 zachod i os domu",s.X1<h.X0&&dx<=-c.Registry.HouseWidth/2&&
+                (r10?houseDistance>=2*c.Registry.HouseWidth:houseDistance<=1.4*c.Registry.HouseWidth),
+                r10?"zachodnie pobocze, co najmniej 2 D od domu":"stragan po zachodniej stronie, poza osią domu, w promieniu 1,4 D",s.Cx,s.Cy);
             var cl=s.Obj.Raw?["klient"] as JArray;
             double kx=cl==null?double.NaN:(double)cl[0],ky=cl==null?double.NaN:(double)cl[1];
-            var road=c.Ribbons.Where(r=>r.Edge.Id.StartsWith("P01/",StringComparison.Ordinal)).ToArray();
+            string roadId=r10?"P7-zachod-laka":"P01";
+            var road=c.Ribbons.Where(r=>r.Edge.Id.StartsWith(roadId+"/",StringComparison.Ordinal)).ToArray();
             bool branch=c.Ribbons.Any(r=>r.Edge.Id.StartsWith("P-stall/",StringComparison.Ordinal)&&UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1)<=ReachU);
             var gate=c.Plan.Objects.FirstOrDefault(o=>o.Id=="G-SW"&&o.Type=="brama");
-            bool contract=(string)reservation?["droga"]=="P01"&&(string)reservation?["dojscie"]=="P-stall"&&(string)reservation?["brama_klientow"]=="G-SW";
-            Add(c,"Stragan","W2 zachodnia droga",contract&&gate!=null&&branch&&cl!=null&&ky>=s.Y1-.05&&road.Length>0&&road.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1))<=c.Registry.HouseWidth/4&&U(c,s.Cx,s.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth,
-                "klient przed ladą, odnoga P-stall przy P01 i zachodniej bramie G-SW",s.Cx,s.Cy);
+            bool contract=(string)reservation?["droga"]==roadId&&(string)reservation?["dojscie"]=="P-stall"&&(string)reservation?["brama_klientow"]=="G-SW";
+            Add(c,"Stragan","W2 zachodnia droga",contract&&gate!=null&&branch&&cl!=null&&ky>=s.Y1-.05&&road.Length>0&&road.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1))<=c.Registry.HouseWidth/4&&
+                (r10||U(c,s.Cx,s.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth),
+                "klient przed ladą, odnoga P-stall przy zapisanej zachodniej drodze",s.Cx,s.Cy);
         }
 
         // ---------- L3/L7: no two standing objects share ground ----------

@@ -202,12 +202,14 @@ def arrange(plan, registry):
     # r8 excludes every W2 lot from purchase while its system is Soon. Unique
     # proposed levels may therefore be raised without advancing any schedule
     # event, lowering any catalogue minimum, or enabling a purchase.
-    house=next(o for o in objects if o['id']=='G01');hc=project(center(house));previous=0
+    # Ground distance in logical tiles from the protected 20x20 core centre.
+    # The isometric projection compresses one axis and reverses parcel order.
+    hc=(10,10);previous=0
     catalogue={e['w2']:e for e in plan['katalog_odblokowan']['wpisy'] if e['rodzaj']=='dzialka'}
-    for lot in sorted(lots,key=lambda o:(math.dist(project(center(o)),hc),o['id'])):
+    for lot in sorted(lots,key=lambda o:(math.dist(center(o),hc),o['id'])):
         source_level=catalogue[lot['id']]['stopien'];level=max(source_level,previous+1);previous=level
         lot['poziom_r8']=source_level;lot['poziom_propozycja_W7']=level
-        lot['od_poziomu']=f'{level} — propozycja r9';lot['odleglosc_rdzenia_D']=math.dist(project(center(lot)),hc)/4.4
+        lot['od_poziomu']=f'{level} — propozycja r10';lot['odleglosc_rdzenia_D']=math.dist(center(lot),hc)/4
         lot['tabliczka'].update(poziom=level,tekst_zablokowane=f'Od stopnia {level}')
         for entry in plan['odblokowania']:
             if entry['id']==lot['id']:entry['poziom_propozycja_W7']=level

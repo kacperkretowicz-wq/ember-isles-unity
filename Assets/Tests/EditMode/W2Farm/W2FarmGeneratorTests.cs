@@ -49,7 +49,8 @@ public sealed class W2FarmGeneratorTests
     {
         var result=W2PlanContract.Validate(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),built.Registry);
         Assert.That(result.Pass,Is.True,result.ToText());
-        Assert.That(built.Items.Count(i=>i.removalBadge),Is.EqualTo(50));
+        Assert.That(built.Items.Count(i=>!string.IsNullOrEmpty(i.removalKind)),Is.EqualTo(50));
+        Assert.That(W2LayoutValidator.NoCostLabels(built.Root),Is.True);
         Assert.That(built.Items.Count(i=>i.kind=="grzadka"&&!i.protectedObject),Is.EqualTo(18));
     }
 
@@ -88,15 +89,64 @@ public sealed class W2FarmGeneratorTests
     [TestCase("cost")] [TestCase("badge")] [TestCase("day")]
     public void LayoutValidatorRejectsChangedObstacleContract(string field)
     {
-        var item=built.Items.First(i=>i.removalBadge);int cost=item.removalCost,day=item.removalDay;var badge=item.removalBadge;
+        var item=built.Items.First(i=>!string.IsNullOrEmpty(i.removalKind));int cost=item.removalCost,day=item.removalDay;
+        GameObject badge=null;
         try
         {
             if(field=="cost")item.removalCost=0;
             if(field=="day")item.removalDay=1;
-            if(field=="badge")item.removalBadge=null;
-            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="przeszkody sceny"),Is.True);
+            if(field=="badge") {
+                badge=new GameObject("Oczyszczanie −15");badge.transform.SetParent(item.transform);
+                item.removalBadge=badge.AddComponent<SpriteRenderer>();
+            }
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id==(field=="badge"?"bez etykiet kosztu":"przeszkody sceny")),Is.True);
         }
-        finally { item.removalCost=cost;item.removalDay=day;item.removalBadge=badge; }
+        finally { item.removalCost=cost;item.removalDay=day;item.removalBadge=null;if(badge)Object.DestroyImmediate(badge); }
+    }
+
+    [Test] public void R10SceneHasNoObstacleCostLabels()
+    { Assert.That(W2LayoutValidator.NoCostLabels(built.Root),Is.True); }
+
+    [TestCase(false,false)] [TestCase(true,false)] [TestCase(true,true)]
+    public void R10RejectsCostLabelEvenInactiveOrUnreferenced(bool inactive,bool unreferenced)
+    {
+        var item=built.Items.First(i=>!string.IsNullOrEmpty(i.removalKind));
+        var go=new GameObject("unreferenced cost sprite");go.transform.SetParent(item.transform);
+        try {
+            var badge=go.AddComponent<SpriteRenderer>();badge.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(W2FarmGenerator.Generated+"cost-15.png");
+            Assert.That(badge.sprite,Is.Not.Null);
+            if(!unreferenced)item.removalBadge=badge;
+            go.SetActive(!inactive);
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="bez etykiet kosztu"),Is.True);
+        }
+        finally { item.removalBadge=null;Object.DestroyImmediate(go); }
+    }
+
+    [Test] public void R10CoreDistanceLevelsAreStrictlyIncreasing()
+    {
+        var lots=built.Items.Where(i=>i.kind=="odblokowanie")
+            .OrderBy(i=>(i.footprint.center-new Vector2(10,10)).sqrMagnitude).ThenBy(i=>i.id,StringComparer.Ordinal).ToArray();
+        Assert.That(lots.Length,Is.EqualTo(20));
+        Assert.That(lots.Zip(lots.Skip(1),(a,b)=>a.proposedLevel<b.proposedLevel).All(v=>v),Is.True);
+        int a=lots[0].proposedLevel,b=lots[1].proposedLevel;
+        try {
+            lots[0].proposedLevel=b;lots[1].proposedLevel=a;
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="monotonicznosc poziomow"),Is.True);
+        }
+        finally { lots[0].proposedLevel=a;lots[1].proposedLevel=b; }
+    }
+
+    [TestCase("house")] [TestCase("road")]
+    public void R10StallRejectsHouseCornerAndDistanceFromWestRoad(string field)
+    {
+        var stall=built.Items.Single(i=>i.id=="S");var before=stall.transform.position;
+        try {
+            stall.transform.position=field=="house"?built.Items.Single(i=>i.id=="G01").transform.position+Vector3.left*3:
+                before+Vector3.down*10;
+            string expected=field=="house"?"stragan od domu":"stragan przy drodze";
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id==expected),Is.True);
+        }
+        finally { stall.transform.position=before; }
     }
 
     static Component[] WorldTargets(W2FarmRoot root)=>root.GetComponentsInChildren<SortingGroup>(true)
@@ -493,13 +543,19 @@ public sealed class W2FarmGeneratorTests
     {
         var original=Objects("Tools/SceneLoop/W2/Source/r8/PLAN-r8.json");
         var current=Objects(W2FarmGenerator.Data+"w2.plan.json");
-        foreach(var o in original.Where(o=>o.chroniony||o.id=="S"))
+        foreach(var o in original.Where(o=>o.chroniony))
         {
             var now=current.Single(n=>n.id==o.id);
             Assert.That(now.x,Is.EqualTo(o.x),o.id+" x");Assert.That(now.y,Is.EqualTo(o.y),o.id+" y");
             Assert.That(now.w,Is.EqualTo(o.w),o.id+" w");Assert.That(now.h,Is.EqualTo(o.h),o.id+" h");
             Assert.That(now.asset,Is.EqualTo(o.asset),o.id+" asset");
         }
+        // Tools/SceneLoop/W2/README.md r10: S moved to (-12.75,0) beside P7-zachod-laka.
+        // Scene regression: R10StallRejectsHouseCornerAndDistanceFromWestRoad.
+        var originalStall=original.Single(o=>o.id=="S");var stall=current.Single(o=>o.id=="S");
+        Assert.That(stall.x,Is.EqualTo(-12.75d),"S x r10");Assert.That(stall.y,Is.EqualTo(0d),"S y r10");
+        Assert.That(stall.w,Is.EqualTo(originalStall.w),"S w");Assert.That(stall.h,Is.EqualTo(originalStall.h),"S h");
+        Assert.That(stall.asset,Is.EqualTo(originalStall.asset),"S asset");
         var added=current.Where(o=>o.w2_dosadzenie).ToArray();
         Assert.That(added.Length,Is.EqualTo(350));
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
@@ -521,7 +577,7 @@ public sealed class W2FarmGeneratorTests
         Assert.That(built.Root.phoneCamera.backgroundColor,Is.EqualTo(before));
         Assert.That(enabled.All(r=>r.enabled),Is.True,"pomiar przywraca wszystkie renderery");
         var numbers=built.Items.SelectMany(i=>new[]{i.levelNumber,i.removalBadge}).Where(r=>r).ToArray();
-        Assert.That(numbers.Length,Is.EqualTo(70));
+        Assert.That(numbers.Length,Is.EqualTo(20));
         try
         {
             foreach(var number in numbers)number.enabled=false;

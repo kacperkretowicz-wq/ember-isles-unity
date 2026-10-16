@@ -33,6 +33,14 @@ static class W2RulesTests
         ContractBroken("odwrotna kolejnosc poziomow odrzucona",p=> {
             var lots=Lots(p);var a=lots[0]["poziom_propozycja_W7"].DeepClone();lots[0]["poziom_propozycja_W7"]=lots[1]["poziom_propozycja_W7"].DeepClone();lots[1]["poziom_propozycja_W7"]=a;
         },"poziomy");
+        ContractBroken("dawna kolejnosc rzutowana odrzucona",p=> {
+            var lots=Lots(p).OrderBy(o=> {
+                double x=(double)o["x"]+(double)o["w"]/2-10,y=(double)o["y"]+(double)o["h"]/2-10;
+                return Math.Pow((x-y)/2,2)+Math.Pow((x+y)/4,2);
+            }).ThenBy(o=>(string)o["id"],StringComparer.Ordinal).ToArray();
+            var levels=lots.Select(o=>(int)o["poziom_propozycja_W7"]).OrderBy(v=>v).ToArray();
+            for(int i=0;i<lots.Length;i++)lots[i]["poziom_propozycja_W7"]=levels[i];
+        },"poziomy");
         ContractBroken("uciety obrys odrzucony",p=>Lots(p)[0]["wielokat"][0][0]=-1000,"X7-01 kadr");
         ContractBroken("ucieta tabliczka odrzucona",p=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-01-lock")["x"]=-1000,"X7-01-lock kadr");
         ContractBroken("zmiana kosztu przeszkody odrzucona",p=>p["layout_ogrodu"]["obiekty"].First(o=>o["oczyszczanie"]!=null)["oczyszczanie"]["koszt"]["monety"]=0,"50 przeszkod r8");
@@ -47,6 +55,8 @@ static class W2RulesTests
             Record(name,negative.Fails.Any(f=>f.Rule=="Stragan"&&f.Id==id),negative.Findings.Count);
         }
         Broken("wschodnia strona odrzucona","x",13.2,"W2 zachod i os domu");
+        Broken("rog domu odrzucony","x",4.7,"W2 zachod i os domu");
+        Broken("daleko od zachodniej drogi odrzucone","klient",new JArray(-40,1.6),"W2 zachodnia droga");
         Broken("klient za lada odrzucony","klient",new JArray(5.6,12.5),"W2 zachodnia droga");
         Broken("brak punktu klienta odrzucony","klient",null,"W2 zachodnia droga");
         Broken("zla podstawa W4 odrzucona","rezerwacja_W4",JObject.Parse("{\"footprint\":[3,1.2],\"front\":\"+y\"}"),"W2 rezerwacja W4");

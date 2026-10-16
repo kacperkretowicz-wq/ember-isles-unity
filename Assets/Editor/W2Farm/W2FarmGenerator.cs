@@ -222,10 +222,7 @@ namespace Ember.W2Farm
                 item.removalSeconds=(int)removal["czas_s"];item.removalDay=(int)removal["od_dnia"];
                 item.removalXp=(int)removal["nagroda"]["xp"];
                 item.removalMaterial=((JObject)removal["nagroda"]["materialy"]).Properties().Single().Name;
-                var bounds=PlanSceneBuilder.AlphaBounds(registry,e,item.transform.position);
-                item.removalBadge=Sprite(item.transform,"Oczyszczanie −"+item.removalCost,
-                    Generated+"cost-"+item.removalCost+".png",new Vector2(bounds.center.x,bounds.min.y-.22f),new Vector2(.9f,.5f),PlanSceneBuilder.GroundOrder);
-                SceneDepth.Local(item.removalBadge,2);
+                // Prices remain metadata for a later tap UI; no world badge.
             }
             return item;
         }

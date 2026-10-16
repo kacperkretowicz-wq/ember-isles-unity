@@ -29,5 +29,16 @@
     "Tools/SceneLogicLint/tests/test_scene_logic_lint.py": "24682dfa3428447abb1349126d3d9d711b958f35e18594cab7c84d87c2f8c794",
     "Tools/SceneLogicLint/tests/test_zgodnosc_cs.py": "3d822087456ddda82a32e37392efe399bfeeaea826c827eb2b9b17e40482ccbb",
     "Tools/SceneLogicLint/zgodnosc_cs.py": "35abb81b93e9e2a3c6a2acc836a87521b4e50df1025080faab96d03f7aca705d"
-  }
+  },
+  "lokalne_poprawki_r10": {
+    "Tools/SceneLogicLint/scene_logic_lint.py": {
+      "upstream_sha256": "8db85cc56ba5ad396f7dc2cd8610f85131889b16498a6aeb0af130de68f3ba23",
+      "sha256": "d1e70be8a0fe35e7e5022d09239a383f79af90b37c35a3ccf216964306cf0f37"
+    },
+    "Tools/SceneLogicLint/zgodnosc_cs.py": {
+      "upstream_sha256": "35abb81b93e9e2a3c6a2acc836a87521b4e50df1025080faab96d03f7aca705d",
+      "sha256": "49a07b937dd95f594a79cfdb68d55a40762ca1ea5cf62a683239e1d62cd3847a"
+    }
+  },
+  "opis_poprawek_r10": "Wyłącznie W2-r7-zachod z runda>=10: stragan min. 2 D od domu, front +y, klient/odnoga przy P7-zachod-laka. Pozostałe reguły i fixture upstream bez zmian."
 }

@@ -130,7 +130,8 @@ namespace Ember.W2Farm
                     string Metadata(W2SceneItem[] items)=>string.Join("\n",items.OrderBy(i=>i.id,StringComparer.Ordinal).Select(i=>
                         i.id+"|"+i.proposedLevel+"|"+i.removalKind+"|"+i.removalCost+"|"+i.removalDay+"|"+i.removalSeconds+"|"+i.removalXp+"|"+i.removalMaterial));
                     int costs=a.Count(i=>i.removalBadge),prefabCosts=b.Count(i=>i.removalBadge);
-                    if(costs!=50||prefabCosts!=50||Metadata(a)!=Metadata(b))
+                    if(!W2LayoutValidator.NoCostLabels(root.GetComponent<W2FarmRoot>())||
+                        !W2LayoutValidator.NoCostLabels(instance.GetComponent<W2FarmRoot>())||Metadata(a)!=Metadata(b))
                         throw new InvalidOperationException("Reload sceny/prefabu utracił kontrakt przeszkód lub poziomy r9");
                     // Preserve the original failing sequence: instantiate the
                     // second hierarchy, deactivate it, then render the scene.

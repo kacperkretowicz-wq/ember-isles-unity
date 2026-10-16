@@ -47,6 +47,9 @@ namespace Ember.W2Farm
             }
             var lots=items.Where(i=>i.kind=="odblokowanie").ToArray();
             Check("poziomy sceny",lots.All(l=>l.proposedLevel==(int)plan.Single(o=>(string)o["id"]==l.id)["poziom_propozycja_W7"]),"proponowany poziom zachowany w scenie/prefabie");
+            var orderedLots=lots.OrderBy(l=>(l.footprint.center-new Vector2(10,10)).sqrMagnitude).ThenBy(l=>l.id,StringComparer.Ordinal).ToArray();
+            Check("monotonicznosc poziomow",orderedLots.Zip(orderedLots.Skip(1),(a,b)=>a.proposedLevel<b.proposedLevel).All(v=>v),
+                "poziomy ściśle rosną z odległością w kratkach od środka rdzenia");
             var fence=items.Where(i=>i.kind=="plot_rdzenia").ToArray();
             Check("plot rdzenia cienie",fence.Length>=60&&fence.All(i=>i.contactShadow&&i.shadowCast.x>0&&i.shadowCast.y<0&&Mathf.Abs(i.shadowDarkening-.38f)<.0001f&&i.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow"),"każde proceduralne przęsło ma kontaktowy cień multiply");
             // The entrance waymarker reuses lock-sign.png, but is not a parcel sign.
@@ -64,6 +67,14 @@ namespace Ember.W2Farm
                 Check((string)lot["id"]+" bez aktywnosci",new[]{"produkcja","zbiory","ruch_npc"}.All(k=>(bool?)lot["aktywnosc_przed_odblokowaniem"]?[k]==false),"zamknięta działka bez produkcji, zbiorów i ruchu NPC");
             var house=items.Single(i=>i.id=="G01");var stall=items.Single(i=>i.id=="S");
             Check("stragan zachod",stall.transform.position.x<house.transform.position.x-built.Registry.HouseWidth/2&&stall.footprint.xMax<house.footprint.xMin,"zachodnia droga, poza osią domu");
+            Check("stragan od domu",Vector2.Distance(stall.transform.position,house.transform.position)>=2*built.Registry.HouseWidth,"co najmniej 2 szerokości domu od środka domu");
+            var stallPlan=plan.Single(o=>(string)o["id"]=="S");var client=stallPlan["klient"];
+            var clientPosition=(Vector2)stall.transform.position+W2FarmGenerator.Project((double)client[0],(double)client[1])-
+                W2FarmGenerator.Project((double)stallPlan["x"]+(double)stallPlan["w"]/2,(double)stallPlan["y"]+(double)stallPlan["h"]/2);
+            var westRoad=built.Plan["layout_ogrodu"]["sciezki"].Single(p=>(string)p["id"]=="P7-zachod-laka")["punkty"]
+                .Select(q=>W2FarmGenerator.Project((double)q[0],(double)q[1])).ToArray();
+            Check("stragan przy drodze",westRoad.Zip(westRoad.Skip(1),(a,b)=>SegmentDistance(clientPosition,a,b)).Min()<=built.Registry.HouseWidth/4,
+                "punkt klienta najwyżej 0,25 D od zachodniej drogi");
             var camera=built.Root.phoneCamera;
             foreach(var item in items.Where(i=>i.kind=="odblokowanie"||
                 i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true||
@@ -75,14 +86,13 @@ namespace Ember.W2Farm
             var obstacles=plan.Where(o=>o["oczyszczanie"]!=null).ToArray();
             Check("przeszkody sceny",obstacles.Length==50&&obstacles.All(o=> {
                 var item=items.Single(i=>i.id==(string)o["id"]);var r=o["oczyszczanie"];
-                return item.visual&&item.contactShadow&&item.removalBadge&&item.removalBadge.enabled&&
-                    item.removalBadge.transform.parent==item.transform&&item.removalBadge.sortingOrder==2&&
-                    AssetDatabase.GetAssetPath(item.removalBadge.sprite)==W2FarmGenerator.Generated+"cost-"+(int)r["koszt"]["monety"]+".png"&&
+                return item.visual&&item.contactShadow&&
                     item.removalCost==(int)r["koszt"]["monety"]&&item.removalSeconds==(int)r["czas_s"]&&
                     item.removalDay==8&&item.removalXp==(int)r["nagroda"]["xp"]&&
                     item.removalKind==(string)o["rodzaj_przeszkody"]&&
                     item.removalMaterial==((JObject)r["nagroda"]["materialy"]).Properties().Single().Name;
-            }),"50 sprite'ów świata z cieniem i kosztem; kontrakt oczyszczania r8 bez aktywnej ekonomii");
+            }),"50 sprite'ów świata z cieniem; koszt wyłącznie w danych, kontrakt r8 bez aktywnej ekonomii");
+            Check("bez etykiet kosztu",NoCostLabels(built.Root),"zero oznaczeń kosztu, również nieaktywnych i bez referencji w metadanych");
             Check("kamera",camera.orthographic&&camera.transparencySortMode==TransparencySortMode.CustomAxis&&
                 camera.transparencySortAxis==Vector3.up&&Math.Abs(camera.aspect-1080f/2340)<1e-5,"stały telefon 1080×2340 i izometria 2:1");
             Check("dom w telefonie",InFrame(camera,Visible(house,built.Registry)),"rzeczywista alfa domu w stałym kadrze");
@@ -90,6 +100,13 @@ namespace Ember.W2Farm
             Check("brak skryptow gry",built.Root.GetComponentsInChildren<MonoBehaviour>(true).All(m=>m is W2SceneItem||m is W2FarmRoot),"brak systemów zapisu, awatara i aktywnej gospodarki");
             return report;
         }
+        public static bool NoCostLabels(W2FarmRoot root)=>
+            root.GetComponentsInChildren<W2SceneItem>(true).All(i=>!i.removalBadge)&&
+            root.GetComponentsInChildren<SpriteRenderer>(true).All(r=>
+                !AssetDatabase.GetAssetPath(r.sprite).StartsWith(W2FarmGenerator.Generated+"cost-",StringComparison.Ordinal)&&
+                !r.name.StartsWith("Oczyszczanie −",StringComparison.Ordinal));
+        static float SegmentDistance(Vector2 p,Vector2 a,Vector2 b)
+        { var v=b-a;return Vector2.Distance(p,a+v*(v.sqrMagnitude==0?0:Mathf.Clamp01(Vector2.Dot(p-a,v)/v.sqrMagnitude))); }
         static bool ValidLevelNumber(W2SceneItem sign,int level)
         {
             var number=sign.levelNumber;var visual=sign.visual;

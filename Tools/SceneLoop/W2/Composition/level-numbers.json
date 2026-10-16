@@ -13,6 +13,26 @@
   ],
   "glyph_height_px": 56,
   "levels": {
+    "8": {
+      "asset": "Assets/Scenes/W2/Generated/level-8.png",
+      "sha256": "6df7b30951eeb7f4d6fa86eee0e3d938a3b538e184f0567ea36cfab544e07a17",
+      "alpha_bbox_px": [
+        250,
+        248,
+        306,
+        309
+      ]
+    },
+    "9": {
+      "asset": "Assets/Scenes/W2/Generated/level-9.png",
+      "sha256": "899ecd494de583d1881dbc02c58a7e9f438ecd0fa3951e9e164183500a63e0a9",
+      "alpha_bbox_px": [
+        249,
+        247,
+        304,
+        307
+      ]
+    },
     "10": {
       "asset": "Assets/Scenes/W2/Generated/level-10.png",
       "sha256": "1b2a99152304b8c055cc1e4ac38caf38c3b31e3a46ab466f159b4b7656e87edf",
@@ -192,27 +212,7 @@
         326,
         314
       ]
-    },
-    "28": {
-      "asset": "Assets/Scenes/W2/Generated/level-28.png",
-      "sha256": "09f6c66916dad80642fba271362f5a622afecae0eadc2fc0235161534531cd33",
-      "alpha_bbox_px": [
-        227,
-        236,
-        326,
-        319
-      ]
-    },
-    "29": {
-      "asset": "Assets/Scenes/W2/Generated/level-29.png",
-      "sha256": "bb22daca3a6e3a0c8b8a47253463011e315256431fe179fc15e506171abc10a2",
-      "alpha_bbox_px": [
-        228,
-        236,
-        325,
-        318
-      ]
     }
   },
-  "note": "Unikalny proponowany poziom r9 na desce W4; minimum katalogu r8, kolejność od rdzenia; brak nazw, L i gwiazdki."
+  "note": "Unikalny proponowany poziom r10 na desce W4; minimum katalogu r8, odległość w kratkach od środka rdzenia; brak nazw, L i gwiazdki."
 }

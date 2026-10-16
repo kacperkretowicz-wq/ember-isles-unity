@@ -255,7 +255,15 @@ def lint(plan, rejestr=None, etap=0, zgodnosc=None):
     stragan = next((o for o in wszystkie if "stragan" in o["nazwa"].lower()), None)
     if dom and stragan:
         gap = rect_gap(rect(dom), rect(stragan))
-        if gap > STRAGAN_MAX_ODL:
+        r10 = plan.get("w2_budowa", {}).get("kontrakt") == "W2-r7-zachod" and plan.get("w2_budowa", {}).get("runda", 0) >= 10
+        if r10:
+            grid = (rejestr or {}).get("siatka", {})
+            tw, th = grid.get("tile_width", 1), grid.get("tile_height", .65)
+            hw = (rejestr or {}).get("odniesienie", {}).get("szerokosc_kafelki", dom["w"])*tw
+            dx, dy = stragan["x"]+stragan["w"]/2-dom["x"]-dom["w"]/2, stragan["y"]+stragan["h"]/2-dom["y"]-dom["h"]/2
+            if math.hypot((dx-dy)*tw/2, (dx+dy)*th/2) < 2*hw:
+                R.blad("stragan", "W2 r10: stragan musi stać co najmniej 2 D od domu.", obiekt=stragan["id"])
+        elif gap > STRAGAN_MAX_ODL:
             R.blad("stragan", "Stragan %s stoi %.2f kafelka od domu (limit %.1f) — ma stać przy domu." % (fmt((stragan["x"], stragan["y"])), gap, STRAGAN_MAX_ODL), [stragan["x"], stragan["y"]], stragan["id"])
         reg = {}
         if rejestr:

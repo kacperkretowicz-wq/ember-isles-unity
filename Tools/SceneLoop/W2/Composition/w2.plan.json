@@ -124,8 +124,8 @@
         "id": "S",
         "nazwa": "Stragan",
         "typ": "budynek",
-        "x": 4.7,
-        "y": 13.2,
+        "x": -12.75,
+        "y": 0.0,
         "w": 1.8,
         "h": 1.2,
         "asset": "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
@@ -153,8 +153,8 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            5.6000000000000005,
-            13.799999999999999
+            -11.849999999999998,
+            0.5999999999999996
           ],
           "tie_break": "S"
         },
@@ -165,12 +165,12 @@
         "etykieta": "Stragan · dostępny od startu",
         "gospodarka": "Tutorial L1; sprzedaż dostępna od startu, wprowadzenie po uprawie.",
         "podejscie": [
-          5.6,
-          14.8
+          -11.85,
+          1.6
         ],
         "klient": [
-          5.6,
-          14.8
+          -11.85,
+          1.6
         ],
         "rejestr": "r7-asset-31",
         "placeholder": false,
@@ -187,7 +187,7 @@
             1.2
           ],
           "front": "+y",
-          "droga": "P01",
+          "droga": "P7-zachod-laka",
           "dojscie": "P-stall",
           "brama_klientow": "G-SW"
         }
@@ -6992,13 +6992,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 28,
+        "poziom_propozycja_W7": 26,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2250,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "28 — propozycja r9",
+        "od_poziomu": "26 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -7055,7 +7055,7 @@
             -34.35622685185186
           ],
           "tytul": "Łąka",
-          "poziom": 28,
+          "poziom": 26,
           "cena_monety": 2250,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -7065,7 +7065,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 28",
+          "tekst_zablokowane": "Od stopnia 26",
           "tekst_do_kupienia": "2250 monet"
         },
         "stan_odblokowania": "Soon",
@@ -7075,7 +7075,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-01",
         "poziom_r8": 16,
-        "odleglosc_rdzenia_D": 6.2099381970508984,
+        "odleglosc_rdzenia_D": 18.699662977737017,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -7623,13 +7623,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 25,
+        "poziom_propozycja_W7": 23,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1550,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "25 — propozycja r9",
+        "od_poziomu": "23 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -7688,7 +7688,7 @@
             -31.154374999999998
           ],
           "tytul": "Pola",
-          "poziom": 25,
+          "poziom": 23,
           "cena_monety": 1550,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -7698,7 +7698,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 25",
+          "tekst_zablokowane": "Od stopnia 23",
           "tekst_do_kupienia": "1550 monet"
         },
         "stan_odblokowania": "Soon",
@@ -7708,7 +7708,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-02",
         "poziom_r8": 15,
-        "odleglosc_rdzenia_D": 5.219518896914853,
+        "odleglosc_rdzenia_D": 16.21084890630782,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -8346,13 +8346,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 27,
+        "poziom_propozycja_W7": 25,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2000,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "27 — propozycja r9",
+        "od_poziomu": "25 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -8410,7 +8410,7 @@
             -44.93354166666667
           ],
           "tytul": "Sad",
-          "poziom": 27,
+          "poziom": 25,
           "cena_monety": 2000,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -8420,7 +8420,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 27",
+          "tekst_zablokowane": "Od stopnia 25",
           "tekst_do_kupienia": "2000 monet"
         },
         "drzewa": [
@@ -8435,7 +8435,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-03",
         "poziom_r8": 16,
-        "odleglosc_rdzenia_D": 6.050528761604304,
+        "odleglosc_rdzenia_D": 18.371517180673617,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -9024,13 +9024,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 22,
+        "poziom_propozycja_W7": 20,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2600,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "22 — propozycja r9",
+        "od_poziomu": "20 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -9086,7 +9086,7 @@
             -25.571504629629636
           ],
           "tytul": "Warsztat",
-          "poziom": 22,
+          "poziom": 20,
           "cena_monety": 2600,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -9096,7 +9096,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 22",
+          "tekst_zablokowane": "Od stopnia 20",
           "tekst_do_kupienia": "2600 monet"
         },
         "stan_odblokowania": "Soon",
@@ -9106,7 +9106,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-04",
         "poziom_r8": 13,
-        "odleglosc_rdzenia_D": 4.834525431198218,
+        "odleglosc_rdzenia_D": 14.657228949386464,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -9609,13 +9609,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 21,
+        "poziom_propozycja_W7": 18,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1250,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "21 — propozycja r9",
+        "od_poziomu": "18 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -9673,7 +9673,7 @@
             -27.8631712962963
           ],
           "tytul": "Pola",
-          "poziom": 21,
+          "poziom": 18,
           "cena_monety": 1250,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -9683,7 +9683,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 21",
+          "tekst_zablokowane": "Od stopnia 18",
           "tekst_do_kupienia": "1250 monet"
         },
         "stan_odblokowania": "Soon",
@@ -9693,7 +9693,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-05",
         "poziom_r8": 13,
-        "odleglosc_rdzenia_D": 3.9068367857670325,
+        "odleglosc_rdzenia_D": 11.775422434120825,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -10286,13 +10286,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 19,
+        "poziom_propozycja_W7": 17,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1400,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "19 — propozycja r9",
+        "od_poziomu": "17 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -10348,7 +10348,7 @@
             -5.965023148148153
           ],
           "tytul": "Sad",
-          "poziom": 19,
+          "poziom": 17,
           "cena_monety": 1400,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -10358,7 +10358,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 19",
+          "tekst_zablokowane": "Od stopnia 17",
           "tekst_do_kupienia": "1400 monet"
         },
         "drzewa": [
@@ -10374,7 +10374,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-06",
         "poziom_r8": 12,
-        "odleglosc_rdzenia_D": 3.344808864454375,
+        "odleglosc_rdzenia_D": 9.074897992414376,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -10875,13 +10875,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 15,
+        "poziom_propozycja_W7": 14,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 950,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "15 — propozycja r9",
+        "od_poziomu": "14 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -10937,7 +10937,7 @@
             -8.893263888888896
           ],
           "tytul": "Pola",
-          "poziom": 15,
+          "poziom": 14,
           "cena_monety": 950,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -10947,7 +10947,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 15",
+          "tekst_zablokowane": "Od stopnia 14",
           "tekst_do_kupienia": "950 monet"
         },
         "stan_odblokowania": "Soon",
@@ -10957,7 +10957,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-07",
         "poziom_r8": 11,
-        "odleglosc_rdzenia_D": 2.6402314677886536,
+        "odleglosc_rdzenia_D": 7.953817343132377,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -11457,13 +11457,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 17,
+        "poziom_propozycja_W7": 13,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1500,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "17 — propozycja r9",
+        "od_poziomu": "13 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -11518,7 +11518,7 @@
             -16.13493055555556
           ],
           "tytul": "Łąka",
-          "poziom": 17,
+          "poziom": 13,
           "cena_monety": 1500,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -11528,7 +11528,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 17",
+          "tekst_zablokowane": "Od stopnia 13",
           "tekst_do_kupienia": "1500 monet"
         },
         "stan_odblokowania": "Soon",
@@ -11538,7 +11538,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-08",
         "poziom_r8": 11,
-        "odleglosc_rdzenia_D": 3.0862684539166114,
+        "odleglosc_rdzenia_D": 7.918303959872525,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -11993,13 +11993,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 14,
+        "poziom_propozycja_W7": 10,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1700,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "14 — propozycja r9",
+        "od_poziomu": "10 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -12053,7 +12053,7 @@
             8.93081018518518
           ],
           "tytul": "Bukiety",
-          "poziom": 14,
+          "poziom": 10,
           "cena_monety": 1700,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -12063,7 +12063,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 14",
+          "tekst_zablokowane": "Od stopnia 10",
           "tekst_do_kupienia": "1700 monet"
         },
         "stan_odblokowania": "Soon",
@@ -12073,7 +12073,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-09",
         "poziom_r8": 9,
-        "odleglosc_rdzenia_D": 2.5260286452363134,
+        "odleglosc_rdzenia_D": 5.133307722309325,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -12490,13 +12490,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 13,
+        "poziom_propozycja_W7": 12,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1100,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "13 — propozycja r9",
+        "od_poziomu": "12 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -12553,7 +12553,7 @@
             -9.166875000000005
           ],
           "tytul": "Sad",
-          "poziom": 13,
+          "poziom": 12,
           "cena_monety": 1100,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -12563,7 +12563,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 13",
+          "tekst_zablokowane": "Od stopnia 12",
           "tekst_do_kupienia": "1100 monet"
         },
         "drzewa": [
@@ -12578,7 +12578,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-10",
         "poziom_r8": 10,
-        "odleglosc_rdzenia_D": 2.2307490944882327,
+        "odleglosc_rdzenia_D": 5.910279768547061,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -13121,13 +13121,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 12,
+        "poziom_propozycja_W7": 9,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 800,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "12 — propozycja r9",
+        "od_poziomu": "9 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -13181,7 +13181,7 @@
             27.773402777777772
           ],
           "tytul": "Targ",
-          "poziom": 12,
+          "poziom": 9,
           "cena_monety": 800,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -13191,7 +13191,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 12",
+          "tekst_zablokowane": "Od stopnia 9",
           "tekst_do_kupienia": "800 monet"
         },
         "stan_odblokowania": "Soon",
@@ -13201,7 +13201,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-11",
         "poziom_r8": 7,
-        "odleglosc_rdzenia_D": 2.1565792866576516,
+        "odleglosc_rdzenia_D": 4.456972510455675,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -13613,13 +13613,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 11,
+        "poziom_propozycja_W7": 8,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2350,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "11 — propozycja r9",
+        "od_poziomu": "8 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -13674,7 +13674,7 @@
             8.265995370370366
           ],
           "tytul": "Działka pod stodołę",
-          "poziom": 11,
+          "poziom": 8,
           "cena_monety": 2350,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -13684,7 +13684,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 11",
+          "tekst_zablokowane": "Od stopnia 8",
           "tekst_do_kupienia": "2350 monet"
         },
         "stan_odblokowania": "Soon",
@@ -13694,7 +13694,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-12",
         "poziom_r8": 8,
-        "odleglosc_rdzenia_D": 2.135609603607391,
+        "odleglosc_rdzenia_D": 3.595501510939012,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -14154,13 +14154,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 10,
+        "poziom_propozycja_W7": 11,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 800,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "10 — propozycja r9",
+        "od_poziomu": "11 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -14219,7 +14219,7 @@
             32.1192361111111
           ],
           "tytul": "Pola",
-          "poziom": 10,
+          "poziom": 11,
           "cena_monety": 800,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -14229,7 +14229,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 10",
+          "tekst_zablokowane": "Od stopnia 11",
           "tekst_do_kupienia": "800 monet"
         },
         "stan_odblokowania": "Soon",
@@ -14239,7 +14239,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-13",
         "poziom_r8": 10,
-        "odleglosc_rdzenia_D": 1.938639317779408,
+        "odleglosc_rdzenia_D": 5.28295302137072,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -14879,13 +14879,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 16,
+        "poziom_propozycja_W7": 15,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1250,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "16 — propozycja r9",
+        "od_poziomu": "15 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -14944,7 +14944,7 @@
             26.882199074074066
           ],
           "tytul": "Sad",
-          "poziom": 16,
+          "poziom": 15,
           "cena_monety": 1250,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -14954,7 +14954,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 16",
+          "tekst_zablokowane": "Od stopnia 15",
           "tekst_do_kupienia": "1250 monet"
         },
         "drzewa": [
@@ -14970,7 +14970,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-14",
         "poziom_r8": 11,
-        "odleglosc_rdzenia_D": 2.769271648214251,
+        "odleglosc_rdzenia_D": 8.011319677584167,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -15602,13 +15602,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 18,
+        "poziom_propozycja_W7": 16,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1650,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "18 — propozycja r9",
+        "od_poziomu": "16 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -15663,7 +15663,7 @@
             40.75951388888889
           ],
           "tytul": "Łąka",
-          "poziom": 18,
+          "poziom": 16,
           "cena_monety": 1650,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -15673,7 +15673,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 18",
+          "tekst_zablokowane": "Od stopnia 16",
           "tekst_do_kupienia": "1650 monet"
         },
         "stan_odblokowania": "Soon",
@@ -15683,7 +15683,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-15",
         "poziom_r8": 12,
-        "odleglosc_rdzenia_D": 3.1590654718757603,
+        "odleglosc_rdzenia_D": 8.543288711427063,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -16139,13 +16139,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 20,
+        "poziom_propozycja_W7": 19,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2300,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "20 — propozycja r9",
+        "od_poziomu": "19 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -16200,7 +16200,7 @@
             47.07432870370369
           ],
           "tytul": "Bukiety",
-          "poziom": 20,
+          "poziom": 19,
           "cena_monety": 2300,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -16210,7 +16210,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 20",
+          "tekst_zablokowane": "Od stopnia 19",
           "tekst_do_kupienia": "2300 monet"
         },
         "stan_odblokowania": "Soon",
@@ -16220,7 +16220,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-16",
         "poziom_r8": 13,
-        "odleglosc_rdzenia_D": 3.8398755404802705,
+        "odleglosc_rdzenia_D": 11.942115770399589,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -16676,13 +16676,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 23,
+        "poziom_propozycja_W7": 21,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2750,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "23 — propozycja r9",
+        "od_poziomu": "21 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -16737,7 +16737,7 @@
             46.201180555555545
           ],
           "tytul": "Warsztat",
-          "poziom": 23,
+          "poziom": 21,
           "cena_monety": 2750,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -16747,7 +16747,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 23",
+          "tekst_zablokowane": "Od stopnia 21",
           "tekst_do_kupienia": "2750 monet"
         },
         "stan_odblokowania": "Soon",
@@ -16757,7 +16757,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-17",
         "poziom_r8": 14,
-        "odleglosc_rdzenia_D": 5.12370241047094,
+        "odleglosc_rdzenia_D": 15.042909611596803,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -17213,13 +17213,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 24,
+        "poziom_propozycja_W7": 22,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 1550,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "24 — propozycja r9",
+        "od_poziomu": "22 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -17274,7 +17274,7 @@
             59.3192361111111
           ],
           "tytul": "Pola",
-          "poziom": 24,
+          "poziom": 22,
           "cena_monety": 1550,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -17284,7 +17284,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 24",
+          "tekst_zablokowane": "Od stopnia 22",
           "tekst_do_kupienia": "1550 monet"
         },
         "stan_odblokowania": "Soon",
@@ -17294,7 +17294,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-18",
         "poziom_r8": 15,
-        "odleglosc_rdzenia_D": 5.200072105819899,
+        "odleglosc_rdzenia_D": 16.173487586633925,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -17753,13 +17753,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 26,
+        "poziom_propozycja_W7": 24,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2000,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "26 — propozycja r9",
+        "od_poziomu": "24 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -17814,7 +17814,7 @@
             66.34979166666666
           ],
           "tytul": "Sad",
-          "poziom": 26,
+          "poziom": 24,
           "cena_monety": 2000,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -17824,7 +17824,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 26",
+          "tekst_zablokowane": "Od stopnia 24",
           "tekst_do_kupienia": "2000 monet"
         },
         "drzewa": [
@@ -17839,7 +17839,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-19",
         "poziom_r8": 16,
-        "odleglosc_rdzenia_D": 5.827133217276194,
+        "odleglosc_rdzenia_D": 17.609082641495913,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -18295,13 +18295,13 @@
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
-        "poziom_propozycja_W7": 29,
+        "poziom_propozycja_W7": 27,
         "poziom_zatwierdzony": false,
         "cena": {
           "monety": 2250,
           "status": "propozycja_r7_do_zatwierdzenia"
         },
-        "od_poziomu": "29 — propozycja r9",
+        "od_poziomu": "27 — propozycja r10",
         "cien": {
           "tryb": "sylwetka_podstawy",
           "plik": null,
@@ -18356,7 +18356,7 @@
             55.130449241393514
           ],
           "tytul": "Łąka",
-          "poziom": 29,
+          "poziom": 27,
           "cena_monety": 2250,
           "tekst": "Wkrótce",
           "widoczna_od_startu": true,
@@ -18366,7 +18366,7 @@
           "tekst_wliczaj_do_pokrycia": false,
           "nota": "Wkrótce: niedziałający system, bez pobierania monet. Próg i cena z katalogu.",
           "stan": "Soon",
-          "tekst_zablokowane": "Od stopnia 29",
+          "tekst_zablokowane": "Od stopnia 27",
           "tekst_do_kupienia": "2250 monet"
         },
         "stan_odblokowania": "Soon",
@@ -18376,7 +18376,7 @@
         "aktywny_w_starcie": false,
         "katalog_id": "w2-X7-20",
         "poziom_r8": 16,
-        "odleglosc_rdzenia_D": 6.392936692888774,
+        "odleglosc_rdzenia_D": 19.461670507899438,
         "w2_obrys": {
           "ciagly": true,
           "wypelnienie": "#91B16C",
@@ -61672,16 +61672,16 @@
         "id": "P-stall",
         "punkty": [
           [
-            4.3,
-            12.7
+            -10,
+            2.75
           ],
           [
-            4.3,
-            14.8
+            -11.85,
+            2.75
           ],
           [
-            5.6,
-            14.8
+            -11.85,
+            1.6
           ]
         ],
         "szerokosc_max_D": 0.08182,
@@ -69328,7 +69328,7 @@
     {
       "id": "X7-01",
       "system": "rozszerzenie",
-      "poziom_propozycja_W7": 28,
+      "poziom_propozycja_W7": 26,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2250,
@@ -69340,7 +69340,7 @@
     {
       "id": "X7-02",
       "system": "pola",
-      "poziom_propozycja_W7": 25,
+      "poziom_propozycja_W7": 23,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1550,
@@ -69352,7 +69352,7 @@
     {
       "id": "X7-03",
       "system": "sad",
-      "poziom_propozycja_W7": 27,
+      "poziom_propozycja_W7": 25,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2000,
@@ -69364,7 +69364,7 @@
     {
       "id": "X7-04",
       "system": "warsztat_materialow",
-      "poziom_propozycja_W7": 22,
+      "poziom_propozycja_W7": 20,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2600,
@@ -69376,7 +69376,7 @@
     {
       "id": "X7-05",
       "system": "pola",
-      "poziom_propozycja_W7": 21,
+      "poziom_propozycja_W7": 18,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1250,
@@ -69388,7 +69388,7 @@
     {
       "id": "X7-06",
       "system": "sad",
-      "poziom_propozycja_W7": 19,
+      "poziom_propozycja_W7": 17,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1400,
@@ -69400,7 +69400,7 @@
     {
       "id": "X7-07",
       "system": "pola",
-      "poziom_propozycja_W7": 15,
+      "poziom_propozycja_W7": 14,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 950,
@@ -69412,7 +69412,7 @@
     {
       "id": "X7-08",
       "system": "rozszerzenie",
-      "poziom_propozycja_W7": 17,
+      "poziom_propozycja_W7": 13,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1500,
@@ -69424,7 +69424,7 @@
     {
       "id": "X7-09",
       "system": "warsztat_bukietow",
-      "poziom_propozycja_W7": 14,
+      "poziom_propozycja_W7": 10,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1700,
@@ -69436,7 +69436,7 @@
     {
       "id": "X7-10",
       "system": "sad",
-      "poziom_propozycja_W7": 13,
+      "poziom_propozycja_W7": 12,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1100,
@@ -69448,7 +69448,7 @@
     {
       "id": "X7-11",
       "system": "targ",
-      "poziom_propozycja_W7": 12,
+      "poziom_propozycja_W7": 9,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 800,
@@ -69460,7 +69460,7 @@
     {
       "id": "X7-12",
       "system": "stodoła",
-      "poziom_propozycja_W7": 11,
+      "poziom_propozycja_W7": 8,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2350,
@@ -69472,7 +69472,7 @@
     {
       "id": "X7-13",
       "system": "pola",
-      "poziom_propozycja_W7": 10,
+      "poziom_propozycja_W7": 11,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 800,
@@ -69484,7 +69484,7 @@
     {
       "id": "X7-14",
       "system": "sad",
-      "poziom_propozycja_W7": 16,
+      "poziom_propozycja_W7": 15,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1250,
@@ -69496,7 +69496,7 @@
     {
       "id": "X7-15",
       "system": "rozszerzenie",
-      "poziom_propozycja_W7": 18,
+      "poziom_propozycja_W7": 16,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1650,
@@ -69508,7 +69508,7 @@
     {
       "id": "X7-16",
       "system": "warsztat_bukietow",
-      "poziom_propozycja_W7": 20,
+      "poziom_propozycja_W7": 19,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2300,
@@ -69520,7 +69520,7 @@
     {
       "id": "X7-17",
       "system": "warsztat_materialow",
-      "poziom_propozycja_W7": 23,
+      "poziom_propozycja_W7": 21,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2750,
@@ -69532,7 +69532,7 @@
     {
       "id": "X7-18",
       "system": "pola",
-      "poziom_propozycja_W7": 24,
+      "poziom_propozycja_W7": 22,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 1550,
@@ -69544,7 +69544,7 @@
     {
       "id": "X7-19",
       "system": "sad",
-      "poziom_propozycja_W7": 26,
+      "poziom_propozycja_W7": 24,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2000,
@@ -69556,7 +69556,7 @@
     {
       "id": "X7-20",
       "system": "rozszerzenie",
-      "poziom_propozycja_W7": 29,
+      "poziom_propozycja_W7": 27,
       "poziom_zatwierdzony": false,
       "cena": {
         "monety": 2250,
@@ -71518,7 +71518,7 @@
         "rodzaj": "dzialka",
         "system": "rozszerzenie",
         "nazwa": "Łąka",
-        "stopien": 28,
+        "stopien": 26,
         "monety": 2250,
         "materialy": {
           "deski": 0,
@@ -71533,7 +71533,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-01",
         "tabliczka": {
-          "Locked": "Od stopnia 28",
+          "Locked": "Od stopnia 26",
           "Soon": "Wkrótce",
           "Buyable": "2250 monet"
         },
@@ -71544,7 +71544,7 @@
         "rodzaj": "dzialka",
         "system": "pola",
         "nazwa": "Pola",
-        "stopien": 25,
+        "stopien": 23,
         "monety": 1550,
         "materialy": {
           "deski": 0,
@@ -71559,7 +71559,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-02",
         "tabliczka": {
-          "Locked": "Od stopnia 25",
+          "Locked": "Od stopnia 23",
           "Soon": "Wkrótce",
           "Buyable": "1550 monet"
         },
@@ -71570,7 +71570,7 @@
         "rodzaj": "dzialka",
         "system": "sad",
         "nazwa": "Sad",
-        "stopien": 27,
+        "stopien": 25,
         "monety": 2000,
         "materialy": {
           "deski": 0,
@@ -71585,7 +71585,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-03",
         "tabliczka": {
-          "Locked": "Od stopnia 27",
+          "Locked": "Od stopnia 25",
           "Soon": "Wkrótce",
           "Buyable": "2000 monet"
         },
@@ -71596,7 +71596,7 @@
         "rodzaj": "dzialka",
         "system": "warsztat_materialow",
         "nazwa": "Warsztat",
-        "stopien": 22,
+        "stopien": 20,
         "monety": 2600,
         "materialy": {
           "deski": 0,
@@ -71611,7 +71611,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-04",
         "tabliczka": {
-          "Locked": "Od stopnia 22",
+          "Locked": "Od stopnia 20",
           "Soon": "Wkrótce",
           "Buyable": "2600 monet"
         },
@@ -71622,7 +71622,7 @@
         "rodzaj": "dzialka",
         "system": "pola",
         "nazwa": "Pola",
-        "stopien": 21,
+        "stopien": 18,
         "monety": 1250,
         "materialy": {
           "deski": 0,
@@ -71637,7 +71637,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-05",
         "tabliczka": {
-          "Locked": "Od stopnia 21",
+          "Locked": "Od stopnia 18",
           "Soon": "Wkrótce",
           "Buyable": "1250 monet"
         },
@@ -71648,7 +71648,7 @@
         "rodzaj": "dzialka",
         "system": "sad",
         "nazwa": "Sad",
-        "stopien": 19,
+        "stopien": 17,
         "monety": 1400,
         "materialy": {
           "deski": 0,
@@ -71663,7 +71663,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-06",
         "tabliczka": {
-          "Locked": "Od stopnia 19",
+          "Locked": "Od stopnia 17",
           "Soon": "Wkrótce",
           "Buyable": "1400 monet"
         },
@@ -71674,7 +71674,7 @@
         "rodzaj": "dzialka",
         "system": "pola",
         "nazwa": "Pola",
-        "stopien": 15,
+        "stopien": 14,
         "monety": 950,
         "materialy": {
           "deski": 0,
@@ -71689,7 +71689,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-07",
         "tabliczka": {
-          "Locked": "Od stopnia 15",
+          "Locked": "Od stopnia 14",
           "Soon": "Wkrótce",
           "Buyable": "950 monet"
         },
@@ -71700,7 +71700,7 @@
         "rodzaj": "dzialka",
         "system": "rozszerzenie",
         "nazwa": "Łąka",
-        "stopien": 17,
+        "stopien": 13,
         "monety": 1500,
         "materialy": {
           "deski": 0,
@@ -71715,7 +71715,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-08",
         "tabliczka": {
-          "Locked": "Od stopnia 17",
+          "Locked": "Od stopnia 13",
           "Soon": "Wkrótce",
           "Buyable": "1500 monet"
         },
@@ -71726,7 +71726,7 @@
         "rodzaj": "dzialka",
         "system": "warsztat_bukietow",
         "nazwa": "Bukiety",
-        "stopien": 14,
+        "stopien": 10,
         "monety": 1700,
         "materialy": {
           "deski": 0,
@@ -71741,7 +71741,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-09",
         "tabliczka": {
-          "Locked": "Od stopnia 14",
+          "Locked": "Od stopnia 10",
           "Soon": "Wkrótce",
           "Buyable": "1700 monet"
         },
@@ -71752,7 +71752,7 @@
         "rodzaj": "dzialka",
         "system": "sad",
         "nazwa": "Sad",
-        "stopien": 13,
+        "stopien": 12,
         "monety": 1100,
         "materialy": {
           "deski": 0,
@@ -71767,7 +71767,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-10",
         "tabliczka": {
-          "Locked": "Od stopnia 13",
+          "Locked": "Od stopnia 12",
           "Soon": "Wkrótce",
           "Buyable": "1100 monet"
         },
@@ -71778,7 +71778,7 @@
         "rodzaj": "dzialka",
         "system": "targ",
         "nazwa": "Targ",
-        "stopien": 12,
+        "stopien": 9,
         "monety": 800,
         "materialy": {
           "deski": 0,
@@ -71793,7 +71793,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-11",
         "tabliczka": {
-          "Locked": "Od stopnia 12",
+          "Locked": "Od stopnia 9",
           "Soon": "Wkrótce",
           "Buyable": "800 monet"
         },
@@ -71804,7 +71804,7 @@
         "rodzaj": "dzialka",
         "system": "stodola",
         "nazwa": "Działka pod stodołę",
-        "stopien": 11,
+        "stopien": 8,
         "monety": 2350,
         "materialy": {
           "deski": 0,
@@ -71819,7 +71819,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-12",
         "tabliczka": {
-          "Locked": "Od stopnia 11",
+          "Locked": "Od stopnia 8",
           "Soon": "Wkrótce",
           "Buyable": "2350 monet"
         },
@@ -71830,7 +71830,7 @@
         "rodzaj": "dzialka",
         "system": "pola",
         "nazwa": "Pola",
-        "stopien": 10,
+        "stopien": 11,
         "monety": 800,
         "materialy": {
           "deski": 0,
@@ -71845,7 +71845,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-13",
         "tabliczka": {
-          "Locked": "Od stopnia 10",
+          "Locked": "Od stopnia 11",
           "Soon": "Wkrótce",
           "Buyable": "800 monet"
         },
@@ -71856,7 +71856,7 @@
         "rodzaj": "dzialka",
         "system": "sad",
         "nazwa": "Sad",
-        "stopien": 16,
+        "stopien": 15,
         "monety": 1250,
         "materialy": {
           "deski": 0,
@@ -71871,7 +71871,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-14",
         "tabliczka": {
-          "Locked": "Od stopnia 16",
+          "Locked": "Od stopnia 15",
           "Soon": "Wkrótce",
           "Buyable": "1250 monet"
         },
@@ -71882,7 +71882,7 @@
         "rodzaj": "dzialka",
         "system": "rozszerzenie",
         "nazwa": "Łąka",
-        "stopien": 18,
+        "stopien": 16,
         "monety": 1650,
         "materialy": {
           "deski": 0,
@@ -71897,7 +71897,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-15",
         "tabliczka": {
-          "Locked": "Od stopnia 18",
+          "Locked": "Od stopnia 16",
           "Soon": "Wkrótce",
           "Buyable": "1650 monet"
         },
@@ -71908,7 +71908,7 @@
         "rodzaj": "dzialka",
         "system": "warsztat_bukietow",
         "nazwa": "Bukiety",
-        "stopien": 20,
+        "stopien": 19,
         "monety": 2300,
         "materialy": {
           "deski": 0,
@@ -71923,7 +71923,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-16",
         "tabliczka": {
-          "Locked": "Od stopnia 20",
+          "Locked": "Od stopnia 19",
           "Soon": "Wkrótce",
           "Buyable": "2300 monet"
         },
@@ -71934,7 +71934,7 @@
         "rodzaj": "dzialka",
         "system": "warsztat_materialow",
         "nazwa": "Warsztat",
-        "stopien": 23,
+        "stopien": 21,
         "monety": 2750,
         "materialy": {
           "deski": 0,
@@ -71949,7 +71949,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-17",
         "tabliczka": {
-          "Locked": "Od stopnia 23",
+          "Locked": "Od stopnia 21",
           "Soon": "Wkrótce",
           "Buyable": "2750 monet"
         },
@@ -71960,7 +71960,7 @@
         "rodzaj": "dzialka",
         "system": "pola",
         "nazwa": "Pola",
-        "stopien": 24,
+        "stopien": 22,
         "monety": 1550,
         "materialy": {
           "deski": 0,
@@ -71975,7 +71975,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-18",
         "tabliczka": {
-          "Locked": "Od stopnia 24",
+          "Locked": "Od stopnia 22",
           "Soon": "Wkrótce",
           "Buyable": "1550 monet"
         },
@@ -71986,7 +71986,7 @@
         "rodzaj": "dzialka",
         "system": "sad",
         "nazwa": "Sad",
-        "stopien": 26,
+        "stopien": 24,
         "monety": 2000,
         "materialy": {
           "deski": 0,
@@ -72001,7 +72001,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-19",
         "tabliczka": {
-          "Locked": "Od stopnia 26",
+          "Locked": "Od stopnia 24",
           "Soon": "Wkrótce",
           "Buyable": "2000 monet"
         },
@@ -72012,7 +72012,7 @@
         "rodzaj": "dzialka",
         "system": "rozszerzenie",
         "nazwa": "Łąka",
-        "stopien": 29,
+        "stopien": 27,
         "monety": 2250,
         "materialy": {
           "deski": 0,
@@ -72027,7 +72027,7 @@
         "status_liczb": "W2 r7 — propozycja do zatwierdzenia",
         "w2": "X7-20",
         "tabliczka": {
-          "Locked": "Od stopnia 29",
+          "Locked": "Od stopnia 27",
           "Soon": "Wkrótce",
           "Buyable": "2250 monet"
         },
@@ -73813,7 +73813,7 @@
       45,
       60
     ],
-    "runda": 9,
+    "runda": 10,
     "parcel_moves": [
       {
         "id": "X7-01",
@@ -74036,7 +74036,7 @@
         ]
       }
     ],
-    "poziomy": "unikalne, według odległości od domu; nie niżej niż katalog r8",
+    "poziomy": "kolejno według odległości w kratkach od środka rdzenia (10,10); minima i harmonogram r8 zachowane",
     "wydanie": false,
     "ekonomia": "harmonogram r8; działki Soon, bez aktywności i zakupów",
     "kepy_podszytu": {

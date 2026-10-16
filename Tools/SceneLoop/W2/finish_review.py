@@ -27,9 +27,9 @@ def compare(left,right,path):
 
 def check_editmode(xml):
     assert xml.attrib.get('result')=='Passed' and int(xml.attrib.get('failed',0))==0,xml.attrib
-    assert int(xml.attrib.get('total',0))>=41,xml.attrib
+    assert int(xml.attrib.get('total',0))>=48,xml.attrib
     cases=xml.findall(".//test-suite[@type='TestFixture'][@name='W2FarmGeneratorTests']//test-case")
-    assert len(cases)>=41 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r9'
+    assert len(cases)>=48 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r10'
     methods={c.attrib.get('methodname') for c in cases}
     assert {'UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
             'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
@@ -44,7 +44,11 @@ def check_editmode(xml):
             'R9LevelsScheduleBedsAndObstaclesMatchPinnedR8',
             'LayoutValidatorRejectsClippedParcelOrSignAtEveryPhoneEdge',
             'LayoutValidatorRejectsDuplicateSceneLevel',
-            'LayoutValidatorRejectsChangedObstacleContract'}<=methods,methods
+            'LayoutValidatorRejectsChangedObstacleContract',
+            'R10SceneHasNoObstacleCostLabels',
+            'R10RejectsCostLabelEvenInactiveOrUnreferenced',
+            'R10CoreDistanceLevelsAreStrictlyIncreasing',
+            'R10StallRejectsHouseCornerAndDistanceFromWestRoad'}<=methods,methods
 
 
 def check_render_identity(out):
@@ -75,7 +79,7 @@ def main():
     assert visibility['inFrame'] and visibility['westOfHouse'] and visibility['obscuredPixels']==0 and visibility['opaquePixels']>100,visibility
     reload=read(out/'reload.json')
     assert reload['numbers']==reload['prefabNumbers']==20,reload
-    assert reload['costs']==reload['prefabCosts']==50,reload
+    assert reload['costs']==reload['prefabCosts']==0,reload
     states=[reload[key] for key in ('beforeCamera','savedCamera','reloadedCamera','prefabCamera')]
     assert all(state==states[0] for state in states),states
     assert states[0]['sortMode']=='CustomAxis' and states[0]['sortAxis']==[0,1,0],states
@@ -90,7 +94,7 @@ def main():
     (out/'CHECKLISTA.md').write_text('''# W2 — odbiór batch
 
 - PASS: EditMode, LayoutValidator, stragan na zachodzie i wszystkie jego piksele widoczne.
-- PASS: 20 zamkniętych obrysów w pełnym kadrze; unikalne poziomy rosnące od rdzenia, 24 miejsca rabat i 50 przeszkód r8 z kosztem; 6/36/stół zachowane.
+- PASS: 20 zamkniętych obrysów w pełnym kadrze; poziomy rosnące z odległością w kratkach od środka rdzenia; 24 miejsca rabat, 50 przeszkód r8 z kosztem wyłącznie w danych; 6/36/stół zachowane.
 - PASS: stały telefon, Całość, zapis sceny i prefabu; po rozgrzewce różnica <=2/255 na <=0,01% pikseli (maks. 252), uzasadnienie: zimna para bez operacji w odbior-r7-render/editmode.xml. Dokładna równość osobno w reload-pixels.json.
 - PASS: pusta trawa 45–60% w pełnym telefonie, bez cieni, tintów i tekstu.
 - DO OCENY: naturalność gajów i asymetria dróg na PNG, czytelność tabliczek, kontakt/miękkość cieni.

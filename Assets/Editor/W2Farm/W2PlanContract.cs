@@ -18,17 +18,23 @@ namespace Ember.W2Farm
             var catalogue=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json"));
             var report=new LogicReport();
             void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding {
-                Rule="W2-r9",Id=id,Pass=ok,Message=message,State="start" });
+                Rule="W2-r10",Id=id,Pass=ok,Message=message,State="start" });
             var lots=objects.Where(o=>(string)o["typ"]=="odblokowanie").ToArray();
             var house=objects.Single(o=>(string)o["id"]=="G01");var h=Position(house);
-            double Distance(JToken o) { var q=Position(o);return Math.Sqrt(Math.Pow(q[0]-h[0],2)+Math.Pow(q[1]-h[1],2)); }
+            double Distance(JToken o) { return Math.Sqrt(Math.Pow((double)o["x"]+(double)o["w"]/2-10,2)+Math.Pow((double)o["y"]+(double)o["h"]/2-10,2)); }
             var ordered=lots.OrderBy(Distance).ThenBy(o=>(string)o["id"],StringComparer.Ordinal).ToArray();
             var levels=ordered.Select(o=>(int)o["poziom_propozycja_W7"]).ToArray();
             Check("dzialki poza rdzeniem",lots.All(o=>(double)o["x"]>=20||(double)o["y"]>=20||
                 (double)o["x"]+(double)o["w"]<=0||(double)o["y"]+(double)o["h"]<=0),"rezerwacje nie wchodzą w chroniony rdzeń 20×20");
             Check("poziomy",lots.Length==20&&levels.Distinct().Count()==20&&levels.Zip(levels.Skip(1),(a,b)=>b>a).All(v=>v),
-                "20 unikalnych poziomów, ściśle rosnących z rzutowaną odległością od domu");
+                "20 unikalnych poziomów, ściśle rosnących z odległością w kratkach od środka rdzenia (10,10)");
             var currentCatalogue=p["katalog_odblokowan"]["wpisy"].ToArray();
+            int previous=0;
+            Check("kolejne poziomy r8",ordered.All(o=> {
+                int minimum=(int)catalogue["wpisy"].Single(e=>(string)e["w2"]==(string)o["id"])["stopien"];
+                previous=Math.Max(minimum,previous+1);
+                return (int)o["poziom_propozycja_W7"]==previous;
+            }),"kolejny poziom ponad poprzednim i nie niższy niż minimum r8");
             Check("katalog r8",lots.All(o=> {
                 var original=catalogue["wpisy"].Single(e=>(string)e["w2"]==(string)o["id"]);
                 var entry=currentCatalogue.Single(e=>(string)e["w2"]==(string)o["id"]);
