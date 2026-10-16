@@ -1,0 +1,224 @@
+{
+ "schema_version": 2,
+ "status": "fixture KorpusWpadek (minimalny plan, geometria jak w1-r3)",
+ "layout_ogrodu": {
+  "x": 0,
+  "y": 0,
+  "w": 20,
+  "h": 20,
+  "obiekty": [
+   {
+    "id": "G01",
+    "nazwa": "Dom",
+    "typ": "budynek",
+    "x": 7.45,
+    "y": 5.55,
+    "w": 4,
+    "h": 4,
+    "asset": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+    "stan": "start",
+    "wejscie": [
+     8.95,
+     9.82
+    ]
+   },
+   {
+    "id": "G03",
+    "nazwa": "Stragan",
+    "typ": "budynek",
+    "x": 8.0,
+    "y": 10.6,
+    "w": 2.0,
+    "h": 1.2,
+    "asset": "Assets/ImportedEmber/estate_stall.png",
+    "stan": "start",
+    "wejscie": [
+     9.0,
+     11.8
+    ],
+    "klient": [
+     9.0,
+     12.1
+    ]
+   },
+   {
+    "id": "G10",
+    "nazwa": "Płot dzialki",
+    "typ": "granica",
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 20,
+    "stan": "start",
+    "wierzcholki": [
+     [
+      0,
+      0
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "przerwy": [
+     "G12"
+    ]
+   },
+   {
+    "id": "G12",
+    "nazwa": "Brama NW",
+    "typ": "brama",
+    "x": 0,
+    "y": 10,
+    "w": 1,
+    "h": 1,
+    "stan": "start",
+    "prog": [
+     0,
+     10.5
+    ],
+    "rejestr": "brama-slupki"
+   },
+   {
+    "id": "A01",
+    "nazwa": "Grządka startowa",
+    "typ": "grzadka",
+    "x": 13.38,
+    "y": 10.38,
+    "w": 2,
+    "h": 2,
+    "asset": "Assets/ImportedEmber/bed-frame.png",
+    "stan": "pusta",
+    "podejscie": [
+     14.38,
+     10.15
+    ]
+   }
+  ],
+  "sciezki": [
+   {
+    "id": "P01",
+    "szerokosc_kafelki": 0.52,
+    "punkty": [
+     [
+      0,
+      10.5
+     ],
+     [
+      7.1,
+      10.5
+     ]
+    ],
+    "od_zakupu": 0
+   },
+   {
+    "id": "P02",
+    "szerokosc_kafelki": 0.52,
+    "punkty": [
+     [
+      7.1,
+      10.5
+     ],
+     [
+      7.1,
+      9.82
+     ],
+     [
+      8.95,
+      9.82
+     ]
+    ],
+    "od_zakupu": 0
+   },
+   {
+    "id": "P04",
+    "szerokosc_kafelki": 0.52,
+    "punkty": [
+     [
+      5.5,
+      10.5
+     ],
+     [
+      5.5,
+      12.2
+     ],
+     [
+      12.88,
+      12.2
+     ],
+     [
+      12.88,
+      10.15
+     ],
+     [
+      14.38,
+      10.15
+     ]
+    ],
+    "od_zakupu": 0
+   },
+   {
+    "id": "P05",
+    "szerokosc_kafelki": 0.52,
+    "punkty": [
+     [
+      9,
+      12.2
+     ],
+     [
+      9,
+      11.8
+     ]
+    ],
+    "od_zakupu": 0
+   },
+   {
+    "id": "BAY_W1",
+    "szerokosc_kafelki": 0.52,
+    "punkty": [
+     [
+      8.95,
+      9.82
+     ],
+     [
+      9.9,
+      10.1
+     ]
+    ],
+    "od_zakupu": 0
+   }
+  ],
+  "zatoki_npc": [],
+  "rysowanie_startu": {
+   "zwierzeta": false,
+   "album": false,
+   "ikona_pogody": false,
+   "beczka_osobno": false
+  },
+  "ruch_npc": {
+   "trasy": [
+    {
+     "id": "Marek",
+     "wejscie": [
+      "NW",
+      "P01",
+      "P06",
+      "STR"
+     ]
+    }
+   ]
+  }
+ }
+}

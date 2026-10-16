@@ -1,0 +1,49 @@
+{
+ "wpadka": "B",
+ "data": "16.10.2026 (W1-r3 runda 2)",
+ "opis": "SceneLogicLint #45: 10/10 etapów 0 FAIL, a C#: [L4] P02 wchodzi pod G01 (Dom) na 0,26 kratki; [L1] zatoka W1 w obiekcie G01; [L4] trasa Basi 'wejscie' i 'sprzedaz' używa nieistniejącej ścieżki P13.",
+ "zrodlo": "/workspace/koordynacja/review/w1-r3/round-2/bledy.txt (plan rundy 2 nie został zapisany w git; geometria odtworzona z współrzędnych błędów C#, kopia raportu w csharp-runda2.txt)",
+ "musza_pasc": [
+  {
+   "regula": "sciezka_pod_obiektem",
+   "obiekt": "G01",
+   "sciezka": "P02",
+   "xy": [
+    7.605,
+    9.42
+   ]
+  },
+  {
+   "regula": "zatoka_w_obiekcie",
+   "obiekt": "W1",
+   "w_obiekcie": "G01"
+  },
+  {
+   "regula": "trasa_bez_sciezki",
+   "obiekt": "Basia",
+   "sciezka": "P13",
+   "trasa": "wejscie"
+  },
+  {
+   "regula": "trasa_bez_sciezki",
+   "obiekt": "Basia",
+   "sciezka": "P13",
+   "trasa": "sprzedaz"
+  }
+ ],
+ "csharp_raport": "csharp-runda2.txt",
+ "csharp_musza_pasc": [
+  [
+   "L4",
+   "kolizja P02"
+  ],
+  [
+   "L1",
+   "W1"
+  ],
+  [
+   "L4",
+   "trasa Basia"
+  ]
+ ]
+}

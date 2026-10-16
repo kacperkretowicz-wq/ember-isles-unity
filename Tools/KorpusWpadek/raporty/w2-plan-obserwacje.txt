@@ -1,0 +1,19 @@
+# Obserwacja: plan W2 (koordynacja/review/w2-plan/plan-w2.json + rejestr-w2.json, 16.10.2026), etap 0
+# W2 to plan 'tylko lint i Python' — C# PlanLogicValidator go dziś NIE wczyta (ścieżki mają 'szerokosc' zamiast 'szerokosc_kafelki').
+# Nowe reguły pokazują, co zgłosiłby C# według swoich reguł L1–L13 po doprowadzeniu formatu. Do oceny przez W2: błąd planu czy reguła W1 nie pasuje do W2 (np. L6 dla rabat W2).
+SceneLogicLint — etap zakupów 0: 13 błędów, 170 ostrzeżeń
+  [BŁĄD] dane: Granica BOUND nie ma x/y/w/h — C# przyjmie (0,0) 1x1 i źle policzy płot, bramy i stopy. Uzupełnij obrys granicy; dalej liczę z obrysu wierzchołków płotu.
+  [BŁĄD] asset_rejestr: DK01 (daisy-ready): asset 'w2-11' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK02 (tulip-ready): asset 'w2-12' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK03 (marigold-ready): asset 'w2-14' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK06 (marigold-ready): asset 'w2-14' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK07 (daisy-ready): asset 'w2-11' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK08 (tulip-ready): asset 'w2-12' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK09 (marigold-ready): asset 'w2-14' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK10 (daisy-ready): asset 'w2-11' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK11 (tulip-ready): asset 'w2-12' nie służy do typu 'dekoracja'
+  [BŁĄD] asset_rejestr: DK16 (daisy-ready): asset 'w2-11' nie służy do typu 'dekoracja'
+  [BŁĄD] plot_otwory: Płot: obwód 80.0 kratek, przęsła 79.5, otwory 0.5, a bram 4 — dziura w płocie albo brama bez otworu.
+  [BŁĄD] grzadki_siatka: Blok grządek R: nierówne odstępy lub dziura w siatce (14 grządek na 7x5).
+WYNIK: NIE (są błędy logiki sceny)
+(pominięto ostrzeżenia: 18× dane 'szerokosc', ~150× asset warunkowy)
