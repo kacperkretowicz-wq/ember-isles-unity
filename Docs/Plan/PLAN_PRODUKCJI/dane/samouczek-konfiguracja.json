@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "start-3dni-config-v1",
+  "initialBeds": 6,
+  "giftGrowSeconds": 25,
+  "ordinaryGrowSeconds": 900,
+  "introductionGapSeconds": 600,
+  "maxSystemsFirstWeek": 3,
+  "hintIdleSeconds": 20,
+  "hintDismissalLimit": 2,
+  "notificationDailyLimit": 2,
+  "notificationsDefaultOptIn": false,
+  "coins": {
+    "startingCoins": 12,
+    "modelDaisySeedCost": 0,
+    "modelDaisyUnitQuote": 2,
+    "modelFirstPairCost": 40
+  },
+  "rewards": [
+    {
+      "key": "start",
+      "giftSeeds": 1,
+      "ordinarySeeds": 5,
+      "water": 24
+    },
+    {
+      "key": "replant",
+      "giftSeeds": 0,
+      "ordinarySeeds": 1,
+      "water": 0
+    }
+  ],
+  "modelSaleIntervalSeconds": 120,
+  "status": "PROPOZYCJA DO ODBIORU: tylko start i model testowy; nie konfiguracja cen produkcyjnych",
+  "economySource": "Modelowe ceny wejściowe z PLAN_PRODUKCJI: rosliny.csv daisy; biblia r.3.3 para rabat. W runtime wycena i zakup wyłącznie z istniejącej ekonomii straganu/rozbudowy (PR#48 stroi inny agent)."
+}

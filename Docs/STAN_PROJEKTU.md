@@ -1,6 +1,15 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
+
+## 16.10.2026 — start uszczuplony i samouczek D1–D3 (czysta logika sprawdzona, osobne zlecenie)
+
+- Worktree `/workspace/wt-start-samouczek`, gałąź `codex/start-samouczek-3dni`, baza `b2a15a2`. Zakres: specyfikacja 09, nowe dane samouczka, izolowana logika C#, testy NUnit i symulator offline. Bez integracji runtime, Unity, scen, prefabów, mapy v3 i zmian istniejącej ekonomii.
+- Odczytano plan, ustalenia Kacpra 15–16.10 i raport obserwacyjny Hay Day. Wzorce T13 otwarto z repo. Nowe parametry startu będą oznaczone jako propozycja do odbioru; sprzeczności trafią do dokumentu 09, bez przepisywania starszych decyzji.
+- Gotowe: [specyfikacja 09](Plan/PLAN_PRODUKCJI/09_START_I_SAMOUCZEK_3_DNI.md), 16 kroków JSON/CSV, jeden nowy plik parametrów monet, `Assets/Scripts/Onboarding/` z izolowanym asmdef/DTO, wspólne testy NUnit EditMode i `Tools/OnboardingSim/`. Propozycja: 12 monet, 1 szybkie + 5 zwykłych nasion stokrotki, obecne 24 wody; uprawa i stragan od startu, opcjonalna rozbudowa D2, utrwalenie w D3. Sprzeczności i pytania tak/nie w specyfikacji; bez zmiany starszych decyzji.
+- **Nowe uruchomienie 16.10, 20:08 CEST:** .NET Standard 2.1 / C# 9 core i .NET 8.0.318 runner kompilują się bez ostrzeżeń/błędów; `dotnet test`: **72 PASS, 0 FAIL/SKIP/INCONCLUSIVE** (64 wspólne + 8 modelu). Symulator 15/45/90 min oraz trzy warianty zerowych zasobów: 6/6 ukończone w D3, bez blokady, maks. 1 cel/nowość naraz, 3 systemy wliczając rdzeń, 0 monet offline. To model prowadzenia, nie test balansu straganu PR#48 ani test Unity.
+- Audyt **4180/4180** istniejących plików względem `b2a15a2` PASS, w tym 1860 LFS po SHA256. Sceny, prefaby, mapa v3, grafiki, ceny i narzędzia scen bez zmian. Nie uruchamiano Unity, nie otwierano profilu, 0 pakietów/kredytów, brak commit/push.
+- Pełny raport: [`Tools/OnboardingSim/Results/WYNIK.md`](../Tools/OnboardingSim/Results/WYNIK.md). Zapis do zleconego `/workspace/koordynacja/noc/codex-c-etap/WYNIK.md` zablokowany przez sandbox (`Read-only file system`); kopia w worktree gotowa dla koordynatora. Integracja runtime/UI/zapisu/migracji jest osobnym, jeszcze niewykonanym zakresem.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
 ## Bieżąca faza

@@ -1,0 +1,36 @@
+<Project>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+    <IsTestProject>true</IsTestProject>
+    <NUnitFrameworkPath Condition="'$(NUnitFrameworkPath)' == '' and '$(UnityEditorData)' != ''">$(UnityEditorData)/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net472/unity-custom/nunit.framework.dll</NUnitFrameworkPath>
+    <OnboardingResultsDirectory Condition="'$(OnboardingResultsDirectory)' == ''">$(MSBuildThisFileDirectory)Results</OnboardingResultsDirectory>
+    <OnboardingDotnetHost Condition="'$(OnboardingDotnetHost)' == '' and '$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</OnboardingDotnetHost>
+    <OnboardingDotnetHost Condition="'$(OnboardingDotnetHost)' == ''">$(MSBuildToolsPath)/../../dotnet</OnboardingDotnetHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Core/Onboarding.Core.csproj" />
+    <Compile Include="../../Assets/Tests/EditMode/Onboarding/*.cs" Link="Tests/%(Filename)%(Extension)" />
+    <Compile Include="*.cs" />
+    <Reference Include="nunit.framework"><HintPath>$(NUnitFrameworkPath)</HintPath><Private>true</Private></Reference>
+    <Content Include="../../Docs/Plan/PLAN_PRODUKCJI/dane/samouczek*.json" Link="Data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-3-dni.csv" Link="Data/samouczek-3-dni.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="RequireLocalNUnit" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(NUnitFrameworkPath)')" Text="Wskaż lokalny NUnit: -p:NUnitFrameworkPath=/pełna/ścieżka/nunit.framework.dll albo -p:UnityEditorData=/.../Editor/Data. Nie pobieramy pakietów." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <!-- Offline dotnet test: real NUnit runner, no NuGet test adapter or Unity process.
+       Override after SDK targets so dotnet test cannot silently succeed with zero tests. -->
+  <Target Name="VSTest" DependsOnTargets="Build">
+    <Error Condition="'$(VSTestTestCaseFilter)' != '' or '$(VSTestLogger)' != '' or '$(VSTestListTests)' == 'true'" Text="Runner offline NUnit nie obsługuje filtrów/loggerów/listowania VSTest. Uruchom dotnet test bez tych opcji; wynik XML zapisuje NUnit." />
+    <Exec Command="&quot;$(OnboardingDotnetHost)&quot; &quot;$(TargetPath)&quot; --test &quot;$(OnboardingResultsDirectory)&quot;" />
+  </Target>
+</Project>
