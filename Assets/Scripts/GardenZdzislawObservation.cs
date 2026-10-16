@@ -6,7 +6,7 @@ using UnityEngine;
 /// A native BlendTree gives the head/hand pose its actual left/right direction.
 /// </summary>
 [DisallowMultipleComponent]
-public sealed class GardenZdzislawObservation : MonoBehaviour
+public sealed partial class GardenZdzislawObservation : MonoBehaviour
 {
     public Animator animator;
     public GardenButterfly butterfly;
@@ -33,6 +33,7 @@ public sealed class GardenZdzislawObservation : MonoBehaviour
     {
         valid = animator && animator.runtimeAnimatorController && butterfly && gazeOrigin && visualRig && observationCamera;
         if (!valid) return;
+        InitializeT08();
         bool trigger=false, side=false;
         foreach(var parameter in animator.parameters)
         {
@@ -45,7 +46,7 @@ public sealed class GardenZdzislawObservation : MonoBehaviour
 
     void OnEnable()
     {
-        nextInspection=0; nextObservation=Time.time+firstReactionDelay;
+        nextInspection=0; nextObservation=Mathf.Max(nextObservation,Time.time+firstReactionDelay);
         visible=wasObserving=false;
     }
 
@@ -54,16 +55,20 @@ public sealed class GardenZdzislawObservation : MonoBehaviour
         visible=false;
         if(!valid || !animator || !animator.isActiveAndEnabled) return;
         animator.ResetTrigger(Observe);
-        if(IsObserving) animator.CrossFadeInFixedTime(Idle,.22f,0);
+        if(t08) animator.ResetTrigger(Note);
+        HideT08Props();
+        if(IsObserving || IsNoting) animator.CrossFadeInFixedTime(Idle,.22f,0);
         wasObserving=false;
     }
 
     void Update()
     {
         if(!valid || !animator.isActiveAndEnabled) return;
+        UpdateT08();
         bool observing=IsObserving;
         if(observing && !wasObserving) StartedObservations++;
         if(observing) lastProgress=animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+        if(t08 && observing && visible && lastProgress>=.94f && !animator.IsInTransition(0)) animator.SetTrigger(Note);
         if(!observing && wasObserving)
         {
             if(lastProgress >= .94f && visible) CompletedObservations++;
@@ -71,14 +76,15 @@ public sealed class GardenZdzislawObservation : MonoBehaviour
         }
         wasObserving=observing;
 
-        if(Time.time >= nextInspection)
+        if(Time.time >= nextInspection || observing || IsNoting)
         {
             visible=CanSeeButterfly();
             if(visible) targetSide=Direction();
             else
             {
                 animator.ResetTrigger(Observe);
-                if(observing) animator.CrossFadeInFixedTime(Idle,.24f,0);
+                if(t08) animator.ResetTrigger(Note);
+                if((observing || IsNoting) && (!animator.IsInTransition(0) || animator.GetNextAnimatorStateInfo(0).fullPathHash!=Idle)) animator.CrossFadeInFixedTime(Idle,.35f,0);
             }
             nextInspection=Time.time+.3f;
         }
@@ -91,10 +97,10 @@ public sealed class GardenZdzislawObservation : MonoBehaviour
 
     public bool RequestObservation()
     {
-        if(!valid || !animator.isActiveAndEnabled || animator.IsInTransition(0) ||
+        if(!valid || Time.time < nextObservation || !animator.isActiveAndEnabled || animator.IsInTransition(0) ||
             animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle || !CanSeeButterfly()) return false;
         targetSide=Direction(); animator.SetFloat(Side,targetSide); animator.SetTrigger(Observe);
-        nextObservation=Time.time+Mathf.Max(8f,repeatDelay);
+        nextObservation=Time.time+Mathf.Max(36f,repeatDelay);
         return true;
     }
 
