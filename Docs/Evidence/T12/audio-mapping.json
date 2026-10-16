@@ -1,0 +1,211 @@
+﻿[
+    {
+        "source":  "sfx/build.mp3",
+        "sourceSha256":  "2f26b610f241bb1d56a1ab7174009189f066ff695ba1400858bb500b65c8e4ef",
+        "bytes":  3179,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/chime.mp3",
+        "sourceSha256":  "4653a156e9a56ecafc2f5df3374c5b20e2fd225b2343e46c93c9152002eb34bd",
+        "bytes":  4747,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/close.mp3",
+        "sourceSha256":  "dfcdd51fd2e9324dff7dcdb1b13e436d711545b8a0e058fdc5f25bf6bded7b71",
+        "bytes":  2552,
+        "target":  "Assets/Resources/GardenAudio/close.mp3",
+        "signal":  "sheet closed",
+        "status":  "added T12",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "d314ddbe974b1bb4fa88ae839f67e2ea"
+    },
+    {
+        "source":  "sfx/coin.mp3",
+        "sourceSha256":  "67a73d99ab5ec4a39b52c1dc2cf10ebd8afa4003263e9e11f4dfc34d202f9318",
+        "bytes":  4747,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/collect.mp3",
+        "sourceSha256":  "3ecc0bf33369aff86659f440c3cdcd0aacfd2008f11794c56b87d755359beb51",
+        "bytes":  1925,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/error.mp3",
+        "sourceSha256":  "eccf6579ac8a61a077c3fd9beac38935fadd7ebc8c1412c4ae4245871fef555f",
+        "bytes":  2552,
+        "target":  "Assets/Resources/GardenAudio/overwater.mp3",
+        "signal":  "ActionCommitted water (flooded)",
+        "status":  "added T12",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "a0fd16d7204d42140a8f14a150e12b7d"
+    },
+    {
+        "source":  "sfx/harvest.mp3",
+        "sourceSha256":  "54aaa6160b6989a9b70e0207a2ff0e2e3450c453ecae924881bcacb15089c9d9",
+        "bytes":  8508,
+        "target":  "Assets/Audio/Garden/harvest.mp3",
+        "signal":  "ActionCommitted harvest",
+        "status":  "retained (existing 4)",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "e740c345bc8fe494d91e06ebd9c46fe4"
+    },
+    {
+        "source":  "sfx/open.mp3",
+        "sourceSha256":  "6c68fd50ff3f2b18be02fdd86fda80790e63ebc56d5b20cbe8ce28a4f163e29b",
+        "bytes":  3179,
+        "target":  "Assets/Resources/GardenAudio/open.mp3",
+        "signal":  "sheet opened",
+        "status":  "added T12",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "e0ba1e73909697242a47db66e069561f"
+    },
+    {
+        "source":  "sfx/page.mp3",
+        "sourceSha256":  "715b7741e6ab7a1971a2ef329f2574c0f1033c46003e1de47b72f4e72247f41b",
+        "bytes":  9135,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/plant.mp3",
+        "sourceSha256":  "24394e5a1302bf4dbbfee1a35ec87a95588b0c8e7db621d3be9a3651b8966816",
+        "bytes":  5687,
+        "target":  "Assets/Audio/Garden/plant.mp3",
+        "signal":  "Planted: plant",
+        "status":  "retained (existing 4)",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "682407a0dab10c2428db239d676d6c62"
+    },
+    {
+        "source":  "sfx/tap.mp3",
+        "sourceSha256":  "ea553fc1e2ad1bd02a4f69aab4a9fc6c76608922878cc5c8564a15cf1f7f8485",
+        "bytes":  1298,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/ui.mp3",
+        "sourceSha256":  "cf52df9bc1039bd2711048d66055204b32d6b6629c5e12ca0e39613cfd3d5aa3",
+        "bytes":  1298,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "sfx/unlock.mp3",
+        "sourceSha256":  "2bc1d68db54e93005a18d95a95bd9d6c046b97dfb5d38f42cf1f1bb77f4c00de",
+        "bytes":  6627,
+        "target":  "Assets/Audio/Garden/unlock.mp3",
+        "signal":  "ProgressionChanged",
+        "status":  "retained (existing 4)",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "1b21d21a85287b9419531bb1f13c4ecc"
+    },
+    {
+        "source":  "touch/grow.mp3",
+        "sourceSha256":  "4820489c1f7e7c6003f9c3fac85faffa71029cc89b7f34aff5c3ebef95e484ea",
+        "bytes":  2865,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "touch/harvest.mp3",
+        "sourceSha256":  "bb4e85bc65ddb423397d173edccb3c51d02171f9f53870d139f1d1151c651998",
+        "bytes":  4432,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "touch/land.mp3",
+        "sourceSha256":  "c5d2326dae675a9be0bad420a1a999ec380637e9a657d5b3b8e2d5fc94d6776b",
+        "bytes":  11015,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "touch/sparkle.mp3",
+        "sourceSha256":  "0710c6b7cc299840d31968f19edbc63d43fbe01ab10983c06319368d0e14bd6c",
+        "bytes":  2238,
+        "target":  null,
+        "signal":  null,
+        "status":  "retained source only; no new gameplay signal required in T12",
+        "byteIdentical":  null,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  null
+    },
+    {
+        "source":  "touch/tap.mp3",
+        "sourceSha256":  "ff400b86377fd0d14fe0bd06d29b8b1000122c411f9ef68cd7e08a61c45b6f03",
+        "bytes":  984,
+        "target":  "Assets/Resources/GardenAudio/tap.mp3",
+        "signal":  "audio settings open/close",
+        "status":  "added T12",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "64dea7ff44c85ff44b4053892e0fb5a0"
+    },
+    {
+        "source":  "touch/water.mp3",
+        "sourceSha256":  "13837de42e4ecabd4933d428948b14c3ea3d95f876c792f9951ddc6c0e7dd1a7",
+        "bytes":  2551,
+        "target":  "Assets/Audio/Garden/water.mp3",
+        "signal":  "ActionCommitted water (not flooded)",
+        "status":  "retained (existing 4)",
+        "byteIdentical":  true,
+        "license":  "Kenney CC0; retained local license files",
+        "targetGuid":  "564d53cb7f283544aacff90a00d274c7"
+    }
+]

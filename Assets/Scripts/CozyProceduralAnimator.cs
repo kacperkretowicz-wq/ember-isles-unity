@@ -11,6 +11,8 @@ public sealed class CozyProceduralAnimator : MonoBehaviour
     public float hopHeight=.07f,walkFrequency=7f,waddleDegrees=3f;
     public float breathing=.008f;
     public bool idleHop;
+    public bool reducedMotion;
+    public void SetReducedMotion(bool value) => reducedMotion=value;
     public enum WorkLoop {None,Water,Berries,Feed,Fish}
     public WorkLoop work;
     public bool IsWalking{get;private set;}
@@ -37,6 +39,7 @@ public sealed class CozyProceduralAnimator : MonoBehaviour
         else{sy=1+Mathf.Sin(Time.time*1.8f+transform.GetSiblingIndex())*breathing;if(idleHop){float cycle=Time.time%2.8f;h=cycle<.65f?Mathf.Sin(cycle/.65f*Mathf.PI)*hopHeight:0;float air=h/Mathf.Max(.001f,hopHeight);sx=Mathf.Lerp(1.04f,.96f,air);sy=Mathf.Lerp(.96f,1.06f,air);}}
         // Station work can explicitly request a presentation loop without awarding resources.
         if(!IsWalking&&work!=WorkLoop.None){float beat=Mathf.Sin(Time.time*3.4f);angle=beat*(work==WorkLoop.Fish?1.4f:2.1f);sx=1+beat*.012f;sy+=Mathf.Abs(beat)*.012f;}
+        if(reducedMotion){h=angle=0;sx=sy=1;}
         previousHop=h;HopOffset=h;ShadowScale=1-h/Mathf.Max(.001f,hopHeight)*.26f;
         visuals.localPosition=restPosition+Vector3.up*(h/Mathf.Max(.001f,Mathf.Abs(transform.lossyScale.y)));visuals.localRotation=restRotation*Quaternion.Euler(0,0,angle);
         visuals.localScale=new Vector3(restScale.x*sx,restScale.y*sy,restScale.z);

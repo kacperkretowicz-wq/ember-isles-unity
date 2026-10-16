@@ -1,0 +1,1915 @@
+{
+  "unity": "6000.6.5f1",
+  "validationProject": "Library/T07/Validation",
+  "normalization": "CRLF to LF comparison in addition to raw SHA256",
+  "files": [
+    {
+      "path": "Assets/Editor/CozyAiAssetPipeline.cs",
+      "sourceSHA256": "e1593cd63ca2521edc1e11d084440d6012710b9bd3445d8fb4e2682d9080606e",
+      "validationSHA256": "e1593cd63ca2521edc1e11d084440d6012710b9bd3445d8fb4e2682d9080606e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyAiAssetPipeline.cs.meta",
+      "sourceSHA256": "fe03db42e5d693ca001d4fef0b8214f4b7211d3c31eb496b637fa2ec1981b6a8",
+      "validationSHA256": "fe03db42e5d693ca001d4fef0b8214f4b7211d3c31eb496b637fa2ec1981b6a8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyAssetPostprocessor.cs",
+      "sourceSHA256": "4922ada97565ee0fb18d2a5afbfdcdd9614dff021f310f6687bddf150243056c",
+      "validationSHA256": "318169154ac2b9aea268b879a41997832c05c735a0e9c5e79a99b2382a9c17c6",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/CozyAssetPostprocessor.cs.meta",
+      "sourceSHA256": "0e3a262b87b2907caf9d96eec05180e0a826bdd99f05e82e5d1843b08f32644b",
+      "validationSHA256": "0e3a262b87b2907caf9d96eec05180e0a826bdd99f05e82e5d1843b08f32644b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+      "sourceSHA256": "18fe92e6980a8d09deba0ef1c77ca931a7fd35e91dd204d1ca4436afa6040d01",
+      "validationSHA256": "18fe92e6980a8d09deba0ef1c77ca931a7fd35e91dd204d1ca4436afa6040d01",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyLayeredRigBuilder.cs.meta",
+      "sourceSHA256": "1fb2ffefff5f5e8d24e612f6b07a3a2b463320488508059e6b65a31f9d25aab7",
+      "validationSHA256": "1fb2ffefff5f5e8d24e612f6b07a3a2b463320488508059e6b65a31f9d25aab7",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceLayerCutter.cs",
+      "sourceSHA256": "bb34cf3c7f9c15624938c1caddffcbf8f011c94f621db0158dd9cceb01471b9d",
+      "validationSHA256": "bb34cf3c7f9c15624938c1caddffcbf8f011c94f621db0158dd9cceb01471b9d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceLayerCutter.cs.meta",
+      "sourceSHA256": "43f38f4824caa4226ab01e2c96c62c8a756e920e340ca9692797716cca8afed0",
+      "validationSHA256": "43f38f4824caa4226ab01e2c96c62c8a756e920e340ca9692797716cca8afed0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferencePlayerInstaller.cs",
+      "sourceSHA256": "ecf43f3d9e415cdc54525567fdcade445ade1e9942ece2e04711270394a9b999",
+      "validationSHA256": "ecf43f3d9e415cdc54525567fdcade445ade1e9942ece2e04711270394a9b999",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferencePlayerInstaller.cs.meta",
+      "sourceSHA256": "2ef0b7e603dc3fdfaa0b2ceceefc26e919edec8f51e35c6fc21ceb4e9bc2c46b",
+      "validationSHA256": "2ef0b7e603dc3fdfaa0b2ceceefc26e919edec8f51e35c6fc21ceb4e9bc2c46b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceToolCutter.cs",
+      "sourceSHA256": "2a1a6ceeb2dde12c1fcc4a8a6fff31f1991afa001b0454910971eebfbebe394b",
+      "validationSHA256": "a29498f0dca8449cd074e454f9c4cf65c4e61ea26df0b058901bb041e148272a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/CozyReferenceToolCutter.cs.meta",
+      "sourceSHA256": "5b8ac2bf7d692cbb6716dc69342eab6bdd03e8700f4bc833fb7db1e532cc851e",
+      "validationSHA256": "5b8ac2bf7d692cbb6716dc69342eab6bdd03e8700f4bc833fb7db1e532cc851e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.BasiaT07.cs",
+      "sourceSHA256": "d4ac9290982313cc5260790e4e2c246ebd7b0063945b9d9346237aefb1944e44",
+      "validationSHA256": "d4ac9290982313cc5260790e4e2c246ebd7b0063945b9d9346237aefb1944e44",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.BasiaT07.cs.meta",
+      "sourceSHA256": "c1e75e5298dcaa499f459651959704c758aa613e96b5ac8ad94a0c3f840b77aa",
+      "validationSHA256": "c1e75e5298dcaa499f459651959704c758aa613e96b5ac8ad94a0c3f840b77aa",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.cs",
+      "sourceSHA256": "45da188014e96801c7eea2d90fd7bda22298b2171566455ab81e5c2b50b193f3",
+      "validationSHA256": "45da188014e96801c7eea2d90fd7bda22298b2171566455ab81e5c2b50b193f3",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyRigAndAnimationBuilder.cs.meta",
+      "sourceSHA256": "8e16d27e3158ab417cd43c061ee7954582be407818526ad07d913428ca712f75",
+      "validationSHA256": "8e16d27e3158ab417cd43c061ee7954582be407818526ad07d913428ca712f75",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyStationLayerBuilder.cs",
+      "sourceSHA256": "127174c63241a878df1e8959cb6f113678285fff837ebbafd152c0e4dfd302a1",
+      "validationSHA256": "8171c5e9a8d1b87d5d87a1b65bebbc4b206e3b9abbc0e076ac2c80ffb6e1ba15",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/CozyStationLayerBuilder.cs.meta",
+      "sourceSHA256": "9fbc5347fbf03affd20f35f3048c0caa03e2d8c90cc85fb0c3772f76c51297eb",
+      "validationSHA256": "9fbc5347fbf03affd20f35f3048c0caa03e2d8c90cc85fb0c3772f76c51297eb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyVFXAndBubbleFactory.cs",
+      "sourceSHA256": "76e72089f982e791b031018bebee9fb814e1a93b9720ff458fdd6c1f96cc34ca",
+      "validationSHA256": "76e72089f982e791b031018bebee9fb814e1a93b9720ff458fdd6c1f96cc34ca",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyVFXAndBubbleFactory.cs.meta",
+      "sourceSHA256": "07ce9b2fdd7041f37571ad39ee78239f1dc9fc41b1e48bd15d45dd8e7c9800bb",
+      "validationSHA256": "07ce9b2fdd7041f37571ad39ee78239f1dc9fc41b1e48bd15d45dd8e7c9800bb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyVfxReferenceCutter.cs",
+      "sourceSHA256": "d1e4bbad666ae621819814037137c6894504af043446d3422d42a2ab5252a468",
+      "validationSHA256": "d1e4bbad666ae621819814037137c6894504af043446d3422d42a2ab5252a468",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyVfxReferenceCutter.cs.meta",
+      "sourceSHA256": "79fb3b0d818b829568c0a30e079a2b73cd2c74fbec9ac4e31eba7ca8ddcd2e78",
+      "validationSHA256": "79fb3b0d818b829568c0a30e079a2b73cd2c74fbec9ac4e31eba7ca8ddcd2e78",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyWorkInstaller.cs",
+      "sourceSHA256": "5d99a0f887b21b7419ff59e1a4358060f83c6ef31ba37785faf5808d6695daa7",
+      "validationSHA256": "5d99a0f887b21b7419ff59e1a4358060f83c6ef31ba37785faf5808d6695daa7",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/CozyWorkInstaller.cs.meta",
+      "sourceSHA256": "fd30da629134452e6454f253ec78350f4215d29b5ff1ac008111eec070d99ce8",
+      "validationSHA256": "fd30da629134452e6454f253ec78350f4215d29b5ff1ac008111eec070d99ce8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/EmberInboxImporter.cs",
+      "sourceSHA256": "eb3b406d312540e15b7964311f833d8bbe68bec828dc360fb39cadb9ac81e4a7",
+      "validationSHA256": "eb3b406d312540e15b7964311f833d8bbe68bec828dc360fb39cadb9ac81e4a7",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/EmberInboxImporter.cs.meta",
+      "sourceSHA256": "01ea9eb2697c743bf38f566a5fc8fea96096d8354705a1bcd69a0e72f91c6e78",
+      "validationSHA256": "01ea9eb2697c743bf38f566a5fc8fea96096d8354705a1bcd69a0e72f91c6e78",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/EmberLibraryWindow.cs",
+      "sourceSHA256": "cb522171587147314a30a2447ade77dc303ca6489dbac7129dacad25e0a97fb1",
+      "validationSHA256": "0ed9658d0d9139a0d3bafd96f62f6d1c49f79c1012e8ccfc1d32f1d80c494172",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/EmberLibraryWindow.cs.meta",
+      "sourceSHA256": "338dbae7942c53b12bb5f57ff83bb826a0953c59fc6b5750aca41cc12ea475ca",
+      "validationSHA256": "338dbae7942c53b12bb5f57ff83bb826a0953c59fc6b5750aca41cc12ea475ca",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/Evidence.meta",
+      "sourceSHA256": "925f81374a8931219ad21482862e3ba369c178af97da72e5ec93e93e80914997",
+      "validationSHA256": "925f81374a8931219ad21482862e3ba369c178af97da72e5ec93e93e80914997",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/Evidence/progression-source-cases.json",
+      "sourceSHA256": "48304613d6331f582347e23dd667d013fb1cb382fd9673277ca5bedcb344ce6a",
+      "validationSHA256": "52f37472c48c051e8758c6d4f69c4bcd3d687473b48010ba94eb6afc2dc6a2d5",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/Evidence/progression-source-cases.json.meta",
+      "sourceSHA256": "e6a5a5c1ee2e684d22e04ac9cbaf4e8708e0f8406d351180b34e087fd4448909",
+      "validationSHA256": "e6a5a5c1ee2e684d22e04ac9cbaf4e8708e0f8406d351180b34e087fd4448909",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/GardenCatalogCareMigration.cs",
+      "sourceSHA256": "e1aba9da4fca3b85ce3b2a109bb75f6b6bccb0797254b84c430e24e48614fdb9",
+      "validationSHA256": "bfbb5b63827b8610e3d4362aeae0928e6b2ff9b7949c4ab966cf90f6c5c5a11e",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/GardenCatalogCareMigration.cs.meta",
+      "sourceSHA256": "13f427cf4c43b19b1c5e79a089fbabeea844dab5fc39f13e632d8d2872462752",
+      "validationSHA256": "13f427cf4c43b19b1c5e79a089fbabeea844dab5fc39f13e632d8d2872462752",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/GardenSpriteAtlasPrebuild.cs",
+      "sourceSHA256": "494755e55eff1507db71e2ccfa2382b430e6a77360ba183ab156685cc36b647c",
+      "validationSHA256": "e20ba188442abcce1c9f6f874692ef6ca8e376e4c976869c87b9564dfcbf7582",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/GardenSpriteAtlasPrebuild.cs.meta",
+      "sourceSHA256": "5b24e0952fcb58399dae2211a6837f01b6be6694477e6e93a3d640a22444b44b",
+      "validationSHA256": "5b24e0952fcb58399dae2211a6837f01b6be6694477e6e93a3d640a22444b44b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/GardenZdzislawT08Builder.cs",
+      "sourceSHA256": "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94",
+      "validationSHA256": "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/GardenZdzislawT08Builder.cs.meta",
+      "sourceSHA256": "0a0206702b11000c480c510fd4e73f28a943030c29f45b35c5ae42abe4e28507",
+      "validationSHA256": "0a0206702b11000c480c510fd4e73f28a943030c29f45b35c5ae42abe4e28507",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/ImproveMainResidents.cs",
+      "sourceSHA256": "1f2916ed6d3cc3d94e22d2f756dd584a3c49fefb0bb120886739064467f0b3f1",
+      "validationSHA256": "91c0959f3ec7f9cdb1e1025f144d2535a0e72ac7c4f379d506a013822966ba25",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/ImproveMainResidents.cs.meta",
+      "sourceSHA256": "bf39ae5b0f52b0c888014d65f8d039aab04bdfaa85aafb3ee2e516d2da2d1870",
+      "validationSHA256": "bf39ae5b0f52b0c888014d65f8d039aab04bdfaa85aafb3ee2e516d2da2d1870",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/ProjectAuditorWindow.cs",
+      "sourceSHA256": "77668794ae039757acb74f586bebc52a40b3b52aec5fd46fc3409d2fb2aef707",
+      "validationSHA256": "77668794ae039757acb74f586bebc52a40b3b52aec5fd46fc3409d2fb2aef707",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/ProjectAuditorWindow.cs.meta",
+      "sourceSHA256": "e15c6be6018b98209d098c9eba1cc8f83d3ec9343518d37561c8827d6d2daf43",
+      "validationSHA256": "e15c6be6018b98209d098c9eba1cc8f83d3ec9343518d37561c8827d6d2daf43",
+      "equal": true
+    },
+    {
+      "path": "Assets/Editor/SceneAutoFixer.cs",
+      "sourceSHA256": "18b056a11c61fa34d0e9032545d94b230897d8ac8f1f4d99674b9e2bcc1405d3",
+      "validationSHA256": "5e20f6584908159cc774c03de7efc5a80f9329d69ad9d92bb96d8529d2dd24e3",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Editor/SceneAutoFixer.cs.meta",
+      "sourceSHA256": "bbc9e8954639b4cd2588aee4a0c110c9950245a3806446ee924fd83185a97044",
+      "validationSHA256": "bbc9e8954639b4cd2588aee4a0c110c9950245a3806446ee924fd83185a97044",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Basia.meta",
+      "sourceSHA256": "ec908b2c71a707e151228edbd83f8103483727bdc23058bbefd94c34508ec4b5",
+      "validationSHA256": "ec908b2c71a707e151228edbd83f8103483727bdc23058bbefd94c34508ec4b5",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07.anim",
+      "sourceSHA256": "558d369011ab93053731b5523c064f9c27854d11e0c1d3f315ffb3f3a02d78ba",
+      "validationSHA256": "558d369011ab93053731b5523c064f9c27854d11e0c1d3f315ffb3f3a02d78ba",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07.anim.meta",
+      "sourceSHA256": "4c7048af4b27b251eaea1e30bc831838c9deb7bcf061e3dc13b0ad05ad107628",
+      "validationSHA256": "4c7048af4b27b251eaea1e30bc831838c9deb7bcf061e3dc13b0ad05ad107628",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07_Visuals.anim",
+      "sourceSHA256": "469267313cee108f7b776d1f0f319ffb8a85e5305192406d23dfbf12168e0c8e",
+      "validationSHA256": "469267313cee108f7b776d1f0f319ffb8a85e5305192406d23dfbf12168e0c8e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Basia/Basia_ArrangeBouquet_T07_Visuals.anim.meta",
+      "sourceSHA256": "d7e0ee938e9703c21e337833b95f2721442d93f1361f7ef94b40d306d98bb878",
+      "validationSHA256": "d7e0ee938e9703c21e337833b95f2721442d93f1361f7ef94b40d306d98bb878",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/BillingMode.json",
+      "sourceSHA256": "7b15cfeef90aebae19207b130175fbc1726b66f7d42d105abc0426cee002ba92",
+      "validationSHA256": "7b15cfeef90aebae19207b130175fbc1726b66f7d42d105abc0426cee002ba92",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/BillingMode.json.meta",
+      "sourceSHA256": "8e40afcf92e5c33f313a30aa99a412d1f8e9070db45bf7b246954a6a333d16db",
+      "validationSHA256": "8e40afcf92e5c33f313a30aa99a412d1f8e9070db45bf7b246954a6a333d16db",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/GDKEditionAutoGen.meta",
+      "sourceSHA256": "e096c6beb07bcc0160f0f93b3095d6185c6900cd41891160995eb4f4d7da9d23",
+      "validationSHA256": "c2b94ba7ed83c8c70536dfa952902c42bb71bb27d0c26b2391c278edaa753464",
+      "equal": false,
+      "equalNormalized": false
+    },
+    {
+      "path": "Assets/Resources/GDKEditionAutoGen/GDKEdition.asset",
+      "sourceSHA256": "73e059fec8b18323539f123acef9b64fc7ae5b4e27eb5814fbe1277e99c18f98",
+      "validationSHA256": "73e059fec8b18323539f123acef9b64fc7ae5b4e27eb5814fbe1277e99c18f98",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/GDKEditionAutoGen/GDKEdition.asset.meta",
+      "sourceSHA256": "e7f3b5d93fbb3d26e0ecefef4fa79791b890b958e5fed6731ba60dc2509bc184",
+      "validationSHA256": "ce34ee66276ed5facab5c7d27113598ffc4d5b802083404bfe964f30734821fa",
+      "equal": false,
+      "equalNormalized": false
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw.meta",
+      "sourceSHA256": "26a48c7d85c77dbd5db84a6d8be8a79a1f4211dfceebbef5c502908fbb3a282a",
+      "validationSHA256": "93cd40335b7d3bbd9e56c1364d64059459f03e095c74c95f7c57f45d80db6241",
+      "equal": false,
+      "equalNormalized": false
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08.controller",
+      "sourceSHA256": "064458244d07eb72388dbaed1f71d8e2c09925415ecaff041e4098c1e88250a8",
+      "validationSHA256": "064458244d07eb72388dbaed1f71d8e2c09925415ecaff041e4098c1e88250a8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08.controller.meta",
+      "sourceSHA256": "91324207e97ebc9139caea5e210c6f3064380b26aaea4f73cc1145c20b3f49ea",
+      "validationSHA256": "91324207e97ebc9139caea5e210c6f3064380b26aaea4f73cc1145c20b3f49ea",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft.anim",
+      "sourceSHA256": "544554bb18568628e8526539ea22caec9e028802646826756c68de736f2b4376",
+      "validationSHA256": "544554bb18568628e8526539ea22caec9e028802646826756c68de736f2b4376",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft.anim.meta",
+      "sourceSHA256": "09a96e3a36dd0b6b48621629b4b3ebaef80bf0a38bb653e209567f4f0acbfd22",
+      "validationSHA256": "09a96e3a36dd0b6b48621629b4b3ebaef80bf0a38bb653e209567f4f0acbfd22",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft_Visuals.anim",
+      "sourceSHA256": "4c187936760758354ac8ef5a6b19a243886fd41e1e286b5054da2968f8064c36",
+      "validationSHA256": "4c187936760758354ac8ef5a6b19a243886fd41e1e286b5054da2968f8064c36",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft_Visuals.anim.meta",
+      "sourceSHA256": "6442eb2b55e124eb3b834db48d3fccc0bf330561c7bfae9ed296d6a28504c56d",
+      "validationSHA256": "6442eb2b55e124eb3b834db48d3fccc0bf330561c7bfae9ed296d6a28504c56d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight.anim",
+      "sourceSHA256": "2244fc43834c64c8c50fa84a8d15ddc00f0f584f3b8ccb77b57b9857463a241d",
+      "validationSHA256": "2244fc43834c64c8c50fa84a8d15ddc00f0f584f3b8ccb77b57b9857463a241d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight.anim.meta",
+      "sourceSHA256": "2fcc6c5be5200351ef09949b0ed2559a66672a3cb447964492eeb91c8a25bf34",
+      "validationSHA256": "2fcc6c5be5200351ef09949b0ed2559a66672a3cb447964492eeb91c8a25bf34",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight_Visuals.anim",
+      "sourceSHA256": "c32c612b91605da6c648d0b4b241b64713b99f6a8f434049d0e11879f48bc28e",
+      "validationSHA256": "c32c612b91605da6c648d0b4b241b64713b99f6a8f434049d0e11879f48bc28e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight_Visuals.anim.meta",
+      "sourceSHA256": "59d135634a071679a3e3af0db5a80b3ca75a2168450029ec46aca4b1f1ff7d72",
+      "validationSHA256": "59d135634a071679a3e3af0db5a80b3ca75a2168450029ec46aca4b1f1ff7d72",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting.anim",
+      "sourceSHA256": "7c7c3fe591702cfc951edc648de61dbe8d9a03ceb4719d1dc153e045d63c44a8",
+      "validationSHA256": "7c7c3fe591702cfc951edc648de61dbe8d9a03ceb4719d1dc153e045d63c44a8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting.anim.meta",
+      "sourceSHA256": "ec6412990a9b56da1e15552a396e38087d18f9d127e0dcf72e37c3dc83f6f524",
+      "validationSHA256": "ec6412990a9b56da1e15552a396e38087d18f9d127e0dcf72e37c3dc83f6f524",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting_Visuals.anim",
+      "sourceSHA256": "50e585b706b000b663f31f181fd9edb5f707e88f26e39d61791d9df60246e648",
+      "validationSHA256": "50e585b706b000b663f31f181fd9edb5f707e88f26e39d61791d9df60246e648",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting_Visuals.anim.meta",
+      "sourceSHA256": "2f993742e90af3afc60112e24359f88fd83c1c1e6a44daad52e92072f806a3b9",
+      "validationSHA256": "2f993742e90af3afc60112e24359f88fd83c1c1e6a44daad52e92072f806a3b9",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle.anim",
+      "sourceSHA256": "ef88dc7a02a47e49bcc54f3584cbcd7b9d15d4c3bcf04f140dfb8ae40e8cb6f4",
+      "validationSHA256": "ef88dc7a02a47e49bcc54f3584cbcd7b9d15d4c3bcf04f140dfb8ae40e8cb6f4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle.anim.meta",
+      "sourceSHA256": "905560224431fc3d303b3561a962f5318a1855e1145ddc1ce3b313a7642d4e3c",
+      "validationSHA256": "905560224431fc3d303b3561a962f5318a1855e1145ddc1ce3b313a7642d4e3c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle_Visuals.anim",
+      "sourceSHA256": "9eb486fb0f2f0f401d53c003ed312bff9a60116f1498c30e2295337ebe70dbaa",
+      "validationSHA256": "9eb486fb0f2f0f401d53c003ed312bff9a60116f1498c30e2295337ebe70dbaa",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle_Visuals.anim.meta",
+      "sourceSHA256": "f355c1b64a711a0cc76320be3dd1a7fbb2b05794380720b1e2b85239ab51c017",
+      "validationSHA256": "f355c1b64a711a0cc76320be3dd1a7fbb2b05794380720b1e2b85239ab51c017",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note.anim",
+      "sourceSHA256": "4689c464caf73a0ae28fdd8073242ad10e7b0f43df0324fd4372d0db75d31918",
+      "validationSHA256": "4689c464caf73a0ae28fdd8073242ad10e7b0f43df0324fd4372d0db75d31918",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note.anim.meta",
+      "sourceSHA256": "5efeb0a9180ae14e99c50e36c7c61a1d586bfa66b62ac62699c8cfdfc876f332",
+      "validationSHA256": "5efeb0a9180ae14e99c50e36c7c61a1d586bfa66b62ac62699c8cfdfc876f332",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note_Visuals.anim",
+      "sourceSHA256": "40c087037378789caf4690959e602de207ffa32ebb10fcd9556a0579a9fcb280",
+      "validationSHA256": "40c087037378789caf4690959e602de207ffa32ebb10fcd9556a0579a9fcb280",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note_Visuals.anim.meta",
+      "sourceSHA256": "f8bd1d4d3ca92becb0509bdf6fc18225c6b207a3c84e0c48b91bb3e22d13621b",
+      "validationSHA256": "f8bd1d4d3ca92becb0509bdf6fc18225c6b207a3c84e0c48b91bb3e22d13621b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft.anim",
+      "sourceSHA256": "a3ee3439d3d6f67726b26ac415be3ab4709244eb491705eca18d48e1f8893426",
+      "validationSHA256": "a3ee3439d3d6f67726b26ac415be3ab4709244eb491705eca18d48e1f8893426",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft.anim.meta",
+      "sourceSHA256": "51c0c44afba06ab12a91cd3e291b92415746c9cce7c2af28029e0341e757aec0",
+      "validationSHA256": "51c0c44afba06ab12a91cd3e291b92415746c9cce7c2af28029e0341e757aec0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft_Visuals.anim",
+      "sourceSHA256": "5cfe4f52222516510466ef6ea1752d7a592ff56b36acd81f2552bd1c26c038cc",
+      "validationSHA256": "5cfe4f52222516510466ef6ea1752d7a592ff56b36acd81f2552bd1c26c038cc",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft_Visuals.anim.meta",
+      "sourceSHA256": "2c998190b7669d914b7bff2318d6131ff8821eec69ad4628c6dc0906988ba79a",
+      "validationSHA256": "2c998190b7669d914b7bff2318d6131ff8821eec69ad4628c6dc0906988ba79a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight.anim",
+      "sourceSHA256": "e4d432ba38989345366ed6a714cb3500e44f8164261a98ea8bb3d657812001eb",
+      "validationSHA256": "e4d432ba38989345366ed6a714cb3500e44f8164261a98ea8bb3d657812001eb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight.anim.meta",
+      "sourceSHA256": "dd9f73b02e094b6124ef94c6801d6307a51bdc60ad78a458bad9be6905961d71",
+      "validationSHA256": "dd9f73b02e094b6124ef94c6801d6307a51bdc60ad78a458bad9be6905961d71",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight_Visuals.anim",
+      "sourceSHA256": "dbe995d00c382b0e806ecac0b141f354b76aadd8b5f96dc5986a515533756196",
+      "validationSHA256": "dbe995d00c382b0e806ecac0b141f354b76aadd8b5f96dc5986a515533756196",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight_Visuals.anim.meta",
+      "sourceSHA256": "630ea632152e08df3cdd1bab5dc2bb124e11d1afb7f6214dc1e19de0a01205f0",
+      "validationSHA256": "630ea632152e08df3cdd1bab5dc2bb124e11d1afb7f6214dc1e19de0a01205f0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Visuals.controller",
+      "sourceSHA256": "36850bd4dcbcbe69135e149e3140216373bde3cca9ca56e07ca07e6fc412daec",
+      "validationSHA256": "36850bd4dcbcbe69135e149e3140216373bde3cca9ca56e07ca07e6fc412daec",
+      "equal": true
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Visuals.controller.meta",
+      "sourceSHA256": "305b3bb04ad23feeab1f6188dbb0f70f4dd29034908fd0d5f5c5f79fade70e4c",
+      "validationSHA256": "305b3bb04ad23feeab1f6188dbb0f70f4dd29034908fd0d5f5c5f79fade70e4c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scenes/MojOgrodekSprite.unity",
+      "sourceSHA256": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+      "validationSHA256": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scenes/MojOgrodekSprite.unity.meta",
+      "sourceSHA256": "04d9e0f81fcfe6f0a44f7bfd3fe8f2141847681677a2cdd7497a604608a83d25",
+      "validationSHA256": "04d9e0f81fcfe6f0a44f7bfd3fe8f2141847681677a2cdd7497a604608a83d25",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyLayeredCharacter.cs",
+      "sourceSHA256": "f9e433cc132cd07640a13a6bcf8e0ca7f6f1e793d63c5fcbe967868b7a47fc2e",
+      "validationSHA256": "f9e433cc132cd07640a13a6bcf8e0ca7f6f1e793d63c5fcbe967868b7a47fc2e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyLayeredCharacter.cs.meta",
+      "sourceSHA256": "63f0ab9a628d5eccb8f4b8755ee04524f7c96966d8825652f6982f2e4faf3144",
+      "validationSHA256": "63f0ab9a628d5eccb8f4b8755ee04524f7c96966d8825652f6982f2e4faf3144",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerRoutine.cs",
+      "sourceSHA256": "3e4fbd4db321fda2c2c1d7cf64354ce4f5565fe9f98bf236b0b85aa70ac20b82",
+      "validationSHA256": "3e4fbd4db321fda2c2c1d7cf64354ce4f5565fe9f98bf236b0b85aa70ac20b82",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerRoutine.cs.meta",
+      "sourceSHA256": "58bb44edc492ea00e75d67a578374a32a9ca6ca4a2970155d26c4998c842a927",
+      "validationSHA256": "58bb44edc492ea00e75d67a578374a32a9ca6ca4a2970155d26c4998c842a927",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerWork.cs",
+      "sourceSHA256": "cdd115a04e20862ad18c2bbbcb08c1c6c58ab5bedabae9a6586529fab69d2ad4",
+      "validationSHA256": "cdd115a04e20862ad18c2bbbcb08c1c6c58ab5bedabae9a6586529fab69d2ad4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyPlayerWork.cs.meta",
+      "sourceSHA256": "52081d40a556a13d7a39a40cd0924a80285381486aafd7b455fdd39db55d3369",
+      "validationSHA256": "52081d40a556a13d7a39a40cd0924a80285381486aafd7b455fdd39db55d3369",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyProceduralAnimator.cs",
+      "sourceSHA256": "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a",
+      "validationSHA256": "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyProceduralAnimator.cs.meta",
+      "sourceSHA256": "1517971980abb21559e7ea75eef921aa8921b499c157b9edd400b033d81cd1cc",
+      "validationSHA256": "1517971980abb21559e7ea75eef921aa8921b499c157b9edd400b033d81cd1cc",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyResident.cs",
+      "sourceSHA256": "6336e621549b4e03de373d2639f7c69ee1399903868578cb9f179a10a903038d",
+      "validationSHA256": "387ea5a2321b1a3afbbcda191cec6bd6ac6e5d1dfa4c55cd407ee2262df49e7b",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/CozyResident.cs.meta",
+      "sourceSHA256": "ef60d737fa26f028e4768002b8c6bcfc06b4120d996a7e8aa5d4f8664407c1f0",
+      "validationSHA256": "ef60d737fa26f028e4768002b8c6bcfc06b4120d996a7e8aa5d4f8664407c1f0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyVfxController.cs",
+      "sourceSHA256": "d82ee638867c238c698b08eb313e3b7387b602b1d51bbffc567c35934a1ce342",
+      "validationSHA256": "06fef599e963efd2e4412ca97f0f5f5c93d01e7ca110e887265dc9d49f9e9e70",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/CozyVfxController.cs.meta",
+      "sourceSHA256": "7a40abc1d94f9df74e38043c869d25b36e683f2438130dcfca109f13afb25cf6",
+      "validationSHA256": "7a40abc1d94f9df74e38043c869d25b36e683f2438130dcfca109f13afb25cf6",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldDepth.cs",
+      "sourceSHA256": "62d81a846013009ad8fe97500a657886b0a88f865ac4c0679408c47669c4b029",
+      "validationSHA256": "73e240d5ffee1bb5773ba8a7e7cb43af4d2baa3ca4a0e7a65024b19e069861a6",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldDepth.cs.meta",
+      "sourceSHA256": "ef227db0404efe2a4e7cff159cf02a2026a827ff9d670b2e4b45295049b4afb4",
+      "validationSHA256": "ef227db0404efe2a4e7cff159cf02a2026a827ff9d670b2e4b45295049b4afb4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldLayout.cs",
+      "sourceSHA256": "4c01256be66d16844578e93597db105175ed6d1cf5b15077481977f5be2291bf",
+      "validationSHA256": "2f5ba40976b65835b6c69358f6e730cde5910590b5e814a96ec30775fae7f86a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/CozyWorldLayout.cs.meta",
+      "sourceSHA256": "45872c5acbe8e8d219523724c58a8b4ae980a6c192e112b3cdd14089ac04e466",
+      "validationSHA256": "45872c5acbe8e8d219523724c58a8b4ae980a6c192e112b3cdd14089ac04e466",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember.meta",
+      "sourceSHA256": "5d987f93148d8bc1b48a4e6fd36bada0833b4b181b67536663919e2b2d9d4d42",
+      "validationSHA256": "5d987f93148d8bc1b48a4e6fd36bada0833b4b181b67536663919e2b2d9d4d42",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask.meta",
+      "sourceSHA256": "ad7e50da484f03e8c53cb823e37542acd27d308cb9a97de67dd0096745eb18c0",
+      "validationSHA256": "ad7e50da484f03e8c53cb823e37542acd27d308cb9a97de67dd0096745eb18c0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/Ember.TintMask.asmdef",
+      "sourceSHA256": "878c08ba91155043f91936d8c48b76ff728bbb79a714816a94789079be756a2a",
+      "validationSHA256": "878c08ba91155043f91936d8c48b76ff728bbb79a714816a94789079be756a2a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/Ember.TintMask.asmdef.meta",
+      "sourceSHA256": "4015b32c2f250819ef8f3f5d228fe3ab24046e4e871dc808342cbf695e948c05",
+      "validationSHA256": "4015b32c2f250819ef8f3f5d228fe3ab24046e4e871dc808342cbf695e948c05",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskBuffer.cs",
+      "sourceSHA256": "4a3f237821b220b9ee7329e0d00573e4b2ad7e1016f07cbf495695689193130c",
+      "validationSHA256": "4a3f237821b220b9ee7329e0d00573e4b2ad7e1016f07cbf495695689193130c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskBuffer.cs.meta",
+      "sourceSHA256": "7c00eb0c899e6dc29e38a48e3962d3a2b4939b689d75eacc4a230f415d96390f",
+      "validationSHA256": "7c00eb0c899e6dc29e38a48e3962d3a2b4939b689d75eacc4a230f415d96390f",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskMetadata.cs",
+      "sourceSHA256": "0a0e7f5ad3b1e23291a422a41ca2ebe392f9d7fad84e5e818c5f66a95d9fc795",
+      "validationSHA256": "0a0e7f5ad3b1e23291a422a41ca2ebe392f9d7fad84e5e818c5f66a95d9fc795",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/RgbaMaskMetadata.cs.meta",
+      "sourceSHA256": "50f76a10cc6ef5b8b682766cb3ea8e80452ea2576200c21566573a26f40f71fa",
+      "validationSHA256": "50f76a10cc6ef5b8b682766cb3ea8e80452ea2576200c21566573a26f40f71fa",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintBlend.cs",
+      "sourceSHA256": "00b571d9c9d8a99183f453942f4d62ae5da866ca7516ca616a614cd1e50168ec",
+      "validationSHA256": "00b571d9c9d8a99183f453942f4d62ae5da866ca7516ca616a614cd1e50168ec",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintBlend.cs.meta",
+      "sourceSHA256": "cfc491330ecad05c644f3dc1444dca91bdabc3dd138a9b9349f7d0b156c7f89c",
+      "validationSHA256": "cfc491330ecad05c644f3dc1444dca91bdabc3dd138a9b9349f7d0b156c7f89c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintColor.cs",
+      "sourceSHA256": "0810a75bee83bce426e9773d8775c7c9ee742bc6be362f9b39da9f760736688b",
+      "validationSHA256": "0810a75bee83bce426e9773d8775c7c9ee742bc6be362f9b39da9f760736688b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintColor.cs.meta",
+      "sourceSHA256": "b3b18ec7c0267b291bad24c1391b015697e8683c3dd61b0e0a1e1335f3dff9e6",
+      "validationSHA256": "b3b18ec7c0267b291bad24c1391b015697e8683c3dd61b0e0a1e1335f3dff9e6",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintPng.cs",
+      "sourceSHA256": "1a08aa5116c00c7dd82ade08c7ba817801eeec4300ef8f71e8eb4436942827a4",
+      "validationSHA256": "1a08aa5116c00c7dd82ade08c7ba817801eeec4300ef8f71e8eb4436942827a4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/Ember/TintMask/TintPng.cs.meta",
+      "sourceSHA256": "75b1093207afa7093d470bc90bc15202386a5b100fde0e76c70e4bdaac6d3944",
+      "validationSHA256": "75b1093207afa7093d470bc90bc15202386a5b100fde0e76c70e4bdaac6d3944",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/EmberGardenRng.cs",
+      "sourceSHA256": "05abf881507e94ca73917ffa104c58e7fa7be2ad2e097e28e02c7f94a1f25227",
+      "validationSHA256": "1c2079f0a6fa8e3d12128fec4ec5f82666bcd3b7f467c34b004266b25f9d4c01",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/EmberGardenRng.cs.meta",
+      "sourceSHA256": "8c22fd602b9120f0b90f2a82444b71a481bdbaac145997d90f2d0d2591e434ff",
+      "validationSHA256": "8c22fd602b9120f0b90f2a82444b71a481bdbaac145997d90f2d0d2591e434ff",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/EmberSpriteLibrary.cs",
+      "sourceSHA256": "6d63401f2293558401d374db3442cad95646e3cdd9a943a6fc47bb46c97cdcff",
+      "validationSHA256": "1b2bdb98a5027c0a9a04b85b493823d14e19c65dbc857423209c1c947ff3975b",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/EmberSpriteLibrary.cs.meta",
+      "sourceSHA256": "fa352f9649f3c034a93b162a4f8cb8a5c30bd6e18c56ffbde67c7ea6055c6fa4",
+      "validationSHA256": "fa352f9649f3c034a93b162a4f8cb8a5c30bd6e18c56ffbde67c7ea6055c6fa4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenActionReactions.cs",
+      "sourceSHA256": "7d825bfa89b883817c9a342fc0496b95563ab267a252d96d2504d8945e6a1b3a",
+      "validationSHA256": "5d4b8b7c827dc18363b68e9f5b8016ef8dca7d58fe4ef9ed0df9aa5b897cb57d",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenActionReactions.cs.meta",
+      "sourceSHA256": "118a0698428644ccc96c2a95d65a9c4168b7a8aead538897a016d3c1966b4a09",
+      "validationSHA256": "118a0698428644ccc96c2a95d65a9c4168b7a8aead538897a016d3c1966b4a09",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedback.cs",
+      "sourceSHA256": "812a6c1691af04ef75dc022854f6719beaab136c4d0c0371384a99c742a60009",
+      "validationSHA256": "eda220264382e298abbfff0a4d8cbd43ee02f43a083da4d5f12db61ae6562505",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedback.cs.meta",
+      "sourceSHA256": "69207846dbc318ec5ca00a156a183373f3bc26a9f75e3f44163de84d393bec5c",
+      "validationSHA256": "69207846dbc318ec5ca00a156a183373f3bc26a9f75e3f44163de84d393bec5c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedbackEvidence.cs",
+      "sourceSHA256": "dc3ba42b2ffa55308fe869281003b512813badc4a13049b0a5c78a9de03cedf6",
+      "validationSHA256": "3eff67a0db6367b3a22532b31fbbd0b59dd3cda1a76bf0cf7164c371ada2394d",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenAudioFeedbackEvidence.cs.meta",
+      "sourceSHA256": "0991a639a14a4ea3f94c5cc44fe7406e198de5aaf454e46201e900ebc5238cc2",
+      "validationSHA256": "0991a639a14a4ea3f94c5cc44fe7406e198de5aaf454e46201e900ebc5238cc2",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBasiaT07Evidence.cs",
+      "sourceSHA256": "5e10dbe57798c5361fa3e8628a27d3b8d78f3eb4389a504b19d635ea169592b3",
+      "validationSHA256": "5e10dbe57798c5361fa3e8628a27d3b8d78f3eb4389a504b19d635ea169592b3",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBasiaT07Evidence.cs.meta",
+      "sourceSHA256": "0eb76bcea9ba4b7cb303ec6f027d54a8018f08c6fbc2f780ab1a30d6361025cb",
+      "validationSHA256": "0eb76bcea9ba4b7cb303ec6f027d54a8018f08c6fbc2f780ab1a30d6361025cb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+      "sourceSHA256": "17f4d39a57c9e4cd1a394af439c6da6ff70e71611933dbc87d1a5cdd76893ed9",
+      "validationSHA256": "b1539458154a5e8e78629ec9f9a33494959afad550109c4ed8b3c9c83e6f4560",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetDisplay.cs.meta",
+      "sourceSHA256": "2378afe457fbe4d8394aadb697008a5cf74a98a2138de7a30773b377c2a6fe81",
+      "validationSHA256": "2378afe457fbe4d8394aadb697008a5cf74a98a2138de7a30773b377c2a6fe81",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetFlowerCatalog.cs",
+      "sourceSHA256": "15cb0b62b8542e563e894f1485e45bddded01298bbd3ad53dd4935ab66ee26dd",
+      "validationSHA256": "15cb0b62b8542e563e894f1485e45bddded01298bbd3ad53dd4935ab66ee26dd",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquetFlowerCatalog.cs.meta",
+      "sourceSHA256": "8133fff504f8a0962dbf55eb0012e96b7ea79558f44693060228ddcef1761039",
+      "validationSHA256": "8133fff504f8a0962dbf55eb0012e96b7ea79558f44693060228ddcef1761039",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquets.cs",
+      "sourceSHA256": "22fa9c271b0a9e298a7130b0d52200320714300d890df493c37a97ddfb0c6e74",
+      "validationSHA256": "48c6ad8dbc692feca88125d06c96cbeefb41d1323e9c9400c0184ba1947b36ca",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenBouquets.cs.meta",
+      "sourceSHA256": "1d3ffe25af71a542bfec5d888de0e30dcf8ddc90fb8d36d6c9558ac30f9f0cc8",
+      "validationSHA256": "1d3ffe25af71a542bfec5d888de0e30dcf8ddc90fb8d36d6c9558ac30f9f0cc8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenButterfly.cs",
+      "sourceSHA256": "8c9d72d579f3d79ac4c63f9671acbbcf1425f73ac159e34dca20e0e9a7b6551b",
+      "validationSHA256": "e8e44d8292a1fdadabb5bf4da24fda1a12e5024caf7007e8d280c7b75995ea61",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenButterfly.cs.meta",
+      "sourceSHA256": "2514815404e174e612b80d1c1d5b04285d9dc27328706f973866d57d80ea18af",
+      "validationSHA256": "2514815404e174e612b80d1c1d5b04285d9dc27328706f973866d57d80ea18af",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenButtonPress.cs",
+      "sourceSHA256": "ef1c2c782601af52522dd02988b00c339d7884f6e5c913489d3ddaf3690a11c6",
+      "validationSHA256": "65320655aabcf7a1dcf13d0185792c550162c45e5c855e36371860652fb5feb9",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenButtonPress.cs.meta",
+      "sourceSHA256": "b627a23f992148c93dc1e93d4e07a1b3be357f9e455b68ff1d6aacd6c7d1e3fb",
+      "validationSHA256": "b627a23f992148c93dc1e93d4e07a1b3be357f9e455b68ff1d6aacd6c7d1e3fb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCameraGesture.cs",
+      "sourceSHA256": "0948dacf2af549f4b6cc4434c60407a4be72b7e9651e020e16f525a308cedd6f",
+      "validationSHA256": "abe062b00968fc3c5796fb6f5139e5b3fa899c0a4a7500a65e0dafb17bbf4145",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCameraGesture.cs.meta",
+      "sourceSHA256": "38c579a79f3b7bbbc6bd2e4ca1895f16b66d68f8c385283fb939496ebcd3d8a4",
+      "validationSHA256": "38c579a79f3b7bbbc6bd2e4ca1895f16b66d68f8c385283fb939496ebcd3d8a4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCareEffects.cs",
+      "sourceSHA256": "c66648777c429ff3d465449663dfc216f204225dc4b463b37796f12e484d91ed",
+      "validationSHA256": "c66648777c429ff3d465449663dfc216f204225dc4b463b37796f12e484d91ed",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCareEffects.cs.meta",
+      "sourceSHA256": "7084debf4bf853048d741e4462c96936dadea6bc8fa19642aaaae4b24a114e42",
+      "validationSHA256": "7084debf4bf853048d741e4462c96936dadea6bc8fa19642aaaae4b24a114e42",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenChronicle.cs",
+      "sourceSHA256": "8014043ea0f60f194af96d08ab0bdf4c53be08ec765c737b3eaa60ccd30797ab",
+      "validationSHA256": "8014043ea0f60f194af96d08ab0bdf4c53be08ec765c737b3eaa60ccd30797ab",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenChronicle.cs.meta",
+      "sourceSHA256": "c418228f5a21a859a694de356e3d2c112d7b712cb3aafdcce6708b695f7c8701",
+      "validationSHA256": "c418228f5a21a859a694de356e3d2c112d7b712cb3aafdcce6708b695f7c8701",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenClockEvidence.cs",
+      "sourceSHA256": "121aeb8ba7a72f59046e19797a1fbb8dec13aa1636301ce214a80601a5670cf6",
+      "validationSHA256": "c8aa5c88d9abb55169fe1df26b626c78698d78f26e4b37d7d9d233ddc482eb0f",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenClockEvidence.cs.meta",
+      "sourceSHA256": "b04aa54ff75cdf9d153f457630b22f18f7c178bd6ce6779e7b76567f769c1e4b",
+      "validationSHA256": "b04aa54ff75cdf9d153f457630b22f18f7c178bd6ce6779e7b76567f769c1e4b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenConceptEvidence.cs",
+      "sourceSHA256": "257b9c1c035f86c8f9fc50c2377438efc6f8529522d3f5a46d5143dfe21ae7c5",
+      "validationSHA256": "257b9c1c035f86c8f9fc50c2377438efc6f8529522d3f5a46d5143dfe21ae7c5",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenConceptEvidence.cs.meta",
+      "sourceSHA256": "503b5091ba406afd41e9943fb47d69b6b89787a295ece96e2a4d938351250636",
+      "validationSHA256": "503b5091ba406afd41e9943fb47d69b6b89787a295ece96e2a4d938351250636",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenContactShadow.cs",
+      "sourceSHA256": "126b7c712d0e0042650d494e38678ab550be701506c47fe2c840d3f8444f939a",
+      "validationSHA256": "313ae387a9fbcd7fd12748c53551e4764860e01735775d15d38484fcc521eb76",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenContactShadow.cs.meta",
+      "sourceSHA256": "065e3c8f41f6619b55b11c895d8becede078e1b332512a0ba4ce6d98227141d2",
+      "validationSHA256": "065e3c8f41f6619b55b11c895d8becede078e1b332512a0ba4ce6d98227141d2",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCounterPulse.cs",
+      "sourceSHA256": "0e488a706591a46f7b74c7c54ae508526f15b597bd3012659de21065169316fd",
+      "validationSHA256": "f4c7699dde2583cbefc5cb27ec77a9c27311d424905c026a2713799b4a1f62ee",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCounterPulse.cs.meta",
+      "sourceSHA256": "66ab202ed69b4348dd83f08629263d2fa80e8c1f59f57b56ec0374ded178b882",
+      "validationSHA256": "66ab202ed69b4348dd83f08629263d2fa80e8c1f59f57b56ec0374ded178b882",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCropInventory.cs",
+      "sourceSHA256": "e79c9163942de87b9aa05e60e84c63f6ba11167bcbdb9f12dd3cb04be2e7e010",
+      "validationSHA256": "5e03b16edc579031ffb2bfbeddf484066cf680c6497d09be70c9d7a807dde3c8",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCropInventory.cs.meta",
+      "sourceSHA256": "16069f4e72d1f2bdfbd140ef6934463a7836e685546f575caa373705dc2caf20",
+      "validationSHA256": "16069f4e72d1f2bdfbd140ef6934463a7836e685546f575caa373705dc2caf20",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationClock.cs",
+      "sourceSHA256": "dcc4fed43a7305a7fe22196963eff110e86220664c9664f744fb905711a908ee",
+      "validationSHA256": "c2339913eec04ee5d3b68262e2da26af1222c3691a07d904833edc6cb1169da7",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationClock.cs.meta",
+      "sourceSHA256": "54a11aadde81f0fb74f9eb742ca0250850f1183244748b388b01870452824e17",
+      "validationSHA256": "54a11aadde81f0fb74f9eb742ca0250850f1183244748b388b01870452824e17",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationRules.cs",
+      "sourceSHA256": "1391ab7813db55289ecdb2c0cd61f8e4663d33a9b9dc88d291edc0989f90957e",
+      "validationSHA256": "1391ab7813db55289ecdb2c0cd61f8e4663d33a9b9dc88d291edc0989f90957e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenCultivationRules.cs.meta",
+      "sourceSHA256": "b4703ed87ac388f35a7d25e2d3f88e9cfb5d7a3930084c1bfe98482ca031cd8a",
+      "validationSHA256": "b4703ed87ac388f35a7d25e2d3f88e9cfb5d7a3930084c1bfe98482ca031cd8a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchEvidence.cs",
+      "sourceSHA256": "9445005256ca90e40c79419072f1500885bc88c88d7173a6e5f24a11a19b580c",
+      "validationSHA256": "19e0dc5ac0462ea38090886ae7f705ecd7aa576619e6b07108d49d15d97e45ed",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchEvidence.cs.meta",
+      "sourceSHA256": "86eaf9f85882a9d12118ff7ccf3db25702c838be39619a8359fb432bba4e3f17",
+      "validationSHA256": "86eaf9f85882a9d12118ff7ccf3db25702c838be39619a8359fb432bba4e3f17",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchLayout.cs",
+      "sourceSHA256": "79f54a5d4803d2978181aeec53fdfa487fc395a3b09aac56d855a785a27c56a5",
+      "validationSHA256": "358fc7bd3b020d911748a67eef90b1e55b33ff0fbbf0aa4561e1d90aa83c51ad",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenDrawerTouchLayout.cs.meta",
+      "sourceSHA256": "aa20fd0f748d7e44e6325cab5997e5ec357fe51abd5953f13a08467107f8125d",
+      "validationSHA256": "aa20fd0f748d7e44e6325cab5997e5ec357fe51abd5953f13a08467107f8125d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenEvidence.cs",
+      "sourceSHA256": "1e56024aecaf621b3aa4e653e34ae31e31267f9460a2957ea71e46266c06201f",
+      "validationSHA256": "1e56024aecaf621b3aa4e653e34ae31e31267f9460a2957ea71e46266c06201f",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenEvidence.cs.meta",
+      "sourceSHA256": "9b713a8413597d7383fda2bbd3e3cd0f876947465ff327c5364d1e233d3f7be1",
+      "validationSHA256": "9b713a8413597d7383fda2bbd3e3cd0f876947465ff327c5364d1e233d3f7be1",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenExpansion.cs",
+      "sourceSHA256": "c4e123193a07b4533bb255eb7c44368ce975b39ea39f99cc0a5ccc2c31d0753e",
+      "validationSHA256": "920889854b670cd036bcdc6357dcde33527b5918d443e3c64a425c2874a6ca77",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenExpansion.cs.meta",
+      "sourceSHA256": "f743636f566abb03d5031e808fdfcd22ed84620b6fc85f6935ae3ab7fdde60bd",
+      "validationSHA256": "f743636f566abb03d5031e808fdfcd22ed84620b6fc85f6935ae3ab7fdde60bd",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenHudFocus.cs",
+      "sourceSHA256": "097cb50304ee175f7894561562aee4d0648e597e68cc38473146da8e05620f15",
+      "validationSHA256": "0449f57a2a072ddc17a502a5f63b0ab4c028740c095f6285041a87459c31b0fc",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenHudFocus.cs.meta",
+      "sourceSHA256": "bd92bde578893ea2fc8c5703ed388bd669c68a1416ee02c3ac3b8fd753477f0c",
+      "validationSHA256": "bd92bde578893ea2fc8c5703ed388bd669c68a1416ee02c3ac3b8fd753477f0c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenJournalView.cs",
+      "sourceSHA256": "6cc62fb0cad40339c68d7911066628178a768b31196c629dfd2ea6940f2f9572",
+      "validationSHA256": "92d1b1c7ef6ed99f22c70a26a364701cabe90bab54ef58a80a1b2e51221ceca7",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenJournalView.cs.meta",
+      "sourceSHA256": "66ed28cbfb4c007eb82fa2542a48b17ebc60d8cbe50fb52543e83ee0a9122c18",
+      "validationSHA256": "66ed28cbfb4c007eb82fa2542a48b17ebc60d8cbe50fb52543e83ee0a9122c18",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenLayoutData.cs",
+      "sourceSHA256": "8ec409924bbbc2670b3fe69aecc9610fdc406075d4d9ecf61bcb588c36538e6b",
+      "validationSHA256": "f5504f3060fc9cbbd94df8b8b131ad1bd165d9092df1b87f0a783c971ef0bfdd",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenLayoutData.cs.meta",
+      "sourceSHA256": "2408e28beaeaba32bac99fd838678b21fcf42b2889ea934bd06249684d3a7cdc",
+      "validationSHA256": "2408e28beaeaba32bac99fd838678b21fcf42b2889ea934bd06249684d3a7cdc",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigation.cs",
+      "sourceSHA256": "f0b47b7054d05c7fd0c65d7113d217a54e6da482e99b002e1d5f2dc5725a147d",
+      "validationSHA256": "11fcff5b2ce9cd23a06baeb2c9604abfe00c4873ff654dffff03019516dbe671",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigation.cs.meta",
+      "sourceSHA256": "a3344793f6a66dbec4cc8f842286c436fd62f18ea19fc87e1de12854fb67a522",
+      "validationSHA256": "a3344793f6a66dbec4cc8f842286c436fd62f18ea19fc87e1de12854fb67a522",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigationEvidence.cs",
+      "sourceSHA256": "2b7fc311b765643864434f8ceab755ed61d1ddfbf3fb05f3bf4afb53fdd09ea0",
+      "validationSHA256": "06138c284b585082619a41a808e657e0ae039469cebfe44b16ef7efaf1ad45f6",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNavigationEvidence.cs.meta",
+      "sourceSHA256": "ec09e9ff9a28144695768c4d364f87e07de9536001b59db60136b20dfc6f19d8",
+      "validationSHA256": "ec09e9ff9a28144695768c4d364f87e07de9536001b59db60136b20dfc6f19d8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNeighborOrders.cs",
+      "sourceSHA256": "5bee360b4fc6bcf38812ab2133108064dd43680ee896f3b3c844dff6fc68caa4",
+      "validationSHA256": "bcce97e91288ea6c92344ff740c80b0022f0304cdf70486476a22eb00990a825",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNeighborOrders.cs.meta",
+      "sourceSHA256": "4129f7a5a36d5c23d90f89219b6386c3f59ad88c181c0d499e2c1e996b8de857",
+      "validationSHA256": "4129f7a5a36d5c23d90f89219b6386c3f59ad88c181c0d499e2c1e996b8de857",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPersistenceEvidence.cs",
+      "sourceSHA256": "258f2dc21497534267c0d3a765aeffea46654bc52e655449267a13bedf5596f8",
+      "validationSHA256": "f5f866cac42391538582e126d029e1f938ff38ad121ad1d45b795e0fbf46f237",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPersistenceEvidence.cs.meta",
+      "sourceSHA256": "8e81491b4d54ddd40bc98be034cee8e74c709c3ab36b62b7dd8e992d4e9da7d2",
+      "validationSHA256": "8e81491b4d54ddd40bc98be034cee8e74c709c3ab36b62b7dd8e992d4e9da7d2",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPlaceMotion.cs",
+      "sourceSHA256": "2751b7c7bb6eb17404a6528cd067085f0cd676a39430bf26f5690b217ba2640b",
+      "validationSHA256": "88755e63edf75a9f26c51e716c531f75b3243cd19d1b50d39d53613a666f942a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPlaceMotion.cs.meta",
+      "sourceSHA256": "d8e5159dc1226b404640e82a61439acf9e3530ca3ab17dbf8e1f8120a0fdac68",
+      "validationSHA256": "d8e5159dc1226b404640e82a61439acf9e3530ca3ab17dbf8e1f8120a0fdac68",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPlotArrival.cs",
+      "sourceSHA256": "7d4944b819e9c28a86004247b00aa9b883a0194676c7a0640b0f151568eca033",
+      "validationSHA256": "3f08bf57c999bd281c8ac6d8bad60df1af9374d5851476430f2c51a682c5ba6b",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenPlotArrival.cs.meta",
+      "sourceSHA256": "2baf2d53b06bb2486ea3d428ef59bae3cf44d058cf425cd4bea54090c2f57051",
+      "validationSHA256": "2baf2d53b06bb2486ea3d428ef59bae3cf44d058cf425cd4bea54090c2f57051",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionEvidence.cs",
+      "sourceSHA256": "4ad223785f943c2055c9259b3efefffdd3b8a494928e66907389d7d96b3a10a5",
+      "validationSHA256": "e652b6d084918649e5c4c289543a12a1d1b71bda775c6fe878135e1010122dc1",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionEvidence.cs.meta",
+      "sourceSHA256": "94d6e7c123ea6dba5f71f20c392228ec2ca5acfb19fd872ebc8ede0f6424d17c",
+      "validationSHA256": "94d6e7c123ea6dba5f71f20c392228ec2ca5acfb19fd872ebc8ede0f6424d17c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRules.cs",
+      "sourceSHA256": "5bc806766fca9a35554aa5c81b23cec0c3d7723848ddbcae8ecc542c7fde7751",
+      "validationSHA256": "02a77178d2e40207f5d199fa75104f7be275c7bcf00580dbd3270a2652a13c5f",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRules.cs.meta",
+      "sourceSHA256": "ca7de8af177f67a8d82252265248976947f4cf943f765b48b3deffbb1b7c1449",
+      "validationSHA256": "ca7de8af177f67a8d82252265248976947f4cf943f765b48b3deffbb1b7c1449",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRuntimeEvidence.cs",
+      "sourceSHA256": "d3b43792f96f3285c97e10e1e2e721f9a761ede8a7fa2802d76a6d965208d8e1",
+      "validationSHA256": "8875e35e9e61866ba665c56dc20b93e00292ddc3df22fa751a94d16571392f2a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionRuntimeEvidence.cs.meta",
+      "sourceSHA256": "56075ffbe9abe90fc648ecc4e51d460c08c3910f836d077b1c2b1e0c5758f9bb",
+      "validationSHA256": "56075ffbe9abe90fc648ecc4e51d460c08c3910f836d077b1c2b1e0c5758f9bb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionSourceData.cs",
+      "sourceSHA256": "e64b06da72c6a6d41a108edc56d346c5ea737e2541a234ebc1fae0927a55114f",
+      "validationSHA256": "68d9c1fbe4930615f5dc40589fdb43f8f7dbb294150f51566363ce963794f36a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenProgressionSourceData.cs.meta",
+      "sourceSHA256": "db8fc179caa3388ed94cff0c812677f69dab032e8dd411a39f39a1fc59cbd54d",
+      "validationSHA256": "db8fc179caa3388ed94cff0c812677f69dab032e8dd411a39f39a1fc59cbd54d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityEvidence.cs",
+      "sourceSHA256": "0ac717701a751875b666159023356cd687f4bbff6be86bfc7aa15acefe46ce7b",
+      "validationSHA256": "1b4bb5e2ea1a86bb9caaddfa796f19858458219db9ca2320b2a2bf587c6230f4",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityEvidence.cs.meta",
+      "sourceSHA256": "5b60682cb0d7b80ab40c55f7fe410b0165fe9dcdba6e2f1eeb91e093899d2e6e",
+      "validationSHA256": "5b60682cb0d7b80ab40c55f7fe410b0165fe9dcdba6e2f1eeb91e093899d2e6e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityRuntimeEvidence.cs",
+      "sourceSHA256": "2ef118c69eea4571b320ebc7e04c86cc19672f0819bdf05c7e4b082c41d3e806",
+      "validationSHA256": "15ec4425508d0f0d75acc090b418db3bca12378d5d7e95a95886c45932ee747e",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenQualityRuntimeEvidence.cs.meta",
+      "sourceSHA256": "a12bfc8ea55dcda672c4841973fcee3b157d1c488d463fbd3b7454a0cba85b53",
+      "validationSHA256": "a12bfc8ea55dcda672c4841973fcee3b157d1c488d463fbd3b7454a0cba85b53",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.BasiaReturn.cs",
+      "sourceSHA256": "fc492258755339e166a74e3ab5c6ce575ba6b3f70173491062412a1aef6d7b0d",
+      "validationSHA256": "fc492258755339e166a74e3ab5c6ce575ba6b3f70173491062412a1aef6d7b0d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.BasiaReturn.cs.meta",
+      "sourceSHA256": "752905417c8d098ef845fcb60b9261294ac335be9e94a89eb6d5ce7611391fdb",
+      "validationSHA256": "752905417c8d098ef845fcb60b9261294ac335be9e94a89eb6d5ce7611391fdb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.cs",
+      "sourceSHA256": "10d071f40ad961dc1fff7ab3da498a1459278a3e7242cc80c6fbeb944ed4e953",
+      "validationSHA256": "10d071f40ad961dc1fff7ab3da498a1459278a3e7242cc80c6fbeb944ed4e953",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivity.cs.meta",
+      "sourceSHA256": "a3d9d771db34d239ca44c7142b1be31be05794548582651e56b6c4fb008eb6af",
+      "validationSHA256": "a3d9d771db34d239ca44c7142b1be31be05794548582651e56b6c4fb008eb6af",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivityEvidence.cs",
+      "sourceSHA256": "dd0b4b180dc88ae0c9755973b991c19223a6ce0fb4d7a1fd79a56be620c9951e",
+      "validationSHA256": "1ca38d13790a09cd46706e006b4b12979ef04f92d4ce167706924382e10760db",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentActivityEvidence.cs.meta",
+      "sourceSHA256": "9121bcbf547cc59821c5098e0d5030e14a2d41e89c5c3cc1ebbdf58a3c7136e0",
+      "validationSHA256": "9121bcbf547cc59821c5098e0d5030e14a2d41e89c5c3cc1ebbdf58a3c7136e0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentDepth.cs",
+      "sourceSHA256": "b9d8691c4be47a76db3f962a0e0870bdd6ae1f440f469ff020763602cb65226a",
+      "validationSHA256": "10a3684c4fa9da2f4b67bd1d15df49e011966f9db3f7105316db89007e85ab51",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentDepth.cs.meta",
+      "sourceSHA256": "ff14829a7ab9706454b6cfc63b581cce12afef6b19b8b3d055409ec37b2ab872",
+      "validationSHA256": "ff14829a7ab9706454b6cfc63b581cce12afef6b19b8b3d055409ec37b2ab872",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSaveRepository.cs",
+      "sourceSHA256": "1106f96c9d2027cb2fb167b66c0761462066ba7dbe0deefcc2e3834028633ada",
+      "validationSHA256": "1106f96c9d2027cb2fb167b66c0761462066ba7dbe0deefcc2e3834028633ada",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSaveRepository.cs.meta",
+      "sourceSHA256": "b7f88bc39def5a88a2fd141ad284d15728f0efc97e498b69144f78a98db55073",
+      "validationSHA256": "b7f88bc39def5a88a2fd141ad284d15728f0efc97e498b69144f78a98db55073",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSeedShop.cs",
+      "sourceSHA256": "9a161fed33dc43a3b0bb8d74ff7d3ca06705b56ba0cbe1a9df7ec4373f383550",
+      "validationSHA256": "ed7e4c18f4662b4774b55a41e57bc06de90357ca6ac434c6a147845e8e68d93b",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSeedShop.cs.meta",
+      "sourceSHA256": "ec4c1ae8395dc0083310c5757fa85060f607ce011e70eedc73500f7a9bc8cad6",
+      "validationSHA256": "ec4c1ae8395dc0083310c5757fa85060f607ce011e70eedc73500f7a9bc8cad6",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSelection.cs",
+      "sourceSHA256": "2a823f4972d1f2028398f4350ffdf8ac06ef67bfb09aad17cbe336d75f2007ca",
+      "validationSHA256": "1cd52d06fedf12acc9c426574caa17f9f14e837cd962e04748438aa458453ab2",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSelection.cs.meta",
+      "sourceSHA256": "866b7ae757eff5ba173c6b93c75073501234eeb8f5327cd770168b9f4b2af3b9",
+      "validationSHA256": "866b7ae757eff5ba173c6b93c75073501234eeb8f5327cd770168b9f4b2af3b9",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSpeciesCatalog.cs",
+      "sourceSHA256": "5fc3607e6ddc443e71af0577fb7174db56554ab59a2e4bdb786b38ce14e165d6",
+      "validationSHA256": "3b8fc1697cc1bc6913407a78c012033f9a932d510eb34926a31f454adec46a04",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenSpeciesCatalog.cs.meta",
+      "sourceSHA256": "526741aa8647b6b4f83a718f3ff66260526b844294dc0652a5ad79fedbbedfaf",
+      "validationSHA256": "526741aa8647b6b4f83a718f3ff66260526b844294dc0652a5ad79fedbbedfaf",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStory.cs",
+      "sourceSHA256": "6627876372209bdef30bad1a35419140d98bb44e3c0285ab9a7de4de354cc892",
+      "validationSHA256": "f17a41cb6e8cc3fc30fce9f30855d486fceb9005112d15d83aef1c2059631455",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStory.cs.meta",
+      "sourceSHA256": "2bda648dc6f05455ab294a151c50f104c7d1f45d31397bf94d9c05b41f799f54",
+      "validationSHA256": "2bda648dc6f05455ab294a151c50f104c7d1f45d31397bf94d9c05b41f799f54",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStoryBook.cs",
+      "sourceSHA256": "f66af9ced0b7fd1f7c84885be325e978685ec337019903552f0053c3756ea584",
+      "validationSHA256": "36e5098f135b1ccc270b99e0043df7fc7c98efa6522a807738f4c81607a30944",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStoryBook.cs.meta",
+      "sourceSHA256": "8af4fca85d9fdbc44c5820a808df43e61bac51e782ecfa519590fc20ce5d3593",
+      "validationSHA256": "8af4fca85d9fdbc44c5820a808df43e61bac51e782ecfa519590fc20ce5d3593",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenVisualFocusEvidence.cs",
+      "sourceSHA256": "0a0da64b27eb5ffa7f57d756c52c22cfb00ff0ef22061a2f881734ae93de66ae",
+      "validationSHA256": "c3b4e11f790c7cebfefd0d801e95d8d98b4aefcac12750ad7a5c52dde88ee5ab",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenVisualFocusEvidence.cs.meta",
+      "sourceSHA256": "68d5ab924d0cdb615c96e5b958abb2c06106cc84f91989fa3bb9e39393bc0a40",
+      "validationSHA256": "68d5ab924d0cdb615c96e5b958abb2c06106cc84f91989fa3bb9e39393bc0a40",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterImpact.cs",
+      "sourceSHA256": "c3d0f8a39f090e6e9d25548609fb840d70d16deefe77e1d7fb05ea9e21ff9945",
+      "validationSHA256": "ea32410577efd64d799fdf75a1f65952958aee1254c842a8e27fc743c78e70ed",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterImpact.cs.meta",
+      "sourceSHA256": "baca8a99fdeb0a4741699f53f9ce94310edf4f895cab10cd56dfccfc134f3245",
+      "validationSHA256": "baca8a99fdeb0a4741699f53f9ce94310edf4f895cab10cd56dfccfc134f3245",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterSplash.cs",
+      "sourceSHA256": "eca943d297513db75694699932038e273cd43c40143d9fdc053d31f9c34d73f2",
+      "validationSHA256": "eca943d297513db75694699932038e273cd43c40143d9fdc053d31f9c34d73f2",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWaterSplash.cs.meta",
+      "sourceSHA256": "e5efb97acc5c1815c9015209a890a44bbb3f4114eac97fe10c5bc89a7bb08c3d",
+      "validationSHA256": "e5efb97acc5c1815c9015209a890a44bbb3f4114eac97fe10c5bc89a7bb08c3d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopEvidence.cs",
+      "sourceSHA256": "79e93dc28aef72c35f96f3343513fca1e5d2011cfc07830708bd32529c15b47c",
+      "validationSHA256": "79e93dc28aef72c35f96f3343513fca1e5d2011cfc07830708bd32529c15b47c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopEvidence.cs.meta",
+      "sourceSHA256": "c82fdaaa3c7c6d56cb773c070e39ca9a59782b6e9956fc1cdc944577a7282109",
+      "validationSHA256": "c82fdaaa3c7c6d56cb773c070e39ca9a59782b6e9956fc1cdc944577a7282109",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopView.cs",
+      "sourceSHA256": "6fc065f34a8d6223a0ad1cd6e3fc5ffe4808cf8bb61a786579c01935dbac6a4f",
+      "validationSHA256": "9c6d177f72ab882ef699fc4720a32d3c9c0d3473e19871c7368278f2b943ddf2",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenWorkshopView.cs.meta",
+      "sourceSHA256": "fe60fbbdb8cad0f86bb07436a855515ae6827defbb06c78c697fb5f0fe346b7c",
+      "validationSHA256": "fe60fbbdb8cad0f86bb07436a855515ae6827defbb06c78c697fb5f0fe346b7c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.T08.cs",
+      "sourceSHA256": "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a",
+      "validationSHA256": "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.T08.cs.meta",
+      "sourceSHA256": "4e94dbb30e02c85c1959f24fac2d6a250026ff9268d9bbc330e734c678269662",
+      "validationSHA256": "4e94dbb30e02c85c1959f24fac2d6a250026ff9268d9bbc330e734c678269662",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.cs",
+      "sourceSHA256": "16d281c879079aa8e7a25bdd65b01a8686a457662ad4d3b9174094e1e821d3c0",
+      "validationSHA256": "16d281c879079aa8e7a25bdd65b01a8686a457662ad4d3b9174094e1e821d3c0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservation.cs.meta",
+      "sourceSHA256": "fbdfc5bb755e5ecc727a324fc2c90923ff7e4aa2d7cc212462bedc3c335f2b49",
+      "validationSHA256": "fbdfc5bb755e5ecc727a324fc2c90923ff7e4aa2d7cc212462bedc3c335f2b49",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservationEvidence.cs",
+      "sourceSHA256": "ccbb5ea1460072848ab8110ee6ef1bd565311ddd2307a3b5338f32c01561ab52",
+      "validationSHA256": "dae0fdf1823998b112eba6097daa60962fa6b40608123aa4ac19ebe758838d3a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawObservationEvidence.cs.meta",
+      "sourceSHA256": "1ba254264b5562cb400aaf0c74a6be05e403800a0da5562efc26495b8ce55bef",
+      "validationSHA256": "1ba254264b5562cb400aaf0c74a6be05e403800a0da5562efc26495b8ce55bef",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawT08Evidence.cs",
+      "sourceSHA256": "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d",
+      "validationSHA256": "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenZdzislawT08Evidence.cs.meta",
+      "sourceSHA256": "4e6a3c07c8cb2357717a9341385ada81f1362583db3b1aaee4f2994edbfa2094",
+      "validationSHA256": "4e6a3c07c8cb2357717a9341385ada81f1362583db3b1aaee4f2994edbfa2094",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/NativeGarden.cs",
+      "sourceSHA256": "d92dc15a30903e6942ecdb40afe3751892b6c488403a8d95f260f77bb0ec54b1",
+      "validationSHA256": "d92dc15a30903e6942ecdb40afe3751892b6c488403a8d95f260f77bb0ec54b1",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/NativeGarden.cs.meta",
+      "sourceSHA256": "062a0902cbb566cc7bd1bdda4b59102a2ab6d199e2e305b9dd9ac29beb871fb8",
+      "validationSHA256": "062a0902cbb566cc7bd1bdda4b59102a2ab6d199e2e305b9dd9ac29beb871fb8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/RoundedGardenPanel.cs",
+      "sourceSHA256": "6cdfc66c99208bfc36a2717afd2286750b1692913f35100b999b10a449672bf2",
+      "validationSHA256": "36b6b3c087542609fbb57d7a5530ffa2748774672b907b3d7eb5e73f7f1e8436",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/RoundedGardenPanel.cs.meta",
+      "sourceSHA256": "a499d2efedd2c1e18473ea7113e2df72803b03b2e604c3b35b56d6149f5b0a74",
+      "validationSHA256": "a499d2efedd2c1e18473ea7113e2df72803b03b2e604c3b35b56d6149f5b0a74",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/WorldBubbleUI.cs",
+      "sourceSHA256": "eeea4c84550fa0c302268b4ce7904baf0e43c48d1ff9f29148d8cc5ee564537a",
+      "validationSHA256": "d9cdf74f05b76de0e48e4c722eb9f91bca2dcda425ee3dbc67eeb9bc08ff4e54",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Scripts/WorldBubbleUI.cs.meta",
+      "sourceSHA256": "ea0e6dffcf9df4c6600c56b26a067e2bb207b34c4fb3ecb6c9ca01ccaa1a9def",
+      "validationSHA256": "ea0e6dffcf9df4c6600c56b26a067e2bb207b34c4fb3ecb6c9ca01ccaa1a9def",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode.meta",
+      "sourceSHA256": "6b0937d8a2a5582a1dead9456bd256d3cdbee1b23ab948f5a69ce86deca7e36b",
+      "validationSHA256": "6b0937d8a2a5582a1dead9456bd256d3cdbee1b23ab948f5a69ce86deca7e36b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/Ogrodek.Editor.Tests.asmdef",
+      "sourceSHA256": "044befb6460acb6f9a99bc3b21c54a24d1c6a2e8443592dedb9715e9d655eef8",
+      "validationSHA256": "044befb6460acb6f9a99bc3b21c54a24d1c6a2e8443592dedb9715e9d655eef8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/Ogrodek.Editor.Tests.asmdef.meta",
+      "sourceSHA256": "b09f16496eb29e2c9b750dd1c2355e122844aeff124c3308718dcae33d6db602",
+      "validationSHA256": "b09f16496eb29e2c9b750dd1c2355e122844aeff124c3308718dcae33d6db602",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T01SafetyTests.cs",
+      "sourceSHA256": "afd470c94a7d72b507313a52ab3ace14d70db56e99990137075fbe895f79bfeb",
+      "validationSHA256": "0b6de4fdb2a1fd0f14ce09c108ddff6710062ed917f1caa8459cfb0b7f4e7e63",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T01SafetyTests.cs.meta",
+      "sourceSHA256": "46b670024224b24d311a770e7fa6049cde33ade3085d3c04212fe61e9a7e89c6",
+      "validationSHA256": "46b670024224b24d311a770e7fa6049cde33ade3085d3c04212fe61e9a7e89c6",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T02ProtectedGardenTests.cs",
+      "sourceSHA256": "80626e9e1a91bd27c72fb2608f3a74d5964e8d2e9a7e19f6bee9d051f912b713",
+      "validationSHA256": "9b6c366e363a893dfd9cfd2f16b84a875b0bf2fca18087db6724d8036e399f2a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T02ProtectedGardenTests.cs.meta",
+      "sourceSHA256": "4f4072a73f7b8b1b8b77845f7e36329d69bbb5cd6718b017833a5a5fafc19c9c",
+      "validationSHA256": "4f4072a73f7b8b1b8b77845f7e36329d69bbb5cd6718b017833a5a5fafc19c9c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T06InboxTests.cs",
+      "sourceSHA256": "1bce590dfba27c73da974bef8d290ed06e853365b87cdadee643bd14738dcf76",
+      "validationSHA256": "1bce590dfba27c73da974bef8d290ed06e853365b87cdadee643bd14738dcf76",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T06InboxTests.cs.meta",
+      "sourceSHA256": "9b99ce33ea6b03590a072474feb09464b325fef5fc7d2e4c9fb0e5201f8384ce",
+      "validationSHA256": "9b99ce33ea6b03590a072474feb09464b325fef5fc7d2e4c9fb0e5201f8384ce",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T07BasiaBindingsTests.cs",
+      "sourceSHA256": "7d901510dc182d537ca3670fe3ff7d9a6064ca279fad55414ece5cc81aa5f54c",
+      "validationSHA256": "7d901510dc182d537ca3670fe3ff7d9a6064ca279fad55414ece5cc81aa5f54c",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T07BasiaBindingsTests.cs.meta",
+      "sourceSHA256": "cdcdf2bd777392b7f9ddf54050dce517b046c42745e16c3672a5e1a1a0cd0a62",
+      "validationSHA256": "cdcdf2bd777392b7f9ddf54050dce517b046c42745e16c3672a5e1a1a0cd0a62",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs",
+      "sourceSHA256": "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb",
+      "validationSHA256": "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs.meta",
+      "sourceSHA256": "f95771bcda53dfd25011325d4c006f53f103c890bd831ce9ff7d7c2926f8b881",
+      "validationSHA256": "f95771bcda53dfd25011325d4c006f53f103c890bd831ce9ff7d7c2926f8b881",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask.meta",
+      "sourceSHA256": "ffef0d2afde4c63c1567a1f4d06311947e7c5cfaa648b93183cefc5f9d8ea0a4",
+      "validationSHA256": "ffef0d2afde4c63c1567a1f4d06311947e7c5cfaa648b93183cefc5f9d8ea0a4",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/Ember.TintMask.EditModeTests.asmdef",
+      "sourceSHA256": "7bc43e0b642e94c0464d3b2b7cd527915ae399b3fce46e67e1a60430f59d0d4a",
+      "validationSHA256": "7bc43e0b642e94c0464d3b2b7cd527915ae399b3fce46e67e1a60430f59d0d4a",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/Ember.TintMask.EditModeTests.asmdef.meta",
+      "sourceSHA256": "e02ed7369c5b8ecf1fba7644a54b2262359db21010dbca159f535789abd0e5a6",
+      "validationSHA256": "e02ed7369c5b8ecf1fba7644a54b2262359db21010dbca159f535789abd0e5a6",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/TintMaskLogicTests.cs",
+      "sourceSHA256": "85c4ca07191598efb5a0ef11eab56e43e45b16a706e96747ae1ee74da87f2207",
+      "validationSHA256": "85c4ca07191598efb5a0ef11eab56e43e45b16a706e96747ae1ee74da87f2207",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/TintMask/TintMaskLogicTests.cs.meta",
+      "sourceSHA256": "10a0660a7f0e06bb9229e387cabe4f960f1014ff383855170bd1dd6f1336d7c3",
+      "validationSHA256": "10a0660a7f0e06bb9229e387cabe4f960f1014ff383855170bd1dd6f1336d7c3",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode.meta",
+      "sourceSHA256": "dde361bb19e7dbe5290a58d86a04751d52ef85014caca51d229284fdbbdafee8",
+      "validationSHA256": "dde361bb19e7dbe5290a58d86a04751d52ef85014caca51d229284fdbbdafee8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/Ogrodek.Play.Tests.asmdef",
+      "sourceSHA256": "62f295e3f1873b00a192c1a073a76d0bb7f32b7c583f66963e82c57c8abcff24",
+      "validationSHA256": "0f0993eba7d38f369b7693e3b3e01156ebb8eaf73faf1905074ec5b9e7dc0080",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/Ogrodek.Play.Tests.asmdef.meta",
+      "sourceSHA256": "cf5bc1fd6d58e84b779353c407ef76569a4658fbd4277b81505834c9a7400f85",
+      "validationSHA256": "cf5bc1fd6d58e84b779353c407ef76569a4658fbd4277b81505834c9a7400f85",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T01SceneIntegrityTests.cs",
+      "sourceSHA256": "d010f73b2d9d3934a7506a32cb0c8527e2199e88ad87e637d5c8256fe0606bad",
+      "validationSHA256": "d90f6b410513f917f88df91598714b0409f5b58b4520c0f0713bb658f18cbc3a",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T01SceneIntegrityTests.cs.meta",
+      "sourceSHA256": "c094b84e41eb3fdfb52dc1d73707adafbef373e4b7468e4d8fdcb1aab3242ec8",
+      "validationSHA256": "c094b84e41eb3fdfb52dc1d73707adafbef373e4b7468e4d8fdcb1aab3242ec8",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T07BasiaActivityTests.cs",
+      "sourceSHA256": "22c830aac9edda37406fad6fd0a037184d6c3b22020b94cf55b2073385e288bc",
+      "validationSHA256": "6734d4a42c4fbab30a2d26a0486603f60794ae64c8221800d0fed0859d926b76",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T07BasiaActivityTests.cs.meta",
+      "sourceSHA256": "14bb13da9274a8792d2ba0f3948d25b085f979f1646a5b15e5e199dafe13fa06",
+      "validationSHA256": "14bb13da9274a8792d2ba0f3948d25b085f979f1646a5b15e5e199dafe13fa06",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs",
+      "sourceSHA256": "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0",
+      "validationSHA256": "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs.meta",
+      "sourceSHA256": "60738678940857a3efa0d1787f4ebd26f4b31c33eb2bf3eb428a8f43fef98645",
+      "validationSHA256": "60738678940857a3efa0d1787f4ebd26f4b31c33eb2bf3eb428a8f43fef98645",
+      "equal": true
+    },
+    {
+      "path": "Packages/manifest.json",
+      "sourceSHA256": "ef031f6968e5178cb7ca729408b964a41f8cd02891d25bd9bee4853d9d55dc46",
+      "validationSHA256": "08db7b84e3b322c20af78a18dca180c33fe218b4096b7b64b8ff3d036d751e5d",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "sourceSHA256": "e6dfa3cdfa003cdc3d88e649a3c518bde271ff68b03a919504ec84f65f4ef4df",
+      "validationSHA256": "7f5706a751cbd492be0e924f99309c87df28da8e70f62bacba3513b0dd867434",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "sourceSHA256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729",
+      "validationSHA256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "sourceSHA256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+      "validationSHA256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "sourceSHA256": "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047",
+      "validationSHA256": "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "sourceSHA256": "daf51e50c29343611f86a9b996b230219051f6a00f8290018d5dc24a26e71270",
+      "validationSHA256": "daf51e50c29343611f86a9b996b230219051f6a00f8290018d5dc24a26e71270",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/EditorSettings.asset",
+      "sourceSHA256": "a076bb0692de7671e8137222e5d3289947349246e6314fe70b63d6929b82ff2e",
+      "validationSHA256": "a076bb0692de7671e8137222e5d3289947349246e6314fe70b63d6929b82ff2e",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "sourceSHA256": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816",
+      "validationSHA256": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "sourceSHA256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300",
+      "validationSHA256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "sourceSHA256": "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4",
+      "validationSHA256": "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "sourceSHA256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd",
+      "validationSHA256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "sourceSHA256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658",
+      "validationSHA256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/PackageManagerSettings.asset",
+      "sourceSHA256": "312f6af74dd911d570e7f4b6660f4d0d37682f2146564cee297229b558a230d2",
+      "validationSHA256": "312f6af74dd911d570e7f4b6660f4d0d37682f2146564cee297229b558a230d2",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/Packages/com.unity.ai.assistant/Settings.json",
+      "sourceSHA256": "0458dd8377fcd691e99cb4392b6c3370666fb421948e867705dd604941d29b27",
+      "validationSHA256": "4062c9644858d7b2489e3b7d7507637eea6f8c0097804b97aaf27363273efd43",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "sourceSHA256": "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0",
+      "validationSHA256": "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "sourceSHA256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e",
+      "validationSHA256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "sourceSHA256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+      "validationSHA256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/ProjectAuditorSettings.asset",
+      "sourceSHA256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416",
+      "validationSHA256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sourceSHA256": "e0595cd125ac1d4f19692d3c80457e6c26385c5dade3992c531e0f6d5af30940",
+      "validationSHA256": "e0595cd125ac1d4f19692d3c80457e6c26385c5dade3992c531e0f6d5af30940",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sourceSHA256": "b3402f9d37aab37e8ad7676fff8d2f3b1333d857d2fade3fae888482e59d42ad",
+      "validationSHA256": "842e40d6d7c2763128c272109fd51c6233891c2692bda34594bf9e7e52d85b24",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "sourceSHA256": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c",
+      "validationSHA256": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "sourceSHA256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a",
+      "validationSHA256": "e0cbb98bd0aa9449840ce663a4b81751ab0828f5d8d2bd37923644fee7095e62",
+      "equal": false,
+      "equalNormalized": true
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "sourceSHA256": "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013",
+      "validationSHA256": "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "sourceSHA256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287",
+      "validationSHA256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/UnityConnectSettings.asset",
+      "sourceSHA256": "ecbf60a15b526a7e3929ac2c0a3823fcdab6f69a9d76ddc29c536c3324ac7eeb",
+      "validationSHA256": "ecbf60a15b526a7e3929ac2c0a3823fcdab6f69a9d76ddc29c536c3324ac7eeb",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "sourceSHA256": "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858",
+      "validationSHA256": "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858",
+      "equal": true
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "sourceSHA256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+      "validationSHA256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentSchedule.cs",
+      "sourceSHA256": "3319a9dde55f0f6e335238a3387ed875a6efe863c1e2b31c183627e5f34ec2f3",
+      "validationSHA256": "3319a9dde55f0f6e335238a3387ed875a6efe863c1e2b31c183627e5f34ec2f3",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenResidentSchedule.cs.meta",
+      "sourceSHA256": "f1c44ae3d478c6a80e563a6b69e99f836a439d009fba32bbeac0d925e39c64b0",
+      "validationSHA256": "f1c44ae3d478c6a80e563a6b69e99f836a439d009fba32bbeac0d925e39c64b0",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStationReservations.cs",
+      "sourceSHA256": "fb335bf3c57c5122020ed960b944a48038961098086b4d299fcdbc207ae2e68b",
+      "validationSHA256": "fb335bf3c57c5122020ed960b944a48038961098086b4d299fcdbc207ae2e68b",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenStationReservations.cs.meta",
+      "sourceSHA256": "10827d7e03ef276165b4752e424fb521455382bc7a0a196dd39443fb167d9366",
+      "validationSHA256": "10827d7e03ef276165b4752e424fb521455382bc7a0a196dd39443fb167d9366",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNpcT09Evidence.cs",
+      "sourceSHA256": "649dcf2549e1bdeb7a6fa9eec7907e3876f8f65d42af5a1c6b736bae2332205e",
+      "validationSHA256": "649dcf2549e1bdeb7a6fa9eec7907e3876f8f65d42af5a1c6b736bae2332205e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Scripts/GardenNpcT09Evidence.cs.meta",
+      "sourceSHA256": "c764ceea350745ab3e764c7bd8398b1892c287e1cf8754e7c007c0db7ef3d68f",
+      "validationSHA256": "c764ceea350745ab3e764c7bd8398b1892c287e1cf8754e7c007c0db7ef3d68f",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T09StationLeaseTests.cs",
+      "sourceSHA256": "3acdd1f556201ff73b07e6eaeaaa9212d6b4a477d94abc7dcaf31e3775cdc71f",
+      "validationSHA256": "3acdd1f556201ff73b07e6eaeaaa9212d6b4a477d94abc7dcaf31e3775cdc71f",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/T09StationLeaseTests.cs.meta",
+      "sourceSHA256": "34292c089f282bfe6a3d60490edc376aeaeba2326bef432b49826a3ce692701e",
+      "validationSHA256": "34292c089f282bfe6a3d60490edc376aeaeba2326bef432b49826a3ce692701e",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T09NpcLifeTests.cs",
+      "sourceSHA256": "a7cb3d3e9a08200a324e785d4525e84659259cdab31af02a201ee1fd70749e76",
+      "validationSHA256": "a7cb3d3e9a08200a324e785d4525e84659259cdab31af02a201ee1fd70749e76",
+      "equal": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/T09NpcLifeTests.cs.meta",
+      "sourceSHA256": "b361ad19a33190de9882a85094566431fed3798997295b1ff0625482e3dcf844",
+      "validationSHA256": "b361ad19a33190de9882a85094566431fed3798997295b1ff0625482e3dcf844",
+      "equal": true
+    }
+  ]
+}

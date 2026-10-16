@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-15 01:20:04Z" end-time="2026-10-15 01:24:19Z" duration="254,9040798">
+  <test-suite type="TestSuite" id="1012" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-15 01:20:04Z" end-time="2026-10-15 01:24:19Z" duration="254.904080" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1009" name="Ogrodek.Play.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity/Library/T07/Validation/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-15 01:20:04Z" end-time="2026-10-15 01:24:19Z" duration="254.854752" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9176" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="T01SceneIntegrityTests" fullname="T01SceneIntegrityTests" classname="T01SceneIntegrityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 01:20:04Z" end-time="2026-10-15 01:20:06Z" duration="1.441702" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" fullname="T01SceneIntegrityTests.AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" methodname="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" classname="T01SceneIntegrityTests" runstate="Runnable" seed="521424726" result="Passed" start-time="2026-10-15 01:20:04Z" end-time="2026-10-15 01:20:06Z" duration="1.395288" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="T07BasiaActivityTests" fullname="T07BasiaActivityTests" classname="T07BasiaActivityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 01:20:06Z" end-time="2026-10-15 01:20:24Z" duration="17.861704" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" fullname="T07BasiaActivityTests.BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" methodname="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" classname="T07BasiaActivityTests" runstate="Runnable" seed="422865344" result="Passed" start-time="2026-10-15 01:20:06Z" end-time="2026-10-15 01:20:24Z" duration="17.858462" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1005" name="T08ZdzislawActivityTests" fullname="T08ZdzislawActivityTests" classname="T08ZdzislawActivityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 01:20:24Z" end-time="2026-10-15 01:21:36Z" duration="72.325566" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" fullname="T08ZdzislawActivityTests.ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" methodname="ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" classname="T08ZdzislawActivityTests" runstate="Runnable" seed="2080503126" result="Passed" start-time="2026-10-15 01:20:24Z" end-time="2026-10-15 01:21:36Z" duration="72.316495" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1007" name="T09NpcLifeTests" fullname="T09NpcLifeTests" classname="T09NpcLifeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 01:21:36Z" end-time="2026-10-15 01:24:19Z" duration="163.217360" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1008" name="AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" fullname="T09NpcLifeTests.AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" methodname="AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" classname="T09NpcLifeTests" runstate="Runnable" seed="835715967" result="Passed" start-time="2026-10-15 01:21:36Z" end-time="2026-10-15 01:24:19Z" duration="163.213671" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

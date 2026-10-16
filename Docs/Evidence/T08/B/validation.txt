@@ -1,0 +1,54 @@
+PASS isolated profile selected before Play Mode
+PASS cooldown permits next natural observation
+PASS natural observation starts 0
+PASS left/right side preserved
+PASS separate gaze follows visible butterfly
+PASS notes after observing
+PASS full note gesture returns to idle
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS cooldown permits next natural observation
+PASS natural observation starts 1
+PASS left/right side preserved
+PASS separate gaze follows visible butterfly
+PASS notes after observing
+PASS full note gesture returns to idle
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS cooldown permits next natural observation
+PASS natural observation starts 2
+PASS left/right side preserved
+PASS separate gaze follows visible butterfly
+PASS notes after observing
+PASS full note gesture returns to idle
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels note at 0,1
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels note at 0,32
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels note at 0,9
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels note at 1,65
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels observation at 0,1
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels observation at 1,3
+PASS cooldown permits next natural observation
+PASS butterfly disappearance cancels observation at 3,9
+PASS cooldown permits next natural observation
+PASS reduced motion suppresses hop and squash
+PASS reduced motion retains meaningful note gesture
+PASS notebook stays below face in every sampled note frame
+PASS working hand remains on notebook (world distance < 0.2)
+PASS independent 120 ms blinks occurred
+PASS root and both foot anchors fixed during all sampled frames
+PASS presentation does not change full garden save JSON
+PASS normal profile bytes unchanged
+Passed=True
+Failure=
+maxRoot=0
+maxFoot=0
+maxWritingContact=0,05658465
+frames=2038
