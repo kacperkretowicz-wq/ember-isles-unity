@@ -80,6 +80,9 @@ namespace Ogrodek.Tests.Core
             Name = name; Strategy = strategy; this.sessions = sessions; this.days = days;
             now = Start;
             Save = Saves.EmptyStart(6, Start); // decyzja 15.10 11:12 i Kacper 15.10 23:14: 6 pustych + stokrotka
+            // GardenBouquets.Ensure inicjalizuje pusty koszyk w ogrodzie. Jawny stan
+            // zapobiega też różnicy null/pusty obiekt po klonowaniu przez JsonUtility.
+            G.Set(Save, "bouquets", G.New("GardenBouquetState"));
             if (startUnlocked != null) G.Set(Save, "unlockedSpecies", startUnlocked);
             EnsureStock();
             NewOrderIfMissing();
@@ -155,7 +158,7 @@ namespace Ogrodek.Tests.Core
         }
 
         // NativeGarden.WaterSelected + ReceiveCareCallback + NotifyPresentationFinished (NativeGarden.cs:198, 241-274, 282-287)
-        bool Water(int bed)
+        public bool Water(int bed)
         {
             var plant = Plant(bed);
             if (!G.Get<bool>(plant, "planted")) return false;
@@ -182,7 +185,7 @@ namespace Ogrodek.Tests.Core
         }
 
         // Zbiór: ReceiveCareCallback „harvest” (NativeGarden.cs:255-264)
-        bool Harvest(int bed)
+        public bool Harvest(int bed)
         {
             var plant = Plant(bed);
             if (!G.Get<bool>(plant, "planted") || G.Get<float>(plant, "growth") < 1f) return false;
@@ -199,7 +202,7 @@ namespace Ogrodek.Tests.Core
         }
 
         // NativeGarden.ChangeSelectedSpecies + HarvestSelected (sadzenie) (NativeGarden.cs:310-323, 450-457)
-        bool PlantSpecies(int bed, string species)
+        public bool PlantSpecies(int bed, string species)
         {
             TapCount++;
             var plant = Plant(bed);
@@ -230,9 +233,11 @@ namespace Ogrodek.Tests.Core
             return true;
         }
 
-        // Sprzedaż partii przez GardenStall (T14), z kwotą sprawdzaną względem NativeGarden.InventoryValue/SellInventory (NativeGarden.cs:351-357).
-        int Sell(string keepSpecies, int keep)
+        // Bez rezerwy: NativeGarden.SellInventory. Z rezerwą dla Haliny: gracz
+        // wybiera partie przez GardenStall; ConfirmStallOffer nie zapisuje zdarzenia fabuły „sell”.
+        public int Sell(string keepSpecies, int keep)
         {
+            if (keepSpecies == null || keep <= 0) return SellInventory();
             int total = 0;
             foreach (var stock in Saves.Stocks(Save).ToArray())
             {
@@ -257,12 +262,39 @@ namespace Ogrodek.Tests.Core
                     total += Coins - before;
                 }
             }
-            if (total > 0) { CoinsIn += total; SoldCoins += total; Record("sell", total); First("sale", "pierwsza własna sprzedaż (" + total + " monet)"); }
+            if (total > 0) { CoinsIn += total; SoldCoins += total; First("sale", "pierwsza własna sprzedaż (" + total + " monet)"); }
             return total;
         }
 
+        // NativeGarden.InventoryValue + SellInventory + Reward: jedna atomowa sprzedaż
+        // całego znanego koszyka, bez OpenLot/ConfirmPending i bez paragonu straganu.
+        int SellInventory()
+        {
+            EnsureStock();
+            long total = 0;
+            foreach (var stock in Saves.Stocks(Save))
+            {
+                var rule = Rules.Rule(G.Get<string>(stock, "species"));
+                if (rule == null) continue;
+                foreach (var lot in G.Items(G.Get(stock, "lots")))
+                    total += (long)(int)G.Call("GardenCropInventory", "UnitPrice", rule, lot) * G.Get<int>(lot, "count");
+            }
+            if (total == 0 || total > int.MaxValue - Coins) return 0;
+            foreach (var stock in Saves.Stocks(Save))
+            {
+                if (Rules.Rule(G.Get<string>(stock, "species")) == null) continue;
+                G.Set(stock, "lots", G.Arr("GardenCropLot", new object[0]));
+                G.Call("GardenCropInventory", "Sync", stock);
+            }
+            int paid = (int)total;
+            Record("sell", paid);
+            Coins += paid; CoinsIn += paid; SoldCoins += paid; TapCount++;
+            First("sale", "pierwsza własna sprzedaż (" + paid + " monet)");
+            return paid;
+        }
+
         // Pierwsza sprzedaż Basi: NativeGarden.PrepareStallOffer + ConfirmStallOffer (NativeGarden.cs:517-527)
-        void TutorialSale()
+        public void TutorialSale()
         {
             G.Call("GardenStall", "PrepareTutorialOffer", Save, rules, now);
             int before = Coins;
