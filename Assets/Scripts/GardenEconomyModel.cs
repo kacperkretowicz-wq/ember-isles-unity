@@ -85,7 +85,7 @@ public static class GardenEconomyModel
         public float? grow; public int? seed, price, yieldMin, yieldMax, level;
     }
     // Zasada: gatunek przeszacowany o > 25% względem kursu (plon brutto vs D × CoinsPerD) dostaje plon z kursu;
-    // nasiono rośliny jednorocznej = ½ plonu. Nasiono byliny płaci się raz, więc zostaje z planu.
+    // jego nasiono (roślina jednoroczna) = ½ nowego plonu. Nasiono byliny płaci się raz, więc zostaje z planu.
     // Niedoszacowanych (marchew −30%, stokrotka celowo darmowa) nie ruszamy — nie przyspieszają tempa.
     static readonly Tuning[] Table =
     {
@@ -103,9 +103,9 @@ public static class GardenEconomyModel
         new Tuning { id = "sage", yieldMin = 2, yieldMax = 4, reason = "bylina: plon z kursu dla odrostu 176 min (plan +42%)" },
         new Tuning { id = "peony", yieldMin = 2, yieldMax = 3, reason = "bylina: plon z kursu dla odrostu 187 min (plan +41%)" },
         new Tuning { id = "lavender", yieldMin = 2, yieldMax = 4, reason = "bylina: plon z kursu dla odrostu 264 min (plan +27%)" },
-        // Nasiono droższe niż połowa plonu — gatunek bez zysku (martwa opcja).
-        new Tuning { id = "rose", seed = 24, reason = "nasiono = ½ plonu (plan 35 przy plonie 48)" },
+        // Nasiono droższe niż ¾ plonu — gatunek prawie bez zysku (martwa opcja). Róża (73%) i cynia (75%) zostają z planu.
         new Tuning { id = "hydrangea", seed = 22, reason = "nasiono = ½ plonu (plan 40 przy plonie 45: brak zysku)" },
+        new Tuning { id = "iris", seed = 18, reason = "nasiono = ½ plonu (plan 30 przy plonie 36)" },
     };
 
     static readonly Dictionary<string, Tuning> ById = BuildIndex();

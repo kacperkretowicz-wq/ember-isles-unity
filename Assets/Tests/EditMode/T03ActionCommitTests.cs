@@ -112,7 +112,10 @@ public class T03ActionCommitTests
         Assert.That(harvestReplays, Is.EqualTo(9));
         Assert.That(Field(plant, "moisture"), Is.EqualTo(70f));
         Assert.That(Field(plant, "watered"), Is.EqualTo(1));
-        Assert.That(Field(save, "carePoints"), Is.EqualTo(6));
+        // Punkty dodane raz za jedno podlanie i jeden zbiór. T24: wartości z GardenEconomyModel (przed T24: 2 + 4).
+        var model = TypeOf("GardenEconomyModel");
+        int wisdom = (int)model.GetField("WaterWisdom").GetValue(null) + (int)model.GetMethod("HarvestWisdom").Invoke(null, new[] { Field(Bed(garden), "rule") });
+        Assert.That(Field(save, "carePoints"), Is.EqualTo(wisdom));
         Assert.That(Prop(garden, "CompletedActions"), Is.EqualTo(2));
         Assert.That(Field(save, "harvests"), Is.EqualTo(1));
         Assert.That(Call(garden, "InventoryCount", "rose"), Is.EqualTo(expected));
