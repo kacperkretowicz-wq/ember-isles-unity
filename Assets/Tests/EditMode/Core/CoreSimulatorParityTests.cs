@@ -16,7 +16,7 @@ namespace Ogrodek.Tests.Core
     // i w symulatorze, a potem porównuje cały zapis. Rozjazd = symulator kłamie o grze.
     public class CoreSimulatorParityTests
     {
-        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals" };
+        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals", "buyersAtMs" };
 
         static object Bed(GameObject parent, int index, string species)
         {
@@ -53,7 +53,8 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void SimulatorDoesWhatNativeGardenDoes()
         {
-            var sim = new GardenSim("zgodność", SimStrategy.Greedy, CoreThreeDaySimulationTests.Daily);
+            // Strojenie straganu: NativeGarden.SellInventory sprzedaje kupcom przy straganie (GardenStallDemand) — symulator w trybie Stall.
+            var sim = new GardenSim("zgodność", SimStrategy.Greedy, CoreThreeDaySimulationTests.Daily, sales: SimSales.Stall);
             var state = JsonUtility.FromJson(JsonUtility.ToJson(sim.Save), G.T("UnityGardenSave"));
             var go = new GameObject("rdzen-zgodnosc");
             go.SetActive(false);
