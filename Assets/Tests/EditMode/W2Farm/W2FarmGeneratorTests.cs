@@ -191,6 +191,95 @@ public sealed class W2FarmGeneratorTests
         .Cast<Component>().Concat(root.GetComponentsInChildren<Renderer>(true)
             .Where(r=>!r.GetComponentInParent<SortingGroup>(true)&&r.sortingOrder>=0)).ToArray();
     static int Order(Component target)=>target is SortingGroup group?group.sortingOrder:((Renderer)target).sortingOrder;
+    static bool OptionalSceneReference(MonoBehaviour owner,string field)
+    {
+        if(!(owner is W2SceneItem item))return false; // The phone camera is required.
+        switch(field)
+        {
+            // Only the 20 parcel signs and the market sign carry a numeral.
+            case nameof(W2SceneItem.levelNumber):
+                return item.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)!=true;
+            // Parcels and the core fence use meshes; parcels have no shadow.
+            case nameof(W2SceneItem.visual):return item.kind=="odblokowanie"||item.kind=="plot_rdzenia";
+            case nameof(W2SceneItem.contactShadow):return item.kind=="odblokowanie";
+            // Since r10 prices are metadata only, with no world badges.
+            case nameof(W2SceneItem.removalBadge):return true;
+            default:return false;
+        }
+    }
+    static string SerializedWorldSnapshot(W2FarmRoot root)
+    {
+        string Value(MonoBehaviour owner,System.Reflection.FieldInfo field)
+        {
+            object value=field.GetValue(owner);
+            string key=(owner is W2SceneItem item?item.id:nameof(W2FarmRoot))+"."+field.Name;
+            if(typeof(Object).IsAssignableFrom(field.FieldType))
+            {
+                // Deserialization can produce an Editor null wrapper that still
+                // matches `is Component`. Use Unity's null check before transform.
+                var reference=(Object)value;
+                if(!reference)
+                {
+                    Assert.That(OptionalSceneReference(owner,field.Name),Is.True,key+": required reference is null or destroyed");
+                    return "null";
+                }
+                Assert.That(reference is Component,Is.True,key+": expected a scene component");
+                var component=(Component)reference;
+                Assert.That(component.gameObject.scene,Is.EqualTo(root.gameObject.scene),key+": reference must stay in its own scene");
+                Assert.That(component.transform.IsChildOf(root.transform),Is.True,key+": reference must stay inside its own hierarchy");
+                return component.GetType().Name+"/"+AnimationUtility.CalculateTransformPath(component.transform,root.transform);
+            }
+            // Unity serializes an unset string as empty, unlike object references.
+            if(field.FieldType==typeof(string))return (string)value??string.Empty;
+            string Float(float v)=>v.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
+            if(value is Vector2 v)return Float(v.x)+","+Float(v.y);
+            if(value is Rect r)return Float(r.x)+","+Float(r.y)+","+Float(r.width)+","+Float(r.height);
+            if(value is float f)return Float(f);
+            return value.ToString();
+        }
+        string Fields(MonoBehaviour component)=>string.Join("|",component.GetType()
+            .GetFields(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.DeclaredOnly)
+            .OrderBy(f=>f.Name,StringComparer.Ordinal).Select(f=>f.Name+"="+Value(component,f)));
+        return Fields(root)+"\n"+string.Join("\n",root.GetComponentsInChildren<W2SceneItem>(true)
+            .OrderBy(i=>i.id,StringComparer.Ordinal).Select(i=>Fields(i)));
+    }
+    static void AssertSnapshotRejectsInvalidReferences(W2FarmRoot root,W2FarmRoot foreign)
+    {
+        void Reject(MonoBehaviour owner,string fieldName,Object replacement)
+        {
+            var field=owner.GetType().GetField(fieldName);object before=field.GetValue(owner);
+            try
+            {
+                field.SetValue(owner,replacement);
+                var error=Assert.Throws<AssertionException>(()=>SerializedWorldSnapshot(root));
+                Assert.That(error.Message,Does.Contain(fieldName),"identify the invalid reference");
+            }
+            finally { field.SetValue(owner,before); }
+        }
+        var items=root.GetComponentsInChildren<W2SceneItem>(true);
+        foreach(var sign in items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true))
+            Reject(sign,nameof(W2SceneItem.levelNumber),null); // Includes TARG-lock.
+        var house=items.Single(i=>i.id=="G01");
+        var flower=items.First(i=>i.kind=="roslina"&&!i.gameObject.activeSelf);
+        Reject(root,nameof(W2FarmRoot.phoneCamera),null);
+        Reject(house,nameof(W2SceneItem.contactShadow),null);
+        Reject(flower,nameof(W2SceneItem.visual),null);
+        Reject(house,nameof(W2SceneItem.contactShadow),foreign.GetComponentsInChildren<W2SceneItem>(true).First(i=>i.contactShadow).contactShadow);
+        var sentinel=new GameObject("Snapshot reference sentinel",typeof(SpriteRenderer));
+        var number=house.levelNumber;
+        try
+        {
+            SceneManager.MoveGameObjectToScene(sentinel,root.gameObject.scene);
+            Reject(house,nameof(W2SceneItem.levelNumber),sentinel.GetComponent<SpriteRenderer>());
+            string before=SerializedWorldSnapshot(root);
+            house.levelNumber=sentinel.GetComponent<SpriteRenderer>();
+            Object.DestroyImmediate(sentinel);
+            Assert.That(ReferenceEquals(house.levelNumber,null),Is.False,"destroyed managed wrapper must exercise Unity null semantics");
+            Assert.That(SerializedWorldSnapshot(root),Is.EqualTo(before),"optional destroyed reference has the same null value as an unset reference");
+            Reject(house,nameof(W2SceneItem.contactShadow),house.levelNumber);
+        }
+        finally { house.levelNumber=number;if(sentinel)Object.DestroyImmediate(sentinel); }
+    }
     static string WorldSortingSnapshot(W2FarmRoot root)=>string.Join("\n",WorldTargets(root).Select(t=>
     {
         var item=t.GetComponentInParent<W2SceneItem>(true);
@@ -210,6 +299,10 @@ public sealed class W2FarmGeneratorTests
             // Y ties (W/DB06) and different Y values that used to round to a tie.
             var items=local.Items.Where(i=>i.GetComponent<SortingGroup>())
                 .OrderByDescending(i=>i.transform.position.y).ThenBy(i=>i.id,StringComparer.Ordinal).ToArray();
+            Assert.That(items.Count(i=>i.kind=="roslina"&&!i.gameObject.activeSelf),Is.EqualTo(36));
+            Assert.That(items.Any(i=>i.id=="TARG-lock"),Is.True,"r12 market participates in the same ranking");
+            Assert.That(items.Any(i=>i.visual&&i.shadowContact.y!=i.transform.position.y),Is.True,
+                "fixture must distinguish feet from artwork/shadow contact offsets");
             var orders=items.Select(i=>i.GetComponent<SortingGroup>().sortingOrder).ToArray();
             Assert.That(orders,Is.Ordered.Ascending,"feet Y then ordinal ID, including inactive flowers");
             Assert.That(items.GroupBy(i=>i.transform.position.y).Any(g=>g.Count()>1),Is.True,
@@ -345,14 +438,16 @@ public sealed class W2FarmGeneratorTests
     {
         var previous=SceneManager.GetActiveScene();Texture2D baseline=null,cold=null,repeat=null;Scene reloaded=default;
         Matrix4x4 projection=default,view=default;
-        string sorting=null,renderDiagnostics=null;
+        string sorting=null,serializedWorld=null,renderDiagnostics=null;
         string backup=Path.Combine(Path.GetTempPath(),"ember-w2-reload-tests",Guid.NewGuid().ToString("N"));
         try
         {
             using(var local=W2FarmGenerator.Build(false))
             {
+                AssertSnapshotRejectsInvalidReferences(local.Root,built.Root);
                 var camera=local.Root.phoneCamera;
                 sorting=WorldSortingSnapshot(local.Root);
+                serializedWorld=SerializedWorldSnapshot(local.Root);
                 // Same capture path/settings for every frame. No group update,
                 // save, reload or world mutation between either render->render pair.
                 cold=W2ReviewRunner.Render(camera,1080,2340,updateSortingGroups:false,warmUp:false);
@@ -380,6 +475,7 @@ public sealed class W2FarmGeneratorTests
             reloaded=EditorSceneManager.OpenScene(W2FarmGenerator.ScenePath,OpenSceneMode.Additive);
             var root=reloaded.GetRootGameObjects().Single(g=>g.GetComponent<W2FarmRoot>()).GetComponent<W2FarmRoot>();
             Assert.That(WorldSortingSnapshot(root),Is.EqualTo(sorting),"serialized world sorting");
+            Assert.That(SerializedWorldSnapshot(root),Is.EqualTo(serializedWorld),"scene reload: every W2 field and local reference, including inactive items");
             AssertPhoneCamera(root.phoneCamera);
             Assert.That(root.phoneCamera.projectionMatrix,Is.EqualTo(projection));Assert.That(root.phoneCamera.worldToCameraMatrix,Is.EqualTo(view));
             var layout=W2LayoutValidator.Check(built,root);
@@ -389,10 +485,14 @@ public sealed class W2FarmGeneratorTests
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab,reloaded);
             try
             {
-                Assert.That(WorldSortingSnapshot(instance.GetComponent<W2FarmRoot>()),Is.EqualTo(sorting),"prefab world sorting");
+                var prefabRoot=instance.GetComponent<W2FarmRoot>();
+                Assert.That(WorldSortingSnapshot(prefabRoot),Is.EqualTo(sorting),"prefab world sorting");
+                Assert.That(SerializedWorldSnapshot(prefabRoot),Is.EqualTo(serializedWorld),"prefab: every W2 field and reference remapped to the instance");
                 instance.SetActive(false);
                 AssertSamePhone(baseline,root.phoneCamera,"after prefab registration/deactivation",renderDiagnostics);
                 root.gameObject.SetActive(false);instance.SetActive(true);
+                var prefabLayout=W2LayoutValidator.Check(built,prefabRoot);
+                Assert.That(prefabLayout.Pass,Is.True,prefabLayout.ToText());
                 var camera=instance.GetComponent<W2FarmRoot>().phoneCamera;AssertPhoneCamera(camera);
                 AssertSamePhone(baseline,camera,"prefab instance",renderDiagnostics);
             }
@@ -563,9 +663,48 @@ public sealed class W2FarmGeneratorTests
         {
             var height=(float)built.Registry.VisibleHeight(built.Registry.Get(item.registryId));
             Assert.That(item.contactShadow.bounds.Contains(new Vector3(item.shadowContact.x,item.shadowContact.y,0)),Is.True,item.id);
-            Assert.That(item.shadowCast.x/height,Is.EqualTo(.22f).Within(.0001f),item.id);
+            Assert.That(item.shadowCast.x/height,Is.InRange(.0249f,.2201f),item.id);
             Assert.That(item.shadowCast.y/item.shadowCast.x,Is.EqualTo(-.35f).Within(.0001f),item.id);
         }
+    }
+    [TestCase("offset")]
+    [TestCase("disabled")]
+    [TestCase("visual")]
+    public void R12RejectsFloatingOrMissingContactShadow(string defect)
+    {
+        var item=built.Items.Single(i=>i.id=="STAW-1");var shadow=item.contactShadow;
+        var position=shadow.transform.position;var visualPosition=item.visual.transform.position;bool enabled=shadow.enabled;
+        try
+        {
+            if(defect=="offset")shadow.transform.position+=Vector3.right*.3f;
+            else if(defect=="visual")item.visual.transform.position+=Vector3.up*.3f;
+            else shadow.enabled=false;
+            var report=W2LayoutValidator.Check(built);
+            Assert.That(report.Fails.Any(f=>f.Id=="STAW-1 kontakt z ziemia"),Is.True,report.ToText());
+        }
+        finally {shadow.transform.position=position;item.visual.transform.position=visualPosition;shadow.enabled=enabled;}
+    }
+    [Test] public void R12GroundTextureNeverOccupiesMeasuredGrass()
+    {
+        var ground=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(r=>r.sortingOrder==PlanSceneBuilder.GroundOrder);
+        bool enabled=ground.enabled;
+        try
+        {
+            var before=W2ReviewRunner.Coverage(built);ground.enabled=false;
+            var after=W2ReviewRunner.Coverage(built);
+            Assert.That(after.occupied_alpha_pixels,Is.EqualTo(before.occupied_alpha_pixels));
+            Assert.That(after.pass,Is.True);
+        }
+        finally {ground.enabled=enabled;}
+    }
+    [Test] public void R12MarketIsASeparateEarlyLockedPlaceWithAccess()
+    {
+        var stall=built.Items.Single(i=>i.id=="S");var sign=built.Items.Single(i=>i.id=="TARG-lock");
+        Assert.That(stall.locked,Is.True);Assert.That(sign.locked,Is.True);
+        Assert.That(stall.proposedLevel,Is.EqualTo(2));
+        Assert.That(sign.proposedLevel,Is.EqualTo(2));Assert.That(sign.levelNumber,Is.Not.Null);
+        Assert.That(built.Items.Where(i=>i.kind=="odblokowanie").All(i=>i.proposedLevel>sign.proposedLevel),Is.True);
+        Assert.That(W2LayoutValidator.Check(built).Pass,Is.True);
     }
     [Test] public void SavedInputsAreNotRewrittenByTheBuilder()
     {
@@ -616,7 +755,7 @@ public sealed class W2FarmGeneratorTests
         Assert.That(built.Root.phoneCamera.backgroundColor,Is.EqualTo(before));
         Assert.That(enabled.All(r=>r.enabled),Is.True,"pomiar przywraca wszystkie renderery");
         var numbers=built.Items.SelectMany(i=>new[]{i.levelNumber,i.removalBadge}).Where(r=>r).ToArray();
-        Assert.That(numbers.Length,Is.EqualTo(20));
+        Assert.That(numbers.Length,Is.EqualTo(21));
         try
         {
             foreach(var number in numbers)number.enabled=false;

@@ -2,8 +2,8 @@
   "seed": 72026,
   "source_plan_sha256": "3d58e97f9ba52aad6d0cb66c3042603f17dc5f52f01e2aa4e0eb587da7c8866a",
   "source_registry_sha256": "c8a3087a63b95e4d8e6ab31288cc9993fd1735382b1106e4e7da201207741bfd",
-  "plan_sha256": "2d033b4b484cb8b06b2d07228b28a5366868b32753880cc8fed137c250b8ce0e",
-  "registry_sha256": "dfaff90a8caa025056410a05817eaee34e219668c52dbdc0a705d34f88b0171f",
+  "plan_sha256": "a765ddfb33c2dc3a5a890f07ce0a9cf662b12e00275cc3891d351c473c4e2ea8",
+  "registry_sha256": "77bbf9ee5eb2bf7f29a012a756d692cc2ed759013625670ae78c1ecc9283cc07",
   "roads": {
     "asset": "Assets/Scenes/W2/Generated/roads.png",
     "center": [
@@ -15,31 +15,50 @@
       57
     ],
     "ppu": 48,
-    "sha256": "3d1ef068f0859c1f68b28190323322dc12815193ab7e63525de6704f2bbb8ffd",
+    "sha256": "5b19e6caab2c49db508caa41f33eec04f087d619cfec5011a598edbfa5b947e8",
     "source": "Assets/ImportedEmber/decorations_path_default.png",
     "source_sha256": "e1e529d9052d804f85b6e5c0cd913c2b77575ded5e70fde0c1efe846978a68cc",
     "geometry": "te same osie, szerokości i przedłużenia węzłów co PlanLogicValidator"
+  },
+  "ground": {
+    "asset": "Assets/Scenes/W2/Generated/ground-r12.png",
+    "center": [
+      -1.0,
+      -5.5
+    ],
+    "size_u": [
+      41.47339945054945,
+      88.27037822989851
+    ],
+    "sha256": "73df7d4b0c339616943d606d1eb0395423787e5f1c56156ba7dba6f65b55bccc",
+    "base": "#A8C773",
+    "coverage": false,
+    "seed": "W2-ground-r12"
   },
   "shadows": {
     "dom": {
       "asset": "Assets/Scenes/W2/Generated/shadow-dom.png",
       "center": [
-        0.5162548387096777,
-        -1.262489516129032
+        0.5162548387096775,
+        -0.32100630040322575
       ],
       "size_u": [
-        5.035412903225807,
-        2.0303016129032256
+        5.433741935483871,
+        3.01402872983871
       ],
       "contact": [
-        0.0849483870967744,
-        -1.111532258064516
+        -0.1678741935483869,
+        -1.4056048387096773
       ],
+      "profile_samples": 496,
       "cast": [
         0.8626129032258064,
         -0.30191451612903225
       ],
       "height_u": 3.920967741935484,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -47,27 +66,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
-      "sha256": "5478abb60cb98d79be3f5979fa48e86a673673a2cb77bd13916a9c808c8ac32d"
+      "sha256": "af9920a98599f987d67bbdd2890eb45c55e9fb04e7d907e94a6aaea0a4fdc638"
     },
     "w2-2": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-2.png",
       "center": [
         0.445109387755102,
-        -0.8706948979591836
+        -0.6427292091836734
       ],
       "size_u": [
-        3.217748571428572,
-        1.1344428571428573
+        3.483591836734694,
+        1.1158380102040817
       ],
       "contact": [
-        0.22039510204081628,
-        -0.7920448979591836
+        0.0015175510204081103,
+        -0.9452591836734694
       ],
+      "profile_samples": 490,
       "cast": [
         0.4494285714285715,
         -0.15730000000000002
       ],
       "height_u": 2.042857142857143,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -75,27 +98,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Buildings/w7-greenhouse-l1_2x-729f978d67bf.png",
-      "sha256": "080c8fbca85c7d07d0683c410dd9ea51bc67e8bcb6ccbd48f432b9e7921685cf"
+      "sha256": "a8bc9ec2fa4c20f9cfb90e67112a263408ad53ed9e70c7b6af05f1dc32c093c1"
     },
     "w2-3": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-3.png",
       "center": [
         0.31762500000000005,
-        -0.2592562500000001
+        0.4490414062499999
       ],
       "size_u": [
-        3.002290000000001,
-        1.3823375
+        3.2215000000000007,
+        2.2651171875000005
       ],
       "contact": [
-        0.0,
-        -0.14808750000000007
+        -0.7493750000000001,
+        -0.3509000000000001
       ],
+      "profile_samples": 176,
       "cast": [
         0.6352500000000001,
         -0.22233750000000002
       ],
       "height_u": 2.8875,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -103,27 +130,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
-      "sha256": "3d1610dde9f95f95376bd7731b0b4cc0160e7b59cbedcb59f460c3214ec14914"
+      "sha256": "6a7e9f214549dde4ce69c0e6e8aa12969d8240b3bb5367fd1e5f32c140f6495c"
     },
     "w2-4": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-4.png",
       "center": [
-        0.23907348837209308,
-        -0.3781892093023256
+        0.23907348837209313,
+        0.24878093023255787
       ],
       "size_u": [
-        2.082754976744186,
-        0.8773514418604651
+        2.232937674418605,
+        1.9538204651162796
       ],
       "contact": [
-        0.0,
-        -0.294513488372093
+        -0.013813953488372093,
+        -0.45751813953488374
       ],
+      "profile_samples": 172,
       "cast": [
         0.4781469767441861,
         -0.16735144186046513
       ],
       "height_u": 2.1733953488372095,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -131,27 +162,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_a5-04-well.png",
-      "sha256": "60f149f8ddcabbae99acd6af1c15fc080ea18759b8a0146e55dbaf20e450add3"
+      "sha256": "67afc0d8eeebdb42ccae068d02bdd97014b7d5c3da59947468edf85beba000d3"
     },
     "w2-5": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-5.png",
       "center": [
         0.09599333333333332,
-        -0.25484433333333334
+        -0.051463333333333416
       ],
       "size_u": [
-        1.1946746666666668,
-        0.576262
+        1.2874311111111112,
+        0.8046444444444445
       ],
       "contact": [
-        0.0,
-        -0.2212466666666667
+        0.004277777777777778,
+        -0.2866966666666667
       ],
+      "profile_samples": 108,
       "cast": [
         0.19198666666666667,
         -0.06719533333333333
       ],
       "height_u": 0.8726666666666667,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -159,27 +194,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/table.png",
-      "sha256": "9d6c7d4376c96ddcd66cc9996e283d6151a18c058378fe0a8f92b2b69dee3209"
+      "sha256": "85827c173cdb9fb520a6422d537b3385d6ee6d9ec398cd9aa43c1c7a7ceb75ad"
     },
     "w2-6": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-6.png",
       "center": [
         0.06629333333333332,
-        -0.22962133333333332
+        -0.006136729166666577
       ],
       "size_u": [
-        1.2493226666666668,
-        0.6077440000000001
+        1.3471733333333333,
+        0.8525081250000001
       ],
       "contact": [
-        -0.03696000000000005,
-        -0.19348266666666664
+        0.1353733333333333,
+        -0.26388266666666665
       ],
+      "profile_samples": 132,
       "cast": [
         0.2065066666666667,
         -0.07227733333333335
       ],
       "height_u": 0.9386666666666668,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -187,27 +226,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/bench.png",
-      "sha256": "7b99efa87d7e2708b93bd61cfca4ee3a90cb3f271d575335e1ff56111ed84446"
+      "sha256": "b52c87e93f27ca8e8ebb451e5550b5f6e5de10248867f23a6b399669cf4a77b7"
     },
     "w2-7": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-7.png",
       "center": [
         0.10412266666666664,
-        -0.17399200000000004
+        0.06623166666666674
       ],
       "size_u": [
-        0.9106986666666667,
-        0.5311173333333333
+        0.9755733333333333,
+        0.8688699999999999
       ],
       "contact": [
-        0.009669333333333347,
-        -0.14093333333333335
+        0.0050026666666666796,
+        -0.20533333333333334
       ],
+      "profile_samples": 66,
       "cast": [
         0.18890666666666667,
         -0.06611733333333333
       ],
       "height_u": 0.8586666666666667,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -215,27 +258,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/chair.png",
-      "sha256": "9cbebc5def6433837557061601d9c936615bbec49124e46420f203605f9aa2be"
+      "sha256": "62c86075791b64da34b70d3654eccc7bdf2dd5510a26c0d7d81b01092b4514bf"
     },
     "w2-8": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-8.png",
       "center": [
-        0.2697786666666666,
-        0.04395746666666667
+        0.26977866666666667,
+        0.5492445625000002
       ],
       "size_u": [
-        1.1822666666666668,
-        0.43903173333333334
+        1.255624,
+        1.5499108750000001
       ],
       "contact": [
-        0.09973333333333335,
-        0.10347333333333335
+        0.006233333333333335,
+        -0.01246666666666667
       ],
+      "profile_samples": 60,
       "cast": [
         0.3400906666666667,
-        -0.11903173333333335
+        -0.11903173333333333
       ],
       "height_u": 1.545866666666667,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -243,27 +290,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/a5-basia-whole.png",
-      "sha256": "43d5fc95abd2c11f86471c140b78a99637048861b39c86c0ebb59bd592c6e696"
+      "sha256": "5a0805a63e9dd08a9a198205239e2b5fd7667a9e31ba55a1f9f23cae8d49507c"
     },
     "w2-9": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-9.png",
       "center": [
-        0.12138720000000003,
-        -0.43888152
+        0.013794000000000028,
+        -0.23595234375000002
       ],
       "size_u": [
-        1.7269984,
-        0.68637904
+        1.6523280000000002,
+        0.7099846875000001
       ],
       "contact": [
-        0.0,
-        -0.396396
+        0.0036300000000000004,
+        -0.47916000000000003
       ],
+      "profile_samples": 200,
       "cast": [
-        0.2427744,
-        -0.08497104
+        0.027588,
+        -0.009655799999999999
       ],
       "height_u": 1.10352,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -271,27 +322,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/bed-frame.png",
-      "sha256": "75d4eb15f19ca0dcfd2e1eddc8c9b35a7e349b787ae7dc4bb34168a0761894e4"
+      "sha256": "9947f1d24ea2b928fc088a0b3a4fa94bba034f4366dae4bf52df3452d2b59de6"
     },
     "w2-10": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-10.png",
       "center": [
-        0.027574716981132064,
-        0.03162998113207548
+        0.027574716981132077,
+        0.07599753537735848
       ],
       "size_u": [
-        0.4813776603773585,
-        0.34119098113207547
+        0.5238475471698114,
+        0.3355898349056604
       ],
       "contact": [
-        -0.0026981132075471702,
-        0.042225471698113214
+        0.0364245283018868,
+        0.02428301886792453
       ],
+      "profile_samples": 106,
       "cast": [
         0.06054566037735851,
         -0.021190981132075477
       ],
       "height_u": 0.2752075471698114,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -299,27 +354,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/rose-ready.png",
-      "sha256": "d7bf751e5ce1c2eb18a09b72b1ed51ba7e3222f1280b98a6b698624c723d5319"
+      "sha256": "424bf4273c6f85decdc1904b06ad27219de7bdc738e9e718a69ec620d7759282"
     },
     "w2-11": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-11.png",
       "center": [
-        0.02500978723404257,
-        0.060008276595744675
+        0.025009787234042555,
+        0.10737023936170212
       ],
       "size_u": [
-        0.4891068936170213,
-        0.34389621276595744
+        0.5312323404255319,
+        0.34862122340425533
       ],
       "contact": [
-        -0.009127659574468086,
-        0.07195638297872341
+        -0.022819148936170215,
+        0.051723404255319155
       ],
+      "profile_samples": 94,
       "cast": [
         0.06827489361702128,
-        -0.02389621276595745
+        -0.023896212765957447
       ],
       "height_u": 0.31034042553191493,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -327,27 +386,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/daisy-ready.png",
-      "sha256": "d0625d205103fdfe3886758ac74cd59ef29e8fd78f369cbb006fda354652c10f"
+      "sha256": "9e8fadf9c63fd6f83481dfc532d4ac7475398da1f7aee5308130d4af75d30e8c"
     },
     "w2-12": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-12.png",
       "center": [
-        0.02398897959183674,
-        0.05755895918367348
+        0.023988979591836726,
+        0.11636185586734693
       ],
       "size_u": [
-        0.4863201632653062,
-        0.34292085714285714
+        0.5285697959183674,
+        0.3675211862244898
       ],
       "contact": [
-        -0.008755102040816327,
-        0.06901938775510205
+        0.0014591836734693879,
+        0.04669387755102041
       ],
+      "profile_samples": 98,
       "cast": [
         0.06548816326530613,
-        -0.022920857142857146
+        -0.022920857142857142
       ],
       "height_u": 0.29767346938775513,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -355,27 +418,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/tulip-ready.png",
-      "sha256": "80bae9433457649e8c2f6f40fab2caa79a822904a084e4d37c75a85c8d7c2741"
+      "sha256": "e89ee2cfcae18dddd531a85aaf1ddf7916760dce920d3820d90ed41b401ee4f5"
     },
     "w2-13": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-13.png",
       "center": [
-        0.051797777777777776,
-        0.017961253968253987
+        0.05179777777777779,
+        0.107220882936508
       ],
       "size_u": [
-        0.5017291428571429,
-        0.348314
+        0.5446273015873017,
+        0.44676458333333335
       ],
       "contact": [
-        0.011349206349206352,
-        0.03211825396825397
+        0.09646825396825398,
+        0.004539682539682541
       ],
+      "profile_samples": 126,
       "cast": [
         0.08089714285714288,
-        -0.028314000000000002
+        -0.028314000000000006
       ],
       "height_u": 0.36771428571428577,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -383,27 +450,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/sunflower-ready.png",
-      "sha256": "3d9c669ea8560fe08ef37a244f0719dc5f78384b7e07af0546ff6efd788bb3ec"
+      "sha256": "542d88c4ce7bdeb1c9dc9c56c0743ad38df01a523a3f0bdcbf2357a2dc322640"
     },
     "w2-14": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-14.png",
       "center": [
-        0.01617200000000002,
-        0.05127980000000001
+        0.016171999999999992,
+        0.10768856250000003
       ],
       "size_u": [
-        0.47917600000000005,
-        0.3404204
+        0.521744,
+        0.354622875
       ],
       "contact": [
-        -0.013000000000000001,
-        0.06149
+        0.0403,
+        0.0442
       ],
+      "profile_samples": 110,
       "cast": [
         0.058344000000000014,
-        -0.020420400000000002
+        -0.020420400000000005
       ],
       "height_u": 0.26520000000000005,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -411,27 +482,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/marigold-ready.png",
-      "sha256": "084ddbb8d2c6e4a45ad062a7a3be8a876ab5df81f77b7ef357ed4068f0f05dac"
+      "sha256": "e3ec832a9f77d60e8edc5c4db10b6e7220673af5cfcc09cb4361ab183a794b86"
     },
     "w2-15": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-15.png",
       "center": [
         0.023958360655737698,
-        0.04623588524590166
+        0.09042254098360661
       ],
       "size_u": [
-        0.4734372459016394,
-        0.3384118360655738
+        0.5162609836065574,
+        0.3226631147540983
       ],
       "contact": [
-        -0.0023442622950819673,
-        0.05544180327868853
+        -0.005860655737704918,
+        0.037508196721311476
       ],
+      "profile_samples": 122,
       "cast": [
         0.05260524590163935,
         -0.01841183606557377
       ],
       "height_u": 0.23911475409836067,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -439,27 +514,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/bellflower-ready.png",
-      "sha256": "2ef185e67f3704806291a414e0000c9cbe29c54179cf9ea85d310b84f5c2af20"
+      "sha256": "e7160ebcdcc977bf0ef43cf7fc31cbd418888e3152cd7ec2717f6d704ccb5870"
     },
     "w2-16": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-16.png",
       "center": [
-        0.08112761904761906,
-        -0.028953396825396827
+        0.081127619047619,
+        0.18025746031746032
       ],
       "size_u": [
-        0.9643032380952382,
-        0.3767893333333333
+        1.0406679365079365,
+        0.7805009523809524
       ],
       "contact": [
-        0.0,
-        -0.0005587301587301613
+        -0.28215873015873016,
+        -0.05587301587301588
       ],
+      "profile_samples": 126,
       "cast": [
         0.16225523809523812,
         -0.05678933333333334
       ],
       "height_u": 0.7375238095238096,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -467,27 +546,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
-      "sha256": "c74fe0a93ca2963ae496a82ae7dce11d2df8a178392b49bb70b1ae4ed8f21883"
+      "sha256": "f4c67cfbee23edc48b589f9657f4c1df1caf91104a64815b2146ae47f9208050"
     },
     "w2-17": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-17.png",
       "center": [
         0.28371315789473683,
-        -0.510699605263158
+        0.41279691611842084
       ],
       "size_u": [
-        2.934466315789474,
-        1.3585992105263158
+        3.1515052631578957,
+        2.6344614309210534
       ],
       "contact": [
-        0.0,
-        -0.4114000000000001
+        0.32638157894736847,
+        -0.6048407894736844
       ],
+      "profile_samples": 152,
       "cast": [
         0.5674263157894738,
         -0.19859921052631582
       ],
       "height_u": 2.57921052631579,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -495,27 +578,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_a5-04-pen-rabbit.png",
-      "sha256": "b74dc19d625b207cc7f0542cf786ea816b80a599b1fa40e554a5aa818dbb2cf5"
+      "sha256": "e3dfaca971f45ea06d32998de2cec0c7b62a14a8469b532727fbae80a6cebd06"
     },
     "w2-18": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-18.png",
       "center": [
         0.299668085106383,
-        -0.12805404255319153
+        0.569939960106383
       ],
       "size_u": [
-        3.167016170212766,
-        1.4594697872340425
+        3.405293617021277,
+        2.2081200797872342
       ],
       "contact": [
-        0.0,
-        -0.023170212765957487
+        -0.02106382978723404,
+        -0.2274893617021277
       ],
+      "profile_samples": 188,
       "cast": [
         0.599336170212766,
         -0.20976765957446808
       ],
       "height_u": 2.724255319148936,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -523,27 +610,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_a5-04-pen-sheep.png",
-      "sha256": "5baa44d411a3c04e79c5b9fcefdd4c623d01c060faf70588b6e54662c22eee16"
+      "sha256": "7c315f606b38d4fc03419414fa5e8c934d2d2529258ce94969f0c41c6266658f"
     },
     "w2-19": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-19.png",
       "center": [
-        0.14162950819672132,
-        0.028710000000000027
+        0.1443344262295082,
+        -0.03821403688524594
       ],
       "size_u": [
-        1.6470990163934425,
-        0.419140655737705
+        0.7229311475409836,
+        0.3388739754098361
       ],
       "contact": [
-        0.0,
-        0.07828032786885247
+        -0.04057377049180328,
+        -0.018285245901639345
       ],
+      "profile_samples": 49,
       "cast": [
         0.28325901639344264,
         -0.09914065573770492
       ],
       "height_u": 1.2875409836065574,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -551,27 +642,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/gold-tree.png",
-      "sha256": "c4af9e3512db9ffa36f3af06c5f4d3f82d558c9b86079c5380ce628a3ad94b0a"
+      "sha256": "b60c177925e020bdbbb7672b4c7f6e6d998a26cfc25d62eaf279b200fb0a42e9"
     },
     "w2-20": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-20.png",
       "center": [
-        0.07855081967213112,
-        0.034475081967213106
+        0.11425573770491804,
+        0.019072069672131153
       ],
       "size_u": [
-        1.199917639344262,
-        0.3899855737704918
+        0.8290360655737705,
+        0.31736536885245903
       ],
       "contact": [
-        0.0,
-        0.061967868852459015
+        0.019836065573770493,
+        0.016344918032786884
       ],
+      "profile_samples": 63,
       "cast": [
         0.1571016393442623,
-        -0.054985573770491805
+        -0.0549855737704918
       ],
       "height_u": 0.7140983606557377,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -579,27 +674,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/gold-bush.png",
-      "sha256": "2dcd328bcc4498d4739fb8b828a63275aea84c0e8082ad0fab5f70185d577655"
+      "sha256": "6a1c24bc56835744d70c27b948e8dfca8f1ed54d63303068199f852065550872"
     },
     "w2-21": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-21.png",
       "center": [
-        0.057749999999999996,
-        0.03161249999999999
+        0.006562500000000027,
+        0.11005986328125003
       ],
       "size_u": [
-        0.8774200000000001,
-        0.375425
+        0.8456250000000001,
+        0.38978027343750005
       ],
       "contact": [
-        0.0,
-        0.051825
+        0.0037500000000000003,
+        0.012450000000000003
       ],
+      "profile_samples": 88,
       "cast": [
-        0.1155,
-        -0.040425
+        0.013125000000000001,
+        -0.00459375
       ],
       "height_u": 0.525,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -607,27 +706,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/decorations_stone_default.png",
-      "sha256": "255c89e8da22ae6581da8c7f44c4dbcec4f6f29e2be4dedc97558fb272ebcad5"
+      "sha256": "16771e2ea10fdc45f920630e4f6e968f1cae47b64349be24cb530f1bb27c1dc7"
     },
     "w2-22": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-22.png",
       "center": [
-        0.2057097345132744,
-        0.03202460176991151
+        0.24075398230088493,
+        -0.06250727323008849
       ],
       "size_u": [
-        1.7518966371681417,
-        0.5458198230088496
+        0.912658407079646,
+        0.3921579092920354
       ],
       "contact": [
-        0.011681415929203541,
-        0.09993451327433628
+        -0.0029203539823008853,
+        -0.032357522123893805
       ],
+      "profile_samples": 60,
       "cast": [
         0.3880566371681416,
-        -0.13581982300884957
+        -0.13581982300884954
       ],
       "height_u": 1.7638938053097346,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -635,27 +738,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_w7-tr-1-pear-summer.png",
-      "sha256": "69107d44f61a6a7468d65f40d1ca6434f317305bc84a5dcc93e9fe22958fbf9a"
+      "sha256": "cf6777334b812422f93a9e5db0843341004bc081d69601b93c77a6e92ee345a0"
     },
     "w2-23": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-23.png",
       "center": [
-        0.05787833333333334,
-        0.02754675000000001
+        0.0065770833333333445,
+        0.15534091796874988
       ],
       "size_u": [
-        0.8375486666666667,
-        0.4109815000000001
+        0.8027375000000002,
+        0.4891681640625002
       ],
       "contact": [
-        0.0,
-        0.047804166666666675
+        0.2727083333333334,
+        0.008341666666666669
       ],
+      "profile_samples": 96,
       "cast": [
-        0.11575666666666669,
-        -0.04051483333333334
+        0.01315416666666667,
+        -0.004603958333333334
       ],
       "height_u": 0.5261666666666668,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -663,27 +770,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/w7-or-1-fence-sage_2x-180c6f64248d.png",
-      "sha256": "6cc95e83d786b8237fe47477b52fd20207c1b9b5c03e94be41eb0f91180e4909"
+      "sha256": "bbd1d04f32f7edf988593bdf4d0d66f1bcf831a8c534169275918e73a094996a"
     },
     "w2-24": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-24.png",
       "center": [
-        0.05719999999999997,
-        0.028446666666666676
+        0.006500000000000006,
+        0.16537942708333336
       ],
       "size_u": [
-        1.0769600000000001,
-        0.38754
+        1.0663333333333336,
+        0.5081744791666668
       ],
       "contact": [
-        0.0,
-        0.04846666666666667
+        0.21000000000000005,
+        0.009466666666666668
       ],
+      "profile_samples": 132,
       "cast": [
-        0.11440000000000003,
-        -0.040040000000000006
+        0.013000000000000005,
+        -0.004550000000000001
       ],
       "height_u": 0.5200000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -691,27 +802,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/decorations_stone_bed_variant.png",
-      "sha256": "9293dc0f5017e5bc169d08b7d1c901899e8ff7afe37f523badb808a409191806"
+      "sha256": "1acb669abbb81550b4e6a970d289e2eb603f999d7dcdd7cd05231f370f79dff8"
     },
     "w2-25": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-25.png",
       "center": [
-        0.10340846153846156,
-        0.3414666538461538
+        0.011750961538461557,
+        0.5412442007211538
       ],
       "size_u": [
-        1.691040923076923,
-        0.6084166923076924
+        1.6275788461538463,
+        0.66120390625
       ],
       "contact": [
-        0.0,
-        0.3776596153846154
+        0.06980769230769232,
+        0.31646153846153846
       ],
+      "profile_samples": 154,
       "cast": [
-        0.2068169230769231,
-        -0.07238592307692308
+        0.02350192307692308,
+        -0.008225673076923077
       ],
       "height_u": 0.9400769230769231,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -719,27 +834,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/bed-soil-dry.png",
-      "sha256": "5bfadbbb9d4ac0ac3462f5fed8ced740cf32bfea01fd49f4ae516c695de1fb3b"
+      "sha256": "b8691b6c6ad6013f6395b6c00d97ced3a08e30453221c07a51b1519503de655b"
     },
     "w2-26": {
       "asset": "Assets/Scenes/W2/Generated/shadow-w2-26.png",
       "center": [
-        0.11869177666229502,
-        0.05015459038032788
+        0.15385571108852455,
+        -0.012557889127868843
       ],
       "size_u": [
-        1.6661416393442623,
-        0.5158055737704919
+        0.8068918032786885,
+        0.37823053278688523
       ],
       "contact": [
-        -0.03245904300983612,
-        0.10305737726557378
+        -0.05680330530491808,
+        2.1639344130782596e-10
       ],
+      "profile_samples": 61,
       "cast": [
         0.3023016393442623,
-        -0.10580557377049181
+        -0.1058055737704918
       ],
       "height_u": 1.3740983606557378,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -747,27 +866,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_a5-03p2-apple-summer.png",
-      "sha256": "6cddda24069c76a67f55a27774f29f3b257e98397b2e6d337e10206e993b94fe"
+      "sha256": "cab2b3b342e88e56a6e252026c17b6e7d1dfda61974d0e102029ee4661ce5b3e"
     },
     "r6-asset-27": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r6-asset-27.png",
       "center": [
-        0.16568264540413802,
-        0.06134207054344826
+        -0.10355183735448259,
+        0.6249075985606899
       ],
       "size_u": [
-        3.8974874482758626,
-        1.3726262068965518
+        3.6613103448275868,
+        1.5732192887931038
       ],
       "contact": [
-        -0.13806907873379295,
-        0.16765517399172414
+        0.029586093680000165,
+        -0.03944827428413793
       ],
+      "profile_samples": 174,
       "cast": [
-        0.6075034482758621,
-        -0.21262620689655173
+        0.0690344827586207,
+        -0.024162068965517244
       ],
       "height_u": 2.761379310344828,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -775,27 +898,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/decorations_pond_default.png",
-      "sha256": "0879916522f20848a2485428fa200a2921a87563fb5dff38889b05cfd61c1b24"
+      "sha256": "c63f5a651634a91bffafbd6098fa8b7a8e4e36c4df2cac6e0dc8682487074045"
     },
     "r6-asset-28": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r6-asset-28.png",
       "center": [
-        0.12874714285714284,
-        0.03957642857142858
+        0.02892214285714284,
+        0.1911817801339286
       ],
       "size_u": [
-        1.602382857142857,
-        0.41849000000000003
+        1.5035357142857144,
+        0.5990650111607143
       ],
       "contact": [
-        0.009475714285714226,
-        0.08132142857142857
+        -0.008202857142857203,
+        0.0
       ],
+      "profile_samples": 111,
       "cast": [
-        0.23854285714285714,
-        -0.08349
+        0.027107142857142857,
+        -0.0094875
       ],
       "height_u": 1.0842857142857143,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -803,27 +930,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
-      "sha256": "3536acb5e34d3123ace1896d632114efac0b934eac418f22b3d8b8cd8623a67f"
+      "sha256": "18cf4b9efc03c20b6ae9c980ac54304ae6969e07eaaf9b1ad0a1aa25d646bdd9"
     },
     "r6-asset-29": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r6-asset-29.png",
       "center": [
-        0.12582428571428567,
-        0.03781800000000002
+        0.024702857142857082,
+        0.1758372857142857
       ],
       "size_u": [
-        1.5920114285714284,
-        0.41486
+        1.4905714285714287,
+        0.5589642857142858
       ],
       "contact": [
-        0.011738571428571373,
-        0.077748
+        -0.005940000000000058,
+        0.011748000000000005
       ],
+      "profile_samples": 110,
       "cast": [
-        0.22817142857142858,
-        -0.07986
+        0.02592857142857143,
+        -0.009075
       ],
       "height_u": 1.0371428571428571,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -831,27 +962,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
-      "sha256": "1362b9e8a04222b3c0eca961d114f74b3b27fa4f2a327c53e53c05423493752b"
+      "sha256": "32ff671f6693a90074fc0a5891c436bf87b77822bdf36df92c8209f2688062d0"
     },
     "r7-asset-30": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-30.png",
       "center": [
-        0.24131705521472407,
-        0.08587706748466259
+        0.24131705521472402,
+        0.6373923734662578
       ],
       "size_u": [
-        2.3681381104294483,
-        0.4889219386503068
+        2.548830429447853,
+        1.7722336579754605
       ],
       "contact": [
-        0.0,
-        0.17033803680981596
+        0.0377239263803681,
+        0.01741104294478528
       ],
+      "profile_samples": 326,
       "cast": [
         0.4826341104294479,
         -0.16892193865030677
       ],
       "height_u": 2.193791411042945,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -859,27 +994,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
-      "sha256": "0db9350532ed1b55f16a9a0845c3f4acd4097521e2f123d80304bdfacc9246f7"
+      "sha256": "be0c5f640862ed5781ded41a946715cd33ca64c8de49c43d31e831428402ea3c"
     },
     "r7-asset-31": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-31.png",
       "center": [
-        0.17916120171673822,
-        -0.34317810433098717
+        0.17722557939914163,
+        0.14959789245012867
       ],
       "size_u": [
-        2.186797871244635,
-        0.9872694935622317
+        2.357807381974249,
+        1.5841518347639485
       ],
       "contact": [
-        -0.011613733905579399,
-        -0.276406876863176
+        0.18001287553648068,
+        -0.40648069660566527
       ],
+      "profile_samples": 465,
       "cast": [
         0.3815498712446352,
         -0.1335424549356223
       ],
       "height_u": 1.7343175965665236,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -887,27 +1026,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
-      "sha256": "3fc0c5a3bcc14edf1ae470742f38afe4882e0f5b36a37f9680d9a37f92a99b4d"
+      "sha256": "e5f85014f2f660b4c693f7fbb43675f27ba45cbc92062ac467c5e3bd83ab5abb"
     },
     "r7-asset-32": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-32.png",
       "center": [
-        0.07941362091666665,
-        -0.19937207606250001
+        0.004293933416666618,
+        -0.011507045789062476
       ],
       "size_u": [
-        1.1521248333333336,
-        0.5275086250000001
+        1.091865625,
+        0.631234814453125
       ],
       "contact": [
-        -0.005336795750000008,
-        -0.16970943022916668
+        0.3939861209166667,
+        -0.22749380522916668
       ],
+      "profile_samples": 96,
       "cast": [
-        0.16950083333333335,
-        -0.05932529166666667
+        0.019261458333333335,
+        -0.006741510416666667
       ],
       "height_u": 0.7704583333333334,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -915,27 +1058,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/decorations_fence_default.png",
-      "sha256": "0b3ccf6dfea53d2abbb6d3a0943ba526834fb4ddee22b94b9d499c50ae1c4e55"
+      "sha256": "aa27c1f5110f34852a4865a2419b59254e821ed75cbcc58f34117982fab46ab6"
     },
     "r7-asset-33": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-33.png",
       "center": [
-        0.45531083840000003,
-        0.03165226239999999
+        0.007216,
+        0.15990369099999996
       ],
       "size_u": [
-        1.1731264000000001,
-        0.57304384
+        1.096432,
+        0.9422462500000001
       ],
       "contact": [
-        0.36005963840000005,
-        0.0649901824
+        -0.371624,
+        -0.209437184
       ],
+      "profile_samples": 125,
       "cast": [
-        0.19050240000000002,
-        -0.06667584
+        0.021648,
+        -0.0075768
       ],
       "height_u": 0.86592,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": true,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -943,27 +1090,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/Inbox/Props/fence-straight_2x-c378933525cf.png",
-      "sha256": "16c3d2c7267f90cd561f1e5a85c17a64a610bdf81c90b61d45a6643889d04b13"
+      "sha256": "17e4b68ef78477888e91528ab6ebc5eb25d5344b13ed04dc27c08e3a068e7e4f"
     },
     "r7-asset-34": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-34.png",
       "center": [
-        -0.0002731252965516573,
-        0.03389213771255173
+        0.03727859884137935,
+        0.015424719609103438
       ],
       "size_u": [
-        1.447737379310345,
-        0.4314984827586207
+        1.0943503448275864,
+        0.3676333189655173
       ],
       "contact": [
-        -0.10241381495172412,
-        0.06964137909186208
+        0.03072411608275866,
+        0.006827585988413794
       ],
+      "profile_samples": 103,
       "cast": [
         0.20428137931034487,
         -0.0714984827586207
       ],
       "height_u": 0.9285517241379312,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -971,27 +1122,31 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_w7-tr-2-wild_rose_bush-summer.png",
-      "sha256": "05033d13fd73aa5eca11aee969e730ec9bbea1a2068453ac92de70e1df33cdbb"
+      "sha256": "b331310ed2253c987eae5abdd9c8276f1f0d920fe0543424a2bdbc496bb3abe5"
     },
     "r7-asset-35": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r7-asset-35.png",
       "center": [
-        0.04063166365057469,
-        0.03311682663944826
+        0.08665465215632179,
+        0.01430333238657469
       ],
       "size_u": [
-        1.402936275862069,
-        0.42986289655172416
+        0.9647577011494254,
+        0.36178413793103453
       ],
       "contact": [
-        -0.05917247428045983,
-        0.06804827491531035
+        -0.042735692671264425,
+        0.006574711696919539
       ],
+      "profile_samples": 90,
       "cast": [
         0.199608275862069,
         -0.06986289655172415
       ],
       "height_u": 0.9073103448275863,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
       "darkening": 0.38,
       "multiply_rgb": [
         0.63,
@@ -999,7 +1154,7 @@
         0.69
       ],
       "source": "Assets/ImportedEmber/estate_w7-tr-2-quince_bush-summer.png",
-      "sha256": "71a811810791da040a9ef3bc594d265308b13a83f3bce3b890d061c8d81f46c5"
+      "sha256": "c196c9e83752a00f348479aae80b7309bd8f335cb34b56ac13aa32ed2c50ab06"
     }
   },
   "moves": [
@@ -11431,5 +11586,5 @@
       "sha256": "4bcd89d4da8fc44a92b0d2ae008eb6bd558eeb04784f8002cf7c4e4c47baedb2"
     }
   },
-  "notes": "W2 r11 na r8, bez modyfikacji W1/v3; odłożono pozostałość W7-drogowskaz i jej własne dojście P7-wjazd-zachodni; reszta bez zmian; geometria nie jest odbiorem renderu."
+  "notes": "W2 r12 na r8: kontakt rzeczywistej alfy, mieszane warianty, bezkolizyjne podstawy i płoty na krawędziach; zachodni plac targowy Locked L2; bez W1/v3, Unity i akceptacji wyglądu."
 }

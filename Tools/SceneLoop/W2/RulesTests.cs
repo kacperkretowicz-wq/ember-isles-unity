@@ -21,7 +21,7 @@ static class W2RulesTests
         var report=PlanLogicValidator.Validate(text,registry);
         Record("W2 rzeczywisty C# 0 FAIL",report.Pass,report.Findings.Count);
         var contract=W2PlanContract.Validate(text,registry);
-        Record("W2 r11 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
+        Record("W2 r12 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
         foreach(var f in contract.Fails)Console.WriteLine(f.Id+": "+f.Message);
         void ContractBroken(string name,Action<JObject> mutate,string expected)
         {
@@ -63,6 +63,21 @@ static class W2RulesTests
         ContractBroken("ucieta tabliczka odrzucona",p=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-01-lock")["x"]=-1000,"X7-01-lock kadr");
         ContractBroken("zmiana kosztu przeszkody odrzucona",p=>p["layout_ogrodu"]["obiekty"].First(o=>o["oczyszczanie"]!=null)["oczyszczanie"]["koszt"]["monety"]=0,"50 przeszkod r8");
         ContractBroken("przyspieszenie harmonogramu odrzucone",p=>p["harmonogram_odblokowan"]["wydarzenia"][3]["najwczesniej_minuta_konta"]=0,"harmonogram r8");
+        ContractBroken("r12 brak placu odrzucony",p=>p.Remove("strefa_targu"),"plac targowy");
+        ContractBroken("r12 targ dostepny od startu odrzucony",p=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="S")["zablokowany"]=false,"stragan wczesna blokada");
+        ContractBroken("r12 pozny targ odrzucony",p=>p["strefa_targu"]["poziom"]=20,"plac targowy");
+        ContractBroken("r12 brak dojscia targu odrzucony",p=>p["layout_ogrodu"]["sciezki"].Single(o=>(string)o["id"]=="P-stall").Remove(),"plac targowy");
+        ContractBroken("r12 plot poza krawedzia odrzucony",p=> {
+            var f=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-01-plot-00-0");f["y"]=(double)f["y"]+.3;
+        },"X7-01-plot-00-0 krawedz");
+        ContractBroken("r12 krzew na drodze odrzucony",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="krzak");
+            var q=p["layout_ogrodu"]["sciezki"].First()["punkty"][0];o["x"]=(double)q[0]-(double)o["w"]/2;o["y"]=(double)q[1]-(double)o["h"]/2;
+        },((string)JObject.Parse(text)["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="krzak")["id"])+" poza droga");
+        ContractBroken("r12 wspolna podstawa odrzucona",p=> {
+            var shrubs=p["layout_ogrodu"]["obiekty"].Where(v=>(string)v["rola_slotu"]=="krzak").Take(2).ToArray();
+            shrubs[1]["x"]=shrubs[0]["x"].DeepClone();shrubs[1]["y"]=shrubs[0]["y"].DeepClone();
+        },"podstawy bez nakladania");
         var w1=PlanLogicValidator.Validate(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.plan.json"),AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.registry.json")));
         Record("W1 r6 bez regresji",w1.Pass,w1.Findings.Count);
         void Broken(string name,string key,JToken value,string id)

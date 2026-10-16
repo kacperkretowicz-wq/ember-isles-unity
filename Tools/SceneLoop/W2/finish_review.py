@@ -27,9 +27,9 @@ def compare(left,right,path):
 
 def check_editmode(xml):
     assert xml.attrib.get('result')=='Passed' and int(xml.attrib.get('failed',0))==0,xml.attrib
-    assert int(xml.attrib.get('total',0))>=54,xml.attrib
+    assert int(xml.attrib.get('total',0))>=59,xml.attrib
     cases=xml.findall(".//test-suite[@type='TestFixture'][@name='W2FarmGeneratorTests']//test-case")
-    assert len(cases)>=54 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r11'
+    assert len(cases)>=59 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r12'
     methods={c.attrib.get('methodname') for c in cases}
     assert {'UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
             'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
@@ -51,7 +51,10 @@ def check_editmode(xml):
             'R10StallRejectsHouseCornerAndDistanceFromWestRoad',
             'R11EveryLockSignHasNumberAndParcel',
             'R11RejectsOrphanLockSpriteEvenInactiveOrUnreferenced',
-            'R11RejectsLockWithoutVisibleParcelTrace'}<=methods,methods
+            'R11RejectsLockWithoutVisibleParcelTrace',
+            'R12RejectsFloatingOrMissingContactShadow',
+            'R12GroundTextureNeverOccupiesMeasuredGrass',
+            'R12MarketIsASeparateEarlyLockedPlaceWithAccess'}<=methods,methods
 
 
 def check_render_identity(out):
@@ -81,7 +84,7 @@ def main():
     visibility=read(out/'stragan-widocznosc.json')
     assert visibility['inFrame'] and visibility['westOfHouse'] and visibility['obscuredPixels']==0 and visibility['opaquePixels']>100,visibility
     reload=read(out/'reload.json')
-    assert reload['numbers']==reload['prefabNumbers']==20,reload
+    assert reload['numbers']==reload['prefabNumbers']==21,reload
     assert reload['costs']==reload['prefabCosts']==0,reload
     states=[reload[key] for key in ('beforeCamera','savedCamera','reloadedCamera','prefabCamera')]
     assert all(state==states[0] for state in states),states

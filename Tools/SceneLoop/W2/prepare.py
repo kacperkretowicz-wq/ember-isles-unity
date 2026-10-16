@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministyczna budowa r11 na danych r8. Bez zmian W1/v3 i oryginałów.
+"""Deterministyczna budowa r12 na danych r8. Bez zmian W1/v3 i oryginałów.
 
 Python/Pillow przygotowuje dane i powierzchnie; C# W2FarmGenerator tworzy natywne
 obiekty sceny/prefabu. Bez AI, pakietów, Unity, losowego stanu globalnego i sekretów.
@@ -319,6 +319,8 @@ def compose():
     plan['w2_odlozone_sciezki']=[copy.deepcopy(entrance_path)]
     plan['layout_ogrodu']['sciezki'].remove(entrance_path)
     plan['w2_budowa'].update(runda=11,poziomy='kolejno według odległości w kratkach od środka rdzenia (10,10); minima i harmonogram r8 zachowane')
+    from layout_r12 import refine
+    refine(plan, registry)
     return plan, registry, moves
 
 
@@ -421,43 +423,97 @@ def bake_roads(plan):
             'geometry':'te same osie, szerokości i przedłużenia węzłów co PlanLogicValidator'}
 
 
+def bake_ground(plan,roads):
+    """Allowed W2 ground layer: warm sage, soft tones, worn market apron.
+
+    This is surface colour only, never included in occupied/grass coverage.
+    """
+    cx,cy=roads['center'];hw,hh=[v/2+6 for v in roads['size_u']]
+    entries={e['id']:e for e in read(DATA/'w2.registry.json')['assety']}
+    for o in plan['layout_ogrodu']['obiekty']:
+        if o.get('rejestr') not in entries or not o.get('rysuj',True):continue
+        a,b,c,d=visual_box(o,entries);hw=max(hw,abs(a-cx)+1,abs(c-cx)+1);hh=max(hh,abs(b-cy)+1,abs(d-cy)+1)
+    boxes=[visual_box(o,entries) for o in plan['layout_ogrodu']['obiekty'] if o.get('rejestr') in entries and o.get('rysuj',True) and o['typ']!='roslina']
+    x0=min(b[0] for b in boxes);x1=max(b[2] for b in boxes);y0=min(b[1] for b in boxes);y1=max(b[3] for b in boxes)
+    whole_h=max((y1-y0)/2,(x1-x0)/(2*1080/2340))+1.2
+    hw=max(hw,abs((x0+x1)/2-cx)+whole_h*1080/2340+1)
+    hh=max(hh,abs((y0+y1)/2-cy)+whole_h+1)
+    w,h=round(hw*2*16),round(hh*2*16)
+    rng=random.Random('W2-ground-r12')
+    small=Image.new('L',(37,79));small.putdata([rng.randrange(90,166) for _ in range(37*79)])
+    noise=small.resize((w,h),Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(24))
+    im=Image.merge('RGB',tuple(noise.point(lambda v,base=base:round(base+(v-128)*.10)) for base in (168,199,115))).convert('RGBA')
+    def pixel(q):
+        x,y=project(q);return ((x-cx+hw)*16,(cy+hh-y)*16)
+    # Irregular, translucent patches merge planting beds into the common soil.
+    patch=Image.new('RGBA',(w,h));d=ImageDraw.Draw(patch)
+    for o in plan['layout_ogrodu']['obiekty']:
+        role=o.get('rola_slotu')
+        if role not in ('gaj','staw_ozdobny'):continue
+        x,y=pixel(center(o));rx=18 if role=='gaj' else 35;ry=rx*.45
+        d.ellipse((x-rx,y-ry,x+rx,y+ry),fill=(119,153,85,22 if role=='gaj' else 45))
+    patch=patch.filter(ImageFilter.GaussianBlur(7));im=Image.alpha_composite(im,patch)
+    d=ImageDraw.Draw(im)
+    d.polygon([pixel(q) for q in plan['strefa_targu']['wielokat']],fill='#D8C28F')
+    # Sparse blades, small and low contrast; not uniform decorations.
+    for _ in range(3500):
+        x=rng.randrange(w);y=rng.randrange(h)
+        d.line((x-1,y+1,x,y-1,x+1,y+1),fill=(151,183,100,255),width=1)
+    path=ART/'ground-r12.png';im.save(path);sprite_meta(path,16)
+    return {'asset':str(path.relative_to(ROOT)),'center':[cx,cy],'size_u':[hw*2,hh*2],
+        'sha256':sha(path),'base':'#A8C773','coverage':False,'seed':'W2-ground-r12'}
+
+
 def bake_shadows(registry):
+    """Contact follows the real lower alpha edge, including legs and ground rims.
+
+    A pond/meadow is on the ground: no tall-object oval and no long cast.
+    Source pixels, importers and pivots remain immutable.
+    """
     result={}
+    flat={'w2-9','w2-21','w2-23','w2-24','w2-25','r6-asset-27','r6-asset-28','r6-asset-29','r7-asset-32','r7-asset-33'}
+    trunks={'w2-19','w2-22','w2-26','w2-20','r7-asset-34','r7-asset-35'}
     for e in registry['assety']:
-        if not e.get('sprite') or not e.get('do_sceny'): continue
-        if e['id']=='stragan-archiwalny-r6': continue
+        if not e.get('sprite') or not e.get('do_sceny') or e['id']=='stragan-archiwalny-r6':continue
         w,h=e['rozmiar_px'];x0,y0,x1,y1=e['alfa_px']
-        ratio=e['skala'].get('wzgledem_domu',1)
-        upp=ratio*4.4/(x1-x0+1)
-        vw,vh=(x1-x0+1)*upp,(y1-y0+1)*upp
-        # Contact rests on the lower visible silhouette, not the transparent
-        # canvas nor the logical centre of the footprint.
-        contact=[((x0+x1+1)/2-e['pivot'][0]*w)*upp,
-                 (h-y1-1-e['pivot'][1]*h)*upp+vh*.075]
-        width=max(.12,vw*.76);height=max(.08,min(vh*.20,sum(e['podstawa'])*.125))
-        cast=(vh*.22,-vh*.077)
-        left=contact[0]-width*.6-.08;right=contact[0]+cast[0]+width*.6+.08
-        bottom=contact[1]+cast[1]-height-.08;top=contact[1]+height+.08
-        scale=192/(right-left);size=(192,max(32,math.ceil((top-bottom)*scale)))
+        upp=e['skala'].get('wzgledem_domu',1)*4.4/(x1-x0+1)
+        vh=(y1-y0+1)*upp
+        alpha=Image.open(ROOT/e['sprite']).convert('RGBA').getchannel('A')
+        # Alpha contour sampled from the original, never its transparent canvas.
+        profile=[]
+        for x in range(x0,x1+1):
+            ys=[y for y in range(y0,y1+1) if alpha.getpixel((x,y))>=128]
+            if not ys:continue
+            y=max(ys)
+            if e['id'] in trunks and y<y1-(y1-y0)*.12:continue
+            profile.append(((x+.5-e['pivot'][0]*w)*upp,(h-y-1-e['pivot'][1]*h)*upp))
+        if not profile:raise RuntimeError('No solid contact edge: '+e['id'])
+        lowest=min(y for x,y in profile)
+        bottom=[x for x,y in profile if y<=lowest+2*upp]
+        mid=sum(bottom)/len(bottom)
+        contact=list(min(profile,key=lambda q:abs(q[0]-mid) if q[1]<=lowest+upp else math.inf))
+        cast=(vh*(.025 if e['id'] in flat else .22),-vh*(.025 if e['id'] in flat else .22)*.35)
+        pad=.09;left=min(x for x,y in profile)-pad;right=max(x for x,y in profile)+cast[0]+pad
+        bottom=min(y for x,y in profile)+cast[1]-pad;top=max(y for x,y in profile)+pad
+        scale=128/(right-left);size=(128,max(16,math.ceil((top-bottom)*scale)))
+        bottom=top-size[1]/scale  # Pixel-to-world transform is exact in both axes.
         im=Image.new('L',size);d=ImageDraw.Draw(im)
-        def ellipse(cx,cy,rx,ry):
-            d.ellipse(((cx-rx-left)*scale,(top-cy-ry)*scale,
-                       (cx+rx-left)*scale,(top-cy+ry)*scale),fill=255)
-        ellipse(contact[0]+cast[0],contact[1]+cast[1],width*.5,height*.62)
-        ellipse(*contact,width*.46,height*.43)
-        im=im.filter(ImageFilter.GaussianBlur(max(.7,.065*scale)))
-        # A narrow contact band survives the soft falloff of the cast shadow.
-        band=Image.new('L',size);bd=ImageDraw.Draw(band)
-        bd.ellipse(((contact[0]-width*.37-left)*scale,(top-contact[1]-height*.13)*scale,
-                    (contact[0]+width*.37-left)*scale,(top-contact[1]+height*.13)*scale),fill=255)
-        im=ImageChops.lighter(im,band.filter(ImageFilter.GaussianBlur(.6)))
+        def pixel(q):return ((q[0]-left)*scale,(top-q[1])*scale)
+        width=max(2,round(.035*scale))
+        for q in profile:
+            d.line([pixel(q),pixel((q[0]+cast[0],q[1]+cast[1]))],fill=150,width=width)
+        im=im.filter(ImageFilter.GaussianBlur(max(.6,.025*scale)))
+        d=ImageDraw.Draw(im)
+        for q in profile:
+            px,py=pixel(q);d.ellipse((px-1,py-1,px+1,py+1),fill=255)
+        px,py=map(round,pixel(contact));d.ellipse((px-2,py-2,px+2,py+2),fill=255)
         rgba=Image.new('RGBA',size,(255,255,255));rgba.putalpha(im)
         path=ART/('shadow-'+e['id']+'.png');rgba.save(path)
         sprite_meta(path,scale)
         result[e['id']]={'asset':str(path.relative_to(ROOT)),
-            'center':[(left+right)/2,(bottom+top)/2],
-            'size_u':[right-left,top-bottom], 'contact':contact,
-            'cast':list(cast),'height_u':vh,'darkening':.38,
+            'center':[(left+right)/2,(bottom+top)/2], 'size_u':[right-left,top-bottom],
+            'contact':contact,'profile_samples':len(profile),'cast':list(cast),'height_u':vh,
+            'grounded':True,'contact_alpha_min':128,'flat':e['id'] in flat,'darkening':.38,
             'multiply_rgb':[.63,.62,.69],'source':e['sprite'],'sha256':sha(path)}
     return result
 
@@ -473,7 +529,7 @@ def bake_level_numbers(plan,registry):
     sign_path=ROOT/'Assets/ImportedEmber/Inbox/Props/lock-sign.png'
     sign=next(e for e in registry['assety'] if e.get('sprite')==str(sign_path.relative_to(ROOT)))
     font=ImageFont.truetype(str(font_path),96)
-    levels=sorted({o['poziom_propozycja_W7'] for o in plan['layout_ogrodu']['obiekty'] if o['typ']=='odblokowanie'})
+    levels=sorted({2}|{o['poziom_propozycja_W7'] for o in plan['layout_ogrodu']['obiekty'] if o['typ']=='odblokowanie'})
     result={}
     for level in levels:
         glyph=Image.new('RGBA',(256,192))
@@ -503,16 +559,16 @@ def main():
     ART.mkdir(parents=True,exist_ok=True)
     p,r,moves=compose()
     write(DATA/'w2.plan.json',p);write(DATA/'w2.registry.json',r)
-    roads=bake_roads(p);shadows=bake_shadows(r)
+    roads=bake_roads(p);ground=bake_ground(p,roads);shadows=bake_shadows(r)
     bake_level_numbers(p,r)
     # Old cost PNGs remain as archived derivatives; no labels are generated.
     manifest={'seed':SEED,'source_plan_sha256':sha(HERE/'Source/r8/PLAN-r8.json'),
               'source_registry_sha256':sha(HERE/'Source/r8/rejestr-r8.json'),
               'plan_sha256':sha(DATA/'w2.plan.json'),'registry_sha256':sha(DATA/'w2.registry.json'),
-              'roads':roads,'shadows':shadows,'moves':moves,
+              'roads':roads,'ground':ground,'shadows':shadows,'moves':moves,
               'shadow_reference':'/workspace/hayday/POMIARY.md §11',
               'r8_inputs':read(HERE/'Source/r8/pochodzenie.json'),
-              'notes':'W2 r11 na r8, bez modyfikacji W1/v3; odłożono pozostałość W7-drogowskaz i jej własne dojście P7-wjazd-zachodni; reszta bez zmian; geometria nie jest odbiorem renderu.'}
+              'notes':'W2 r12 na r8: kontakt rzeczywistej alfy, mieszane warianty, bezkolizyjne podstawy i płoty na krawędziach; zachodni plac targowy Locked L2; bez W1/v3, Unity i akceptacji wyglądu.'}
     write(DATA/'build.json',manifest)
     print(f'W2: {len(p["layout_ogrodu"]["obiekty"])} rekordów, {len(moves)} przesunięć zieleni, {len(shadows)} masek cieni')
 

@@ -33,9 +33,9 @@ namespace Ember.W2Farm
         static Color Colour(string hex) { ColorUtility.TryParseHtmlString(hex,out var c);return c; }
         internal void Ground()
         {
-            // Match the fixed phone, including content slightly beyond it in Całość.
-            var road=built.Manifest["roads"];var c=ToV(road["center"]);var s=ToV(road["size_u"])/2+Vector2.one*6;
-            Poly(built.Root.transform,"Łąka W2",new[]{c+new Vector2(-s.x,-s.y),c+new Vector2(-s.x,s.y),c+s,c+new Vector2(s.x,-s.y)},Colour("#ACD276"),PlanSceneBuilder.GroundOrder);
+            var ground=built.Manifest["ground"];
+            W2FarmGenerator.Sprite(built.Root.transform,"Łąka W2 — ciepłe odcienie i tekstura",
+                (string)ground["asset"],ToV(ground["center"]),ToV(ground["size_u"]),PlanSceneBuilder.GroundOrder);
         }
         static Vector2 ToV(Newtonsoft.Json.Linq.JToken t)=>new Vector2((float)t[0],(float)t[1]);
         internal void Parcel(Transform parent,PlanObject lot)

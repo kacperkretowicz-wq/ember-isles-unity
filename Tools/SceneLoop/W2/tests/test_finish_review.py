@@ -93,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='54')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='59')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -116,8 +116,11 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'R10StallRejectsHouseCornerAndDistanceFromWestRoad',
                  'R11EveryLockSignHasNumberAndParcel',
                  'R11RejectsOrphanLockSpriteEvenInactiveOrUnreferenced',
-                 'R11RejectsLockWithoutVisibleParcelTrace']
-        for i in range(54):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
+                 'R11RejectsLockWithoutVisibleParcelTrace',
+                 'R12RejectsFloatingOrMissingContactShadow',
+                 'R12GroundTextureNeverOccupiesMeasuredGrass',
+                 'R12MarketIsASeparateEarlyLockedPlaceWithAccess']
+        for i in range(59):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
 
     def test_complete_nested_metadata_passes(self):
@@ -130,6 +133,19 @@ class BoundedPixelGateTests(unittest.TestCase):
     def test_historical_r10_48_cases_rejected(self):
         xml=self.metadata();xml.set('total','48')
         with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_historical_r11_54_cases_rejected(self):
+        xml=self.metadata();xml.set('total','54')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_r12_methods_rejected(self):
+        for method in ('R12RejectsFloatingOrMissingContactShadow',
+                       'R12GroundTextureNeverOccupiesMeasuredGrass',
+                       'R12MarketIsASeparateEarlyLockedPlaceWithAccess'):
+            xml=self.metadata()
+            for case in xml.findall('.//test-case'):
+                if case.get('methodname')==method:case.set('methodname','OldCase')
+            with self.assertRaises(AssertionError):check_editmode(xml)
 
     def test_missing_r11_methods_rejected(self):
         for method in ('R11EveryLockSignHasNumberAndParcel',

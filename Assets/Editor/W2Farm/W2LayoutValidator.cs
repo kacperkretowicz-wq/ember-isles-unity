@@ -13,7 +13,7 @@ namespace Ember.W2Farm
         // Validate a restored hierarchy against the same source contract without
         // exposing JSON types to the Unity test assembly.
         public static LogicReport Check(W2Build source,W2FarmRoot restored)=>Check(new W2Build {
-            Scene=restored.gameObject.scene,Root=restored,Plan=source.Plan,Registry=source.Registry
+            Scene=restored.gameObject.scene,Root=restored,Plan=source.Plan,Manifest=source.Manifest,Registry=source.Registry
         });
         public static LogicReport Check(W2Build built)
         {
@@ -42,6 +42,25 @@ namespace Ember.W2Farm
                 Check(id+" kotwica",item&&Vector2.Distance(item.transform.position,expected)<1e-4f,"pozycja z planu, pivot tylko na instancji");
                 if(!item||item.kind=="odblokowanie") continue;
                 Check(id+" cien",item.contactShadow&&Mathf.Abs(item.shadowDarkening-.38f)<.0001f&&item.shadowCast.x>0&&item.shadowCast.y<0&&item.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow","miękki cień multiply zielenią, prawo–dół, V −38%");
+                var shadowSpec=built.Manifest["shadows"]?[item.registryId];
+                if(shadowSpec!=null&&item.visual)
+                {
+                    var expectedContact=(Vector2)item.transform.position+new Vector2((float)shadowSpec["contact"][0],(float)shadowSpec["contact"][1]);
+                    var expectedCenter=(Vector2)item.transform.position+new Vector2((float)shadowSpec["center"][0],(float)shadowSpec["center"][1]);
+                    var entry=built.Registry.Get(item.registryId);var sprite=item.visual.sprite;
+                    // Read the actual rendered transform, so moving Visuals alone
+                    // cannot leave a valid-looking metadata contact underneath it.
+                    float baseY=item.visual.transform.TransformPoint(new Vector3(0,
+                        (sprite.rect.height-entry.AlphaY1-1-sprite.pivot.y)/sprite.pixelsPerUnit,0)).y;
+                    var expectedSize=new Vector2((float)shadowSpec["size_u"][0],(float)shadowSpec["size_u"][1]);
+                    Check(id+" kontakt z ziemia",item.contactShadow&&item.contactShadow.enabled&&
+                        (item.kind=="roslina"||item.contactShadow.gameObject.activeInHierarchy)&&
+                        Vector2.Distance(item.shadowContact,expectedContact)<.001f&&
+                        Vector2.Distance(item.contactShadow.bounds.center,expectedCenter)<.001f&&
+                        Vector2.Distance(item.contactShadow.bounds.size,expectedSize)<.001f&&
+                        Mathf.Abs(item.shadowContact.y-baseY)<=.035f,
+                        "cień przy rzeczywistej dolnej alfie; offset ≤0,035 u, brak przesunięcia instancji");
+                }
                 var group=item.GetComponent<SortingGroup>();
                 Check(id+" sortowanie",group&&worldOrders.TryGetValue(group,out int order)&&group.sortingOrder==order,"Y podstawy/stóp i stałe ID, unikalny order W2");
             }
@@ -64,7 +83,7 @@ namespace Ember.W2Farm
             Check("klodki z dzialka i numerem",AllLockSignsHaveParcelAndNumber(built),
                 "każdy rzeczywisty sprite kłódki ma numer poziomu i powiązaną widoczną działkę");
             Check("bez etykiet",built.Root.GetComponentsInChildren<TextMesh>(true).Length==0&&
-                items.Count(i=>i.levelNumber)==lots.Length,"brak tekstowych etykiet świata; tylko 20 liczb na tabliczkach");
+                items.Count(i=>i.levelNumber)==lots.Length+1,"brak tekstowych etykiet świata; tylko 20 liczb działek i poziom 2 targu");
             foreach(var lot in plan.Where(o=>(string)o["typ"]=="odblokowanie"))
                 Check((string)lot["id"]+" bez aktywnosci",new[]{"produkcja","zbiory","ruch_npc"}.All(k=>(bool?)lot["aktywnosc_przed_odblokowaniem"]?[k]==false),"zamknięta działka bez produkcji, zbiorów i ruchu NPC");
             var house=items.Single(i=>i.id=="G01");var stall=items.Single(i=>i.id=="S");
@@ -108,12 +127,14 @@ namespace Ember.W2Farm
             var lots=items.Where(i=>i.kind=="odblokowanie").ToArray();
             var sprites=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(r=>
                 AssetDatabase.GetAssetPath(r.sprite).EndsWith("/lock-sign.png",StringComparison.Ordinal)).ToArray();
-            return sprites.Length==lots.Length&&items.Count(i=>
+            return sprites.Length==lots.Length+1&&items.Count(i=>
                 i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true)==sprites.Length&&
                 sprites.All(r=> {
                     var sign=r.GetComponentInParent<W2SceneItem>(true);
                     if(!sign||sign.visual!=r||!r.enabled||!r.gameObject.activeInHierarchy||!sign.locked)return false;
                     var record=plan.SingleOrDefault(o=>(string)o["id"]==sign.id);
+                    if((string)record?["rola_slotu"]=="tabliczka_targu")
+                        return sign.id=="TARG-lock"&&(string)record["parent"]=="S"&&items.Single(i=>i.id=="S").locked&&ValidLevelNumber(sign,2);
                     if((string)record?["rola_slotu"]!="tabliczka_lock_sign")return false;
                     var lot=lots.SingleOrDefault(l=>l.id==(string)record["parent"]);
                     return lot&&lot.locked&&lot.gameObject.activeInHierarchy&&lot.proposedLevel>0&&

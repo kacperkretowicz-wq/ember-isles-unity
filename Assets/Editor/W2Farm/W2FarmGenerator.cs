@@ -130,8 +130,12 @@ namespace Ember.W2Farm
             foreach(var item in root.GetComponentsInChildren<W2SceneItem>(true))
             {
                 var group=item.GetComponent<SortingGroup>();
-                int depth=PlanSceneBuilder.DepthOrder(item.transform.position.y);
-                if(group) entries.Add((group,depth,item.transform.position.y,item.id,0));
+                // The plan anchor is the object's feet/base. Shadow contact is
+                // an artwork offset, so it must not reorder different variants
+                // (including hidden flowers) relative to those feet.
+                float groundY=item.transform.position.y;
+                int depth=PlanSceneBuilder.DepthOrder(groundY);
+                if(group) entries.Add((group,depth,groundY,item.id,0));
                 else if(item.kind=="plot_rdzenia")
                 {
                     var meshes=item.GetComponentsInChildren<MeshRenderer>(true);
@@ -176,7 +180,7 @@ namespace Ember.W2Farm
             item.locked=(bool?)o.Raw?["zablokowany"]==true||o.State=="zamkniete";
             item.protectedObject=(bool?)o.Raw?["chroniony"]==true;
             item.landscapeGroup=(string)o.Raw?["gaj_w2"];
-            item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??0;
+            item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??(o.Id=="S"?(int?)o.Raw?["od_poziomu"]:null)??0;
             return item;
         }
 
@@ -206,10 +210,10 @@ namespace Ember.W2Farm
             item.shadowCast=V(spec["cast"]);item.shadowContact=(Vector2)item.transform.position+V(spec["contact"]);
             // Keep shadows with hidden plants; they can be enabled by a future planting compositor.
             if(o.Type=="roslina") shadow.transform.SetParent(item.transform,true);
-            if(o.Raw?["rola_slotu"]?.ToString()=="tabliczka_lock_sign")
+            if(o.Raw?["rola_slotu"]?.ToString()=="tabliczka_lock_sign"||o.Raw?["rola_slotu"]?.ToString()=="tabliczka_targu")
             {
                 var lot=built.Plan["layout_ogrodu"]["obiekty"].Single(l=>(string)l["id"]==(string)o.Raw["parent"]);
-                int level=(int)lot["poziom_propozycja_W7"];
+                int level=o.Raw?["rola_slotu"]?.ToString()=="tabliczka_targu"?2:(int)lot["poziom_propozycja_W7"];
                 item.proposedLevel=level;
                 // Same canvas, pivot and scale as the original board. No world
                 // labels or dynamic font atlas, only the proposed level number.

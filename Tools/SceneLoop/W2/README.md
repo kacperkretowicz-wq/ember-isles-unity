@@ -1,3 +1,47 @@
+# W2 — r12: jakość z bliska, bez Unity
+
+Bieżące zlecenie 16.10 22:36–22:39 zastępuje wcześniejsze L1 straganu: osobny
+plac 8,8×6,4 kratki z W4, kłódką **2**, ławką/stołem i kwiatami, z dojściem od
+zachodniej drogi. W4 pozostaje w (-12,75; 0), daleko od domu. Działki pozostają
+na poziomach **8–27**, ściśle wg odległości. Mechanika tutorialu nie jest wdrażana w W2.
+
+`layout_r12.py` nakłada na źródłowy r8 i układ r9/r10/r11 kontrolę kontaktów,
+podstaw, dróg i przęseł. Wykorzystuje wyłącznie istniejące warianty rejestru.
+`prepare.py` tworzy kontakt wzdłuż dolnej alfy; płaskie obiekty mają krótki cień,
+a Y-sort używa stóp/kotwicy z planu (także dla nieaktywnych obiektów), z ordinal ID
+przy remisie; offset kontaktu cienia nie zmienia rangi obiektu. Oryginalne PNG, importery i wszystkie
+131 rekordów rdzenia pozostają bez zmian. W2 ma proceduralną warstwę podłoża,
+wyłączoną z pomiaru pokrycia razem z cieniami i cyframi.
+
+`quality_r12.py` oraz `W2ContactGeometry` sprawdzają drogi, płoty i rozdzielenie
+podstaw; Python sprawdza też alfę cienia, fizyczne podpory przęsła i teren.
+LayoutValidator odrzuca przesunięcie samego sprite'a/cienia, skalę cienia i brak kontaktu.
+Bramka odbioru wymaga teraz **59 EditMode** i 21 liczb (20 działek + targ).
+Nie wolno stosować historycznego XML 54/54 jako odbioru r12.
+
+Poprawka po odbiorze r12 **57/59**: walidacja odtworzonej sceny/prefabu zachowuje
+manifest cieni z kontekstu źródłowego. Test zapisu sprawdza wszystkie publiczne
+pola W2 i referencje do własnej hierarchii, również dla kwiatów nieaktywnych,
+cieni i targu. Pełny LayoutValidator obejmuje też aktywną instancję prefabu.
+Nowy odbiór Unity pozostaje wymagany; kompilacja offline nie jest wynikiem 59/59.
+
+```bash
+python3 Tools/SceneLoop/W2/prepare.py
+python3 Tools/SceneLoop/W2/quality_r12.py /tmp/w2-contact.json
+python3 Tools/SceneLoop/W2/verify.py /tmp/w2-geometry.json
+python3 Tools/SceneLoop/W2/compile.py /tmp/w2-compile --rules
+python3 -m unittest discover -s Tools/SceneLoop/W2/tests
+python3 Tools/SceneLoop/W2/audit_r12.py /workspace/koordynacja/review/w2-budowa/r12-audyt --r11 /workspace/koordynacja/review/w2-budowa/odbior-r11
+```
+
+Nowe dowody, pełna lista ID/XY, kadry 3× i samoocena:
+`/workspace/koordynacja/review/w2-budowa/r12-audyt/`. Odbiór rzeczywistego renderu,
+LayoutValidator sceny oraz save/reload/prefab pozostaje do wykonania przez
+koordynatora. **Unity w r12 nie uruchamiano**, `.unity/.prefab` bez zapisu,
+bez nowych grafik źródłowych, wydatków i commit/push/merge.
+
+Poniżej historia wcześniejszych kontraktów; L1 i liczniki 20/54 są historyczne.
+
 # W2 — budowa r11 na planie r8
 
 ## Runda r11 — pozostałość tabliczki przy lewej krawędzi

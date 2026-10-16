@@ -1318,8 +1318,8 @@
         "wzgledem_domu": 0.205
       },
       "pivot": [
-        0.1239,
-        0.0312
+        0.5,
+        0.258
       ],
       "kotwica": "srodek_podstawy",
       "podstawa": [
@@ -1328,7 +1328,11 @@
       ],
       "warstwa": "World",
       "ysort": true,
-      "guid": "6a838355e8a715445bd80196fe58b7cf"
+      "guid": "6a838355e8a715445bd80196fe58b7cf",
+      "pivot_r8": [
+        0.1239,
+        0.0312
+      ]
     },
     {
       "id": "r7-asset-34",

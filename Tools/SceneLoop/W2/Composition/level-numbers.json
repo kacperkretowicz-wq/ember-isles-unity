@@ -13,6 +13,16 @@
   ],
   "glyph_height_px": 56,
   "levels": {
+    "2": {
+      "asset": "Assets/Scenes/W2/Generated/level-2.png",
+      "sha256": "40e7b133ec5b3677a401feb590d5cf01680788f0b4a505f97285aaff84c8046d",
+      "alpha_bbox_px": [
+        250,
+        247,
+        305,
+        311
+      ]
+    },
     "8": {
       "asset": "Assets/Scenes/W2/Generated/level-8.png",
       "sha256": "6df7b30951eeb7f4d6fa86eee0e3d938a3b538e184f0567ea36cfab544e07a17",

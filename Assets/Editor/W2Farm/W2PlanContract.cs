@@ -18,7 +18,7 @@ namespace Ember.W2Farm
             var catalogue=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json"));
             var report=new LogicReport();
             void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding {
-                Rule="W2-r11",Id=id,Pass=ok,Message=message,State="start" });
+                Rule="W2-r12",Id=id,Pass=ok,Message=message,State="start" });
             var lots=objects.Where(o=>(string)o["typ"]=="odblokowanie").ToArray();
             var house=objects.Single(o=>(string)o["id"]=="G01");var h=Position(house);
             double Distance(JToken o) { return Math.Sqrt(Math.Pow((double)o["x"]+(double)o["w"]/2-10,2)+Math.Pow((double)o["y"]+(double)o["h"]/2-10,2)); }
@@ -28,7 +28,7 @@ namespace Ember.W2Farm
                 (double)o["x"]+(double)o["w"]<=0||(double)o["y"]+(double)o["h"]<=0),"rezerwacje nie wchodzą w chroniony rdzeń 20×20");
             Check("poziomy",lots.Length==20&&levels.Distinct().Count()==20&&levels.Zip(levels.Skip(1),(a,b)=>b>a).All(v=>v),
                 "20 unikalnych poziomów, ściśle rosnących z odległością w kratkach od środka rdzenia (10,10)");
-            var lockSigns=objects.Where(o=>((string)o["asset"])?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
+            var lockSigns=objects.Where(o=>(string)o["rola_slotu"]!="tabliczka_targu"&&((string)o["asset"])?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
             Check("klodki z dzialka i numerem",lockSigns.Length==lots.Length&&
                 lots.All(l=>lockSigns.Count(s=>(string)s["parent"]==(string)l["id"])==1)&&
                 lockSigns.All(s=> {
@@ -75,10 +75,16 @@ namespace Ember.W2Farm
                         (string)o["oznaczenie_kosztu"]==((int)o["oczyszczanie"]["koszt"]["monety"]).ToString();
                 }),"10 drzew/20 krzaków/20 kamieni; ID, asset, koszt, czas, dzień 8 i nagroda r8");
             var stall=objects.Single(o=>(string)o["id"]=="S");
-            Check("stragan L1",(int)stall["od_poziomu"]==1&&(bool)stall["dostepny_w_starcie"]&&
-                (string)stall["stan_odblokowania"]=="Unlocked"&&(bool?)stall["zablokowany"]==false&&
+            Check("stragan wczesna blokada",(int)stall["od_poziomu"]==2&&!(bool)stall["dostepny_w_starcie"]&&
+                (string)stall["stan_odblokowania"]=="Locked"&&(bool?)stall["zablokowany"]==true&&
                 (string)stall["asset"]=="Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
-                "oryginał straganu W4, dostępny od startu");
+                "oryginał W4; zablokowany od startu, poziom 2 przed działkami");
+            Check("plac targowy",p["strefa_targu"] is JObject market&&
+                (bool?)market["zablokowana_od_startu"]==true&&(int?)market["poziom"]==2&&
+                (string)market["dojscie"]=="P-stall"&&market["wielokat"] is JArray plaza&&plaza.Count>=4&&
+                objects.Count(o=>(string)o["rola_slotu"]=="tabliczka_targu"&&(string)o["parent"]=="S"&&(bool?)o["zablokowany"]==true)==1&&
+                p["layout_ogrodu"]["sciezki"].Any(path=>(string)path["id"]=="P-stall"),
+                "osobny plac targowy z dojściem, kłódką i najwcześniejszym poziomem");
             Check("bez wozu w rdzeniu",!objects.Any(o=>(string)o["id"]=="GH")&&
                 p["w2_odlozone"].Any(o=>(string)o["id"]=="GH"),"GH odłożona z kopią; brak mylącej sylwetki w rdzeniu");
             int mirrored=lots.Count(a=>lots.Any(b=>a!=b&&Math.Abs(Position(a)[0]-Position(b)[0])<.75&&
@@ -100,6 +106,7 @@ namespace Ember.W2Farm
                 }
                 Check((string)o["id"]+" kadr",fits,"pełny obrys/alfa w telefonie 1080×2340, margines 18 px");
             }
+            report.Findings.AddRange(W2ContactGeometry.Validate(p,registry).Findings);
             return report;
         }
         static double[] Position(JToken o)

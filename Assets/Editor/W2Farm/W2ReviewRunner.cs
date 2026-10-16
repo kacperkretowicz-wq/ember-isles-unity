@@ -144,7 +144,7 @@ namespace Ember.W2Farm
                     var prefabCamera=instance.GetComponent<W2FarmRoot>().phoneCamera;
                     SaveFrame(prefabCamera,Path.Combine(output,"telefon-prefab.png"));
                     int numbers=a.Count(i=>i.levelNumber),prefabNumbers=b.Count(i=>i.levelNumber);
-                    if(numbers!=20||prefabNumbers!=20||root.GetComponentsInChildren<TextMesh>(true).Length!=0||instance.GetComponentsInChildren<TextMesh>(true).Length!=0)
+                    if(numbers!=21||prefabNumbers!=21||root.GetComponentsInChildren<TextMesh>(true).Length!=0||instance.GetComponentsInChildren<TextMesh>(true).Length!=0)
                         throw new InvalidOperationException("Reload sceny/prefabu zmienił liczby lub zachował etykiety tekstowe");
                     Json(Path.Combine(output,"reload.json"),new { pass=true,sceneItems=a.Length,prefabItems=b.Length,flowers=36,
                         numbers,prefabNumbers,costs,prefabCosts,beforeCamera,savedCamera,reloadedCamera,prefabCamera=CameraState(prefabCamera) });
@@ -166,7 +166,7 @@ namespace Ember.W2Farm
             var camera=built.Root.phoneCamera;var background=camera.backgroundColor;
             var numbers=built.Items.SelectMany(i=>new Renderer[]{i.levelNumber,i.removalBadge}).Where(r=>r).ToArray();
             var hidden=built.Root.GetComponentsInChildren<Renderer>().Where(r=>r.enabled&&
-                (!(r is SpriteRenderer)||numbers.Contains(r)||r.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow")).ToArray();
+                (!(r is SpriteRenderer)||r.sortingOrder==PlanSceneBuilder.GroundOrder||numbers.Contains(r)||r.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow")).ToArray();
             Texture2D image=null;
             try
             {
