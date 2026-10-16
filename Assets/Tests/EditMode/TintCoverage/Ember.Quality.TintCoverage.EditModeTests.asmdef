@@ -1,0 +1,15 @@
+{
+  "name": "Ember.Quality.TintCoverage.EditModeTests",
+  "rootNamespace": "Ember.Quality.TintCoverage.Tests",
+  "references": ["Ember.Quality.TintCoverage", "Ember.TintMask"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
