@@ -149,9 +149,10 @@ Potwierdzenie partii w panelu (`NativeGarden.ConfirmStallOffer`) zapisuje `sell`
 | .NET 8 offline, kod `6bfb5df` (konto B: + 6 seedów, maraton, reguła 3 miejsc w 7 dniach) | 82/82 PASS | log z tego przebiegu zastąpiony nowszym |
 | Unity EditMode em-3 (kod `6bfb5df`: + 6 seedów, maraton, 3 miejsca w 7 dniach) | **193/193 Passed** | `Docs/Evidence/STRAGAN/editmode-em3.xml` |
 | .NET 8 offline, nowy model (`1cb0ab8`: kolejka klientów, plac targowy) | 85/85 PASS | `Docs/Evidence/STRAGAN/offline-full.log` |
-| Unity EditMode em-4 (kod `1cb0ab8`) | wpisane po uruchomieniu | `Docs/Evidence/STRAGAN/` |
+| Unity EditMode em-4 (kod `1cb0ab8`) | **195/196 — 1 FAIL**: `CoreSimulatorParityTests.SimulatorDoesWhatNativeGardenDoes` (test zgodności nie kupował placu targowego, więc „Sprzedaj” w grze zwracało „Stragan zamknięty”); poprawka testu `173423a` | `Docs/Evidence/STRAGAN/editmode-em4-fail.xml` |
+| **Unity EditMode em-5 (kod końcowy `173423a`)** | **196/196 Passed** (179 dawnych + 17 nowych) | `Docs/Evidence/STRAGAN/editmode-em5.xml` |
 
-Raporty symulacji z Unity (em-1) i z .NET są identyczne bajt w bajt (`symulacja-stragan.csv`, `symulacja-stragan-tabele.md`, `symulacja-odblokowania.csv`, `symulacja-tempo.csv`).
+Raporty symulacji z Unity (em-1, em-5) i z .NET są identyczne bajt w bajt (`symulacja-stragan.csv`, `symulacja-stragan-tabele.md`, `symulacja-odblokowania.csv`, `symulacja-tempo.csv`).
 
 ## 9. Ograniczenia
 
