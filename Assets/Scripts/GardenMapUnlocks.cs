@@ -66,7 +66,7 @@ public sealed class GardenMapBuild
     public static readonly GardenMapBuild Today = new GardenMapBuild("gra dziś", false, false, false, GardenMapUnlocks.BedsSystem);
     // Plan 1.0 (D24, biblia r.10): dom L2, szklarnia L1, parcela 2. Materiałów do parceli nie ma skąd wziąć (brak tablicy dostaw).
     public static readonly GardenMapBuild Plan10 = new GardenMapBuild("plan 1.0", false, false, false, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele");
-    // „Co jeśli” do pytania 4 (MODEL_ODBLOKOWAN.md §9): plan 1.0, ale parcela 2 za same monety, dopóki nie ma tablicy dostaw.
+    // „Co jeśli” do pytania 5 (MODEL_ODBLOKOWAN.md §9): plan 1.0, ale parcela 2 za same monety, dopóki nie ma tablicy dostaw.
     public static readonly GardenMapBuild Plan10NoMaterials = new GardenMapBuild("plan 1.0, parcela bez materiałów", false, false, true, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele");
     // „Co jeśli” planu W2 r7: plan 1.0 + 20 działek W2 po cenach r7 (bez materiałów i bez treści po premierze).
     public static readonly GardenMapBuild PlanW2 = new GardenMapBuild("plan 1.0 + działki W2", false, true, false, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele",
@@ -308,7 +308,7 @@ public static class GardenMapUnlocks
     /// <summary>
     /// Jeden bieżący cel rozwoju dla Haliny i HUD (arch §8: „jeden widoczny bieżący cel”; „jedno miejsce dostaje pełne
     /// odsłonięcie, inne czekają”). Najpierw to, co można kupić: para rabat, potem najniższy stopień, potem kolejność katalogu —
-    /// cel nie zmienia się, dopóki gracz go nie kupi (wyjątek: nowa para). Gdy nic nie jest do kupienia: najbliższa tabliczka
+    /// cel trzyma się do zakupu (wyprzedza go tylko nowa para albo niższy stopień). Gdy nic nie jest do kupienia: najbliższa tabliczka
     /// „od stopnia X”, którą ta wersja gry sprzeda (Halina zapowiada miejsce przed odsłonięciem). „Wkrótce” nie jest celem.
     /// Pozostałe wpisy dalej mają tabliczki na mapie i da się je kupić dotykiem. Brak celu = null.
     /// </summary>

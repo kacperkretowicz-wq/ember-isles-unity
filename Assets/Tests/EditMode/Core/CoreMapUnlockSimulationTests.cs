@@ -209,13 +209,22 @@ namespace Ogrodek.Tests.Core
 
         // ---------- raport ----------
 
+        // Wiersz godzinowy tylko wtedy, gdy coś się zmieniło, oraz na początku każdej doby (08:00) — offline wartości stoją.
         public static string Csv(IEnumerable<Run> list)
         {
             var text = new StringBuilder("wariant;profil_wersji;sprzedaz;godzina;zegar;dzien;minuty_gry;monety;poziom;rabaty;kupione_miejsca;wydane_na_miejsca;tabliczki_od_stopnia;tabliczki_wkrotce;do_kupienia;cel_haliny;cele_w_zasiegu;monety_bez_celu;prosby_haliny;monety_halina;sprzedaz_monet;koszt_nasion;koszt_par\n");
             foreach (var run in list)
+            {
+                string previous = null;
                 foreach (var r in run.Sim.Rows)
-                    text.Append(string.Join(";", run.Sim.Name, run.BuildName, run.Sim.Sales == SimSales.Customers ? "klientki" : "koszyk", r.Hour, r.Clock, r.Day, r.ActiveMinutes, r.Coins, r.Level, r.Beds, r.MapBought, r.UnlockCoins,
-                        r.SignsLocked, r.SignsSoon, r.SignsBuyable, r.Goal, r.Targets, r.IdleCoins, r.Orders, r.OrderCoins, r.SoldCoins, r.SeedCoins, r.PairCoins)).Append('\n');
+                {
+                    string values = string.Join(";", r.ActiveMinutes, r.Coins, r.Level, r.Beds, r.MapBought, r.UnlockCoins,
+                        r.SignsLocked, r.SignsSoon, r.SignsBuyable, r.Goal, r.Targets, r.IdleCoins, r.Orders, r.OrderCoins, r.SoldCoins, r.SeedCoins, r.PairCoins);
+                    if (values == previous && r.Hour % 24 != 0) continue;
+                    previous = values;
+                    text.Append(string.Join(";", run.Sim.Name, run.BuildName, run.Sim.Sales == SimSales.Customers ? "klientki" : "koszyk", r.Hour, r.Clock, r.Day, values)).Append('\n');
+                }
+            }
             return text.ToString();
         }
 

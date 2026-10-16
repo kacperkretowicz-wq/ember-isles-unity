@@ -543,6 +543,9 @@ namespace Ogrodek.Tests.Core
             int count = PlantsNow.Length, price = ExpansionPrice(count);
             if (count + 2 > 24 || Level < PairLevel(count) || Coins < price) return false;
             TapCount++;
+            // Para staje się „do kupienia” i jest kupowana w tej samej minucie — zapisz ten stan (raport mapy). Legacy nie ma progów T24.
+            string pairId = (string)G.Call("GardenMapUnlocks", "PairId", count + 2);
+            if (!Legacy && MapStateOf(pairId) != "Buyable") { MapEvent(pairId, MapStateOf(pairId) + "→Buyable"); mapState[pairId] = "Buyable"; }
             var list = PlantsNow.ToList();
             for (int i = 0; i < 2; i++) list.Add(Saves.Plant("daisy", false, 0f, (float)(double)G.StaticField("GardenCultivationRules", "DefaultPlantMoisture")));
             G.Set(Save, "plants", G.Arr("GardenPlantState", list.ToArray()));
