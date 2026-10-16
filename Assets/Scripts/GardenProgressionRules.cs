@@ -51,7 +51,10 @@ public static class GardenProgressionRules
         return new GardenWisdomInfo(levels[index],points,index+1<levels.Length?levels[index+1].points:-1);
     }
     public static GardenSpeciesUnlock Species(string id){foreach(var rule in GardenProgressionSourceData.Species)if(rule.id==id)return rule;return null;}
+    // Warunek, którego gra używa: plan po strojeniu T24 (GardenEconomyModel). Species() zostaje surowym źródłem.
+    public static GardenSpeciesUnlock EffectiveSpecies(string id)=>GardenEconomyModel.Unlock(Species(id));
     public static bool Eligible(GardenSpeciesUnlock rule,int harvests,int level)=>rule!=null&&!rule.storyOnly&&rule.harvests<900&&(harvests>=rule.harvests||rule.level>1&&level>=rule.level);
+    // Punkty źródła JS (przed T24). Gra liczy dziś Mądrość ze zbioru przez GardenEconomyModel.HarvestWisdom.
     public static int HarvestPoints(string rarity)=>rarity=="mythic"?25:rarity=="exotic"?14:rarity=="rare"?8:4;
     public static string Gift(int level)=>level switch{2=>"basil",4=>"zinnia",6=>"bellflower",8=>"carnation",10=>"sage",12=>"lucky_bamboo",14=>"fig",16=>"sapphire_iris",18=>"silver_edelweiss",20=>"tree_of_life",_=>null};
     public static void Ensure(UnityGardenSave save)
@@ -74,7 +77,7 @@ public static class GardenProgressionRules
     {
         Ensure(save);var info=Wisdom(TotalPoints(save));var result=new GardenProgressionChange{fromLevel=save.progression.celebrated,level=info.level};
         var unlocked=new List<string>(save.unlockedSpecies);var fresh=new List<string>();
-        foreach(var rule in GardenProgressionSourceData.Species)if(rule.supportedGround&&!unlocked.Contains(rule.id)&&Eligible(rule,save.harvests,info.level)){unlocked.Add(rule.id);fresh.Add(rule.id);}
+        foreach(var source in GardenProgressionSourceData.Species){var rule=GardenEconomyModel.Unlock(source);if(rule.supportedGround&&!unlocked.Contains(rule.id)&&Eligible(rule,save.harvests,info.level)){unlocked.Add(rule.id);fresh.Add(rule.id);}}
         save.unlockedSpecies=unlocked.ToArray();result.species=fresh.ToArray();
         if(info.level<=save.progression.celebrated){result.level=result.fromLevel;return result;}
         long bonus=0;for(int level=save.progression.celebrated+1;level<=info.level;level++)bonus+=level*5;
