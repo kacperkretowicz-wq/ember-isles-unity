@@ -153,7 +153,8 @@ public static class GardenStallDemand
         tuning ??= GardenStallTuning.Default;
         var stall = save?.stall;
         bool fresh = stall != null && !stall.pendingTutorial && !string.IsNullOrEmpty(stall.pendingOperationId) && !GardenStall.HasReceipt(save, stall.pendingOperationId);
-        if (fresh && stall.pendingCount > tuning.Take(stall.pendingUnit, int.MaxValue))
+        // Zła cena w zapisie (pendingUnit < 1) odrzuca dalej GardenStall.ConfirmPending („Cena z cennika się nie zgadza”).
+        if (fresh && stall.pendingUnit > 0 && stall.pendingCount > tuning.Take(stall.pendingUnit, int.MaxValue))
             return GardenStallResult.Reject("Kupiec weźmie najwyżej " + GardenStall.PieceAccusative(tuning.Take(stall.pendingUnit, int.MaxValue)) + " naraz. Nic nie sprzedano.");
         if (fresh && Buyers(save, nowMs, tuning) < 1) return GardenStallResult.Reject(NoBuyerText(save, nowMs, tuning) + " Nic nie sprzedano.");
         var result = GardenStall.ConfirmPending(save, ruleFor, nowMs);
