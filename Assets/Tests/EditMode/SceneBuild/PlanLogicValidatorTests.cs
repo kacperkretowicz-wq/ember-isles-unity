@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Ember.SceneBuild;
 using NUnit.Framework;
+using System.Globalization;
 
 // Every broken fixture must FAIL its rule; the approved plan must pass with zero FAIL.
 public class PlanLogicValidatorTests
@@ -14,11 +15,51 @@ public class PlanLogicValidatorTests
         Assert.That(r.Fails.Any(f=>f.Rule==rule&&f.Id.Contains(idPart)),Is.True,$"expected FAIL {rule} {idPart}\n"+r.ToText());
     }
 
-    [Test] public void ApprovedPlanHasZeroLogicFails()
+    [Test] public void CurrentW1PreviewHasZeroLogicFails()
     {
-        var r=Run(Plan());
+        var r=PlanLogicValidator.Validate(File.ReadAllText(W1StartComposition.PlanPath),AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath)));
         Assert.That(r.Pass,Is.True,r.ToText());
         Assert.That(r.Findings.Count(f=>f.Rule=="L8"&&f.State=="start"&&f.Id.StartsWith("A0")),Is.EqualTo(6),"each start bed has an access check");
+    }
+    [Test] public void HistoricalCanonicalRegistryExposesTheCorpusGaps()
+    {
+        var r=Run(Plan());
+        AssertFails(r,"L9","G03 footprint");
+        AssertFails(r,"L7","G03 rejestr-beczki");
+    }
+    [TestCase(1.7)] [TestCase(2.3)]
+    public void FootprintMismatchFailsInBothDirections(double width)
+    {
+        var p=PlanJsonEdit.SetObject(File.ReadAllText(W1StartComposition.PlanPath),"G03","w",width.ToString(CultureInfo.InvariantCulture));
+        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"L9","G03 footprint");
+    }
+    [TestCase("Beczki obok lady")] [TestCase("BARREL accessory")]
+    public void NestedRegistryMetadataCannotHideBarrels(string description)
+    {
+        var r=File.ReadAllText(W1StartComposition.RegistryPath).Replace("\"id\": \"stragan\",","\"id\": \"stragan\", \"dodatkowa_metadana\": { \"opis\": \""+description+"\" },");
+        AssertFails(PlanLogicValidator.Validate(File.ReadAllText(W1StartComposition.PlanPath),AssetRegistry.Parse(r)),"L7","G03 rejestr-beczki");
+    }
+    [Test] public void DecorationsReturnSlotsToTheBoughtPair()
+    {
+        var text=File.ReadAllText(W1StartComposition.PlanPath);
+        foreach(var stage in Enumerable.Range(0,10))
+        {
+            var p=ScenePlan.Parse(text,stage);
+            foreach(var pair in new[]{("W411",2),("W412",2),("W413",1),("W414",1),("W415",3),("W416",3),("W417",3)})
+                Assert.That(p.Objects.Single(o=>o.Id==pair.Item1).Draw,Is.EqualTo(stage<pair.Item2),pair.Item1+" stage "+stage);
+            Assert.That(p.Objects.Count(o=>o.Type=="grzadka"&&o.Draw),Is.EqualTo(6+2*stage));
+        }
+    }
+    [Test] public void ReservationDoesNotAllowEscapingArtworkOrUnrelatedOverlap()
+    {
+        var text=File.ReadAllText(W1StartComposition.PlanPath);
+        var registry=AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath));
+        var outside=PlanJsonEdit.SetObject(text,"W407","x","1.8");
+        AssertFails(PlanLogicValidator.Validate(outside,registry),"L3","W407 rezerwacja");
+        var overlapping=PlanJsonEdit.SetObject(text,"W408","x","2.6");
+        AssertFails(PlanLogicValidator.Validate(overlapping,registry),"L3","W407/W408");
+        var wrong=PlanJsonEdit.SetObject(text,"W407","w_rezerwacji","\"G01\"");
+        AssertFails(PlanLogicValidator.Validate(wrong,registry),"L3","W407 rezerwacja");
     }
     [Test] public void DeadEndInGrassFails()=>AssertFails(Run(PlanJsonEdit.AddPath(Plan(),"PX","[[5.5,8],[7.5,8]]")),"L4","koniec PX");
     [Test] public void DisconnectedPathFails()=>AssertFails(Run(PlanJsonEdit.AddPath(Plan(),"PY","[[1,2],[1,6]]")),"L4","graf");

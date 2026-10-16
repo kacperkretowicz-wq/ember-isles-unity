@@ -24,6 +24,8 @@ namespace Ember.SceneBuild
         public string[] Types=Array.Empty<string>();
         public RegistryShadow Shadow;
         public JObject Style;
+        // Preserve all registry metadata: the barrel ban must also catch nested/unknown fields.
+        public JObject Metadata;
         public bool IsSprite => !string.IsNullOrEmpty(Sprite);
         public int AlphaW => AlphaX1-AlphaX0+1;
         public int AlphaH => AlphaY1-AlphaY0+1;
@@ -101,7 +103,7 @@ namespace Ember.SceneBuild
                     StatusSource=(string)a["zrodlo_statusu"], Anchor=(string)a["kotwica"], Layer=(string)a["warstwa"]??"World", Notes=(string)a["uwagi"],
                     InScene=(bool?)a["do_sceny"]??false, YSort=(bool?)a["ysort"]??false, FurnitureRole=(string)a["rola_mebla"],
                     SeatDirection=(string)a["kierunek_siedziska"], Orientation=(string)a["orientacja"], Style=a["styl"] as JObject,
-                    Types=(a["typy"] as JArray)?.Select(x=>(string)x).ToArray()??Array.Empty<string>()
+                    Types=(a["typy"] as JArray)?.Select(x=>(string)x).ToArray()??Array.Empty<string>(), Metadata=(JObject)a.DeepClone()
                 };
                 if(string.IsNullOrWhiteSpace(e.Id)||!ids.Add(e.Id)) throw new FormatException("Rejestr: brak lub powtórzone id: "+e.Id);
                 if(e.Role!="swiat"&&e.Role!="ikona"&&e.Role!="ui"&&e.Role!="teren"&&e.Role!="proceduralny") throw new FormatException("Rejestr: nieznana rola '"+e.Role+"' ("+e.Id+")");

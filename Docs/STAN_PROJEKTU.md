@@ -3,6 +3,14 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1-r4: grafika działki (Codex, sprawdzone batchmode)
+
+- Nowa pochodna kompozycja W1: kamienne ścieżki z `stone.png` stykają się z gankiem; zachodnie pola oraz G08/G09 mają kwietniki, drzewa, krzewy i głazy z pełnych oryginałów. 6 startowych rabat pozostaje widoczne, bez zmiany ich skali/pozycji r3. Cienie wszystkich sprite'ów i słupków: miękkie, prawo/dół; mediana przyciemnienia 38,33%.
+- C# sprawdza footprint/podstawę, pełne metadane rejestru na beczki i wszystkie 10 etapów. Oryginalny korpus A z PR #49 wykrywa oba błędy; dekoracje zwalniają kupowane sloty, rezerwacje pozostają blokujące.
+- **2015 PASS / 0 FAIL C#**, **10/10 etapów SceneLogicLint 0 FAIL**, **289 PASS / 0 FAIL render + etykiety**, **59/59 EditMode**, **3/3 Python**. Jawne ostrzeżenia: warunkowy status straganu; niepełny blok C po piątym zakupie. Testy nie oznaczają odbioru właściciela ani produkcyjnego UI.
+- Własna ocena wyglądu w zakresie W1-r4: **TAK**. Dwie ukończone rundy; w drugiej przeniesiono drzewo zasłaniające rabatę. Dowody: [`Docs/Evidence/W1-r4/README.md`](Evidence/W1-r4/README.md), PNG/logi/checklista w `/workspace/koordynacja/review/w1-r4/`. V3/PlanSceny/ImportedEmber/ProjectSettings/scena produkcyjna: 0 zmian (3307 plików kontrolnych). 0 kredytów, 0 pakietów, bez subagentów.
+- **Commit/push zablokowane:** Git nie może utworzyć `index.lock` w `/workspace/ember-unity/.git/worktrees/wt-w1-r4` (Read-only file system). Bez obejścia blokady. Zmiany zostają w `/workspace/wt-w1-r4`, gałąź lokalna `w1-r4-local`, HEAD `fdd24a8`; celem pozostaje `origin/claude/w1-petla` / draft PR #40. Pakiet źródeł i błąd w zewnętrznym STATUS.md; bez merge.
+
 ## 16.10.2026 — W1-r3: dokończenie (Antigravity)
 
 - Dokończenie rundy 3 draft PR #40 po przerwaniu agenta. Poprawiono wszystkie 4 punkty kompozycji:

@@ -61,3 +61,22 @@ Runner sprawdza >4 GB `available` i brak Unity wewnątrz wspólnego `flock`, z `
 Nowy wynik W1-r2: [dowody i ograniczenia](../../Docs/Evidence/W1-r2/README.md). **51/51 EditMode, 3/3 Python; ShadowContact PASS.** ZoomSheet ma trzy FAIL, ogólny RenderCheck zachowuje wskazania pełnego planu, a DepthRule siedem wcześniejszych wpisów (delta r2 = 0). To podgląd W1, bez odbioru produkcyjnego UI i urządzeń. Poniższa pętla trzech obrotów opisuje historyczną sesję W1, nie proces korekty r2.
 
 Ogólny `RenderCheck` w QA analizuje zapisany obraz oraz zmierzone kotwice, w tym przesunięty G03; etap `reports` nie tworzy następnej kompozycji. DepthRule porównuje zarówno oryginalny baseline narzędzia, jak i snapshot źródeł `f9164e9`; drugi wynik jest deltą r2, a nie podmienionym baseline.
+
+# W1-r4 — kamienne ścieżki i zagospodarowanie działki
+
+Domyślna kompozycja korzysta z `Composition/w1-r4.*.json`. Poprzednie r3 i kanoniczne PlanSceny/v3 pozostają źródłami tylko do odczytu. `prepare-w1-r4.py` odtwarza pochodne JSON z zachowanych r3 i metadanych oryginalnych obrazów. Obrysy przejść i rezerwacji są wspólne dla rysunku i walidatora.
+
+```bash
+python3 Tools/SceneLoop/prepare-w1-r4.py
+Tools/SceneLint/build.sh Tools/SceneLoop/Composition/w1-r4.plan.json Tools/SceneLoop/Composition/w1-r4.registry.json --json=/tmp/w1-r4-qa/PlanLogicValidator.json
+python3 Tools/SceneLoop/lint-w1-r4.py /tmp/w1-r4-qa
+Tools/SceneLoop/review-batch.sh /tmp/w1-r4-qa/editmode.log -job-worker-count 1 -runTests -testPlatform EditMode -assemblyNames Ember.SceneBuild.Tests -testResults /tmp/w1-r4-qa/editmode.xml
+Tools/SceneLoop/review-batch.sh /tmp/w1-r4-qa/render.log -job-worker-count 1 -executeMethod Ember.SceneBuild.W1LoopRunner.Run -w1Out /tmp/w1-r4-qa/render
+python3 Tools/SceneLoop/raport.py /tmp/w1-r4-qa/render --makieta Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png
+```
+
+Utwórz katalog wyjściowy przed CLI C#. Wrapper wymusza HOME=/home/box, DISPLAY=:3, -force-glcore, wspólny flock i available >4 GB. Przy buforze UPM tylko do odczytu wskaż `UPM_CACHE_ROOT` na zapisywalną kopię istniejącego bufora; bez zmian manifestu/instalowania pakietów.
+
+`w1-dzialka.png` pokazuje całą działkę w 1800×1200, dodatkowo są pionowe kadry startu i całości oraz diagnostyka cieni. Wszystko przez Camera.Render w osobnym worktree; bez Play Mode i zapisu sceny. `do_zakupu` usuwa ozdobę w etapie zakupu jej slotu. `w_rezerwacji` dopuszcza ozdobę we własnym zamkniętym miejscu tylko przy pełnym zawarciu; drogi, NPC i inne obiekty nadal z nim kolidują. Testy obejmują wyjście poza miejsce i kolizję z inną ozdobą.
+
+Adapter lint pobiera dwa pliki PR #49 z przypiętego commita, zachowuje oryginał i diff reguły rezerwacji, eksportuje stany 0–9; nie wyłącza progów kontroli. Dane historycznego kanonicznego planu mogą celowo FAILować nowe kontrole footprint i metadanych; nową kompozycję waliduje się z jej własnym, jawnym rejestrem.

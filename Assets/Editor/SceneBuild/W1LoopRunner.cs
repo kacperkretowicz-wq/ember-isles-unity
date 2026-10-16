@@ -91,14 +91,25 @@ namespace Ember.SceneBuild
             var wholeShot=Render(cam,whole);
             File.WriteAllBytes(Path.Combine(outDir,"w1-start.png"),startShot.EncodeToPNG());
             File.WriteAllBytes(Path.Combine(outDir,"w1-calosc.png"),wholeShot.EncodeToPNG());
+            var plotBounds=built.PlotBounds;
+            var plotFrame=new Frame { name="dzialka",center=plotBounds.center,size=Mathf.Max((plotBounds.size.x+3)/1.5f/2,(plotBounds.size.y+3)/2) };
+            var plotShot=RenderSized(cam,plotFrame,1800,1200);
+            File.WriteAllBytes(Path.Combine(outDir,"w1-dzialka.png"),plotShot.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(plotShot);
 
             // Diagnostic frame: standing visuals hidden, so shadows, paths and fence rails can be measured on the ground.
             var visuals=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.name=="Visuals"||sr.name=="Soil").ToList();
             foreach(var v in visuals) v.enabled=false;
             var diag=Render(cam,start);
+            var plotDiag=RenderSized(cam,plotFrame,1800,1200);
+            File.WriteAllBytes(Path.Combine(outDir,"diag-cienie-dzialka.png"),plotDiag.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(plotDiag);
             var shadows=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.name.EndsWith("ContactShadow")).ToList();
             foreach(var s in shadows) s.enabled=false;
             var bare=Render(cam,start);
+            var plotBare=RenderSized(cam,plotFrame,1800,1200);
+            File.WriteAllBytes(Path.Combine(outDir,"diag-grunt-dzialka.png"),plotBare.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(plotBare);
             var wholeBare=Render(cam,whole);
             // Paths-only frames: posts, stakes and rails standing next to a path are occlusion, not a gap.
             var standing=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(sr=>sr.enabled&&(sr.name.IndexOf("post",StringComparison.OrdinalIgnoreCase)>=0||sr.name.IndexOf("stake",StringComparison.OrdinalIgnoreCase)>=0)).ToList();
@@ -131,9 +142,10 @@ namespace Ember.SceneBuild
                 ["nakladki"]=(JToken)(JObject.Parse(planJson)["layout_ogrodu"]?["nakladki"])??new JArray(),
                 ["kadr_start"]=JObject.FromObject(new { srodek=new[]{start.center.x,start.center.y}, ortho=start.size, skala_wzgledem_makiety=HouseScale(cam,start,built) }),
                 ["kadr_calosc"]=JObject.FromObject(new { srodek=new[]{whole.center.x,whole.center.y}, ortho=whole.size }),
+                ["kadr_dzialka"]=JObject.FromObject(new { srodek=new[]{plotFrame.center.x,plotFrame.center.y}, ortho=plotFrame.size, width=1800, height=1200 }),
                 ["walidator"]=JObject.Parse(lint.ToJson()),
                 ["ostrzezenia_budowy"]=JArray.FromObject(options.Warnings),
-                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r3",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=true,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="pochodna kompozycja W1-r3 — identyczna dla budowy i lint; kanoniczne PlanSceny tylko odczyt",["znany_brak"]="Podgląd niescalony z produkcją; artystyczny odbiór koordynatora oczekuje." },
+                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r4",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=true,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="pochodna kompozycja W1-r4 — identyczna dla budowy i lint; kanoniczne PlanSceny tylko odczyt",["znany_brak"]="Podgląd niescalony z produkcją; artystyczny odbiór koordynatora oczekuje." },
                 ["kontrole"]=JArray.FromObject(checks),
                 ["pass"]=checks.All(c=>c.pass)&&lint.Pass,
                 ["fail"]=checks.Count(c=>!c.pass)+lint.Fails.Count(),
@@ -171,7 +183,10 @@ namespace Ember.SceneBuild
 
         static Texture2D Render(Camera cam,Frame frame,int downscale=1)
         {
-            int w=Width/downscale,h=Height/downscale;
+            return RenderSized(cam,frame,Width/downscale,Height/downscale);
+        }
+        static Texture2D RenderSized(Camera cam,Frame frame,int w,int h)
+        {
             cam.transform.position=new Vector3(frame.center.x,frame.center.y,-10); cam.orthographicSize=frame.size;
             var msaa=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32) { antiAliasing=4 };
             var plain=new RenderTexture(w,h,0,RenderTextureFormat.ARGB32);

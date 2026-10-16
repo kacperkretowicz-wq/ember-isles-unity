@@ -61,8 +61,8 @@ namespace Ember.SceneBuild
             var report=new LogicReport();
             var root=JObject.Parse(planJson);
             int maxPurchases=(root["layout_ogrodu"]?["zakupy_par"] as JArray)?.Count??0;
-            Run(ScenePlan.Parse(planJson,0),registry,report,"start",root);
-            if(maxPurchases>0) Run(ScenePlan.Parse(planJson,maxPurchases),registry,report,"po "+maxPurchases+" zakupach",root);
+            for(int stage=0;stage<=maxPurchases;stage++)
+                Run(ScenePlan.Parse(planJson,stage),registry,report,stage==0?"start":"po "+stage+" zakupach",root);
             RegistryScale(registry,report);
             return report;
         }
@@ -74,7 +74,7 @@ namespace Ember.SceneBuild
         {
             var c=new Ctx { Plan=plan,Registry=registry,Report=report,State=state,Root=root };
             c.Boundary=plan.Objects.FirstOrDefault(o=>o.Type=="granica");
-            Assets(c); BuildBodies(c); BuildRibbons(c);
+            Assets(c); BuildBodies(c); Reservations(c); BuildRibbons(c);
             Graph(c); PathCollisions(c); Access(c); Feet(c); Furniture(c); FenceAndGates(c); Grids(c); Stall(c); Overlaps(c); Routes(c);
         }
 
@@ -86,6 +86,12 @@ namespace Ember.SceneBuild
                 var r=c.Registry.Resolve(o,AssetGate.GeometryW1);
                 if(r.Warning!=null&&c.State=="start"&&!c.Report.Warnings.Contains(r.Warning)) c.Report.Warnings.Add(r.Warning);
                 Add(c,r.Ok?"L10":"L10",o.Id,r.Ok,r.Ok?"asset z rejestru: "+r.Entry.Id+" ("+r.Entry.Status+")":r.Error,o.BaseCenter.X,o.BaseCenter.Y);
+                if(r.Entry!=null)
+                {
+                    string metadata=(r.Entry.Metadata?.ToString(Formatting.None)??r.Entry.Notes??"").ToLowerInvariant();
+                    bool barrels=metadata.Contains("beczk")||metadata.Contains("barrel");
+                    Add(c,"L7",o.Id+" rejestr-beczki",!barrels,barrels?"rejestr użytego assetu opisuje beczki — wymagany wariant bez bocznych dodatków":"metadane użytego assetu bez beczek",o.BaseCenter.X,o.BaseCenter.Y);
+                }
             }
             var start=c.Root["layout_ogrodu"]?["rysowanie_startu"];
             foreach(string forbidden in new[]{"zwierzeta","album","ikona_pogody","beczka_osobno"})
@@ -109,10 +115,13 @@ namespace Ember.SceneBuild
                 {
                     var anchor=e.Anchor=="stopy"?o.Feet:o.BaseCenter;
                     b.X0=anchor.X-e.BaseW/2; b.X1=anchor.X+e.BaseW/2; b.Y0=anchor.Y-e.BaseH/2; b.Y1=anchor.Y+e.BaseH/2;
-                    if(o.Type!="npc"&&(e.BaseW>o.W+1e-6||e.BaseH>o.H+1e-6))
-                        Add(c,"L9",o.Id,false,$"narysowana podstawa {e.BaseW:0.##}x{e.BaseH:0.##} większa niż rezerwacja planu {o.W:0.##}x{o.H:0.##} (obiekt wyjdzie poza swoje miejsce)",o.BaseCenter.X,o.BaseCenter.Y);
-                    else if(o.Type!="npc"&&o.Type!="brama"&&(o.W-e.BaseW>1.01||o.H-e.BaseH>1.01))
-                        c.Report.Warnings.Add($"{o.Id}: rezerwacja planu {o.W:0.##}x{o.H:0.##} dużo większa niż rysunek {e.BaseW:0.##}x{e.BaseH:0.##} ({c.State})");
+                    if(o.Type!="npc"&&o.Type!="brama")
+                    {
+                        // PR #49 corpus: oversized reservations can hide wrong approaches just as undersized ones hide collisions.
+                        bool matches=Math.Abs(e.BaseW-o.W)<=.25+1e-9&&Math.Abs(e.BaseH-o.H)<=.25+1e-9;
+                        bool contains=b.X0>=o.X-.001&&b.Y0>=o.Y-.001&&b.X1<=o.X+o.W+.001&&b.Y1<=o.Y+o.H+.001;
+                        Add(c,"L9",o.Id+" footprint",matches&&contains,$"obrys planu {o.W:0.##}x{o.H:0.##}, podstawa rejestru {e.BaseW:0.##}x{e.BaseH:0.##}; tolerancja 0,25 kratki; podstawa "+(contains?"wewnątrz":"poza rezerwacją"),o.BaseCenter.X,o.BaseCenter.Y);
+                    }
                 }
                 else { b.X0=o.X; b.X1=o.X+o.W; b.Y0=o.Y; b.Y1=o.Y+o.H; }
                 c.Bodies.Add(b);
@@ -324,7 +333,8 @@ namespace Ember.SceneBuild
             {
                 var xs=block.Select(o=>o.X).Distinct().OrderBy(v=>v).ToList(); var ys=block.Select(o=>o.Y).Distinct().OrderBy(v=>v).ToList();
                 bool even(List<double> v)=>v.Count<3||v.Zip(v.Skip(1),(a,b2)=>b2-a).Distinct().Count()==1;
-                bool full=block.Count()==xs.Count*ys.Count;
+                // Bought pairs may form a partial outer row; A is always complete, later blocks fill to six.
+                bool full=(block.Key!="A"&&block.Count()<6)||block.Count()==xs.Count*ys.Count;
                 Add(c,"L6","blok "+block.Key,even(xs)&&even(ys)&&full,even(xs)&&even(ys)&&full?$"blok {block.Key}: {xs.Count}x{ys.Count} równa siatka":$"blok {block.Key}: nierówne odstępy lub dziura w siatce");
             }
         }
@@ -349,12 +359,27 @@ namespace Ember.SceneBuild
         }
 
         // ---------- L3/L7: no two standing objects share ground ----------
+        static bool ReservedDecoration(Body child,Body parent)
+            =>child.Obj.Type=="dekoracja"&&(string)child.Obj.Raw?["w_rezerwacji"]==parent.Obj.Id&&parent.Obj.State=="zamkniete"
+              &&(parent.Obj.Type=="odblokowanie"||parent.Obj.Type=="obrys")
+              &&child.X0>=parent.X0-1e-6&&child.Y0>=parent.Y0-1e-6&&child.X1<=parent.X1+1e-6&&child.Y1<=parent.Y1+1e-6;
+
+        static void Reservations(Ctx c)
+        {
+            foreach(var child in c.Bodies.Where(b=>b.Obj.Raw?["w_rezerwacji"]!=null))
+            {
+                var parent=c.Bodies.FirstOrDefault(b=>b.Obj.Id==(string)child.Obj.Raw["w_rezerwacji"]);
+                Add(c,"L3",child.Obj.Id+" rezerwacja",parent!=null&&ReservedDecoration(child,parent),"ozdoba musi mieścić się w swoim zamkniętym miejscu i zniknąć przed jego zajęciem",child.Cx,child.Cy);
+            }
+        }
+
         static void Overlaps(Ctx c)
         {
             var solid=c.Bodies.Where(b=>b.Blocks||b.Obj.Type=="npc").ToList();
             for(int i=0;i<solid.Count;i++) for(int j=i+1;j<solid.Count;j++)
             {
                 var a=solid[i]; var b=solid[j];
+                if(ReservedDecoration(a,b)||ReservedDecoration(b,a)) continue;
                 if(a.Overlaps(b.X0,b.Y0,b.X1,b.Y1,.02)) Add(c,"L3",a.Obj.Id+"/"+b.Obj.Id,false,$"podstawy {a.Obj.Id} i {b.Obj.Id} nachodzą na siebie (obiekt wbity w obiekt)",(Math.Max(a.X0,b.X0)+Math.Min(a.X1,b.X1))/2,(Math.Max(a.Y0,b.Y0)+Math.Min(a.Y1,b.Y1))/2);
             }
         }

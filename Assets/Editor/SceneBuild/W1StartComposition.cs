@@ -6,8 +6,8 @@ namespace Ember.SceneBuild
 {
     public static class W1StartComposition
     {
-        public const string PlanPath="Tools/SceneLoop/Composition/w1-r3.plan.json";
-        public const string RegistryPath="Tools/SceneLoop/Composition/w1-r3.registry.json";
+        public const string PlanPath="Tools/SceneLoop/Composition/w1-r4.plan.json";
+        public const string RegistryPath="Tools/SceneLoop/Composition/w1-r4.registry.json";
         public const float HouseTopFraction=.202f;
         public const float StallOpacity=.265f;
         public static readonly Vector2 StallAnchor=new Vector2(-1.1f,-6.565f);

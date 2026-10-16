@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Ember.SceneBuild
 {
-    // A contact profile from the original sprite alpha, behind the barrels and counter.
+    // A contact profile from the original sprite alpha and a soft cast toward bottom-right.
     // No source image or importer is changed. Pixels use the source's bottom-left convention.
     public static class W1StallShadow
     {
-        public const int Padding=24;
+        public const int Padding=96;
 
         static Bounds Illustrated(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor)
         {
@@ -23,7 +23,7 @@ namespace Ember.SceneBuild
             {
                 int bottom=-1;
                 for(int y=0;y<h;y++) if(src[y*w+x].a>=128) { bottom=y;break; }
-                if(bottom<0 || bottom>h*.58f) continue;
+                if(bottom<0 || bottom>h*(entry.Id=="w4-drzewo"?.18f:.58f)) continue;
                 for(int dx=-radius;dx<=radius;dx++) for(int dy=-radius;dy<=radius;dy++)
                 {
                     int px=x+dx+pad,py=bottom+dy+pad;
@@ -32,6 +32,18 @@ namespace Ember.SceneBuild
                     float a=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.65f,1,r));
                     alpha[py*width+px]=Mathf.Max(alpha[py*width+px],a);
                 }
+            }
+            var visible=PlanSceneBuilder.AlphaBounds(registry,entry,anchor);
+            float castH=Mathf.Max(.16f,visible.size.y*.22f),castW=visible.size.x*1.05f;
+            var castCenter=new Vector2(visible.center.x+visible.size.y*.09f,visible.min.y-castH*.17f);
+            // Union contact and cast BEFORE compositing, so crossing regions do not become black.
+            for(int y=0;y<height;y++) for(int x=0;x<width;x++)
+            {
+                float wx=anchor.x+(x-pad-(float)entry.PivotX*w)*upp;
+                float wy=anchor.y+(y-pad-(float)entry.PivotY*h)*upp;
+                float r=new Vector2((wx-castCenter.x)/(castW/2),(wy-castCenter.y)/(castH/2)).magnitude;
+                float a=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.6f,1,r));
+                alpha[y*width+x]=Mathf.Max(alpha[y*width+x],a);
             }
             var texture=new Texture2D(width,height,TextureFormat.RGBA32,false) { filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp };
             var pixels=new Color[alpha.Length];for(int i=0;i<pixels.Length;i++) pixels[i]=new Color(1,1,1,alpha[i]);
@@ -42,16 +54,14 @@ namespace Ember.SceneBuild
             // Two individually soft, <=.28 layers give ~38% darkening where contact meets cast.
             // The tint has the grass hue, not the old brown/black blob.
             renderer.color=new Color(.105f,.145f,.068f,.265f);
-            var visible=PlanSceneBuilder.AlphaBounds(registry,entry,anchor);
             var go=new GameObject(renderer.name+" Cast ContactShadow",typeof(SpriteRenderer));
             go.transform.SetParent(renderer.transform.parent,false);
-            var cast=go.GetComponent<SpriteRenderer>();cast.sprite=SoftEllipse;
+            var cast=go.GetComponent<SpriteRenderer>();cast.sprite=renderer.sprite;
             cast.color=renderer.color;SceneDepth.Ground(cast,PlanSceneBuilder.ShadowOrder);
-            float castH=Mathf.Max(.16f,visible.size.y*.22f),castW=visible.size.x*1.05f;
-            go.transform.position=new Vector2(visible.center.x+visible.size.y*.09f,visible.min.y-castH*.05f);
-            go.transform.localScale=new Vector3(castW,castH*2,1);
+            go.transform.position=renderer.transform.position;
+            go.transform.localScale=renderer.transform.localScale;
             var bounds=visible;bounds.center=new Vector3(visible.center.x,visible.min.y,0);bounds.size=new Vector3(visible.size.x+.12f,.14f,0);
-            bounds.Encapsulate(new Bounds(go.transform.position,new Vector3(castW,castH,0)));
+            bounds.Encapsulate(new Bounds(castCenter,new Vector3(castW,castH,0)));
             Object.DestroyImmediate(source);return bounds;
         }
         static Sprite softEllipse;

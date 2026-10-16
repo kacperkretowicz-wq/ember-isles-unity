@@ -7,6 +7,41 @@ using UnityEngine;
 
 public class W1CompositionTests
 {
+    [Test] public void LayoutValidator_W1R4_PorchContactAndEveryDecorationHasShadow()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+        var registry=AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath));
+        var plan=ScenePlan.Parse(File.ReadAllText(W1StartComposition.PlanPath));
+        var settings=ScriptableObject.CreateInstance<PlanGridSettings>();
+        settings.tileWidth=(float)registry.TileWidth;settings.tileHeight=(float)registry.TileHeight;settings.calibrated=true;
+        try
+        {
+            var options=new PlanBuildOptions { Gate=AssetGate.GeometryW1,Preview=true };
+            W1StartComposition.Configure(options);
+            var built=PlanSceneBuilder.Build(plan,settings,registry,options);
+            var house=built.Objects.Single(o=>o.Id=="G01");var entry=registry.House;
+            // Contact on the porch boards just in front of the door, source PNG coordinates from top-left.
+            var edge=house.Anchor+new Vector2((150-(float)entry.PivotX*entry.PixelW),(entry.PixelH-377-(float)entry.PivotY*entry.PixelH))*(float)registry.UnitsPerPixel(entry);
+            var pathEnd=plan.Paths.Where(s=>s.Id.StartsWith("P02/")).Last().B;
+            var end=settings.ToGrid().World(pathEnd);
+            Assert.That(Vector2.Distance(edge,new Vector2((float)end.X,(float)end.Y)),Is.LessThan(.04f),"path reaches the real illustrated porch");
+            var decorations=built.Objects.Where(o=>o.Type=="dekoracja").ToArray();
+            Assert.That(decorations.Length,Is.GreaterThanOrEqualTo(20));
+            foreach(var o in decorations)
+            {
+                Assert.That(o.ShadowSize.x,Is.GreaterThan(0),o.Id);
+                Assert.That(registry.Get(o.RegistryId).Role,Is.EqualTo("swiat"),o.Id);
+                Assert.That(registry.IsIconPath(registry.Get(o.RegistryId).Sprite),Is.False,o.Id);
+            }
+            Assert.That(plan.Objects.Count(o=>o.Draw&&o.Type=="grzadka"),Is.EqualTo(6));
+            Assert.That(plan.ApplyAllowed,Is.False);
+        }
+        finally
+        {
+            Object.DestroyImmediate(settings);
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+        }
+    }
     [Test] public void LayoutValidator_W1R2_FitsActualObjectsAtMockupScaleWithoutMovingPaths()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
