@@ -111,6 +111,11 @@ public static class GardenMapUnlocks
     // Halina proponuje kolejne miejsce (NextGoal) najwcześniej tyle minut gry po poprzedniej nowości — gatunku, parze, miejscu
     // (arch §8 „Tempo”: jedna nowość co 10–15 min; „inne czekają”). Reguła prezentacji dla Haliny/HUD; tabliczki zostają na mapie.
     public const int GoalPauseMinutes = 10;
+    // Tempo nowych miejsc (strojenie straganu, Docs/Plan/MODEL_STRAGANU.md §5): kolejne miejsce poza parami rabat (budynek, parcela,
+    // działka W2) najwcześniej tyle godzin zegara po poprzednim zakupie miejsca. Najwcześniejsze miejsce jest na stopniu 5 (nie w dniu 1),
+    // więc w tygodniu 1 da się kupić najwyżej 3 miejsca (Kacper 16.10: „2–3 nowe rzeczy w tygodniu 1”; aktywny gracz kupował 8).
+    // Reguła działa w wersjach z zegarem (Status/Describe/NextGoal z nowMs, NativeGarden.BuyMapUnlock); bez zegara — sam katalog.
+    public const double PlaceGapHours = 48;
 
     const string PairSource = "cena: plan r.3.3; stopień: T24";
     const string PlanSource = "plan (biblia, arch §8) = JS ef5bec0";
@@ -322,6 +327,77 @@ public static class GardenMapUnlocks
         {
             var entry = Entries[i];
             var status = Status(save, entry, build);
+            int pair = entry.kind == Pair ? 0 : 1;
+            (int group, int first, int second, int index) key;
+            if (status.state == GardenMapUnlockState.Buyable) key = (0, pair, entry.level, i);
+            else if (status.state == GardenMapUnlockState.Locked && Offered(entry, build)) key = (1, entry.level, pair, i);
+            else continue;
+            if (key.CompareTo(best) < 0) { best = key; goal = status; }
+        }
+        return goal;
+    }
+
+    // ---------- tempo miejsc (z zegarem) ----------
+    /// <summary>Chwila ostatniego zakupu miejsca (pary rabat się nie liczą; nie ma ich w zapisie). 0 = jeszcze żadnego.</summary>
+    public static double LastPlaceAtMs(UnityGardenSave save)
+    {
+        double last = 0;
+        foreach (var purchase in save?.map?.bought ?? Array.Empty<GardenMapPurchase>())
+            if (purchase != null && Find(purchase.id)?.kind != Pair && GardenCultivationClock.ValidTimestamp(purchase.atMs)) last = Math.Max(last, purchase.atMs);
+        return last;
+    }
+
+    /// <summary>Od kiedy można kupić kolejne miejsce (0 = od razu).</summary>
+    public static double NextPlaceAtMs(UnityGardenSave save)
+    {
+        double last = LastPlaceAtMs(save);
+        return last <= 0 ? 0 : Math.Min(GardenCultivationClock.MaxTimestampMs, last + PlaceGapHours * 3600000d);
+    }
+
+    /// <summary>Godziny do kolejnego miejsca (0 = można). Zegar cofnięty przed ostatni zakup nie wydłuża czekania ponad jeden okres.</summary>
+    public static int PlaceWaitHours(UnityGardenSave save, double nowMs)
+    {
+        double next = NextPlaceAtMs(save);
+        if (next <= 0 || !GardenCultivationClock.ValidTimestamp(nowMs) || nowMs >= next) return 0;
+        double wait = Math.Min(next - nowMs, PlaceGapHours * 3600000d);
+        return Math.Max(1, (int)Math.Ceiling(wait / 3600000d));
+    }
+
+    /// <summary>Stan wpisu z tempem miejsc: miejsce „do kupienia” czeka jako „Za N h”, dopóki nie minie przerwa po poprzednim miejscu.</summary>
+    public static GardenMapStatus Status(UnityGardenSave save, GardenMapUnlock entry, GardenMapBuild build, double nowMs)
+    {
+        var status = Status(save, entry, build);
+        if (status.state != GardenMapUnlockState.Buyable || entry.kind == Pair) return status;
+        int hours = PlaceWaitHours(save, nowMs);
+        if (hours == 0) return status;
+        return new GardenMapStatus(entry.id, GardenMapUnlockState.Locked, "Za " + hours + " h",
+            entry.name + ": ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. " + hours + " h.", false, 0);
+    }
+
+    public static GardenMapStatus Status(UnityGardenSave save, string id, GardenMapBuild build, double nowMs)
+    {
+        var entry = Find(id);
+        return entry == null ? new GardenMapStatus(id, GardenMapUnlockState.Hidden, "", "Nie ma takiego miejsca.", false, 0) : Status(save, entry, build, nowMs);
+    }
+
+    public static GardenMapStatus[] Describe(UnityGardenSave save, GardenMapBuild build, double nowMs)
+    {
+        var list = new GardenMapStatus[Entries.Length];
+        for (int i = 0; i < Entries.Length; i++) list[i] = Status(save, Entries[i], build, nowMs);
+        return list;
+    }
+
+    /// <summary>Jeden cel Haliny z tempem miejsc: ta sama kolejność co NextGoal, ale czekające miejsce jest celem „Za N h”, nie zakupem.</summary>
+    public static GardenMapStatus? NextGoal(UnityGardenSave save, GardenMapBuild build, double nowMs)
+    {
+        if (save == null) throw new ArgumentNullException(nameof(save));
+        build ??= GardenMapBuild.Today;
+        GardenMapStatus? goal = null;
+        (int group, int first, int second, int index) best = (int.MaxValue, 0, 0, 0);
+        for (int i = 0; i < Entries.Length; i++)
+        {
+            var entry = Entries[i];
+            var status = Status(save, entry, build, nowMs);
             int pair = entry.kind == Pair ? 0 : 1;
             (int group, int first, int second, int index) key;
             if (status.state == GardenMapUnlockState.Buyable) key = (0, pair, entry.level, i);
