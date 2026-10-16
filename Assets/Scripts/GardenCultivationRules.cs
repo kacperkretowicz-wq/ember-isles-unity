@@ -7,11 +7,21 @@ using System.Globalization;
 /// growth rate and the default planting moisture. GardenCultivationClock now integrates
 /// fixed live/offline steps and locally observed weather history. NativeGarden uses the
 /// source harvest RNG/quality and unit pricing with care-aware inventory lots. Colour
-/// varieties and complete source health episodes remain unported. These helpers do not mutate saves.
+/// varieties and complete source health episodes remain unported. A pour may cross
+/// OverwaterAbove; flooded soil then grows at FloodGrowth until it dries back.
+/// These helpers do not mutate saves.
 /// </summary>
 public static class GardenCultivationRules
 {
     public const double WaterDose = 30, RainGainPerMm = 18, DrainAbove = 85, DrainRate = 4, StressMargin = 10;
+    // A pour may cross this line. Moisture above it is flooded until drying or a drain.
+    public const double OverwaterAbove = 100;
+    // Headroom for the pour that crosses OverwaterAbove (dose 30, copper can 36) plus rain.
+    public const double MoistureCeiling = OverwaterAbove + WaterDose * 2;
+    // Extra growth penalty while flooded. Ordinary wet stress stays at 0.15 below this line.
+    public const double FloodGrowth = .05;
+    public const string FloodStatus = "Przelana rabatka. Ziemia jest za mokra i roślina rośnie wolniej, aż przeschnie.";
+    public const string FloodCare = "Przelana ziemia · rośnie wolniej";
     public const double GiftGrowMinutes = .42;
     public const double DefaultPlantMoisture = 20;
     public const int StepMs = 5000, MaxCatchupHours = 72, TutorialProtectedHarvests = 3;
@@ -86,7 +96,8 @@ public static class GardenCultivationRules
     {
         if (dead) return 0;
         double wet = 1;
-        if (moisture < lo || moisture > hi)
+        if (moisture > OverwaterAbove) wet = FloodGrowth;
+        else if (moisture < lo || moisture > hi)
             wet = moisture < lo - StressMargin || moisture > hi + StressMargin ? .15 : .5;
         double sunlight = 1;
         bool sunny = sample.cloud < 40 && sample.rain == 0;
@@ -118,7 +129,8 @@ public static class GardenCultivationRules
         double value = moisture - evaporation * dtHours + rain * RainGainPerMm * dtHours;
         // Source drains BEFORE clamping and may cross below 85. Do not clamp to 85 here.
         if (value > DrainAbove) value -= DrainRate * dtHours;
-        return new MoistureResult(Math.Max(0, Math.Min(100, value)), rain * dtHours, evaporation);
+        // Ceiling stays above OverwaterAbove so a flooded bed dries back through that line.
+        return new MoistureResult(Math.Max(0, Math.Min(MoistureCeiling, value)), rain * dtHours, evaporation);
     }
 
     public static StressResult StepStress(double stress, double total, string previousKind, double moisture, double lo, double hi, double dtHours)
@@ -132,10 +144,38 @@ public static class GardenCultivationRules
     {
         if (!present) return new WaterResult(false, "empty", moisture, moisture, false);
         if (dead) return new WaterResult(false, "dead", moisture, moisture, false);
-        if (moisture > hi && !force) return new WaterResult(false, "already_wet", moisture, moisture, true);
-        double after = Math.Min(100, moisture + WaterDose * (copperCan ? 1.2 : 1));
+        // Comfort max (hi) no longer blocks the pour. Crossing OverwaterAbove floods the bed.
+        // Another pour waits until the soil dries or the player drains it. force still pours.
+        if (moisture > OverwaterAbove && !force) return new WaterResult(false, "flooded", moisture, moisture, true);
+        double after = Math.Min(MoistureCeiling, moisture + WaterDose * (copperCan ? 1.2 : 1));
         // The source has no water-energy charge, coin charge, or studnia prerequisite.
         return new WaterResult(true, null, moisture, after, after > hi);
+    }
+
+    public static bool IsFlooded(double moisture) => Finite(moisture) && moisture > OverwaterAbove;
+
+    public readonly struct SoilLook
+    {
+        public readonly string band;
+        public readonly double red, green, blue;
+        public SoilLook(string band, double red, double green, double blue)
+        { this.band = band; this.red = red; this.green = green; this.blue = blue; }
+    }
+
+    // Authored sprites stay untinted at 0. The tint darkens with moisture and shifts blue when flooded.
+    public static SoilLook SoilLookFor(double moisture, double dryBelow)
+    {
+        double level = Finite(moisture) ? Math.Max(0, Math.Min(MoistureCeiling, moisture)) : 0;
+        double dryAt = Finite(dryBelow) ? Math.Max(0, Math.Min(DrainAbove, dryBelow)) : 0;
+        string band = level > OverwaterAbove ? "przelana" : level > DrainAbove ? "mokra" : level < dryAt ? "sucha" : "wilgotna";
+        const double wetR = .42, wetG = .30, wetB = .20, floodR = .16, floodG = .18, floodB = .26;
+        double span = MoistureCeiling - OverwaterAbove;
+        double floodT = level > OverwaterAbove ? (level - OverwaterAbove) / span : 0;
+        double wetT = Math.Min(level, OverwaterAbove) / OverwaterAbove;
+        double red = level > OverwaterAbove ? wetR + (floodR - wetR) * floodT : 1 + (wetR - 1) * wetT;
+        double green = level > OverwaterAbove ? wetG + (floodG - wetG) * floodT : 1 + (wetG - 1) * wetT;
+        double blue = level > OverwaterAbove ? wetB + (floodB - wetB) * floodT : 1 + (wetB - 1) * wetT;
+        return new SoilLook(band, red, green, blue);
     }
 
     public static double SafeDryWaterDose(bool present, bool dead, double moisture, double lo, double hi) =>

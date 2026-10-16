@@ -1,0 +1,157 @@
+{
+  "task": "T08-F3 dedicated inspection",
+  "utc": "2026-10-15T07:51:48.9514822Z",
+  "project": "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-12\\new-chat\\work\\ember-unity\\Library\\F2F3\\T07Validation",
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "actor": "Pan Zdzisław",
+  "prefix": "Visuals/",
+  "controller": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Visuals.controller",
+  "clips": [
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Idle_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localScale.y",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveLeft_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localScale.y",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_ObserveRight_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localScale.y",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Note_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localScale.y",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_Greeting_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody",
+          "property": "localScale.y",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/left-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        },
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/right-arm",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeLeft_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/head",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/Zdzislaw/Zdzislaw_T08_GazeRight_Visuals.anim",
+      "bindings": [
+        {
+          "path": "Visuals/SourceResidentCutout/UpperBody/head",
+          "property": "localEulerAnglesRaw.z",
+          "resolves": true
+        }
+      ]
+    }
+  ],
+  "prefabActors": []
+}

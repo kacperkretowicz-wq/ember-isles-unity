@@ -130,7 +130,7 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 | T00 | prywatne repo GitHub, LFS i CI dla Unity | **zrobione** (bez ochrony gałęzi — brak GitHub Pro; testy w CI działają; build Android odłożony) |
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
-| T03 | akcje bez zależności od postaci | w toku – PR #8, CI PlayMode ponowione; wizual na tak/nie |
+| T03 | akcje bez zależności od postaci | w toku – PR #8 rebase na main; wizual na tak/nie |
 | T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
@@ -312,6 +312,13 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 - PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
 - PC BOK-016 online: Unity PID 17636, Codex 1 zakończył T02 (~202k tokenów), Grok Build zakończył T49-logikę. Box Shell/Read niedostępne w tej rundzie — praca przez GitHub + PC.
 - Zlecenie: Grok Build → T03 (akcje bez zależności od postaci) w worktree ember-grok-t49 po domknięciu PR #4 lub równolegle w nowej gałęzi od main. Codex 1 czeka na zielone CI #4, potem T49-Editor; T04/T05 po T03.
+
+### 14.10.2026 19:26 — Grok Build, T03
+- Gałąź `grok/t03-akcje-bez-awatara` od `origin/main` `a263ebd`. Bez edytora Unity, bez zapisu sceny, bez Inbox i bez kredytów. Wynik testów ma podać CI; lokalny batchmode nie był uruchamiany.
+- Podlewanie i zbiór zatwierdza `GardenActionCommit` zanim ruszy animacja. `CozyPlayerWork` i `GardenCareEffects` tylko odtwarzają zdarzenie. Brak rig-a, ścieżki albo `GardenMotion.Reduced` nie cofa wyniku. Tekst „Idziesz podlać” usunięty. `GardenCultivationRules.WaterDose` zostaje 30.
+- Zapis rozróżnia `operationId` czynności i `sourceCycleId` cyklu. Powtórka tej samej czynności albo tego samego cyklu zbioru nie daje drugiego wyniku. Anulowanie prezentacji nie oddaje plonu. Przerwana konewka po wczytaniu zapisu nie blokuje następnego podlania.
+- Widać zmianę: wilgotność, punkty, koszyk i dźwięk podlewania dzieją się w momencie zatwierdzenia, przed końcem konewki. W trakcie konewki status to „Podlewasz: …”, potem „Rabatka podlana. Wilgotność +30.”. Koordynator decyduje, czy to idzie do odbioru właściciela. Szczegóły: `Docs/Evidence/T03/README.md`.
+
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.

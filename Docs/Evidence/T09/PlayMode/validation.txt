@@ -1,0 +1,13 @@
+Passed=True
+Failure=
+simulatedSeconds=1801,8
+frames=9733
+maxLeases=2
+completed=100
+basiaCompleted=53
+zdzislawCompleted=47
+changes=800
+aborted=0
+normalProfileHashBefore=L9BVjdpHpKft5YEcDz42/EouPDlkrPbHZzcLqlGWjKE=
+normalProfileHashAfter=L9BVjdpHpKft5YEcDz42/EouPDlkrPbHZzcLqlGWjKE=
+fixtureHash=C/KByFWzEC+HFh27apM8UJH3wEL0b0fUvHWoSKuDaLo=

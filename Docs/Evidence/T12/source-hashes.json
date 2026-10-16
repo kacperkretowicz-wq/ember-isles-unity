@@ -1,0 +1,1917 @@
+﻿[
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden.meta",
+        "sha256":  "6d485d785a20284c35fcad82e7c33a12cf597c6f104c7c2c58995513ce6379e7",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden/Editor.meta",
+        "sha256":  "f6895a2802d100d4e99cba32cad531141e6d1bcfa3ab231f8a2146aa6c718a1d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden/Editor/ProtectedGarden.cs",
+        "sha256":  "967a19ab975155c676cdbcdb79de8b61ed11e95f24e93a6fa7b4b895d1af929c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden/Editor/ProtectedGarden.cs.meta",
+        "sha256":  "3e2cb44e4a3ce1b24c5db7c50d5883f553db1dd29f7b291adc217a7523fb8434",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden/protected-objects.json",
+        "sha256":  "cf1aa963cfb17b600647cb7a54cbfb95aca4720cb754d125e0876c1d6a975b82",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/AgentScripts/ProtectedGarden/protected-objects.json.meta",
+        "sha256":  "1176636b620d60563dcca42d4869e1a576a7c19b702e583d56231d018de9be8c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden.meta",
+        "sha256":  "0232c0457e4ba60b2d6f57e07648aa75db42aba85229eb41601a96ffbfab96b2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/harvest.mp3",
+        "sha256":  "54aaa6160b6989a9b70e0207a2ff0e2e3450c453ecae924881bcacb15089c9d9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/harvest.mp3.meta",
+        "sha256":  "60d7d17da43ec47404cfd1b59deab7abf3ae19f79e0359767cc79d4fa8a147ed",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/Kenney-Interface-Sounds-License.txt",
+        "sha256":  "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/Kenney-Interface-Sounds-License.txt.meta",
+        "sha256":  "76820522292cec811dd57988e532bc95b9565b8eb888cd391fc5b8eeca9582e1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/Kenney-RPG-Audio-License.txt",
+        "sha256":  "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/Kenney-RPG-Audio-License.txt.meta",
+        "sha256":  "54e6779be1b3808c529bc64330ff0f0d3e269499ffd1a71f97eb879650424458",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/plant.mp3",
+        "sha256":  "24394e5a1302bf4dbbfee1a35ec87a95588b0c8e7db621d3be9a3651b8966816",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/plant.mp3.meta",
+        "sha256":  "e39717847a3ea8a2e56a21645c50eea3d13549b317cf65cccfff6aef564f8a36",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/SOURCE.md.meta",
+        "sha256":  "af9dd59793d7a0ce65d68a82f7e9a18f15492ed85040071ca6e744641662b47e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/unlock.mp3",
+        "sha256":  "2bc1d68db54e93005a18d95a95bd9d6c046b97dfb5d38f42cf1f1bb77f4c00de",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/unlock.mp3.meta",
+        "sha256":  "86137e88cebf59b0ce090a391f478ebc218e1a3fa4a3add3f2f37e1913f1e911",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/water.mp3",
+        "sha256":  "13837de42e4ecabd4933d428948b14c3ea3d95f876c792f9951ddc6c0e7dd1a7",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Audio/Garden/water.mp3.meta",
+        "sha256":  "82d0e94f69cf84006d789ecef8a1db86429868233e686db2a28c5d299d66f427",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenLayoutData.asset",
+        "sha256":  "eff7fb688aecb63c9c776d92d7858e42dc4b0254118783baaccfac29a2fd7c70",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenLayoutData.asset.meta",
+        "sha256":  "1d9992efb5a785c3082753f55e3a5f8322e3a777d378f05c4fd4594dd8a0a274",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenRulesSource.json",
+        "sha256":  "842c6f8387bcac136a62815fa40a486aa7ae6b37a2cd1aad7dba78ca733aa321",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenRulesSource.json.meta",
+        "sha256":  "112b325fcf3c58865b6c4683a1ed0bc9a3e1a62cb0494ffcf1667536268ac953",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenSpeciesCatalog.asset",
+        "sha256":  "8a130635530fd0f49f67650501290b730f8b4fcca888cc0d8060c10a9a17fef9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenSpeciesCatalog.asset.meta",
+        "sha256":  "2c7991ab6d1bd4d47c752388861571c842575239733b2ecd6bb6189545cf823f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenStoryBook.asset",
+        "sha256":  "9096ca8b754ae1ff8e2c9b916e7da5d1fd703934148617ca8e9d2e6d60599037",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenStoryBook.asset.meta",
+        "sha256":  "482f0ff78db969ae47f71b09ce96587f3f19835ecbda6eb825f9e009a77a8210",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenStorySource.json",
+        "sha256":  "167abc50835c8a07a81c35ce5ac0f5197c398ad9ddf1119643f608a8eea25bcd",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/GardenStorySource.json.meta",
+        "sha256":  "107d14452d7570d3399a84328980e323390074dde6385d7f38959b680bc95926",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/LayoutSource.json",
+        "sha256":  "8b311f0807c96400b575728c9b324260ca7b929762754f72e3a1b2999bed3086",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Data/LayoutSource.json.meta",
+        "sha256":  "b8b57fe67d6587cffbe09c6bb5056e7e37b19ce76daa30e2bf5cd69b9bceec35",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyAiAssetPipeline.cs",
+        "sha256":  "e1593cd63ca2521edc1e11d084440d6012710b9bd3445d8fb4e2682d9080606e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyAiAssetPipeline.cs.meta",
+        "sha256":  "fe03db42e5d693ca001d4fef0b8214f4b7211d3c31eb496b637fa2ec1981b6a8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyAssetPostprocessor.cs",
+        "sha256":  "4922ada97565ee0fb18d2a5afbfdcdd9614dff021f310f6687bddf150243056c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyAssetPostprocessor.cs.meta",
+        "sha256":  "0e3a262b87b2907caf9d96eec05180e0a826bdd99f05e82e5d1843b08f32644b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyLayeredRigBuilder.cs",
+        "sha256":  "18fe92e6980a8d09deba0ef1c77ca931a7fd35e91dd204d1ca4436afa6040d01",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyLayeredRigBuilder.cs.meta",
+        "sha256":  "1fb2ffefff5f5e8d24e612f6b07a3a2b463320488508059e6b65a31f9d25aab7",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferenceLayerCutter.cs",
+        "sha256":  "bb34cf3c7f9c15624938c1caddffcbf8f011c94f621db0158dd9cceb01471b9d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferenceLayerCutter.cs.meta",
+        "sha256":  "43f38f4824caa4226ab01e2c96c62c8a756e920e340ca9692797716cca8afed0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferencePlayerInstaller.cs",
+        "sha256":  "ecf43f3d9e415cdc54525567fdcade445ade1e9942ece2e04711270394a9b999",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferencePlayerInstaller.cs.meta",
+        "sha256":  "2ef0b7e603dc3fdfaa0b2ceceefc26e919edec8f51e35c6fc21ceb4e9bc2c46b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferenceToolCutter.cs",
+        "sha256":  "2a1a6ceeb2dde12c1fcc4a8a6fff31f1991afa001b0454910971eebfbebe394b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyReferenceToolCutter.cs.meta",
+        "sha256":  "5b8ac2bf7d692cbb6716dc69342eab6bdd03e8700f4bc833fb7db1e532cc851e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyRigAndAnimationBuilder.BasiaT07.cs",
+        "sha256":  "d4ac9290982313cc5260790e4e2c246ebd7b0063945b9d9346237aefb1944e44",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyRigAndAnimationBuilder.BasiaT07.cs.meta",
+        "sha256":  "c1e75e5298dcaa499f459651959704c758aa613e96b5ac8ad94a0c3f840b77aa",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyRigAndAnimationBuilder.cs",
+        "sha256":  "45da188014e96801c7eea2d90fd7bda22298b2171566455ab81e5c2b50b193f3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyRigAndAnimationBuilder.cs.meta",
+        "sha256":  "8e16d27e3158ab417cd43c061ee7954582be407818526ad07d913428ca712f75",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyStationLayerBuilder.cs",
+        "sha256":  "127174c63241a878df1e8959cb6f113678285fff837ebbafd152c0e4dfd302a1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyStationLayerBuilder.cs.meta",
+        "sha256":  "9fbc5347fbf03affd20f35f3048c0caa03e2d8c90cc85fb0c3772f76c51297eb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyVFXAndBubbleFactory.cs",
+        "sha256":  "76e72089f982e791b031018bebee9fb814e1a93b9720ff458fdd6c1f96cc34ca",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyVFXAndBubbleFactory.cs.meta",
+        "sha256":  "07ce9b2fdd7041f37571ad39ee78239f1dc9fc41b1e48bd15d45dd8e7c9800bb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyVfxReferenceCutter.cs",
+        "sha256":  "d1e4bbad666ae621819814037137c6894504af043446d3422d42a2ab5252a468",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyVfxReferenceCutter.cs.meta",
+        "sha256":  "79fb3b0d818b829568c0a30e079a2b73cd2c74fbec9ac4e31eba7ca8ddcd2e78",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyWorkInstaller.cs",
+        "sha256":  "6a98f1cf39725aa67bd1144e3d0e5f0613e3df4e7e146d65467fcb6a183e0409",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/CozyWorkInstaller.cs.meta",
+        "sha256":  "fd30da629134452e6454f253ec78350f4215d29b5ff1ac008111eec070d99ce8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/EmberInboxImporter.cs",
+        "sha256":  "eb3b406d312540e15b7964311f833d8bbe68bec828dc360fb39cadb9ac81e4a7",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/EmberInboxImporter.cs.meta",
+        "sha256":  "01ea9eb2697c743bf38f566a5fc8fea96096d8354705a1bcd69a0e72f91c6e78",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/EmberLibraryWindow.cs",
+        "sha256":  "cb522171587147314a30a2447ade77dc303ca6489dbac7129dacad25e0a97fb1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/EmberLibraryWindow.cs.meta",
+        "sha256":  "338dbae7942c53b12bb5f57ff83bb826a0953c59fc6b5750aca41cc12ea475ca",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/Evidence.meta",
+        "sha256":  "925f81374a8931219ad21482862e3ba369c178af97da72e5ec93e93e80914997",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/Evidence/progression-source-cases.json",
+        "sha256":  "48304613d6331f582347e23dd667d013fb1cb382fd9673277ca5bedcb344ce6a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/Evidence/progression-source-cases.json.meta",
+        "sha256":  "e6a5a5c1ee2e684d22e04ac9cbaf4e8708e0f8406d351180b34e087fd4448909",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenCatalogCareMigration.cs",
+        "sha256":  "e1aba9da4fca3b85ce3b2a109bb75f6b6bccb0797254b84c430e24e48614fdb9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenCatalogCareMigration.cs.meta",
+        "sha256":  "13f427cf4c43b19b1c5e79a089fbabeea844dab5fc39f13e632d8d2872462752",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenHudT10Installer.cs",
+        "sha256":  "6447b679be3150301e0f76aaccf4564e2acc1e4543b3dbac5ab370ddf4df47d3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenHudT10Installer.cs.meta",
+        "sha256":  "7191a1aad3549c82087ce9a93dddc00462faced1e76e55b9f754d8da420f2781",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenSpriteAtlasPrebuild.cs",
+        "sha256":  "494755e55eff1507db71e2ccfa2382b430e6a77360ba183ab156685cc36b647c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenSpriteAtlasPrebuild.cs.meta",
+        "sha256":  "5b24e0952fcb58399dae2211a6837f01b6be6694477e6e93a3d640a22444b44b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenZdzislawT08Builder.cs",
+        "sha256":  "395e67ff7eb27b4ef1bbe018aea1f51fc5be318f12277fb484a27e1d9e016e94",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/GardenZdzislawT08Builder.cs.meta",
+        "sha256":  "0a0206702b11000c480c510fd4e73f28a943030c29f45b35c5ae42abe4e28507",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/ImproveMainResidents.cs",
+        "sha256":  "1f2916ed6d3cc3d94e22d2f756dd584a3c49fefb0bb120886739064467f0b3f1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/ImproveMainResidents.cs.meta",
+        "sha256":  "bf39ae5b0f52b0c888014d65f8d039aab04bdfaa85aafb3ee2e516d2da2d1870",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/ProjectAuditorWindow.cs",
+        "sha256":  "77668794ae039757acb74f586bebc52a40b3b52aec5fd46fc3409d2fb2aef707",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/ProjectAuditorWindow.cs.meta",
+        "sha256":  "e15c6be6018b98209d098c9eba1cc8f83d3ec9343518d37561c8827d6d2daf43",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/SceneAutoFixer.cs",
+        "sha256":  "18b056a11c61fa34d0e9032545d94b230897d8ac8f1f4d99674b9e2bcc1405d3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Editor/SceneAutoFixer.cs.meta",
+        "sha256":  "bbc9e8954639b4cd2588aee4a0c110c9950245a3806446ee924fd83185a97044",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/CozyBlobShadow.mat",
+        "sha256":  "9bb05451ad9fa6f6664fe7d07b22125a57d0e66d2535bf0a6b0c94c9a1a0a971",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/CozyBlobShadow.mat.meta",
+        "sha256":  "9976f87f0ad066192b7e1df5dfd652372a4fc0c57adf8eac8f102aadc1e66907",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenActionMotes.mat",
+        "sha256":  "464f544315d44578b5c13fa91c7289a3c7a2aea703e7dc12b5bb03e96ab2d8b6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenActionMotes.mat.meta",
+        "sha256":  "6582c376b4d7c2690677928c48bd7e221cdb8a5e236936d21bc7025cae7eedc5",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenContactShadow.mat",
+        "sha256":  "3f180946f4d7aef551911aab7c07c26939f38a820ea3385e6cb1d34ca6270e83",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenContactShadow.mat.meta",
+        "sha256":  "5e4ea3ea8783dd584e63700d5f76071b927b07adb57916afaf08f6cfe8a78099",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenSelection.mat",
+        "sha256":  "9cf6f92bde9723545f6dd4e0127839417d16a957d13dc54fa981da136040e9a2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/GardenSelection.mat.meta",
+        "sha256":  "9a84c223d4f648ace98c3ca28bdd2f9c3fa543a8652af550770dac1eb1b985de",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/PaintedPlant.mat",
+        "sha256":  "93e4312f12288876d20ead84779495660df742f920cbca42f15dd5950c7c4751",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/PaintedPlant.mat.meta",
+        "sha256":  "3b8954a13814b4f1b35bb4b607ba83e6dbc070ff0d692cb9844154b6ba4641ca",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/QuietGround.mat",
+        "sha256":  "03c3789a5b71d99667adb301c272a464d2dfdb3ff153e31a11fd1ebe41ef9db2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/QuietGround.mat.meta",
+        "sha256":  "d0a5978d587cfb573707fc9d067ef17c63b3be2e682bd9e88bdf750ca33c3e74",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/Rain.mat",
+        "sha256":  "6fd3999dc4b62e737e19f9063232f7c7f7a37ff95ecfb24f8f47998c7003f881",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Materials/Rain.mat.meta",
+        "sha256":  "72c62f38a0d638f4cd570757e6671c20551943226ae1b51ae10d6d96346e586c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX.meta",
+        "sha256":  "ce9caabbe71d492a18a7e2ea530595b302598528562a4c8f1eec7376209d6a1d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/VFX_Watering.prefab",
+        "sha256":  "5494349b9054c861c9d8359e1c8621177dc437f45b1db6df3992f813c1a75601",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/VFX_Watering.prefab.meta",
+        "sha256":  "944c6e1af1a1a02c6aac01b75135a785957663d7ebf87b6e5a52811581020cf0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab",
+        "sha256":  "70ae17386fc003aa29615b1930206972a18073142a9c9c8f36e1b60a91b35ac4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab.meta",
+        "sha256":  "83ed54bfd0c21f6157d94fe34b38e86a1d3a73fc111dfd28ae58d1bf9c47b9f5",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/WorldBubbleUI.prefab",
+        "sha256":  "583303f98016f086fdea4ef2d9fb0a1be87614cbf4b92a0932956987839eee5d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/CozyVFX/WorldBubbleUI.prefab.meta",
+        "sha256":  "1fe264363940fb7bfdf61ac61abb3e22c06c4e8166f851c978082fb5a1450cca",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported.meta",
+        "sha256":  "2e883aba48a41fa51ba229ee6145082138faf4a7bf22df2ea83a166f6babbb7f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Butterfly.prefab",
+        "sha256":  "6707f6b55e893a3c63570f52aa100b9aff88d86ae8df2096a7b71d5bb662a65c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Butterfly.prefab.meta",
+        "sha256":  "a4e4c95738132c2a9c02217c77e0bddbc9d550c01826e138157bf2ce67b40add",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Cottage.prefab",
+        "sha256":  "fd11399fd58836d0d5dcfdfa384df3128a667b44a95f2efcc8c8705fc162e525",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Cottage.prefab.meta",
+        "sha256":  "8c4e1615491323042abe2a5a28b377e1e330f8bb8a51a85bcf9cee31e1d8cff6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Halina.prefab",
+        "sha256":  "35b443402be6a7449103344d84133c6c5c72efb83dbabb352c5974dd097ad45d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Halina.prefab.meta",
+        "sha256":  "5cfda4f7866921934f49b6b60173aff8f6a05f8c8ab4eeb3e6f7fbbe0966637a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Rabbit.prefab",
+        "sha256":  "38570e0cc9f004606667a6c6ca8af8856ef4b0e8fd7e210589ed8fe468cde83d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Rabbit.prefab.meta",
+        "sha256":  "e59df2272914e4569cfc3521a1acd85e832487943d1a97097353a6c3c83e877a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/RoseBed.prefab",
+        "sha256":  "d161a511f103e0e08ba113ef787510447cb03fddc448a03646c9fd90103a2618",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/RoseBed.prefab.meta",
+        "sha256":  "a2535a0e151c7ed24ea73a9c4df95f6d3ef3733dfc7c04db7fbd1c8647d5ded0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/TouchCare.prefab",
+        "sha256":  "c7addbabf09429143061e2129fc22ca11cbe16d0898aabdbdaa9482cb2b7a996",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/TouchCare.prefab.meta",
+        "sha256":  "aeec63ae3980d377a87e8aae9db47e18b29f763339b624974267b11142a50e0b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/WaterImpact.prefab",
+        "sha256":  "29b8580972ca00ab8d855623b2094567373a3a7e8f842fc498c2a7085d22fe11",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/WaterImpact.prefab.meta",
+        "sha256":  "6562e38f1a27be77a9e2a813fef82bd1182f4390d06e52154296f62d1de5f94a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Well.prefab",
+        "sha256":  "5dd0a6beca06c40ff048e1791e05a72366d4da7d629251e0e666e5a633e46d9f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/Imported/Well.prefab.meta",
+        "sha256":  "39c8e962102cd9537c67b5e002730f29ccc06764fcd16f653304a0714aa7c0a0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI.meta",
+        "sha256":  "1cf46d47b8e385d4dc4b68158a0214ceddcef3fbfa4a98b4959980b6950bc53f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/GardenJournal.prefab",
+        "sha256":  "ddeed1024ad05baeffb14d3403d1c5d90ea6fb9cbea0f5222a7baa005df46db6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/GardenJournal.prefab.meta",
+        "sha256":  "bbee40ecf80d72b5a2294bd9dbfa05ee54cd50b8b104a88298e7cb10d5c48173",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/GardenWorkshopSheet.prefab",
+        "sha256":  "2c8f522619f05f09dae9af6582c110ef03832377b974bbddb1fa8e3981daa7fc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/GardenWorkshopSheet.prefab.meta",
+        "sha256":  "a05a47768463d8a57b9430c88eb109f64a18e55c396a6fafbe594b5aa87938c8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/HalinaChronicle.prefab",
+        "sha256":  "dd9059644f32dddc83539ae370cb1c19ef337ecf795c48da262e62476506d1cc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/HalinaChronicle.prefab.meta",
+        "sha256":  "e113ba30183527f5bd104a6f8a70e6440487a635eb13c39fba96307112a94deb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/SeedShopCards.prefab",
+        "sha256":  "6af7bc08b6b07199c398e4d8a656aa8b059758a9071f6465b223ff1f3efe236e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Prefabs/UI/SeedShopCards.prefab.meta",
+        "sha256":  "ea24848375f2589d62b7074aa7954c672291befc598fdd72ff89b8b62920c6d1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/close.mp3",
+        "sha256":  "dfcdd51fd2e9324dff7dcdb1b13e436d711545b8a0e058fdc5f25bf6bded7b71",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/close.mp3.meta",
+        "sha256":  "372540aa47c85a9b5ef6a6e6acb1dd4eef795b8bd2f3e6ca6c2ead4595e6ef13",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/open.mp3",
+        "sha256":  "6c68fd50ff3f2b18be02fdd86fda80790e63ebc56d5b20cbe8ce28a4f163e29b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/open.mp3.meta",
+        "sha256":  "19cee437bf7585e6131ed1ab7ea11a6f290af026bcb1919adc0e3faf67ce0a33",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/overwater.mp3",
+        "sha256":  "eccf6579ac8a61a077c3fd9beac38935fadd7ebc8c1412c4ae4245871fef555f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/overwater.mp3.meta",
+        "sha256":  "1f5e3cbf067f8a682583a1fb0feacf81434bb030648da2da3d5222f77f9a212d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/tap.mp3",
+        "sha256":  "ff400b86377fd0d14fe0bd06d29b8b1000122c411f9ef68cd7e08a61c45b6f03",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio/tap.mp3.meta",
+        "sha256":  "a8249387aa8a8c45463f146d002ff1d465c36101681b127536f99483106cb17a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scenes/MojOgrodekSprite.unity",
+        "sha256":  "2b232ba6836502a08be2f4dc6b49ab539e75ea33168b546612b6d40aa1695027",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scenes/MojOgrodekSprite.unity.meta",
+        "sha256":  "04d9e0f81fcfe6f0a44f7bfd3fe8f2141847681677a2cdd7497a604608a83d25",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyLayeredCharacter.cs",
+        "sha256":  "f9e433cc132cd07640a13a6bcf8e0ca7f6f1e793d63c5fcbe967868b7a47fc2e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyLayeredCharacter.cs.meta",
+        "sha256":  "63f0ab9a628d5eccb8f4b8755ee04524f7c96966d8825652f6982f2e4faf3144",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyPlayerRoutine.cs",
+        "sha256":  "3e4fbd4db321fda2c2c1d7cf64354ce4f5565fe9f98bf236b0b85aa70ac20b82",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyPlayerRoutine.cs.meta",
+        "sha256":  "58bb44edc492ea00e75d67a578374a32a9ca6ca4a2970155d26c4998c842a927",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyPlayerWork.cs",
+        "sha256":  "c52500ce10b7bdab273d787104e7d3a1ffcfeeca44268ace3cb4df378542eb80",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyPlayerWork.cs.meta",
+        "sha256":  "52081d40a556a13d7a39a40cd0924a80285381486aafd7b455fdd39db55d3369",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyProceduralAnimator.cs",
+        "sha256":  "ada020893ee7e552f7b300cff2090a216a3490a1326b952aa93114b57b2ef52a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyProceduralAnimator.cs.meta",
+        "sha256":  "1517971980abb21559e7ea75eef921aa8921b499c157b9edd400b033d81cd1cc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyResident.cs",
+        "sha256":  "6336e621549b4e03de373d2639f7c69ee1399903868578cb9f179a10a903038d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyResident.cs.meta",
+        "sha256":  "ef60d737fa26f028e4768002b8c6bcfc06b4120d996a7e8aa5d4f8664407c1f0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyVfxController.cs",
+        "sha256":  "e6b93cde3d445e6a70c7bc19dac836c54b54194733ff9612d32dcb5764391d13",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyVfxController.cs.meta",
+        "sha256":  "7a40abc1d94f9df74e38043c869d25b36e683f2438130dcfca109f13afb25cf6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyWorldDepth.cs",
+        "sha256":  "62d81a846013009ad8fe97500a657886b0a88f865ac4c0679408c47669c4b029",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyWorldDepth.cs.meta",
+        "sha256":  "ef227db0404efe2a4e7cff159cf02a2026a827ff9d670b2e4b45295049b4afb4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyWorldLayout.cs",
+        "sha256":  "4c01256be66d16844578e93597db105175ed6d1cf5b15077481977f5be2291bf",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/CozyWorldLayout.cs.meta",
+        "sha256":  "45872c5acbe8e8d219523724c58a8b4ae980a6c192e112b3cdd14089ac04e466",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember.meta",
+        "sha256":  "5d987f93148d8bc1b48a4e6fd36bada0833b4b181b67536663919e2b2d9d4d42",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask.meta",
+        "sha256":  "ad7e50da484f03e8c53cb823e37542acd27d308cb9a97de67dd0096745eb18c0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/Ember.TintMask.asmdef",
+        "sha256":  "878c08ba91155043f91936d8c48b76ff728bbb79a714816a94789079be756a2a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/Ember.TintMask.asmdef.meta",
+        "sha256":  "4015b32c2f250819ef8f3f5d228fe3ab24046e4e871dc808342cbf695e948c05",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/RgbaMaskBuffer.cs",
+        "sha256":  "4a3f237821b220b9ee7329e0d00573e4b2ad7e1016f07cbf495695689193130c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/RgbaMaskBuffer.cs.meta",
+        "sha256":  "7c00eb0c899e6dc29e38a48e3962d3a2b4939b689d75eacc4a230f415d96390f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/RgbaMaskMetadata.cs",
+        "sha256":  "0a0e7f5ad3b1e23291a422a41ca2ebe392f9d7fad84e5e818c5f66a95d9fc795",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/RgbaMaskMetadata.cs.meta",
+        "sha256":  "50f76a10cc6ef5b8b682766cb3ea8e80452ea2576200c21566573a26f40f71fa",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintBlend.cs",
+        "sha256":  "00b571d9c9d8a99183f453942f4d62ae5da866ca7516ca616a614cd1e50168ec",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintBlend.cs.meta",
+        "sha256":  "cfc491330ecad05c644f3dc1444dca91bdabc3dd138a9b9349f7d0b156c7f89c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintColor.cs",
+        "sha256":  "0810a75bee83bce426e9773d8775c7c9ee742bc6be362f9b39da9f760736688b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintColor.cs.meta",
+        "sha256":  "b3b18ec7c0267b291bad24c1391b015697e8683c3dd61b0e0a1e1335f3dff9e6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintPng.cs",
+        "sha256":  "1a08aa5116c00c7dd82ade08c7ba817801eeec4300ef8f71e8eb4436942827a4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/Ember/TintMask/TintPng.cs.meta",
+        "sha256":  "75b1093207afa7093d470bc90bc15202386a5b100fde0e76c70e4bdaac6d3944",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/EmberGardenRng.cs",
+        "sha256":  "05abf881507e94ca73917ffa104c58e7fa7be2ad2e097e28e02c7f94a1f25227",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/EmberGardenRng.cs.meta",
+        "sha256":  "8c22fd602b9120f0b90f2a82444b71a481bdbaac145997d90f2d0d2591e434ff",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/EmberSpriteLibrary.cs",
+        "sha256":  "6d63401f2293558401d374db3442cad95646e3cdd9a943a6fc47bb46c97cdcff",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/EmberSpriteLibrary.cs.meta",
+        "sha256":  "fa352f9649f3c034a93b162a4f8cb8a5c30bd6e18c56ffbde67c7ea6055c6fa4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenActionCommit.cs",
+        "sha256":  "17db79064ee7cd3c431d62c5670808ad73f4804048ed08cb71b973aceb2ed1a1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenActionCommit.cs.meta",
+        "sha256":  "6ed1bbcbf5fc109d43d5f78c9330f4d0ef2e879ec28718ca4499f4fad2e8bdfb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenActionReactions.cs",
+        "sha256":  "45d67260f94e99e3c04f5ede20f32b2d8ba2a60f189bd328d88053ec55e67e5a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenActionReactions.cs.meta",
+        "sha256":  "118a0698428644ccc96c2a95d65a9c4168b7a8aead538897a016d3c1966b4a09",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioFeedback.cs",
+        "sha256":  "30760f550466314976e9c30da33a6557ed401b8bcf2c828c36dce1ac5b208c66",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioFeedback.cs.meta",
+        "sha256":  "69207846dbc318ec5ca00a156a183373f3bc26a9f75e3f44163de84d393bec5c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioFeedbackEvidence.cs",
+        "sha256":  "dc3ba42b2ffa55308fe869281003b512813badc4a13049b0a5c78a9de03cedf6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioFeedbackEvidence.cs.meta",
+        "sha256":  "0991a639a14a4ea3f94c5cc44fe7406e198de5aaf454e46201e900ebc5238cc2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioSettings.cs",
+        "sha256":  "f81d0f8a4c03390872bd5040751c52b838a971c67e6991b1676022720ede534c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenAudioSettings.cs.meta",
+        "sha256":  "461e70cdb2da6105d3eaddba45c6d2cf06432f6cd0f3006086684b945985b984",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBasiaT07Evidence.cs",
+        "sha256":  "5e10dbe57798c5361fa3e8628a27d3b8d78f3eb4389a504b19d635ea169592b3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBasiaT07Evidence.cs.meta",
+        "sha256":  "0eb76bcea9ba4b7cb303ec6f027d54a8018f08c6fbc2f780ab1a30d6361025cb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBedSoilTint.cs",
+        "sha256":  "465291dc9842a8db9abbe9bdaf5859a6310dfc9def12e3cef68dd0df4ebc5767",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBedSoilTint.cs.meta",
+        "sha256":  "7d04cc67d7f2aca44cef696d7d5cea52a4be742f8c586a8ed83a76ce5775b66f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquetDisplay.cs",
+        "sha256":  "17f4d39a57c9e4cd1a394af439c6da6ff70e71611933dbc87d1a5cdd76893ed9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquetDisplay.cs.meta",
+        "sha256":  "2378afe457fbe4d8394aadb697008a5cf74a98a2138de7a30773b377c2a6fe81",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquetFlowerCatalog.cs",
+        "sha256":  "15cb0b62b8542e563e894f1485e45bddded01298bbd3ad53dd4935ab66ee26dd",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquetFlowerCatalog.cs.meta",
+        "sha256":  "8133fff504f8a0962dbf55eb0012e96b7ea79558f44693060228ddcef1761039",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquets.cs",
+        "sha256":  "22fa9c271b0a9e298a7130b0d52200320714300d890df493c37a97ddfb0c6e74",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenBouquets.cs.meta",
+        "sha256":  "1d3ffe25af71a542bfec5d888de0e30dcf8ddc90fb8d36d6c9558ac30f9f0cc8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenButterfly.cs",
+        "sha256":  "8c9d72d579f3d79ac4c63f9671acbbcf1425f73ac159e34dca20e0e9a7b6551b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenButterfly.cs.meta",
+        "sha256":  "2514815404e174e612b80d1c1d5b04285d9dc27328706f973866d57d80ea18af",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenButtonPress.cs",
+        "sha256":  "ef1c2c782601af52522dd02988b00c339d7884f6e5c913489d3ddaf3690a11c6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenButtonPress.cs.meta",
+        "sha256":  "b627a23f992148c93dc1e93d4e07a1b3be357f9e455b68ff1d6aacd6c7d1e3fb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCameraGesture.cs",
+        "sha256":  "d1070edb23bd0a96811f3f9be6434fdfdb821ba34a5a821e5f5cf111cb7fe781",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCameraGesture.cs.meta",
+        "sha256":  "38c579a79f3b7bbbc6bd2e4ca1895f16b66d68f8c385283fb939496ebcd3d8a4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCareEffects.cs",
+        "sha256":  "9add5dd16f9779f6b6ddaffbe3b1ab96267399a41aed8746c65fc377a925fe3d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCareEffects.cs.meta",
+        "sha256":  "7084debf4bf853048d741e4462c96936dadea6bc8fa19642aaaae4b24a114e42",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenChronicle.cs",
+        "sha256":  "8014043ea0f60f194af96d08ab0bdf4c53be08ec765c737b3eaa60ccd30797ab",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenChronicle.cs.meta",
+        "sha256":  "c418228f5a21a859a694de356e3d2c112d7b712cb3aafdcce6708b695f7c8701",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenClockEvidence.cs",
+        "sha256":  "121aeb8ba7a72f59046e19797a1fbb8dec13aa1636301ce214a80601a5670cf6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenClockEvidence.cs.meta",
+        "sha256":  "b04aa54ff75cdf9d153f457630b22f18f7c178bd6ce6779e7b76567f769c1e4b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenConceptEvidence.cs",
+        "sha256":  "257b9c1c035f86c8f9fc50c2377438efc6f8529522d3f5a46d5143dfe21ae7c5",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenConceptEvidence.cs.meta",
+        "sha256":  "503b5091ba406afd41e9943fb47d69b6b89787a295ece96e2a4d938351250636",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenContactShadow.cs",
+        "sha256":  "126b7c712d0e0042650d494e38678ab550be701506c47fe2c840d3f8444f939a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenContactShadow.cs.meta",
+        "sha256":  "065e3c8f41f6619b55b11c895d8becede078e1b332512a0ba4ce6d98227141d2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCounterPulse.cs",
+        "sha256":  "0e488a706591a46f7b74c7c54ae508526f15b597bd3012659de21065169316fd",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCounterPulse.cs.meta",
+        "sha256":  "66ab202ed69b4348dd83f08629263d2fa80e8c1f59f57b56ec0374ded178b882",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCropInventory.cs",
+        "sha256":  "e79c9163942de87b9aa05e60e84c63f6ba11167bcbdb9f12dd3cb04be2e7e010",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCropInventory.cs.meta",
+        "sha256":  "16069f4e72d1f2bdfbd140ef6934463a7836e685546f575caa373705dc2caf20",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCultivationClock.cs",
+        "sha256":  "dcc4fed43a7305a7fe22196963eff110e86220664c9664f744fb905711a908ee",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCultivationClock.cs.meta",
+        "sha256":  "54a11aadde81f0fb74f9eb742ca0250850f1183244748b388b01870452824e17",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCultivationRules.cs",
+        "sha256":  "a56f2d68768ffaf9ec9e2c3a6f94fff6400db8edf73ae5eb5dc5578580db2800",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenCultivationRules.cs.meta",
+        "sha256":  "b4703ed87ac388f35a7d25e2d3f88e9cfb5d7a3930084c1bfe98482ca031cd8a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenDrawerTouchEvidence.cs",
+        "sha256":  "9445005256ca90e40c79419072f1500885bc88c88d7173a6e5f24a11a19b580c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenDrawerTouchEvidence.cs.meta",
+        "sha256":  "86eaf9f85882a9d12118ff7ccf3db25702c838be39619a8359fb432bba4e3f17",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenDrawerTouchLayout.cs",
+        "sha256":  "ba4da5d27ab86de8bcf456d1a71b205f07e3fb07e2b4a685a76a6024f4703453",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenDrawerTouchLayout.cs.meta",
+        "sha256":  "aa20fd0f748d7e44e6325cab5997e5ec357fe51abd5953f13a08467107f8125d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenEvidence.cs",
+        "sha256":  "1e56024aecaf621b3aa4e653e34ae31e31267f9460a2957ea71e46266c06201f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenEvidence.cs.meta",
+        "sha256":  "9b713a8413597d7383fda2bbd3e3cd0f876947465ff327c5364d1e233d3f7be1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenExpansion.cs",
+        "sha256":  "c4e123193a07b4533bb255eb7c44368ce975b39ea39f99cc0a5ccc2c31d0753e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenExpansion.cs.meta",
+        "sha256":  "f743636f566abb03d5031e808fdfcd22ed84620b6fc85f6935ae3ab7fdde60bd",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenGestureState.cs",
+        "sha256":  "c933f1a0977542e7cfdd6114c4d323bfa1b636b1668be080a1a8fb23d829a618",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenGestureState.cs.meta",
+        "sha256":  "ae1d876d335f2422b415dfcdcc0a5d5f0c5cc2dac7281b454ec35fd4a9ad8d52",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenHudFocus.cs",
+        "sha256":  "6dc996b66b138bda34e2ca4b23d17a4a979ce36d1bdc169cd5ae49ace8da6fb9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenHudFocus.cs.meta",
+        "sha256":  "bd92bde578893ea2fc8c5703ed388bd669c68a1416ee02c3ac3b8fd753477f0c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenJournalView.cs",
+        "sha256":  "6cc62fb0cad40339c68d7911066628178a768b31196c629dfd2ea6940f2f9572",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenJournalView.cs.meta",
+        "sha256":  "66ed28cbfb4c007eb82fa2542a48b17ebc60d8cbe50fb52543e83ee0a9122c18",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenLayoutData.cs",
+        "sha256":  "8ec409924bbbc2670b3fe69aecc9610fdc406075d4d9ecf61bcb588c36538e6b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenLayoutData.cs.meta",
+        "sha256":  "2408e28beaeaba32bac99fd838678b21fcf42b2889ea934bd06249684d3a7cdc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNavigation.cs",
+        "sha256":  "f0b47b7054d05c7fd0c65d7113d217a54e6da482e99b002e1d5f2dc5725a147d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNavigation.cs.meta",
+        "sha256":  "a3344793f6a66dbec4cc8f842286c436fd62f18ea19fc87e1de12854fb67a522",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNavigationEvidence.cs",
+        "sha256":  "2b7fc311b765643864434f8ceab755ed61d1ddfbf3fb05f3bf4afb53fdd09ea0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNavigationEvidence.cs.meta",
+        "sha256":  "ec09e9ff9a28144695768c4d364f87e07de9536001b59db60136b20dfc6f19d8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNeighborOrders.cs",
+        "sha256":  "5bee360b4fc6bcf38812ab2133108064dd43680ee896f3b3c844dff6fc68caa4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNeighborOrders.cs.meta",
+        "sha256":  "4129f7a5a36d5c23d90f89219b6386c3f59ad88c181c0d499e2c1e996b8de857",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNpcT09Evidence.cs",
+        "sha256":  "649dcf2549e1bdeb7a6fa9eec7907e3876f8f65d42af5a1c6b736bae2332205e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenNpcT09Evidence.cs.meta",
+        "sha256":  "c764ceea350745ab3e764c7bd8398b1892c287e1cf8754e7c007c0db7ef3d68f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPersistenceEvidence.cs",
+        "sha256":  "258f2dc21497534267c0d3a765aeffea46654bc52e655449267a13bedf5596f8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPersistenceEvidence.cs.meta",
+        "sha256":  "8e81491b4d54ddd40bc98be034cee8e74c709c3ab36b62b7dd8e992d4e9da7d2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPlaceMotion.cs",
+        "sha256":  "2751b7c7bb6eb17404a6528cd067085f0cd676a39430bf26f5690b217ba2640b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPlaceMotion.cs.meta",
+        "sha256":  "d8e5159dc1226b404640e82a61439acf9e3530ca3ab17dbf8e1f8120a0fdac68",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPlotArrival.cs",
+        "sha256":  "7d4944b819e9c28a86004247b00aa9b883a0194676c7a0640b0f151568eca033",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenPlotArrival.cs.meta",
+        "sha256":  "2baf2d53b06bb2486ea3d428ef59bae3cf44d058cf425cd4bea54090c2f57051",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionEvidence.cs",
+        "sha256":  "4ad223785f943c2055c9259b3efefffdd3b8a494928e66907389d7d96b3a10a5",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionEvidence.cs.meta",
+        "sha256":  "94d6e7c123ea6dba5f71f20c392228ec2ca5acfb19fd872ebc8ede0f6424d17c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionRules.cs",
+        "sha256":  "5bc806766fca9a35554aa5c81b23cec0c3d7723848ddbcae8ecc542c7fde7751",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionRules.cs.meta",
+        "sha256":  "ca7de8af177f67a8d82252265248976947f4cf943f765b48b3deffbb1b7c1449",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionRuntimeEvidence.cs",
+        "sha256":  "d3b43792f96f3285c97e10e1e2e721f9a761ede8a7fa2802d76a6d965208d8e1",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionRuntimeEvidence.cs.meta",
+        "sha256":  "56075ffbe9abe90fc648ecc4e51d460c08c3910f836d077b1c2b1e0c5758f9bb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionSourceData.cs",
+        "sha256":  "e64b06da72c6a6d41a108edc56d346c5ea737e2541a234ebc1fae0927a55114f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenProgressionSourceData.cs.meta",
+        "sha256":  "db8fc179caa3388ed94cff0c812677f69dab032e8dd411a39f39a1fc59cbd54d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenQualityEvidence.cs",
+        "sha256":  "0ac717701a751875b666159023356cd687f4bbff6be86bfc7aa15acefe46ce7b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenQualityEvidence.cs.meta",
+        "sha256":  "5b60682cb0d7b80ab40c55f7fe410b0165fe9dcdba6e2f1eeb91e093899d2e6e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenQualityRuntimeEvidence.cs",
+        "sha256":  "2ef118c69eea4571b320ebc7e04c86cc19672f0819bdf05c7e4b082c41d3e806",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenQualityRuntimeEvidence.cs.meta",
+        "sha256":  "a12bfc8ea55dcda672c4841973fcee3b157d1c488d463fbd3b7454a0cba85b53",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivity.BasiaReturn.cs",
+        "sha256":  "fc492258755339e166a74e3ab5c6ce575ba6b3f70173491062412a1aef6d7b0d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivity.BasiaReturn.cs.meta",
+        "sha256":  "752905417c8d098ef845fcb60b9261294ac335be9e94a89eb6d5ce7611391fdb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivity.cs",
+        "sha256":  "10d071f40ad961dc1fff7ab3da498a1459278a3e7242cc80c6fbeb944ed4e953",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivity.cs.meta",
+        "sha256":  "a3d9d771db34d239ca44c7142b1be31be05794548582651e56b6c4fb008eb6af",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivityEvidence.cs",
+        "sha256":  "dd0b4b180dc88ae0c9755973b991c19223a6ce0fb4d7a1fd79a56be620c9951e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentActivityEvidence.cs.meta",
+        "sha256":  "9121bcbf547cc59821c5098e0d5030e14a2d41e89c5c3cc1ebbdf58a3c7136e0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentDepth.cs",
+        "sha256":  "b9d8691c4be47a76db3f962a0e0870bdd6ae1f440f469ff020763602cb65226a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentDepth.cs.meta",
+        "sha256":  "ff14829a7ab9706454b6cfc63b581cce12afef6b19b8b3d055409ec37b2ab872",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentSchedule.cs",
+        "sha256":  "3319a9dde55f0f6e335238a3387ed875a6efe863c1e2b31c183627e5f34ec2f3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenResidentSchedule.cs.meta",
+        "sha256":  "f1c44ae3d478c6a80e563a6b69e99f836a439d009fba32bbeac0d925e39c64b0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSaveRepository.cs",
+        "sha256":  "afcfbd067b9b47de374adf28f4ce0bd79dd97dd31dfec8ee3afb3fc5d25065a3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSaveRepository.cs.meta",
+        "sha256":  "b7f88bc39def5a88a2fd141ad284d15728f0efc97e498b69144f78a98db55073",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSeedShop.cs",
+        "sha256":  "9a161fed33dc43a3b0bb8d74ff7d3ca06705b56ba0cbe1a9df7ec4373f383550",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSeedShop.cs.meta",
+        "sha256":  "ec4c1ae8395dc0083310c5757fa85060f607ce011e70eedc73500f7a9bc8cad6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSelection.cs",
+        "sha256":  "892227f24e0fd0073127f98190bfdd0917ae133ca26f8b0cd4c9d7b0c683074e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSelection.cs.meta",
+        "sha256":  "866b7ae757eff5ba173c6b93c75073501234eeb8f5327cd770168b9f4b2af3b9",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSpeciesCatalog.cs",
+        "sha256":  "5fc3607e6ddc443e71af0577fb7174db56554ab59a2e4bdb786b38ce14e165d6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenSpeciesCatalog.cs.meta",
+        "sha256":  "526741aa8647b6b4f83a718f3ff66260526b844294dc0652a5ad79fedbbedfaf",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStationReservations.cs",
+        "sha256":  "fb335bf3c57c5122020ed960b944a48038961098086b4d299fcdbc207ae2e68b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStationReservations.cs.meta",
+        "sha256":  "10827d7e03ef276165b4752e424fb521455382bc7a0a196dd39443fb167d9366",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStory.cs",
+        "sha256":  "6627876372209bdef30bad1a35419140d98bb44e3c0285ab9a7de4de354cc892",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStory.cs.meta",
+        "sha256":  "2bda648dc6f05455ab294a151c50f104c7d1f45d31397bf94d9c05b41f799f54",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStoryBook.cs",
+        "sha256":  "f66af9ced0b7fd1f7c84885be325e978685ec337019903552f0053c3756ea584",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenStoryBook.cs.meta",
+        "sha256":  "8af4fca85d9fdbc44c5820a808df43e61bac51e782ecfa519590fc20ce5d3593",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenVisualFocusEvidence.cs",
+        "sha256":  "0a0da64b27eb5ffa7f57d756c52c22cfb00ff0ef22061a2f881734ae93de66ae",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenVisualFocusEvidence.cs.meta",
+        "sha256":  "68d5ab924d0cdb615c96e5b958abb2c06106cc84f91989fa3bb9e39393bc0a40",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWaterImpact.cs",
+        "sha256":  "c3d0f8a39f090e6e9d25548609fb840d70d16deefe77e1d7fb05ea9e21ff9945",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWaterImpact.cs.meta",
+        "sha256":  "baca8a99fdeb0a4741699f53f9ce94310edf4f895cab10cd56dfccfc134f3245",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWaterSplash.cs",
+        "sha256":  "eca943d297513db75694699932038e273cd43c40143d9fdc053d31f9c34d73f2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWaterSplash.cs.meta",
+        "sha256":  "e5efb97acc5c1815c9015209a890a44bbb3f4114eac97fe10c5bc89a7bb08c3d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWorkshopEvidence.cs",
+        "sha256":  "956195750da682ee95721553292cb8e8f91d5b0ac9e2e1cefc9227acb8437427",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWorkshopEvidence.cs.meta",
+        "sha256":  "c82fdaaa3c7c6d56cb773c070e39ca9a59782b6e9956fc1cdc944577a7282109",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWorkshopView.cs",
+        "sha256":  "6fc065f34a8d6223a0ad1cd6e3fc5ffe4808cf8bb61a786579c01935dbac6a4f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenWorkshopView.cs.meta",
+        "sha256":  "fe60fbbdb8cad0f86bb07436a855515ae6827defbb06c78c697fb5f0fe346b7c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservation.cs",
+        "sha256":  "16d281c879079aa8e7a25bdd65b01a8686a457662ad4d3b9174094e1e821d3c0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservation.cs.meta",
+        "sha256":  "fbdfc5bb755e5ecc727a324fc2c90923ff7e4aa2d7cc212462bedc3c335f2b49",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservation.T08.cs",
+        "sha256":  "5585fd17b2a34ebd1ef2533753c8198ca7d384a669a7712beb7898abebfbcb5a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservation.T08.cs.meta",
+        "sha256":  "4e94dbb30e02c85c1959f24fac2d6a250026ff9268d9bbc330e734c678269662",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservationEvidence.cs",
+        "sha256":  "ccbb5ea1460072848ab8110ee6ef1bd565311ddd2307a3b5338f32c01561ab52",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawObservationEvidence.cs.meta",
+        "sha256":  "1ba254264b5562cb400aaf0c74a6be05e403800a0da5562efc26495b8ce55bef",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawT08Evidence.cs",
+        "sha256":  "525efe512f6565e0e30c775bb0fc1c69f269bd4503fff952a6e1240322facc2d",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/GardenZdzislawT08Evidence.cs.meta",
+        "sha256":  "4e6a3c07c8cb2357717a9341385ada81f1362583db3b1aaee4f2994edbfa2094",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/NativeGarden.cs",
+        "sha256":  "546d11dee6be8c2ed2125bd1499f60a966d0819c103b4e2b3ce3510ed3c4cd75",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/NativeGarden.cs.meta",
+        "sha256":  "062a0902cbb566cc7bd1bdda4b59102a2ab6d199e2e305b9dd9ac29beb871fb8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/RoundedGardenPanel.cs",
+        "sha256":  "6cdfc66c99208bfc36a2717afd2286750b1692913f35100b999b10a449672bf2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/RoundedGardenPanel.cs.meta",
+        "sha256":  "a499d2efedd2c1e18473ea7113e2df72803b03b2e604c3b35b56d6149f5b0a74",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/WorldBubbleUI.cs",
+        "sha256":  "e686f2714a72da6a0d6bc9d9a427d25b923f1574ea53135a0d470dca5031f8fc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Scripts/WorldBubbleUI.cs.meta",
+        "sha256":  "ea0e6dffcf9df4c6600c56b26a067e2bb207b34c4fb3ecb6c9ca01ccaa1a9def",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/GardenActionMotes.shader",
+        "sha256":  "f902d2371f6a03a23e6f01e7f3e42e95cf454e9b6df2c62ba475a35cc6df0d4b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/GardenActionMotes.shader.meta",
+        "sha256":  "21a6e05f4c9d68ded45981129c34303b68000650c01edf90feedbfe119198202",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/PaintedPlant.shader",
+        "sha256":  "8d6a0757b0dc19ed71347b80f8f57f750ae0988e8d10e984b421313965506177",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/PaintedPlant.shader.meta",
+        "sha256":  "d8d0f89387c15faccaed735fecd1bd62a1f11ad75de7b27f932628f41b57aa6a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/QuietGround.shader",
+        "sha256":  "ed4685b09cf1cf7dc636c6c8964a5b1e70fd98e29f0aceda950848b38c04e91f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Shaders/QuietGround.shader.meta",
+        "sha256":  "9cd7b6db09cd2be6ca3841df03e67042b10606603ccc8a68cfc07edb6d4a5efc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode.meta",
+        "sha256":  "6b0937d8a2a5582a1dead9456bd256d3cdbee1b23ab948f5a69ce86deca7e36b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/Ogrodek.Editor.Tests.asmdef",
+        "sha256":  "044befb6460acb6f9a99bc3b21c54a24d1c6a2e8443592dedb9715e9d655eef8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/Ogrodek.Editor.Tests.asmdef.meta",
+        "sha256":  "b09f16496eb29e2c9b750dd1c2355e122844aeff124c3308718dcae33d6db602",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T01SafetyTests.cs",
+        "sha256":  "afd470c94a7d72b507313a52ab3ace14d70db56e99990137075fbe895f79bfeb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T01SafetyTests.cs.meta",
+        "sha256":  "46b670024224b24d311a770e7fa6049cde33ade3085d3c04212fe61e9a7e89c6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T02ProtectedGardenTests.cs",
+        "sha256":  "80626e9e1a91bd27c72fb2608f3a74d5964e8d2e9a7e19f6bee9d051f912b713",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T02ProtectedGardenTests.cs.meta",
+        "sha256":  "4f4072a73f7b8b1b8b77845f7e36329d69bbb5cd6718b017833a5a5fafc19c9c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T03ActionCommitTests.cs",
+        "sha256":  "29bc25819d380019a74731db9da8437ad79c56935663ffb31b841627ab391521",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T03ActionCommitTests.cs.meta",
+        "sha256":  "33a1550770ce0a2fc6da12b07ec9874820cb084042bd220842ca9adbd28cdccb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T03SoilMoistureTests.cs",
+        "sha256":  "52d1d3e232d70ba4208805fcf2f65dbcdb1ec446a2e66ad8e06f0a5cbea5d4df",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T03SoilMoistureTests.cs.meta",
+        "sha256":  "011b8c1e2eba35471f1ed23005c99e0018a193acf8f60fe06a774e3f769a3bd6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T06InboxTests.cs",
+        "sha256":  "1bce590dfba27c73da974bef8d290ed06e853365b87cdadee643bd14738dcf76",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T06InboxTests.cs.meta",
+        "sha256":  "9b99ce33ea6b03590a072474feb09464b325fef5fc7d2e4c9fb0e5201f8384ce",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T07BasiaBindingsTests.cs",
+        "sha256":  "7d901510dc182d537ca3670fe3ff7d9a6064ca279fad55414ece5cc81aa5f54c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T07BasiaBindingsTests.cs.meta",
+        "sha256":  "cdcdf2bd777392b7f9ddf54050dce517b046c42745e16c3672a5e1a1a0cd0a62",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs",
+        "sha256":  "24ab0432b7d83136bf815bdb299f80d0b3165ce4c574ea3ed4549de0d10906cb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T08ZdzislawBindingsTests.cs.meta",
+        "sha256":  "f95771bcda53dfd25011325d4c006f53f103c890bd831ce9ff7d7c2926f8b881",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T09StationLeaseTests.cs",
+        "sha256":  "3acdd1f556201ff73b07e6eaeaaa9212d6b4a477d94abc7dcaf31e3775cdc71f",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T09StationLeaseTests.cs.meta",
+        "sha256":  "34292c089f282bfe6a3d60490edc376aeaeba2326bef432b49826a3ce692701e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T10HudBindingsTests.cs",
+        "sha256":  "b16f5947e43bfca3149499287167e83555164304fe53e3696c1531189eba6185",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T10HudBindingsTests.cs.meta",
+        "sha256":  "f426da64a86a937ce162b654dd937c2988aaf74c326a428b98cf4cbebd0d3270",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T11TouchGroupTests.cs",
+        "sha256":  "8810d40d341c2f4b0280611cd75104fe1b6b73a004720b5499aa2328e82fada7",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T11TouchGroupTests.cs.meta",
+        "sha256":  "b2aee5d2b65e4668e0dd8082d51487ef66395c7f3cd5364ee4682f587675383b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T12AudioBindingsTests.cs",
+        "sha256":  "1bfbea1674790502a66d4c916c71014b47445f0019cf9db13feee048b7673f9e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/T12AudioBindingsTests.cs.meta",
+        "sha256":  "e1836bb689360ecc1aa0677b811186968fb36a1518c8ad44468044a4671bb091",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/TintMask.meta",
+        "sha256":  "ffef0d2afde4c63c1567a1f4d06311947e7c5cfaa648b93183cefc5f9d8ea0a4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/TintMask/Ember.TintMask.EditModeTests.asmdef",
+        "sha256":  "7bc43e0b642e94c0464d3b2b7cd527915ae399b3fce46e67e1a60430f59d0d4a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/TintMask/Ember.TintMask.EditModeTests.asmdef.meta",
+        "sha256":  "e02ed7369c5b8ecf1fba7644a54b2262359db21010dbca159f535789abd0e5a6",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/TintMask/TintMaskLogicTests.cs",
+        "sha256":  "85c4ca07191598efb5a0ef11eab56e43e45b16a706e96747ae1ee74da87f2207",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/EditMode/TintMask/TintMaskLogicTests.cs.meta",
+        "sha256":  "10a0660a7f0e06bb9229e387cabe4f960f1014ff383855170bd1dd6f1336d7c3",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode.meta",
+        "sha256":  "dde361bb19e7dbe5290a58d86a04751d52ef85014caca51d229284fdbbdafee8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/Ogrodek.Play.Tests.asmdef",
+        "sha256":  "62f295e3f1873b00a192c1a073a76d0bb7f32b7c583f66963e82c57c8abcff24",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/Ogrodek.Play.Tests.asmdef.meta",
+        "sha256":  "cf5bc1fd6d58e84b779353c407ef76569a4658fbd4277b81505834c9a7400f85",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T01SceneIntegrityTests.cs",
+        "sha256":  "d010f73b2d9d3934a7506a32cb0c8527e2199e88ad87e637d5c8256fe0606bad",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T01SceneIntegrityTests.cs.meta",
+        "sha256":  "c094b84e41eb3fdfb52dc1d73707adafbef373e4b7468e4d8fdcb1aab3242ec8",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T07BasiaActivityTests.cs",
+        "sha256":  "22c830aac9edda37406fad6fd0a037184d6c3b22020b94cf55b2073385e288bc",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T07BasiaActivityTests.cs.meta",
+        "sha256":  "14bb13da9274a8792d2ba0f3948d25b085f979f1646a5b15e5e199dafe13fa06",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs",
+        "sha256":  "3e2b7e3d8ab84fecf65cb9b7fe0a43928b44e6facbc8f4c54328f22212e3a3d0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T08ZdzislawActivityTests.cs.meta",
+        "sha256":  "60738678940857a3efa0d1787f4ebd26f4b31c33eb2bf3eb428a8f43fef98645",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T09NpcLifeTests.cs",
+        "sha256":  "c00619744eb3d7ad7ee72f4f41cfe7ac09637fb888dd0eea3ac0808b0ad74bc0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T09NpcLifeTests.cs.meta",
+        "sha256":  "b361ad19a33190de9882a85094566431fed3798997295b1ff0625482e3dcf844",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T10HudNavigationTests.cs",
+        "sha256":  "7c4f33adbaa93cc34d17be3f40f6291a406984c8eff831ea5caa935dfe4a9365",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T10HudNavigationTests.cs.meta",
+        "sha256":  "da4ae9405c72ac22785bf13364eaca0e09e775844d1ee319bd7c1184dfce7973",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T11TouchIntegrationTests.cs",
+        "sha256":  "423af6ee0016c8191122a65b53ca7179c9c27543cb168991e92c21e118154039",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T11TouchIntegrationTests.cs.meta",
+        "sha256":  "f159022868cebd1dc7b1ac1c72970a0f92d93cae50763a35fc428d8e22ab9f4e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T12AudioIntegrationTests.cs",
+        "sha256":  "f12a90cedb60e46427cd88c3c6e5d5ee24cc294f7d3e705d0bd4e893e1540260",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Tests/PlayMode/T12AudioIntegrationTests.cs.meta",
+        "sha256":  "2fdff6ba619633b9be25a3000066b97d9e8f93bbe4dfee7ceb61bc94321091bb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Packages/manifest.json",
+        "sha256":  "ef031f6968e5178cb7ca729408b964a41f8cd02891d25bd9bee4853d9d55dc46",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Packages/packages-lock.json",
+        "sha256":  "e6dfa3cdfa003cdc3d88e649a3c518bde271ff68b03a919504ec84f65f4ef4df",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/AudioManager.asset",
+        "sha256":  "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/ClusterInputManager.asset",
+        "sha256":  "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/DynamicsManager.asset",
+        "sha256":  "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/EditorBuildSettings.asset",
+        "sha256":  "daf51e50c29343611f86a9b996b230219051f6a00f8290018d5dc24a26e71270",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/EditorSettings.asset",
+        "sha256":  "a076bb0692de7671e8137222e5d3289947349246e6314fe70b63d6929b82ff2e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/GraphicsSettings.asset",
+        "sha256":  "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/InputManager.asset",
+        "sha256":  "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/MemorySettings.asset",
+        "sha256":  "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/MultiplayerManager.asset",
+        "sha256":  "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/NavMeshAreas.asset",
+        "sha256":  "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/PackageManagerSettings.asset",
+        "sha256":  "312f6af74dd911d570e7f4b6660f4d0d37682f2146564cee297229b558a230d2",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/Packages/com.unity.ai.assistant/Settings.json",
+        "sha256":  "0458dd8377fcd691e99cb4392b6c3370666fb421948e867705dd604941d29b27",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/Physics2DSettings.asset",
+        "sha256":  "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+        "sha256":  "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/PresetManager.asset",
+        "sha256":  "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/ProjectAuditorSettings.asset",
+        "sha256":  "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/ProjectSettings.asset",
+        "sha256":  "e0595cd125ac1d4f19692d3c80457e6c26385c5dade3992c531e0f6d5af30940",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/ProjectVersion.txt",
+        "sha256":  "b3402f9d37aab37e8ad7676fff8d2f3b1333d857d2fade3fae888482e59d42ad",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/QualitySettings.asset",
+        "sha256":  "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/SceneTemplateSettings.json",
+        "sha256":  "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/TagManager.asset",
+        "sha256":  "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/TimeManager.asset",
+        "sha256":  "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/UnityConnectSettings.asset",
+        "sha256":  "ecbf60a15b526a7e3929ac2c0a3823fcdab6f69a9d76ddc29c536c3324ac7eeb",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/VersionControlSettings.asset",
+        "sha256":  "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "ProjectSettings/VFXManager.asset",
+        "sha256":  "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858",
+        "testCopyMatches":  true
+    },
+    {
+        "path":  "Assets/Resources/GardenAudio.meta",
+        "sha256":  "510c6b52577f0d23bf45a2dda8080ba184b0ef5c896d2f575a511f0c097be5eb",
+        "testCopyMatches":  true
+    }
+]

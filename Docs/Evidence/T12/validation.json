@@ -1,0 +1,42 @@
+﻿{
+    "date":  "2026-10-15T06:57:51.2853387+02:00",
+    "unity":  "6000.6.5f1",
+    "author":  "Codex 1",
+    "branch":  "codex/t12-audio-reakcje",
+    "base":  "dadf4b712c86912530955fd464152af5de1c5f15",
+    "stackedOn":  21,
+    "editMode":  {
+                     "failed":  0,
+                     "durationSeconds":  41.6527399,
+                     "skipped":  0,
+                     "total":  47,
+                     "passed":  47
+                 },
+    "playMode":  {
+                     "failed":  0,
+                     "durationSeconds":  123.7123523,
+                     "skipped":  0,
+                     "total":  11,
+                     "passed":  11
+                 },
+    "testProject":  "Library/T12/TestProject",
+    "sourceFilesCompared":  383,
+    "sourceFilesMatch":  true,
+    "normalProfileBefore":  "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+    "normalProfileAfter":  "2FD0558DDA47A4A7EDE5811C0F3E36FC4A2E3C3964ACF6C767370BAA51968CA1",
+    "sceneSha256":  "2B232BA6836502A08BE2F4DC6B49AB539E75EA33168B546612B6D40AA1695027",
+    "sceneDiff":  [
+
+                  ],
+    "protectedChanges":  0,
+    "sourceAudioCount":  19,
+    "existingAudioRetained":  4,
+    "addedAudio":  4,
+    "allEightAudioByteIdentical":  true,
+    "creditsSpent":  0,
+    "newPackages":  0,
+    "deviceAcceptance":  "T17 pending",
+    "ownerAcceptance":  "WYMAGA AKCEPTACJI WLASCICIELA (odsluch)",
+    "preliminaryPlayMode":  "10/11, corrected fixture counted sibling effects; superseded by final XML",
+    "runtimeSourceDocumentationExcluded":  "Assets/Audio/Garden/SOURCE.md only describes provenance"
+}

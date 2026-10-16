@@ -13,11 +13,13 @@ public sealed class WorldBubbleUI : MonoBehaviour
     public int AcceptedClicks{get;private set;}
     bool shown;
     float age;
-    void Awake(){button.onClick.AddListener(Activate);}
+    void Awake(){if(button)button.onClick.AddListener(Activate);Hide();}
     void OnDestroy(){if(button)button.onClick.RemoveListener(Activate);}
+    void Hide(){shown=false;age=0;if(canvas)canvas.enabled=false;if(button)button.interactable=false;}
+    void OnDisable()=>Hide();
     void LateUpdate()
     {
-        bool ready=garden&&garden.state?.plants!=null&&bedIndex<garden.state.plants.Length&&garden.SelectedBed==bedIndex&&!garden.IsWorking&&!garden.sheet.activeSelf&&garden.state.plants[bedIndex].planted&&garden.state.plants[bedIndex].growth>=1;
+        bool ready=garden&&garden.state?.plants!=null&&bedIndex>=0&&bedIndex<garden.state.plants.Length&&garden.beds!=null&&bedIndex<garden.beds.Length&&canvas&&button&&visual&&garden.sheet&&garden.SelectedBed==bedIndex&&!garden.IsWorking&&!garden.sheet.activeSelf&&garden.state.plants[bedIndex].planted&&garden.state.plants[bedIndex].growth>=1;
         if(ready!=shown){shown=ready;age=0;canvas.enabled=ready;button.interactable=ready;}
         if(!ready)return;age+=Time.deltaTime;float t=Mathf.Clamp01(age/.45f),pop=1-Mathf.Pow(1-t,3)*Mathf.Cos(t*Mathf.PI*2);
         visual.localScale=Vector3.one*pop;
@@ -28,6 +30,6 @@ public sealed class WorldBubbleUI : MonoBehaviour
     {
         if(!shown||!garden||garden.IsWorking||garden.sheet.activeSelf)return;
         var plant=garden.state.plants[bedIndex];if(!plant.planted||plant.growth<1)return;
-        AcceptedClicks++;garden.SelectBed(bedIndex);garden.HarvestSelected();
+        int before=garden.CompletedActions;garden.SelectBed(bedIndex);garden.HarvestSelected();if(garden.CompletedActions>before)AcceptedClicks++;
     }
 }

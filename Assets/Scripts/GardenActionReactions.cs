@@ -81,7 +81,7 @@ public sealed class GardenActionReactions : MonoBehaviour
     }
     void Planted(int bed)=>Play(bed,"Posadzone",garden.speciesCatalog.Find(garden.state.plants[bed].species)?.seedPacket,new Color(.79f,.65f,.34f),false);
     void Harvested(int bed,int amount)=>Play(bed,"+"+amount,Product(bed),new Color(1,.84f,.48f),true);
-    void Watered(int bed)=>Play(bed,"Podlane",garden.waterIcon,new Color(.62f,.8f,.88f),false);
+    void Watered(int bed){bool flooded=garden.state?.plants!=null&&bed>=0&&bed<garden.state.plants.Length&&GardenCultivationRules.IsFlooded(garden.state.plants[bed].moisture);Play(bed,flooded?"Przelane":"Podlane",garden.waterIcon,flooded?new Color(.35f,.48f,.65f):new Color(.62f,.8f,.88f),false);}
     void Play(int bed,string text,Sprite icon,Color color,bool harvest)
     {
         if(!isActiveAndEnabled||bed<0||bed>=garden.beds.Length)return;Initialize();
