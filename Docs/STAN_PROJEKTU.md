@@ -317,3 +317,21 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 - **PR #29:** `Assets/Editor/AgentAutomation` (aktywne przy `agent-mode.on` / `EMBER_AGENT_MODE=1`): zapis scen przed Play, Game view „Play Unfocused”, `PrepareForExternalChange()` / `RestoreAfterExternalChange()` wokół operacji git, `AgentDialogs`.
 - **Na PC:** watchdog okien `unity-dialog-watchdog.ps1` (Reload tylko przy czystej scenie, Save przy pytaniu o zapis, reszta → `dialog-alert.txt`); HKCU `ForegroundLockTimeout` = 2147483647 (kopia w `backup-1015`); Codex 2 `[windows] sandbox = "unelevated"` (bez UAC, test 10:34). UAC systemu nie ruszany.
 - **MCP Unity (decyzja właściciela 10:33):** lokalny serwer `unity mcp --project-path <ember-unity>` (com.unity.pipeline, bez tokenu chmury) zarejestrowany w Codex 1/2 (`unity_editor`) i Grok (`unity-pipeline`). Test na żywym Editorze odpali się sam po zwolnieniu Editora przez Codex 1 (`ember-agent-logs\mcp-test\mcp-test-report.txt`).
+
+## 15.10.2026 — W0: PlanSceneBuilder / RenderCheck (bieżąca implementacja)
+
+- Osobny worktree `/workspace/wt-w0`, gałąź `codex/w0-narzedzia-sceny`; bez GUI/MCP i bez zastosowania planu do produkcyjnej sceny.
+- Dodano narzędzia Editor w `Assets/Editor/SceneBuild`, czysty rdzeń projekcji/grafu, JSON z sekcji 17 oraz syntetyczne testy EditMode. Przykład zachowuje blokadę Apply i wymóg kalibracji. Brak zmian chronionych obiektów, importów i pakietów.
+- RenderCheck mierzy podparcie/cień/ścieżki, obszary HUD i wycięć oraz różnicę obrazów w siatce; profile telefonów i detekcja cienia są kalibrowalnymi przybliżeniami, nie odbiorem wizualnym urządzeń.
+- Walidacja bieżąca: kompilacja narzędzi i testów kompilatorem Unity PASS; 5/5 przypadków NUnit czystej logiki uruchomionych poza Unity PASS (projekcja, T, przecięcie, przykład/bramy, błędne dane). Pełne EditMode NIEZWERYFIKOWANE: początkowo cache UPM read-only; po przekierowaniu cache do `/tmp` batch utknął na pierwszym odświeżaniu assetów i został przerwany, ostatnia próba zakończona kodem 137 przed testami. Brak XML, brak deklaracji PASS testów sceny/tekstur. Log poza repo: `/workspace/wt-w0-unity.log`. Każdy start po `free -g` (>4 GB available) i kontroli `pgrep`; bez jednoczesnych uruchomień przez tego agenta.
+- Publikacja W0: wspólne `.git` worktree w sandboxie tylko do odczytu (`index.lock`); commit/push/draft PR z niezależnej kopii `/tmp/w0-publish`. Oryginalny worktree zachowuje pliki zmian i wcześniejszy HEAD.
+- Draft PR W0: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/38 — gałąź wypchnięta, bez scalania; pełne EditMode pozostaje do weryfikacji.
+
+### W0 — poprawka izolacji testu EditMode (15.10.2026)
+- Zgłoszony wyjątek tworzenia sceny addytywnej przy niezapisanej scenie startowej: test buildera rozpoczyna i kończy pracę pustą sceną `NewSceneMode.Single`. Kod produkcyjny i asercje pozostają bez zmian. Wynik nowego batchmode zostanie zapisany po zakończeniu.
+- Pierwszy nowy batch: 12/13 PASS; usunięcie błędu sceny ujawniło odmowę dodania komponentu `GeneratedPlanRoot` z assembly Editor. Znacznik przeniesiony do runtime assembly z zachowaniem GUID/meta; ponowna walidacja w toku. Historyczny log/XML zachowane jako `/workspace/w0-unity-first.log` i `/workspace/w0-results-first.xml`.
+- Nowy wynik 15.10.2026 18:56:59 UTC: Unity 6000.6.5f1 EditMode, filtr `SceneBuild`: **13/13 PASS**, failed=0, skipped=0. XML `/workspace/w0-results.xml`, log `/workspace/w0-unity.log`. Dwie wcześniejsze próby zakończone SIGKILL przed testami; końcowy przebieg z `-job-worker-count 2`. Każdy start: brak innego Unity batchmode, available=7 GiB. Bez GUI, zmian scen produkcyjnych i pakietów.
+
+### W0 — zaakceptowany dług DepthRule po merge main (16.10.2026, PR #38)
+- Do `depth-baseline.json` dopisano wyłącznie trzy rekordy `PlanSceneBuilder.cs:64/74/90` (`sortingOrder=-1/-3990/order`); `codeCount` 35→38. Wszystkie wcześniejsze wpisy i metadane zachowano. Kod buildera i wartości renderowania bez zmian.
+- Nowa weryfikacja statyczna poza Unity (odpowiednik skanerów i porównania wielozbiorów w Pythonie): nowe wpisy 3→0; 38 wpisów kodu, 319 YAML. Testu EditMode nie uruchomiono, zgodnie ze zleceniem; historyczne 13/13 powyżej nie weryfikuje tej poprawki. Raport i dowody: `/workspace/koordynacja/noc/codex-c-depth38/WYNIK.md`. Bez commita, zmian mapy v3, scen, sprite'ów i prefabów.
