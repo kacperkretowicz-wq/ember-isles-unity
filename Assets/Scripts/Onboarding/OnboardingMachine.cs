@@ -8,7 +8,7 @@ namespace Ember.Onboarding
     /// Deterministic guidance over committed garden facts. It neither grows crops nor spends money.
     /// Persist ExportState, garden counters and the reward receipt ledger in one existing save.
     /// </summary>
-    public sealed class OnboardingMachine
+    public sealed partial class OnboardingMachine
     {
         const long DaySeconds = 86400;
         const long LastSupportedUtcSecond = 253402300799;
@@ -71,6 +71,7 @@ namespace Ember.Onboarding
             facts.Validate();
             ObserveTime(utcSeconds, foregroundSeconds);
             var result = new OnboardingUpdate();
+            if (SharedGoalBlocksTutorial) { result.wait = OnboardingWait.ExternalGoal; return result; }
             if (Finished) { result.wait = OnboardingWait.Finished; return result; }
             var step = program.steps[state.nextStepIndex];
             if (state.activeStepId.Length == 0)
@@ -112,6 +113,7 @@ namespace Ember.Onboarding
 
         OnboardingWait Eligibility(OnboardingStep step)
         {
+            if (SharedGoalBlocksTutorial) return OnboardingWait.ExternalGoal;
             if (Day < step.day) return OnboardingWait.Day;
             if (state.activeSeconds < step.earliestActiveSeconds ||
                 (state.previousCompletedAt >= 0 && state.activeSeconds - state.previousCompletedAt < step.delayAfterPreviousSeconds))
@@ -124,7 +126,7 @@ namespace Ember.Onboarding
             if (step.unlockSystemId.Length > 0)
             {
                 if (!state.previewedSystemIds.Contains(step.unlockSystemId)) return OnboardingWait.PreviewRequired;
-                if (Day <= 7 && state.introducedSystemIds.Length >= config.maxSystemsFirstWeek)
+                if (Day <= 7 && SharedIntroductionCount >= config.maxSystemsFirstWeek)
                     return OnboardingWait.WeekBudget;
             }
             return OnboardingWait.None;

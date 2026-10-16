@@ -89,6 +89,14 @@ namespace Ember.OnboardingSim
             return Harvest(now, false) || Sell(now, false) || Water(false) || Plant(now, false);
         }
 
+        // Other offline scenarios can use their real purchase rules instead of the legacy model price.
+        internal void ApplyExternalExpansion(int count)
+        {
+            if (count < beds.Count) throw new ArgumentOutOfRangeException(nameof(count));
+            while (beds.Count < count) beds.Add(null);
+            facts.beds = beds.Count;
+        }
+
         internal bool HasFreeProgressPath(long now)
         {
             return beds.Any(c => c != null) || ordinaryStock > 0 || giftStock > 0 ||

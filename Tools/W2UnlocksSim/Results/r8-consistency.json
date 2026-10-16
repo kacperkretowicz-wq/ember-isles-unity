@@ -1,0 +1,13 @@
+{
+  "checks": 61,
+  "pass": 61,
+  "fail": 0,
+  "scope": "Ceny, poziomy, ID i zależności 9 par; harmonogram; ID/koszty/czasy/nagrody 50 przeszkód. Bez geometrii.",
+  "notes": [
+    "Katalog i statyczne obiekty nie zawierają wszystkich bramek harmonogramu; runtime nakłada oba źródła.",
+    "W2 r8 i 09/#55 różnią się D3 zakupu vs D2 dostępności funkcji.",
+    "Jednostka harmonogramu to minuty konta; zlecenie wymaga aktywnej przerwy 600 s.",
+    "Materiały r8 mają klucze deski/kamienie/sznurki; biblia r.5 wskazuje plank/stone/rope.",
+    "Herbaciarnia r8 nie zawiera 3 ziół z biblii r.5; zachowano r8 i domyślną blokadę systemu."
+  ]
+}

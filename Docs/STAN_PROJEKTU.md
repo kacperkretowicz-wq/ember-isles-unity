@@ -1,6 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
-> **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
+## 16.10.2026 — W2: logika odblokowań (czysty C# sprawdzony, bez Unity)
+
+- Worktree `/workspace/wt-w2-logika`, gałąź `codex/w2-logika-odblokowan`, HEAD `c638387` (main `0af8ecd` + #55). Gotowe `Assets/Scripts/W2Unlocks/`: asmdef bez Engine, 49 zakupów + 50 przeszkód, tabliczki, zależności/poziomy/terminy, zegar ścienny i jawny claim, wersjonowany DTO, dwufazowy portfel z ID. Logiczne dane r8 i 5 SHA256 źródeł w `dane/w2/`.
+- Wspólny cel i tempo rozszerzają `OnboardingMachine`, bez drugiego selektora. Zakup pierwszej pary najwcześniej D3, oczyszczanie D8; przyszłe systemy domyślnie „Wkrótce”. #55 nadal proponuje funkcję rozbudowy D2 — rozbieżność i pytania zapisano w raporcie, bez zmiany starszej specyfikacji.
+- **Nowy wynik 16.10, 20:59 CEST:** lokalny SDK 8.0.318, core .NET Standard 2.1/C#9 + runner .NET 8; NUnit **140 PASS, 0 FAIL/SKIP/INCONCLUSIVE** (72 wcześniejsze + 60 W2 + 8 tygodnia). 8/8 przebiegów D1–D7 (15/45/90/135 min, także zero zasobów): bez utknięcia, maks. 1 cel, 3 nowości, min. 600 aktywnych sekund, 0 monet offline. Para: profil 15 min D4 / zero D5, pozostałe D3. Salda zwykłe D7: 46/214/478/750. Oczyszczanie w tygodniu 1 poprawnie niedostępne.
+- Ekstrakcja/hash PASS; spójność logiczna r8 **61/61**; audyt **3882/3882** chronionych plików zgodnych z HEAD. Bez uruchamiania Unity, zmian scen/prefabów/grafik/mapy v3/narzędzi scen/cen straganu, odczytu profilu lub danych uwierzytelniających, instalacji pakietów, kredytów i commit/push.
+- Raport: [`Tools/W2UnlocksSim/Results/WYNIK.md`](../Tools/W2UnlocksSim/Results/WYNIK.md), odtwarzanie: `bash Tools/W2UnlocksSim/run-offline.sh`. To wykonanie zleconej czystej logiki i modelu, bez integracji runtime/UI/fizycznego zapisu/iOS ani zatwierdzenia balansu straganu. Kontrakt portfela i spójnego zapisu w README narzędzia.
 
 ## 16.10.2026 — start uszczuplony i samouczek D1–D3 (czysta logika sprawdzona, osobne zlecenie)
 

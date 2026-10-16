@@ -164,7 +164,7 @@ namespace Ember.Onboarding
         }
     }
 
-    public enum OnboardingWait { None, Day, ActiveTime, IntroductionGap, PreviewRequired, WeekBudget, Finished }
+    public enum OnboardingWait { None, Day, ActiveTime, IntroductionGap, PreviewRequired, WeekBudget, Finished, ExternalGoal }
 
     public sealed class OnboardingUpdate
     {

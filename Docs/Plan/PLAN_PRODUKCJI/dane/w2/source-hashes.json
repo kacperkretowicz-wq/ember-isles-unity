@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "transformation": "Tools/W2UnlocksSim/extract-r8.py; wyłącznie pola logiczne, bez geometrii i grafik",
+  "sources": [
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/r8/PLAN-r8.json",
+      "sha256": "3d58e97f9ba52aad6d0cb66c3042603f17dc5f52f01e2aa4e0eb587da7c8866a"
+    },
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/r8/katalog-odblokowan-r8.json",
+      "sha256": "0c081b8097293241079e4d91d4cd35e802a25d87f3a4a970c7393389c76ee657"
+    },
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/r8/harmonogram-r8.json",
+      "sha256": "e10bd9cc9f949ff44d3b30957aa287d584b0afda0b35b359232104307001e1d5"
+    },
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/r8/symulacja-tempa-r8.json",
+      "sha256": "67a7b067c23444746430dbcdfd6fea2cdc55535c22a68e47b75254c6ebc69e46"
+    },
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/r8/STATUS-r8.md",
+      "sha256": "4bcd89d4da8fc44a92b0d2ae008eb6bd558eeb04784f8002cf7c4e4c47baedb2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "catalog-r8.json",
+      "sha256": "32fc3cf89417411526a5ec9e87741fd8a58d78c56074e8cfceed3f849ba73f5d"
+    }
+  ]
+}
