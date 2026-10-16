@@ -18,6 +18,11 @@ namespace Ogrodek.Tests.Core
     // Mądrość +2 za posadzenie/podlanie/odsączenie, +7 studnia, +15 prośba, progi odkryć z planu, rabaty bez progu stopnia.
     public enum SimEconomy { Model, Legacy }
 
+    // Basket = gra dziś (koszyk po cenie katalogu). Customers = „co jeśli” z planu i źródła JS (stall.js):
+    // sprzedaż tylko klientkom straganu — 2 miejsca, nowa klientka co 22 min, cena × 1,5–1,8, cierpliwość 8 h,
+    // sława 30/100 → 3/4 miejsca. Tego nie ma w grze; wariant mierzy lukę monet (MODEL_EKONOMII.md §7).
+    public enum SimSales { Basket, Customers }
+
     // Nowość w rozumieniu arch §8 „Tempo”: gatunek, awans albo nowa oferta rozbudowy.
     public sealed class SimNovelty
     {
@@ -35,6 +40,8 @@ namespace Ogrodek.Tests.Core
     {
         public string Variant, Clock;
         public int Hour, Day, ActiveMinutes, Coins, Points, Level, Unlocked, Beds, EmptyBeds, Planted, Ripe, Basket, Seeds, Harvests, SoldCoins, Orders, Chapter, Novelties;
+        public long OrderCoins, StoryCoins, LevelCoins, RabbitCoins, SeedCoins, PairCoins;
+        public int CustomersServed, CustomersDismissed, CustomersLeft;
         public string NewUnlocks = "";
     }
 
@@ -53,6 +60,7 @@ namespace Ogrodek.Tests.Core
         public readonly string Name;
         public readonly SimStrategy Strategy;
         public readonly SimEconomy Economy;
+        public readonly SimSales Sales;
         readonly SimSession[] sessions;
         readonly int days;
         public readonly object Save;
@@ -94,9 +102,9 @@ namespace Ogrodek.Tests.Core
             }
         }
 
-        public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model)
+        public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket)
         {
-            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy;
+            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales;
             rules = economy == SimEconomy.Legacy ? Rules.SourceLookup() : Rules.Lookup();
             now = Start;
             Save = Saves.EmptyStart(6, Start); // decyzja 15.10 11:12 i Kacper 15.10 23:14: 6 pustych + stokrotka
@@ -513,6 +521,87 @@ namespace Ogrodek.Tests.Core
             for (int bed = 0; bed < PlantsNow.Length; bed++) if (G.Get<bool>(Plant(bed), "planted")) { Water(bed); Water(bed); }
         }
 
+        // ---------- „co jeśli”: kolejka klientek straganu (stall.js, tylko symulator) ----------
+
+        sealed class Customer { public string Species; public int Count; public double Mult, ArrivedAt; }
+        static readonly (int reputation, int slots, int arrivalMin, double priceMul)[] StallLevels = { (0, 2, 22, 1.5), (30, 3, 15, 1.7), (100, 4, 10, 1.9) };
+        readonly List<Customer> customers = new List<Customer>();
+        bool stallOpen; double nextArrivalAt; int stallSeq, reputation;
+        public int CustomersServed, CustomersDismissed, CustomersLeft;
+        (int reputation, int slots, int arrivalMin, double priceMul) StallLevel => StallLevels.Last(l => reputation >= l.reputation);
+
+        object StallRng() => G.New("EmberGardenRng", (uint)G.Call("EmberGardenRng", "HashString", G.Get<uint>(Save, "seed").ToString(CultureInfo.InvariantCulture) + ":stall:" + (stallSeq++).ToString(CultureInfo.InvariantCulture)));
+
+        Customer NewCustomer(double arrivedAt)
+        {
+            var rng = StallRng();
+            var basket = Saves.Stocks(Save).Where(stock => G.Get<int>(stock, "inventory") > 0 && Rule(G.Get<string>(stock, "species")) != null)
+                .Select(stock => (id: G.Get<string>(stock, "species"), weight: 2 + Math.Min(6, G.Get<int>(stock, "inventory")))).ToList();
+            var pool = basket.Count > 0 && (double)G.CallOn(rng, "Next") < .75 ? basket
+                : Unlocked().Where(id => Rules.CanGrow(Save, id)).Select(id => (id, weight: Float(id, "growMinutes") <= 120 ? 3 : 1)).ToList();
+            if (pool.Count == 0) pool = basket;
+            if (pool.Count == 0) return null;
+            double r = (double)G.CallOn(rng, "Next") * pool.Sum(w => w.weight);
+            string wish = pool[0].id;
+            foreach (var w in pool) { r -= w.weight; if (r <= 0) { wish = w.id; break; } }
+            G.CallOn(rng, "Next"); // wybór postaci klientki w stall.js
+            int price = Int(wish, "productPrice");
+            int count = price >= 20 ? 1 : price >= 8 ? (int)G.CallOn(rng, "Int", 1, 2) : (int)G.CallOn(rng, "Int", 1, 3);
+            double mult = Math.Floor((StallLevel.priceMul + (double)G.CallOn(rng, "Next") * .3) * 100 + .5) / 100;
+            return new Customer { Species = wish, Count = count, Mult = mult, ArrivedAt = arrivedAt };
+        }
+
+        // stall.js settleStall: otwarcie po 2 zbiorach, po przerwie dochodzi jedna zaległa klientka, do limitu miejsc.
+        void SettleStall()
+        {
+            if (!stallOpen) { if (G.Get<int>(Save, "harvests") < 2) return; stallOpen = true; nextArrivalAt = now; }
+            customers.RemoveAll(c => { bool gone = now - c.ArrivedAt >= 8 * 3600000d && Saves.Inventory(Save, c.Species) < c.Count; if (gone) CustomersLeft++; return gone; });
+            var level = StallLevel;
+            for (int guard = 0; customers.Count < level.slots && now >= nextArrivalAt && guard < 6; guard++)
+            {
+                var customer = NewCustomer(Math.Max(nextArrivalAt, now - 3600000d));
+                if (customer == null) { nextArrivalAt = now + 5 * 60000d; break; }
+                customers.Add(customer);
+                nextArrivalAt = Math.Max(now, nextArrivalAt) + level.arrivalMin * 60000d;
+            }
+            if (customers.Count >= level.slots && nextArrivalAt < now) nextArrivalAt = now + level.arrivalMin * 60000d;
+        }
+
+        // stall.js serveCustomer: najtańsze partie, cena × mnożnik klientki. Gracz odprawia klientki, których prośby nie spełni.
+        void ServeCustomers()
+        {
+            SettleStall();
+            foreach (var customer in customers.ToArray())
+            {
+                var rule = Rule(customer.Species);
+                if (Saves.Inventory(Save, customer.Species) >= customer.Count)
+                {
+                    var stock = Saves.Stock(Save, customer.Species);
+                    int need = customer.Count; double value = 0;
+                    foreach (var lot in G.Items(G.Get(stock, "lots")).OrderBy(lot => (int)G.Call("GardenCropInventory", "UnitPrice", rule, lot)))
+                    {
+                        int take = Math.Min(G.Get<int>(lot, "count"), need);
+                        value += (int)G.Call("GardenCropInventory", "UnitPrice", rule, lot) * take; need -= take;
+                        if (need <= 0) break;
+                    }
+                    int coins = Math.Max(1, (int)Math.Round(value * customer.Mult, MidpointRounding.AwayFromZero));
+                    if (coins > int.MaxValue - Coins) continue;
+                    if (!(bool)G.Call("GardenCropInventory", "ConsumeCheapest", stock, rule, customer.Count)) { Problems.Add(Clock(now) + ": klientka nie dostała plonu"); continue; }
+                    Coins += coins; CoinsIn += coins; SoldCoins += coins; TapCount++;
+                    Record("sell", coins);
+                    customers.Remove(customer); CustomersServed++; reputation += customer.Count;
+                    nextArrivalAt = Math.Min(nextArrivalAt, now + Math.Floor(StallLevel.arrivalMin * .6 + .5) * 60000d);
+                    First("sale", "pierwsza klientka straganu (" + coins + " monet)");
+                }
+                else if (Growing(customer.Species) == 0)
+                {
+                    customers.Remove(customer); CustomersDismissed++; TapCount++;
+                    nextArrivalAt = Math.Min(nextArrivalAt, now + 4 * 60000d);
+                }
+            }
+            SettleStall();
+        }
+
         // ---------- decyzje gracza ----------
 
         double NextSessionStartAfter(double at)
@@ -550,6 +639,8 @@ namespace Ogrodek.Tests.Core
                 minutes = Float(id, "growMinutes"),
                 value = (Int(id, "yieldMin") + Int(id, "yieldMax")) / 2.0 * Int(id, "productPrice")
             }).Where(c => c.seeds > 0 || Coins >= c.price).ToList();
+            // Przy sprzedaży tylko klientkom gracz nie dokupuje nasion na zapas: gatunek z ≥ 8 sztukami w koszyku czeka.
+            if (Sales == SimSales.Customers) candidates = candidates.Where(c => c.seeds > 0 || c.price == 0 || Saves.Inventory(Save, c.id) < 8).ToList();
             if (candidates.Count == 0) return null;
             if (Strategy == SimStrategy.Spender) return candidates.OrderByDescending(c => c.price).ThenBy(c => c.id).First().id;
             if (Strategy == SimStrategy.Saver)
@@ -610,7 +701,8 @@ namespace Ogrodek.Tests.Core
             SwapLongOrders();
             FulfillOrder();
             var order = Order;
-            Sell(order == null ? null : G.Get<string>(order, "itemId"), order == null ? 0 : G.Get<int>(order, "count"));
+            if (Sales == SimSales.Customers) ServeCustomers();
+            else Sell(order == null ? null : G.Get<string>(order, "itemId"), order == null ? 0 : G.Get<int>(order, "count"));
             FulfillOrder();
             while (WantsExpansion() && Expand()) { }
             for (int bed = 0; bed < PlantsNow.Length; bed++)
@@ -724,7 +816,9 @@ namespace Ogrodek.Tests.Core
                 Beds = PlantsNow.Length, EmptyBeds = PlantsNow.Count(p => !G.Get<bool>(p, "planted")), Planted = PlantsNow.Count(p => G.Get<bool>(p, "planted")),
                 Ripe = PlantsNow.Count(p => G.Get<bool>(p, "planted") && G.Get<float>(p, "growth") >= 1f), Basket = Saves.TotalInventory(Save), Seeds = Saves.TotalSeeds(Save),
                 Harvests = G.Get<int>(Save, "harvests"), SoldCoins = (int)SoldCoins, Orders = FulfilledOrders, Chapter = G.Get<int>(Story, "chapter"),
-                Novelties = Novelties.Count
+                Novelties = Novelties.Count,
+                OrderCoins = OrderCoins, StoryCoins = StoryCoins, LevelCoins = LevelCoins, RabbitCoins = RabbitCoins, SeedCoins = SeedCoins, PairCoins = PairCoins,
+                CustomersServed = CustomersServed, CustomersDismissed = CustomersDismissed, CustomersLeft = CustomersLeft
             };
             row.NewUnlocks = string.Join(" ", unlocked.Where(id => Rows.Count > 0 && !RowUnlocks.Contains(id)));
             foreach (string id in unlocked) RowUnlocks.Add(id);

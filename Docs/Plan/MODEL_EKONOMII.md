@@ -119,20 +119,20 @@ Progi punktów: plan (`madrosc-1-100.csv`, potwierdzone). Kolumny „kiedy” �
 | 9 | 690 | 45 | szklarnia L2 w planie (950) | D7, 553 min | D5, 585 min | D1, 89 min |
 | 10 | 860 | 50 | prezent: szałwia; **para 11–12 (120 monet)** | po D7 | D6, 720 min | D2, 90 min |
 
-Cel z planu (arch §8): poziom 5 w okolicy dnia 3 („nie obiecujemy w dniu 3”), tydzień 1 = 1–2 pary rabat, szklarnia i dom L2 „w zasięgu przy aktywnej grze”. Model spełnia to dla gracza rozsądnego i aktywnego.
+Cel z planu (arch §8): poziom 5 w okolicy dnia 3 („nie obiecujemy w dniu 3”), tydzień 1 = 1–2 pary rabat, szklarnia i dom L2 „w zasięgu przy aktywnej grze”. Model koszyka daje rozsądnemu graczowi poziom 5 w D3 i 10 rabat po tygodniu. Aktywny ma 12 rabat — test dopuszcza dla niego dodatkową parę jako założenie. Nie jest to pełny odbiór zgodności z planem ani symulacja zakupu domu i szklarni.
 
 ## 7. Monety — luka, której liczby same nie zamkną
 
-Po T24 monety rosną 2–6× wolniej niż przed (rozsądny gracz: 1766 w D3 i 4742 w D7 zamiast 8912 i 27 772). To nadal **ok. 3–5× więcej**, niż zakłada plan: arch §8 dzień 3 opisuje wybór „para za 80 **albo** oszczędzanie na szklarnię za 420”, a biblia r.3.4 (model 30 min dziennie) ma saldo 288 w D3 i 576 w D7.
+Po T24 rozsądny gracz (90 min/dzień) ma 1766 monet w D3 i 4742 w D7 zamiast 8912 i 27 772 przed zmianą. **Korekta po wznowieniu:** tych kwot nie można porównywać wprost z 288/576 z biblii r.3.4, która liczy 30 min/dzień i tylko sześć rabat rzodkiewki, bez jakości, stresu, rozbudowy i nagród. Nowy profil 30 min z tymi samymi godzinami sesji daje 702/3275 w modelu koszyka oraz 243/189 w wariancie klientek. Pozostałe założenia nadal się różnią; te ilorazy nie dowodzą przekroczenia zaakceptowanego celu balansu. Arch §8 opisuje wybór „para za 80 albo oszczędzanie na szklarnię za 420”, ale symulator nie realizuje zakupu szklarni.
 
-Przyczyna nie leży w cenach (zgadzają się z kursem), tylko w braku limitu sprzedaży: gra sprzedaje cały koszyk od ręki po cenie katalogowej (`SellInventory`), a stragan T14 nie ma kolejki klientek. W źródle JS (`src/core/garden/stall.js`) stragan ma **2 miejsca dla klientek, nowa klientka co 22 min, cierpliwość 8 h, cena × 1,5–1,8**; plan opisuje to samo („Dom L1 = 2 sloty klientów; wyższe poziomy domu dają więcej slotów”, popyt z półokresem 12 h — `market.js`, port w T14/T24). Bez tego hamulca tempo monet zależy wyłącznie od czasu gry, a wyższy dom nie ma sensu ekonomicznego.
+Jednym z badanych źródeł szybkiego zarobku jest brak limitu sprzedaży: `SellInventory` sprzedaje cały koszyk od ręki po cenie katalogowej, a stragan Unity nie ma kolejki klientek. Źródłowy `stall.js` zaczyna od **2 miejsc, odstępu 22 min, cierpliwości 8 h i ceny ×1,5–1,8**. Następne poziomy tego JS zależą od sławy; planowane sloty domu oraz popyt z `market.js` są osobnymi mechanizmami, których symulacja nie implementuje. Nie ma dowodu, że same ceny albo sam brak kolejki wyjaśniają całą różnicę salda.
 
-Nie obniżam cen o 3–5×, bo:
+Nie obniżam cen na podstawie tego porównania, bo:
 
 - ceny stokrotki i rzodkiewki są wprost w arch §8, a cena 2 monety nie ma już gdzie spaść;
 - arch §8 każe w takiej sytuacji zapisać lukę do decyzji, a nie zmieniać ceny i progi.
 
-Propozycja (do decyzji): przenieść kolejkę klientek straganu z `stall.js` (karta T14/T24) i dopiero wtedy stroić kurs monet. Liczby z tego dokumentu nie wymagają wtedy zmiany.
+Nowy wariant „co jeśli” działa tylko w symulatorze: przy 90 min/dzień daje 550 monet w D3 i 1401 w D7, ale 921/1969 monet pochodzi od Haliny. Po tygodniu ma 519 niesprzedanych sztuk i 12 rabat, ponad założony limit 10. Wariant zmienia również strategię zakupów nasion. Propozycja do decyzji: wspólnie zmierzyć kolejkę, odstęp między prośbami, przechowywanie i Mądrość; potem ponownie stroić liczby. Szczegóły i ograniczenia: `Docs/Tests/SYMULACJA_TEMPO.md`.
 
 ## 8. Rozbieżności plan ↔ kod ↔ model (do wglądu, nie rozstrzygam)
 
@@ -142,8 +142,8 @@ Propozycja (do decyzji): przenieść kolejkę klientek straganu z `stall.js` (ka
 | Start | odkryte stokrotka i rzodkiewka (arch §8) | 6 starych gatunków + rzodkiewka (P2) | model liczony dla obu; P2 też spełnia cele |
 | Studnia | „bez studni na działce” (arch §8 Waluty) | studnia działa (+0 Mądrości po T24) | |
 | Woda | zasób (biblia r.3.1) | podlewanie nic nie kosztuje (P5) | |
-| Fabuła | rozdział 3 wymaga Urządź | stoi po rozdziale 2 (P7) | brak nowości z fabuły od dnia 1 |
-| Sprzedaż | tylko panel straganu, klientki | „Sprzedaj wszystko” (P4) | główna przyczyna nadmiaru monet (§7) |
+| Fabuła | rozdział 3 wymaga Urządź | profil koszyka 90 min zatrzymuje się w rozdziale 2, klientki w 3 | koszyk nie emituje zdarzenia `sell`; kolejka emituje je przy zapłacie; Urządź nie jest symulowane |
+| Sprzedaż | panel straganu i klientki | koszyk (P4); klientki tylko jako „co jeśli” | jedno z badanych źródeł różnicy salda (§7), nie dowód wyłącznej przyczyny |
 | PR #43 | `Docs/Tests/symulacja-3-dni.csv` | powstał przed poprawką symulatora K1 | wzorzec „przed T24” po K1: `symulacja-3-dni-przed-t24.csv` |
 
 ## 9. Jak zmieniać balans
