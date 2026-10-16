@@ -98,3 +98,32 @@ python3 Tools/SceneLoop/raport.py /workspace/koordynacja/review/w1-r5/final --ma
 ```
 
 `UPM_CACHE_ROOT` wskazuje istniejącą zapisywalną kopię bufora. Bez instalacji pakietów, generowania obrazów ani używania odrzuconego `po.png`. Porównania do r4 są regresją własnej gry; v3 pozostaje nienaruszonym wzorcem geometrii, a jej dawne ustawienie straganu zastępuje decyzja 13:14. Obrazy z generatora nie są źródłem układu r5.
+
+# W1-r6 — nowy stragan W4 przy P09
+
+Właściciel zlecił 16.10 nowy stragan L1 i jego pełną widoczność obok domu.
+`prepare-w1-r6.py` bierze zachowane r5 oraz skopiowane oryginały W4 i tworzy
+nową pochodną kompozycję, bez zapisu v3, PlanSceny i sceny produkcyjnej.
+G03 stoi w (10,08; 2,40), w tej samej rezerwacji 2×1,2, przy zachowanej P09;
+przesunięte są tylko G03, krótkie dojście P05 i zatoka klienta W1.
+Kadr obejmuje całe PNG domu/straganu z marginesem 0,06u, w dotychczasowej
+bramce skali domu 0,98–1,02 makiety. Inne obiekty i P09 nie są przesuwane.
+
+Nowy stragan nie korzysta z historycznej maski `estate_stall.png`.
+`cien_asset` wskazuje osobny PNG o wspólnym płótnie/pivocie, rysowany jeden raz.
+`W1StallVisibility` porównuje pełny Camera.Render z izolowanym straganem,
+na nieprzezroczystym wnętrzu sprite'a. PASS wymaga zera zasłoniętych pikseli
+oraz pełnego zmieszczenia w kadrze. EditMode przywraca dawną pozycję jako
+przypadek negatywny: musi wykryć rzeczywiste zasłonięcie przez dom.
+
+```bash
+python3 Tools/SceneLoop/prepare-w1-r6.py
+Tools/SceneLint/build.sh Tools/SceneLoop/Composition/w1-r6.plan.json Tools/SceneLoop/Composition/w1-r6.registry.json --json=/workspace/koordynacja/review/w4-assets/w1/PlanLogicValidator.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/lint-w1-r4.py /workspace/koordynacja/review/w4-assets/w1 --plan Tools/SceneLoop/Composition/w1-r6.plan.json --registry Tools/SceneLoop/Composition/w1-r6.registry.json --roadside
+UPM_CACHE_ROOT=/tmp/w1-r4-upm LP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 HOME=/home/box Tools/SceneLoop/review-batch.sh /workspace/koordynacja/review/w4-assets/w1/render.log -job-worker-count 1 -executeMethod Ember.SceneBuild.W1LoopRunner.Run -w1Out /workspace/koordynacja/review/w4-assets/w1/final
+UPM_CACHE_ROOT=/tmp/w1-r4-upm LP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 HOME=/home/box Tools/SceneLoop/review-batch.sh /workspace/koordynacja/review/w4-assets/w1/editmode.log -job-worker-count 1 -runTests -testPlatform EditMode -testResults /workspace/koordynacja/review/w4-assets/w1/editmode.xml
+```
+
+Bieżące wyniki, render, porównania i status commitów:
+`/workspace/koordynacja/review/w4-assets/STATUS.md`.
+Status assetu pozostaje warunkowy do odbioru właściciela.
