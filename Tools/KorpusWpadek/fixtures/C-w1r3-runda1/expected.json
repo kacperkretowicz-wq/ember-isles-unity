@@ -1,0 +1,66 @@
+{
+ "wpadka": "C",
+ "data": "16.10.2026 (W1-r3 runda 1)",
+ "opis": "SceneLogicLint #45: 0 FAIL, a C#: 63 FAIL L4 — ukośne odcinki zatok (BAY_W*), ślepe końce i przerwy przy zatokach, ścieżka wchodząca pod grządkę na 0,03 kratki, trasy do nieistniejącej ścieżki.",
+ "zrodlo": "/workspace/koordynacja/review/w1-r3/round-1/bledy.txt (pozycje 8, 11, 12, 20, 33); plan rundy 1 nie jest w git — fixture odtwarza każdą klasę błędu osobno",
+ "musza_pasc": [
+  {
+   "regula": "sciezka_skos",
+   "obiekt": "BAY_W1"
+  },
+  {
+   "regula": "koniec_bez_celu",
+   "obiekt": "BAY_W1"
+  },
+  {
+   "regula": "przerwa",
+   "obiekt": "BAY_W1"
+  },
+  {
+   "regula": "sciezka_pod_obiektem",
+   "obiekt": "A01",
+   "sciezka": "P04",
+   "zawiera": "0.03 kratki"
+  },
+  {
+   "regula": "sciezka_pod_obiektem",
+   "obiekt": "G01",
+   "sciezka": "BAY_W1"
+  },
+  {
+   "regula": "slepy_koniec",
+   "zawiera": "BAY_W1"
+  },
+  {
+   "regula": "trasa_bez_sciezki",
+   "obiekt": "Marek",
+   "sciezka": "P06"
+  }
+ ],
+ "csharp_musza_pasc": [
+  [
+   "L4",
+   "BAY_W1/1/1"
+  ],
+  [
+   "L4",
+   "koniec BAY_W1"
+  ],
+  [
+   "L4",
+   "przerwa BAY_W1"
+  ],
+  [
+   "L4",
+   "kolizja P04"
+  ],
+  [
+   "L4",
+   "kolizja BAY_W1"
+  ],
+  [
+   "L4",
+   "trasa Marek"
+  ]
+ ]
+}

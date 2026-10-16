@@ -1,0 +1,46 @@
+# Lint na prawdziwym planie W1-r3 (origin/claude/w1-petla fdd24a8, 16.10.2026)
+# git show origin/claude/w1-petla:Tools/SceneLoop/Composition/w1-r3.plan.json / w1-r3.registry.json
+# C# PlanLogicValidator dla tego planu: 0 FAIL (koordynacja/review/w1-r3/final/after/renderchek.json)
+
+## SceneLogicLint, wszystkie etapy zakupów 0–9 (stare + nowe reguły)
+SceneLogicLint — etap zakupów 0: 0 błędów, 1 ostrzeżeń
+  [OSTRZEŻENIE] asset_rejestr: G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1
+WYNIK: OK
+SceneLogicLint — etap zakupów 1: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 2: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 3: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 4: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 5: 0 błędów, 1 ostrzeżeń
+  [OSTRZEŻENIE] grzadki_siatka: Blok grządek C w etapie 5: dziura w siatce (4 grządek na 3x2) — do kupienia później.
+WYNIK: OK
+SceneLogicLint — etap zakupów 6: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 7: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 8: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+SceneLogicLint — etap zakupów 9: 0 błędów, 0 ostrzeżeń
+WYNIK: OK
+kod wyjścia: 0
+
+## Rozjazd z C# (etapy jak w C#: start i po 9 zakupach)
+Rozjazd C# PlanLogicValidator ↔ SceneLogicLint (etapy jak w C#: start i po wszystkich zakupach)
+  wspólne FAIL: 0
+  tylko C# (lint przepuszcza — dopisać regułę albo fixture!): 0
+  tylko lint (C# przepuszcza): 0
+kod wyjścia: 0
+
+## Rekonstrukcja rundy 2 (r3 + P02/W1/P13 jak w round-2/bledy.txt) ↔ raport C# rundy 2
+Rozjazd C# PlanLogicValidator ↔ SceneLogicLint (etapy jak w C#: start i po wszystkich zakupach)
+  wspólne FAIL: 4
+    = [L1] W1
+    = [L4] kolizja P02 → G01
+    = [L4] trasa Basia → sprzedaz:P13
+    = [L4] trasa Basia → wejscie:P13
+  tylko C# (lint przepuszcza — dopisać regułę albo fixture!): 0
+  tylko lint (C# przepuszcza): 0
+kod wyjścia: 0

@@ -9,6 +9,9 @@ Kod wyjścia: 0 = brak BŁĘDÓW (ostrzeżenia dozwolone), 1 = są BŁĘDY, 2 = 
 import argparse, json, math, os, sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import zgodnosc_cs  # reguły zgodności z C# PlanLogicValidator (L1–L13)
+
 EPS = 1e-6
 TOL_NA_SCIEZCE = 0.55      # punkt docelowy uznany za dołączony do ścieżki (kafelki)
 STRAGAN_MAX_ODL = 3.0      # max odstęp straganu od domu (kafelki, krawędź-krawędź)
@@ -119,7 +122,8 @@ def komponenty(adj):
         comp += 1
     return seen
 
-def lint(plan, rejestr=None, etap=0):
+def lint(plan, rejestr=None, etap=0, zgodnosc=None):
+    """zgodnosc: None = automatycznie (plany schema_version 2, czyli format C#), True/False = wymuś."""
     R = Raport()
     L = plan["layout_ogrodu"]
     wszystkie = L["obiekty"]
@@ -283,6 +287,13 @@ def lint(plan, rejestr=None, etap=0):
             R.blad("stragan_beczki", "rysowanie_startu.beczka_osobno = true — beczek ma nie być (Kacper 16.10).")
     else:
         R.blad("stragan", "W planie brak domu albo straganu.")
+    if zgodnosc is None:
+        zgodnosc = plan.get("schema_version") == 2
+    if zgodnosc:
+        try:
+            zgodnosc_cs.sprawdz(plan, rejestr, etap, R)
+        except Exception as e:  # nie wywracaj całego lintu — pokaż błąd danych
+            R.blad("zgodnosc_cs", "Reguły zgodności z C# nie dały się policzyć: %s: %s" % (type(e).__name__, e))
     return R
 
 def drukuj(R, etap, out=sys.stdout):
@@ -299,6 +310,7 @@ def main(argv=None):
     ap.add_argument("--rejestr", default=os.path.join(root, "Docs/Plan/PlanSceny/assety.json"))
     ap.add_argument("--etap", default="wszystkie", help="numer zakupu (0 = start) albo 'wszystkie'")
     ap.add_argument("--json", help="zapisz wynik jako JSON")
+    ap.add_argument("--bez-zgodnosci", action="store_true", help="wyłącz reguły zgodności z C# PlanLogicValidator")
     a = ap.parse_args(argv)
     try:
         plan = json.load(open(a.plan, encoding="utf-8"))
@@ -312,7 +324,7 @@ def main(argv=None):
         etapy = [int(a.etap)]
     wynik, kod = {}, 0
     for e in etapy:
-        R = lint(plan, rej, e)
+        R = lint(plan, rej, e, False if a.bez_zgodnosci else None)
         drukuj(R, e)
         wynik[str(e)] = R.wpisy
         if R.bledy: kod = 1

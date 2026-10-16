@@ -1,0 +1,247 @@
+{
+ "schema_version": 1,
+ "siatka": {
+  "tile_width": 1.0,
+  "tile_height": 0.65,
+  "zrodlo": "nachylenie krawędzi bed-frame.png (0,64-0,70), bed-soil-ok.png, whole_2x (0,65); romb 2x2 ramy grządki pokrywa się z siatką H/T=0,65 (ARCHITEKTURA §6: H/T dopasować do istniejących grządek)"
+ },
+ "odniesienie": {
+  "asset": "dom",
+  "szerokosc_kafelki": 4.4,
+  "zrodlo": "skala-v3 §2: dom ≈ 2,2 szerokości grządki 2x2; romb grządki 2x2 = 2,0 kafelka szerokości"
+ },
+ "cien_standard": {
+  "kolor": "#4A4026",
+  "alfa": 0.18,
+  "alfa_min": 0.12,
+  "alfa_max": 0.28,
+  "min_wysokosc_u": 0.12,
+  "pokrycie_dolnej_krawedzi": 0.7,
+  "zrodlo": "LOGIKA L3 i zlecenie W1 (#4A4026, alfa 0,18)"
+ },
+ "wzorce_ikon": [
+  "Assets/ImportedEmber/Inbox/Icons/",
+  "Assets/ImportedEmber/Inbox/UI/",
+  "Assets/ImportedEmber/Inbox/Map/",
+  "Assets/ImportedEmber/Inbox/Weather/",
+  "Assets/ImportedEmber/Inbox/Masks/"
+ ],
+ "status": "fixture KorpusWpadek: podzbiór Tools/SceneLoop/Composition/w1-r3.registry.json (origin/claude/w1-petla fdd24a8)",
+ "assety": [
+  {
+   "id": "dom",
+   "nazwa": "Dom (wygląd L2, ekonomia L1)",
+   "sprite": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+   "rola": "swiat",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "Kacper 15.10 23:14 pkt 4 (dom L2 wygląd + ekonomia L1: TAK); makieta v3 zatwierdzona 15.10 15:12",
+   "typy": [
+    "budynek"
+   ],
+   "rozmiar_px": [
+    504,
+    450
+   ],
+   "alfa_px": [
+    4,
+    4,
+    499,
+    445
+   ],
+   "skala": {
+    "wymiar": "szerokosc",
+    "wzgledem_domu": 1.0
+   },
+   "pivot": [
+    0.481,
+    0.361
+   ],
+   "kotwica": "srodek_podstawy",
+   "podstawa": [
+    4.0,
+    4.0
+   ],
+   "cien": {
+    "tryb": "podstawa",
+    "szerokosc": 1.04,
+    "wysokosc": 1.0
+   },
+   "warstwa": "World",
+   "ysort": true,
+   "uwagi": "Ganek należy do rysunku (G02 bez osobnego sprite'a). Pivot = środek rombu podstawy między narożnikami lewym (15,300) i prawym (470,275) px."
+  },
+  {
+   "id": "stragan",
+   "nazwa": "Stragan pełny (markiza, szyld na słupkach, towar na ladzie)",
+   "sprite": "Assets/ImportedEmber/estate_stall.png",
+   "rola": "swiat",
+   "do_sceny": true,
+   "status": "warunkowy",
+   "zrodlo_statusu": "Kacper 15.10 23:14 pkt 3: stragan przy domu, skala 0,41 domu obowiązkowo. Odbiór assetu otwarty: agy4 22:22 NIE dla oryginału bez cienia; cień daje system (ten rejestr). Beczki w rysunku: DO DECYZJI (ARCHITEKTURA §16 pkt 1).",
+   "typy": [
+    "budynek"
+   ],
+   "rozmiar_px": [
+    460,
+    380
+   ],
+   "alfa_px": [
+    4,
+    4,
+    455,
+    375
+   ],
+   "skala": {
+    "wymiar": "szerokosc",
+    "wzgledem_domu": 0.41
+   },
+   "pivot": [
+    0.55,
+    0.355
+   ],
+   "kotwica": "srodek_podstawy",
+   "podstawa": [
+    2.0,
+    1.2
+   ],
+   "cien": {
+    "tryb": "sylwetka",
+    "szerokosc": 1.0,
+    "wysokosc": 0.36,
+    "przesuniecie": [
+     0.0,
+     0.34
+    ]
+   },
+   "warstwa": "World",
+   "ysort": true,
+   "uwagi": "Lada wzdłuż +x, front (klient) od strony +y. Pivot = środek podstawy 2x1,2: przedni wierzchołek to najniższy punkt lady (303,375 px), środek 130 px wyżej i 50 px w lewo przy 250,6 px/kafelek. Cień obejmuje obie beczki (uwaga agy4: lewa beczka bez cienia). Ikona stall-world_2x NIE do sceny."
+  },
+  {
+   "id": "grzadka-rama",
+   "nazwa": "Rama grządki 2x2",
+   "sprite": "Assets/ImportedEmber/bed-frame.png",
+   "rola": "swiat",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "chroniony oryginał (AGENTS.md: 6 rabat chronione, D04); makieta v3",
+   "typy": [
+    "grzadka"
+   ],
+   "rozmiar_px": [
+    208,
+    160
+   ],
+   "alfa_px": [
+    4,
+    4,
+    203,
+    155
+   ],
+   "skala": {
+    "wymiar": "szerokosc",
+    "wzgledem_domu": 0.4545
+   },
+   "pivot": [
+    0.5,
+    0.4375
+   ],
+   "kotwica": "srodek_podstawy",
+   "podstawa": [
+    2.0,
+    2.0
+   ],
+   "cien": {
+    "tryb": "podstawa",
+    "szerokosc": 1.04,
+    "wysokosc": 1.0
+   },
+   "warstwa": "World",
+   "ysort": true,
+   "uwagi": "Romb ramy (dolny wierzchołek 104,155 px) pokrywa się z siatką 2x2 przy 100 px/kafelek i H/T=0,65."
+  },
+  {
+   "id": "brama-slupki",
+   "nazwa": "Brama: przerwa w płocie ze słupkami",
+   "rola": "proceduralny",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "PLAN_SCENY_OGROD pkt 17 ('przerwa w płocie ze słupkami'); geometria W1",
+   "typy": [
+    "brama"
+   ],
+   "styl": {
+    "kolor": "#AD7B4C",
+    "kontur": "#5C3D2E",
+    "wysokosc_slupka_dom": 0.11,
+    "szerokosc_slupka_kafelki": 0.09,
+    "szerokosc_otworu_kafelki": 1.0
+   },
+   "kotwica": "prog",
+   "warstwa": "World",
+   "ysort": true
+  },
+  {
+   "id": "plot",
+   "nazwa": "Płot działki: słupki i dwie belki",
+   "rola": "proceduralny",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "makieta v3 (słupki z dwiema belkami); INWENTARZ §2 16 JEST — system",
+   "typy": [
+    "granica"
+   ],
+   "styl": {
+    "kolor": "#AD7B4C",
+    "kontur": "#5C3D2E",
+    "rozstaw_kafelki": 1.0,
+    "wysokosc_slupka_dom": 0.08,
+    "szerokosc_slupka_kafelki": 0.06,
+    "belki": [
+     0.42,
+     0.78
+    ],
+    "grubosc_belki_kafelki": 0.035
+   },
+   "warstwa": "World",
+   "ysort": true
+  },
+  {
+   "id": "sciezka",
+   "nazwa": "Ścieżka z grafu",
+   "rola": "proceduralny",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "makieta v3 (jasna ubita ziemia z ciemniejszym brzegiem); INWENTARZ §2 8-11 JEST — system",
+   "typy": [
+    "sciezka"
+   ],
+   "styl": {
+    "kolor": "#EAD8AE",
+    "brzeg": "#CAAD7C",
+    "grubosc_brzegu_kafelki": 0.07,
+    "min_szerokosc_kafelki": 1.0
+   },
+   "warstwa": "Paths",
+   "ysort": false
+  },
+  {
+   "id": "trawa",
+   "nazwa": "Trawa działki i otoczenia",
+   "rola": "teren",
+   "do_sceny": true,
+   "status": "zatwierdzony",
+   "zrodlo_statusu": "kolory próbkowane z makiety v3 (#ACD276 działka, #A2C970 poza)",
+   "typy": [
+    "teren"
+   ],
+   "styl": {
+    "kolor": "#ACD276",
+    "kolor_poza": "#A2C970"
+   },
+   "warstwa": "Ground",
+   "ysort": false
+  }
+ ]
+}
