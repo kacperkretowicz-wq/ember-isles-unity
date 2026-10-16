@@ -128,7 +128,7 @@ namespace Ogrodek.Tests.Core
         }
 
         public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket,
-            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120)
+            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120, uint seed = 0)
         {
             Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales;
             StallTuning = stallTuning ?? G.StaticField("GardenStallTuning", "Default"); PacePlaces = pacePlaces; StartCoins = startCoins;
@@ -139,6 +139,8 @@ namespace Ogrodek.Tests.Core
             now = Start;
             Save = Saves.EmptyStart(6, Start); // decyzja 15.10 11:12 i Kacper 15.10 23:14: 6 pustych + stokrotka
             G.Set(Save, "coins", startCoins);
+            // Inny seed = inne plony, jakości i prośby Haliny (0 = seed zapisu 31051987, jak #48 i #53).
+            if (seed != 0) G.Set(Save, "seed", seed);
             // GardenBouquets.Ensure inicjalizuje pusty koszyk w ogrodzie. Jawny stan
             // zapobiega też różnicy null/pusty obiekt po klonowaniu przez JsonUtility.
             G.Set(Save, "bouquets", G.New("GardenBouquetState"));

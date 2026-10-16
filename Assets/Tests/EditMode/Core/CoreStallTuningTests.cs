@@ -337,6 +337,31 @@ namespace Ogrodek.Tests.Core
             Assert.That(((int[])G.Get(story, "progress"))[sellTask], Is.EqualTo(60), "rozdział 2: „sprzedaj za 60 monet” — 12 tulipanów, 2 kupców");
         }
 
+        // ---------- kilka seedów (odporność wyboru; nie pełny odbiór T24) ----------
+
+        public static readonly uint[] Seeds = { 31051987, 7, 101, 2026, 4242, 99991 };
+        static (uint seed, string player, GardenSim before, GardenSim after)[] seeded;
+        public static (uint seed, string player, GardenSim before, GardenSim after)[] Seeded => seeded ?? (seeded = Seeds.SelectMany(seed =>
+            CoreMapUnlockSimulationTests.Players.Where(p => p.Strategy == SimStrategy.Greedy && p.Name != "1 h dziennie").Select(p => (seed, p.Name,
+                new GardenSim("seed " + seed + ", przed: " + p.Name, p.Strategy, p.Sessions, Days, build: "Plan10", seed: seed).Run(),
+                new GardenSim("seed " + seed + ", po: " + p.Name, p.Strategy, p.Sessions, Days, sales: SimSales.Stall, build: "Plan10", pacePlaces: true, seed: seed).Run())))
+            .ToArray());
+
+        [Test]
+        public void OtherSeedsKeepTheWeekOneShape()
+        {
+            foreach (var run in Seeded)
+            {
+                var after = run.after;
+                Assert.That((after.Problems.Count, after.SoftlockMinutes), Is.EqualTo((0, 0)), after.Name + ":\n" + string.Join("\n", after.Problems.Take(5)));
+                Assert.That(after.SoldCoins * 2, Is.LessThanOrEqualTo(run.before.SoldCoins), after.Name + ": sprzedaż najwyżej połowa koszyka");
+                Assert.That(PlacesInWeekOne(after), Is.LessThanOrEqualTo(3), after.Name);
+                Assert.That(Bought(after).Any(e => e.Id == "szklarnia-1"), Is.True, after.Name + ": szklarnia w tygodniu 1");
+                if (run.player != "30 min dziennie") Assert.That(Bought(after).Any(e => e.Id == "dom-2"), Is.True, after.Name + ": dworek w tygodniu 1");
+                Assert.That(HalinaShare(after), Is.LessThanOrEqualTo(1 / 3d), after.Name);
+            }
+        }
+
         [Test]
         public void WritesTheStallReport()
         {
@@ -377,6 +402,22 @@ namespace Ogrodek.Tests.Core
             foreach (var run in CoreMapUnlockSimulationTests.Customers) md.Append(Row("przed: klientki #48", run.BuildName, run.Player.Name, run.Sim)).Append('\n');
             md.Append("\n## Start uszczuplony z PR #55 (12 monet)\n\n").Append(Header);
             foreach (var run in Start55) md.Append(Row("start #55", run.BuildName, run.Player.Name, run.Sim)).Append('\n');
+            md.Append("\n## Inne seedy (plan 1.0): przed → po\n\n| Seed | Gracz | Monety D3: przed → po | Monety D7: przed → po | Sprzedaż w tyg.: przed → po | Zakupy po (dzień) | Koszyk D7 po | Chwile z nowością do 180 min: przed → po | Naruszenia tempa po |\n|---:|---|---|---|---|---|---:|---|---|\n");
+            foreach (var run in Seeded)
+            {
+                var violations = CoreTempoTests.Violations(new CoreTempoTests.Variant(run.after.Name, run.after, run.player.StartsWith("rozsądny", StringComparison.Ordinal), run.player.Contains("135") ? CoreTempoTests.Week1MaxBeds + 2 : CoreTempoTests.Week1MaxBeds));
+                md.Append("| " + run.seed + " | " + run.player + " | " + EndOfDay(run.before, 3).Coins + " → " + EndOfDay(run.after, 3).Coins + " | " + EndOfDay(run.before, 7).Coins + " → " + EndOfDay(run.after, 7).Coins
+                    + " | " + run.before.SoldCoins + " → " + run.after.SoldCoins + " | " + Purchases(run.after) + " | " + EndOfDay(run.after, 7).Basket
+                    + " | " + CoreTempoTests.Moments(run.before, run.before.TutorialDoneMinute, CoreTempoTests.FirstHours).Length + " → " + CoreTempoTests.Moments(run.after, run.after.TutorialDoneMinute, CoreTempoTests.FirstHours).Length + " | " + (violations.Count == 0 ? "brak" : string.Join("; ", violations.Select(v => v.Substring(v.IndexOf(": ", StringComparison.Ordinal) + 2)))) + " |\n");
+            }
+            md.Append("\n## Inne seedy: nowości rozsądnego gracza do 180 min (przed / po)\n\n");
+            foreach (var run in Seeded.Where(r => r.player.StartsWith("rozsądny", StringComparison.Ordinal)))
+                foreach (var sim in new[] { run.before, run.after })
+                {
+                    int start = sim.TutorialDoneMinute;
+                    md.Append("- " + sim.Name + " (" + CoreTempoTests.Moments(sim, start, CoreTempoTests.FirstHours).Length + " chwil): "
+                        + string.Join("; ", sim.Novelties.Where(n => n.ActiveMinute > start && n.ActiveMinute <= CoreTempoTests.FirstHours).GroupBy(n => n.ActiveMinute).Select(g => g.Key + ": " + string.Join(", ", g.Select(n => n.Kind + " " + n.Id))))).Append('\n');
+                }
             md.Append("\n## Chwile z 3+ nowościami (bez awansów) do 180 min gry\n\n");
             foreach (var run in AllAfter.Concat(Sweep))
                 foreach (var group in run.Sim.Novelties.Where(n => n.Kind != "poziom" && n.ActiveMinute <= CoreTempoTests.FirstHours).GroupBy(n => n.ActiveMinute).Where(g => g.Count() >= 3))

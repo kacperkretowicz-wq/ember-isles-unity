@@ -94,7 +94,18 @@ Gdzie działa: wersje z zegarem — `GardenMapUnlocks.Status/Describe/NextGoal(s
 
 `GardenStallSave` dostaje dwa pola: `buyers` (ilu kupców czeka; −1 = stary zapis albo nowy profil → stragan pełny) i `buyersAtMs` (od kiedy liczy się dojście kolejnego). Numer schematu zostaje 6: stary zapis wczytuje się z pełnym straganem i niczego nie traci. Test `CoreSaveTests.FixtureSetsEverySavedField` ma oba pola.
 
-## 9. Rozbieżności i czego model nie obejmuje
+## 9. Wywołania dla UI (bez zmian layoutu w tym PR)
+
+| Wywołanie | Wynik | Do czego |
+|---|---|---|
+| `GardenStallDemand.Buyers(save, nowMs)` | ilu kupców czeka teraz | licznik przy straganie / w HUD |
+| `GardenStallDemand.NextBuyerMinutes(save, nowMs)` | za ile minut kolejny (0 = stragan pełny) | „Następny kupiec za ok. N min” |
+| `GardenStallDemand.Places(save)` | 2 / 4 / 6 / 10 wg domu | puste miejsca przy ladzie |
+| `GardenStallDemand.SellBasket(...)` | `GardenStallSale`: monety, sztuki, partie, ilu kupców zostało, reszta w koszyku, komunikat | przycisk „Sprzedaj” (`NativeGarden.SellInventory`) |
+| `GardenStallDemand.OpenLot(...)` / `ConfirmLot(...)` | `GardenStallResult` jak w T14 | panel partii (`NativeGarden.ConfirmStallOffer`) |
+| `GardenStallTuning.Default` | liczby strojenia | jedno miejsce zmiany balansu |
+
+## 10. Rozbieżności i czego model nie obejmuje
 
 | Temat | Stan |
 |---|---|
