@@ -42,6 +42,8 @@ Wymóg testu: każdy wpis z progiem stopnia > 1 musi być widoczny jako `Locked`
 
 **Jeden cel Haliny naraz** (`GardenMapUnlocks.NextGoal`, w grze `NativeGarden.MapGoal()`): arch §8 mówi „jeden widoczny bieżący cel” i „jedno miejsce dostaje pełne odsłonięcie, inne czekają”. Cel to najpierw coś do kupienia — nowa para, potem wpis z najniższym stopniem, potem kolejność katalogu (dlatego na stopniu 5 najpierw szklarnia, potem dom L2, jak w arch §8 dzień 3). Gdy nic nie jest do kupienia, celem jest najbliższa tabliczka „od stopnia”, którą ta wersja gry sprzeda (Halina zapowiada miejsce przed odsłonięciem). „Wkrótce” nie jest celem. Cel trzyma się, dopóki gracz go nie kupi — wyprzedza go tylko nowa para albo wpis z niższym stopniem. Pozostałe tabliczki zostają na mapie i da się je kupić dotykiem.
 
+**Tempo miejsc (16.10 wieczór, `MODEL_STRAGANU.md` §6):** w wersjach z zegarem (`Status/Describe/NextGoal(save, build, nowMs)`, `NativeGarden`) kolejne miejsce poza parami rabat da się kupić najwcześniej `PlaceGapHours` = 48 h po poprzednim — w tygodniu 1 najwyżej 3 miejsca (aktywny gracz w planie W2 kupował 8). W tym czasie tabliczka pokazuje „Za N h”.
+
 Nowość dla tempa (arch §8 „Tempo”): chwila, w której Halina proponuje cel do kupienia, na który stać gracza — tak jak oferta pary w symulatorze. Kolejny cel Halina proponuje najwcześniej `GoalPauseMinutes` = 10 min gry po poprzedniej nowości (gatunku, parze, miejscu; awans się nie liczy) — dolna granica rytmu „jedna nowość co 10–15 min”. Bez tej przerwy gracz 30 min/dzień w planie 1.0 kupował szklarnię i dom L2 w tej samej minucie co odkrycie gatunków (4 nowości naraz, strażnik #48 dopuszcza 3). Samo pojawienie się tabliczki nie jest nowością (to stały element mapy), żeby nie łamać zasady „nie otwieramy kilku nowości naraz”.
 
 ## 4. Katalog (wersja 1)
@@ -154,7 +156,7 @@ Poprawka symulatora przy okazji: gracz robi prośbę Haliny (sadzi brakujący kw
 | Mapa w dniu 1 | arch §8 dzień 1: „nie otwieramy mapy wszystkich przyszłych systemów”, widać „dwa bliskie miejsca rozwoju” | tabliczki od startu | 22 tabliczki „od stopnia” + 3 „Wkrótce” od startu | Kacper 13:19 (trawa pełna miejsc do odblokowania) jest nowszy i ma pierwszeństwo; Halina pokazuje jeden cel naraz, więc prowadzenie zostaje proste |
 | Rabaty 7–24 w W2 | pary po 2 | grupy R9–R11 i L1/L2/M1 po 3 rabaty, 22 rabaty | para 11–12 = R11 + L1 (dwie grupy) | propozycja do r8: układ w parach + miejsce na parę 23–24 |
 | Działki W2 w tygodniu 1 | tydzień 1: „1–2 pary, dom L2 / szklarnia L1 w zasięgu” | 8 działek do stopnia 11 | aktywny gracz kupuje 6 działek w tygodniu (jeśli są do kupienia) | jeśli działki dostaną systemy, za dużo nowości w tygodniu 1 |
-| Fabuła i stragan | rozdział 2 liczy sprzedaż (`sell`) | — | potwierdzenie partii w panelu straganu (`GardenStall.ConfirmPending`) nie zapisuje `sell`; zapisuje tylko „sprzedaj koszyk” | w grze dziś panel partii nie ma przycisku, więc fabuła nie stoi; do dopięcia razem z panelem (T14) |
+| Fabuła i stragan | rozdział 2 liczy sprzedaż (`sell`) | — | **dopięte 16.10 wieczór:** `NativeGarden.ConfirmStallOffer` (potwierdzenie partii, `GardenStallDemand.ConfirmLot`) zapisuje `sell` jak „Sprzedaj” (`Docs/Plan/MODEL_STRAGANU.md` §7) | test Unity `CoreStallStoryTests` |
 
 ## 9. Pytania do Kacpra (tak/nie)
 

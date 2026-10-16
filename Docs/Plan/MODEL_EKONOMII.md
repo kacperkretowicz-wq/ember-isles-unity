@@ -134,6 +134,8 @@ Nie obniżam cen na podstawie tego porównania, bo:
 
 Nowy wariant „co jeśli” działa tylko w symulatorze: przy 90 min/dzień daje 550 monet w D3 i 1401 w D7, ale 921/1969 monet pochodzi od Haliny. Po tygodniu ma 519 niesprzedanych sztuk i 12 rabat, ponad założony limit 10. Wariant zmienia również strategię zakupów nasion. Propozycja do decyzji: wspólnie zmierzyć kolejkę, odstęp między prośbami, przechowywanie i Mądrość; potem ponownie stroić liczby. Szczegóły i ograniczenia: `Docs/Tests/SYMULACJA_TEMPO.md`.
 
+**Aktualizacja 16.10 wieczór (strojenie straganu, `Docs/Plan/MODEL_STRAGANU.md`):** luka monet z tego paragrafu zamknięta po stronie straganu, bez zmiany cen i progów T24. „Sprzedaj” sprzedaje tylko kupcom przy straganie (dom L1 = 2 miejsca, dworek L2 = 4, partia do 10 szt. i 60 monet, kupiec co 20 min). Rozsądny gracz, plan 1.0: sprzedaż w tygodniu 7777 → 2830 monet, szklarnia D3, dworek D5, strażnik tempa bez naruszeń (`Docs/Tests/SYMULACJA_STRAGAN.md`).
+
 ## 8. Rozbieżności plan ↔ kod ↔ model (do wglądu, nie rozstrzygam)
 
 | Temat | Plan | Kod / model | Uwaga |

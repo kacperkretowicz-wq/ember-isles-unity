@@ -1,0 +1,105 @@
+# Model straganu — kupcy, partie, dworek L2 i tempo miejsc (16.10.2026)
+
+Ten dokument opisuje, **ile i komu gracz sprzedaje na straganie** po strojeniu oraz **jak szybko dochodzą nowe miejsca na mapie**. Kod: `Assets/Scripts/GardenStallDemand.cs` (kupcy, partie, liczby strojenia), `GardenMapUnlocks.PlaceGapHours` (tempo miejsc). Wyniki: `Docs/Tests/SYMULACJA_STRAGAN.md`. Baza: model tempa T24 z #48 (przyjęty 16.10 13:14) i odblokowania z #53.
+
+Oznaczenia: **plan** (PLAN_PRODUKCJI, arch §8, `house.js`, `stall.js`), **#53/#48** (wynik wcześniejszej symulacji), **założenie** (moja propozycja na danych, do decyzji Kacpra).
+
+## 1. Skąd problem
+
+| Co | Liczby | Źródło |
+|---|---|---|
+| Przycisk „Sprzedaj” skupował **cały koszyk** po cenie z cennika | rozsądny gracz (90 min dziennie) sprzedawał plony za **7777 monet w tygodniu**; 1992 monet w D3, 5074 w D7; „bez celu” w D7: 4954 (gra dziś) | #53 |
+| Kolejka klientek z `stall.js` (2 miejsca, klientka co 22 min, 1–3 sztuki) | 10–92 monet przez cały tydzień, brak szklarni i domu L2, **ok. 670 plonów zalega** w koszyku | #48 + odpoczynek Haliny z #53 |
+| Działki W2 r7 do kupienia | aktywny gracz kupił **8 miejsc** w tygodniu 1 (szklarnia, dom L2, 6 działek) | #53 |
+
+Halina nie była źródłem nadmiaru (2–7% przychodu). Zostaje 45 min odpoczynku i nagroda bez zmian.
+
+## 2. Zasada: kupcy przy straganie
+
+Stragan nie skupuje już całego koszyka. **Przy straganie czeka tylu kupców, ile stragan ma miejsc. Każdy kupiec bierze jedną partię.**
+
+| Reguła | Wartość | Status |
+|---|---|---|
+| Miejsca przy straganie (kupcy naraz) | dom L1: **2**, Bielony Dworek (L2): **4**, L3: 6, L4: 10 | plan (`house.js stallSlots`, arch §8.2, biblia GENERATED:BUILDINGS) |
+| Jedna partia = jeden gatunek i jedna jakość | do **10 sztuk** i do **60 monet** (cena z cennika × sztuki); jedną sztukę droższą od 60 kupiec i tak weźmie | założenie (wybrane na danych, §4) |
+| Kolejny kupiec | co **20 minut**, gdy jest wolne miejsce | założenie; `stall.js` ma 22 min przy 2 miejscach — 20 i 22 min dają w symulacji ten sam wynik |
+| Offline | kupcy dochodzą także offline, ale **tylko do liczby miejsc**; płacą dopiero przy sprzedaży w sesji | plan: „nie ma dochodu offline” (arch §8, biblia r.3.4) |
+| Cena | z cennika × jakość — bez premii klienta, napiwków i targu | plan T14 („cena z cennika”); premia i targ później |
+| Co sprzedaje „Sprzedaj” | każdy czekający kupiec bierze najcenniejszą partię (przy równej kwocie — tę z większą liczbą sztuk); reszta zostaje w koszyku | założenie |
+| Panel partii (T14) | partia ≤ limitu i tylko gdy czeka kupiec (`GardenStallDemand.OpenLot/ConfirmLot`); Basia z samouczka jest swoją własną klientką | założenie |
+| Zegar cofnięty | nie dokłada kupców | jak odpoczynek Haliny |
+
+Przykłady jednej partii: 10 stokrotek = 20 monet, 10 tulipanów = 50, 10 sałat = 60, 3 róże = 48, 2 słoneczniki = 44, 5 dalii = 60.
+
+Komunikat po sprzedaży (pasek stanu, bez zmian UI): „Kupcy wzięli 20 sztuk za 100 monet. W koszyku zostało: 35 szt. Następny kupiec za ok. 20 min.” Zakładka koszyka pokazuje: „Kupcy przy straganie: 2 (każdy weźmie jedną partię, do 10 szt.)”.
+
+Niesprzedane plony zostają w koszyku: czekają na kolejnych kupców, prośby Haliny i bukiety. Nic nie znika.
+
+## 3. Dlaczego partia ma limit sztuk **i** monet
+
+| Wariant (przegląd w symulacji) | Co się dzieje |
+|---|---|
+| sam limit sztuk (10 szt., co 15 min) | tnie sprzedaż tylko o 25–45%; gracz 30 min dziennie sadzi długie uprawy (dalie, słoneczniki) i sprzedaje prawie tyle co wcześniej (4657 zamiast 5167 monet w tygodniu) — kilka drogich sztuk mieści się w partii |
+| sam limit monet (do 25–50 monet) | tnie sprzedaż o 65–75%, ale najlepszą uprawą staje się darmowa stokrotka (20 sztuk = 40 monet); gracze sadzą prawie same stokrotki, rozsądny gracz ma 7 chwil z nowością do 180 min (cel 8–14) |
+| **limit 10 szt. i 60 monet, co 20 min** | tnie sprzedaż o 53–77% u graczy zachłannych i oszczędnych (rozsądny 64–75%, gracz 30 min z długimi uprawami 65–68%); uprawy za 4–6 monet są lepsze niż stokrotka (partia 40–60 zamiast 20); rozsądny gracz zachowuje rytm planu |
+
+Limit sztuk sprawia, że tanie uprawy nie zalewają straganu. Limit monet sprawia, że drogie uprawy nie dają nadmiaru u graczy wracających rzadko. Razem jeden kupiec płaci zwykle 20–60 monet, więc przychód zależy od liczby wizyt kupców, a nie od tego, ile gracz zdąży zebrać.
+
+## 4. Wybór liczb na danych
+
+Kryteria (gracz rozsądny 90 min, plan 1.0, 7 dni, seed `31051987`):
+
+1. szklarnia L1 i dom L2 w tygodniu 1 (arch §8: „w zasięgu przy aktywnej grze”), szklarnia nie w dniu 1;
+2. strażnik tempa #48 bez naruszeń (8–14 chwil z nowością do 180 min, poziom 5 w dniach 2–4, 8–10 rabat);
+3. sprzedaż w tygodniu najwyżej połowa dawnego koszyka u wszystkich graczy zachłannych i oszczędnych;
+4. bez głodu: 0 minut z mniej niż 10 monetami u rozsądnego i aktywnego gracza, zalegające plony co najwyżej połowa kolejki #48;
+5. Halina ≤ 1/3 przychodu.
+
+| Kandydat | Sprzedaż rozsądnego (tydz.) | Monety D7 | Szklarnia / dom | Tempo rozsądnego | Uwagi |
+|---|---:|---:|---|---|---|
+| koszyk (przed, #53) | 7777 | 4254 | D2 / D3 | OK | tonie w monetach |
+| klientki #48 (przed) | 1772 | 73 | — / — | OK | głód, 666 plonów zalega |
+| D: 10 szt., co 15 min | 4409 | 2544 | D3 / D5 | OK | długie uprawy bez limitu |
+| H40: 10 szt. i 40 monet, co 15 min | 2282 | 1625 | D3 / D5 | 7 chwil (FAIL) | |
+| H50: 10 szt. i 50 monet, co 20 min | 2020 | 1344 | D3 / D5 | 7 chwil (FAIL) | |
+| **H60: 10 szt. i 60 monet, co 20 min** | **2830** | **1710** | **D3 / D5** | **OK** | wybrany |
+| H60, co 22 min (`stall.js`) | 2830 | 1710 | D3 / D5 | OK | ten sam wynik |
+| H70: 10 szt. i 70 monet, co 20 min | 3206 | 1784 | D3 / D5 | 7 chwil (FAIL) | |
+| H60 z 1/2 miejscami | 1393 | 905 | D3 / D5 | OK | odbiega od `house.js` (2/4) |
+
+Uwaga uczciwa: rytm „8–14 chwil” rozsądnego gracza leży na krawędzi (7–9 chwil). Przy 50 i 70 monetach dwa odkrycia wypadają w tej samej minucie co awans i liczba chwil spada do 7 — liczba nowości jest ta sama, zmienia się tylko ich zbieg. To cecha progów T24 (odkrycia z liczby zbiorów), nie straganu. Zapisane w raporcie jako ryzyko.
+
+## 5. Dworek L2 = 4 miejsca
+
+Po kupnie Bielonego Dworku przy straganie czeka 4 kupców zamiast 2, więc po powrocie do gry sprzedaje się dwa razy więcej partii. W symulacji rozsądny gracz w planie 1.0 (dworek w D5) sprzedaje w tygodniu 2830 monet, a ten sam gracz w grze dziś (dworku nie da się kupić) — 1971. Dom L2 daje więc realną korzyść, o którą prosiło `HAYDAY_POMIARY.md` (reguła 24) i pytanie 7 z #53.
+
+**Uwaga do wdrożenia:** w grze dziś (`GardenMapBuild.Today`) dom L2 jest „Wkrótce”, więc gracz ma stale 2 miejsca. Liczba miejsc czyta `GardenMapUnlocks.HouseLevel` — po włączeniu domu w profilu wersji (pytanie 4 z #53) dworek od razu doda kupców, bez zmian w straganie.
+
+## 6. Tempo miejsc: najwyżej 3 nowe miejsca w tygodniu 1
+
+| Reguła | Wartość | Status |
+|---|---|---|
+| Jeden cel Haliny naraz (`NextGoal`) i nowa oferta najwcześniej 10 min po poprzedniej nowości (`GoalPauseMinutes`) | bez zmian z #53 | pilnowane testem |
+| Kolejne miejsce poza parami rabat (budynek, parcela, działka W2) | najwcześniej **48 h** zegara po poprzednim zakupie miejsca (`PlaceGapHours`) | założenie (Kacper: „2–3 nowe rzeczy w tygodniu 1”) |
+
+Pierwsze miejsce da się kupić dopiero na stopniu 5 (nie w dniu 1), więc w 7 dniach mieszczą się najwyżej 3 zakupy (np. szklarnia D3, dworek D5, targ X7-11 D7). W czasie przerwy tabliczka pokazuje „Za N h”, a Halina mówi: „Ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. N h.” Pary rabat nie podlegają tej przerwie (mają swoje progi stopni T24).
+
+Gdzie działa: wersje z zegarem — `GardenMapUnlocks.Status/Describe/NextGoal(save, build, nowMs)` i `NativeGarden.BuyMapUnlock`, `MapUnlocks()`, `MapGoal()`. Wersje bez zegara (eksport W2, stare testy) pokazują sam katalog — tak jak w #53.
+
+## 7. T14: sprzedaż w panelu liczy się do fabuły
+
+`NativeGarden.ConfirmStallOffer` (potwierdzenie partii w panelu straganu) zapisuje teraz zdarzenie `sell` z zapłaconą kwotą — tak samo jak „Sprzedaj”. Rozdział 2 („Bukiet na sprzedaż”: 4 zbiory, sprzedaż za 60 monet, 8 rabat) nie stoi, gdy panel partii dostanie przycisk. Bez zmian layoutu UI i prefabów.
+
+## 8. Zapis
+
+`GardenStallSave` dostaje dwa pola: `buyers` (ilu kupców czeka; −1 = stary zapis albo nowy profil → stragan pełny) i `buyersAtMs` (od kiedy liczy się dojście kolejnego). Numer schematu zostaje 6: stary zapis wczytuje się z pełnym straganem i niczego nie traci. Test `CoreSaveTests.FixtureSetsEverySavedField` ma oba pola.
+
+## 9. Rozbieżności i czego model nie obejmuje
+
+| Temat | Stan |
+|---|---|
+| `stall.js`: klientki chcą konkretnego plonu, płacą × 1,5–1,9, sława podnosi poziom straganu | nie przenosimy — bez UI kupca gracz nie wie, czego chce klientka; premia i sława później (T14+) |
+| `market.js`: nasycenie popytu (cena malejąca przy zalewie) | **nie symulowane** w tym zadaniu. Nie wybrane, bo: każda kolejna sztuka dalej płaci (przy niskiej podłodze ceny duży producent dalej zarabia), a podłoga bliska zera daje „50 stokrotek za 0 monet”; bez UI gracz nie widzi, dlaczego cena spada. Obniżki ceny za sztukę wyklucza arch §8 („nie zmieniamy ceny stokrotki”) |
+| Start z PR #55 (12 monet, prośby sąsiadów dopiero po D7, rozbudowa od D2) | w symulacji liczę tylko 12 monet; Halina i pary jak w #53 (różnice opisane w SYMULACJA_STRAGAN §5) |
+| Plan 1.0 nie ma ujścia monet po dworku | po szklarni i dworku następny cel to para 11–12 na stopniu 10; „Urządź” (dekoracje) z arch §8 nie istnieje w Unity — dlatego „bez celu” w planie 1.0 zostaje ok. 1600 monet w D7 |
+| Rozrzutny gracz | ma 4 odkrycia gatunków w jednej chwili (progi T24, §6 symulacji) i kończy tydzień z większą liczbą monet niż przed — kupuje mniej drogich nasion, bo stragan nie weźmie wszystkiego |

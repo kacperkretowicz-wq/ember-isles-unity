@@ -75,6 +75,8 @@ Zasady z planu (arch §9 „Stany sceny”): bez napisu „Na sprzedaż”, bez 
 
 **Cel Haliny (`MapGoal`)** — jeden naraz (arch §8: „jeden widoczny bieżący cel”, „inne czekają”): najpierw to, co można kupić (nowa para, potem najniższy stopień, potem kolejność katalogu), a gdy nic — najbliższa tabliczka „od stopnia”, którą ta wersja gry sprzeda. „Wkrótce” nie jest celem. Cel trzyma się, dopóki gracz go nie kupi — wyprzedza go tylko nowa para albo wpis z niższym stopniem. Halina pokazuje nowy cel najwcześniej `GardenMapUnlocks.GoalPauseMinutes` = 10 min gry po poprzedniej nowości. Pozostałe tabliczki zostają na mapie i da się je kupić dotykiem.
 
+**Tempo miejsc (16.10 wieczór, `MODEL_STRAGANU.md` §6):** `MapUnlocks()`, `MapUnlock(id)`, `MapGoal()` i `BuyMapUnlock(id)` liczą z zegarem gry. Po zakupie miejsca (poza parami rabat) kolejne miejsce ma przez `GardenMapUnlocks.PlaceGapHours` = 48 h stan `Locked` z napisem „Za N h” (np. „Za 47 h”) i powodem „…ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. N h.”. Scena rysuje to jak zwykłą tabliczkę `Locked`. Eksport `odblokowania-w2.json` (sam katalog) się nie zmienia.
+
 **Profile wersji (`GardenMapBuild`)** — co dana wersja sprzedaje; reszta po progu pokazuje „Wkrótce”:
 
 | Profil | Sprzedaje | Do czego |
