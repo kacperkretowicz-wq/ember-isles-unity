@@ -3,6 +3,17 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1-r7c: dwa cienie przęseł (kontrole offline)
+
+- Na zachowanym dirty tree W1-r7 poprawiono wyłącznie cień `r7-plot` dla `R7-rabaty-obrzeza-05/-06`: profil uwzględnia projektowaną podstawę i dolny lewy słupek. Plan, kadr, A05, zachodni stragan oraz pozostałe cienie bez zmian. Generator odtwarza identyczne pliki.
+- Nowy wynik: **PlanLogicValidator 2765 PASS / 0 FAIL; SceneLogicLint 10/10 etapów 0 FAIL; 30/30 testów planu offline; kompilacja assemblies Editor/testów PASS.** Obliczenie zgodne z bramką `cien-pokrycie`: przed FAIL, po PASS (szerokość 0,741 → 0,903u). 3312 plików kontrolnych bez zmian.
+- **Unity nie uruchamiano na polecenie właściciela.** Historyczne 81/81 EditMode oraz render 371 PASS / 2 FAIL nie są nowym odbiorem; render korekty wykona koordynator. Raport: `/workspace/koordynacja/review/w1-r7c/STATUS.md`. Bez commita, push i merge; wcześniejsze niezacommitowane zmiany zachowane.
+
+## 16.10.2026 — W1-r7: korekta kadru i zachodnia zatoka (w toku)
+
+- Baza `1beca6e`, lokalna `w1-r4-local` / PR #40. Zlecenie: A05 całe w bezpiecznym kadrze, stragan W4 L1 przy zachodniej drodze zgodnie z W2 PLAN-r7, zwarte nasadzenia prawego/dolnego obrzeża. Nowe wejścia `w1-r7.plan.json` i registry; r6/v3/oryginały zachowane. 6 rabat i stół bez ruchu.
+- Zmieniono pochodną alejkę P01/P04/P07 i dojście P05; testy i render jeszcze nieuruchomione. Dowody oraz raport bieżący: `/workspace/koordynacja/review/w1-r7/`. Wcześniejsze wyniki poniżej są historyczne.
+
 ## 16.10.2026 — W1/W4: tolerancja porównania kotwicy w teście
 
 - Na bazie `3872862` poprawiono wyłącznie asercję kotwicy G03 w `W1CompositionTests.LayoutValidator_W1R4_PorchContactAndEveryDecorationHasShadow`: odległość `Vector2.Distance` ≤ `1e-3f` zamiast dokładnej równości. Pozycje, plan, walidator i assety bez zmian.
