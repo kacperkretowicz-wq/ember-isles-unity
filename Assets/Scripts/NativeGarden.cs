@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; public GardenStallSave stall; public GardenPlantState[] preservedPlots; }
+[Serializable] public class UnityGardenSave { public int schema=6,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1,nextCareOperation=1; public GardenAcceptedAction[] acceptedActions; public double wellReadyAtMs; public bool halinaRoseWatered; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public int tutorialProfile; public GardenTutorialSave tutorial; public GardenStallSave stall; public GardenPlantState[] preservedPlots; public GardenMapState map; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -430,6 +430,7 @@ public class NativeGarden : MonoBehaviour
         state.schema=GardenCultivationClock.SaveSchema;
         GardenCropInventory.Ensure(state);GardenHarvestState.Ensure(state,NowMs());
         GardenProgressionRules.Ensure(state);
+        GardenMapUnlocks.Ensure(state);
     }
     GardenStock StockFor(string species)
     {
@@ -484,6 +485,30 @@ public class NativeGarden : MonoBehaviour
         int before=beds.Length;Array.Resize(ref beds,before+2);Array.Resize(ref state.plants,before+2);
         for(int i=0;i<2;i++){beds[before+i]=created[i];state.plants[before+i]=new GardenPlantState{species="daisy",planted=false,growth=0,moisture=(float)GardenCultivationRules.DefaultPlantMoisture};created[i].root.gameObject.AddComponent<GardenPlotArrival>();}
         RefreshWeatherSprites();cameraGesture?.FitGarden(beds.Length);return true;
+    }
+    // Odblokowania mapy (Docs/Plan/MODEL_ODBLOKOWAN.md). Scena W2 rysuje tabliczki z MapUnlocks(); zakup idzie przez BuyMapUnlock.
+    // Profil wersji: dziś działa tylko rozbudowa o pary rabat, reszta katalogu jest zapowiedzią „Wkrótce”.
+    public GardenMapBuild MapBuild{get;set;}=GardenMapBuild.Today;
+    public event Action<string> MapUnlocked;
+    public GardenMapStatus[] MapUnlocks(){EnsureStock();return GardenMapUnlocks.Describe(state,MapBuild);}
+    public GardenMapStatus MapUnlock(string id){EnsureStock();return GardenMapUnlocks.Status(state,id,MapBuild);}
+    // Jeden bieżący cel rozwoju (Halina, HUD): co kupić albo na co czekać. Pozostałe tabliczki zostają na mapie.
+    public GardenMapStatus? MapGoal(){EnsureStock();return GardenMapUnlocks.NextGoal(state,MapBuild);}
+    public bool BuyMapUnlock(string id)
+    {
+        if(state?.plants==null)return false;
+        SettleBeforeAction();EnsureStock();
+        var entry=GardenMapUnlocks.Find(id);
+        if(entry!=null&&entry.kind==GardenMapUnlocks.Pair)
+        {
+            // Para potrzebuje prawdziwych obiektów rabat — robi to GardenExpansion (ta sama cena i próg z katalogu).
+            var status=GardenMapUnlocks.Status(state,entry,MapBuild);
+            if(status.state!=GardenMapUnlockState.Buyable||!expansion){Status(status.reason);return false;}
+            bool expanded=expansion.Expand();Status(expansion.LastResult);if(expanded)MapUnlocked?.Invoke(entry.id);return expanded;
+        }
+        var result=GardenMapUnlocks.TryBuy(state,id,MapBuild,NowMs());
+        if(result.ok){displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
+        Status(result.message);return result.ok;
     }
     public bool IsSpeciesUnlocked(string species){EnsureStock();return Array.IndexOf(state.unlockedSpecies,species)>=0;}
     public bool CanGrowSpecies(string species){var rule=GardenProgressionRules.Species(species);return rule!=null&&rule.supportedGround&&speciesCatalog&&speciesCatalog.Find(species)!=null&&IsSpeciesUnlocked(species);}

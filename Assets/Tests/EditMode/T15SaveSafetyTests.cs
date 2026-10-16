@@ -122,6 +122,8 @@ public class T15SaveSafetyTests
 
     static int Coins(object save) => (int)F(save, "coins");
     static int Schema(object save) => (int)F(save, "schema");
+    // Bieżący schemat (od odblokowań mapy: 6); „nowszy zapis” to zawsze bieżący + 1.
+    static int CurrentSchema => (int)T("GardenCultivationClock").GetField("SaveSchema", Stat).GetValue(null);
 
     static object DaisyStock(object save)
     {
@@ -395,7 +397,7 @@ public class T15SaveSafetyTests
             var repo = Repo(folder.File);
             Call(repo, "Write", loaded);
             var again = Call(repo, "Load");
-            Assert.That(Schema(again), Is.EqualTo(5));
+            Assert.That(Schema(again), Is.EqualTo(CurrentSchema));
             Assert.That(Coins(again), Is.EqualTo(55));
             Assert.That((int)F(DaisyStock(again), "inventory"), Is.EqualTo(7));
             Assert.That((int)F(DaisyStock(again), "seeds"), Is.EqualTo(7));
@@ -453,7 +455,7 @@ public class T15SaveSafetyTests
             var repo = Repo(folder.File);
             Call(repo, "Write", loaded);
             var again = Call(repo, "Load");
-            Assert.That(Schema(again), Is.EqualTo(5));
+            Assert.That(Schema(again), Is.EqualTo(CurrentSchema));
             Assert.That(Coins(again), Is.EqualTo(18));
             Assert.That((int)F(DaisyStock(again), "inventory"), Is.EqualTo(2));
         }
@@ -506,7 +508,7 @@ public class T15SaveSafetyTests
             var repo = Repo(folder.File);
             Call(repo, "Write", SaveWith(4, 6));
             Call(repo, "Write", SaveWith(5, 6));
-            File.WriteAllText(folder.File, "{\"schema\":6,\"coins\":5}");
+            File.WriteAllText(folder.File, "{\"schema\":" + (CurrentSchema + 1) + ",\"coins\":5}");
             byte[] primary = Bytes(folder.File), backup = Bytes(folder.File + ".bak");
             var error = Assert.Throws<NotSupportedException>(() => Call(repo, "Load"));
             Assert.That(error.Message, Does.Contain("nowszej wersji"));
@@ -641,7 +643,7 @@ public class T15SaveSafetyTests
     {
         using (var folder = new Folder())
         {
-            File.WriteAllText(folder.File, "{\"schema\":6,\"coins\":99}");
+            File.WriteAllText(folder.File, "{\"schema\":" + (CurrentSchema + 1) + ",\"coins\":99}");
             byte[] before = Bytes(folder.File);
             var go = new GameObject("t15-nowszy");
             go.SetActive(false);

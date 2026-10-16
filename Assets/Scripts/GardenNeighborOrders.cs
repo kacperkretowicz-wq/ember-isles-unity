@@ -19,6 +19,8 @@ public sealed class GardenNeighborOrderState
     public int done, seq;
     // Gifts are owned inventory entries. Placement has not been migrated yet.
     public string[] giftIds = Array.Empty<string>();
+    // Schema 6: po oddaniu prośby Halina odpoczywa do tej chwili (GardenNeighborOrderRules). 0 = prośba może przyjść od razu.
+    public double restUntilMs;
 }
 
 /// <summary>
@@ -26,6 +28,8 @@ public sealed class GardenNeighborOrderState
 /// Currently supports the six migrated flower species. Rewards use source plain prices;
 /// fulfillment accepts every quality and consumes the cheapest actual crop lots first.
 /// No deadline, friendship bonus, or pretend decoration placement is added.
+/// Change from the source (MODEL_ODBLOKOWAN.md §6): after a fulfilled order Halina rests
+/// GardenNeighborOrderRules.RestMinutes before the next one; swapping stays free.
 /// </summary>
 public sealed class GardenNeighborOrders : MonoBehaviour
 {
@@ -53,7 +57,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         get { Ensure(); return Ready ? garden.state.neighborOrders : null; }
     }
 
-    public void Ensure()
+    public void Ensure(double nowMs = -1)
     {
         if (!Ready) return;
         var orders = garden.state.neighborOrders ?? (garden.state.neighborOrders = new GardenNeighborOrderState());
@@ -65,8 +69,12 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         orders.seq = Math.Max(orders.seq, orders.current?.id ?? 0);
         orders.seq = Math.Max(0, orders.seq);
         if (orders.giftIds == null) orders.giftIds = Array.Empty<string>();
-        if (orders.current == null) New();
+        if (orders.current == null && !GardenNeighborOrderRules.Resting(orders, nowMs < 0 ? NowMs() : nowMs)) New(nowMs);
     }
+
+    public bool Resting(double nowMs = -1) => Ready && garden.state.neighborOrders != null && garden.state.neighborOrders.current == null
+        && GardenNeighborOrderRules.Resting(garden.state.neighborOrders, nowMs < 0 ? NowMs() : nowMs);
+    public string RestText(double nowMs = -1) => Ready ? GardenNeighborOrderRules.RestText(garden.state.neighborOrders, nowMs < 0 ? NowMs() : nowMs) : "";
 
     public GardenNeighborOrder New(double nowMs = -1)
     {
@@ -85,8 +93,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
             if (remaining <= 0) { pick = flower; break; }
         }
         int count = rng.Int(2, 3);
-        // JavaScript Math.round for positive amounts rounds halves upward.
-        int reward = (int)Math.Floor(Math.Max(1, pick.productPrice) * count * 1.6 + .5) + 2;
+        int reward = GardenNeighborOrderRules.Reward(pick, count);
         orders.current = new GardenNeighborOrder {
             id = orders.seq, itemId = pick.id, count = count, reward = reward,
             wish = rng.Pick(Wishes), createdAt = nowMs < 0 ? NowMs() : nowMs
@@ -108,7 +115,9 @@ public sealed class GardenNeighborOrders : MonoBehaviour
 
     public GardenNeighborOrder Swap(double nowMs = -1)
     {
-        Ensure();
+        Ensure(nowMs);
+        // W czasie odpoczynku nie ma prośby do wymiany — wymiana nie skraca odpoczynku.
+        if (!Ready || garden.state.neighborOrders.current == null) { if (garden != null) garden.Status(RestText(nowMs)); return null; }
         var next = New(nowMs);
         if (next == null) return null;
         LastGift = null;
@@ -150,7 +159,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
             orders.giftIds = owned.ToArray();
         }
         orders.current = null;
-        New(nowMs);
+        GardenNeighborOrderRules.BeginRest(orders, nowMs < 0 ? NowMs() : nowMs);
         garden.story?.Record("order", 1);
         // Save new order and consumed stock before starting visual coin flights.
         garden.RefreshState();

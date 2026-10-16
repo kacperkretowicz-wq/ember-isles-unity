@@ -36,6 +36,13 @@ namespace Ogrodek.Tests.Core
         public SimSession(double startHour, double minutes) { StartHour = startHour; Minutes = minutes; }
     }
 
+    // Zakup z katalogu mapy (GardenMapUnlocks.TryBuy) albo pierwsza zmiana stanu wpisu (tabliczka, do kupienia).
+    public sealed class SimMapEvent
+    {
+        public readonly int ActiveMinute, Day, Level, Coins; public readonly string Clock, Id, What;
+        public SimMapEvent(int minute, string clock, int day, string id, string what, int level, int coins) { ActiveMinute = minute; Clock = clock; Day = day; Id = id; What = what; Level = level; Coins = coins; }
+    }
+
     public sealed class SimRow
     {
         public string Variant, Clock;
@@ -43,6 +50,12 @@ namespace Ogrodek.Tests.Core
         public long OrderCoins, StoryCoins, LevelCoins, RabbitCoins, SeedCoins, PairCoins;
         public int CustomersServed, CustomersDismissed, CustomersLeft;
         public string NewUnlocks = "";
+        // Odblokowania mapy: wydane monety, liczba kupionych wpisów, cele w zasięgu i monety ponad nimi („bez celu”).
+        public long UnlockCoins;
+        public int MapBought, Targets, IdleCoins, HalinaOrdersAvailable;
+        // Tabliczki na mapie: zablokowane (od stopnia), zapowiedzi „Wkrótce”, do kupienia; bieżący cel Haliny (NextGoal).
+        public int SignsLocked, SignsSoon, SignsBuyable;
+        public string Goal = "";
     }
 
     /// <summary>
@@ -61,6 +74,10 @@ namespace Ogrodek.Tests.Core
         public readonly SimStrategy Strategy;
         public readonly SimEconomy Economy;
         public readonly SimSales Sales;
+        // Profil wersji gry dla katalogu mapy (GardenMapBuild: Today, Plan10, PlanW2, Full) i odpoczynek Haliny w minutach.
+        public readonly string BuildName;
+        public readonly double HalinaRest;
+        readonly object mapBuild;
         readonly SimSession[] sessions;
         readonly int days;
         public readonly object Save;
@@ -102,9 +119,13 @@ namespace Ogrodek.Tests.Core
             }
         }
 
-        public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket)
+        public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket,
+            string build = "Today", double halinaRest = -1)
         {
             Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales;
+            BuildName = build; mapBuild = G.StaticField("GardenMapBuild", build);
+            // Legacy = gra sprzed T24: Halina bez odpoczynku (orders.js). Model = gra dziś: GardenNeighborOrderRules.RestMinutes.
+            HalinaRest = halinaRest >= 0 ? halinaRest : economy == SimEconomy.Legacy ? 0 : (double)G.StaticField("GardenNeighborOrderRules", "RestMinutes");
             rules = economy == SimEconomy.Legacy ? Rules.SourceLookup() : Rules.Lookup();
             now = Start;
             Save = Saves.EmptyStart(6, Start); // decyzja 15.10 11:12 i Kacper 15.10 23:14: 6 pustych + stokrotka
@@ -150,10 +171,11 @@ namespace Ogrodek.Tests.Core
         void EnsureStock()
         {
             if (G.Get(Save, "unlockedSpecies") == null) G.Set(Save, "unlockedSpecies", new[] { "rose", "daisy", "sunflower", "lavender", "pansy", "tulip" });
-            G.Set(Save, "schema", 5);
+            G.Set(Save, "schema", (int)G.StaticField("GardenCultivationClock", "SaveSchema"));
             G.Call("GardenCropInventory", "Ensure", Save);
             G.Call("GardenHarvestState", "Ensure", Save, now);
             G.Call("GardenProgressionRules", "Ensure", Save);
+            G.Call("GardenMapUnlocks", "Ensure", Save);
         }
 
         // NativeGarden.CheckProgression (NativeGarden.cs:65-71)
@@ -388,6 +410,8 @@ namespace Ogrodek.Tests.Core
             var current = Order;
             if (current != null && G.Get<int>(current, "id") >= 1 && !string.IsNullOrEmpty(G.Get<string>(current, "itemId"))) return;
             G.Set(OrderState, "current", null);
+            // GardenNeighborOrders.Ensure: po oddaniu prośby Halina odpoczywa (GardenNeighborOrderRules).
+            if ((bool)G.Call("GardenNeighborOrderRules", "Resting", OrderState, now, HalinaRest)) return;
             var pool = SourceFlowerOrder.Where(id => Rules.CanGrow(Save, id)).ToArray();
             int seq = G.Get<int>(OrderState, "seq");
             if (pool.Length == 0 || seq == int.MaxValue) return;
@@ -398,7 +422,7 @@ namespace Ogrodek.Tests.Core
             string pick = pool[0];
             foreach (var flower in pool) { remaining -= 3; if (remaining <= 0) { pick = flower; break; } }
             int count = (int)G.CallOn(rng, "Int", 2, 3);
-            int reward = (int)Math.Floor(Math.Max(1, Int(pick, "productPrice")) * count * 1.6 + .5) + 2;
+            int reward = (int)G.Call("GardenNeighborOrderRules", "Reward", Rule(pick), count);
             var order = G.New("GardenNeighborOrder");
             G.Set(order, "id", seq); G.Set(order, "itemId", pick); G.Set(order, "count", count); G.Set(order, "reward", reward); G.Set(order, "createdAt", now);
             G.Set(OrderState, "current", order);
@@ -416,6 +440,7 @@ namespace Ogrodek.Tests.Core
             G.Set(OrderState, "done", G.Get<int>(OrderState, "done") + 1);
             AddCarePoints(OrderPoints(item, count));
             G.Set(OrderState, "current", null);
+            G.Call("GardenNeighborOrderRules", "BeginRest", OrderState, now, HalinaRest);
             NewOrderIfMissing();
             Record("order", 1);
             if (reward > 0 && reward <= int.MaxValue - Coins) { Coins += reward; CoinsIn += reward; OrderCoins += reward; }
@@ -434,6 +459,23 @@ namespace Ogrodek.Tests.Core
                 TapCount++;
                 G.Set(OrderState, "current", null);
                 NewOrderIfMissing();
+            }
+        }
+
+        // Rozsądny gracz robi bieżącą prośbę Haliny (arch §8: Halina „1 proste zadanie”, jeden widoczny cel):
+        // brakujący kwiat sadzi na wolnych rabatach, aż najmniejszy plon pokryje prośbę. Bez tej reguły zachłanny gracz
+        // potrafił od D4 do końca tygodnia nie ruszać prośby o bratki (5 próśb w 7 dni). Legacy = dawny gracz (wzorzec CSV).
+        void PlantForOrder()
+        {
+            var order = Order;
+            if (Legacy || order == null) return;
+            string item = G.Get<string>(order, "itemId");
+            if (!Rules.CanGrow(Save, item)) return;
+            int yieldMin = Math.Max(1, Int(item, "yieldMin"));
+            for (int bed = 0; bed < PlantsNow.Length; bed++)
+            {
+                if (G.Get<int>(order, "count") - Saves.Inventory(Save, item) - Growing(item) * yieldMin <= 0) return;
+                if (!G.Get<bool>(Plant(bed), "planted")) PlantSpecies(bed, item);
             }
         }
 
@@ -495,12 +537,15 @@ namespace Ogrodek.Tests.Core
         }
 
         // GardenExpansion.Expand + NativeGarden.AddPlotPair (GardenExpansion.cs:21-73; NativeGarden.cs:477-487)
-        public static int ExpansionPrice(int count) => (int)Math.Min(int.MaxValue, 40L + Math.Max(0L, (long)count - 6) * 20L);
+        public static int ExpansionPrice(int count) => (int)G.Call("GardenMapUnlocks", "PairPrice", count);
         bool Expand()
         {
             int count = PlantsNow.Length, price = ExpansionPrice(count);
             if (count + 2 > 24 || Level < PairLevel(count) || Coins < price) return false;
             TapCount++;
+            // Para staje się „do kupienia” i jest kupowana w tej samej minucie — zapisz ten stan (raport mapy). Legacy nie ma progów T24.
+            string pairId = (string)G.Call("GardenMapUnlocks", "PairId", count + 2);
+            if (!Legacy && MapStateOf(pairId) != "Buyable") { MapEvent(pairId, MapStateOf(pairId) + "→Buyable"); mapState[pairId] = "Buyable"; }
             var list = PlantsNow.ToList();
             for (int i = 0; i < 2; i++) list.Add(Saves.Plant("daisy", false, 0f, (float)(double)G.StaticField("GardenCultivationRules", "DefaultPlantMoisture")));
             G.Set(Save, "plants", G.Arr("GardenPlantState", list.ToArray()));
@@ -602,6 +647,119 @@ namespace Ogrodek.Tests.Core
             SettleStall();
         }
 
+        // ---------- odblokowania mapy (GardenMapUnlocks, NativeGarden.BuyMapUnlock) ----------
+
+        public sealed class MapEntry { public string Id, Kind, Name; public int Coins, Level; public object Entry; }
+        static Dictionary<string, MapEntry> catalog;
+        public static Dictionary<string, MapEntry> Catalog
+        {
+            get
+            {
+                if (catalog != null) return catalog;
+                var result = new Dictionary<string, MapEntry>(StringComparer.Ordinal);
+                foreach (var entry in G.Items(G.StaticField("GardenMapUnlocks", "Catalog")))
+                    result[G.Get<string>(entry, "id")] = new MapEntry { Id = G.Get<string>(entry, "id"), Kind = G.Get<string>(entry, "kind"), Name = G.Get<string>(entry, "name"),
+                        Coins = G.Get<int>(entry, "coins"), Level = G.Get<int>(entry, "level"), Entry = entry };
+                return catalog = result;
+            }
+        }
+        public long UnlockCoins;
+        public readonly List<SimMapEvent> MapEvents = new List<SimMapEvent>();
+        readonly Dictionary<string, string> mapState = new Dictionary<string, string>(StringComparer.Ordinal);
+        readonly HashSet<string> mapOffered = new HashSet<string>(StringComparer.Ordinal);
+        public int MaxIdleCoins, MaxIdleDay;
+
+        object[] MapStatuses() => G.Items(G.Call("GardenMapUnlocks", "Describe", Save, mapBuild));
+        static string StateOf(object status) => G.Get(status, "state").ToString();
+        public string MapStateOf(string id) => mapState.TryGetValue(id, out var state) ? state : "Hidden";
+        public int Day => 1 + (int)((now - Start) / 86400000d);
+        void MapEvent(string id, string what) => MapEvents.Add(new SimMapEvent(ActiveMinutes, Clock(now), Day, id, what, Level, Coins));
+
+        // Jeden bieżący cel (GardenMapUnlocks.NextGoal = NativeGarden.MapGoal): to pokazuje Halina i HUD.
+        object Goal() => G.Call("GardenMapUnlocks", "NextGoal", Save, mapBuild);
+        public string GoalId { get { var goal = Goal(); return goal == null ? "" : G.Get<string>(goal, "id"); } }
+        string lastGoal = "";
+
+        // Zmiany stanów (tabliczka pojawia się, staje się „do kupienia”, zakup) i zmiana celu Haliny.
+        void NoteMap()
+        {
+            foreach (var status in MapStatuses())
+            {
+                string id = G.Get<string>(status, "id"), state = StateOf(status);
+                string before = MapStateOf(id);
+                if (state != before) { mapState[id] = state; if (ActiveMinutes > 0 || state != "Hidden") MapEvent(id, before + "→" + state); }
+            }
+            var goal = Goal();
+            string goalId = goal == null ? "" : G.Get<string>(goal, "id");
+            if (goalId != lastGoal) { lastGoal = goalId; if (goalId.Length > 0) MapEvent(goalId, "cel (" + StateOf(goal) + ")"); }
+            OfferGoal();
+        }
+
+        // Oferta celu = nowość tempa (arch §8, jak oferta pary w NoteOffer): Halina proponuje cel, który można kupić i na który
+        // stać gracza — najwcześniej GoalPauseMinutes po poprzedniej nowości (bez awansów). Gracz kupuje tylko zaproponowany cel.
+        string offeredGoal = "";
+        void OfferGoal()
+        {
+            if (TutorialDoneMinute < 0) return;
+            var goal = Goal();
+            if (goal == null) return;
+            string id = G.Get<string>(goal, "id");
+            if (id == offeredGoal || Catalog[id].Kind == "para" || StateOf(goal) != "Buyable" || !G.Get<bool>(goal, "affordable")) return;
+            var last = Novelties.LastOrDefault(n => n.Kind != "poziom");
+            if (last != null && ActiveMinutes - last.ActiveMinute < (int)G.StaticField("GardenMapUnlocks", "GoalPauseMinutes")) return;
+            offeredGoal = id;
+            if (mapOffered.Add(id)) Novelty("miejsce", id);
+            MapEvent(id, "oferta");
+        }
+
+        bool WantsUnlock(int price)
+        {
+            if (Strategy == SimStrategy.Spender) return true;
+            if (Strategy == SimStrategy.Saver) return Coins >= price * 2;
+            return Coins >= price + 40; // zachłanny: zostawia zapas na nasiona, pary kupuje wcześniej (Act)
+        }
+
+        // NativeGarden.BuyMapUnlock → GardenMapUnlocks.TryBuy. Gracz idzie za jednym celem Haliny (NextGoal):
+        // kupuje go, gdy go stać i chce wydać monety. Pary rabat kupuje rozbudowa (Expand), więc cel-para czeka na nią.
+        void BuyMapUnlocks()
+        {
+            if (TutorialDoneMinute < 0) return;
+            for (int guard = 0; guard < 8; guard++)
+            {
+                var goal = Goal();
+                if (goal == null || StateOf(goal) != "Buyable" || !G.Get<bool>(goal, "affordable")) return;
+                OfferGoal();
+                var pick = Catalog[G.Get<string>(goal, "id")];
+                if (pick.Kind == "para" || pick.Id != offeredGoal || !WantsUnlock(pick.Coins)) return;
+                // Stan „do kupienia” mógł pojawić się w tej samej minucie (awans w trakcie czynności) — zapisz go przed zakupem.
+                if (MapStateOf(pick.Id) != "Buyable") { MapEvent(pick.Id, MapStateOf(pick.Id) + "→Buyable"); mapState[pick.Id] = "Buyable"; }
+                int before = Coins;
+                var result = G.Call("GardenMapUnlocks", "TryBuy", Save, pick.Id, mapBuild, now);
+                if (!G.Get<bool>(result, "ok")) { Problems.Add(Clock(now) + ": zakup " + pick.Id + " odrzucony: " + G.Get<string>(result, "message")); return; }
+                int paid = before - Coins;
+                if (paid != pick.Coins) Problems.Add(Clock(now) + ": zakup " + pick.Id + " kosztował " + paid + " zamiast " + pick.Coins);
+                CoinsOut += paid; UnlockCoins += paid; TapCount += 2;
+                MapEvent(pick.Id, "kupiono");
+                First("map:" + pick.Id, "kupiono " + pick.Name + " (" + pick.Id + ") za " + paid);
+                CheckProgression();
+            }
+        }
+
+        // Cele w zasięgu: wszystko, co ta wersja gry sprzeda teraz albo w ciągu 2 stopni (z kolejną parą). Monety ponad to = „bez celu”.
+        public int TargetsInReach()
+        {
+            int level = Level, total = 0;
+            foreach (var status in MapStatuses())
+            {
+                string state = StateOf(status);
+                if (state != "Buyable" && state != "Locked") continue;
+                var entry = Catalog[G.Get<string>(status, "id")];
+                if (entry.Level > level + 2 || !(bool)G.Call("GardenMapUnlocks", "Offered", entry.Entry, mapBuild)) continue;
+                total += entry.Coins;
+            }
+            return total;
+        }
+
         // ---------- decyzje gracza ----------
 
         double NextSessionStartAfter(double at)
@@ -696,6 +854,7 @@ namespace Ogrodek.Tests.Core
             Tutorial();
             if ((bool)G.Call("GardenTutorial", "Active", Save)) return; // w samouczku gracz idzie za wskazówką
             if (TutorialDoneMinute < 0) { TutorialDoneMinute = ActiveMinutes; NoteOffer(); }
+            NewOrderIfMissing(); // gracz zagląda do Haliny: po odpoczynku czeka nowa prośba (GardenNeighborOrders.Current)
             for (int bed = 0; bed < PlantsNow.Length; bed++) Harvest(bed);
             while (ClaimStory()) { }
             SwapLongOrders();
@@ -705,6 +864,8 @@ namespace Ogrodek.Tests.Core
             else Sell(order == null ? null : G.Get<string>(order, "itemId"), order == null ? 0 : G.Get<int>(order, "count"));
             FulfillOrder();
             while (WantsExpansion() && Expand()) { }
+            BuyMapUnlocks();
+            PlantForOrder();
             for (int bed = 0; bed < PlantsNow.Length; bed++)
                 if (!G.Get<bool>(Plant(bed), "planted")) { string pick = Choose(); if (pick != null) PlantSpecies(bed, pick); }
             for (int bed = 0; bed < PlantsNow.Length; bed++)
@@ -789,6 +950,7 @@ namespace Ogrodek.Tests.Core
                     bool last = !InSession(now + 60000d);
                     Act(last);
                     ActiveMinutes++;
+                    NoteMap();
                     Check();
                     if (Softlocked()) { SoftlockMinutes++; if (SoftlockMinutes == 1) Problems.Add(Clock(now) + ": SOFTLOCK — brak monet na nasiona i brak plonów"); }
                     if (!PlantsNow.Any(p => G.Get<bool>(p, "planted") && G.Get<float>(p, "growth") >= 1f) && Saves.TotalInventory(Save) == 0 && PlantsNow.All(p => G.Get<bool>(p, "planted"))) IdleMinutes++;
@@ -818,8 +980,18 @@ namespace Ogrodek.Tests.Core
                 Harvests = G.Get<int>(Save, "harvests"), SoldCoins = (int)SoldCoins, Orders = FulfilledOrders, Chapter = G.Get<int>(Story, "chapter"),
                 Novelties = Novelties.Count,
                 OrderCoins = OrderCoins, StoryCoins = StoryCoins, LevelCoins = LevelCoins, RabbitCoins = RabbitCoins, SeedCoins = SeedCoins, PairCoins = PairCoins,
-                CustomersServed = CustomersServed, CustomersDismissed = CustomersDismissed, CustomersLeft = CustomersLeft
+                CustomersServed = CustomersServed, CustomersDismissed = CustomersDismissed, CustomersLeft = CustomersLeft,
+                UnlockCoins = UnlockCoins, MapBought = G.Items(G.Get(G.Get(Save, "map"), "bought")).Length, HalinaOrdersAvailable = Order == null ? 0 : 1
             };
+            foreach (var status in MapStatuses())
+            {
+                string state = StateOf(status);
+                if (state == "Locked") row.SignsLocked++; else if (state == "Soon") row.SignsSoon++; else if (state == "Buyable") row.SignsBuyable++;
+            }
+            row.Goal = GoalId;
+            row.Targets = TargetsInReach();
+            row.IdleCoins = Math.Max(0, Coins - row.Targets);
+            if (row.IdleCoins > MaxIdleCoins) { MaxIdleCoins = row.IdleCoins; MaxIdleDay = row.Day; }
             row.NewUnlocks = string.Join(" ", unlocked.Where(id => Rows.Count > 0 && !RowUnlocks.Contains(id)));
             foreach (string id in unlocked) RowUnlocks.Add(id);
             Rows.Add(row);

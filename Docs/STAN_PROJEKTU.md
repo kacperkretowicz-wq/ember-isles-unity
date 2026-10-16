@@ -1,9 +1,11 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 16.10.2026 — Codex, T24: symulacja 3/7 dni i nowe testy offline; próba Unity bez wyniku XML. Odbiór mapy v3 z 15.10 bez zmian.
+> Ostatnia aktualizacja: 16.10.2026 — Claude, odblokowania mapy (model, symulacja 7 dni, API dla W2; draft PR na bazie #48). Wcześniej tego dnia: Codex, T24. Odbiór mapy v3 z 15.10 bez zmian.
 
 ## Bieżąca faza
+
+**16.10.2026 — odblokowania mapy (Claude, gałąź `claude/odblokowania-mapy` na bazie #48, draft PR, bez merge):** katalog zablokowanych obiektów mapy (`GardenMapUnlocks`: pary rabat, dom L2–L4, szklarnia L1–L3, parcele, miejsca r.5, 20 działek W2 r7, zagrody), stany Hidden/Locked/Soon/Buyable/Unlocked, zakup atomowy, zapis schema 6 z migracją, jeden cel Haliny naraz (`NextGoal`, przerwa 10 min), Halina odpoczywa 45 min po oddanej prośbie. Gra dziś (`MapBuild = Today`) sprzedaje dalej tylko pary — reszta po progu to „Wkrótce”. Nowy wynik: symulacja 7 dni (4 profile wersji × 6 graczy, kolejka klientek, przegląd Haliny) w `Docs/Tests/SYMULACJA_ODBLOKOWANIA.md`; kontrakt dla W2: `Docs/Plan/API_ODBLOKOWAN_W2.md` + `odblokowania-w2.json`. Testy: .NET 69/69, Unity EditMode 179/179 (em-1, XML w `Docs/Evidence/ODBLOKOWANIA/`). Wniosek: gra dziś i plan 1.0 mają za mało celów na monety od D3 (nadmiar ze sprzedaży koszyka, Halina 2–3%); działki W2 wchłaniają nadmiar. Decyzje do Kacpra: `Docs/Plan/MODEL_ODBLOKOWAN.md` §9. Bez scen, grafik i mapy v3.
 
 **16.10.2026 — T24, wynik dokończenia Codex:** 15 wariantów symulacji 3/7 dni, kolejka klientek wyłącznie jako „co jeśli”, poprawiony bilans i raport `Docs/Tests/SYMULACJA_TEMPO.md`. Nowe .NET **51/51 PASS**; Unity próbowano zgodnie z flock/HOME/DISPLAY/force-glcore/batchmode przy 10 GB available, lecz licencja IPC i X display :3 blokują start testów (kod 1, bez XML). Model 90 min: D3 1766 monet, 10 rabat D7; klientki: D3 550 monet, Halina 921, **12 rabat D7 — naruszenie celu**, 519 plonów w koszyku. Skorygowano porównanie 90 z 30 min oraz miary zdarzeń/chwil nowości. Pełny odbiór T24 i nowa walidacja Unity nadal otwarte. Commit kodu `2f360f7` w osobnym Git (oryginalne refs read-only); zwykły push exit 128, DNS GitHub, PR nieutworzony. Pakiet `tempo-ekonomia-final.bundle` i instrukcja `Docs/Evidence/TEMPO/PUBLISH.md` umożliwiają odzyskanie. Oryginalne raporty koordynacji poza writable roots; kopie w `Docs/Evidence/TEMPO/`.
 

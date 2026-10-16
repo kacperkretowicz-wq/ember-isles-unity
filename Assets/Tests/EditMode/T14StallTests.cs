@@ -75,6 +75,9 @@ public class T14StallTests
         return plant;
     }
 
+    // Bieżący schemat zapisu (od odblokowań mapy: 6). Test sprawdza, że stragan go nie zmienia.
+    static int CurrentSchema => (int)T("GardenCultivationClock").GetField("SaveSchema", BindingFlags.Public | BindingFlags.Static).GetValue(null);
+
     static object Six()
     {
         var save = Activator.CreateInstance(T("UnityGardenSave"));
@@ -198,7 +201,7 @@ public class T14StallTests
         Assert.That(F(opened, "ready"), Is.True);
         Assert.That(F(opened, "coins"), Is.EqualTo(8));
         Assert.That(F(save, "coins"), Is.EqualTo(coins));
-        Assert.That(F(save, "schema"), Is.EqualTo(5));
+        Assert.That(F(save, "schema"), Is.EqualTo(CurrentSchema));
     }
 
     [Test]
@@ -370,7 +373,7 @@ public class T14StallTests
         Assert.That(F(repeat, "committed"), Is.False);
         Assert.That(F(save, "coins"), Is.EqualTo(coins + 2));
         var loaded = Reload(save);
-        Assert.That(F(loaded, "schema"), Is.EqualTo(5));
+        Assert.That(F(loaded, "schema"), Is.EqualTo(CurrentSchema));
         Assert.That(F(loaded, "coins"), Is.EqualTo(coins + 2));
         Assert.That(Step(loaded), Is.EqualTo("done"));
         Assert.That(F(Tutorial(loaded), "saleClaimed"), Is.True);

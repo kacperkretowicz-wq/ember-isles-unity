@@ -1,5 +1,7 @@
 # Symulacja tempa — pierwsze 3 dni i kontrola tygodnia (16.10.2026)
 
+> **Uwaga (16.10, odblokowania mapy):** liczby poniżej to wynik PR #48. Odpoczynek Haliny (45 min po oddanej prośbie) i poprawka symulatora (gracz robi prośby Haliny) trochę je zmieniają — np. rozsądny gracz 90 min: D3 1766 → 1992 monet, poziom 5 w D3 (180 min) → D2 (166 min). Aktualne liczby i porównanie: [SYMULACJA_ODBLOKOWANIA.md §7](SYMULACJA_ODBLOKOWANIA.md). Strażnik tempa (`CoreTempoTests`) nadal przechodzi.
+
 Dokończony wycinek T24 porównuje zasady sprzed modelu, obecny model ekonomii i **hipotetyczną kolejkę klientek**. Kolejka działa tylko w symulatorze; nie została wdrożona do gry. Liczby poniżej są nowym wynikiem .NET z kodu po wznowieniu pracy Claude. Parametry modelu pozostają propozycją do odbioru właściciela.
 
 **Nowa walidacja: 51/51 testów offline PASS. Unity EditMode: próba zablokowana przez środowisko, bez XML i bez nowego PASS.** Historyczne 152/152 z `editmode-run2.xml` dotyczy stanu przed kolejką i nowymi testami.

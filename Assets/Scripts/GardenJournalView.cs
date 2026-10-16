@@ -53,12 +53,21 @@ public class GardenJournalView : MonoBehaviour
                 orderDetail.text=order.wish+"\nW koszyku: "+garden.neighborOrders.Have()+"/"+order.count;
                 orderReward.text="Nagroda: "+order.reward+" monet";
                 fulfillButton.interactable=garden.neighborOrders.CanFulfill();
+                if(swapButton)swapButton.interactable=true;
+            }
+            else{
+                // Po oddanej prośbie Halina odpoczywa (GardenNeighborOrderRules); nie ma czego oddać ani wymienić.
+                orderTitle.text="Halina odpoczywa";
+                orderDetail.text=garden.neighborOrders.RestText();
+                orderReward.text="";
+                fulfillButton.interactable=false;
+                if(swapButton)swapButton.interactable=false;
             }
         }
     }
     public void OpenBasket(){garden.ShowTab(1);}
     public void Claim(){if(garden.story.Claim())garden.Status("Halina dziękuje. Otrzymujesz nagrodę za rozdział.");Refresh();}
     public void Fulfill(){if(garden.neighborOrders.Fulfill()){garden.halinaAnimator?.SetTrigger("Greet");garden.Status("Przekazano kwiaty sąsiadce. Dziękuje za pomoc.");}Refresh();}
-    public void Swap(){garden.neighborOrders.Swap();garden.Status("Halina ma inną prośbę. Bez pośpiechu.");Refresh();}
+    public void Swap(){if(garden.neighborOrders.Swap()!=null)garden.Status("Halina ma inną prośbę. Bez pośpiechu.");Refresh();}
     public void CloseToGarden(){garden.CloseSheet();}
 }
