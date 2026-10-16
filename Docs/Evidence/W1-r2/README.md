@@ -41,3 +41,5 @@ ShadowContact, ZoomSheet i DepthRule pobrano przez `git show` z ich gałęzi, be
 3. To podgląd W1. Scena produkcyjna, mapa v3, chronione oryginały i profil gry pozostały nietknięte; Apply=false. HUD/dok, dotyk, animacje, telefon i końcowy odbiór assetu straganu nie są tym wynikiem potwierdzone.
 
 Unity 6000.6.5f1, batchmode/OpenGLCore, `DISPLAY=:3`, `HOME=/home/box`, jeden proces pod wspólnym flock; w kontroli startu 6 GB available. Jeden start otrzymał SIGKILL/137 przed renderem; ponowienie tej samej kompozycji zakończyło się rc=0. Raporty narzędzi uruchamiano osobno na zapisanych PNG, bez nowych kadrów sceny. Środowiskowe błędy audio/cache/licencjonowania i dodatkowej kopii XML do niezapisywalnego katalogu użytkownika są w logach; wskazany XML jest poprawny. Pełne logi i diagnostyka: `/workspace/koordynacja/review/w1-r2/`. Bez nowych pakietów, subagentów, merge i wydatków (0 kredytów).
+
+Kod i pakiet dowodów: **`bb8c6d19a37e8593df9338f661f193019c6347bf`**, wypchnięte na `claude/w1-petla`, draft [PR #40](https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/40). Późniejszy commit dokumentacji zapisuje ten status, bez kolejnej zmiany sceny.
