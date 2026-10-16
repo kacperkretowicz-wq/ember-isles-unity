@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Independent checks of the W2 construction contract, geometry and derivatives."""
+import argparse
+import colorsys
+import hashlib
+import json
+import math
+from collections import Counter,defaultdict
+from pathlib import Path
+
+from PIL import Image
+from prepare import HERE, ROOT, DATA, compose, center, project, read, sha, write, CLUSTERS, visual_box
+
+
+def topology(paths):
+    segments=[(tuple(round(float(c),5) for c in a),tuple(round(float(c),5) for c in b))
+              for p in paths for a,b in zip(p['punkty'],p['punkty'][1:])]
+    nodes={q for s in segments for q in s};hs=[s for s in segments if s[0][1]==s[1][1]];vs=[s for s in segments if s[0][0]==s[1][0]]
+    for a,b in hs:
+        for c,d in vs:
+            if min(a[0],b[0])<=c[0]<=max(a[0],b[0]) and min(c[1],d[1])<=a[1]<=max(c[1],d[1]):nodes.add((c[0],a[1]))
+    xx=defaultdict(set);yy=defaultdict(set)
+    for x,y in nodes:xx[x].add(y);yy[y].add(x)
+    edges=set()
+    for a,b in hs:
+        cuts=sorted(x for x in yy[a[1]] if min(a[0],b[0])<=x<=max(a[0],b[0]))
+        edges.update(((c,a[1]),(d,a[1])) for c,d in zip(cuts,cuts[1:]))
+    for a,b in vs:
+        cuts=sorted(y for y in xx[a[0]] if min(a[1],b[1])<=y<=max(a[1],b[1]))
+        edges.update(((a[0],c),(a[0],d)) for c,d in zip(cuts,cuts[1:]))
+    adjacent=defaultdict(set)
+    for a,b in edges:adjacent[a].add(b);adjacent[b].add(a)
+    seen=set();parts=0
+    for q in adjacent:
+        if q in seen:continue
+        parts+=1;stack=[q];seen.add(q)
+        while stack:
+            for n in adjacent[stack.pop()]-seen:seen.add(n);stack.append(n)
+    counts={n:len(v) for n,v in adjacent.items()};leaves=[n for n,d in counts.items() if d==1]
+    while leaves:
+        n=leaves.pop();counts[n]=0
+        for other in adjacent[n]:
+            if counts[other]>0:
+                counts[other]-=1
+                if counts[other]==1:leaves.append(other)
+    return {'nodes':len(adjacent),'edges':len(edges),'components':parts,'cycles':len(edges)-len(adjacent)+parts,
+            'cycle_nodes':[n for n,d in counts.items() if d>1]}
+
+
+def verify():
+    p=read(DATA/'w2.plan.json');r=read(DATA/'w2.registry.json');m=read(DATA/'build.json')
+    source=read(HERE/'Source/PLAN-r7.json');objects=p['layout_ogrodu']['obiekty'];ids={o['id']:o for o in objects}
+    checks=[]
+    def check(name,ok,detail=''):
+        checks.append({'id':name,'pass':bool(ok),'detail':detail})
+    pp,rr,moves=compose()
+    check('deterministic composition',pp==p and rr==r and moves==m['moves'])
+    check('source plan pinned',sha(HERE/'Source/PLAN-r7.json')==m['source_plan_sha256'])
+    check('source registry pinned',sha(HERE/'Source/rejestr-r7.json')==m['source_registry_sha256'])
+    check('composition hashes',sha(DATA/'w2.plan.json')==m['plan_sha256'] and sha(DATA/'w2.registry.json')==m['registry_sha256'])
+    source_ids={o['id'] for o in source['layout_ogrodu']['obiekty']}
+    check('all r7 identities retained',source_ids<={o['id'] for o in objects})
+    added=[o for o in objects if o['id'] not in source_ids]
+    check('only explicit landscape additions',len(added)==238 and len(objects)<=1300 and all(o.get('w2_dosadzenie') and o['typ']=='dekoracja' for o in added))
+    original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
+    fixed=[o for o in objects if o.get('rola_slotu') not in dict(CLUSTERS)]
+    check('core and reservations unmoved',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony'))
+        for o in fixed if o['id'] not in ('S','W','DB15') and not str(o.get('asset','')).endswith('lock-sign.png')))
+    check('only well and accent moved to clear stall',
+          all((ids[k]['x'],ids[k]['y'])==xy for k,xy in {'W':(4.2,17.0),'DB15':(7.41,16.71)}.items()))
+    oldpaths={o['id']:o for o in source['layout_ogrodu']['sciezki']}
+    newpaths=p['layout_ogrodu']['sciezki']
+    check('r7 road identities widths and targets retained',all(o['szerokosc_kafelki']==oldpaths[o['id']]['szerokosc_kafelki']
+        and o['punkty'][0]==oldpaths[o['id']]['punkty'][0] and o['punkty'][-1]==oldpaths[o['id']]['punkty'][-1] for o in newpaths))
+    check('only west trunk rerouted',all(o==oldpaths[o['id']] for o in newpaths if o['id']!='P7-zachod-laka'))
+    west=next(o for o in newpaths if o['id']=='P7-zachod-laka')
+    check('visible west bend',any(abs(c['bend_world_u'])>=1.5 for c in west['w2_zachodnie_zakrety']))
+    beds=[o for o in objects if o['typ']=='grzadka'];flowers=[o for o in objects if o['typ']=='roslina']
+    check('22 beds / 6 protected',len(beds)==22 and sum(bool(o.get('chroniony')) for o in beds)==6)
+    check('36 protected flower layers inactive',len(flowers)==36 and all(o['chroniony'] and o['stan']=='ukryta' and not o['osobny_sprite'] for o in flowers))
+    check('Basia table retained',ids['T']['chroniony'] and center(ids['T'])==center(original['T']))
+    lots=[o for o in objects if o['typ']=='odblokowanie']
+    signs=[o for o in objects if o.get('rola_slotu')=='tabliczka_lock_sign']
+    check('20 continuous readable parcels',len(lots)==20 and all(o['w2_obrys']['ciagly'] and o['w2_obrys']['wypelnienie']=='#91B16C' for o in lots))
+    check('one W4 sign per parcel',len(signs)==20 and Counter(o['parent'] for o in signs)==Counter({o['id']:1 for o in lots}))
+    numbers=read(DATA/'level-numbers.json')
+    check('level typography provenance',sha(ROOT/numbers['font'])==numbers['font_sha256'] and
+          sha(ROOT/numbers['board'])==numbers['board_sha256'])
+    check('only proposed parcel numbers',set(numbers['levels'])=={str(o['poziom_propozycja_W7']) for o in lots})
+    for level,spec in numbers['levels'].items():
+        image=Image.open(ROOT/spec['asset']).convert('RGBA');alpha=image.getchannel('A');box=alpha.getbbox()
+        occupied=[(x,y) for y in range(512) for x in range(512) if alpha.getpixel((x,y))]
+        check('small number on board '+level,sha(ROOT/spec['asset'])==spec['sha256'] and image.size==(512,512) and
+              list(box)==spec['alpha_bbox_px'] and box[2]-box[0]<=100 and box[3]-box[1]<=100 and
+              all(205<=x<=350 and 95<=y-.5*x<=194 for x,y in occupied),str(box))
+    entries={e['id']:e for e in r['assety']}
+    def intersects(a,b):return a[0]<b[2] and a[2]>b[0] and a[1]<b[3] and a[3]>b[1]
+    all_signs=[o for o in objects if str(o.get('asset','')).endswith('/lock-sign.png')]
+    occluded=[(o['id'],s['id']) for o in objects if o.get('gaj_w2') for s in all_signs
+              if intersects(visual_box(o,entries),visual_box(s,entries))]
+    check('all 21 W4 silhouettes clear of landscape including entrance',len(all_signs)==21 and not occluded,str(occluded))
+    check('all W4 signs unmoved',all(all(s.get(k)==original[s['id']].get(k) for k in ('x','y','w','h')) for s in all_signs))
+    stall=ids['S'];stall_box=visual_box(stall,entries);stall_y=project(center(stall))[1]
+    blockers=[o['id'] for o in objects if o['id']!='S' and o.get('rejestr') in entries and entries[o['rejestr']].get('sprite')
+              and o['typ']!='roslina' and o.get('rysuj',True) and project(o.get('stopy',center(o)))[1]<stall_y
+              and intersects(stall_box,visual_box(o,entries))]
+    check('no foreground sprite bounds cover west stall',not blockers,str(blockers))
+    check('no activity before unlock',all(o['zablokowany'] and o['stan']=='zamkniete' and not any(o['aktywnosc_przed_odblokowaniem'].values()) for o in lots))
+    check('no barn art',not any('barn' in o.get('asset','').lower() for o in objects))
+    # Screen-space cluster radius is a visual constraint beyond base collisions.
+    groups=Counter(o.get('gaj_w2') for o in objects if o.get('rola_slotu')=='gaj')
+    check('14 compact groves / 142 trees including orchards',len(groups)==14 and sum(groups.values())==125 and all(6<=n<=13 for n in groups.values())
+          and sum(o.get('rola_slotu') in ('gaj','drzewo_sadu') for o in objects)==142)
+    source_centres={g['id']:tuple(sum(project(center(original[i]))[k] for i in g['obiekty'])/len(g['obiekty']) for k in (0,1)) for g in p['krajobraz_r7']['gaje']}
+    source_centres.update({k:tuple(v) for k,v in p['w2_budowa']['kepy_podszytu'].items()})
+    check('seven low planting islands',len(p['w2_budowa']['kepy_podszytu'])==7)
+    for role,radius in CLUSTERS:
+        members=[o for o in objects if o.get('rola_slotu')==role]
+        distances=[math.dist(project(center(o)),source_centres[o['gaj_w2']]) for o in members]
+        check('cluster radius '+role,max(distances)<radius+.0001,str(max(distances)))
+        check('clearings in '+role,all(abs(math.atan2(project(center(o))[1]-source_centres[o['gaj_w2']][1],project(center(o))[0]-source_centres[o['gaj_w2']][0]))>.35 for o in members))
+    s,h=ids['S'],ids['G01'];sx,sy=project(center(s));hx,hy=project(center(h))
+    check('west stall outside house axis',s['x']+s['w']<h['x'] and sx<hx-2.2 and math.dist((sx,sy),(hx,hy))<=1.4*4.4)
+    check('west stall owned W4 asset',s['asset']=='Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png' and s['rezerwacja_W4']['brama_klientow']=='G-SW')
+    # Different road curvature/length, no parallel or mirrored pair of trunks.
+    paths={o['id']:o for o in p['layout_ogrodu']['sciezki']}
+    a=paths['P7-zachod-laka']['punkty'];b=paths['P7-polnoc-sad']['punkty']
+    def signature(points):
+        projected=[project(q) for q in points]
+        length=sum(math.dist(x,y) for x,y in zip(projected,projected[1:]))
+        return length,projected
+    la,aa=signature(a);lb,bb=signature(b)
+    check('asymmetric northern roads',abs(la-lb)>.5 and len(a)!=len(b),f'lengths {la:.3f} / {lb:.3f} u; vertices {len(a)} / {len(b)}')
+    graph=topology(newpaths)
+    check('one road network / zero cycles',graph['components']==1 and graph['cycles']==0,str(graph))
+    # Exact source-guid/alpha contracts; no icon or contact-sheet substitution.
+    for e in r['assety']:
+        if not e.get('sprite') or not e.get('do_sceny'):continue
+        asset=ROOT/e['sprite'];meta=Path(str(asset)+'.meta')
+        check('asset '+e['id'],asset.is_file() and meta.is_file() and ('guid: '+e['guid']) in meta.read_text())
+    for rel,provenance in read(HERE/'w4-provenance.json').items():
+        check('W4 copy '+rel,sha(ROOT/rel)==provenance['sha256'] and sha(Path(provenance['source']))==provenance['sha256'])
+    for key,spec in m['shadows'].items():
+        image=Image.open(ROOT/spec['asset']);alpha=image.getchannel('A');cx,cy=spec['center'];w,h=spec['size_u'];x,y=spec['contact']
+        px=int((x-cx+w/2)/w*image.width);py=int((cy+h/2-y)/h*image.height)
+        check('shadow '+key,sha(ROOT/spec['asset'])==spec['sha256'] and alpha.getpixel((px,py))>=180 and
+              abs(spec['cast'][0]/spec['height_u']-.22)<1e-8 and spec['cast'][1]<0)
+    grass=[172/255,210/255,118/255];shadow=[v*f for v,f in zip(grass,[.63,.62,.69])]
+    gh,gs,gv=colorsys.rgb_to_hsv(*grass);sh,ss,sv=colorsys.rgb_to_hsv(*shadow)
+    check('POMIARY shadow colour',abs(gh-sh)*360<=10 and .31<=1-sv/gv<=.43 and .10<=1-ss/gs<=.25,
+          f'delta H {abs(gh-sh)*360:.3f}°, V -{(1-sv/gv)*100:.3f}%, S -{(1-ss/gs)*100:.3f}%')
+    check('roads derivative',sha(ROOT/m['roads']['asset'])==m['roads']['sha256'] and sha(ROOT/m['roads']['source'])==m['roads']['source_sha256'])
+    from preview import projection, density
+    _,coverage=projection();grass=density(coverage)
+    check('empty grass 45-60 percent',grass['pass'],str(grass))
+    provenance=read(HERE/'Validation/POCHODZENIE.json')
+    for rel,digest in provenance['pliki'].items():
+        check('pinned validator '+rel,sha(HERE/'Validation'/rel)==digest)
+    return checks
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('out',type=Path);args=parser.parse_args()
+    checks=verify();result={'pass':all(c['pass'] for c in checks),'PASS':sum(c['pass'] for c in checks),'FAIL':sum(not c['pass'] for c in checks),'checks':checks}
+    write(args.out,result);print(f'W2 dane / geometria / cienie: {result["PASS"]} PASS / {result["FAIL"]} FAIL')
+    for c in checks:
+        if not c['pass']:print('FAIL',c)
+    raise SystemExit(not result['pass'])
+
+
+if __name__=='__main__':main()

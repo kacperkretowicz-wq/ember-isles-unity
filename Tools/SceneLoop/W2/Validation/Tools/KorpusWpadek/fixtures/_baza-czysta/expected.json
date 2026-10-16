@@ -1,0 +1,8 @@
+{
+ "wpadka": "_baza",
+ "opis": "Kontrola: minimalny plan bez wpadek — lint musi dać 0 BŁĘDÓW (wykrywa fałszywe alarmy reguł).",
+ "data": "16.10.2026",
+ "musza_pasc": [],
+ "czysty": true,
+ "csharp_musza_pasc": []
+}

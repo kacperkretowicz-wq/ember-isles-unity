@@ -1,0 +1,1410 @@
+{
+  "schema_version": 1,
+  "status": "Lokalny rejestr planu r7; źródłowe assety i statusy bez zmian.",
+  "siatka": {
+    "tile_width": 1.0,
+    "tile_height": 0.5
+  },
+  "odniesienie": {
+    "asset": "dom",
+    "szerokosc_kafelki": 4.4
+  },
+  "cien_standard": {
+    "kolor": "#ACD276",
+    "alfa": 0.38,
+    "multiply_rgb": [
+      0.62,
+      0.62,
+      0.62
+    ]
+  },
+  "wzorce_ikon": [
+    "Assets/ImportedEmber/Inbox/Icons/",
+    "Assets/ImportedEmber/Inbox/UI/",
+    "Assets/ImportedEmber/Inbox/Map/",
+    "Assets/ImportedEmber/Inbox/Weather/"
+  ],
+  "assety": [
+    {
+      "id": "dom",
+      "nazwa": "Dom",
+      "sprite": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        504,
+        450
+      ],
+      "alfa_px": [
+        4,
+        4,
+        499,
+        445
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 1
+      },
+      "pivot": [
+        0.481,
+        0.361
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        4,
+        4
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "eddd4571ae827ad4d9e9f70d3b4458c1"
+    },
+    {
+      "id": "stragan-archiwalny-r6",
+      "nazwa": "Stragan",
+      "sprite": "Assets/ImportedEmber/Inbox/Buildings/w7-stall-l3_2x-c99063ae6b60.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "r5: wyłącznie odniesienie geometrii placeholdera; nowy asset W4 wymagany, stary sprite wyłączony z renderu.",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        268,
+        262
+      ],
+      "alfa_px": [
+        26,
+        26,
+        241,
+        235
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.41
+      },
+      "pivot": [
+        0.5,
+        0.27
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.8,
+        1.2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "e5f874d3e2b96da4c961ab886daadd08",
+      "uzycie_r5": "tylko_referencja_geometrii"
+    },
+    {
+      "id": "w2-2",
+      "nazwa": "Szklarnia",
+      "sprite": "Assets/ImportedEmber/Inbox/Buildings/w7-greenhouse-l1_2x-729f978d67bf.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        590,
+        450
+      ],
+      "alfa_px": [
+        50,
+        50,
+        539,
+        399
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.65
+      },
+      "pivot": [
+        0.436,
+        0.471
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.8,
+        2.8
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "36339203a6eddd047886146fccf4fb77"
+    },
+    {
+      "id": "w2-3",
+      "nazwa": "Kurnik",
+      "sprite": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        184,
+        218
+      ],
+      "alfa_px": [
+        4,
+        4,
+        179,
+        213
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.55
+      },
+      "pivot": [
+        0.5,
+        0.14
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2,
+        2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3af5a1ce842542c4e9d65d3a10de6f2d"
+    },
+    {
+      "id": "w2-4",
+      "nazwa": "Studnia",
+      "sprite": "Assets/ImportedEmber/estate_a5-04-well.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        180,
+        244
+      ],
+      "alfa_px": [
+        4,
+        4,
+        175,
+        239
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.36
+      },
+      "pivot": [
+        0.5,
+        0.22
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.2,
+        1.0
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6868fff08e7c1ea46b68016314b9ede3"
+    },
+    {
+      "id": "w2-5",
+      "nazwa": "Stół Basi",
+      "sprite": "Assets/ImportedEmber/table.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        116,
+        110
+      ],
+      "alfa_px": [
+        4,
+        4,
+        111,
+        105
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.21
+      },
+      "pivot": [
+        0.5,
+        0.341
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.86,
+        0.86
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "0fc869b58ecff2744b5d539e712ae25b",
+      "rola_mebla": "stol"
+    },
+    {
+      "id": "w2-6",
+      "nazwa": "Ławka",
+      "sprite": "Assets/ImportedEmber/bench.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        140,
+        136
+      ],
+      "alfa_px": [
+        4,
+        4,
+        135,
+        131
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.22
+      },
+      "pivot": [
+        0.536,
+        0.294
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.04,
+        0.51
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3dac5cc60978e7541893f870a020ed42",
+      "rola_mebla": "siedzisko",
+      "kierunek_siedziska": "+y"
+    },
+    {
+      "id": "w2-7",
+      "nazwa": "Krzesło",
+      "sprite": "Assets/ImportedEmber/chair.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        74,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        69,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.14
+      },
+      "pivot": [
+        0.486,
+        0.26
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.61,
+        0.61
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "a49f520f948a08b43a442b652be589b5",
+      "rola_mebla": "siedzisko",
+      "kierunek_siedziska": "-x"
+    },
+    {
+      "id": "w2-8",
+      "nazwa": "Basia",
+      "sprite": "Assets/ImportedEmber/a5-basia-whole.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "npc"
+      ],
+      "rozmiar_px": [
+        160,
+        160
+      ],
+      "alfa_px": [
+        56,
+        21,
+        115,
+        144
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.17
+      },
+      "pivot": [
+        0.4875,
+        0.1
+      ],
+      "kotwica": "stopy",
+      "podstawa": [
+        0.3,
+        0.3
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "7818db8bfcd4d6640af61f5f26a9f665"
+    },
+    {
+      "id": "w2-9",
+      "nazwa": "Rabata 1",
+      "sprite": "Assets/ImportedEmber/bed-frame.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "grzadka"
+      ],
+      "rozmiar_px": [
+        208,
+        160
+      ],
+      "alfa_px": [
+        4,
+        4,
+        203,
+        155
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.33
+      },
+      "pivot": [
+        0.5,
+        0.4375
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.452,
+        1.452
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "2635ad492e6d4544abb00b382675b9b9"
+    },
+    {
+      "id": "w2-10",
+      "nazwa": "Kwiat 1/1",
+      "sprite": "Assets/ImportedEmber/rose-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        10,
+        18,
+        115,
+        119
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "8bb96c4f4bf20a94385e1bcf23d2338d"
+    },
+    {
+      "id": "w2-11",
+      "nazwa": "Kwiat 1/2",
+      "sprite": "Assets/ImportedEmber/daisy-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        14,
+        10,
+        107,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "e9be3c8b6c41e4a4dac1d77e75e686d8"
+    },
+    {
+      "id": "w2-12",
+      "nazwa": "Kwiat 1/3",
+      "sprite": "Assets/ImportedEmber/tulip-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        12,
+        10,
+        109,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "9b3cabc398e03424a9590167e1ad94a0"
+    },
+    {
+      "id": "w2-13",
+      "nazwa": "Kwiat 1/4",
+      "sprite": "Assets/ImportedEmber/sunflower-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        192,
+        192
+      ],
+      "alfa_px": [
+        38,
+        28,
+        163,
+        189
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "7bd1db34b3fdfa5478f8f624642aebac"
+    },
+    {
+      "id": "w2-14",
+      "nazwa": "Kwiat 1/5",
+      "sprite": "Assets/ImportedEmber/marigold-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        4,
+        10,
+        113,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6ad5dc707a0a07441a62186d954fa04d"
+    },
+    {
+      "id": "w2-15",
+      "nazwa": "Kwiat 1/6",
+      "sprite": "Assets/ImportedEmber/bellflower-ready.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "roslina",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        2,
+        10,
+        123,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.16,
+        0.16
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "90d198cbb450b6c46be4f45d690b4745"
+    },
+    {
+      "id": "w2-16",
+      "nazwa": "Brama NW",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "brama",
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        134,
+        140
+      ],
+      "alfa_px": [
+        4,
+        4,
+        129,
+        135
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.16
+      },
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.2,
+        0.2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "23003fbad304f1e4487997846a7e7f3d"
+    },
+    {
+      "id": "w2-17",
+      "nazwa": "Zagroda królików",
+      "sprite": "Assets/ImportedEmber/estate_a5-04-pen-rabbit.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        160,
+        170
+      ],
+      "alfa_px": [
+        4,
+        4,
+        155,
+        165
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.55
+      },
+      "pivot": [
+        0.5,
+        0.247
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2,
+        2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "d7ca4d75cf43af240b1e9af744c582de"
+    },
+    {
+      "id": "w2-18",
+      "nazwa": "Wiata owiec",
+      "sprite": "Assets/ImportedEmber/estate_a5-04-pen-sheep.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        196,
+        202
+      ],
+      "alfa_px": [
+        4,
+        4,
+        191,
+        197
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.6
+      },
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.2,
+        2.2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "080576b1a3b28c54f8f15a1d491f13b4"
+    },
+    {
+      "id": "w2-19",
+      "nazwa": "gold-tree",
+      "sprite": "Assets/ImportedEmber/gold-tree.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        252,
+        246
+      ],
+      "alfa_px": [
+        4,
+        4,
+        247,
+        241
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.3
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.28,
+        0.28
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6f34f52beff02ea4b97484d1a2ce8558"
+    },
+    {
+      "id": "w2-20",
+      "nazwa": "gold-bush",
+      "sprite": "Assets/ImportedEmber/gold-bush.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        130,
+        98
+      ],
+      "alfa_px": [
+        4,
+        4,
+        125,
+        93
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.22
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.35,
+        0.35
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "30e608eb68ff4f7479024616b365dc20"
+    },
+    {
+      "id": "w2-21",
+      "nazwa": "decorations_stone_default",
+      "sprite": "Assets/ImportedEmber/decorations_stone_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        96,
+        78
+      ],
+      "alfa_px": [
+        4,
+        4,
+        91,
+        73
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.15
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.35,
+        0.35
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "38a73712586f55046bc1d08831eb348c"
+    },
+    {
+      "id": "w2-22",
+      "nazwa": "estate_w7-tr-1-pear-summer",
+      "sprite": "Assets/ImportedEmber/estate_w7-tr-1-pear-summer.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        238,
+        318
+      ],
+      "alfa_px": [
+        8,
+        12,
+        233,
+        313
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.3
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.5,
+        0.5
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "504e0b8e0aadcee45acd69ae52e36a10"
+    },
+    {
+      "id": "w2-23",
+      "nazwa": "w7-or-1-fence-sage_2x-180c6f64248d",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/w7-or-1-fence-sage_2x-180c6f64248d.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        104,
+        90
+      ],
+      "alfa_px": [
+        4,
+        4,
+        99,
+        85
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.14
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.12,
+        0.12
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "fcecf103f37d1df418ced5ec0769b371"
+    },
+    {
+      "id": "w2-24",
+      "nazwa": "decorations_stone_bed_variant",
+      "sprite": "Assets/ImportedEmber/decorations_stone_bed_variant.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        140,
+        86
+      ],
+      "alfa_px": [
+        4,
+        4,
+        135,
+        81
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.2
+      },
+      "pivot": [
+        0.5,
+        0.03
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.45,
+        0.3
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "c190c501b0633eb40832f6d1bc821b6f"
+    },
+    {
+      "id": "w2-25",
+      "nazwa": "bed-soil-dry",
+      "sprite": "Assets/ImportedEmber/bed-soil-dry.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        208,
+        160
+      ],
+      "alfa_px": [
+        26,
+        26,
+        181,
+        126
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.33
+      },
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.452,
+        1.452
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "8a05058d8cb27bd4bb7342d8e15c4ff3"
+    },
+    {
+      "id": "w2-26",
+      "nazwa": "estate_a5-03p2-apple-summer",
+      "sprite": "Assets/ImportedEmber/estate_a5-03p2-apple-summer.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "W2-PLAN: propozycja geometrii, do odbioru po W1-r3; pochodzenie w inwentarz.json",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        258,
+        274
+      ],
+      "alfa_px": [
+        10,
+        16,
+        253,
+        269
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.3
+      },
+      "pivot": [
+        0.53488374,
+        0.01459854
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.5,
+        0.5
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "16cd7caa3e7e7c94c83a24a59f669d7f"
+    },
+    {
+      "id": "r6-asset-27",
+      "nazwa": "Staw ozdobny z kamiennym brzegiem",
+      "sprite": "Assets/ImportedEmber/decorations_pond_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R6: istniejący asset; kandydat planu, bez zmiany statusu źródłowego Inbox.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        182,
+        148
+      ],
+      "alfa_px": [
+        4,
+        4,
+        177,
+        143
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.78
+      },
+      "pivot": [
+        0.53846157,
+        0.04054054
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.0,
+        2.0
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "dd1b6ce84ea848d48ba72d5f273dc315"
+    },
+    {
+      "id": "r6-asset-28",
+      "nazwa": "Skupisko kwiatów łąkowych",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R6: istniejący asset; kandydat planu, bez zmiany statusu źródłowego Inbox.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.3
+      },
+      "pivot": [
+        0.4933,
+        0.04
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.35,
+        0.35
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "1ec760632ae44f042a5170e0593485b7"
+    },
+    {
+      "id": "r6-asset-29",
+      "nazwa": "Skupisko kwiatów łąkowych",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R6: istniejący asset; kandydat planu, bez zmiany statusu źródłowego Inbox.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        96
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        91
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.3
+      },
+      "pivot": [
+        0.4917,
+        0.0417
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.35,
+        0.35
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "4cbb683ced7bfa84094b7ea472d665cd"
+    },
+    {
+      "id": "r7-asset-30",
+      "nazwa": "Tabliczka zamkniętej działki W4",
+      "sprite": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Props/lock-sign.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        512,
+        512
+      ],
+      "alfa_px": [
+        59,
+        101,
+        384,
+        478
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.43
+      },
+      "pivot": [
+        0.43359375,
+        0.0625
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.22,
+        0.22
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "c4bf4a7977835549aad3ffabe9a2593c"
+    },
+    {
+      "id": "r7-asset-31",
+      "nazwa": "Stragan W4 L1",
+      "sprite": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        512,
+        512
+      ],
+      "alfa_px": [
+        16,
+        30,
+        481,
+        477
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.41
+      },
+      "pivot": [
+        0.4921875,
+        0.27148438
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.8,
+        1.2
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "34328937fcfd53a19bc27b6132452bcb"
+    },
+    {
+      "id": "r7-asset-32",
+      "nazwa": "Drewniane przęsło na osi x",
+      "sprite": "Assets/ImportedEmber/decorations_fence_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        104,
+        90
+      ],
+      "alfa_px": [
+        4,
+        4,
+        99,
+        85
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.205
+      },
+      "pivot": [
+        0.5054615,
+        0.3134689
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.4,
+        0.12
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "fc84693779ab40244b3f4b6dac548dd5"
+    },
+    {
+      "id": "r7-asset-33",
+      "nazwa": "Drewniane przęsło na osi y",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/fence-straight_2x-c378933525cf.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        134,
+        128
+      ],
+      "alfa_px": [
+        4,
+        4,
+        128,
+        123
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.205
+      },
+      "pivot": [
+        0.1239,
+        0.0312
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.12,
+        1.4
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6a838355e8a715445bd80196fe58b7cf"
+    },
+    {
+      "id": "r7-asset-34",
+      "nazwa": "Krzew dzikiej róży",
+      "sprite": "Assets/ImportedEmber/estate_w7-tr-2-wild_rose_bush-summer.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        182,
+        144
+      ],
+      "alfa_px": [
+        4,
+        4,
+        177,
+        139
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.27
+      },
+      "pivot": [
+        0.5824176,
+        0.027777778
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4,
+        0.4
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6d8209e9f3852364ab68dd86a371412b"
+    },
+    {
+      "id": "r7-asset-35",
+      "nazwa": "Krzew pigwowca",
+      "sprite": "Assets/ImportedEmber/estate_w7-tr-2-quince_bush-summer.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R7: istniejący sprite, kandydat planu; status źródłowy bez zmian.",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        182,
+        148
+      ],
+      "alfa_px": [
+        4,
+        6,
+        177,
+        143
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.26
+      },
+      "pivot": [
+        0.5494506,
+        0.027027028
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4,
+        0.4
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "005da60cc8225e04494b444647551888"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "method": "Procedural Python/Pillow, deterministic seed 41016; no generative AI",
+  "credits_spent": 0,
+  "outline": "#5c3d2e",
+  "ground_projection": "2:1, dx=125 dy=62.5",
+  "references": {
+    "Assets/ImportedEmber/estate_a5-04-pen-chicken.png": "be0e0f4e4552dc2df496d22cd45d938c3eafd514442a1bb62d6313ac9238a262",
+    "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png": "fdcd8e9f8f5ee9cec67e8614c5a96393312bb2601b4cb50715aff006deb05187"
+  },
+  "palette": {
+    "cream": {
+      "color": "#fcefd0",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        51,
+        71
+      ]
+    },
+    "cream_shade": {
+      "color": "#f3caa4",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        31,
+        80
+      ]
+    },
+    "wood": {
+      "color": "#d39c6c",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        36,
+        198
+      ]
+    },
+    "wood_light": {
+      "color": "#f2c59d",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        48,
+        99
+      ]
+    },
+    "wood_dark": {
+      "color": "#a26a47",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        129,
+        18
+      ]
+    },
+    "grain": {
+      "color": "#b67d52",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        31,
+        68
+      ]
+    },
+    "terracotta": {
+      "color": "#f28f58",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        125,
+        26
+      ]
+    },
+    "terracotta_light": {
+      "color": "#fb9c66",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        57,
+        47
+      ]
+    },
+    "terracotta_shade": {
+      "color": "#ce7447",
+      "reference": "Assets/ImportedEmber/estate_a5-04-pen-chicken.png",
+      "pixel_top_left": [
+        141,
+        31
+      ]
+    },
+    "sage": {
+      "color": "#82a460",
+      "reference": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+      "pixel_top_left": [
+        392,
+        256
+      ]
+    },
+    "sage_light": {
+      "color": "#a5cc7a",
+      "reference": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+      "pixel_top_left": [
+        368,
+        288
+      ]
+    },
+    "sage_dark": {
+      "color": "#647147",
+      "reference": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+      "pixel_top_left": [
+        398,
+        304
+      ]
+    }
+  },
+  "license_status": "Autorski rysunek proceduralny w projekcie właściciela; referencje z repo, bez zewnętrznych materiałów",
+  "assets": [
+    {
+      "path": "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
+      "sha256": "7c670b0b6a244b65c4e2698e8a80a0f9ea4f55e2363f295c7fded47e1e1cacb9",
+      "guid": "34328937fcfd53a19bc27b6132452bcb",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_top_left": [
+        14,
+        28,
+        484,
+        480
+      ],
+      "pivot": [
+        0.4921875,
+        0.271484375
+      ],
+      "max_alpha": 255,
+      "shadow": false
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1_shadow.png",
+      "sha256": "7d6f1e00924ed7d130401d25f57b0804cf5a7328ccd9d255b9411726f2facaf3",
+      "guid": "a3d266c1d330570ca47cbe0e2f12887b",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_top_left": [
+        33,
+        271,
+        475,
+        497
+      ],
+      "pivot": [
+        0.4921875,
+        0.271484375
+      ],
+      "max_alpha": 69,
+      "shadow": true
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
+      "sha256": "fe0faec7d83626cb1ef071310aa6cda508c9e174b32e4ba308914e45ceef5cea",
+      "guid": "c4bf4a7977835549aad3ffabe9a2593c",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_top_left": [
+        57,
+        99,
+        387,
+        481
+      ],
+      "pivot": [
+        0.43359375,
+        0.0625
+      ],
+      "max_alpha": 255,
+      "shadow": false
+    },
+    {
+      "path": "Assets/ImportedEmber/Inbox/Props/lock-sign_shadow.png",
+      "sha256": "3a60f3cf627318ac2b672632a29cea528527c3912b7f347d6da536ef2a45fe93",
+      "guid": "d12338b57352557f9c9a414385c6fd56",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_top_left": [
+        174,
+        446,
+        311,
+        499
+      ],
+      "pivot": [
+        0.43359375,
+        0.0625
+      ],
+      "max_alpha": 70,
+      "shadow": true
+    }
+  ],
+  "number_field": {
+    "canvas": "Props/lock-sign.png",
+    "polygon_top_left": [
+      [
+        200,
+        199
+      ],
+      [
+        342,
+        270
+      ],
+      [
+        342,
+        324
+      ],
+      [
+        200,
+        253
+      ]
+    ],
+    "text": "empty"
+  }
+}

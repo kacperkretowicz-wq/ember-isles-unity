@@ -1,0 +1,120 @@
+"""Offline regression of the evidence gate; no synthetic Unity PASS claims."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from PIL import Image
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from finish_review import check_editmode, check_render_identity
+
+
+class BoundedPixelGateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.out=Path(self.temp.name)
+        image=Image.new('RGB',(1080,2340),'#ACD276')
+        for stage in ('','-saved','-reload','-prefab'):
+            image.save(self.out/f'telefon{stage}.png')
+
+    def test_identical_images_pass(self):
+        self.assertTrue(all(c['equal'] and c['within_tolerance'] for c in check_render_identity(self.out).values()))
+
+    def alter(self,stage,pixels,delta):
+        path=self.out/f'telefon-{stage}.png'
+        image=Image.new('RGB',(1080,2340),'#ACD276')
+        for i in range(pixels):image.putpixel((i%1080,i//1080),(172+delta,210,118))
+        image.save(path)
+
+    def test_r7_one_pixel_noise_passes_without_claiming_exact_equality(self):
+        for stage in ('saved','reload','prefab'):
+            with self.subTest(stage=stage):
+                self.alter(stage,1,1)
+                result=check_render_identity(self.out)[stage]
+                self.assertEqual(result,{'equal':False,'changed_pixels':1,'max_channel_delta':1,'within_tolerance':True})
+
+    def test_252_pixels_delta_two_passes_every_stage(self):
+        for stage in ('saved','reload','prefab'):
+            self.alter(stage,252,2)
+        results=check_render_identity(self.out)
+        self.assertTrue(all(c=={'equal':False,'changed_pixels':252,'max_channel_delta':2,'within_tolerance':True}
+                            for c in results.values()))
+
+    def test_one_channel_delta_three_fails_every_stage(self):
+        for stage in ('saved','reload','prefab'):
+            with self.subTest(stage=stage):
+                self.alter(stage,1,3)
+                with self.assertRaisesRegex(AssertionError,'Reload zmienił render'):
+                    check_render_identity(self.out)
+                result=json.loads((self.out/'reload-pixels.json').read_text())[stage]
+                self.assertEqual(result,{'equal':False,'changed_pixels':1,'max_channel_delta':3,'within_tolerance':False})
+                self.alter(stage,0,0)
+
+    def test_253_pixels_delta_one_fails_every_stage(self):
+        for stage in ('saved','reload','prefab'):
+            with self.subTest(stage=stage):
+                self.alter(stage,253,1)
+                with self.assertRaisesRegex(AssertionError,'Reload zmienił render'):
+                    check_render_identity(self.out)
+                result=json.loads((self.out/'reload-pixels.json').read_text())[stage]
+                self.assertFalse(result['within_tolerance'])
+                self.assertEqual(result['changed_pixels'],253)
+                self.alter(stage,0,0)
+
+    def test_wrong_dimensions_fail(self):
+        Image.new('RGB',(108,234)).save(self.out/'telefon-reload.png')
+        with self.assertRaisesRegex(AssertionError,'rozmiar reload'):check_render_identity(self.out)
+
+    def test_missing_prefab_render_fails(self):
+        (self.out/'telefon-prefab.png').unlink()
+        with self.assertRaises(FileNotFoundError):check_render_identity(self.out)
+
+    def test_old_19_case_evidence_is_rejected(self):
+        xml=ET.Element('test-run',result='Passed',failed='0',total='19')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_old_25_case_evidence_is_rejected(self):
+        xml=self.metadata();xml.set('total','25')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_sorting_regression_fails(self):
+        xml=self.metadata()
+        for case in xml.findall('.//test-case'):
+            if case.attrib.get('methodname')=='BuiltWorldSortingIsTotalBeforeTheFirstRender':
+                case.set('methodname','OldSorting')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    @staticmethod
+    def metadata():
+        # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
+        xml=ET.Element('test-run',result='Passed',failed='0',total='28')
+        suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
+        nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
+        methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
+                 'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
+                 'GeneratorKeepsSavedScenesAndTheirDirtyState',
+                 'ParcelSignValidationStillRejectsMissingLevelNumber',
+                 'ParcelSignValidationRejectsAnOversizedMisplacedOrWrongNumber',
+                 'LayoutValidatorRejectsLegacyWorldText',
+                 'CameraSettingsAreRestoredWhenW2RootIsReenabled',
+                 'SavedSceneAndPrefabKeepExactPhonePixels',
+                 'BuiltWorldSortingIsTotalBeforeTheFirstRender',
+                 'LayoutValidatorRejectsWorldSortingDrift']
+        for i in range(28):ET.SubElement(nested if i<10 else suite,'test-case',result='Passed',methodname=methods[i] if i<10 else f'Other{i}')
+        return xml
+
+    def test_complete_nested_metadata_passes(self):
+        check_editmode(self.metadata())
+
+    def test_skipped_regression_fails(self):
+        xml=self.metadata();xml.find('.//test-case').set('result','Skipped')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_regression_fails(self):
+        xml=self.metadata();xml.find('.//test-case').set('methodname','WrongMethod')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+
+if __name__=='__main__':unittest.main()

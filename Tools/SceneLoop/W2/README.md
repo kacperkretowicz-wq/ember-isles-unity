@@ -1,0 +1,269 @@
+# W2 — osobna scena i prefab z r7
+
+## Korekta r7 — warm baseline, ograniczony szum renderu i odtwarzanie stanu
+
+Wejście `odbior-r7-render/editmode.xml`: **26/28 PASS**. Reload zmienia 1 piksel
+z 2527200 o 1/255 w [537,1338]; zimna para render→render bez operacji zmienia
+ten sam piksel tak samo, warm para ma 0 różnic. To dowód szumu zimnego renderu
+silnika. Jedna odrzucana klatka r6 nadal nie wystarczyła po reloadzie.
+
+Każdy domyślny Render (baseline, save, reload, prefab) odrzuca teraz dwie
+klatki przed odczytem; cold pozostaje wyłącznie diagnostyczny. Test i bramka
+PNG stosują jednocześnie max deltę ≤2/255 i ≤0,01% zmienionych pikseli
+(maksymalnie 252 przy 1080×2340, bez zaokrąglania w górę). Warm para bez
+operacji nadal wymaga dokładnej równości. Każda różnica jest mierzona i
+raportowana; `reload_pixels_equal` nie jest ustawiane na true przy szumie.
+RGBA jest mierzone w EditMode, RGB w PNG. Progi trawy, widoczności straganu,
+kompozycja, kamera, sortowanie, walidatory i assety pozostają bez zmian.
+
+Render najpierw przywraca kamerę/maski i zwalnia własny RT, następnie odtwarza
+RenderTexture.active i na samym końcu GL.sRGBWrite. Zagnieżdżone finally
+obejmują też błędy. Regresja izolacji sprawdza oddzielnie każde pole i oba
+stany dynamic resolution/sRGB, odczytane bezpośrednio przed Render. Nie
+porównuje globalnego stanu sprzed SaveScene z późniejszym stanem wejściowym.
+
+**Unity nie uruchamiano.** Nowych 28 EditMode/renderów nie wykonano.
+Backup i wyniki offline: `/workspace/koordynacja/review/w2-budowa/fix-r7-render-state/`.
+Nadrzędny raport: `/workspace/koordynacja/review/w2-budowa/STATUS.md`.
+Poniższe sekcje opisują historię, w tym poprzednią tolerancję 0.
+
+## Korekta r6 — render→render i stały render target, bez Unity
+
+Wejście `odbior-r6-sorting/editmode.xml`: historyczne **27/28 PASS**, ten sam
+FAIL `after explicit group update` mimo unikalnych orderów. Niedeterminizm
+renderu jest hipotezą; r6 nie zapisał miar różnicy.
+
+`W2ReviewRunner.Render` używa ARGB32, sRGB, jednej próbki bez MSAA/HDR/dynamic
+resolution, SolidColor i `GL.Clear` koloru/głębi przed każdym renderem. Domyślnie
+odrzuca jeden render rozgrzewkowy, a dopiero kolejny odczytuje do Texture2D bez
+mipmap. Przywraca także clearFlags, allowMSAA/HDR/dynamic resolution oraz
+GL.sRGBWrite, target i RenderTexture.active. Nie zmienia QualitySettings ani
+importerów. Jawny tryb sRGB zachowuje reguły Unity dla projektu Gamma.
+
+Regresja najpierw przechwytuje dwa zimne rendery bez rozgrzewki i bez
+`UpdateAllSortingGroups`; ich różnica służy diagnostyce. Następnie tworzy
+rozgrzany baseline **bez update grup** i porównuje z następnym pojedynczym
+renderem bez operacji. W obu parach nie ma save/reload ani zmian świata.
+Każda asercja pikseli po update/save/reload/prefabie zawiera liczbę zmienionych
+pikseli, maksymalną deltę kanału RGBA (0–255), bbox (początek lewy-dół, obie
+granice włącznie; `empty` przy zgodności) i wyniki obu par render→render.
+Diagnostyka trafia także do wyjścia NUnit, gdy test przejdzie.
+
+To świadomie zastępuje poprzedni kontrakt „pierwszy zimny Camera.Render po
+Build”. Test unikalnych orderów przed renderem pozostaje. **Tolerancja 0**
+w EditMode i bramce PNG: bez pomiaru i oceny krawędzi brak uzasadnienia do
+dopuszczenia ≤8/255 i ≤0,1% pikseli. Brak etykiet i trawa 45–60% bez zmian.
+
+**Unity nie uruchamiano.** 28 przypadków wymaga nowego odbioru koordynatora,
+np. `odbior-r7-render-determinism` przez istniejący wrapper, w nowym katalogu.
+Backup/dowody: `/workspace/koordynacja/review/w2-budowa/fix-r6-render-determinism/`.
+Poniższe sekcje r5 i wcześniejsze opisują historię.
+
+
+## Korekta r5 — deterministyczna kolejność świata, bez Unity
+
+Wejście `odbior-r5-reload-labels/editmode.xml`: **24/25 PASS**, jedyny FAIL
+`SavedSceneAndPrefabKeepExactPhonePixels`, etap `after explicit group update`
+jeszcze przed zapisem. W planie jest 89 remisów bazowego order / 181 grup,
+w tym identyczne Y. Poprzedni update w helperze renderu nie wystarczył.
+
+`Build` finalizuje wszystkie grupy i samodzielne meshe płotu po utworzeniu
+całej hierarchii, przed zwróceniem kamery. Zachowuje kolejność bazowego DepthOrder,
+następnie Y (grupa: stopy/podstawa; mesh: środek bounds), a dokładne remisy
+rozstrzyga `StringComparer.Ordinal` ID i stały indeks części płotu. Nadaje
+unikalne ordery od 5000 i wywołuje `SortingGroup.UpdateAllSortingGroups()`.
+Lokalne Soil/Visuals/Glazing/liczba i płaszczyzny ziemi/dróg/cieni bez zmian.
+Płot jest w tym samym rankingu, żeby kompresja orderów nie zmieniła jego
+relacji do całego świata. To kontrakt statycznej kompozycji W2; W1 bez zmiany.
+
+LayoutValidator wymaga dokładnego oczekiwanego orderu każdej grupy i mesha;
+nie wymaga już starej kolizyjnej wartości DepthOrder. To zmiana kontraktu
+sortowania z zachowaniem głębi i dodaniem jednoznaczności, bez tolerancji.
+Nowe regresje sprawdzają unikalność przed pierwszym renderem, powtórną budowę,
+zepsuty order grupy/płotu, zapisane wartości i ponowne jawne odświeżenie.
+Asercja identycznych pikseli i tolerancja **0** pozostają. Bramka wymaga
+**28 przypadków** oraz nowych metod, odrzuca stare 25/25.
+
+**Unity nie uruchamiano.** Nowy EditMode, gęstość Camera.Render 45–60%,
+LayoutValidator sceny, obscured=0 i dokładne piksele po save/reload/prefabie
+wymagają odbioru koordynatora w nowym katalogu, np. `odbior-r6-sorting`.
+Nie uruchamiać ponownie w istniejącym `odbior-r5-reload-labels`.
+Backup/dowody tej korekty: `/workspace/koordynacja/review/w2-budowa/fix-r5-sorting/`.
+
+## Bieżąca korekta po odbiorze r4 — 16.10, bez uruchamiania Unity
+
+`odbior-r4-1710/` to historyczny odbiór: 19/19 EditMode, LayoutValidator 0 FAIL,
+59,872032% trawy, stragan obscured=0, **reload FAIL i wygląd NIE**.
+Nowe źródła usuwają wszystkie `TextMesh` nazw/`L…*`. Na 20 oryginalnych
+W4 zostaje wyłącznie mała liczba poziomu, z tego samego fontu Baloo2,
+wypieczona w pochodnym sprite'cie na płótnie 512×512 z tym samym pivotem/skalą.
+10 grafik `Generated/level-7.png`…`level-16.png` ma pochodzenie i hashe
+w `Composition/level-numbers.json`. Liczby są wewnątrz deski, poza kłódką.
+Nie zmieniono proponowanych poziomów/cen ani statusu ekonomii r7.
+
+`W2FarmRoot` odtwarza niezapisywane przez Camera ustawienia CustomAxis/up i
+aspect po OnEnable, także w EditMode. `Render` synchronizuje SortingGroup
+przed Camera.Render; zachowano pierwotną kolejność reload → instancja prefabu →
+wyłączenie instancji → render. Stare różnice obejmują całe pola zasłaniania
+sprite'ów (111714 pikseli >8/255, max 193), więc nie uzasadniają tolerancji AA.
+Związek z kolejką grup wymaga potwierdzenia engine; analiza w `AUDYT-RELOAD.md`.
+
+Runner zapisuje telefon przed zapisem, po zapisie (`telefon-saved.png`), po
+reload oraz z samego prefabu (`telefon-prefab.png`), wraz ze stanami kamery.
+`finish_review.py` wymaga **dokładnie tych samych pikseli, tolerancja 0** we
+wszystkich trzech porównaniach i zapisuje `reload-pixels.json` również przy
+niezgodności. Zestaw to **25 przypadków EditMode, tylko skompilowanych**:
+nowe negatywne kontrole liczby/braku etykiet, lifecycle kamery oraz pełny
+save/reload/prefab. Regresja wymaga też identycznego kadru po jawnym odświeżeniu
+grup i po dezaktywacji dodatkowego prefabu. Liczby nigdy nie liczą się do
+trawy; test porównuje pomiar z włączonymi i wyłączonymi liczbami.
+
+Nowe kontrole offline: PlanLogicValidator **3412 PASS / 0 FAIL**, lint etapy
+0/1 **0 FAIL** (1106 wcześniejszych ostrzeżeń statusów assetów), korpus **14/14**,
+upstream **56+9 PASS**, geometria/pochodne **156/156**, bramka **8/8**,
+czyste regresje C# **8/8**, kompilacja **6 assemblies + 3 W2 z bieżących .rsp i
+analizatorów PASS**. Projekcja PIL: **59,610913% trawy**, bez liczb/tekstu,
+cieni, tintów i proceduralnego płotu. Powtórne prepare: **100 plików
+Composition/Generated identycznych**, **4262 pliki chronione bez zmian**.
+
+Pełne dowody, backup i ograniczenia:
+`/workspace/koordynacja/review/w2-budowa/fix-r4-reload-labels/`.
+**Unity nie uruchamiano. Zastanych .unity/.prefab nie edytowano tekstowo;
+trzeba przebudować je generatorem w kolejnym odbiorze Unity.** Nowy render,
+25/25 EditMode, LayoutValidator sceny, rzeczywiste 45–60%, obscured=0 i ścisły
+reload pozostają do odbioru. Przykładowy nowy katalog (nie uruchomiono):
+
+```bash
+Tools/SceneLoop/review-w2.sh /workspace/koordynacja/review/w2-budowa/odbior-r5-reload-labels
+```
+
+Poniższe sekcje zachowują historię wcześniejszych etapów W2.
+
+Zlecenie 16.10.2026, gałąź `codex/w2-budowa`, baza `1beca6e` (#40).
+Generator **nie edytuje W1, mapy v3, sceny produkcyjnej, importerów oryginałów ani ProjectSettings**.
+
+`Source/` zawiera przypięty PLAN, rejestr, STATUS i telefon r7 oraz manifest W4.
+Pochodna w `Composition/` zachowuje wszystkie 925 ID i dodaje 238 nasadzeń (1163 rekordy), dom, 22 rabaty (6 chronionych),
+36 ukrytych kwiatów, stół Basi, budynki, działki i końce dojść. Statusy assetów oraz
+niezatwierdzona ekonomia nie są awansowane do finalnych.
+
+Poprawki budowy:
+
+- 20 zamkniętych działek ma ciągły obrys i wyraźnie odmienną łąkę, obok zachowanych przęseł r7. Każda ma jedną rzeczywistą tabliczkę W4 z podpisem. Brak produkcji, zbiorów, NPC i zakupów na zamkniętych działkach.
+- Drzewa i krzewy skupione w 14 gajach, z prześwitem po jednej stronie; siedem niskich kęp podszytu przerywa duże puste trawniki. Dodatki: 14 drzew, 98 krzewów, 70 kęp kwiatów i 56 kwietników. Razem z sadami 142 drzewa. Nasadzenia omijają podstawy, drogi, rezerwacje, rdzeń oraz pełny rysunek tabliczek. Wszystkie przesunięcia zapisuje `build.json`.
+- Gęstość po zagęszczeniu: projekcja PIL **59,57985% pustej trawy**, przed korektą 66,0785%. Stałe 1080×2340 i zoom, alfa ≥16/255; cienie, tinty, tekst i proceduralny płot rdzenia wykluczone. `verify.py` wymaga 45–60%. To nie jest render Unity; `W2ReviewRunner` zapisze osobny pomiar `gestosc.json` z Camera.Render i sprawdzi ten sam zakres.
+- Stragan W4 pozostaje w zachodniej zatoce r7 przy P01/P-stall, poza osią domu. W C# wydzielono jawny kontrakt `W2-r7-zachod`; stare reguły NE dla W1 zachowano.
+- Zachodnia droga ma dodatkowe wygięcia między zachowanymi węzłami dojść. Osie są te same dla grafu, kolizji i renderu; jedna sieć, zero cykli. Wspólny, miękki brzeg usuwa wewnętrzne obrysy modułów.
+- Każdy sprite oraz proceduralne przęsło ma osobny kontaktowy cień multiply zielenią: V −38%, H w tolerancji 10°, S −10…25%, prawo–dół, zasięg 0,22 wysokości. Drogi mają mikrostyk. Maska nie zmienia oryginalnych PNG. Referencja: `/workspace/hayday/POMIARY.md`, §11.
+- Rabaty składają ziemię i ramę, szklarnia ramę i szklenie. Chronione kwiaty są nieaktywnymi dziećmi rabat. Instancje korygują pivot przesunięciem; importery pozostają nietknięte.
+
+## Odtworzenie danych bez Unity
+
+```bash
+python3 Tools/SceneLoop/W2/prepare.py
+python3 Tools/SceneLoop/W2/verify.py /tmp/w2-geometry.json
+python3 Tools/SceneLoop/W2/preview.py /tmp/w2-podglad.png
+python3 Tools/SceneLoop/W2/compile.py /tmp/w2-compile --rules
+Tools/SceneLint/build.sh Tools/SceneLoop/W2/Composition/w2.plan.json Tools/SceneLoop/W2/Composition/w2.registry.json
+```
+
+`prepare.py` ma seed 72026 i generuje wyłącznie kompozycję W2 oraz jej nowe pochodne
+w `Assets/Scenes/W2/Generated/`. `w4-provenance.json` potwierdza kopie 4 PNG i ich
+`.meta`; źródłowe GUID zachowano. `Source/W4-manifest.json` zachowuje pochodzenie i
+status licencji autorskiego rysunku W4. Żaden plik danych logowania nie jest wejściem.
+
+`compile.py` używa istniejącego kompilatora/bibliotek Unity, bez uruchomienia Editora.
+Opcja `--rules` wykonuje osiem rzeczywistych kontroli C#, w tym W1 i negatywne
+przypadki W2. Nie wykonuje EditMode ani renderu.
+
+Po poprawce CS0246 kompilacja respektuje bezpośrednie referencje każdego asmdef;
+testy W2 nie otrzymują Newtonsoft ani przechodnich assemblies. Testy czytają
+plan przez `JsonUtility`, a pomiary `Coverage`/`Visibility` mają typowane wyniki
+z zachowanymi polami raportów JSON. Istniejący plugin JSON jest używany wyłącznie
+przez zależne od niego assemblies edytorowe oraz osobny program `RulesTests.cs`
+poza `Assets`. Nie dodano pakietu ani referencji do niego w testowym asmdef.
+
+## Odbiór w środowisku Unity
+
+```bash
+Tools/SceneLoop/review-w2.sh
+```
+
+Domyślne dowody: `/workspace/koordynacja/review/w2-budowa/odbior/`.
+Istniejący katalog wyników nie jest nadpisywany; kolejny podaj jako argument.
+Skrypt wykonuje dane/geometrię, rzeczywisty PlanLogicValidator, przypięty
+SceneLogicLint i korpus 14, następnie EditMode `W2FarmGeneratorTests` (także ochrona tabliczek i pomiar gęstości), Camera.Render
+telefonu 1080×2340 i Całości. Każdy start Unity przechodzi przez `review-batch.sh`
+(wspólny flock, HOME=/home/box, RAM >4 GiB, brak drugiego Unity).
+
+W2FarmGenerator tworzy scenę przez `EditorSceneManager.NewScene(EmptyScene, Additive)`.
+Własny pusty scaffold zapisuje pod unikalną ścieżką sesji W2 **przed** dodaniem
+obiektów; dzięki temu drugi Build nie zapisuje pierwszej budowy i nie trafia na
+ograniczenie Unity dotyczące otwartych scen bez ścieżki. Zapisane sceny wejściowe
+(clean/dirty) pozostają otwarte, bez zapisu. Przy cudzej scenie bez ścieżki generator
+odmawia przed zmianami — użytkownik sam decyduje o jej zapisie. Nie ma fallbacku
+Single na scenach użytkownika. Wyniki zapisuje przez Editor API:
+
+- `Assets/Scenes/W2/W2Farma.unity`
+- `Assets/Scenes/W2/W2Farma.prefab`
+- persistent mesh/material bundle w swoim `Generated/`.
+
+Stare wyniki W2 otrzymują kopię przed zapisem; wcześniejsze bundle pozostają pod
+nową nazwą z zachowanym GUID. Generator nie wyszukuje ani nie zastępuje korzeni W1.
+Nie dodaje sceny do build settings. Wyłącznie przy jednej pustej, czystej scenie
+startowej batch runner tworzy własny bootstrap przez `NewScene(EmptyScene, Single)`
+i nadaje mu ścieżkę sesji. Testy także zaczynają od własnego EmptyScene/Single;
+pozostałe sceny są addytywne. Własne pliki sesji i `.meta` są kopiowane do
+`Path.GetTempPath()/ember-w2-scenes/` przed usunięciem przez AssetDatabase.
+Zapisany wynik nie jest usuwany. Osobno otwarta scena wynikowa blokuje Persist. Menu: `Tools/Ember/W2/Build separate scene and prefab`.
+
+Odbiór wymaga także wszystkich pikseli straganu widocznych w rzeczywistym renderze,
+LayoutValidator, zachowania 6/36/stołu oraz identycznego obrazu po reload sceny.
+Sprawdzany jest również zapis i instancjonowanie prefabu. Dopiero wtedy powstają
+`compare-*.png`, checklista oraz `odbior-automat.json`.
+
+## Stan bieżący i granice
+
+Raport po polsku: `/workspace/koordynacja/review/w2-budowa/STATUS.md`.
+W tym sandboxie **nie uruchamiano Unity**. Natywne `.unity/.prefab`, EditMode, render,
+shader i reload czekają na wykonanie skryptu odbioru. Podgląd PIL służy kontroli
+danych; jest opisany jako PIL i nie zastępuje renderu.
+
+Historyczny pomiar PIL po samym skupieniu zieleni wynosił 66,08% pustej trawy;
+zagęszczenie obniżyło go do 59,57985%. Bieżąca korekta jest opisana poniżej.
+Tintów łąk, cieni i tekstu nie doliczono do zajęcia. Automatyczny PASS logiki nie
+oznacza akceptacji wyglądu. UI, gospodarka, animacje i wydajność urządzenia nie
+są implementowane przez tę scenę budowy. Bez wydatków, pakietów, merge i subagentów.
+
+## Korekta po odbiorze 8/13 EditMode — 16.10
+
+XML `odbior-editmode-5fail/editmode.xml` jest historycznym wynikiem 8 PASS / 5 FAIL.
+Korekta W2 przesuwa tylko sześć nasadzeń kolidujących z rysunkiem drogowskazu,
+studnię W i krzew DB15 zasłaniające stragan. Drogi, kamera, stragan, wszystkie
+tabliczki i chronione obiekty zachowują pozycje. Projekcja PIL po korekcie:
+**59,610913% trawy** (cel 45–60%); to bieżący pomiar zamiast wcześniejszych 66,08%
+oraz 59,57985%. Rysunek W4 służy 20 podpisanym działkom i jednemu drogowskazowi.
+Walidator sprawdza rolę oraz jedną tabliczkę z tekstem na każdego parenta działki;
+ochrona nasadzeń obejmuje wszystkie 21 rysunków. Nowe testy zachowania scen
+zapisanych (clean/dirty) i negatywny test pustego podpisu rozszerzają zestaw do
+16 przypadków. **Nowego EditMode/renderu nie uruchamiano.** Dowody korekty:
+`/workspace/koordynacja/review/w2-budowa/fix-editmode-5fail/`.
+
+## Korekta OneTimeSetUp 0/16 — 16.10
+
+`odbior-editmode-setup/editmode.xml`: wszystkie 16 przypadków przerwane przez
+runtime API `SceneManager.CreateScene`; wcześniejszy wybór tego API był błędny.
+Obecne sceny tworzy/otwiera tylko EditorSceneManager. Nowe regresje bezpiecznego
+odrzucenia scen bez ścieżki (clean/dirty) i renderu przy obcej scenie zwiększają
+zestaw do **19**. `finish_review.py` wymaga pełnego zestawu wraz z tymi metodami;
+stare 13/16 przypadków nie stanowi odbioru bieżących źródeł.
+
+Render używa wolnej maski sceny, bez zmiany rendererów w innych scenach, oraz
+przywraca maski, aspect, targetTexture i RenderTexture.active w `finally`.
+Zmiana kadru Całość ma własne `finally`. Persist zapisuje tylko bundle W2 zamiast
+wywoływać globalne SaveAssets. `Run` odmawia poza batchmode. Tabliczki, stragan,
+osiem wcześniejszych przesunięć, chroniony rdzeń i dane kompozycji bez zmian.
+
+Dowody offline i audyt: `/workspace/koordynacja/review/w2-budowa/fix-editmode-setup/`.
+Nowy wynik Unity/EditMode/renderu nadal wymaga odbioru koordynatora; w tej korekcie
+**nie uruchamiano Unity**.

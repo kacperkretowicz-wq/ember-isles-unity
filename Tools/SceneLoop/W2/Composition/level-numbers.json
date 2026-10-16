@@ -1,0 +1,118 @@
+{
+  "font": "Assets/Fonts/Baloo2-Bold.ttf",
+  "font_sha256": "74eb39ca310bb6040addfc63660e51b443f855804c00bae7405afa6f85292f7a",
+  "board": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
+  "board_sha256": "fe0faec7d83626cb1ef071310aa6cda508c9e174b32e4ba308914e45ceef5cea",
+  "canvas": [
+    512,
+    512
+  ],
+  "centre_px": [
+    278,
+    278
+  ],
+  "glyph_height_px": 56,
+  "levels": {
+    "7": {
+      "asset": "Assets/Scenes/W2/Generated/level-7.png",
+      "sha256": "a9b35ca39ff0cecf6be2be381a4b79794b67d44fc7f973555d8f3baec5afff72",
+      "alpha_bbox_px": [
+        253,
+        245,
+        308,
+        304
+      ]
+    },
+    "8": {
+      "asset": "Assets/Scenes/W2/Generated/level-8.png",
+      "sha256": "6df7b30951eeb7f4d6fa86eee0e3d938a3b538e184f0567ea36cfab544e07a17",
+      "alpha_bbox_px": [
+        250,
+        248,
+        306,
+        309
+      ]
+    },
+    "9": {
+      "asset": "Assets/Scenes/W2/Generated/level-9.png",
+      "sha256": "899ecd494de583d1881dbc02c58a7e9f438ecd0fa3951e9e164183500a63e0a9",
+      "alpha_bbox_px": [
+        249,
+        247,
+        304,
+        307
+      ]
+    },
+    "10": {
+      "asset": "Assets/Scenes/W2/Generated/level-10.png",
+      "sha256": "1b2a99152304b8c055cc1e4ac38caf38c3b31e3a46ab466f159b4b7656e87edf",
+      "alpha_bbox_px": [
+        240,
+        239,
+        322,
+        316
+      ]
+    },
+    "11": {
+      "asset": "Assets/Scenes/W2/Generated/level-11.png",
+      "sha256": "c9a7c6c178fdd51ef1accf8202310c71dcfb21766d35cb1321b4e09d91c522f0",
+      "alpha_bbox_px": [
+        251,
+        242,
+        318,
+        316
+      ]
+    },
+    "12": {
+      "asset": "Assets/Scenes/W2/Generated/level-12.png",
+      "sha256": "6a3a16fa9ab5aff85c907a0f1e9d0cf14364f9a1be4c5899d1799a54c52698a3",
+      "alpha_bbox_px": [
+        243,
+        240,
+        320,
+        318
+      ]
+    },
+    "13": {
+      "asset": "Assets/Scenes/W2/Generated/level-13.png",
+      "sha256": "a22cde5c9c04f8e982fe28e5b7676d8938f80d7025af5d15ba07d6de95e686ad",
+      "alpha_bbox_px": [
+        243,
+        240,
+        320,
+        316
+      ]
+    },
+    "14": {
+      "asset": "Assets/Scenes/W2/Generated/level-14.png",
+      "sha256": "cc4148fcb44f5c328f120dcb1f08a0ca4c162c58f6f091ed4a749aaad68b2d1c",
+      "alpha_bbox_px": [
+        239,
+        237,
+        321,
+        319
+      ]
+    },
+    "15": {
+      "asset": "Assets/Scenes/W2/Generated/level-15.png",
+      "sha256": "4ae3925e096a387dfb3966441f43dbfc12c4f4104a4410f7b5571225c8378832",
+      "alpha_bbox_px": [
+        244,
+        239,
+        323,
+        316
+      ]
+    },
+    "16": {
+      "asset": "Assets/Scenes/W2/Generated/level-16.png",
+      "sha256": "8c04c34e8ed283ec4afdb2c65c06b16d3a360d6b80a510699879c044cedaf59e",
+      "alpha_bbox_px": [
+        241,
+        239,
+        322,
+        317
+      ]
+    }
+  },
+  "note": "Wyłącznie mała liczba na desce W4. Poziomy nadal propozycją r7; bez nazw, L, gwiazdki i cen."
+}

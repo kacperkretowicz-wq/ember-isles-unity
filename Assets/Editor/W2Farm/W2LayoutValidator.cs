@@ -1,0 +1,92 @@
+using System;
+using System.Linq;
+using Ember.SceneBuild;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Ember.W2Farm
+{
+    public static class W2LayoutValidator
+    {
+        // Validate a restored hierarchy against the same source contract without
+        // exposing JSON types to the Unity test assembly.
+        public static LogicReport Check(W2Build source,W2FarmRoot restored)=>Check(new W2Build {
+            Scene=restored.gameObject.scene,Root=restored,Plan=source.Plan,Registry=source.Registry
+        });
+        public static LogicReport Check(W2Build built)
+        {
+            var report=new LogicReport();
+            void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding { Rule="LayoutValidator-W2",Id=id,Pass=ok,Message=message,State="start" });
+            var items=built.Items.ToArray();var plan=(JArray)built.Plan["layout_ogrodu"]["obiekty"];
+            var worldOrders=W2FarmGenerator.WorldSortingOrders(built.Root);
+            Check("sortowanie swiata",worldOrders.All(e=>e.Key is SortingGroup group
+                ?group.sortingLayerID==0&&group.sortingOrder==e.Value
+                :((Renderer)e.Key).sortingLayerID==0&&((Renderer)e.Key).sortingOrder==e.Value),
+                "unikalny order grup i geometrii płotu: głębia, Y, stałe ID; bez remisów zależnych od instanceID");
+            Check("izolacja",built.Root.gameObject.scene==built.Scene&&built.Root.transform.parent==null&&built.Root.geometryPreview,"osobna scena W2, bez runtime ekonomii");
+            Check("identyfikatory",items.Select(i=>i.id).Distinct().Count()==items.Length,"unikalne ID");
+            Check("rabaty",items.Count(i=>i.kind=="grzadka")==22&&items.Count(i=>i.kind=="grzadka"&&i.protectedObject)==6,"22 rabaty, w tym 6 chronionych");
+            Check("ziemia rabat",items.Where(i=>i.kind=="grzadka").All(i=>i.transform.Find("Soil")?.GetComponent<SpriteRenderer>()),"wszystkie 22 ramy mają ziemię, także rabaty zapisane jako warstwy_sprite");
+            Check("szklarnia warstwy",items.Single(i=>i.id=="GH").transform.Find("Glazing")?.GetComponent<SpriteRenderer>(),"rama i szklenie mają wspólne płótno i skalę");
+            var flowers=items.Where(i=>i.kind=="roslina").ToArray();
+            Check("kwiaty",flowers.Length==36&&flowers.All(i=>i.protectedObject&&!i.gameObject.activeSelf&&i.transform.parent.GetComponent<W2SceneItem>()?.kind=="grzadka"),"36 zachowanych nieaktywnych dzieci właściwych rabat");
+            Check("stol",items.Single(i=>i.id=="T").protectedObject,"stół Basi zachowany");
+            foreach(var o in plan.Where(o=>(string)o["typ"]!="granica"))
+            {
+                string id=(string)o["id"];var item=items.SingleOrDefault(i=>i.id==id);
+                var e=built.Registry.Get((string)o["rejestr"]);
+                var p=e?.Anchor=="stopy"&&o["stopy"]!=null?o["stopy"]:new JArray((double)o["x"]+(double)o["w"]/2,(double)o["y"]+(double)o["h"]/2);
+                var expected=W2FarmGenerator.Project((double)p[0],(double)p[1]);
+                Check(id+" kotwica",item&&Vector2.Distance(item.transform.position,expected)<1e-4f,"pozycja z planu, pivot tylko na instancji");
+                if(!item||item.kind=="odblokowanie") continue;
+                Check(id+" cien",item.contactShadow&&Mathf.Abs(item.shadowDarkening-.38f)<.0001f&&item.shadowCast.x>0&&item.shadowCast.y<0&&item.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow","miękki cień multiply zielenią, prawo–dół, V −38%");
+                var group=item.GetComponent<SortingGroup>();
+                Check(id+" sortowanie",group&&worldOrders.TryGetValue(group,out int order)&&group.sortingOrder==order,"Y podstawy/stóp i stałe ID, unikalny order W2");
+            }
+            var lots=items.Where(i=>i.kind=="odblokowanie").ToArray();
+            var fence=items.Where(i=>i.kind=="plot_rdzenia").ToArray();
+            Check("plot rdzenia cienie",fence.Length>=60&&fence.All(i=>i.contactShadow&&i.shadowCast.x>0&&i.shadowCast.y<0&&Mathf.Abs(i.shadowDarkening-.38f)<.0001f&&i.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow"),"każde proceduralne przęsło ma kontaktowy cień multiply");
+            // The entrance waymarker reuses lock-sign.png, but is not a parcel sign.
+            var signPlans=plan.Where(o=>(string)o["rola_slotu"]=="tabliczka_lock_sign").ToArray();
+            Check("dzialki",lots.Length==20&&lots.All(i=>i.locked&&i.GetComponentsInChildren<MeshRenderer>().Length==5),"20 zamkniętych, ciągłych obrysów i wypełnień łąki");
+            Check("tabliczki",signPlans.Length==lots.Length&&signPlans.All(o=>lots.Any(l=>l.id==(string)o["parent"]))&&
+                lots.All(l=>signPlans.Count(o=>(string)o["parent"]==l.id)==1)&&
+                signPlans.All(o=>items.Count(i=>i.id==(string)o["id"]&&i.locked&&i.visual&&
+                    i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true&&
+                    ValidLevelNumber(i,(int)plan.Single(l=>(string)l["id"]==(string)o["parent"])["poziom_propozycja_W7"]))==1),
+                "jedna tabliczka W4 i mała liczba na desce, we wspólnej skali assetu, na działkę");
+            Check("bez etykiet",built.Root.GetComponentsInChildren<TextMesh>(true).Length==0&&
+                items.Count(i=>i.levelNumber)==lots.Length,"brak tekstowych etykiet świata; tylko 20 liczb na tabliczkach");
+            foreach(var lot in plan.Where(o=>(string)o["typ"]=="odblokowanie"))
+                Check((string)lot["id"]+" bez aktywnosci",new[]{"produkcja","zbiory","ruch_npc"}.All(k=>(bool?)lot["aktywnosc_przed_odblokowaniem"]?[k]==false),"zamknięta działka bez produkcji, zbiorów i ruchu NPC");
+            var house=items.Single(i=>i.id=="G01");var stall=items.Single(i=>i.id=="S");
+            Check("stragan zachod",stall.transform.position.x<house.transform.position.x-built.Registry.HouseWidth/2&&stall.footprint.xMax<house.footprint.xMin,"zachodnia droga, poza osią domu");
+            var camera=built.Root.phoneCamera;
+            Check("kamera",camera.orthographic&&camera.transparencySortMode==TransparencySortMode.CustomAxis&&
+                camera.transparencySortAxis==Vector3.up&&Math.Abs(camera.aspect-1080f/2340)<1e-5,"stały telefon 1080×2340 i izometria 2:1");
+            Check("dom w telefonie",InFrame(camera,Visible(house,built.Registry)),"rzeczywista alfa domu w stałym kadrze");
+            Check("stragan w telefonie",InFrame(camera,Visible(stall,built.Registry)),"rzeczywista alfa straganu w stałym kadrze");
+            Check("brak skryptow gry",built.Root.GetComponentsInChildren<MonoBehaviour>(true).All(m=>m is W2SceneItem||m is W2FarmRoot),"brak systemów zapisu, awatara i aktywnej gospodarki");
+            return report;
+        }
+        static bool ValidLevelNumber(W2SceneItem sign,int level)
+        {
+            var number=sign.levelNumber;var visual=sign.visual;
+            return number&&number.enabled&&number.gameObject.activeInHierarchy&&number.sprite&&
+                AssetDatabase.GetAssetPath(number.sprite)==W2FarmGenerator.Generated+"level-"+level+".png"&&
+                number.sprite.rect.size==visual.sprite.rect.size&&number.sprite.pivot==visual.sprite.pivot&&
+                number.transform.parent==sign.transform&&number.sortingOrder==2&&
+                number.transform.localPosition==visual.transform.localPosition&&
+                number.transform.localScale==visual.transform.localScale&&
+                number.transform.localRotation==visual.transform.localRotation;
+        }
+        public static Bounds Visible(W2SceneItem item,AssetRegistry registry)=>PlanSceneBuilder.AlphaBounds(registry,registry.Get(item.registryId),item.transform.position);
+        static bool InFrame(Camera camera,Bounds b)
+        {
+            var a=camera.WorldToViewportPoint(b.min);var z=camera.WorldToViewportPoint(b.max);
+            return a.x>=0&&a.y>=0&&z.x<=1&&z.y<=1;
+        }
+    }
+}
