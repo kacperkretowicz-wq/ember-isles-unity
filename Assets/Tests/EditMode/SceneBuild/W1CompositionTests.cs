@@ -22,7 +22,8 @@ public class W1CompositionTests
             var house=built.Objects.Single(o=>o.Id=="G01");var entry=registry.House;
             var stall=built.Objects.Single(o=>o.Id=="G03");
             var stallPlan=plan.Objects.Single(o=>o.Id=="G03");
-            Assert.That(stall.Anchor,Is.EqualTo(PlanSceneBuilder.W(settings.ToGrid(),stallPlan.BaseCenter)),"rendered stall must occupy its validated W4 footprint");
+            // Anchor override and grid projection can differ by float rounding.
+            Assert.That(Vector2.Distance(stall.Anchor,PlanSceneBuilder.W(settings.ToGrid(),stallPlan.BaseCenter)),Is.LessThanOrEqualTo(1e-3f),"rendered stall must occupy its validated W4 footprint");
             var r4Plan=ScenePlan.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r4.plan.json"));
             foreach(var id in new[]{"G01","G02","G04","G05","G06","G07","G08","G09","A01","A02","A03","A04","A05","A06"})
             {

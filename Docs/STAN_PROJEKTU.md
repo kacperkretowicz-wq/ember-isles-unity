@@ -3,6 +3,11 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1/W4: tolerancja porównania kotwicy w teście
+
+- Na bazie `3872862` poprawiono wyłącznie asercję kotwicy G03 w `W1CompositionTests.LayoutValidator_W1R4_PorchContactAndEveryDecorationHasShadow`: odległość `Vector2.Distance` ≤ `1e-3f` zamiast dokładnej równości. Pozycje, plan, walidator i assety bez zmian.
+- Wcześniejsze XML `review/w4-assets/w1/odbior{,2}/editmode.xml`: 79/80, jedyny FAIL w tej asercji. Nowa symulacja float32 poza Unity odtwarza różnicę `4,76837158203125e-7`; tolerancja ją akceptuje, przesunięcie `0,01` odrzuca. `git diff --check` PASS. **Unity nie uruchamiano na polecenie właściciela; brak nowego wyniku EditMode.** Git metadata read-only, bez commita/push. Polski raport: `/workspace/koordynacja/review/w4-assets/FIX.md`.
+
 ## 16.10.2026 — W4 assety gotowe; integracja W1 czeka na odbiór Unity
 
 - Nowe autorskie PNG RGBA 512×512 i `.meta`: `Inbox/Buildings/w4-stall-l1` oraz `Inbox/Props/lock-sign`, każdy z osobnym `_shadow`. Odtwarzalny Python/Pillow + manifest w `Tools/W4Assets` (gałąź `codex/w4-assets`); paleta kurnika/domu W1, kontur #5c3d2e, rzut 2:1. 4/4 kontroli assetów, identyczne SHA256 po ponownej generacji, unikalne GUID; alfa cieni 69/255 i 70/255. Podglądy obok oryginałów obejrzane. 0 kredytów, nowych pakietów i subagentów.
