@@ -1,0 +1,15 @@
+{
+  "Assets/Scripts/Onboarding/OnboardingData.cs": "1d4decff8dc344ffc4f4d55b483450ef5514987ab69806d328218de6d29dcb42",
+  "Assets/Scripts/Onboarding/OnboardingMachine.cs": "8ece4722a048328da65aeb4a4da57bcbde962aefbb2eb38d99efaf52bfcae37b",
+  "Assets/Scripts/Onboarding/OnboardingValidation.cs": "2713409477c67094b97611fcc24a78ae6a3660c6923e0b622203b6905eaa03c9",
+  "Assets/Tests/EditMode/Onboarding/OnboardingMachineTests.cs": "2967497b994d755edffcc437cfaf243aca2570a7fa7e0922e4dbdad0dc0ff2a5",
+  "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-3-dni.csv": "21b550a363d58ab16589246b830f649458c63f79022e8b1d6167c6d51f64fd7e",
+  "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-3-dni.json": "3b32419b666b38bd366855648d78ef64b8d4825fa2fb5dae94ea1b8b43ff7dbe",
+  "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-konfiguracja.json": "d1cf120c33f2d1bc403bf84b011a301d91696ba378554ce485be6603368ddc44",
+  "Tools/OnboardingSim/Core/Onboarding.Core.csproj": "4d97049d8b0bc8b511e05a696e160c004b87518aa6ee1029c4d9f1a7fa07147e",
+  "Tools/OnboardingSim/OnboardingSim.csproj": "682b2be03f19e1582d0afef28600fa88760006018cbea9c866a12f2bf3a765b4",
+  "Tools/OnboardingSim/Program.cs": "2d210a89fea493d1c020da8804d2f5a54f1a010ea95332cf3d78c934a132e0bf",
+  "Tools/OnboardingSim/SimulationTests.cs": "7a072c71ecedb53cf643f2a38e4e4c7a8110a5b73c4a1ab3fbe08df11c58c81e",
+  "Tools/OnboardingSim/SimulationWorld.cs": "b5fe00ba53b39f4e6c68559e2e8c1bf996d20bc254047ea61f837de84cd9a0c8",
+  "Tools/OnboardingSim/ThreeDaySimulation.cs": "33481b25c6957f66ccbde555df8d2b9b925daaaad032e22d256fb6cce64e9ec2"
+}

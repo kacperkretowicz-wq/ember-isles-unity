@@ -1,0 +1,12 @@
+{
+  "checkedAtUtc": "2026-10-16T18:09:34.713461+00:00",
+  "baseline": "b2a15a2dfa8455bf4009d37ba2545ef85762cc11",
+  "scope": "Wszystkie śledzone Assets, ProjectSettings, Packages, AgentScripts, Tools, mapa v3 i obrazy repo względem HEAD. Pliki LFS porównano po SHA256 oryginalnych bajtów, bez filtra LFS.",
+  "status": "PASS",
+  "counts": {
+    "PASS": 4180
+  },
+  "gitBlobChecks": 2320,
+  "lfsSha256Checks": 1860,
+  "failures": []
+}
