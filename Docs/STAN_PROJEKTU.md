@@ -3,6 +3,13 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — AutoFixLoop (implementacja narzędzia)
+
+- Gałąź `grok/autofix-loop`, baza SceneLogicLint `6eab26b` (#45); zakres: orkiestracja maks. 3 rund i testy z mockami, bez zmian mapy v3 i sceny produkcyjnej.
+- Zaimplementowano `python3 -m Tools.AutoFixLoop`: maks. 3 oceny / 2 poprawki przez izolowane `codex exec`, raport PL, strażnik hash i rollback regresji. Adapter C# buduje wyłącznie niezapisywaną scenę testową i wywołuje API #38/#39/#44/#42. Unity uruchamiane tylko przez `flock`, z kontrolą RAM i jednego procesu, HOME=/home/box.
+- Nowe wyniki: AutoFixLoop 78/78, SceneLogicLint 14/14 PASS; statyczna kompilacja C# PASS. Hash v3/sceny 9/9 zgodny. Unity/renderu nie uruchomiono: rejestr i zależności #39/#44/#42 nie są obecne w bazie; brak odbioru wizualnego. Dowód: `Docs/Evidence/AutoFix/2026-10-16-implementacja/weryfikacja.md`.
+- Bieżący raport i publikacja draft PR do `grok/scene-logic-lint`: `/workspace/koordynacja/review/autofix/STATUS.md`. Wspólne `.git` jest tylko do odczytu; commit/push przez niezależne metadane Git, bez zmian cudzych gałęzi ani scen.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
