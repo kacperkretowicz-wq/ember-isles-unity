@@ -68,7 +68,8 @@ def verify():
     original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
     check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony')))
     check('GH archived with exact source geometry',any(o['id']=='GH' and all(o.get(k)==original['GH'].get(k) for k in ('x','y','w','h','asset')) for o in p['w2_odlozone']) and 'GH' not in ids)
-    check('30 landscape replacements archived',len(archived)==31 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
+    check('30 landscape replacements and remnants archived',len(archived)==32 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
+    check('remnant W7-drogowskaz archived exactly',original['W7-drogowskaz'] in p['w2_odlozone'] and 'W7-drogowskaz' not in ids)
     check('r8 schedule exact',p['harmonogram_odblokowan']==read(HERE/'Source/r8/harmonogram-r8.json'))
     check('r8 bed catalogue exact',p['rabaty_katalog']==source['rabaty_katalog'])
     newpaths=p['layout_ogrodu']['sciezki']
@@ -96,7 +97,17 @@ def verify():
     all_signs=[o for o in objects if str(o.get('asset','')).endswith('/lock-sign.png')]
     occluded=[(o['id'],s['id']) for o in objects if o.get('gaj_w2') for s in all_signs
               if intersects(visual_box(o,entries),visual_box(s,entries))]
-    check('all 21 W4 silhouettes clear of landscape including entrance',len(all_signs)==21 and not occluded,str(occluded))
+    check('all 20 W4 parcel silhouettes clear of landscape',len(all_signs)==20 and not occluded,str(occluded))
+    lot_ids={l['id']:l for l in lots}
+    check('every lock sign has number and parcel',len(all_signs)==20 and all(
+        o.get('rola_slotu')=='tabliczka_lock_sign' and o.get('zablokowany') and
+        o.get('parent') in lot_ids and
+        lot_ids[o['parent']]['tabliczka']['id']==o['id'] and
+        lot_ids[o['parent']]['tabliczka']['poziom']==lot_ids[o['parent']]['poziom_propozycja_W7']>0 and
+        str(lot_ids[o['parent']]['poziom_propozycja_W7']) in numbers['levels'] and
+        len(lot_ids[o['parent']]['wielokat'])>=4 and lot_ids[o['parent']]['w2_obrys']['ciagly'] and
+        any(f.get('parent')==o['parent'] and f.get('rola_slotu')=='plot_dzialki' for f in objects)
+        for o in all_signs))
     left,top,right,bottom=p['definicja_kadru']['granice_rzutowane_XY_u'];pad=(right-left)*18/1080
     for o in objects:
         if o['typ']=='odblokowanie':

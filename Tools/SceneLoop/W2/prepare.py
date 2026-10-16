@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministyczna budowa r10 na danych r8. Bez zmian W1/v3 i oryginałów.
+"""Deterministyczna budowa r11 na danych r8. Bez zmian W1/v3 i oryginałów.
 
 Python/Pillow przygotowuje dane i powierzchnie; C# W2FarmGenerator tworzy natywne
 obiekty sceny/prefabu. Bez AI, pakietów, Unity, losowego stanu globalnego i sekretów.
@@ -157,6 +157,7 @@ def west_road(plan):
 def compose():
     from layout_r9 import arrange, obstacles
     plan = normalize(read(HERE/'Source/r8/PLAN-r8.json'))
+    entrance_source=copy.deepcopy(next(o for o in plan['layout_ogrodu']['obiekty'] if o['id']=='W7-drogowskaz'))
     registry = normalize(read(HERE/'Source/r8/rejestr-r8.json'))
     plan['katalog_odblokowan']=normalize(read(HERE/'Source/r8/katalog-odblokowan-r8.json'))
     plan['harmonogram_odblokowan']=read(HERE/'Source/r8/harmonogram-r8.json')
@@ -307,7 +308,17 @@ def compose():
     spur=next(p for p in plan['layout_ogrodu']['sciezki'] if p['id']=='P-stall')
     spur['punkty']=route([-10,2.75],stall['klient'],objects,spur['szerokosc_kafelki'])
     trim_attachment(spur,[p for p in plan['layout_ogrodu']['sciezki'] if p is not spur])
-    plan['w2_budowa'].update(runda=10,poziomy='kolejno według odległości w kratkach od środka rdzenia (10,10); minima i harmonogram r8 zachowane')
+    # r11: W7-drogowskaz is an entrance waymarker remnant reusing lock-sign.png;
+    # No unlock catalogue/schedule entry exists. Its own approach loses its
+    # only target when the marker is removed; archive both, after planting so
+    # the accepted RNG sequence and every other object/path stay unchanged.
+    drogowskaz=ids['W7-drogowskaz']
+    objects.remove(drogowskaz)
+    plan['w2_odlozone'].append(entrance_source)
+    entrance_path=next(p for p in plan['layout_ogrodu']['sciezki'] if p['id']=='P7-wjazd-zachodni')
+    plan['w2_odlozone_sciezki']=[copy.deepcopy(entrance_path)]
+    plan['layout_ogrodu']['sciezki'].remove(entrance_path)
+    plan['w2_budowa'].update(runda=11,poziomy='kolejno według odległości w kratkach od środka rdzenia (10,10); minima i harmonogram r8 zachowane')
     return plan, registry, moves
 
 
@@ -501,7 +512,7 @@ def main():
               'roads':roads,'shadows':shadows,'moves':moves,
               'shadow_reference':'/workspace/hayday/POMIARY.md §11',
               'r8_inputs':read(HERE/'Source/r8/pochodzenie.json'),
-              'notes':'W2 r10 na r8, bez modyfikacji W1/v3; geometria nie jest odbiorem renderu.'}
+              'notes':'W2 r11 na r8, bez modyfikacji W1/v3; odłożono pozostałość W7-drogowskaz i jej własne dojście P7-wjazd-zachodni; reszta bez zmian; geometria nie jest odbiorem renderu.'}
     write(DATA/'build.json',manifest)
     print(f'W2: {len(p["layout_ogrodu"]["obiekty"])} rekordów, {len(moves)} przesunięć zieleni, {len(shadows)} masek cieni')
 

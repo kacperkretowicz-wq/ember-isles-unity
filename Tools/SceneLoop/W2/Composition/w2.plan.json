@@ -6897,52 +6897,6 @@
         }
       },
       {
-        "id": "W7-drogowskaz",
-        "nazwa": "znacznik wjazdu",
-        "typ": "dekoracja",
-        "x": -8.97354259259259,
-        "y": 15.44564259259259,
-        "w": 0.22,
-        "h": 0.22,
-        "asset": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
-        "rejestr": "r7-asset-30",
-        "stan": "start",
-        "szerokosc_D": 0.43,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "znacznik_wjazdu",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -8.863542407407408,
-            15.555644259259251
-          ],
-          "tie_break": "W7-drogowskaz"
-        },
-        "podejscie": [
-          -7.963542407407408,
-          15.555644259259251
-        ]
-      },
-      {
         "id": "X7-01",
         "nazwa": "Łąka",
         "typ": "odblokowanie",
@@ -62429,66 +62383,6 @@
         }
       },
       {
-        "id": "P7-wjazd-zachodni",
-        "punkty": [
-          [
-            -1.5,
-            11.125
-          ],
-          [
-            -1.5,
-            14.893642592592588
-          ],
-          [
-            -7.7533729629629615,
-            14.893642592592588
-          ],
-          [
-            -7.7533729629629615,
-            14.952
-          ],
-          [
-            -7.963542407407408,
-            14.952
-          ],
-          [
-            -7.963542407407408,
-            15.555644259259251
-          ]
-        ],
-        "szerokosc_max_D": 0.21590909090909088,
-        "asset": "Assets/ImportedEmber/decorations_path_default.png",
-        "warstwa": "Paths",
-        "sortowanie": -200,
-        "forma": "Zachodzące moduły istniejącej ścieżki ziemnej 2:1; jedna zewnętrzna krawędź, bez wewnętrznych obrysów płytek.",
-        "cien": {
-          "tryb": "mikrostyk_wlasnego_sprite",
-          "kontakt": true,
-          "przyciemnienie": 0.38,
-          "warstwa": "GroundEffects"
-        },
-        "szerokosc_kafelki": 0.95,
-        "rola": "droga_glowna_do_domu",
-        "kwant_kafelka": 0.125,
-        "prowadzenie_px": [
-          [
-            95,
-            1040
-          ],
-          [
-            190,
-            1072
-          ]
-        ],
-        "render_modulow": {
-          "zrodlo": "Assets/ImportedEmber/decorations_path_default.png",
-          "krok_ekran_px_max": 2,
-          "laczenie": "unia_alf_i_wspolny_brzeg",
-          "antyalias_sigma_px": 2.5,
-          "graf_render_kolizje": "te_same_punkty_i_szerokosc"
-        }
-      },
-      {
         "id": "P7-polnoc-sad",
         "punkty": [
           [
@@ -73444,6 +73338,52 @@
         ],
         "tie_break": "L7-14-000"
       }
+    },
+    {
+      "id": "W7-drogowskaz",
+      "nazwa": "znacznik wjazdu",
+      "typ": "dekoracja",
+      "x": -10.26769,
+      "y": 16.73979,
+      "w": 0.22,
+      "h": 0.22,
+      "asset": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
+      "rejestr": "r7-asset-30",
+      "stan": "start",
+      "szerokosc_D": 0.43,
+      "rola_dekoracji": "krajobraz",
+      "rola_slotu": "znacznik_wjazdu",
+      "cien": {
+        "tryb": "sylwetka_podstawy",
+        "plik": null,
+        "multiply_rgb": [
+          0.62,
+          0.62,
+          0.62
+        ],
+        "przyciemnienie": 0.38,
+        "dlugosc_wysokosci": 0.22,
+        "kierunek_ekran": [
+          1,
+          0.35
+        ],
+        "miekki_brzeg_px_720": 8,
+        "kontakt": true,
+        "warstwa": "GroundEffects"
+      },
+      "warstwa": "World",
+      "sortowanie": {
+        "po": "Y_podstawy",
+        "kotwica": [
+          -10.157689814814818,
+          16.84979166666666
+        ],
+        "tie_break": "W7-drogowskaz"
+      },
+      "podejscie": [
+        -9.257689814814817,
+        16.84979166666666
+      ]
     }
   ],
   "w2_budowa": {
@@ -73813,7 +73753,7 @@
       45,
       60
     ],
-    "runda": 10,
+    "runda": 11,
     "parcel_moves": [
       {
         "id": "X7-01",
@@ -74069,5 +74009,67 @@
         -5.208210648148146
       ]
     }
-  }
+  },
+  "w2_odlozone_sciezki": [
+    {
+      "id": "P7-wjazd-zachodni",
+      "punkty": [
+        [
+          -1.5,
+          11.125
+        ],
+        [
+          -1.5,
+          14.893642592592588
+        ],
+        [
+          -7.7533729629629615,
+          14.893642592592588
+        ],
+        [
+          -7.7533729629629615,
+          14.952
+        ],
+        [
+          -7.963542407407408,
+          14.952
+        ],
+        [
+          -7.963542407407408,
+          15.555644259259251
+        ]
+      ],
+      "szerokosc_max_D": 0.21590909090909088,
+      "asset": "Assets/ImportedEmber/decorations_path_default.png",
+      "warstwa": "Paths",
+      "sortowanie": -200,
+      "forma": "Zachodzące moduły istniejącej ścieżki ziemnej 2:1; jedna zewnętrzna krawędź, bez wewnętrznych obrysów płytek.",
+      "cien": {
+        "tryb": "mikrostyk_wlasnego_sprite",
+        "kontakt": true,
+        "przyciemnienie": 0.38,
+        "warstwa": "GroundEffects"
+      },
+      "szerokosc_kafelki": 0.95,
+      "rola": "droga_glowna_do_domu",
+      "kwant_kafelka": 0.125,
+      "prowadzenie_px": [
+        [
+          95,
+          1040
+        ],
+        [
+          190,
+          1072
+        ]
+      ],
+      "render_modulow": {
+        "zrodlo": "Assets/ImportedEmber/decorations_path_default.png",
+        "krok_ekran_px_max": 2,
+        "laczenie": "unia_alf_i_wspolny_brzeg",
+        "antyalias_sigma_px": 2.5,
+        "graf_render_kolizje": "te_same_punkty_i_szerokosc"
+      }
+    }
+  ]
 }

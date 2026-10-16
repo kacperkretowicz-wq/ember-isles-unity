@@ -3,6 +3,12 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W2 r11: osierocona tabliczka (offline PASS; bez Unity)
+
+- Samodzielnie przejrzano i poprawiono przerwany diff agy; kopia w `/workspace/koordynacja/review/w2-budowa/r11/before/`. `W7-drogowskaz` w PLAN-r8 to dekoracyjny `znacznik_wjazdu`, bez wpisu w katalogu/harmonogramie. Generator odkłada źródłowy rekord do `w2_odlozone`; jego własne dojście `P7-wjazd-zachodni` do `w2_odlozone_sciezki` (zachowanie drogi bez celu powodowało FAIL C#/lintu). Pozostałe **1295 obiektów / 43 drogi**, poziomy 8–27, kamera, katalog i harmonogram identyczne z r10.
+- Regresja danych/sceny wymaga numeru i widocznej działki dla każdej kłódki, także nieaktywnego sprite'a bez metadanych. Nowe offline: geometria **405/405**, PlanLogic **3808 PASS / 0 FAIL**, regresje C# **27/27**, lint etapy 0/1 **0 FAIL** (1238/0 zastanych ostrzeżeń), korpus **14/14**, Python W2 **26/26**, upstream **56+9 PASS**. Kompilacja **6 assemblies**, **54 EditMode tylko skompilowane**. Trawa PIL **59,286246%**, powtarzalność **152 plików**, ochrona **4414 SHA256 bez zmiany** względem przejętego wejścia. `__pycache__` przywrócone po kopii; poza diffem.
+- **Unity nie uruchamiano.** Historyczne r10c 48/48 nie jest odbiorem r11; nowy render, LayoutValidator sceny i 54/54 wymagają odbioru koordynatora. Dowody, porównanie PIL i decyzja: `r11/` oraz nadrzędny `STATUS.md`. Bez commit/push/merge, odczytu danych logowania, zapisu `.unity/.prefab`, zmian W1/v3 i oryginałów.
+
 ## 16.10.2026 — W2 r10: korekta przestarzałej asercji pozycji S (offline PASS)
 
 - Wejście: `odbior-r10/editmode.xml`, historyczne **47/48 PASS**; jedyny FAIL oczekiwał `S.x=4,7` z r8. `AddedLandscapeKeepsParcelSignsVisibleAndCoreFixed` nadal porównuje wszystkie chronione obiekty z r8; S ma osobne asercje pozycji **(-12,75; 0)** udokumentowanej w README r10 oraz niezmienionych wymiarów/assetu. Regresja sceny zachodniej drogi pozostaje bez zmian.

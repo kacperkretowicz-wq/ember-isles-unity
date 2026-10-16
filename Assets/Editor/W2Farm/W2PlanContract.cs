@@ -18,7 +18,7 @@ namespace Ember.W2Farm
             var catalogue=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json"));
             var report=new LogicReport();
             void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding {
-                Rule="W2-r10",Id=id,Pass=ok,Message=message,State="start" });
+                Rule="W2-r11",Id=id,Pass=ok,Message=message,State="start" });
             var lots=objects.Where(o=>(string)o["typ"]=="odblokowanie").ToArray();
             var house=objects.Single(o=>(string)o["id"]=="G01");var h=Position(house);
             double Distance(JToken o) { return Math.Sqrt(Math.Pow((double)o["x"]+(double)o["w"]/2-10,2)+Math.Pow((double)o["y"]+(double)o["h"]/2-10,2)); }
@@ -28,6 +28,20 @@ namespace Ember.W2Farm
                 (double)o["x"]+(double)o["w"]<=0||(double)o["y"]+(double)o["h"]<=0),"rezerwacje nie wchodzą w chroniony rdzeń 20×20");
             Check("poziomy",lots.Length==20&&levels.Distinct().Count()==20&&levels.Zip(levels.Skip(1),(a,b)=>b>a).All(v=>v),
                 "20 unikalnych poziomów, ściśle rosnących z odległością w kratkach od środka rdzenia (10,10)");
+            var lockSigns=objects.Where(o=>((string)o["asset"])?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
+            Check("klodki z dzialka i numerem",lockSigns.Length==lots.Length&&
+                lots.All(l=>lockSigns.Count(s=>(string)s["parent"]==(string)l["id"])==1)&&
+                lockSigns.All(s=> {
+                    var lot=lots.SingleOrDefault(l=>(string)l["id"]==(string)s["parent"]);
+                    return lot!=null&&(string)s["rola_slotu"]=="tabliczka_lock_sign"&&
+                        (bool?)s["zablokowany"]==true&&(int?)lot["poziom_propozycja_W7"]>0&&
+                        (string)lot["tabliczka"]?["id"]==(string)s["id"]&&
+                        (int?)lot["tabliczka"]?["poziom"]==(int?)lot["poziom_propozycja_W7"]&&
+                        lot["wielokat"] is JArray polygon&&polygon.Count>=4&&
+                        (bool?)lot["w2_obrys"]?["ciagly"]==true&&
+                        objects.Any(f=>(string)f["parent"]==(string)lot["id"]&&(string)f["rola_slotu"]=="plot_dzialki");
+                }),
+                "każda tabliczka kłódki ma numer i powiązaną działkę/ślad");
             var currentCatalogue=p["katalog_odblokowan"]["wpisy"].ToArray();
             int previous=0;
             Check("kolejne poziomy r8",ordered.All(o=> {

@@ -2,7 +2,7 @@
   "seed": 72026,
   "source_plan_sha256": "3d58e97f9ba52aad6d0cb66c3042603f17dc5f52f01e2aa4e0eb587da7c8866a",
   "source_registry_sha256": "c8a3087a63b95e4d8e6ab31288cc9993fd1735382b1106e4e7da201207741bfd",
-  "plan_sha256": "5d8d14b5cc9e6c5270907119865ee2dbe2893214065eb6f8a3d0b075af728b8d",
+  "plan_sha256": "2d033b4b484cb8b06b2d07228b28a5366868b32753880cc8fed137c250b8ce0e",
   "registry_sha256": "dfaff90a8caa025056410a05817eaee34e219668c52dbdc0a705d34f88b0171f",
   "roads": {
     "asset": "Assets/Scenes/W2/Generated/roads.png",
@@ -15,7 +15,7 @@
       57
     ],
     "ppu": 48,
-    "sha256": "b4ddaccdc56e7cb290dfac9dcd203f5317a7c13c062736b926d19e4432ea62ac",
+    "sha256": "3d1ef068f0859c1f68b28190323322dc12815193ab7e63525de6704f2bbb8ffd",
     "source": "Assets/ImportedEmber/decorations_path_default.png",
     "source_sha256": "e1e529d9052d804f85b6e5c0cd913c2b77575ded5e70fde0c1efe846978a68cc",
     "geometry": "te same osie, szerokości i przedłużenia węzłów co PlanLogicValidator"
@@ -11431,5 +11431,5 @@
       "sha256": "4bcd89d4da8fc44a92b0d2ae008eb6bd558eeb04784f8002cf7c4e4c47baedb2"
     }
   },
-  "notes": "W2 r10 na r8, bez modyfikacji W1/v3; geometria nie jest odbiorem renderu."
+  "notes": "W2 r11 na r8, bez modyfikacji W1/v3; odłożono pozostałość W7-drogowskaz i jej własne dojście P7-wjazd-zachodni; reszta bez zmian; geometria nie jest odbiorem renderu."
 }

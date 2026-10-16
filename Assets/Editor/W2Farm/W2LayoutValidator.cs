@@ -52,7 +52,7 @@ namespace Ember.W2Farm
                 "poziomy ściśle rosną z odległością w kratkach od środka rdzenia");
             var fence=items.Where(i=>i.kind=="plot_rdzenia").ToArray();
             Check("plot rdzenia cienie",fence.Length>=60&&fence.All(i=>i.contactShadow&&i.shadowCast.x>0&&i.shadowCast.y<0&&Mathf.Abs(i.shadowDarkening-.38f)<.0001f&&i.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow"),"każde proceduralne przęsło ma kontaktowy cień multiply");
-            // The entrance waymarker reuses lock-sign.png, but is not a parcel sign.
+            // Every lock sprite, including unreferenced/inactive ones, needs a parcel.
             var signPlans=plan.Where(o=>(string)o["rola_slotu"]=="tabliczka_lock_sign").ToArray();
             Check("dzialki",lots.Length==20&&lots.All(i=>i.locked&&i.GetComponentsInChildren<MeshRenderer>().Length==5),"20 zamkniętych, ciągłych obrysów i wypełnień łąki");
             Check("tabliczki",signPlans.Length==lots.Length&&signPlans.All(o=>lots.Any(l=>l.id==(string)o["parent"]))&&
@@ -61,6 +61,8 @@ namespace Ember.W2Farm
                     i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true&&
                     ValidLevelNumber(i,(int)plan.Single(l=>(string)l["id"]==(string)o["parent"])["poziom_propozycja_W7"]))==1),
                 "jedna tabliczka W4 i mała liczba na desce, we wspólnej skali assetu, na działkę");
+            Check("klodki z dzialka i numerem",AllLockSignsHaveParcelAndNumber(built),
+                "każdy rzeczywisty sprite kłódki ma numer poziomu i powiązaną widoczną działkę");
             Check("bez etykiet",built.Root.GetComponentsInChildren<TextMesh>(true).Length==0&&
                 items.Count(i=>i.levelNumber)==lots.Length,"brak tekstowych etykiet świata; tylko 20 liczb na tabliczkach");
             foreach(var lot in plan.Where(o=>(string)o["typ"]=="odblokowanie"))
@@ -99,6 +101,26 @@ namespace Ember.W2Farm
             Check("stragan w telefonie",InFrame(camera,Visible(stall,built.Registry)),"rzeczywista alfa straganu w stałym kadrze");
             Check("brak skryptow gry",built.Root.GetComponentsInChildren<MonoBehaviour>(true).All(m=>m is W2SceneItem||m is W2FarmRoot),"brak systemów zapisu, awatara i aktywnej gospodarki");
             return report;
+        }
+        public static bool AllLockSignsHaveParcelAndNumber(W2Build built)
+        {
+            var items=built.Items.ToArray();var plan=(JArray)built.Plan["layout_ogrodu"]["obiekty"];
+            var lots=items.Where(i=>i.kind=="odblokowanie").ToArray();
+            var sprites=built.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(r=>
+                AssetDatabase.GetAssetPath(r.sprite).EndsWith("/lock-sign.png",StringComparison.Ordinal)).ToArray();
+            return sprites.Length==lots.Length&&items.Count(i=>
+                i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true)==sprites.Length&&
+                sprites.All(r=> {
+                    var sign=r.GetComponentInParent<W2SceneItem>(true);
+                    if(!sign||sign.visual!=r||!r.enabled||!r.gameObject.activeInHierarchy||!sign.locked)return false;
+                    var record=plan.SingleOrDefault(o=>(string)o["id"]==sign.id);
+                    if((string)record?["rola_slotu"]!="tabliczka_lock_sign")return false;
+                    var lot=lots.SingleOrDefault(l=>l.id==(string)record["parent"]);
+                    return lot&&lot.locked&&lot.gameObject.activeInHierarchy&&lot.proposedLevel>0&&
+                        sign.proposedLevel==lot.proposedLevel&&
+                        lot.GetComponentsInChildren<MeshRenderer>().Count(m=>m.enabled&&m.gameObject.activeInHierarchy)==5&&
+                        ValidLevelNumber(sign,lot.proposedLevel);
+                });
         }
         public static bool NoCostLabels(W2FarmRoot root)=>
             root.GetComponentsInChildren<W2SceneItem>(true).All(i=>!i.removalBadge)&&

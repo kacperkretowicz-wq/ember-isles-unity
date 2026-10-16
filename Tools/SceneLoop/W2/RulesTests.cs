@@ -21,7 +21,7 @@ static class W2RulesTests
         var report=PlanLogicValidator.Validate(text,registry);
         Record("W2 rzeczywisty C# 0 FAIL",report.Pass,report.Findings.Count);
         var contract=W2PlanContract.Validate(text,registry);
-        Record("W2 r9 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
+        Record("W2 r11 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
         foreach(var f in contract.Fails)Console.WriteLine(f.Id+": "+f.Message);
         void ContractBroken(string name,Action<JObject> mutate,string expected)
         {
@@ -29,6 +29,24 @@ static class W2RulesTests
             Record(name,result.Fails.Any(f=>f.Id==expected),result.Findings.Count);
         }
         JToken[] Lots(JObject p)=>p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["typ"]=="odblokowanie").ToArray();
+        JToken Sign(JObject p)=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-01-lock");
+        const string lockFinding="klodki z dzialka i numerem";
+        ContractBroken("r11 historyczny W7-drogowskaz odrzucony",p=> {
+            var source=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/PLAN-r8.json"));
+            var remnant=source["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="W7-drogowskaz").DeepClone();
+            remnant["asset"]="Assets/ImportedEmber/Inbox/Props/lock-sign.png";
+            ((JArray)p["layout_ogrodu"]["obiekty"]).Add(remnant);
+        },lockFinding);
+        ContractBroken("r11 brak roli odrzucony",p=>((JObject)Sign(p)).Remove("rola_slotu"),lockFinding);
+        ContractBroken("r11 brak parenta odrzucony",p=>((JObject)Sign(p)).Remove("parent"),lockFinding);
+        ContractBroken("r11 nieistniejaca dzialka odrzucona",p=>Sign(p)["parent"]="missing",lockFinding);
+        ContractBroken("r11 duplikat powiazania odrzucony",p=>Sign(p)["parent"]="X7-02",lockFinding);
+        ContractBroken("r11 brak numeru odrzucony",p=>Lots(p)[0]["tabliczka"]["poziom"]=0,lockFinding);
+        ContractBroken("r11 brak sladu odrzucony",p=>Lots(p)[0]["wielokat"]=new JArray(),lockFinding);
+        ContractBroken("r11 nieciagly obrys odrzucony",p=>Lots(p)[0]["w2_obrys"]["ciagly"]=false,lockFinding);
+        ContractBroken("r11 brak plotu odrzucony",p=> {
+            foreach(var fence in p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["parent"]=="X7-01"&&(string)o["rola_slotu"]=="plot_dzialki").ToArray())fence.Remove();
+        },lockFinding);
         ContractBroken("duplikat poziomu odrzucony",p=>Lots(p)[0]["poziom_propozycja_W7"]=Lots(p)[1]["poziom_propozycja_W7"].DeepClone(),"poziomy");
         ContractBroken("odwrotna kolejnosc poziomow odrzucona",p=> {
             var lots=Lots(p);var a=lots[0]["poziom_propozycja_W7"].DeepClone();lots[0]["poziom_propozycja_W7"]=lots[1]["poziom_propozycja_W7"].DeepClone();lots[1]["poziom_propozycja_W7"]=a;

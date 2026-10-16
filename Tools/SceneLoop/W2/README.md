@@ -1,4 +1,23 @@
-# W2 — budowa r10 na planie r8
+# W2 — budowa r11 na planie r8
+
+## Runda r11 — pozostałość tabliczki przy lewej krawędzi
+
+`PLAN-r8.json` zawiera `W7-drogowskaz` jako dekoracyjny `znacznik_wjazdu`,
+z grafiką `lock-sign.png`, bez parenta i poziomu. Nie ma go w katalogu odblokowań
+ani harmonogramie r8: to pozostałość, nie zablokowany budynek/system. Generator
+odkłada źródłowy rekord do `w2_odlozone`. Jego własne dojście `P7-wjazd-zachodni`
+traci jedyny cel (potwierdzone przez C# i lint), więc trafia do
+`w2_odlozone_sciezki`, z dokładną geometrią r10. Operacja jest po losowaniu zieleni.
+Pozostałe 1295 obiektów i 43 drogi, poziomy 8–27, kamera, cienie i katalog bez zmian.
+
+Każda kłódka musi mieć numer zgodny z poziomem powiązanej działki oraz widoczny
+obrys/płot. Kontrakt danych wymaga relacji 1:1 i pełnego śladu; LayoutValidator
+sprawdza też rzeczywiste sprite'y, w tym nieaktywne i bez metadanych.
+Regresje odrzucają przywrócenie W7, brak numeru/parenta/śladu, duplikat relacji
+i dodatkowy sprite kłódki. Bramka wymaga **54 przypadków EditMode**, w tym r11;
+tutaj testy sceny tylko kompilujemy. **Unity nie uruchamiano.**
+Dowody i decyzja: `/workspace/koordynacja/review/w2-budowa/r11/` oraz nadrzędny
+`STATUS.md`. Poniższe sekcje zachowują historię.
 
 ## Runda r10 — dokładnie trzy korekty, bez Unity
 

@@ -107,6 +107,44 @@ public sealed class W2FarmGeneratorTests
     [Test] public void R10SceneHasNoObstacleCostLabels()
     { Assert.That(W2LayoutValidator.NoCostLabels(built.Root),Is.True); }
 
+    [Test] public void R11EveryLockSignHasNumberAndParcel()
+    {
+        Assert.That(built.Items.Any(i=>i.id=="W7-drogowskaz"),Is.False);
+        Assert.That(W2LayoutValidator.AllLockSignsHaveParcelAndNumber(built),Is.True);
+    }
+
+    [TestCase("bare")] [TestCase("inactive")] [TestCase("metadata")] [TestCase("fake-parent")]
+    public void R11RejectsOrphanLockSpriteEvenInactiveOrUnreferenced(string mutation)
+    {
+        var go=new GameObject("orphan lock");go.transform.SetParent(built.Root.transform);
+        try {
+            go.AddComponent<SpriteRenderer>().sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ImportedEmber/Inbox/Props/lock-sign.png");
+            Assert.That(go.GetComponent<SpriteRenderer>().sprite,Is.Not.Null);
+            if(mutation=="metadata") {
+                var item=go.AddComponent<W2SceneItem>();item.id="W7-drogowskaz";
+                item.sourceAsset="Assets/ImportedEmber/Inbox/Props/lock-sign.png";
+                item.registryId=built.Items.Single(i=>i.id=="X7-01-lock").registryId;
+                item.visual=go.GetComponent<SpriteRenderer>();
+            }
+            if(mutation=="fake-parent")go.transform.SetParent(built.Items.Single(i=>i.id=="X7-01-lock").transform);
+            if(mutation=="inactive")go.SetActive(false);
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="klodki z dzialka i numerem"),Is.True);
+        }
+        finally { Object.DestroyImmediate(go); }
+    }
+
+    [Test] public void R11RejectsLockWithoutVisibleParcelTrace()
+    {
+        var lot=built.Items.Single(i=>i.id=="X7-01");
+        var meshes=lot.GetComponentsInChildren<MeshRenderer>();
+        var enabled=meshes.Select(m=>m.enabled).ToArray();
+        try {
+            foreach(var mesh in meshes)mesh.enabled=false;
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="klodki z dzialka i numerem"),Is.True);
+        }
+        finally { for(int i=0;i<meshes.Length;i++)meshes[i].enabled=enabled[i]; }
+    }
+
     [TestCase(false,false)] [TestCase(true,false)] [TestCase(true,true)]
     public void R10RejectsCostLabelEvenInactiveOrUnreferenced(bool inactive,bool unreferenced)
     {
@@ -203,6 +241,7 @@ public sealed class W2FarmGeneratorTests
             sign.levelNumber=null;
             var report=W2LayoutValidator.Check(built);
             Assert.That(report.Fails.Any(f=>f.Id=="tabliczki"),Is.True,report.ToText());
+            Assert.That(report.Fails.Any(f=>f.Id=="klodki z dzialka i numerem"),Is.True,report.ToText());
         }
         finally { sign.levelNumber=before; }
     }

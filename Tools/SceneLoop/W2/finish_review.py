@@ -27,9 +27,9 @@ def compare(left,right,path):
 
 def check_editmode(xml):
     assert xml.attrib.get('result')=='Passed' and int(xml.attrib.get('failed',0))==0,xml.attrib
-    assert int(xml.attrib.get('total',0))>=48,xml.attrib
+    assert int(xml.attrib.get('total',0))>=54,xml.attrib
     cases=xml.findall(".//test-suite[@type='TestFixture'][@name='W2FarmGeneratorTests']//test-case")
-    assert len(cases)>=48 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r10'
+    assert len(cases)>=54 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r11'
     methods={c.attrib.get('methodname') for c in cases}
     assert {'UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
             'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
@@ -48,7 +48,10 @@ def check_editmode(xml):
             'R10SceneHasNoObstacleCostLabels',
             'R10RejectsCostLabelEvenInactiveOrUnreferenced',
             'R10CoreDistanceLevelsAreStrictlyIncreasing',
-            'R10StallRejectsHouseCornerAndDistanceFromWestRoad'}<=methods,methods
+            'R10StallRejectsHouseCornerAndDistanceFromWestRoad',
+            'R11EveryLockSignHasNumberAndParcel',
+            'R11RejectsOrphanLockSpriteEvenInactiveOrUnreferenced',
+            'R11RejectsLockWithoutVisibleParcelTrace'}<=methods,methods
 
 
 def check_render_identity(out):
