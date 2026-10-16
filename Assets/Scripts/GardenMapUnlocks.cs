@@ -66,6 +66,8 @@ public sealed class GardenMapBuild
     public static readonly GardenMapBuild Today = new GardenMapBuild("gra dziś", false, false, false, GardenMapUnlocks.BedsSystem);
     // Plan 1.0 (D24, biblia r.10): dom L2, szklarnia L1, parcela 2. Materiałów do parceli nie ma skąd wziąć (brak tablicy dostaw).
     public static readonly GardenMapBuild Plan10 = new GardenMapBuild("plan 1.0", false, false, false, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele");
+    // „Co jeśli” do pytania 4 (MODEL_ODBLOKOWAN.md §9): plan 1.0, ale parcela 2 za same monety, dopóki nie ma tablicy dostaw.
+    public static readonly GardenMapBuild Plan10NoMaterials = new GardenMapBuild("plan 1.0, parcela bez materiałów", false, false, true, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele");
     // „Co jeśli” planu W2 r7: plan 1.0 + 20 działek W2 po cenach r7 (bez materiałów i bez treści po premierze).
     public static readonly GardenMapBuild PlanW2 = new GardenMapBuild("plan 1.0 + działki W2", false, true, false, GardenMapUnlocks.BedsSystem, "dom", "szklarnia", "parcele",
         "rozszerzenie", "pola", "sad", "warsztat_materialow", "warsztat_bukietow", "targ", "stodola");
@@ -106,6 +108,9 @@ public static class GardenMapUnlocks
     public const int StartBeds = 6, MaxBeds = 24;
     // Kolejny poziom budynku pojawia się tyle stopni przed progiem zakupu (HAYDAY_ZASADY 32: wcześniej, nie wszystko naraz).
     public const int UpgradeLead = 2;
+    // Halina proponuje kolejne miejsce (NextGoal) najwcześniej tyle minut gry po poprzedniej nowości — gatunku, parze, miejscu
+    // (arch §8 „Tempo”: jedna nowość co 10–15 min; „inne czekają”). Reguła prezentacji dla Haliny/HUD; tabliczki zostają na mapie.
+    public const int GoalPauseMinutes = 10;
 
     const string PairSource = "cena: plan r.3.3; stopień: T24";
     const string PlanSource = "plan (biblia, arch §8) = JS ef5bec0";
@@ -130,6 +135,10 @@ public static class GardenMapUnlocks
         ("X7-19", "Sad", "sad", 16, 2000), ("X7-20", "Łąka", "rozszerzenie", 16, 2250),
     };
 
+    // Rabaty 7–22 planu W2 r7 (layout_ogrodu.obiekty: „Rabata uzupełniająca 7–14”, U7-1…6, V7-1…2) przypisane parom po kolei.
+    // Propozycja: R11+L1 leżą w dwóch różnych grupach po 3 rabaty; para 23–24 nie ma miejsca w r7 (Docs/Plan/API_ODBLOKOWAN_W2.md).
+    static readonly string[] W2PairBeds = { "A1+A2", "R9+R10", "R11+L1", "L2+M1", "U7-1+U7-2", "U7-3+U7-4", "U7-5+U7-6", "V7-1+V7-2", "" };
+
     static readonly GardenMapUnlock[] Entries = BuildCatalog();
     static readonly Dictionary<string, GardenMapUnlock> ById = Index();
 
@@ -141,7 +150,7 @@ public static class GardenMapUnlocks
         {
             int beds = count + 2;
             list.Add(new GardenMapUnlock(PairId(beds), Pair, BedsSystem, "Rabaty " + (count + 1) + "–" + beds, GardenEconomyModel.PlotPairLevel(count), PairPrice(count), 1,
-                Release10, PairSource, count == StartBeds ? "G09" : "", count == StartBeds ? null : new[] { PairId(count) }, beds: beds));
+                Release10, PairSource, W2PairBeds[(count - StartBeds) / 2], count == StartBeds ? null : new[] { PairId(count) }, beds: beds));
         }
         // Budynki na działce (biblia GENERATED:BUILDINGS, house.js, greenhouse.js).
         list.Add(new GardenMapUnlock("szklarnia-1", Building, "szklarnia", "Tunel foliowy", 5, 420, 1, Release10, PlanSource, "GH"));
@@ -296,6 +305,33 @@ public static class GardenMapUnlocks
         return list;
     }
 
+    /// <summary>
+    /// Jeden bieżący cel rozwoju dla Haliny i HUD (arch §8: „jeden widoczny bieżący cel”; „jedno miejsce dostaje pełne
+    /// odsłonięcie, inne czekają”). Najpierw to, co można kupić: para rabat, potem najniższy stopień, potem kolejność katalogu —
+    /// cel nie zmienia się, dopóki gracz go nie kupi (wyjątek: nowa para). Gdy nic nie jest do kupienia: najbliższa tabliczka
+    /// „od stopnia X”, którą ta wersja gry sprzeda (Halina zapowiada miejsce przed odsłonięciem). „Wkrótce” nie jest celem.
+    /// Pozostałe wpisy dalej mają tabliczki na mapie i da się je kupić dotykiem. Brak celu = null.
+    /// </summary>
+    public static GardenMapStatus? NextGoal(UnityGardenSave save, GardenMapBuild build)
+    {
+        if (save == null) throw new ArgumentNullException(nameof(save));
+        build ??= GardenMapBuild.Today;
+        GardenMapStatus? goal = null;
+        (int group, int first, int second, int index) best = (int.MaxValue, 0, 0, 0);
+        for (int i = 0; i < Entries.Length; i++)
+        {
+            var entry = Entries[i];
+            var status = Status(save, entry, build);
+            int pair = entry.kind == Pair ? 0 : 1;
+            (int group, int first, int second, int index) key;
+            if (status.state == GardenMapUnlockState.Buyable) key = (0, pair, entry.level, i);
+            else if (status.state == GardenMapUnlockState.Locked && Offered(entry, build)) key = (1, entry.level, pair, i);
+            else continue;
+            if (key.CompareTo(best) < 0) { best = key; goal = status; }
+        }
+        return goal;
+    }
+
     // ---------- zakup ----------
     /// <summary>
     /// Kupuje wpis (bez par). Albo zmienia monety i dopisuje zakup, albo nie zmienia niczego.
@@ -345,6 +381,7 @@ public static class GardenMapUnlocks
         json.Append("  \"zrodlo\": \"Assets/Scripts/GardenMapUnlocks.cs\",\n");
         json.Append("  \"stany\": [\"Hidden\", \"Locked\", \"Soon\", \"Buyable\", \"Unlocked\"],\n");
         json.Append("  \"rodzaje\": [\"").Append(Pair).Append("\", \"").Append(Building).Append("\", \"").Append(Parcel).Append("\", \"").Append(Place).Append("\", \"").Append(Lot).Append("\"],\n");
+        json.Append("  \"cel_haliny\": \"NextGoal: najpierw do kupienia (para, potem najniższy stopień, potem kolejność wpisów), inaczej najbliższa tabliczka od stopnia; Wkrótce nie jest celem\",\n");
         json.Append("  \"wpisy\": [\n");
         for (int i = 0; i < Entries.Length; i++)
         {

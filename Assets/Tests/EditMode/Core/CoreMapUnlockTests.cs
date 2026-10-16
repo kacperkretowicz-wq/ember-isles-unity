@@ -84,6 +84,8 @@ namespace Ogrodek.Tests.Core
                 Assert.That(Int(pairs[i], "beds"), Is.EqualTo(8 + 2 * i));
             }
             Assert.That(pairs.Sum(e => Int(e, "coins")), Is.EqualTo(1800), "biblia r.3.3: łącznie od 6");
+            // Pary na rabatach 7–22 planu W2 r7 (propozycja przypisania, API_ODBLOKOWAN_W2.md); para 23–24 nie ma miejsca w r7.
+            Assert.That(pairs.Select(e => Text(e, "w2")), Is.EqualTo(new[] { "A1+A2", "R9+R10", "R11+L1", "L2+M1", "U7-1+U7-2", "U7-3+U7-4", "U7-5+U7-6", "V7-1+V7-2", "" }));
             // Budynki i parcele: tabele GENERATED:BUILDINGS biblii = house.js, greenhouse.js, land.js @ ef5bec0.
             var plan = new Dictionary<string, (int level, int coins, int plank, int stone, int rope)>
             {
@@ -183,6 +185,36 @@ namespace Ogrodek.Tests.Core
         }
 
         [Test]
+        public void HalinaShowsOneGoalAtATime()
+        {
+            // arch §8: jeden widoczny bieżący cel; „jedno miejsce dostaje pełne odsłonięcie, inne czekają”.
+            string Goal(object save, string build)
+            {
+                var goal = G.Call("GardenMapUnlocks", "NextGoal", save, Build(build));
+                return goal == null ? null : G.Get<string>(goal, "id") + ":" + G.Get(goal, "state");
+            }
+            Assert.That(Goal(SaveAt(1), "Plan10"), Is.EqualTo("para-08:Buyable"), "po samouczku: pierwsza para (arch §8 dzień 1)");
+            Assert.That(Goal(SaveAt(1, beds: 8), "Plan10"), Is.EqualTo("para-10:Locked"), "nic do kupienia: najbliższa tabliczka");
+            Assert.That(Goal(SaveAt(4, beds: 10), "Plan10"), Is.EqualTo("szklarnia-1:Locked"), "para 11–12 od stopnia 10, szklarnia od 5");
+            var five = SaveAt(5, beds: 10, coins: 0);
+            Assert.That(Goal(five, "Plan10"), Is.EqualTo("szklarnia-1:Buyable"), "szklarnia i dom L2 na stopniu 5: najpierw szklarnia (arch §8 dzień 3)");
+            Assert.That(State(five, "dom-2", "Plan10"), Is.EqualTo("Buyable"), "dom czeka, ale dalej ma tabliczkę z ceną");
+            Own(five, "szklarnia-1");
+            Assert.That(Goal(five, "Plan10"), Is.EqualTo("dom-2:Buyable"), "cel zmienia się dopiero po zakupie");
+            Own(five, "dom-2");
+            Assert.That(Goal(five, "Plan10"), Is.EqualTo("para-12:Locked"), "parcela 2 bez dostaw to „Wkrótce”, nie cel");
+            Assert.That(Goal(five, "Plan10NoMaterials"), Is.EqualTo("parcela-2:Locked"));
+            Assert.That(Goal(SaveAt(10, beds: 10), "Plan10"), Is.EqualTo("para-12:Buyable"), "nowa para wyprzedza starsze cele");
+            Assert.That(Goal(SaveAt(1, beds: 8), "Today"), Is.EqualTo("para-10:Locked"), "gra dziś: tylko pary");
+            Assert.That(Goal(SaveAt(23, beds: 24), "Today"), Is.Null, "24 rabaty i brak innych systemów: brak celu");
+            var lots = SaveAt(9, beds: 10);
+            Own(lots, "szklarnia-1", "dom-2");
+            Assert.That(Goal(lots, "PlanW2"), Is.EqualTo("w2-X7-11:Buyable"), "W2: najpierw działka z najniższym stopniem (targ, 7)");
+            Own(lots, "w2-X7-11");
+            Assert.That(Goal(lots, "PlanW2"), Is.EqualTo("w2-X7-12:Buyable"), "potem stopień 8, choć X7-09 (stopień 9) jest tańsza");
+        }
+
+        [Test]
         public void ParcelWaitsForDeliveriesOfMaterials()
         {
             var save = SaveAt(8);
@@ -191,6 +223,9 @@ namespace Ogrodek.Tests.Core
             Assert.That(Reason(save, "parcela-2", "Plan10"), Does.Contain("Dostawy jeszcze nie działają"));
             Assert.That(State(save, "parcela-2", "Full"), Is.EqualTo("Buyable"));
             Assert.That(Sign(save, "parcela-2", "Full"), Is.EqualTo("900 monet + 3 deski, 2 kamienie, 1 sznurek"));
+            // Pytanie 4: „co jeśli” parcela za same monety, dopóki nie ma tablicy dostaw. Po premierze dalej „Wkrótce”.
+            Assert.That(State(save, "parcela-2", "Plan10NoMaterials"), Is.EqualTo("Buyable"));
+            Assert.That(State(SaveAt(13), "parcela-3", "Plan10NoMaterials"), Is.EqualTo("Hidden"), "parcela 3 po parceli 2");
             Assert.That(State(save, "parcela-3", "Full"), Is.EqualTo("Hidden"), "land.js: parcele po kolei");
             Assert.That(State(save, "pasieka", "Full"), Is.EqualTo("Hidden"), "pasieka po parceli 2");
             Assert.That(G.Get<bool>(Buy(save, "parcela-2", "Full"), "ok"), Is.True);

@@ -492,6 +492,8 @@ public class NativeGarden : MonoBehaviour
     public event Action<string> MapUnlocked;
     public GardenMapStatus[] MapUnlocks(){EnsureStock();return GardenMapUnlocks.Describe(state,MapBuild);}
     public GardenMapStatus MapUnlock(string id){EnsureStock();return GardenMapUnlocks.Status(state,id,MapBuild);}
+    // Jeden bieżący cel rozwoju (Halina, HUD): co kupić albo na co czekać. Pozostałe tabliczki zostają na mapie.
+    public GardenMapStatus? MapGoal(){EnsureStock();return GardenMapUnlocks.NextGoal(state,MapBuild);}
     public bool BuyMapUnlock(string id)
     {
         if(state?.plants==null)return false;
