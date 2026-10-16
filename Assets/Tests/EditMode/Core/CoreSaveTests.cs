@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Ogrodek.Tests.Core
 {
-    // Zapis: każde pole schema 5 przeżywa zapis i odczyt, migracje nie gubią domen, zepsuty plik nie wywraca gry.
+    // Zapis: każde pole bieżącego schematu (6) przeżywa zapis i odczyt, migracje nie gubią domen, zepsuty plik nie wywraca gry.
     // Uzupełnia T15 (etapy przerwania, .bak, hash) o pełne porównanie pól.
     public class CoreSaveTests
     {
@@ -28,6 +28,7 @@ namespace Ogrodek.Tests.Core
             public void Dispose() { if (Directory.Exists(Dir)) Directory.Delete(Dir, true); }
         }
 
+        static int Schema => (int)G.StaticField("GardenCultivationClock", "SaveSchema");
         static object Repo(string file) => G.New("GardenSaveRepository", file, null);
         static object Load(string file) => G.CallOn(Repo(file), "Load");
         static void Write(string file, object save) => G.CallOn(Repo(file), "Write", save);
@@ -54,7 +55,7 @@ namespace Ogrodek.Tests.Core
         {
             string[] species = { "daisy", "radish", "tulip", "rose", "pansy", "sunflower", "daisy", "lavender" };
             return Make("UnityGardenSave",
-                "schema", 5, "coins", 4321, "water", 17, "harvests", 9, "wellTotalDrawn", 300, "carePoints", 77, "wisdom", 13, "dew", 2,
+                "schema", Schema, "coins", 4321, "water", 17, "harvests", 9, "wellTotalDrawn", 300, "carePoints", 77, "wisdom", 13, "dew", 2,
                 "seed", 777u, "rainRewardWindow", 123L, "nextPlantCycleId", 50L, "nextCareOperation", 31L, "wellReadyAtMs", Saves.Now + 60000d,
                 "halinaRoseWatered", true, "tutorialProfile", 1,
                 "plants", G.Arr("GardenPlantState", species.Select((id, i) => FullPlant(id, 10 + i)).ToArray()),
@@ -69,7 +70,7 @@ namespace Ogrodek.Tests.Core
                     "bed", 1, "coinsDelta", 1, "dewDelta", 1, "itemDelta", 2, "quality", "fine", "species", "daisy", "color", "pink", "atMs", Saves.Now - 500d,
                     "committed", true, "presentation", "finished")),
                 "story", Make("GardenStoryState", "chapter", 1, "progress", new[] { 2, 60, 8 }, "claimed", new[] { "first_spring" }),
-                "neighborOrders", Make("GardenNeighborOrderState", "done", 3, "seq", 4, "giftIds", new[] { "can" },
+                "neighborOrders", Make("GardenNeighborOrderState", "done", 3, "seq", 4, "giftIds", new[] { "can" }, "restUntilMs", Saves.Now + 120000d,
                     "current", Make("GardenNeighborOrder", "id", 4, "kind", "plant", "itemId", "tulip", "wish", "na parapet", "count", 3, "reward", 26, "createdAt", Saves.Now - 5000d)),
                 "bouquets", Make("GardenBouquetState", "nextId", 7, "totalEarned", 40, "halinaGifts", 2, "halinaBond", 2,
                     "owned", G.Arr("GardenBouquet", Bouquet(5)), "displayPending", G.Arr("GardenBouquet", Bouquet(6))),
@@ -82,6 +83,8 @@ namespace Ogrodek.Tests.Core
                     "giftUsed", true, "stepAtMs", Saves.Now - 200d, "idleDismissals", 2, "helpAsked", true, "customerWaiting", true, "saleClaimed", true,
                     "customerSpecies", "daisy", "customerQuality", "fine", "customerColor", "pink", "customerCount", 1, "customerUnit", 3,
                     "firstDayRevealed", "2026-10-16", "firstDayOpened", "2026-10-17"),
+                "map", Make("GardenMapState", "initialized", true,
+                    "bought", G.Arr("GardenMapPurchase", Make("GardenMapPurchase", "id", "szklarnia-1", "atMs", Saves.Now - 9000d, "coins", 420))),
                 "stall", Make("GardenStallSave", "pendingOperationId", "stall-9", "pendingSpecies", "daisy", "pendingQuality", "plain", "pendingColor", "white",
                     "pendingCount", 1, "pendingUnit", 2, "pendingTutorial", true, "nextOperation", 10,
                     "receipts", G.Arr("GardenStallReceipt", Make("GardenStallReceipt", "operationId", "stall-8", "outcome", "committed", "coins", 6, "count", 2,
@@ -143,7 +146,7 @@ namespace Ogrodek.Tests.Core
         }
 
         [Test]
-        public void EveryFieldOfSchemaFiveSurvivesWriteAndLoad()
+        public void EveryFieldOfTheCurrentSchemaSurvivesWriteAndLoad()
         {
             using (var folder = new Folder())
             {
@@ -175,9 +178,62 @@ namespace Ogrodek.Tests.Core
                 Assert.That(G.Get<int>(progression, "celebrated"), Is.EqualTo(3), "13 + 77 = 90 pkt = poziom 3, uznany bez wypłaty");
                 Write(folder.File, loaded);
                 var again = Load(folder.File);
-                Assert.That(G.Get<int>(again, "schema"), Is.EqualTo(5));
+                Assert.That(G.Get<int>(again, "schema"), Is.EqualTo(Schema));
                 diff = Differences(Full(), again, "save.progression");
                 Assert.That(diff, Is.Empty, string.Join("\n", diff));
+            }
+        }
+
+        // Schema 6 (odblokowania mapy): stary zapis dostaje pustą domenę mapy, a Halina może od razu przyjść z prośbą.
+        [Test]
+        public void SchemaFiveGainsAnEmptyMapAndKeepsEveryOtherField()
+        {
+            using (var folder = new Folder())
+            {
+                var old = Full();
+                G.Set(old, "schema", 5);
+                G.Set(old, "map", null);
+                G.Set(G.Get(old, "neighborOrders"), "restUntilMs", 0d);
+                File.WriteAllText(folder.File, JsonUtility.ToJson(old, true));
+                var loaded = Load(folder.File);
+                var diff = Differences(Full(), loaded, "save.schema", "save.map", "save.neighborOrders.restUntilMs");
+                Assert.That(diff, Is.Empty, string.Join("\n", diff));
+                var map = G.Get(loaded, "map");
+                Assert.That(G.Get<bool>(map, "initialized"), Is.True);
+                Assert.That(G.Items(G.Get(map, "bought")), Is.Empty, "stary zapis nie ma kupionych miejsc");
+                Assert.That(Saves.Plants(loaded).Length, Is.EqualTo(8), "kupiona wcześniej para zostaje (pary = liczba rabat)");
+                Assert.That((bool)G.Call("GardenMapUnlocks", "IsUnlocked", loaded, "para-08"), Is.True);
+                Assert.That(G.Get<double>(G.Get(loaded, "neighborOrders"), "restUntilMs"), Is.Zero);
+                Write(folder.File, loaded);
+                var again = Load(folder.File);
+                Assert.That(G.Get<int>(again, "schema"), Is.EqualTo(Schema));
+                Assert.That(G.Get<bool>(G.Get(again, "map"), "initialized"), Is.True);
+                diff = Differences(Full(), again, "save.map", "save.neighborOrders.restUntilMs");
+                Assert.That(diff, Is.Empty, string.Join("\n", diff));
+            }
+        }
+
+        // Zła domena mapy albo odpoczynku Haliny nie wchodzi do gry: wraca dobra kopia .bak.
+        [TestCase("duplicate")]
+        [TestCase("negative")]
+        [TestCase("rest")]
+        public void BrokenMapOrRestFallsBackToTheBackup(string broken)
+        {
+            using (var folder = new Folder())
+            {
+                Write(folder.File, Full());
+                File.Copy(folder.File, folder.File + ".bak");
+                var bad = Full();
+                var map = G.Get(bad, "map");
+                var first = G.Items(G.Get(map, "bought"))[0];
+                if (broken == "duplicate") G.Set(map, "bought", G.Arr("GardenMapPurchase", first, Make("GardenMapPurchase", "id", "szklarnia-1", "atMs", Saves.Now, "coins", 0)));
+                if (broken == "negative") G.Set(first, "coins", -1);
+                if (broken == "rest") G.Set(G.Get(bad, "neighborOrders"), "restUntilMs", -5d);
+                File.WriteAllText(folder.File, JsonUtility.ToJson(bad, true));
+                LogAssert.Expect(LogType.Warning, new Regex("^Nie można odczytać zapisu Unity \\(główny, FormatException\\)\\.$"));
+                var loaded = Load(folder.File);
+                Assert.That(loaded, Is.Not.Null);
+                Assert.That(Differences(Full(), loaded), Is.Empty);
             }
         }
 
@@ -203,7 +259,7 @@ namespace Ogrodek.Tests.Core
                 Assert.That(G.Get<int>(stock, "seeds"), Is.EqualTo(2));
                 Write(folder.File, loaded);
                 var again = Load(folder.File);
-                Assert.That(G.Get<int>(again, "schema"), Is.EqualTo(5));
+                Assert.That(G.Get<int>(again, "schema"), Is.EqualTo(Schema));
                 Assert.That(Saves.Coins(again), Is.EqualTo(4321));
                 Assert.That(G.Get<int>(Saves.Stock(again, "daisy"), "inventory"), Is.EqualTo(5));
             }

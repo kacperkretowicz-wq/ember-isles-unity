@@ -155,6 +155,8 @@ public sealed class GardenSaveRepository
         // legacy domain before strict validation; future saves are never migrated.
         if (data.schema < 4) GardenCropInventory.Ensure(data);
         if (data.schema < 5) GardenProgressionRules.Ensure(data);
+        // Schema 6 dokłada domenę mapy. Starszy zapis nie ma kupionych miejsc: pusta lista, pary wynikają z liczby rabat.
+        if (data.schema < 6) GardenMapUnlocks.Ensure(data);
         ParkExtraPlots(data);
         Validate(data, enforceCatalog);
         return data;
@@ -291,6 +293,18 @@ public sealed class GardenSaveRepository
             var harvested = new HashSet<string>(StringComparer.Ordinal);
             foreach (var id in data.progression.harvestedSpecies)
                 if (string.IsNullOrWhiteSpace(id) || !harvested.Add(id)) throw new FormatException("Invalid harvested species registry.");
+        }
+        if (data.schema >= 6)
+        {
+            if (data.map == null || !data.map.initialized || data.map.bought == null) throw new FormatException("Invalid map unlock domain.");
+            var bought = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var purchase in data.map.bought)
+                if (purchase == null || string.IsNullOrWhiteSpace(purchase.id) || !bought.Add(purchase.id) || purchase.coins < 0 ||
+                    !GardenCultivationClock.ValidTimestamp(purchase.atMs))
+                    throw new FormatException("Invalid map unlock purchase.");
+            // Nieznane id (nowszy katalog) zostają w zapisie, jak nieznane plony.
+            if (data.neighborOrders != null && !GardenCultivationClock.ValidTimestamp(data.neighborOrders.restUntilMs))
+                throw new FormatException("Invalid order rest.");
         }
         if (data.clock != null && (!GardenCultivationClock.ValidTimestamp(data.clock.lastSimAtMs) ||
             !GardenCultivationClock.ValidTimestamp(data.clock.lastSeenAtMs) ||

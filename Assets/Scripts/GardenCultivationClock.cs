@@ -40,7 +40,8 @@ public readonly struct GardenAdvanceResult
 /// </summary>
 public static class GardenCultivationClock
 {
-    public const int SaveSchema = 5;
+    // 6: domena mapy (GardenMapUnlocks) i odpoczynek Haliny (GardenNeighborOrderState.restUntilMs).
+    public const int SaveSchema = 6;
     public const double MaxTimestampMs = 253402214399999;
     public static readonly GardenCultivationRules.Weather FallbackWeather = new GardenCultivationRules.Weather(18, 0, 8, 45);
 
@@ -61,6 +62,7 @@ public static class GardenCultivationClock
         GardenCropInventory.Ensure(save);
         GardenHarvestState.Ensure(save, nowMs);
         GardenProgressionRules.Ensure(save);
+        GardenMapUnlocks.Ensure(save);
         save.schema = SaveSchema;
         return migrated;
     }

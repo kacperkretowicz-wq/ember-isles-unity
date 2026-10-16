@@ -21,11 +21,8 @@ public sealed class GardenExpansion : MonoBehaviour
     public int RequiredLevel => RequiredLevelFor(Count);
     public static int RequiredLevelFor(int currentCount) => GardenEconomyModel.PlotPairLevel(currentCount);
 
-    public static int ExpansionPrice(int currentCount)
-    {
-        // Algebraically identical to 40 + max(0, currentCount - PLOT_START) / PLOT_STEP * 40.
-        return (int)Math.Min(int.MaxValue, 40L + Math.Max(0L, (long)currentCount - 6) * 20L);
-    }
+    // Cena pary z katalogu odblokowań mapy (GardenMapUnlocks): 40 + max(0, rabaty − 6) / 2 × 40, biblia r.3.3.
+    public static int ExpansionPrice(int currentCount) => GardenMapUnlocks.PairPrice(currentCount);
 
     public bool CanExpand => FailureReason() == string.Empty;
 

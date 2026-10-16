@@ -141,6 +141,106 @@ namespace Ogrodek.Tests.Core
             }
             Assert.That(total, Is.EqualTo(1800));
         }
+
+        // Rabaty rigu z rendererem ziemi, żeby RefreshState po prośbie Haliny mógł odświeżyć obiekty (jak w teście zgodności).
+        static void GiveBeds(Rig rig, object save)
+        {
+            var plants = Saves.Plants(save);
+            var beds = Array.CreateInstance(G.T("GardenBed"), plants.Length);
+            for (int i = 0; i < plants.Length; i++)
+            {
+                var root = new GameObject("rabata-" + i);
+                root.transform.SetParent(rig.Go.transform, false);
+                var soil = new GameObject("ziemia").AddComponent<SpriteRenderer>();
+                soil.transform.SetParent(root.transform, false);
+                var bed = G.New("GardenBed");
+                G.Set(bed, "root", root.transform); G.Set(bed, "soil", soil); G.Set(bed, "flowers", new SpriteRenderer[0]);
+                G.Set(bed, "phases", new Sprite[4]); G.Set(bed, "rule", Rules.Rule(G.Get<string>(plants[i], "species")));
+                beds.SetValue(bed, i);
+            }
+            G.Set(rig.Garden, "beds", beds);
+        }
+
+        // MODEL_ODBLOKOWAN.md §6: po oddanej prośbie Halina odpoczywa; wymiana nie skraca odpoczynku; potem prośba wraca.
+        [Test]
+        public void HalinaRestsAfterAFulfilledOrderAndSwapCannotSkipIt()
+        {
+            var save = Saves.EmptyStart();
+            using (var rig = new Rig(save))
+            {
+                GiveBeds(rig, save);
+                double rest = (double)G.StaticField("GardenNeighborOrderRules", "RestMinutes");
+                // RefreshState po prośbie czyta prawdziwy zegar (NowMs), więc test też liczy od teraz.
+                double now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                var order = G.CallOn(rig.Orders, "New", now);
+                string item = G.Get<string>(order, "itemId");
+                int count = G.Get<int>(order, "count"), reward = G.Get<int>(order, "reward");
+                Saves.AddCrop(save, item, count);
+                int coins = Saves.Coins(save);
+                bool ignored = UnityEngine.TestTools.LogAssert.ignoreFailingMessages;
+                try
+                {
+                    // Lot monet startuje korutynę na nieaktywnym obiekcie — monety są już zapisane.
+                    UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
+                    Assert.That((bool)G.CallOn(rig.Orders, "Fulfill", now), Is.True);
+                }
+                finally { UnityEngine.TestTools.LogAssert.ignoreFailingMessages = ignored; }
+                var orders = G.Get(save, "neighborOrders");
+                Assert.That(Saves.Coins(save), Is.EqualTo(coins + reward), "nagroda za samą prośbę bez zmian (orders.js)");
+                Assert.That(G.Get(orders, "current"), Is.Null, "po oddaniu Halina odpoczywa");
+                Assert.That(G.Get<double>(orders, "restUntilMs"), Is.EqualTo(now + rest * 60000));
+                Assert.That((bool)G.CallOn(rig.Orders, "Resting", now + 60000d), Is.True);
+                G.CallOn(rig.Orders, "Ensure", now + 60000d);
+                Assert.That(G.Get(orders, "current"), Is.Null);
+                Assert.That(G.CallOn(rig.Orders, "Swap", now + 60000d), Is.Null, "wymiana w czasie odpoczynku nic nie daje");
+                Assert.That(G.Get(orders, "current"), Is.Null);
+                Assert.That(Saves.Coins(save), Is.EqualTo(coins + reward));
+                G.CallOn(rig.Orders, "Ensure", now + rest * 60000);
+                var next = G.Get(orders, "current");
+                Assert.That(next, Is.Not.Null, "po odpoczynku czeka nowa prośba");
+                Assert.That(G.Get<int>(next, "id"), Is.EqualTo(G.Get<int>(order, "id") + 1));
+            }
+        }
+
+        // NativeGarden.BuyMapUnlock: zakup z katalogu odblokowań (GardenMapUnlocks) i profil wersji gry.
+        [Test]
+        public void GardenBuysMapUnlocksOnlyWhenTheBuildOffersThem()
+        {
+            var save = Saves.EmptyStart();
+            G.Set(save, "wisdom", 210); // stopień 5
+            G.Set(G.Get(save, "progression"), "celebrated", 5);
+            G.Set(save, "coins", 1000);
+            using (var rig = new Rig(save))
+            {
+                Assert.That((bool)G.CallOn(rig.Garden, "BuyMapUnlock", "szklarnia-1"), Is.False, "gra dziś: szklarnia to zapowiedź");
+                Assert.That(G.Get<string>(rig.Garden, "LastStatus"), Does.Contain("wkrótce"));
+                Assert.That(Saves.Coins(save), Is.EqualTo(1000));
+                G.Set(rig.Garden, "MapBuild", G.StaticField("GardenMapBuild", "Plan10"));
+                string unlocked = null;
+                var handler = Delegate.CreateDelegate(typeof(Action<string>), new Recorder(id => unlocked = id), typeof(Recorder).GetMethod("Note"));
+                rig.Garden.GetType().GetEvent("MapUnlocked").AddEventHandler(rig.Garden, handler);
+                Assert.That((bool)G.CallOn(rig.Garden, "BuyMapUnlock", "szklarnia-1"), Is.True);
+                Assert.That(unlocked, Is.EqualTo("szklarnia-1"));
+                Assert.That(Saves.Coins(save), Is.EqualTo(580));
+                Assert.That(G.Get<string>(rig.Garden, "LastStatus"), Does.StartWith("Odblokowano: Tunel foliowy za 420 monet."));
+                Assert.That((bool)G.CallOn(rig.Garden, "BuyMapUnlock", "szklarnia-1"), Is.False, "drugi raz nie płaci");
+                Assert.That(Saves.Coins(save), Is.EqualTo(580));
+                var statuses = G.Items(G.CallOn(rig.Garden, "MapUnlocks"));
+                Assert.That(statuses.Length, Is.EqualTo(G.Items(G.StaticField("GardenMapUnlocks", "Catalog")).Length));
+                Assert.That(G.Get(statuses.Single(st => G.Get<string>(st, "id") == "szklarnia-1"), "state").ToString(), Is.EqualTo("Unlocked"));
+                // Parę rabat buduje GardenExpansion; bez niego zakup pary się nie odbywa i nic nie znika.
+                Assert.That((bool)G.CallOn(rig.Garden, "BuyMapUnlock", "para-08"), Is.False);
+                Assert.That(Saves.Coins(save), Is.EqualTo(580));
+                Assert.That(Saves.Plants(save).Length, Is.EqualTo(6));
+            }
+        }
+
+        sealed class Recorder
+        {
+            readonly Action<string> note;
+            public Recorder(Action<string> note) { this.note = note; }
+            public void Note(string id) => note(id);
+        }
     }
 }
 #endif
