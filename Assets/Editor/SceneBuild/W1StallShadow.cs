@@ -1,3 +1,4 @@
+using Ember.Quality.DepthRule;
 using System.IO;
 using UnityEngine;
 
@@ -9,8 +10,71 @@ namespace Ember.SceneBuild
     {
         public const int Padding=24;
 
-        public static Bounds Apply(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor)
+        static Bounds Illustrated(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor)
         {
+            var source=W1SpriteVariants.Load(entry,true);
+            int w=source.width,h=source.height,pad=Padding,width=w+2*pad,height=h+2*pad;
+            float upp=(float)registry.UnitsPerPixel(entry);
+            var alpha=new float[width*height];var src=source.GetPixels32();
+            // Trace the real lowest opaque pixel in every column. Each leg/sole gets contact,
+            // rather than an ellipse hidden behind the object's middle-pivot position.
+            int radius=Mathf.Max(3,Mathf.CeilToInt(.06f/upp));
+            for(int x=0;x<w;x++)
+            {
+                int bottom=-1;
+                for(int y=0;y<h;y++) if(src[y*w+x].a>=128) { bottom=y;break; }
+                if(bottom<0 || bottom>h*.58f) continue;
+                for(int dx=-radius;dx<=radius;dx++) for(int dy=-radius;dy<=radius;dy++)
+                {
+                    int px=x+dx+pad,py=bottom+dy+pad;
+                    if(px<0||py<0||px>=width||py>=height) continue;
+                    float r=Mathf.Sqrt(dx*dx+dy*dy)/(float)radius;
+                    float a=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.65f,1,r));
+                    alpha[py*width+px]=Mathf.Max(alpha[py*width+px],a);
+                }
+            }
+            var texture=new Texture2D(width,height,TextureFormat.RGBA32,false) { filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp };
+            var pixels=new Color[alpha.Length];for(int i=0;i<pixels.Length;i++) pixels[i]=new Color(1,1,1,alpha[i]);
+            texture.SetPixels(pixels);texture.Apply();
+            var pivot=new Vector2(((float)entry.PivotX*w+pad)/width,((float)entry.PivotY*h+pad)/height);
+            renderer.sprite=Sprite.Create(texture,new Rect(0,0,width,height),pivot,100,0,SpriteMeshType.FullRect);
+            renderer.transform.position=anchor;renderer.transform.localScale=Vector3.one*(upp*100);
+            // Two individually soft, <=.28 layers give ~38% darkening where contact meets cast.
+            // The tint has the grass hue, not the old brown/black blob.
+            renderer.color=new Color(.105f,.145f,.068f,.265f);
+            var visible=PlanSceneBuilder.AlphaBounds(registry,entry,anchor);
+            var go=new GameObject(renderer.name+" Cast ContactShadow",typeof(SpriteRenderer));
+            go.transform.SetParent(renderer.transform.parent,false);
+            var cast=go.GetComponent<SpriteRenderer>();cast.sprite=SoftEllipse;
+            cast.color=renderer.color;SceneDepth.Ground(cast,PlanSceneBuilder.ShadowOrder);
+            float castH=Mathf.Max(.16f,visible.size.y*.22f),castW=visible.size.x*1.05f;
+            go.transform.position=new Vector2(visible.center.x+visible.size.y*.09f,visible.min.y-castH*.05f);
+            go.transform.localScale=new Vector3(castW,castH*2,1);
+            var bounds=visible;bounds.center=new Vector3(visible.center.x,visible.min.y,0);bounds.size=new Vector3(visible.size.x+.12f,.14f,0);
+            bounds.Encapsulate(new Bounds(go.transform.position,new Vector3(castW,castH,0)));
+            Object.DestroyImmediate(source);return bounds;
+        }
+        static Sprite softEllipse;
+        static Sprite SoftEllipse
+        {
+            get
+            {
+                if(softEllipse) return softEllipse;
+                var t=new Texture2D(128,64,TextureFormat.RGBA32,false);
+                for(int y=0;y<64;y++) for(int x=0;x<128;x++)
+                {
+                    float r=new Vector2((x-63.5f)/63.5f,(y-31.5f)/31.5f).magnitude;
+                    t.SetPixel(x,y,new Color(1,1,1,1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.6f,1,r))));
+                }
+                t.Apply();softEllipse=Sprite.Create(t,new Rect(0,0,128,64),Vector2.one*.5f,128,0,SpriteMeshType.FullRect);
+                // Native sprite height .5; normalize to a unit ellipse for predictable world dimensions.
+                return softEllipse;
+            }
+        }
+
+        public static Bounds Apply(SpriteRenderer renderer,AssetRegistry registry,RegistryEntry entry,Vector2 anchor,bool illustrated=false)
+        {
+            if(illustrated) return Illustrated(renderer,registry,entry,anchor);
             var source=new Texture2D(2,2,TextureFormat.RGBA32,false);
             source.LoadImage(File.ReadAllBytes(entry.Sprite));
             int w=source.width,h=source.height,pad=Padding;

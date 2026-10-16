@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ALFA_MAX = 0.28
 ALFA_KROK = 0.04
@@ -45,6 +45,27 @@ def main():
     labels = [c for c in checks if c["rule"] == "etykieta"]
     texts = {n["id"]: n["tekst"] for n in rep.get("nakladki", [])}
     obstacles = [o["bounds_px"] for o in rep["obiekty"] if o["Type"] in ("budynek", "grzadka", "mebel", "npc")]
+    # Use actual alpha silhouettes, including transparent roof corners; full bounding rectangles
+    # incorrectly rejected free ground above the left side of the cottage. A 19px dilation keeps clearance.
+    object_mask = None
+    registry_path = rep.get("rejestr")
+    if registry_path and os.path.exists(registry_path):
+        registry = json.load(open(registry_path, encoding="utf-8"))
+        entries = {e["id"]: e for e in registry["assety"]}
+        object_mask = Image.new("L", (1080, 2340))
+        for obj in rep["obiekty"]:
+            if obj["Type"] not in ("budynek", "grzadka", "mebel", "npc"):
+                continue
+            entry = entries.get(obj["RegistryId"], {})
+            if not os.path.exists(entry.get("sprite", "")):
+                continue
+            alpha = Image.open(entry["sprite"]).convert("RGBA").getchannel("A")
+            a, b, c, d = entry["alfa_px"]
+            x, y, w, h = map(int, obj["bounds_px"])
+            alpha = alpha.crop((a, b, c+1, d+1)).resize((w, h)).point(lambda v: 255 if v >= 128 else 0)
+            object_mask.paste(alpha, (x, y), alpha)
+        object_mask = object_mask.filter(ImageFilter.MaxFilter(39))
+        object_mask.save(os.path.join(out, "object-clearance-mask.png"))
     placed = []
     rep["etykiety"] = []
     world = Image.open(os.path.join(out, "w1-start.png")).convert("RGBA")
@@ -54,16 +75,20 @@ def main():
     safe_top, safe_bottom = rep["safe_band_px"]
     for c in labels:
         text = texts.get(c["id"], c["id"])
-        tw = od.textlength(text, font=lf)
-        w, h = int(tw + 56), 64
+        lf = font(28 if c["id"]=="LABEL_PAIR" else 34)
+        tw = od.textlength(text, font=lf)+30
+        w, h = (300, 88) if c["id"]=="LABEL_GH" and object_mask else (int(tw + 56), 64)
         anchor = [c["x"], c["y"]]
         offscreen = not (0 <= anchor[0] <= world.width and safe_top <= anchor[1] <= safe_bottom)
-        preferred = {"LABEL_GH": (40, 360), "LABEL_PAIR": (40, 1890)}
+        preferred = {"LABEL_GH": (40, 450), "LABEL_PAIR": (25, 1810)}
         start = preferred.get(c["id"], (int(c["x"] - w / 2), int(c["y"] - h - 14)))
         candidates = [start, (40, 1360), (40, 420), (40, safe_bottom - h - 20)]
         def hits(x, y):
+            if object_mask is not None and object_mask.crop((int(x),int(y),int(x+w),int(y+h))).getbbox():
+                return True
+            active_obstacles = placed if object_mask is not None else obstacles + placed
             return any(not (x + w + 19 < bx or x - 19 > bx + bw or y + h + 19 < by or y - 19 > by + bh)
-                       for bx, by, bw, bh in obstacles + placed)
+                       for bx, by, bw, bh in active_obstacles)
         ok = False
         for cx, cy in candidates:
             x0 = max(8, min(world.width - 8 - w, cx))
@@ -82,14 +107,16 @@ def main():
         if not ok:
             fails.append(c2)
         od.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=32, fill=(255, 250, 236, 240), outline=(92, 61, 46, 255), width=4)
-        od.text((x0 + 28, y0 + 13), text, fill=(70, 45, 32, 255), font=lf)
-        if offscreen:
-            # The source target has not moved: the edge arrow indicates its off-screen direction.
-            edge_x = 8 if anchor[0] < 0 else world.width - 8
-            sign = 1 if edge_x == 8 else -1
-            cy = y0 + h / 2
-            od.line([(edge_x, cy), (x0 if sign == 1 else x0+w, cy)], fill=(92, 61, 46, 255), width=3)
-            od.polygon([(edge_x, cy), (edge_x+sign*12, cy-8), (edge_x+sign*12, cy+8)], fill=(92, 61, 46, 255))
+        if c["id"]=="LABEL_PAIR":
+            od.ellipse([x0+18,y0+18,x0+46,y0+46],fill=(240,192,75,255),outline=(143,98,43,255),width=3)
+        else:
+            od.arc([x0+21,y0+10,x0+43,y0+35],180,360,fill=(92,61,46,255),width=4)
+            od.rounded_rectangle([x0+18,y0+25,x0+46,y0+48],radius=4,fill=(185,144,81,255),outline=(92,61,46,255),width=3)
+        if c["id"]=="LABEL_GH" and object_mask:
+            od.text((x0+58,y0+10), "Szklarnia", fill=(70,45,32,255), font=font(28))
+            od.text((x0+58,y0+48), "Poziom 5 · 420", fill=(70,45,32,255), font=font(25))
+        else:
+            od.text((x0 + 58, y0 + 13), text, fill=(70, 45, 32, 255), font=lf)
     labelled = Image.alpha_composite(world, overlay).convert("RGB")
     labelled.save(os.path.join(out, "w1-start-etykiety.png"))
 
@@ -146,7 +173,7 @@ def main():
         pair.paste(b, (a.width + 40, 120))
         dd = ImageDraw.Draw(pair)
         big = font(54)
-        dd.text((30, 30), "W1-r2 (podgląd)", fill=(60, 40, 30), font=big)
+        dd.text((30, 30), "W1-r3 (podgląd)", fill=(60, 40, 30), font=big)
         dd.text((a.width + 70, 30), "Makieta v3 (wzorzec)", fill=(60, 40, 30), font=big)
         pair = pair.resize((pair.width // 2, pair.height // 2), Image.LANCZOS)
         pair.save(os.path.join(out, "w1-vs-makieta.png"))

@@ -19,5 +19,5 @@ while true; do
   review_rc=$?
   set -e
   if [ "$review_rc" -ne 73 ] && [ "$review_rc" -ne 74 ]; then exit "$review_rc"; fi
-  sleep 20
+  sleep 240
 done

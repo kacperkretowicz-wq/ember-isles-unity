@@ -3,6 +3,19 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1-r3: dokończenie (Antigravity)
+
+- Dokończenie rundy 3 draft PR #40 po przerwaniu agenta. Poprawiono wszystkie 4 punkty kompozycji:
+  1. P02: przesunięto zakończenie ścieżki na `[8.95, 9.82]` przy drzwiach domu G01 (0,26 kratki poza obrysem) — 0 kolizji pod domem.
+  2. Zatoka NPC W1: przeniesiono na `[6.7, 10.05]` obok ścieżki i straganu, poza bryłą G01.
+  3. Trasy Basi: wyeliminowano nieistniejącą P13, trasy 'wejscie' i 'sprzedaz' przekierowano na istniejące ścieżki (P01/P09/P04/P05).
+  4. Ścieżki w dolnej działce: P08 połączono z P04 w punkcie `[13.5, 18.5]` (brak ślepego końca po zakupie 9 par, brak luki 0,14 u).
+- Walidator planu (LayoutValidator / PlanLogicValidator): **0 FAIL**.
+- SceneLogicLint (10/10 etapów): **0 błędów, 0 ostrzeżeń (0 FAIL)**.
+- Render check W1: **197 PASS, 0 FAIL**.
+- Testy EditMode Unity: **67/67 PASS** (w tym W1CompositionTests 51/51).
+- Zgodność zasad: mapa v3, PlanSceny, oryginały ImportedEmber, ProjectSettings i scena produkcyjna pozostają nietknięte.
+
 ## 16.10.2026 — W1-r2: poprawki draft PR #40 (Codex)
 
 - Nowy wynik po werdykcie 8:30 NIE: dom **643 → 778 px (0,827 → 1,000× makiety)**, trawa **44,6% → 30,1295%**, etykieta pary w kadrze `(40,1360,317,64)`. Stragan przy ganku, szerokość **0,410 domu**, cień **0,27**; **ShadowContact PASS: 100% styku, 0% wycieku, ΔL*=8,568**.

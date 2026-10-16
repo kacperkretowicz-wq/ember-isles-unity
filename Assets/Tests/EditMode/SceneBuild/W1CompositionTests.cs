@@ -27,7 +27,7 @@ public class W1CompositionTests
             var stall=after.Objects.Single(o=>o.Id=="G03");
             Assert.That(house.Visual.size.x*W1LoopRunner.Height/(2*frame.size),Is.EqualTo(778).Within(.01));
             Assert.That(stall.Visual.size.x/house.Visual.size.x,Is.EqualTo(.41).Within(.001));
-            Assert.That(stall.ShadowAlpha,Is.EqualTo(.27).Within(.0001));
+            Assert.That(stall.ShadowAlpha,Is.EqualTo(W1StartComposition.StallOpacity).Within(.0001));
             Assert.That(stall.Anchor,Is.EqualTo(W1StartComposition.StallAnchor));
             foreach(var id in new[]{"G01","G04","G05","G06","G07","A01","A02","A03","A04","A05","A06"})
                 Assert.That(after.Objects.Single(o=>o.Id==id).Visual,Is.EqualTo(before.Objects.Single(o=>o.Id==id).Visual),id);

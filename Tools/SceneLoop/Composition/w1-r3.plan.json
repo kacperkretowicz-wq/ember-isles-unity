@@ -1,0 +1,3588 @@
+{
+  "schema_version": 2,
+  "status": "W1-r3: niezapisany podgląd; kopia pochodna, kanoniczna mapa v3 i PlanSceny nietknięte",
+  "data": "2026-10-15",
+  "uklad_wspolrzednych": {
+    "jednostka": "kafelek gruntu",
+    "prostokat": "[x,x+w) oraz [y,y+h)",
+    "poczatek": "gorny wierzcholek ogrodu",
+    "x": "prawo-dol",
+    "y": "lewo-dol",
+    "projekcja_szkicu": {
+      "tile_width": 1,
+      "tile_height": 0.5,
+      "X": "(x-y)*tile_width/2",
+      "Y": "(x+y)*tile_height/2",
+      "Y_obrazu": "w dol"
+    }
+  },
+  "layout_ogrodu": {
+    "id_przestrzeni": "S00",
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 20,
+    "zoom": {
+      "start": 1.0,
+      "max": 1.4,
+      "calosc": 0.25,
+      "prog_granic_dzialki": 0.45,
+      "margines_kafelki": 2,
+      "lod_calosc": {
+        "zostaje": [
+          "budowle",
+          "blok grzadek",
+          "drogi",
+          "bramy",
+          "woda",
+          "las",
+          "mgla",
+          "etykiety miejsc"
+        ],
+        "ukryte": [
+          "npc",
+          "drobny towar",
+          "drobne rosliny",
+          "drobne vfx"
+        ],
+        "interakcja_025_045": "miejsca i etykiety; grzadka najpierw przybliza",
+        "cel_dotyku_jednostki_logiczne": 52
+      }
+    },
+    "limit_grzadek_gruntowych_1_0": 24,
+    "sloty_szklarni_1_0": 4,
+    "obiekty": [
+      {
+        "id": "G01",
+        "nazwa": "Dom",
+        "typ": "budynek",
+        "x": 7.45,
+        "y": 5.55,
+        "w": 4,
+        "h": 4,
+        "asset": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+        "stan": "start",
+        "wejscie": [
+          8.95,
+          9.82
+        ],
+        "wariant_ekonomiczny": "L1; wyglad L1/L2 do decyzji, bez bonusow L2"
+      },
+      {
+        "id": "G02",
+        "nazwa": "Ganek",
+        "typ": "podobszar",
+        "x": 8.45,
+        "y": 8.55,
+        "w": 2,
+        "h": 1,
+        "parent": "G01",
+        "osobny_sprite": false,
+        "stan": "start"
+      },
+      {
+        "id": "G03",
+        "nazwa": "Stragan",
+        "typ": "budynek",
+        "x": 8.0,
+        "y": 10.6,
+        "w": 2.0,
+        "h": 1.2,
+        "asset": "Assets/ImportedEmber/estate_stall.png",
+        "status_assetu": "JEST kandydat wedlug INWENTARZ_ASSETOW; odbior skali/cienia/pustego wariantu wymagany",
+        "stan": "start",
+        "wejscie": [
+          9.0,
+          11.8
+        ],
+        "klient": [
+          9.0,
+          12.1
+        ]
+      },
+      {
+        "id": "G04",
+        "nazwa": "Stół Basi",
+        "typ": "mebel",
+        "x": 13.8,
+        "y": 8.8,
+        "w": 1,
+        "h": 1,
+        "asset": "Assets/ImportedEmber/table.png",
+        "chroniony": true,
+        "stan": "start",
+        "podejscie": [
+          14.3,
+          9.8
+        ]
+      },
+      {
+        "id": "G05",
+        "nazwa": "Ławka",
+        "typ": "mebel",
+        "x": 13.5,
+        "y": 7.7,
+        "w": 2,
+        "h": 1,
+        "asset": "Assets/ImportedEmber/bench.png",
+        "stan": "start",
+        "kierunek_siedziska": "+y",
+        "podejscie": [
+          15.5,
+          8.2
+        ]
+      },
+      {
+        "id": "G06",
+        "nazwa": "Krzeslo",
+        "typ": "mebel",
+        "x": 12.9,
+        "y": 8.995,
+        "w": 0.62,
+        "h": 0.62,
+        "asset": "Assets/ImportedEmber/chair.png",
+        "stan": "start",
+        "kierunek_siedziska": "+x",
+        "podejscie": [
+          13.205,
+          9.605
+        ],
+        "orientacja_zrodlo": "chair.png ma siedzisko w +x; widoku w -x brak w assetach (rejestr), więc krzesło stoi po stronie -x stołu"
+      },
+      {
+        "id": "G07",
+        "nazwa": "Basia przy stole",
+        "typ": "npc",
+        "x": 14.9,
+        "y": 9.75,
+        "w": 0.6,
+        "h": 0.6,
+        "asset": "Assets/ImportedEmber/a5-basia-whole.png",
+        "stan": "start",
+        "stopy": [
+          15.2,
+          10.05
+        ]
+      },
+      {
+        "id": "G08",
+        "nazwa": "Miejsce szklarni",
+        "typ": "odblokowanie",
+        "x": 2,
+        "y": 1,
+        "w": 4,
+        "h": 4,
+        "asset_po_otwarciu": "Assets/ImportedEmber/Inbox/Buildings/w7-greenhouse-l1_2x-729f978d67bf.png",
+        "stan": "zamkniete",
+        "wejscie": [
+          4,
+          5
+        ],
+        "poziom": 5,
+        "koszt_monet": 420,
+        "sloty_szklarni": 4
+      },
+      {
+        "id": "G09",
+        "nazwa": "Miejsce pierwszych dwóch grządek",
+        "typ": "obrys",
+        "x": 14.0,
+        "y": 18.0,
+        "w": 4,
+        "h": 2,
+        "stan": "zamkniete",
+        "sloty": [
+          "B01",
+          "B02"
+        ],
+        "osobne_grzadki": false,
+        "podejscie": [
+          13.5,
+          18.0
+        ]
+      },
+      {
+        "id": "G10",
+        "nazwa": "Płot dzialki",
+        "typ": "granica",
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20,
+        "stan": "start",
+        "wierzcholki": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "przerwy": [
+          "G11",
+          "G12",
+          "G13",
+          "G14"
+        ],
+        "blokuje_wnetrze": false
+      },
+      {
+        "id": "G11",
+        "nazwa": "Brama NE",
+        "typ": "brama",
+        "x": 14,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "stan": "start",
+        "prog": [
+          14.5,
+          0
+        ],
+        "kierunek": "S01",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
+      },
+      {
+        "id": "G12",
+        "nazwa": "Brama NW",
+        "typ": "brama",
+        "x": 0,
+        "y": 10,
+        "w": 1,
+        "h": 1,
+        "stan": "start",
+        "prog": [
+          0,
+          10.5
+        ],
+        "kierunek": "S03",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
+      },
+      {
+        "id": "G13",
+        "nazwa": "Brama SE",
+        "typ": "brama",
+        "x": 19,
+        "y": 8,
+        "w": 1,
+        "h": 1,
+        "stan": "start",
+        "prog": [
+          20,
+          8.5
+        ],
+        "kierunek": "S05",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
+      },
+      {
+        "id": "G14",
+        "nazwa": "Brama SW",
+        "typ": "brama",
+        "x": 13,
+        "y": 19,
+        "w": 1,
+        "h": 1,
+        "stan": "start",
+        "prog": [
+          13.5,
+          20
+        ],
+        "kierunek": "S09",
+        "asset_docelowy_W4": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+        "rejestr": "brama-slupki"
+      },
+      {
+        "id": "B",
+        "nazwa": "Rezerwa B",
+        "typ": "rezerwa",
+        "x": 1,
+        "y": 12,
+        "w": 4,
+        "h": 6,
+        "rysuj": false
+      },
+      {
+        "id": "C",
+        "nazwa": "Rezerwa C",
+        "typ": "rezerwa",
+        "x": 7,
+        "y": 14,
+        "w": 6,
+        "h": 4,
+        "rysuj": false
+      },
+      {
+        "id": "D",
+        "nazwa": "Rezerwa D",
+        "typ": "rezerwa",
+        "x": 13,
+        "y": 1,
+        "w": 4,
+        "h": 6,
+        "rysuj": false
+      },
+      {
+        "id": "A01",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 13.38,
+        "y": 10.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          12.88,
+          11.38
+        ]
+      },
+      {
+        "id": "A02",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 15.38,
+        "y": 10.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          17.88,
+          11.38
+        ]
+      },
+      {
+        "id": "A03",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 13.38,
+        "y": 12.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          12.88,
+          13.38
+        ]
+      },
+      {
+        "id": "A04",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 15.38,
+        "y": 12.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          17.88,
+          13.38
+        ]
+      },
+      {
+        "id": "A05",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 13.38,
+        "y": 14.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          12.88,
+          15.38
+        ]
+      },
+      {
+        "id": "A06",
+        "nazwa": "Grządka startowa",
+        "typ": "grzadka",
+        "x": 15.38,
+        "y": 14.38,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "ziemia": "Assets/ImportedEmber/bed-soil-ok.png",
+        "stan": "pusta",
+        "chroniona": true,
+        "podejscie": [
+          17.88,
+          15.38
+        ]
+      },
+      {
+        "id": "B01",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 1,
+        "y": 14,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 1,
+        "podejscie": [
+          0.5,
+          15
+        ]
+      },
+      {
+        "id": "B02",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 3,
+        "y": 14,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 1,
+        "podejscie": [
+          5.5,
+          15
+        ]
+      },
+      {
+        "id": "B03",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 1,
+        "y": 12,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 2,
+        "podejscie": [
+          0.5,
+          13
+        ]
+      },
+      {
+        "id": "B04",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 3,
+        "y": 12,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 2,
+        "podejscie": [
+          5.5,
+          13
+        ]
+      },
+      {
+        "id": "B05",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 1,
+        "y": 16,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 3,
+        "podejscie": [
+          0.5,
+          17
+        ]
+      },
+      {
+        "id": "B06",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 3,
+        "y": 16,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 3,
+        "podejscie": [
+          5.5,
+          17
+        ]
+      },
+      {
+        "id": "C01",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 6.0,
+        "y": 14.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 4,
+        "podejscie": [
+          7.0,
+          13.5
+        ]
+      },
+      {
+        "id": "C02",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 8.0,
+        "y": 14.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 4,
+        "podejscie": [
+          9.0,
+          13.5
+        ]
+      },
+      {
+        "id": "C03",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 10.0,
+        "y": 14.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 5,
+        "podejscie": [
+          11.0,
+          13.5
+        ]
+      },
+      {
+        "id": "C04",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 10.0,
+        "y": 16.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 5,
+        "podejscie": [
+          11.0,
+          18.5
+        ]
+      },
+      {
+        "id": "C05",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 6.0,
+        "y": 16.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 6,
+        "podejscie": [
+          7.0,
+          18.5
+        ]
+      },
+      {
+        "id": "C06",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 8.0,
+        "y": 16.0,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 6,
+        "podejscie": [
+          9.0,
+          18.5
+        ]
+      },
+      {
+        "id": "D01",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 13,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 7,
+        "podejscie": [
+          12.5,
+          2
+        ]
+      },
+      {
+        "id": "D02",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 15,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 7,
+        "podejscie": [
+          17.5,
+          2
+        ]
+      },
+      {
+        "id": "D03",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 13,
+        "y": 3,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 8,
+        "podejscie": [
+          12.5,
+          4
+        ]
+      },
+      {
+        "id": "D04",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 15,
+        "y": 3,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 8,
+        "podejscie": [
+          17.5,
+          4
+        ]
+      },
+      {
+        "id": "D05",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 13,
+        "y": 5,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 9,
+        "podejscie": [
+          12.5,
+          6
+        ]
+      },
+      {
+        "id": "D06",
+        "nazwa": "Grządka po zakupie",
+        "typ": "grzadka",
+        "x": 15,
+        "y": 5,
+        "w": 2,
+        "h": 2,
+        "asset": "Assets/ImportedEmber/bed-frame.png",
+        "stan": "ukryta",
+        "zakup": 9,
+        "podejscie": [
+          17.5,
+          6
+        ]
+      }
+    ],
+    "zakupy_par": [
+      {
+        "id": 1,
+        "sloty": [
+          "B01",
+          "B02"
+        ],
+        "koszt_monet": 40,
+        "liczba_po_zakupie": 8
+      },
+      {
+        "id": 2,
+        "sloty": [
+          "B03",
+          "B04"
+        ],
+        "koszt_monet": 80,
+        "liczba_po_zakupie": 10
+      },
+      {
+        "id": 3,
+        "sloty": [
+          "B05",
+          "B06"
+        ],
+        "koszt_monet": 120,
+        "liczba_po_zakupie": 12
+      },
+      {
+        "id": 4,
+        "sloty": [
+          "C01",
+          "C02"
+        ],
+        "koszt_monet": 160,
+        "liczba_po_zakupie": 14
+      },
+      {
+        "id": 5,
+        "sloty": [
+          "C03",
+          "C04"
+        ],
+        "koszt_monet": 200,
+        "liczba_po_zakupie": 16
+      },
+      {
+        "id": 6,
+        "sloty": [
+          "C05",
+          "C06"
+        ],
+        "koszt_monet": 240,
+        "liczba_po_zakupie": 18
+      },
+      {
+        "id": 7,
+        "sloty": [
+          "D01",
+          "D02"
+        ],
+        "koszt_monet": 280,
+        "liczba_po_zakupie": 20
+      },
+      {
+        "id": 8,
+        "sloty": [
+          "D03",
+          "D04"
+        ],
+        "koszt_monet": 320,
+        "liczba_po_zakupie": 22
+      },
+      {
+        "id": 9,
+        "sloty": [
+          "D05",
+          "D06"
+        ],
+        "koszt_monet": 360,
+        "liczba_po_zakupie": 24
+      }
+    ],
+    "sciezki": [
+      {
+        "id": "P01",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            0,
+            10.5
+          ],
+          [
+            5.5,
+            10.5
+          ],
+          [
+            5.5,
+            12.2
+          ],
+          [
+            12.88,
+            12.2
+          ],
+          [
+            12.88,
+            10
+          ],
+          [
+            17.88,
+            10
+          ],
+          [
+            17.88,
+            8.5
+          ],
+          [
+            20,
+            8.5
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P02",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            5.5,
+            10.5
+          ],
+          [
+            7.1,
+            10.5
+          ],
+          [
+            7.1,
+            9.82
+          ],
+          [
+            8.95,
+            9.82
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P03",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            5.5,
+            10.5
+          ],
+          [
+            5.5,
+            5.5
+          ],
+          [
+            4,
+            5.5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P04",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            5.5,
+            12.2
+          ],
+          [
+            5.5,
+            18.5
+          ],
+          [
+            13.5,
+            18.5
+          ],
+          [
+            13.5,
+            20
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P05",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            9,
+            12.2
+          ],
+          [
+            9,
+            11.8
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P07",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            12.88,
+            12.2
+          ],
+          [
+            12.88,
+            16.88
+          ],
+          [
+            17.88,
+            16.88
+          ],
+          [
+            17.88,
+            10
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P08",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            12.88,
+            16.88
+          ],
+          [
+            13.5,
+            16.88
+          ],
+          [
+            13.5,
+            18.5
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P09",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            12.88,
+            10
+          ],
+          [
+            12.5,
+            10
+          ],
+          [
+            12.5,
+            0.5
+          ],
+          [
+            14.5,
+            0.5
+          ],
+          [
+            14.5,
+            0
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P11",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            14.3,
+            10
+          ],
+          [
+            14.3,
+            9.76
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P12",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            17.88,
+            8.5
+          ],
+          [
+            17.88,
+            8.2
+          ],
+          [
+            15.5,
+            8.2
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P14",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            5.5,
+            11.5
+          ],
+          [
+            0.5,
+            11.5
+          ],
+          [
+            0.5,
+            18.5
+          ],
+          [
+            5.5,
+            18.5
+          ]
+        ],
+        "od_zakupu": 0
+      },
+      {
+        "id": "P15",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            5.5,
+            13.5
+          ],
+          [
+            12.88,
+            13.5
+          ]
+        ],
+        "od_zakupu": 4
+      },
+      {
+        "id": "P16",
+        "typ": "sciezka",
+        "szerokosc_kafelki": 0.52,
+        "punkty": [
+          [
+            14.5,
+            0.5
+          ],
+          [
+            17.5,
+            0.5
+          ],
+          [
+            17.5,
+            8.2
+          ]
+        ],
+        "od_zakupu": 7
+      }
+    ],
+    "nakladki": [
+      {
+        "id": "LABEL_GH",
+        "tekst": "Szklarnia · Poziom 5 · 420",
+        "kotwica": [
+          4,
+          5
+        ],
+        "uklad": "screen-space po sprawdzeniu kolizji"
+      },
+      {
+        "id": "LABEL_PAIR",
+        "tekst": "Para · 40",
+        "kotwica": [
+          14.0,
+          18.0
+        ],
+        "uklad": "screen-space po sprawdzeniu kolizji"
+      }
+    ],
+    "zatoki_npc": [
+      {
+        "id": "W1",
+        "stopy": [
+          6.7,
+          10.05
+        ]
+      },
+      {
+        "id": "W2",
+        "stopy": [
+          5.5,
+          10.5
+        ]
+      },
+      {
+        "id": "W3",
+        "stopy": [
+          18.5,
+          8.5
+        ]
+      }
+    ],
+    "rysowanie_startu": {
+      "grzadki": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "puste": true,
+      "pokaz_obrysy": [
+        "G08",
+        "G09"
+      ],
+      "ukryj_rezerwy": [
+        "B",
+        "C",
+        "D"
+      ],
+      "npc": [
+        "G07"
+      ],
+      "zwierzeta": false,
+      "album": false,
+      "ikona_pogody": false,
+      "beczka_osobno": false
+    },
+    "odnogi_zatok": [],
+    "ruch_npc": {
+      "status": "projekt; rezerwacje i footprinty wymagaja walidacji",
+      "automat": [
+        "Idle",
+        "ChooseStation",
+        "Reserve",
+        "Walk",
+        "Prepare",
+        "Act",
+        "Finish",
+        "Release",
+        "Idle/Exit"
+      ],
+      "max_mocnych_czynnosci": 2,
+      "klienci_fizyczni": {
+        "przy_ladzie": 1,
+        "oczekuje_W2": 1
+      },
+      "trasy": [
+        {
+          "id": "Basia",
+          "stacja": [
+            15.95,
+            9.55
+          ],
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "BAS"
+          ],
+          "sprzedaz": [
+            "BAS",
+            "P01",
+            "J",
+            "P04",
+            "P05",
+            "STR"
+          ],
+          "odpoczynek": [
+            "P01",
+            "P12",
+            "LAW"
+          ],
+          "budowa": [
+            "W1",
+            "W3",
+            "NE"
+          ]
+        },
+        {
+          "id": "Halina",
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "P02",
+            "DOM"
+          ],
+          "obserwacja": [
+            "P01",
+            "P07",
+            [
+              13.5,
+              12
+            ]
+          ],
+          "budowa": [
+            "W2",
+            "NE"
+          ]
+        },
+        {
+          "id": "Zdzislaw",
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "W3"
+          ],
+          "lowisko": [
+            "SE",
+            "R_SE1",
+            {
+              "S05_lokalnie": [
+                3,
+                4
+              ]
+            }
+          ],
+          "budowa": [
+            "W2",
+            "NE"
+          ]
+        },
+        {
+          "id": "Marek",
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "J",
+            "P04",
+            "P05",
+            "STR"
+          ],
+          "budowa": [
+            "W2",
+            "panel"
+          ],
+          "po_trzech_dniach": true
+        },
+        {
+          "id": "Jan_handlarz",
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "DOM_lub_STR"
+          ],
+          "budowa": [
+            "W2",
+            "NE"
+          ],
+          "bez_sylwetki": "tylko panel"
+        },
+        {
+          "id": "klienci",
+          "wejscie": [
+            "NE",
+            "P09",
+            "P01",
+            "J",
+            "P04",
+            "P05",
+            "STR"
+          ],
+          "wystawa": [
+            "P01",
+            "P11",
+            "STOL"
+          ],
+          "budowa": [
+            "W2",
+            "NE"
+          ]
+        },
+        {
+          "id": "Kajtek",
+          "przestrzen": "S10",
+          "punkty_lokalne": [
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              2.5
+            ],
+            [
+              4.5,
+              2.5
+            ]
+          ],
+          "budowa_lokalnie": [
+            7,
+            2.5
+          ],
+          "warunek": "T46"
+        }
+      ],
+      "kompan_wariant": {
+        "gatunek": "krolik",
+        "aktywny": false,
+        "decyzja": 2,
+        "idle": "W2",
+        "trasa": [
+          "J",
+          "P04",
+          [
+            5.5,
+            18.5
+          ],
+          "J"
+        ],
+        "budowa": [
+          "W2",
+          "NW"
+        ],
+        "zasoby": false
+      },
+      "motyl_T08": {
+        "punkty": [
+          [
+            19,
+            9.5
+          ],
+          [
+            21,
+            10
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            20,
+            7.5
+          ],
+          [
+            19,
+            9.5
+          ]
+        ],
+        "rozmiar_u": 0.22,
+        "cooldown_s": 36,
+        "start_do_decyzji": 2
+      },
+      "offline": "nowa rezerwacja bezpiecznej kotwicy; bez nadrabiania zasobow",
+      "budowa": "zablokuj nowe rezerwacje, wyprowadz NPC, zapisz transakcje, odtworz prezentacje; po restarcie gotowy obiekt"
+    }
+  },
+  "mapa": {
+    "ramka_rzutu": {
+      "x": -24,
+      "y": -64,
+      "w": 48,
+      "h": 136,
+      "jednostka": "jednostka rzutu, nie kafelek"
+    },
+    "przestrzenie": [
+      {
+        "id": "S00",
+        "nazwa": "Ogród",
+        "typ": "przestrzen",
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20,
+        "brama": null,
+        "zakres": "1.0",
+        "stan": "odkryte"
+      },
+      {
+        "id": "S01",
+        "nazwa": "Łąka sąsiadki",
+        "typ": "przestrzen",
+        "x": 2,
+        "y": -22,
+        "w": 14,
+        "h": 12,
+        "brama": "NE",
+        "zakres": "1.0",
+        "stan": "zamkniete",
+        "poziom": 8,
+        "koszt_monet": 900,
+        "materialy": {
+          "plank": 3,
+          "stone": 2,
+          "rope": 1
+        },
+        "obiekty_lokalne": [
+          {
+            "id": "S01-D",
+            "nazwa": "Droga",
+            "typ": "pas_drogi",
+            "x": 6.5,
+            "y": 0,
+            "w": 1,
+            "h": 12
+          },
+          {
+            "id": "S11-R",
+            "nazwa": "Pasieka",
+            "typ": "podobszar",
+            "x": 2,
+            "y": 2,
+            "w": 4,
+            "h": 4,
+            "parent": "S11"
+          },
+          {
+            "id": "S12-R",
+            "nazwa": "Herbaciarnia",
+            "typ": "podobszar",
+            "x": 8,
+            "y": 4,
+            "w": 5,
+            "h": 5,
+            "parent": "S12"
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              6.5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          [
+            [
+              7,
+              6.5
+            ],
+            [
+              8,
+              6.5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S02",
+        "nazwa": "Okolica - wieś",
+        "typ": "przestrzen",
+        "x": -78,
+        "y": -104,
+        "w": 22,
+        "h": 18,
+        "brama": "NE",
+        "zakres": "1.0: panel mapy",
+        "stan": "DO DECYZJI",
+        "wejscie_lokalne": [
+          2,
+          18
+        ],
+        "obiekty_lokalne": [
+          {
+            "id": "V01",
+            "nazwa": "Ogród",
+            "typ": "punkt_mapy",
+            "x": 1,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "V02",
+            "nazwa": "Zielnik",
+            "typ": "punkt_mapy",
+            "x": 3,
+            "y": 3,
+            "w": 3,
+            "h": 3,
+            "status": "DO DECYZJI po rezygnacji z Albumu"
+          },
+          {
+            "id": "V03",
+            "nazwa": "Hala wystaw",
+            "typ": "punkt_mapy",
+            "x": 11,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "V04",
+            "nazwa": "Domy sąsiadów",
+            "typ": "punkt_mapy",
+            "x": 1,
+            "y": 8,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "id": "V05",
+            "nazwa": "Studnia",
+            "typ": "punkt_mapy",
+            "x": 9,
+            "y": 8,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "V06",
+            "nazwa": "Stragan wiejski",
+            "typ": "punkt_mapy",
+            "x": 15,
+            "y": 8,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "id": "V07",
+            "nazwa": "Rynek",
+            "typ": "punkt_mapy",
+            "x": 8,
+            "y": 12,
+            "w": 10,
+            "h": 5
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              2,
+              18
+            ],
+            [
+              2,
+              16
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              3,
+              15
+            ]
+          ],
+          [
+            [
+              3,
+              15
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              13,
+              12
+            ]
+          ],
+          [
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          [
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          [
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              4.5
+            ]
+          ],
+          [
+            [
+              9,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          [
+            [
+              13,
+              12
+            ],
+            [
+              15,
+              9.5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S03",
+        "nazwa": "Zagajnik za domem",
+        "typ": "przestrzen",
+        "x": -28,
+        "y": -20,
+        "w": 16,
+        "h": 12,
+        "brama": "NW",
+        "zakres": "po premierze",
+        "stan": "zamkniete",
+        "poziom": 19,
+        "koszt_monet": 5500,
+        "materialy": {
+          "plank": 8,
+          "stone": 6,
+          "rope": 3
+        },
+        "obiekty_lokalne": [
+          {
+            "id": "S03-D",
+            "nazwa": "Droga",
+            "typ": "pas_drogi",
+            "x": 8.5,
+            "y": 0,
+            "w": 1,
+            "h": 12
+          },
+          {
+            "id": "S13-R",
+            "nazwa": "Oranżeria",
+            "typ": "podobszar",
+            "x": 2,
+            "y": 2,
+            "w": 6,
+            "h": 6,
+            "parent": "S13"
+          },
+          {
+            "id": "T1",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 10,
+            "y": 1,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "T2",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 13,
+            "y": 1,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "T3",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 10,
+            "y": 5,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "T4",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 13,
+            "y": 5,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "T5",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 10,
+            "y": 9,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "T6",
+            "nazwa": "Drzewo",
+            "typ": "drzewo",
+            "x": 13,
+            "y": 9,
+            "w": 2,
+            "h": 2
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          [
+            [
+              9,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S04",
+        "nazwa": "Wzgórze Wiatrakowe",
+        "typ": "przestrzen",
+        "x": -98,
+        "y": -80,
+        "w": 14,
+        "h": 12,
+        "brama": "NW",
+        "zakres": "po premierze",
+        "stan": "mgla",
+        "poziom": 35,
+        "rozdzial": 12,
+        "koszt_monet": 6000,
+        "materialy": {
+          "plank": 12,
+          "stone": 10
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "W01",
+            "nazwa": "Budowla Wzgorza",
+            "typ": "budynek",
+            "x": 5,
+            "y": 3,
+            "w": 4,
+            "h": 4,
+            "asset": null
+          },
+          {
+            "id": "W02",
+            "nazwa": "Miejsce obserwacji",
+            "typ": "polana",
+            "x": 3,
+            "y": 8,
+            "w": 8,
+            "h": 3,
+            "przechodnie": true
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S05",
+        "nazwa": "Łowisko przy strumieniu",
+        "typ": "przestrzen",
+        "x": 22,
+        "y": 6,
+        "w": 8,
+        "h": 8,
+        "brama": "SE",
+        "zakres": "1.0",
+        "stan": "zamkniete",
+        "poziom": 5,
+        "rozdzial": 3,
+        "balans": "prog DO DECYZJI",
+        "obiekty_lokalne": [
+          {
+            "id": "F01",
+            "nazwa": "Brzeg",
+            "typ": "grunt",
+            "x": 1,
+            "y": 1,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "id": "F02",
+            "nazwa": "Woda",
+            "typ": "woda",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "id": "F03",
+            "nazwa": "Punkt łowienia",
+            "typ": "stanowisko",
+            "x": 3,
+            "y": 3,
+            "w": 1,
+            "h": 2,
+            "podejscie": [
+              3,
+              4
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              0,
+              2.5
+            ],
+            [
+              2,
+              2.5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S06",
+        "nazwa": "Pole przy strumieniu",
+        "typ": "przestrzen",
+        "x": 28,
+        "y": 18,
+        "w": 14,
+        "h": 14,
+        "brama": "SE",
+        "zakres": "po premierze",
+        "stan": "zamkniete",
+        "poziom": 13,
+        "koszt_monet": 2600,
+        "materialy": {
+          "plank": 5,
+          "stone": 4,
+          "rope": 2
+        },
+        "obiekty_lokalne": [
+          {
+            "id": "S07-R",
+            "nazwa": "Przystan",
+            "typ": "podobszar",
+            "x": 2,
+            "y": 4,
+            "w": 10,
+            "h": 8,
+            "parent": "S07"
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              14
+            ]
+          ],
+          [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S07",
+        "nazwa": "Przystan nad Stawem",
+        "typ": "przestrzen",
+        "x": 30,
+        "y": 22,
+        "w": 10,
+        "h": 8,
+        "brama": "SE",
+        "zakres": "po premierze",
+        "parent": "S06",
+        "stan": "mgla",
+        "poziom": 24,
+        "rozdzial": 10,
+        "koszt_monet": 3000,
+        "materialy": {
+          "plank": 8,
+          "rope": 3
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "J01",
+            "nazwa": "Przystan - spójna kompozycja brzegu i pomostu",
+            "typ": "rezerwacja_spritea",
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 8,
+            "asset": null,
+            "wejscie": [
+              0,
+              4
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S08",
+        "nazwa": "Stary Młyn Wodny",
+        "typ": "przestrzen",
+        "x": 120,
+        "y": 104,
+        "w": 10,
+        "h": 10,
+        "brama": "SE",
+        "zakres": "po premierze",
+        "stan": "mgla",
+        "poziom": 30,
+        "rozdzial": 11,
+        "koszt_monet": 4500,
+        "materialy": {
+          "plank": 10,
+          "stone": 8
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "M01",
+            "nazwa": "Korpus Młyna",
+            "typ": "budynek",
+            "x": 2,
+            "y": 2,
+            "w": 6,
+            "h": 6,
+            "asset": null,
+            "wejscie": [
+              2,
+              5
+            ]
+          },
+          {
+            "id": "M02",
+            "nazwa": "Odbiór przy Młynie",
+            "typ": "stanowisko",
+            "x": 0,
+            "y": 4,
+            "w": 2,
+            "h": 3
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S09",
+        "nazwa": "Las",
+        "typ": "przestrzen",
+        "x": -2,
+        "y": 28,
+        "w": 12,
+        "h": 18,
+        "brama": "SW",
+        "zakres": "zakres T27 DO DECYZJI",
+        "stan": "DO DECYZJI",
+        "obiekty_lokalne": [
+          {
+            "id": "L1",
+            "nazwa": "Punkt Lasu",
+            "typ": "punkt_zbioru",
+            "x": 3,
+            "y": 4,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "L2",
+            "nazwa": "Punkt Lasu",
+            "typ": "punkt_zbioru",
+            "x": 10,
+            "y": 10,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "L3",
+            "nazwa": "Punkt Lasu",
+            "typ": "punkt_zbioru",
+            "x": 3,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              8,
+              18
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              8,
+              15
+            ],
+            [
+              5,
+              15
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S10",
+        "nazwa": "Leśna Polana",
+        "typ": "przestrzen",
+        "x": 90,
+        "y": 108,
+        "w": 14,
+        "h": 12,
+        "brama": "SW",
+        "zakres": "po premierze",
+        "stan": "mgla",
+        "poziom": 20,
+        "rozdzial": 9,
+        "koszt_monet": 2200,
+        "materialy": {
+          "plank": 4,
+          "stone": 4
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "Q1",
+            "nazwa": "Punkt Polany",
+            "typ": "punkt_zbioru",
+            "x": 9,
+            "y": 3,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "Q2",
+            "nazwa": "Punkt Polany",
+            "typ": "punkt_zbioru",
+            "x": 3,
+            "y": 8,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "Q3",
+            "nazwa": "Punkt Polany",
+            "typ": "punkt_zbioru",
+            "x": 10,
+            "y": 8,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "K01",
+            "nazwa": "Miejsce Kajtka",
+            "typ": "npc",
+            "x": 4,
+            "y": 2,
+            "w": 1,
+            "h": 1,
+            "asset": null,
+            "stopy": [
+              4.5,
+              2.5
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              2.5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          [
+            [
+              7,
+              2.5
+            ],
+            [
+              4.5,
+              2.5
+            ]
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          [
+            [
+              7,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          [
+            [
+              7,
+              9
+            ],
+            [
+              10,
+              9
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S11",
+        "nazwa": "Pasieka i kwietna laka",
+        "typ": "przestrzen",
+        "x": 4,
+        "y": -20,
+        "w": 4,
+        "h": 4,
+        "brama": "NE",
+        "zakres": "po premierze",
+        "parent": "S01",
+        "stan": "mgla",
+        "poziom": 12,
+        "rozdzial": 5,
+        "koszt_monet": 800,
+        "materialy": {
+          "plank": 4,
+          "rope": 2
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "U01",
+            "nazwa": "Ul",
+            "typ": "budynek",
+            "x": 1,
+            "y": 1,
+            "w": 2,
+            "h": 2,
+            "asset": "Assets/ImportedEmber/Inbox/Props/beehive_2x-425a865b91d1.png",
+            "podejscie": [
+              3,
+              2
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S12",
+        "nazwa": "Herbaciarnia",
+        "typ": "przestrzen",
+        "x": 10,
+        "y": -18,
+        "w": 5,
+        "h": 5,
+        "brama": "NE",
+        "zakres": "po premierze",
+        "parent": "S01",
+        "stan": "mgla",
+        "poziom": 16,
+        "rozdzial": 7,
+        "koszt_monet": 1600,
+        "materialy": {
+          "plank": 6,
+          "ziola": 3
+        },
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "H01",
+            "nazwa": "Altana herbaciarni",
+            "typ": "budynek",
+            "x": 1,
+            "y": 1,
+            "w": 3,
+            "h": 3,
+            "asset": null,
+            "wejscie": [
+              1,
+              2.5
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              0,
+              2.5
+            ],
+            [
+              1,
+              2.5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S13",
+        "nazwa": "Oranżeria i motylarnia",
+        "typ": "przestrzen",
+        "x": -26,
+        "y": -18,
+        "w": 6,
+        "h": 6,
+        "brama": "NW",
+        "zakres": "po premierze",
+        "parent": "S03",
+        "stan": "mgla",
+        "poziom": 45,
+        "rozdzial": 14,
+        "koszt_monet": 9000,
+        "materialy": {
+          "plank": 16,
+          "stone": 12
+        },
+        "wymaga": "szklarnia L3",
+        "balans": "zalozenie",
+        "obiekty_lokalne": [
+          {
+            "id": "O01",
+            "nazwa": "Oranżeria",
+            "typ": "budynek",
+            "x": 1,
+            "y": 1,
+            "w": 4,
+            "h": 4,
+            "asset": "Assets/ImportedEmber/Inbox/Buildings/w7-greenhouse-l3_2x-fc9df1befdce.png",
+            "status_assetu": "kandydat, wariant motylarni BRAK",
+            "wejscie": [
+              5,
+              3
+            ]
+          }
+        ],
+        "sciezki_lokalne": [
+          [
+            [
+              6,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "drogi_globalne": [
+      {
+        "id": "R_NE1",
+        "od": "G11",
+        "do": "S01",
+        "punkty": [
+          [
+            14.5,
+            0
+          ],
+          [
+            16,
+            -4
+          ],
+          [
+            10,
+            -7
+          ],
+          [
+            9,
+            -10
+          ]
+        ]
+      },
+      {
+        "id": "R_NE2",
+        "od": "S01",
+        "do": "S02",
+        "punkty": [
+          [
+            9,
+            -22
+          ],
+          [
+            -8,
+            -40
+          ],
+          [
+            -26,
+            -55
+          ],
+          [
+            -38,
+            -78
+          ],
+          [
+            -76,
+            -86
+          ]
+        ]
+      },
+      {
+        "id": "R_NW1",
+        "od": "G12",
+        "do": "S03",
+        "punkty": [
+          [
+            0,
+            10.5
+          ],
+          [
+            -4,
+            8
+          ],
+          [
+            -8,
+            2
+          ],
+          [
+            -10,
+            -4
+          ],
+          [
+            -19,
+            -8
+          ]
+        ]
+      },
+      {
+        "id": "R_NW2",
+        "od": "S03",
+        "do": "S04",
+        "punkty": [
+          [
+            -19,
+            -20
+          ],
+          [
+            -35,
+            -35
+          ],
+          [
+            -55,
+            -40
+          ],
+          [
+            -65,
+            -58
+          ],
+          [
+            -91,
+            -68
+          ]
+        ]
+      },
+      {
+        "id": "R_SE1",
+        "od": "G13",
+        "do": "S05",
+        "punkty": [
+          [
+            20,
+            8.5
+          ],
+          [
+            22,
+            8.5
+          ]
+        ]
+      },
+      {
+        "id": "R_SE2",
+        "od": "S05",
+        "do": "S06",
+        "punkty": [
+          [
+            24,
+            14
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            28,
+            24
+          ]
+        ]
+      },
+      {
+        "id": "R_SE3",
+        "od": "S06",
+        "do": "S08",
+        "punkty": [
+          [
+            29,
+            32
+          ],
+          [
+            38,
+            44
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            66,
+            70
+          ],
+          [
+            78,
+            84
+          ],
+          [
+            100,
+            94
+          ],
+          [
+            120,
+            109
+          ]
+        ]
+      },
+      {
+        "id": "R_SW1",
+        "od": "G14",
+        "do": "S09",
+        "punkty": [
+          [
+            13.5,
+            20
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            6,
+            28
+          ]
+        ]
+      },
+      {
+        "id": "R_SW2",
+        "od": "S09",
+        "do": "S10",
+        "punkty": [
+          [
+            6,
+            46
+          ],
+          [
+            18,
+            58
+          ],
+          [
+            36,
+            64
+          ],
+          [
+            46,
+            82
+          ],
+          [
+            70,
+            90
+          ],
+          [
+            97,
+            108
+          ]
+        ]
+      }
+    ],
+    "szerokosc_drog_kafelki": 1,
+    "rzeka": {
+      "typ": "woda",
+      "szerokosc_kafelki": 3,
+      "punkty": [
+        [
+          -4,
+          -52
+        ],
+        [
+          6,
+          -32
+        ],
+        [
+          18,
+          -12
+        ],
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          10
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          72,
+          64
+        ],
+        [
+          96,
+          88
+        ],
+        [
+          128,
+          110
+        ],
+        [
+          152,
+          134
+        ]
+      ],
+      "polaczenie_stawu": [
+        [
+          40,
+          24
+        ],
+        [
+          38,
+          26
+        ]
+      ],
+      "status": "geometria do makiety, finalne brzegi DO DECYZJI"
+    },
+    "obrzeza": {
+      "typ": "las_i_mgla",
+      "obszar": "ramka rzutu poza polanami i drogami",
+      "nie_jest_osobna_parcela": true,
+      "odkrycie": "zapisane ID miejsca",
+      "dalekie_efekty": "ograniczone przy zoomie 0.25"
+    },
+    "hydrologia": [
+      {
+        "id": "H01",
+        "typ": "strumien",
+        "punkty": [
+          [
+            -4,
+            -52
+          ],
+          [
+            6,
+            -32
+          ],
+          [
+            18,
+            -12
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            28,
+            10
+          ],
+          [
+            32,
+            16
+          ],
+          [
+            40,
+            24
+          ],
+          [
+            48,
+            40
+          ],
+          [
+            72,
+            64
+          ],
+          [
+            96,
+            88
+          ],
+          [
+            128,
+            110
+          ],
+          [
+            152,
+            134
+          ]
+        ],
+        "szerokosc": 3,
+        "status": "projekt doprecyzowania v3"
+      },
+      {
+        "id": "H02",
+        "typ": "poszerzenie H01",
+        "x": 26,
+        "y": 6,
+        "w": 4,
+        "h": 8,
+        "parent": "S05",
+        "scala_z": "H01"
+      },
+      {
+        "id": "H03",
+        "typ": "staw",
+        "x": 34,
+        "y": 22,
+        "w": 6,
+        "h": 8,
+        "parent": "S07",
+        "polaczenie": [
+          [
+            40,
+            24
+          ],
+          [
+            38,
+            26
+          ]
+        ]
+      },
+      {
+        "id": "H04",
+        "typ": "row",
+        "punkty": [
+          [
+            20.5,
+            12
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            25,
+            15
+          ],
+          [
+            31.33,
+            15
+          ]
+        ],
+        "szerokosc": 0.5,
+        "aktywny": false,
+        "decyzja": 3
+      },
+      {
+        "id": "H05",
+        "typ": "rezerwa_mostu",
+        "punkty": [
+          [
+            24.5,
+            14.5
+          ],
+          [
+            25.5,
+            15.5
+          ]
+        ],
+        "szerokosc": 1,
+        "przeciecie": [
+          25,
+          15
+        ],
+        "droga": "R_SE2",
+        "woda": "H04",
+        "aktywny": false,
+        "decyzja": 3,
+        "uwaga": "nie przenosi mostka v3 ani nie dodaje drugiego"
+      }
+    ],
+    "nasadzenia": {
+      "status": "projekt; kolizja z v3 blokuje punkt zamiast losowego przesuniecia",
+      "liczba": 58,
+      "grupy": [
+        {
+          "id": "D00",
+          "przestrzen": "S00",
+          "liczba": 0,
+          "drzewa": []
+        },
+        {
+          "id": "D01",
+          "przestrzen": "S03",
+          "wspolrzedne": "lokalne, lewy gorny rog",
+          "liczba": 6,
+          "drzewa": [
+            {
+              "gatunek": "grusza",
+              "punkt": [
+                10,
+                1
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            },
+            {
+              "gatunek": "grusza",
+              "punkt": [
+                10,
+                5
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            },
+            {
+              "gatunek": "grusza",
+              "punkt": [
+                10,
+                9
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            },
+            {
+              "gatunek": "sliwa",
+              "punkt": [
+                13,
+                1
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            },
+            {
+              "gatunek": "sliwa",
+              "punkt": [
+                13,
+                5
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            },
+            {
+              "gatunek": "sliwa",
+              "punkt": [
+                13,
+                9
+              ],
+              "podstawa": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "wspolrzedne": "globalne, kotwica pnia",
+          "liczba": 4,
+          "drzewa": [
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                23,
+                4
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                31,
+                6
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                30,
+                12
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                36,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "wspolrzedne": "globalne, kotwica pnia",
+          "liczba": 12,
+          "drzewa": [
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -34,
+                -24
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -34,
+                -20
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -34,
+                -16
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -34,
+                -12
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -34,
+                -8
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -34,
+                -4
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -30,
+                -24
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -30,
+                -20
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -30,
+                -16
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -30,
+                -12
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                -30,
+                -8
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -30,
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D04",
+          "wspolrzedne": "globalne, kotwica pnia",
+          "liczba": 12,
+          "drzewa": [
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                22,
+                -22
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                22,
+                -18
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                22,
+                -14
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                22,
+                -10
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                22,
+                -6
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                22,
+                -2
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                26,
+                -22
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                26,
+                -18
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                26,
+                -14
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                26,
+                -10
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                26,
+                -6
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                26,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "wspolrzedne": "globalne, kotwica pnia",
+          "liczba": 12,
+          "drzewa": [
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -8,
+                28
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -8,
+                32
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -8,
+                36
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -8,
+                40
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -8,
+                44
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -8,
+                48
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -4,
+                28
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -4,
+                32
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -4,
+                36
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -4,
+                40
+              ]
+            },
+            {
+              "gatunek": "dab",
+              "punkt": [
+                -4,
+                44
+              ]
+            },
+            {
+              "gatunek": "sosna",
+              "punkt": [
+                -4,
+                48
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D06",
+          "wspolrzedne": "globalne, kotwica pnia",
+          "liczba": 12,
+          "drzewa": [
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                46,
+                18
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                46,
+                22
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                46,
+                26
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                46,
+                30
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                46,
+                34
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                46,
+                38
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                50,
+                18
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                50,
+                22
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                50,
+                26
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                50,
+                30
+              ]
+            },
+            {
+              "gatunek": "brzoza",
+              "punkt": [
+                50,
+                34
+              ]
+            },
+            {
+              "gatunek": "olcha",
+              "punkt": [
+                50,
+                38
+              ]
+            }
+          ]
+        }
+      ],
+      "gleboki_las": "sylweta i mgla bez interakcji",
+      "sezony": "zmiana wygladu, bez zmiany punktow i droznosci",
+      "kolizje_do_decyzji": [
+        {
+          "grupa": "D06",
+          "punkty": [
+            [
+              46,
+              34
+            ],
+            [
+              46,
+              38
+            ]
+          ],
+          "kolizja": "pas H01 szerokosci 3",
+          "decyzja": 6,
+          "apply_allowed": false
+        }
+      ]
+    }
+  },
+  "plan_glowny": "/workspace/moj-ogrodek/PLAN_PRODUKCJI",
+  "zatwierdzenie": {
+    "v3": "zachowac bez zmian",
+    "nowe_dane": "do porownania z v3 i decyzji Kacpra",
+    "apply_allowed": false,
+    "grid_to_world": "WYMAGA KALIBRACJI; projekcja_szkicu nie jest transformem Unity"
+  },
+  "harmonogram": {
+    "kolejka_zachowana": {
+      "grupa_A": [
+        8,
+        12,
+        14,
+        15,
+        10
+      ],
+      "F1": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "dalej": [
+        "T53",
+        "T07",
+        "kolejne karty wedlug zaleznosci"
+      ]
+    },
+    "przed_T52_r4": [
+      "PlanSceneBuilder",
+      "RenderCheck",
+      "porownanie planu z v3",
+      "odbior assetow"
+    ],
+    "warstwy": {
+      "T00": "W0",
+      "T01": "W0",
+      "T02": "W0 → W1",
+      "T03": "W3",
+      "T04": "W3",
+      "T05": "W4",
+      "T06": "W0 → W4",
+      "T07": "W3 → W5",
+      "T08": "W3 → W5",
+      "T09": "W3 → W5",
+      "T10": "W1 → W4",
+      "T11": "W4 → W7",
+      "T12": "W5",
+      "T13": "W7",
+      "T14": "W7",
+      "T15": "W3 → W6",
+      "T16": "W7",
+      "T17": "W4 → W6",
+      "T18": "W6",
+      "T19": "W3 → W6",
+      "T20": "W4 → W6",
+      "T21": "W1 → W6",
+      "T22": "W2 → W7",
+      "T23": "W7",
+      "T24": "W7",
+      "T25": "W7",
+      "T26": "W2 → W7",
+      "T27": "W2 → W7",
+      "T28": "W6 → W7",
+      "T29": "W2 → W7 (po premierze)",
+      "T30": "W7",
+      "T31": "W5 → W7 (wariant do decyzji)",
+      "T32": "W6 → W7",
+      "T33": "W7 (po premierze)",
+      "T34": "W6",
+      "T35": "W6",
+      "T36": "W6 → W7",
+      "T37": "W6 → W7",
+      "T38": "W6 (po premierze)",
+      "T39": "W6",
+      "T40": "W7",
+      "T41": "W4 → W6",
+      "T42": "W7",
+      "T43": "W6",
+      "T44": "W2 → W7 (po premierze)",
+      "T45": "W2 → W7",
+      "T46": "W2 → W7 (po premierze)",
+      "T47": "W2 → W7 (po premierze)",
+      "T48": "W2 → W7 (po premierze)",
+      "T49": "W4",
+      "T50": "W0 → W7",
+      "T51": "W4 → W7",
+      "T52": "W1 → W4",
+      "T53": "W4 → W7"
+    },
+    "logika": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L12",
+      "L13"
+    ]
+  },
+  "zmiany_W1": {
+    "data": "2026-10-16",
+    "autor": "Claude (walidator logiki planu, Tools/SceneLint)",
+    "mapa_v3": "bez zmian: dom, stragan, stół z Basią, grządki, szklarnia, Para, bramy i ścieżki główne zostają w tych samych miejscach",
+    "zmiany": [
+      {
+        "co": "G06 krzesło",
+        "bylo": "x16,y9 1x1, siedzisko -x",
+        "jest": "środek (14.12,9.5), siedzisko +x",
+        "powod": "L13 FAIL: chair.png patrzy w +x (odwrócone od stołu); widoku -x brak, odbicie zmienia światło"
+      },
+      {
+        "co": "G07 Basia",
+        "bylo": "stopy (13.5,9.5), 1,07 kratki od blatu",
+        "jest": "stopy (15.95,9.55) przy prawym końcu stołu, na ścieżce P13",
+        "powod": "L1 FAIL: ręka nie sięga blatu; lewy bok zajmuje krzesło"
+      },
+      {
+        "co": "G04 stół",
+        "bylo": "rezerwacja 14,9 2x1",
+        "jest": "rezerwacja 14.5,9 1x1 (ten sam środek 15,9.5)",
+        "powod": "rysunek stołu ma kwadratowy blat 0,86 kratki; rezerwacja = rysunek"
+      },
+      {
+        "co": "P10",
+        "bylo": "(13.5,10.5)-(13.5,9.5) do starego miejsca Basi",
+        "jest": "usunięta",
+        "powod": "wchodziłaby pod krzesło; krzesło ma podejście z P01 (14.12,10)"
+      },
+      {
+        "co": "P13",
+        "bylo": "(16.5,10.5)-(16.5,10) do krzesła",
+        "jest": "(16,10.5)-(16,9.55) do stóp Basi",
+        "powod": "L4/L8: dojście do nowego stanowiska Basi"
+      },
+      {
+        "co": "G11-G14 bramy",
+        "bylo": "sprite fence-gate (skrzydło wzdłuż y)",
+        "jest": "rejestr brama-slupki: przerwa w płocie ze słupkami",
+        "powod": "L12 FAIL dla NE/SW: skrzydło w poprzek płotu; PLAN_SCENY pkt 17 opisuje przerwę ze słupkami"
+      }
+    ],
+    "do_decyzji_Kacpra": [
+      "Krzesło zwrócone do stołu z prawej strony wymaga nowego wariantu sprite (widok -x); wtedy można wrócić do układu Basia z lewej, krzesło z prawej."
+    ]
+  }
+}

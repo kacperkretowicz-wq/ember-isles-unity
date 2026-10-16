@@ -1,3 +1,4 @@
+using Ember.Quality.DepthRule;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -46,7 +47,7 @@ namespace Ember.SceneBuild
         public static int Execute(Dictionary<string,string> args,Action<BuildResult,ScenePlan,AssetRegistry,Camera,Texture2D,string> reviewCapture=null)
         {
             string outDir=args.TryGetValue("Out",out var o)?o:throw new ArgumentException("-w1Out required");
-            string planPath=args.TryGetValue("Plan",out var p)?p:ScenePlan.DefaultPath, registryPath=args.TryGetValue("Registry",out var r)?r:AssetRegistry.DefaultPath;
+            string planPath=args.TryGetValue("Plan",out var p)?p:W1StartComposition.PlanPath, registryPath=args.TryGetValue("Registry",out var r)?r:W1StartComposition.RegistryPath;
             Directory.CreateDirectory(outDir);
             var fixes=args.TryGetValue("Fixes",out var f)&&File.Exists(f)?JObject.Parse(File.ReadAllText(f)):new JObject();
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -132,7 +133,7 @@ namespace Ember.SceneBuild
                 ["kadr_calosc"]=JObject.FromObject(new { srodek=new[]{whole.center.x,whole.center.y}, ortho=whole.size }),
                 ["walidator"]=JObject.Parse(lint.ToJson()),
                 ["ostrzezenia_budowy"]=JArray.FromObject(options.Warnings),
-                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r2",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=false,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="oryginalne dane mapy; override rysunku straganu wyłącznie w podglądzie",["znany_brak"]="Ścieżki: geometria W1, w tym odnoga do logicznego miejsca straganu; docelowa oprawa i integracja podejść otwarte." },
+                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r3",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=true,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="pochodna kompozycja W1-r3 — identyczna dla budowy i lint; kanoniczne PlanSceny tylko odczyt",["znany_brak"]="Podgląd niescalony z produkcją; artystyczny odbiór koordynatora oczekuje." },
                 ["kontrole"]=JArray.FromObject(checks),
                 ["pass"]=checks.All(c=>c.pass)&&lint.Pass,
                 ["fail"]=checks.Count(c=>!c.pass)+lint.Fails.Count(),
@@ -227,13 +228,13 @@ namespace Ember.SceneBuild
             Texture2D expected=null;
             try
             {
-                foreach(var o in built.Objects.Where(b=>groups.ContainsKey(b.Id))) groups[o.Id].sortingOrder=PlanSceneBuilder.DepthOrder(o.Anchor.y);
+                foreach(var o in built.Objects.Where(b=>groups.ContainsKey(b.Id))) SceneDepth.Actor(groups[o.Id],o.Anchor.y);
                 UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
                 expected=Render(cam,f);
             }
             finally
             {
-                foreach(var pair in previous) pair.Key.sortingOrder=pair.Value;
+                foreach(var pair in previous) SceneDepth.Restore(pair.Key,pair.Value);
                 UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
             }
             try
@@ -310,7 +311,7 @@ namespace Ember.SceneBuild
             foreach(var o in built.Objects.Where(b=>b.RegistryId!=null))
             {
                 var e=registry.Get(o.RegistryId); if(e==null||!e.IsSprite) continue;
-                if(!cache.TryGetValue(e.Sprite,out var tex)) { tex=new Texture2D(2,2); tex.LoadImage(File.ReadAllBytes(e.Sprite)); cache[e.Sprite]=tex; }
+                if(!cache.TryGetValue(e.Sprite,out var tex)) { tex=new Texture2D(2,2); UnityEngine.Object.DestroyImmediate(tex); tex=W1SpriteVariants.Load(e,built.Root.GetComponentsInChildren<SpriteRenderer>().Any(sr=>sr.name=="Illustrated path surface")); cache[e.Sprite]=tex; }
                 // Lowest opaque row and its horizontal extent (bottom band 6% of alpha height).
                 int bottom=-1; for(int y=0;y<tex.height&&bottom<0;y++) for(int x=0;x<tex.width;x++) if(tex.GetPixel(x,y).a>.5f) { bottom=y; break; }
                 int band=Mathf.Max(2,Mathf.RoundToInt(e.AlphaH*.06f)); int minX=tex.width,maxX=-1;
@@ -360,7 +361,7 @@ namespace Ember.SceneBuild
                     for(int dx=-1;dx<=1;dx++) for(int dy=-1;dy<=1;dy++)
                     {
                         var px=At(bare,p+new Vector2(dx,dy));
-                        if(Mathf.Max(Mathf.Abs(px.r-target.r),Mathf.Abs(px.g-target.g),Mathf.Abs(px.b-target.b))<=.06f) return true;
+                        if(W1PathSurface.Matches(px)||Mathf.Max(Mathf.Abs(px.r-target.r),Mathf.Abs(px.g-target.g),Mathf.Abs(px.b-target.b))<=.06f) return true;
                     }
                     return false;
                 }

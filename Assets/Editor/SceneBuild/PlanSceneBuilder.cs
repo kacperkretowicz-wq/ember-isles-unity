@@ -1,3 +1,4 @@
+using Ember.Quality.DepthRule;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,6 +20,7 @@ namespace Ember.SceneBuild
         public Dictionary<string,double> ShadowAlphaOverride=new Dictionary<string,double>();
         public Dictionary<string,Vector2> AnchorOverride=new Dictionary<string,Vector2>();
         public bool StallContactProfile;
+        public bool ReviewArtwork;
     }
 
     // What the builder actually placed, in world units. RenderCheck and the loop read this instead of guessing from the plan.
@@ -149,6 +151,7 @@ namespace Ember.SceneBuild
             var anchor=W(grid,anchorPoint);
             if(options.AnchorOverride.TryGetValue(o.Id,out var reviewAnchor)) anchor=reviewAnchor;
             var root=new GameObject(o.Id); root.transform.SetParent(parent,false); root.transform.position=anchor;
+            if(options.ReviewArtwork && o.Id=="G03") sprite=W1SpriteVariants.Stall(e);
             var visual=Visual(root.transform,"Visuals",registry,e,sprite,0);
             if(o.Soil!=null||o.SoilRegistry!=null)
             {
@@ -166,7 +169,7 @@ namespace Ember.SceneBuild
             var built=new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=anchor,Visual=visible,Important=o.Important };
             if(e.Shadow!=null)
             {
-                double alpha=options.ShadowAlphaOverride.TryGetValue(o.Id,out var a)?a:e.Shadow.Alpha;
+                double alpha=options.ShadowAlphaOverride.TryGetValue(o.Id,out var a)?a:(options.ReviewArtwork?.265:e.Shadow.Alpha);
                 alpha=Math.Max(registry.ShadowAlphaMin,Math.Min(registry.ShadowAlphaMax,alpha));
                 Vector2 size,center;
                 if(e.Shadow.Mode=="podstawa")
@@ -183,12 +186,12 @@ namespace Ember.SceneBuild
                 }
                 size.y=Mathf.Max(size.y,(float)registry.ShadowMinHeight);
                 var shadow=new GameObject(o.Id+" ContactShadow"); shadow.transform.SetParent(parent,false); shadow.transform.position=center;
-                var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; sr.sortingOrder=ShadowOrder;
+                var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; SceneDepth.Ground(sr,ShadowOrder);
                 var c=AssetRegistry.ParseColor(e.Shadow.Color); sr.color=new Color((float)c[0],(float)c[1],(float)c[2],(float)alpha);
                 shadow.transform.localScale=new Vector3(size.x,size.y,1);
-                if(o.Id=="G03"&&options.StallContactProfile)
+                if(options.ReviewArtwork || o.Id=="G03"&&options.StallContactProfile)
                 {
-                    var bounds=W1StallShadow.Apply(sr,registry,e,anchor);
+                    var bounds=W1StallShadow.Apply(sr,registry,e,anchor,options.ReviewArtwork);
                     size=bounds.size; center=bounds.center;
                 }
                 built.ShadowCenter=center; built.ShadowSize=size; built.ShadowAlpha=(float)alpha;
@@ -208,7 +211,7 @@ namespace Ember.SceneBuild
         static SpriteRenderer Visual(Transform root,string name,AssetRegistry registry,RegistryEntry e,Sprite sprite,int order)
         {
             var go=new GameObject(name,typeof(SpriteRenderer)); go.transform.SetParent(root,false);
-            var sr=go.GetComponent<SpriteRenderer>(); sr.sprite=sprite; sr.sortingOrder=order;
+            var sr=go.GetComponent<SpriteRenderer>(); sr.sprite=sprite; SceneDepth.Local(sr,order);
             float ppu=sprite.pixelsPerUnit; Rect rect=sprite.rect;
             float scale=(float)(registry.CanvasWidth(e)/(rect.width/ppu));
             var pivotTexel=new Vector2((float)(e.PivotX*rect.width),(float)(e.PivotY*rect.height));
@@ -273,6 +276,12 @@ namespace Ember.SceneBuild
             var degree=new Dictionary<Point,int>();
             foreach(var s in segments) { degree[s.Item1]=degree.TryGetValue(s.Item1,out var a)?a+1:1; degree[s.Item2]=degree.TryGetValue(s.Item2,out var b)?b+1:1; }
             double Ext(Point p,double w)=>degree[p]>1?w/2:0;
+            if(options.ReviewArtwork)
+            {
+                W1PathSurface.Draw(go.transform,grid,segments);
+                foreach(var s in segments) result.PathPolygons.Add(PathOutline(s.Item1,s.Item2,s.Item3,grid,Ext(s.Item1,s.Item3),Ext(s.Item2,s.Item3)));
+                return;
+            }
             foreach(var s in segments) { double w=s.Item3+2*border; Ribbon(go.transform,"Edge",s.Item1,s.Item2,w,grid,edge,PathEdgeOrder,Ext(s.Item1,w),Ext(s.Item2,w)); }
             foreach(var s in segments) result.PathPolygons.Add(Ribbon(go.transform,"Path",s.Item1,s.Item2,s.Item3,grid,fill,PathOrder,Ext(s.Item1,s.Item3),Ext(s.Item2,s.Item3)));
         }
@@ -346,7 +355,7 @@ namespace Ember.SceneBuild
             Box(parent,name,foot+new Vector2(0,height/2),new Vector2(width,height),color,order+1);
             // Every standing thing gets a contact shadow, posts and stakes too (L3, 'cienie pod wszystkim').
             var shadow=new GameObject(name+" ContactShadow"); shadow.transform.SetParent(parent,false); shadow.transform.position=foot;
-            var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; sr.sortingOrder=ShadowOrder;
+            var sr=shadow.AddComponent<SpriteRenderer>(); sr.sprite=ShadowSprite; SceneDepth.Ground(sr,ShadowOrder);
             var c=AssetRegistry.ParseColor(PostShadowColor); sr.color=new Color((float)c[0],(float)c[1],(float)c[2],PostShadowAlpha);
             shadow.transform.localScale=new Vector3(Mathf.Max(.22f,width*3.5f),Mathf.Max(.12f,width*1.6f),1);
         }
@@ -361,6 +370,13 @@ namespace Ember.SceneBuild
             var poly=new[]{W(grid,a2.X+nx*hw,a2.Y+ny*hw),W(grid,b2.X+nx*hw,b2.Y+ny*hw),W(grid,b2.X-nx*hw,b2.Y-ny*hw),W(grid,a2.X-nx*hw,a2.Y-ny*hw)};
             Poly(parent,name,poly,color,order); return poly;
         }
+        static Vector2[] PathOutline(Point a,Point b,double width,Grid grid,double extendA=0,double extendB=0)
+        {
+            double dx=b.X-a.X,dy=b.Y-a.Y,len=Math.Sqrt(dx*dx+dy*dy); if(len<1e-9) return Array.Empty<Vector2>();
+            double ux=dx/len,uy=dy/len,nx=-uy,ny=ux,hw=width/2;
+            var a2=new Point(a.X-ux*extendA,a.Y-uy*extendA); var b2=new Point(b.X+ux*extendB,b.Y+uy*extendB);
+            return new[]{W(grid,a2.X+nx*hw,a2.Y+ny*hw),W(grid,b2.X+nx*hw,b2.Y+ny*hw),W(grid,b2.X-nx*hw,b2.Y-ny*hw),W(grid,a2.X-nx*hw,a2.Y-ny*hw)};
+        }
         static void Strip(Transform parent,string name,Vector2 a,Vector2 b,float thickness,Color color,int order)
         {
             var up=new Vector2(0,thickness/2);
@@ -370,7 +386,7 @@ namespace Ember.SceneBuild
         {
             var go=new GameObject(name,typeof(SpriteRenderer)); go.transform.SetParent(parent,false); go.transform.position=center;
             go.transform.localScale=new Vector3(size.x,size.y,1);
-            var r=go.GetComponent<SpriteRenderer>(); r.sprite=Square; r.color=color; r.sortingOrder=order;
+            var r=go.GetComponent<SpriteRenderer>(); r.sprite=Square; r.color=color; if(order<0) SceneDepth.Ground(r,order); else SceneDepth.World(r,0,order-DepthOrder(0));
         }
         static void Poly(Transform parent,string name,Vector2[] pts,Color color,int order)
         {
@@ -382,13 +398,13 @@ namespace Ember.SceneBuild
             int n=tris.Count; for(int i=0;i<n;i+=3) { tris.Add(tris[i]); tris.Add(tris[i+2]); tris.Add(tris[i+1]); }
             mesh.triangles=tris.ToArray(); mesh.colors=Enumerable.Repeat(color,pts.Length).ToArray();
             go.GetComponent<MeshFilter>().sharedMesh=mesh;
-            var r=go.GetComponent<MeshRenderer>(); r.sharedMaterial=VertexColorMaterial; r.sortingOrder=order;
+            var r=go.GetComponent<MeshRenderer>(); r.sharedMaterial=VertexColorMaterial; if(order<0) SceneDepth.Ground(r,order); else SceneDepth.World(r,0,order-DepthOrder(0));
         }
         static Bounds BoundsOf(IEnumerable<Vector2> pts) { var list=pts.ToList(); var b=new Bounds(list[0],Vector3.zero); foreach(var p in list) b.Encapsulate(p); return b; }
         static Color Col(double[] c)=>new Color((float)c[0],(float)c[1],(float)c[2],(float)c[3]);
 
         static Sprite square,shadowSprite; static Material vertexMaterial;
-        static Material VertexColorMaterial { get { if(!vertexMaterial) vertexMaterial=new Material(Shader.Find("Sprites/Default")) { name="Plan vertex color" }; return vertexMaterial; } }
+        static Material VertexColorMaterial { get { if(!vertexMaterial) vertexMaterial=new Material(Shader.Find("Sprites/Default")) { name="Plan vertex color",mainTexture=Texture2D.whiteTexture }; return vertexMaterial; } }
         static Sprite Square { get { if(!square) square=Sprite.Create(Texture2D.whiteTexture,new UnityEngine.Rect(0,0,1,1),Vector2.one*.5f,1);return square; } }
         static Sprite ShadowSprite
         {
