@@ -41,8 +41,9 @@ public static class CozyVfxReferenceCutter
     public static string Build()
     {
         SceneAutoFixer.Garden();Directory.CreateDirectory(Folder);Directory.CreateDirectory("Docs/Evidence");
-        Cut(Garden,"HappyDrop",166,1345,64,76);Cut(Garden,"Heart",344,1257,58,51);
+        // Smiling drop retired in T05. Reuse the original faceless drop; never extract it again.
+        Cut(Garden,"Heart",344,1257,58,51);
         Cut(Forest,"BasketBubble",679,353,104,126);Cut(Forest,"BoneBubble",191,1461,92,95);
-        return "Four exact reference cutouts prepared; inspect alpha and crop before installing.";
+        return "Three exact reference cutouts prepared; inspect alpha and crop before installing.";
     }
 }

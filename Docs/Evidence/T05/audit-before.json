@@ -1,0 +1,99 @@
+{
+  "phase": "before",
+  "scene": "Assets/Scenes/MojOgrodekSprite.unity",
+  "dropSprite": "Assets/ImportedEmber/drop.png",
+  "particles": [
+    {
+      "name": "Strumień · native Particle System",
+      "path": "",
+      "sprites": [
+        "Assets/ImportedEmber/drop.png"
+      ],
+      "sheetEnabled": true,
+      "material": "Assets/Materials/Rain.mat",
+      "texture": "",
+      "startSize": 0.07,
+      "active": true
+    },
+    {
+      "name": "Deszcz · Particle System",
+      "path": "",
+      "sprites": [
+        "Assets/ImportedEmber/drop.png"
+      ],
+      "sheetEnabled": true,
+      "material": "Assets/Materials/Rain.mat",
+      "texture": "",
+      "startSize": 0.1,
+      "active": true
+    }
+  ],
+  "waterImpact": "Assets/Prefabs/Imported/WaterImpact.prefab",
+  "splash": [
+    {
+      "name": "Odprysk 0",
+      "sprite": "Assets/ImportedEmber/drop.png"
+    },
+    {
+      "name": "Odprysk 1",
+      "sprite": "Assets/ImportedEmber/drop.png"
+    }
+  ],
+  "prefabs": [
+    {
+      "path": "Assets/Prefabs/CozyVFX/VFX_Watering.prefab",
+      "particles": [
+        {
+          "name": "VFX_Watering",
+          "path": "Assets/Prefabs/CozyVFX/VFX_Watering.prefab",
+          "sprites": [
+            "Assets/Art/Cozy/VFX/HappyDrop.png"
+          ],
+          "sheetEnabled": true,
+          "material": "Assets/Art/Cozy/VFX/VFX_Watering.mat",
+          "texture": "Assets/Art/Cozy/VFX/HappyDrop.png",
+          "startSize": 0.14,
+          "active": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab",
+      "particles": [
+        {
+          "name": "VFX_WateringHearts",
+          "path": "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab",
+          "sprites": [
+            "Assets/Art/Cozy/VFX/Heart.png"
+          ],
+          "sheetEnabled": true,
+          "material": "Assets/Art/Cozy/VFX/VFX_WateringHearts.mat",
+          "texture": "Assets/Art/Cozy/VFX/Heart.png",
+          "startSize": 0.14,
+          "active": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Prefabs/Imported/TouchCare.prefab",
+      "particles": [
+        {
+          "name": "Strumień · native Particle System",
+          "path": "Assets/Prefabs/Imported/TouchCare.prefab",
+          "sprites": [
+            "Assets/ImportedEmber/drop.png"
+          ],
+          "sheetEnabled": true,
+          "material": "Assets/Materials/Rain.mat",
+          "texture": "",
+          "startSize": 0.07,
+          "active": false
+        }
+      ]
+    }
+  ],
+  "faceDropReferences": [
+    "Assets/Art/Cozy/VFX/VFX_Watering.mat",
+    "Assets/Prefabs/CozyVFX/VFX_Watering.prefab"
+  ]
+}

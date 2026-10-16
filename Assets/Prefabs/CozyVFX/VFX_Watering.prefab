@@ -731,7 +731,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 21300000, guid: 6d2f80a3faa17c54d9fe266414fb19fd, type: 3}
+    - sprite: {fileID: 21300000, guid: bcafc7aff36d6f241b957516a2f64433, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:

@@ -1,0 +1,18 @@
+{
+  "status": "WYMAGA AKCEPTACJI WLASCICIELA",
+  "facelessOriginal": "Assets/ImportedEmber/drop.png",
+  "originalSha256": "97c302caf5e73688293459a6abaab4b43abc29bb8577134769915ad90eb86842",
+  "facesFound": [
+    {
+      "path": "Assets/Art/Cozy/VFX/HappyDrop.png",
+      "finding": "eyes and smiling mouth",
+      "action": "archived in retired/HappyDrop.png; removed from production Assets after backup; prefab/material switched via Editor API"
+    }
+  ],
+  "productionReferencesAfter": [],
+  "plantPhaseImagesReviewed": 276,
+  "plantFacesFound": 0,
+  "scope": "all existing ImportedEmber root plant phases and active drop sources, watering prefab, TouchCare prefab and legacy WaterDroplet sprite. Inbox remains untouched; no claim of complete review of all 1063 unintegrated Inbox files. QA contact sheets are evidence, not production atlases.",
+  "generatedImages": 0,
+  "creditsSpent": 0
+}

@@ -2,6 +2,8 @@
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
+> Wcześniejsza aktualizacja: 14.10.2026 20:40 (Europe/Warsaw), Grok Bot (koordynator) — #9+#7 scalone; #8/#10 otwarte; Codex na T52.
+> Wcześniejsza aktualizacja: 14.10.2026 21:35 (Europe/Warsaw), Grok Bot — PR #8 T03 przebazowane na main (bed + podlewanie/przelanie); wizual na tak/nie.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
@@ -124,8 +126,9 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 | T01 | zabezpieczenie pracy i aktualne reguły | **zrobione** – PR #1 scalony (squash) 14.10 |
 | T02 | ochrona 6 rabat, 36 kwiatów i stołu | **zrobione** – PR #5 scalony (squash) 14.10; CI zielone; baseline authored do potwierdzenia właściciela ; **baseline zaakceptowany 14.10 tylko jako ochrona techniczna** - uklad sceny do poprawy w T52 |
 | T03 | akcje bez zależności od postaci | w toku – PR #8, CI PlayMode ponowione; wizual na tak/nie |
-| T04 | usunięcie pozostałości awatara z produkcji | do zrobienia |
-| T05 | krople i rośliny bez twarzy | do zrobienia |
+| T03 | akcje bez zależności od postaci | w toku – PR #8 przebazowane na main; CI do ponowienia; wizual ziemia/przelanie na tak/nie |
+| T04 | usunięcie pozostałości awatara z produkcji | implementacja; lokalne EditMode 30/30 i PlayMode 2/2 PASS; PR stacked po #8 i #12 |
+| T05 | krople i rośliny bez twarzy | lokalne EditMode 32/32 i PlayMode 2/2 PASS; osobny PR stacked na T04; WYMAGA AKCEPTACJI WLASCICIELA |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
 | T52 | układ ogrodu według referencji właściciela | **pierwsza wersja (#12) odrzucona 15.10 09:32**; przebudowa wg 07-owner-ref/R01/R04/JS (Codex 1), Gemini ≥8/10 przed pokazaniem właścicielowi |
@@ -305,9 +308,81 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 - PR #4 (T49-logika): konflikt tylko w Docs/STAN_PROJEKTU.md względem main — rozwiązany zwykłym merge z main; push gałęzi, CI do ponownego odczytu. Bez sceny/prefabów.
 - PC BOK-016 online: Unity PID 17636, Codex 1 zakończył T02 (~202k tokenów), Grok Build zakończył T49-logikę. Box Shell/Read niedostępne w tej rundzie — praca przez GitHub + PC.
 - Zlecenie: Grok Build → T03 (akcje bez zależności od postaci) w worktree ember-grok-t49 po domknięciu PR #4 lub równolegle w nowej gałęzi od main. Codex 1 czeka na zielone CI #4, potem T49-Editor; T04/T05 po T03.
+
+### 14.10.2026 — Grok Build, T03 poprawka CI i przelanie
+
+- CI PR #8 było czerwone: `GardenActionResult` nie miało `bed`, a `CozyPlayerWork` i `GardenCareEffects` czytały numer rabatki z wyniku. Pole jest na wyniku; odrzucenie bez rabatki ma `-1`.
+- Nowa decyzja właściciela: ziemia ciemnieje po podlaniu i jaśnieje, gdy wilgotność spada (`GardenBedSoilTint.Paint` na `SpriteRenderer`, bez edycji sceny i prefabów). Powyżej `OverwaterAbove` = 100 rabata jest przelana (bardzo ciemna ziemia z niebieskim odcieniem), roślina rośnie w tempie `FloodGrowth` = 0,05 aż przeschnie albo gracz odsączy, a status jest po polsku. Dawka zostaje 30. Sufit zapisu wilgotności to 160.
+- Szczegóły: `Docs/Evidence/T03/README.md`.
+- Lokalny batchmode Unity 6000.6.5f1 na tym worktree: EditMode 25/25, PlayMode 1/1, bez błędów CS. Zdalne CI PR #8 jest werdyktem po pushu.
+
+### 14.10.2026 19:26 — Grok Build, T03
+- Gałąź `grok/t03-akcje-bez-awatara` od `origin/main` `a263ebd`. Bez edytora Unity, bez zapisu sceny, bez Inbox i bez kredytów. Wynik testów ma podać CI; lokalny batchmode nie był uruchamiany.
+- Podlewanie i zbiór zatwierdza `GardenActionCommit` zanim ruszy animacja. `CozyPlayerWork` i `GardenCareEffects` tylko odtwarzają zdarzenie. Brak rig-a, ścieżki albo `GardenMotion.Reduced` nie cofa wyniku. Tekst „Idziesz podlać” usunięty. `GardenCultivationRules.WaterDose` zostaje 30.
+- Zapis rozróżnia `operationId` czynności i `sourceCycleId` cyklu. Powtórka tej samej czynności albo tego samego cyklu zbioru nie daje drugiego wyniku. Anulowanie prezentacji nie oddaje plonu. Przerwana konewka po wczytaniu zapisu nie blokuje następnego podlania.
+- Widać zmianę: wilgotność, punkty, koszyk i dźwięk podlewania dzieją się w momencie zatwierdzenia, przed końcem konewki. W trakcie konewki status to „Podlewasz: …”, potem „Rabatka podlana. Wilgotność +30.”. Koordynator decyduje, czy to idzie do odbioru właściciela. Szczegóły: `Docs/Evidence/T03/README.md`.
+
 ### 14.10.2026 16:25 - Grok Bot (koordynator)
 - Review PR #1 i #2: brak usuniętych assetów (zmiany AGENTS/UNITY_RULES mają kopię w Docs/Handoff/t01-history), brak sekretów, zgodne z kartami. PR #1 scalony squash; PR #2 przebazowany na main (był oparty na gałęzi T01), PlayMode raz padł na OOM (exit 137) w GitHub Actions, ponowienie zielone, scalony squash.
 - Start: Codex 1 → T02 headless (codex exec) w żywym projekcie, gałąź codex/t02-ochrona-ogrodu. Grok Build → T49 część logiczna (port tint-mask JS→C# + testy EditMode) w worktree C:\Users\kretowicz_k\Documents\ember-grok-t49, gałąź grok/t49-tint-mask-logic. Logi: %USERPROFILE%\ember-agent-logs.
+
+
+### 14.10.2026 — Codex 1, T52 w toku
+- Nowe zlecenie właściciela: uporządkowanie zapisanej sceny na osobnej gałęzi codex/t52-uklad-ogrodu od origin/main a263ebd. Jawnie wolno przestawiać/skalować 6/36/stół, bez usuwania. Kopia sceny i meta Library/T52/Backup; poprzedni baseline zabezpieczony w Docs/Evidence/T52. Dziewczynka pozostaje do T04, tylko inwentaryzacja. 0 kredytów/pakietów, jeden operator Unity.
+
+### 14.10.2026 — Codex 1, T52 zapis sceny
+- Scena zapisana przez Editor API (odpowiednik Ctrl+S): siatka rabat 3×2, strefa stołu, ścieżki i dekoracje na krawędziach. 20 nadmiarowych propsów w nieaktywnym _Odlozone, 0 usunięć. Te same 43 chronione ID i importery. Baseline T02 jawnie zaktualizowany na zlecenie właściciela; poprzedni w Evidence/T52. AgentScripts pozostają pomocnicze, poza PR. Game view 1000×1000, ten sam kadr przed/po; poprawiono proporcje aktywnej grupy Android bez zmiany build targetu.
+- Dziewczynka i jej bindingi nietknięte do T04; obecność na zdjęciach jest pozostałością, nie zgodą na postać. WYMAGA AKCEPTACJI WLASCICIELA; lokalna walidacja trwa.
+
+### 14.10.2026 — Codex 1, T52 walidacja końcowa
+- EditMode 19/19 PASS (w tym wszystkie T02 i trzy nowe testy układu), PlayMode smoke 1/1 PASS, compilationFailed=false. Raport verification.json: 43 ID i wszystkie chronione importery identyczne; 20 obiektów odłożonych, zero usuniętych ID sceny. Zapisany układ i Game view przed/po w Docs/Evidence/T52; nowa karta Docs/Plan/PLAN_PRODUKCJI/T52_UKLAD_OGRODU.md.
+- PPU propsów 100; jawne zachowane wyjątki tła trawy i światła latarni 61.42857. Baseline T02 zmieniony tylko za jawnie udzieloną zgodą na layout. Nowy układ/baseline WYMAGA AKCEPTACJI WLASCICIELA. Nie wykonano T04, odbioru telefonu ani merge. Poprawka CI zachowuje swap runnera po potwierdzonym Killed/137; wyniki nowych PR do sprawdzenia.
+
+- PR T52 #12: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/12; osobna gałąź od main, obrazy przed/po i WYMAGA AKCEPTACJI WLASCICIELA w opisie. T49 Editor #10: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/10. Niczego nie scalono. CI końcowych commitów oczekuje; nie deklarujemy zielonego przed wynikiem.
+
+- Rozwiązanie konfliktu dokumentacji: zachowano decyzje właściciela i wpisy koordynatora z origin/main f5a4bb7 oraz końcowe wyniki T52. Nie scalano gałęzi/PR ani nie przepisywano historii. Paczka Inbox dodana równolegle przez PR #9 pozostaje nietknięta; nie jest częścią zmian T52.
+
+## Aktualny wynik Codex 1 — T49/T52 (uzupełnienie tabeli koordynatora)
+| Karta | Nowy wynik | Odbiór |
+|---|---|---|
+| T49 Editor | PR #10; 26/26 lokalne EditMode i 1/1 PlayMode PASS; CI końcowego HEAD w toku | A/B właściciela oczekuje |
+| T52 | PR #12; układ zapisany, 19/19 lokalne EditMode i 1/1 PlayMode PASS | WYMAGA AKCEPTACJI WLASCICIELA; CI po uzgodnieniu dokumentu |
+
+- Nowy wpis koordynatora z origin/main 617891f zachowany bez zmian; historyczne „scena brudna” z 20:40 nie jest wynikiem końcowym T52. Nowy wynik editor-final.json potwierdza zapis i dirty=false.
+
+- T52 pierwszy CI PlayMode: Unity zabite Killed/137 przed wynikiem, mimo swap-storage=false; bez błędu C# lub FAIL testu. Dodano 8 GiB swap na efemerycznym runnerze testów i odczyt free -h. Testy oraz wymagane bramki pozostają bez zmian. Wynik nowego HEAD musi potwierdzić tę poprawkę.
+
+### 14.10.2026 — Codex 1, T04 rozpoczęte
+- Zlecenie 22:35: codex/t04-bez-awatara od T52 401cb85 + merge T03 305503a; oba wpisy dokumentacji zachowane. PR #8 i #12 mają zielone CI; bez merge do main i bez zmiany ich gałęzi.
+- Kolizja nieśledzonego Inbox: 2239 plików zgodnych z T03 (PNG SHA256, tekst po normalizacji CRLF). Dopasowano wyłącznie indeks Git i commit rozpoznający istniejące pliki; żadnego zapisu/usuwania w Inbox.
+- Operator Editor wyłącznie Codex 1, PID 17636, 6000.6.5f1. Scena T52 czysta. Zakres T04: wycofana postać, dedykowane assety/instalatory, binding NativeGarden, testy i Docs/Evidence/T04. Model sesji bez przełączania; 0 kredytów/pakietów. NPC, pies i układ T52 chronione.
+
+### 14.10.2026 — Codex 1, T04 implementacja
+- Editor API: usunięto 30 obiektów dziewczynki i 45 plików/meta; pełny spis i hashe w Docs/Evidence/T04/removal.json, kopia Library/T04/Backup oraz historia Git. Binding NativeGarden usunięty, dedykowane instalatory/generator i garderoba poza Assets. Wspólne rig/shadow/animacje NPC zachowane.
+- Układ ogrodu zgodny przed/po; jedyna różnica odczytu Transform to sterowana przez Canvas skala HUD (bez zmiany zapisanego transformu). Diff sceny przed rekompilacją: usunięta hierarchia/binding oraz nowe pola serializacji T03, bez innych zmian. Baseline T02 waliduje. GeneratedAssets automatycznie usunięte przez Unity zostały odtworzone z Git jako historyczne źródła poza Assets. Lokalna weryfikacja w toku.
+
+### 14.10.2026 — Codex 1, T04 lokalnie PASS
+- EditMode 30/30, PlayMode 2/2 PASS; rzeczywista zapisana scena water/harvest bez awatara, normalny profil bez zmian. Kompilacja bez błędów; scena zapisana, dirty=false. Zrzut after.png 1000x1000 w kadrze T52 sprawdzony wizualnie.
+- Brak bazowy: pies nie występował w scenie T52 ani w jej sprite rendererach; T04 zachowuje stan, ale nie deklaruje jego działania (D28/T31 do implementacji). Halina/Basia/Zdzisław zachowują komponenty; biblioteka NPC i wspólny runtime pozostają. Dowody Docs/Evidence/T04/README.md.
+- PR #14 do main utworzony: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/14 . Scalać dopiero po #8 i #12. Zielone CI oczekuje; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.
+
+### 14.10.2026 — Codex 1, T04 CI zielone / start T05
+- T04 PR #14 HEAD 127f659: CI run 38635218779 attempt 3 zakończony SUCCESS (EditMode i PlayMode + ci). Dwie wcześniejsze próby EditMode Killed/137 przed testami; ponowiono bez zmiany asercji. Bez merge.
+- Dopiero po zielonym CI utworzono codex/t05-krople-bez-twarzy od T04. T05: inwentaryzacja emisji i dowody przed/po, oryginalna kropla bez twarzy, bez ingerencji w chronione kwiaty i Inbox. 0 generacji. WYMAGA AKCEPTACJI WLASCICIELA.
+
+### 14.10.2026 — Codex 1, T05 referencje poprawione
+- Audyt przed: deszcz/strumień/odpryski już wskazywały oryginalny Assets/ImportedEmber/drop.png bez twarzy. Uśmiechnięty HappyDrop używany tylko przez niepodłączony VFX_Watering.prefab i jego materiał; odłączono przez Editor API. Materiał Rain miał pustą teksturę — podpięto tę samą oryginalną kroplę.
+- HappyDrop zabezpieczono w Docs/Evidence/T05/retired i Library/T05/Backup, usunięto z Assets przez API. Cutter nie wycina już twarzy, factory używa oryginału bez generacji. Scena i chronione kwiaty bez zmian; 6 źródeł w klatkach przed/po (aktywne, prefaby i legacy opisane osobno). WYMAGA AKCEPTACJI WLASCICIELA.
+
+### 14.10.2026 — Codex 1, T05 lokalnie PASS
+- EditMode 32/32, PlayMode 2/2 PASS; kompilacja bez błędów. 6 par klatek źródeł emisji 1000x1000 (powiększony laboratoryjny PreviewScene/BakeMesh, nie gameplay/telefon), raport 276 oryginalnych faz roślin: 0 wykrytych twarzy. HappyDrop wycofany po zabezpieczeniu; po audycie 0 referencji produkcyjnych.
+- WYMAGA AKCEPTACJI WLASCICIELA. Scena i chronione oryginały bez zmian; Rain materiał jawnie wskazuje oryginalną kroplę. Dowody Docs/Evidence/T05/README.md. 0 generacji/kredytów; bez merge. PR #15: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/15 . Stacked na #14, scalać dopiero po #14/#8/#12 i odbiorze właściciela. CI tego PR do potwierdzenia.
+
+### 15.10.2026 00:13 — Codex 2 zastepstwo
+- Przejęcie jedynego operatora Editor do ~01:06 na zlecenie właściciela. Start T05 b5a7e2b; śledzone pliki czyste, nieśledzone AgentScripts i Inbox/Masks nietknięte. Fetch origin wykonany; main 8ae2f4a zawiera #16.
+- Kopia clean na codex/t05-local-verification z dokładnego HEAD T05. Nowe batchmode EditMode 6000.6.5f1 -nographics w toku; XML jeszcze brak, nie jest to PASS. Historyczne 32/32 i 2/2 nie zastępują tej weryfikacji. Bez push/rebase/merge, PlayMode CI i kredytów.
+- Nowy wynik kopii clean: EditMode XML codex2-editmode.xml 32/32 PASS, failed=0, skipped=0; proces batchmode zakończony. Uruchomiono lokalne PlayMode; rebase/push nadal czekają na jego XML.
+- 15.10 00:18: Nowe lokalne PlayMode XML codex2-playmode.xml 2/2 PASS, failed=0, skipped=0. Oba zestawy na b5a7e2b w clean, Unity 6000.6.5f1 batchmode -nographics; XML w Docs/Evidence/T05. W clean testy przepisały tylko raporty T02 apply/dry-run (kopie zachować); aktywna scena Edit Mode/dirty=false. T05 nadal WYMAGA AKCEPTACJI WLASCICIELA.
 
 ## 15.10.2026 10:30–10:45 — praca bez okien i fokusu na PC właściciela (Grok Bot)
 
