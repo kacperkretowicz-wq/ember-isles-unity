@@ -36,6 +36,13 @@ namespace Ember.SceneBuild
             var visible=PlanSceneBuilder.AlphaBounds(registry,entry,anchor);
             float castH=Mathf.Max(.16f,visible.size.y*.22f),castW=visible.size.x*1.05f;
             var castCenter=new Vector2(visible.center.x+visible.size.y*.09f,visible.min.y-castH*.17f);
+            // Only these two r7 spans: the low (left) post is offset from the
+            // picture centre. Keep its contact and cast over the projected base.
+            if(entry.Id=="r7-plot")
+            {
+                castW=Mathf.Max(castW,(float)(entry.Shadow.Width*(entry.BaseW+entry.BaseH)/2*registry.TileWidth));
+                castCenter.x=anchor.x+(float)(entry.Shadow.OffsetX*registry.TileWidth);
+            }
             // Union contact and cast BEFORE compositing, so crossing regions do not become black.
             for(int y=0;y<height;y++) for(int x=0;x<width;x++)
             {

@@ -1,0 +1,14 @@
+{
+  "name": "Ember.Quality.GoldenFrame",
+  "rootNamespace": "Ember.Quality.GoldenFrame",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

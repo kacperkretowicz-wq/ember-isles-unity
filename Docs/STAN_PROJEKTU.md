@@ -83,6 +83,16 @@
 - `Tools/SceneLoop/review-w2.sh`: przez istniejący review-batch (flock, HOME=/home/box, RAM >4G), EditMode generatora, Camera.Render telefonu i Całości, LayoutValidator, pikselowa widoczność straganu, zapis/reload sceny i prefabu oraz compare-*.png do `/workspace/koordynacja/review/w2-budowa/odbior/`. **Unity nie uruchamiano** na tym sandboxie; brak nowego XML/renderu i odbioru wizualnego.
 - Jawna różnica wizualna: projekcja PIL po skupieniu zieleni daje ok. 66,08% pustej trawy wobec 45–60% w r7; tinty łąk/cienie/tekst wykluczone. Do oceny kompozycji; logiczny PASS nie oznacza akceptacji gęstości. Raport: `/workspace/koordynacja/review/w2-budowa/STATUS.md`; reprodukcja i ograniczenia w `Tools/SceneLoop/W2/README.md`, indeks `Docs/Evidence/W2/README.md`.
 - Git metadata tylko do odczytu; zmiany zostają w drzewie, bez commita/push/merge. 0 kredytów, 0 pakietów, bez subagentów i odczytu danych logowania.
+## 16.10.2026 — W1-r7c: dwa cienie przęseł (kontrole offline)
+
+- Na zachowanym dirty tree W1-r7 poprawiono wyłącznie cień `r7-plot` dla `R7-rabaty-obrzeza-05/-06`: profil uwzględnia projektowaną podstawę i dolny lewy słupek. Plan, kadr, A05, zachodni stragan oraz pozostałe cienie bez zmian. Generator odtwarza identyczne pliki.
+- Nowy wynik: **PlanLogicValidator 2765 PASS / 0 FAIL; SceneLogicLint 10/10 etapów 0 FAIL; 30/30 testów planu offline; kompilacja assemblies Editor/testów PASS.** Obliczenie zgodne z bramką `cien-pokrycie`: przed FAIL, po PASS (szerokość 0,741 → 0,903u). 3312 plików kontrolnych bez zmian.
+- **Unity nie uruchamiano na polecenie właściciela.** Historyczne 81/81 EditMode oraz render 371 PASS / 2 FAIL nie są nowym odbiorem; render korekty wykona koordynator. Raport: `/workspace/koordynacja/review/w1-r7c/STATUS.md`. Bez commita, push i merge; wcześniejsze niezacommitowane zmiany zachowane.
+
+## 16.10.2026 — W1-r7: korekta kadru i zachodnia zatoka (w toku)
+
+- Baza `1beca6e`, lokalna `w1-r4-local` / PR #40. Zlecenie: A05 całe w bezpiecznym kadrze, stragan W4 L1 przy zachodniej drodze zgodnie z W2 PLAN-r7, zwarte nasadzenia prawego/dolnego obrzeża. Nowe wejścia `w1-r7.plan.json` i registry; r6/v3/oryginały zachowane. 6 rabat i stół bez ruchu.
+- Zmieniono pochodną alejkę P01/P04/P07 i dojście P05; testy i render jeszcze nieuruchomione. Dowody oraz raport bieżący: `/workspace/koordynacja/review/w1-r7/`. Wcześniejsze wyniki poniżej są historyczne.
 
 ## 16.10.2026 — W1/W4: tolerancja porównania kotwicy w teście
 
@@ -140,6 +150,12 @@
 - Historyczny obrót 1: 88 PASS / 42 FAIL. Poprawki nie są jeszcze potwierdzone renderem; następny krok to obrót 2 w osobnym worktree, bez zapisu sceny produkcyjnej i bez zmiany mapy v3.
 
 - **Wynik końcowy pętli (01:10):** 3/3 obroty, plan 175 PASS / 0 FAIL, render 212 PASS / 0 FAIL; Unity EditMode 50/50, Python 2/2. Dowody: [`Docs/Evidence/W1/README.md`](Evidence/W1/README.md). Podgląd 1080×2340, dom 0,827× makiety, trawa 44,6%. **Odbiór wizualny NIE:** kadr odbiega od v3, stragan warunkowy, L8 na działającym UI/telefonie niezweryfikowane; Antigravity odmówiło read_file w trybie bezobsługowym (brak oceny). Scena produkcyjna nietknięta, Apply nadal false, 0 kredytów. Publikacja: [draft PR #40](https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/40), kod i dowody wypchnięte; bez merge. Następny krok: odbiór kadru/straganu oraz integracja i weryfikacja UI na telefonach.
+## 16.10.2026 — AutoFixLoop (implementacja narzędzia)
+
+- Gałąź `grok/autofix-loop`, baza SceneLogicLint `6eab26b` (#45); zakres: orkiestracja maks. 3 rund i testy z mockami, bez zmian mapy v3 i sceny produkcyjnej.
+- Zaimplementowano `python3 -m Tools.AutoFixLoop`: maks. 3 oceny / 2 poprawki przez izolowane `codex exec`, raport PL, strażnik hash i rollback regresji. Adapter C# buduje wyłącznie niezapisywaną scenę testową i wywołuje API #38/#39/#44/#42. Unity uruchamiane tylko przez `flock`, z kontrolą RAM i jednego procesu, HOME=/home/box.
+- Nowe wyniki: AutoFixLoop 78/78, SceneLogicLint 14/14 PASS; statyczna kompilacja C# PASS. Hash v3/sceny 9/9 zgodny. Unity/renderu nie uruchomiono: rejestr i zależności #39/#44/#42 nie są obecne w bazie; brak odbioru wizualnego. Dowód: `Docs/Evidence/AutoFix/2026-10-16-implementacja/weryfikacja.md`.
+- Bieżący raport i publikacja draft PR do `grok/scene-logic-lint`: `/workspace/koordynacja/review/autofix/STATUS.md`. Wspólne `.git` jest tylko do odczytu; commit/push przez niezależne metadane Git, bez zmian cudzych gałęzi ani scen.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
@@ -469,3 +485,7 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 - Zgłoszony wyjątek tworzenia sceny addytywnej przy niezapisanej scenie startowej: test buildera rozpoczyna i kończy pracę pustą sceną `NewSceneMode.Single`. Kod produkcyjny i asercje pozostają bez zmian. Wynik nowego batchmode zostanie zapisany po zakończeniu.
 - Pierwszy nowy batch: 12/13 PASS; usunięcie błędu sceny ujawniło odmowę dodania komponentu `GeneratedPlanRoot` z assembly Editor. Znacznik przeniesiony do runtime assembly z zachowaniem GUID/meta; ponowna walidacja w toku. Historyczny log/XML zachowane jako `/workspace/w0-unity-first.log` i `/workspace/w0-results-first.xml`.
 - Nowy wynik 15.10.2026 18:56:59 UTC: Unity 6000.6.5f1 EditMode, filtr `SceneBuild`: **13/13 PASS**, failed=0, skipped=0. XML `/workspace/w0-results.xml`, log `/workspace/w0-unity.log`. Dwie wcześniejsze próby zakończone SIGKILL przed testami; końcowy przebieg z `-job-worker-count 2`. Każdy start: brak innego Unity batchmode, available=7 GiB. Bez GUI, zmian scen produkcyjnych i pakietów.
+
+### W0 — zaakceptowany dług DepthRule po merge main (16.10.2026, PR #38)
+- Do `depth-baseline.json` dopisano wyłącznie trzy rekordy `PlanSceneBuilder.cs:64/74/90` (`sortingOrder=-1/-3990/order`); `codeCount` 35→38. Wszystkie wcześniejsze wpisy i metadane zachowano. Kod buildera i wartości renderowania bez zmian.
+- Nowa weryfikacja statyczna poza Unity (odpowiednik skanerów i porównania wielozbiorów w Pythonie): nowe wpisy 3→0; 38 wpisów kodu, 319 YAML. Testu EditMode nie uruchomiono, zgodnie ze zleceniem; historyczne 13/13 powyżej nie weryfikuje tej poprawki. Raport i dowody: `/workspace/koordynacja/noc/codex-c-depth38/WYNIK.md`. Bez commita, zmian mapy v3, scen, sprite'ów i prefabów.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run PR #49 SceneLogicLint against ten W1-r4/r5 lifecycle states.
+"""Run PR #49 SceneLogicLint against ten W1 lifecycle states (r4–r7).
 
 The old tool predates do_zakupu. Export each state by omitting only decorations that
 ScenePlan.Parse no longer draws, then lint with the original purchase number.
@@ -62,11 +62,11 @@ def main():
   spec=importlib.util.spec_from_file_location('roadside_lint',adapter)
   roadside=importlib.util.module_from_spec(spec);spec.loader.exec_module(roadside)
   patched=roadside.adapt(patched)
-  manifest['roadside_adapter']={'path':str(adapter.relative_to(ROOT)),'sha256':hashlib.sha256(adapter.read_bytes()).hexdigest(),'source':'Decyzja Kacpra 16.10 13:14; zgodność z C# Stall'}
+  manifest['roadside_adapter']={'path':str(adapter.relative_to(ROOT)),'sha256':hashlib.sha256(adapter.read_bytes()).hexdigest(),'source':'Decyzje 16.10: droga klientów; W1-r7 jawnie zachód/NW; zgodność z C# Stall'}
  target.with_suffix('.original.py').write_text(original);target.write_text(patched)
  (out/'SceneLogicLint-reservations.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True),patched.splitlines(True),fromfile='PR49/zgodnosc_cs.py',tofile=('W1r5' if args.roadside else 'W1r4')+'/zgodnosc_cs.py')))
  manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adapted_sha256']=hashlib.sha256(patched.encode()).hexdigest()
- manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adaptation']='L3: contained temporary decoration inside its named closed reservation; all other overlap checks unchanged'+('; Stragan: roadside rule 16.10 13:14, same as C#' if args.roadside else '')
+ manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adaptation']='L3: contained temporary decoration inside its named closed reservation; all other overlap checks unchanged'+('; Stragan: roadside rule with explicit r7 west/NW branch, same as C#' if args.roadside else '')
  (out/'lint-tool-sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
  sys.path.insert(0,str(sources))
  spec=importlib.util.spec_from_file_location('scene_logic_lint',sources/'scene_logic_lint.py')
@@ -95,6 +95,17 @@ def main():
   assert caught,regressions[-1]
  (out/'lint-reservation-regressions.json').write_text(json.dumps(regressions,ensure_ascii=False,indent=2)+'\n')
  print('Regresje rezerwacji: 3/3 PASS (wyjście poza miejsce, błędny właściciel, kolizja ozdób)')
+ if plan['layout_ogrodu'].get('stragan_strona')=='zachod':
+  west_cases=[]
+  for field,value,expected in [('brama_klientow','NE','G03 widoczny z drogi'),('droga','P09','G03 widoczny z drogi'),('dojscie','P404','G03 widoczny z drogi')]:
+   broken=copy.deepcopy(plan)
+   stall=next(o for o in broken['layout_ogrodu']['obiekty'] if o['id']=='G03')
+   stall['rezerwacja_W4'][field]=value
+   caught=any(w.get('cs')==['Stragan',expected] for w in lint.lint(broken,registry,0).bledy)
+   west_cases.append(dict(field=field,value=value,expected=expected,pass_=caught))
+   assert caught,west_cases[-1]
+  (out/'lint-west-regressions.json').write_text(json.dumps(west_cases,ensure_ascii=False,indent=2)+'\n')
+  print('Regresje zachodniego straganu: 3/3 PASS (brama NE, droga P09, brak dojścia)')
  return int(failed>0)
 
 if __name__=='__main__':sys.exit(main())

@@ -1,0 +1,33 @@
+{
+ "wpadka": "A",
+ "data": "16.10.2026 09:05",
+ "opis": "C# PlanLogicValidator: 0 FAIL, a lint: obrys straganu 3x2 w planie ≠ podstawa 2x1,2 w rejestrze oraz rejestr opisuje stragan z beczkami (decyzja Kacpra 16.10: bez beczek).",
+ "zrodlo": "origin/claude/w1-petla: Docs/Plan/PlanSceny/ogrod.plan.json (G03 3x2 w (6,11)–(9,13)) + Docs/Plan/PlanSceny/assety.json (wpis 'stragan', uwagi: 'Cień obejmuje obie beczki')",
+ "musza_pasc": [
+  {
+   "regula": "stragan",
+   "obiekt": "G03",
+   "zawiera": "Obrys straganu"
+  },
+  {
+   "regula": "stragan_beczki",
+   "obiekt": "G03"
+  }
+ ],
+ "csharp": {
+  "fails": 0,
+  "uwaga": "C# L9 sprawdza tylko podstawa > rezerwacja (2x1,2 < 3x2 → PASS), a beczek w rejestrze nie czyta wcale."
+ },
+ "csharp_raport": "csharp-0fail.txt",
+ "csharp_musza_pasc": [],
+ "csharp_powinno_pasc_po_naprawie_cs": [
+  [
+   "L9",
+   "G03"
+  ],
+  [
+   "L7",
+   "G03"
+  ]
+ ]
+}

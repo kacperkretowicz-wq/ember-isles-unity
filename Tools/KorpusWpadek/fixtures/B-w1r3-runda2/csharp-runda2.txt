@@ -1,0 +1,14 @@
+Iteracja: round-2
+Kadr startu: skala 1.0× makiety (dom 778 px = 1,0)
+Walidator planu: 6 FAIL; render: 196 PASS, 0 FAIL
+Współrzędne: piksele od lewego górnego rogu obrazu 1080×2340; kadr podany przy błędzie.
+
+1. [plan L4] kolizja P02: ścieżka wchodzi pod G01 (Dom) na 0.26 kratki (kratka x=7.6049999999999995, y=9.420000000000002)
+2. [plan L1] W1: zatoka NPC w obiekcie G01 (kratka x=8.95, y=9.55)
+3. [plan L4] trasa Basia: trasa 'wejscie' używa nieistniejącej ścieżki P13 (kratka x=NaN, y=NaN)
+4. [plan L4] trasa Basia: trasa 'sprzedaz' używa nieistniejącej ścieżki P13 (kratka x=NaN, y=NaN)
+5. [plan L4] kolizja P02: ścieżka wchodzi pod G01 (Dom) na 0.26 kratki (kratka x=7.6049999999999995, y=9.420000000000002)
+6. [plan L1] W1: zatoka NPC w obiekcie G01 (kratka x=8.95, y=9.55)
+
+Otwarte (nie FAIL, do odbioru assetów W4):
+- G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1 (Decyzja Kacpra 16.10; wariant maskowany w niezapisanym podglądzie, odbiór wizualny oczekuje)

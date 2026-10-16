@@ -97,6 +97,12 @@ public class PlanLogicValidatorTests
         var p=PlanJsonEdit.SetObject(File.ReadAllText(W1StartComposition.PlanPath),"G03","rezerwacja_W4",reservation);
         AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"Stragan",id);
     }
+    [Test] public void WestStallRejectsPreviousEastReservation()
+    {
+        var p=PlanJsonEdit.SetObject(File.ReadAllText(W1StartComposition.PlanPath),"G03","rezerwacja_W4",
+            "{\"footprint\":[2,1.2],\"front\":\"+y\",\"droga\":\"P09\",\"dojscie\":\"P05\",\"brama_klientow\":\"NE\"}");
+        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"Stragan","G03 widoczny z drogi");
+    }
     [Test] public void OverlappingObjectsFail()=>AssertFails(Run(PlanJsonEdit.SetObject(PlanJsonEdit.SetObject(Plan(),"G05","x","14.5"),"G05","y","9.2")),"L3","G05");
     [Test] public void UnevenBedGridFails()=>AssertFails(Run(PlanJsonEdit.SetObject(Plan(),"A06","x","16.5")),"L6","blok A");
     [Test] public void RouteUsingRemovedPathFails()=>AssertFails(Run(PlanJsonEdit.SetRoute(Plan(),"Basia","wejscie","[\"NE\",\"P09\",\"P01\",\"P10\",\"BAS\"]")),"L4","trasa Basia");

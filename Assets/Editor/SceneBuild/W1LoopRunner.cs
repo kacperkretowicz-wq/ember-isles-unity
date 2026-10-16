@@ -152,7 +152,7 @@ namespace Ember.SceneBuild
                 ["kadr_dzialka"]=JObject.FromObject(new { srodek=new[]{plotFrame.center.x,plotFrame.center.y}, ortho=plotFrame.size, width=1800, height=1200 }),
                 ["walidator"]=JObject.Parse(lint.ToJson()),
                 ["ostrzezenia_budowy"]=JArray.FromObject(options.Warnings),
-                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r6 / W4",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=true,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="pochodna kompozycja W1-r6 — identyczna dla budowy i lint; kanoniczne PlanSceny tylko odczyt",["znany_brak"]="Podgląd niescalony z produkcją; nowy stragan W4 podłączony, odbiór właściciela oczekuje." },
+                ["kompozycja"]=new JObject { ["tryb"]=legacy?"W1 historyczny":"W1-r7 / W4 zachód",["mapa_v3_zmieniona"]=false,["sciezki_zmienione"]=true,["stragan_kotwica_override"]=legacy?null:JArray.FromObject(new[]{W1StartComposition.StallAnchor.x,W1StartComposition.StallAnchor.y}),["walidator_planu_zakres"]="pochodna kompozycja W1-r7 — identyczna dla budowy i lint; kanoniczne PlanSceny tylko odczyt",["znany_brak"]="Podgląd niescalony z produkcją; nowy stragan W4 podłączony, odbiór właściciela oczekuje." },
                 ["kontrole"]=JArray.FromObject(checks),
                 ["pass"]=checks.All(c=>c.pass)&&lint.Pass,
                 ["fail"]=checks.Count(c=>!c.pass)+lint.Fails.Count(),

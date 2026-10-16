@@ -1,0 +1,14 @@
+{
+  "name": "Ember.Quality.TintCoverage",
+  "rootNamespace": "Ember.Quality.TintCoverage",
+  "references": ["Ember.TintMask"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

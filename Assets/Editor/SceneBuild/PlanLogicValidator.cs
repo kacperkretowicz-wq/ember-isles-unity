@@ -339,7 +339,7 @@ namespace Ember.SceneBuild
             }
         }
 
-        // ---------- 16.10 13:14: selling bay on the road/customer side, clear of the house axis ----------
+        // ---------- Roadside selling bay: retained NE rule; W1-r7 explicitly selects west/NW ----------
         static void Stall(Ctx c)
         {
             // W2 is a separate scene: coordinator r7 explicitly requires the west road.
@@ -351,12 +351,15 @@ namespace Ember.SceneBuild
             double gap=Math.Max(gx,gy);
             double distance=U(c,stall.Cx,stall.Cy,house.Cx,house.Cy);
             Add(c,"Stragan","G03 przy domu",gap>=.5&&distance<=1.4*c.Registry.HouseWidth,$"odstęp od domu {gap:0.##} kratki, dystans {distance/c.Registry.HouseWidth:0.##} szerokości domu (maks. 1,4)",stall.Cx,stall.Cy);
+            bool west=(string)c.Root["layout_ogrodu"]?["stragan_strona"]=="zachod";
             double axis=Math.Abs((stall.Cx-stall.Cy)-(house.Cx-house.Cy))*c.Registry.TileWidth/2;
-            bool front=stall.X0<house.X1&&stall.X1>house.X0&&stall.Y0>=house.Y1;
+            // West is a projected side bay: an axis-aligned +y strip also includes
+            // ground beside the isometric porch. The full-sprite render checks occlusion.
+            bool front=stall.X0<house.X1&&stall.X1>house.X0&&stall.Y0>=house.Y1&&(!west||axis<c.Registry.HouseWidth/2);
             Add(c,"Stragan","G03 poza osia domu",!front&&axis>=c.Registry.HouseWidth/2,"stragan ma stać poza frontem i rzutowaną osią domu",stall.Cx,stall.Cy);
             var boundary=c.Boundary;
             double edge=boundary==null?double.PositiveInfinity:Math.Min(Math.Min(stall.X0-boundary.X,stall.Y0-boundary.Y),Math.Min(boundary.X+boundary.W-stall.X1,boundary.Y+boundary.H-stall.Y1));
-            Add(c,"Stragan","G03 skraj farmy",edge>=0&&edge<=4,$"odstęp od skraju {edge:0.##} kratki (0–4)",stall.Cx,stall.Cy);
+            Add(c,"Stragan","G03 skraj farmy",west?edge>=0&&stall.Cx-stall.Cy<house.Cx-house.Cy:edge>=0&&edge<=4,west?"zachodnia strona domu, podstawa wewnątrz działki":$"odstęp od skraju {edge:0.##} kratki (0–4)",stall.Cx,stall.Cy);
             var reservation=stall.Obj.Raw?["rezerwacja_W4"];
             var footprint=reservation?["footprint"] as JArray;
             bool reserved=footprint?.Count==2&&Math.Abs((double)footprint[0]-(stall.X1-stall.X0))<1e-6&&Math.Abs((double)footprint[1]-(stall.Y1-stall.Y0))<1e-6&&(string)reservation["front"]=="+y";
@@ -371,9 +374,12 @@ namespace Ember.SceneBuild
             var roads=c.Ribbons.Where(r=>road!=null&&r.Edge.Id.StartsWith(road+"/")).ToList();
             double roadDistance=roads.Count==0?double.PositiveInfinity:roads.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1));
             bool approachExists=approach!=null&&c.Ribbons.Any(r=>r.Edge.Id.StartsWith(approach+"/")&&UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1)<=ReachU);
-            var gate=c.Plan.Objects.FirstOrDefault(o=>o.Id=="G11"&&o.Type=="brama");
-            bool customerSide=(string)reservation?["brama_klientow"]=="NE"&&gate!=null&&U(c,stall.Cx,stall.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth;
-            Add(c,"Stragan","G03 widoczny z drogi",roadDistance<=c.Registry.HouseWidth/4&&approachExists&&customerSide,$"dojście od drogi {road}: {roadDistance:0.##} u; wymagana odnoga i bliskość bramy klientów NE",stall.Cx,stall.Cy);
+            var gate=c.Plan.Objects.FirstOrDefault(o=>o.Id==(west?"G12":"G11")&&o.Type=="brama");
+            // Western gate is farther from the fixed core: use the same 1.4 D
+            // interaction radius as the house, with P01 + NW required explicitly.
+            bool customerSide=(string)reservation?["brama_klientow"]==(west?"NW":"NE")&&gate!=null&&U(c,stall.Cx,stall.Cy,gate.Feet.X,gate.Feet.Y)<=(west?1.4:1)*c.Registry.HouseWidth
+                &&(!west||road=="P01"&&stall.Cx-stall.Cy<house.Cx-house.Cy);
+            Add(c,"Stragan","G03 widoczny z drogi",roadDistance<=c.Registry.HouseWidth/4&&approachExists&&customerSide,$"dojście od drogi {road}: {roadDistance:0.##} u; wymagana odnoga i bliskość bramy klientów {(west?"NW (zachód)":"NE")}",stall.Cx,stall.Cy);
         }
 
         static void WestStall(Ctx c)
