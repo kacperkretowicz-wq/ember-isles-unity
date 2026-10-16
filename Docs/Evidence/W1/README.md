@@ -82,3 +82,5 @@ Unity wyłącznie przez `flock /workspace/koordynacja/unity-batch.lock`, availab
 Pełne logi i diagnostyczne PNG: `/workspace/koordynacja/noc/claude-w1/petla-1/obrot-3/`. Końcowy raport: `/workspace/koordynacja/review/CLAUDE_NOC.md`. Gałąź zawiera bazę W0 z otwartego PR #38; nie scalać ani przepisywać historii.
 
 Metadane pierwotnego worktree są tylko do odczytu. Commit/push tej samej gałęzi obsługuje `/workspace/koordynacja/noc/claude-w1/git-writable` z `--work-tree=/workspace/wt-claude-w1`; pierwotny `.git` nadal wskazuje `f6ca711`, więc zwykły `git status` pokazuje różnicę także dla zmian już zacommitowanych w zapisywalnym Git. Nie robić hurtowego restore ani resetu. Źródła, mapa v3, importery i scena produkcyjna pozostają zachowane.
+
+Publikacja: [draft PR #40](https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/40), gałąź `claude/w1-petla`, baza main. Kod renderu `00ce7e4`, pakiet dowodów `0a2d37d`; bez merge.
