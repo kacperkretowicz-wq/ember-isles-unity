@@ -1,0 +1,9 @@
+# Wpadka A na prawdziwych danych: origin/claude/w1-petla Docs/Plan/PlanSceny/ogrod.plan.json + assety.json (fdd24a8)
+# C#: koordynacja/review/w1-claude-renderchek.json (0 FAIL)
+Rozjazd C# PlanLogicValidator ↔ SceneLogicLint (etapy jak w C#: start i po wszystkich zakupach)
+  wspólne FAIL: 0
+  tylko C# (lint przepuszcza — dopisać regułę albo fixture!): 0
+  tylko lint (C# przepuszcza): 2
+    lint [stragan/(brak w C#)] G03: Obrys straganu w planie 3x2 ((6, 11)–(9, 13)) ≠ podstawa assetu w rejestrze 2x1.2 — przy skali 0,41 domu stragan zajmie mniej miejsca, a dojście (7.5, 13) trzeba przeliczyć.
+    lint [stragan_beczki/(brak w C#)] G03: Rejestr opisuje stragan (Assets/ImportedEmber/estate_stall.png) z beczkami, a Kacper 16.10 zdecydował: stragan BEZ beczek. Potrzebny wariant assetu bez beczek (i cień bez nich).
+kod wyjścia: 0

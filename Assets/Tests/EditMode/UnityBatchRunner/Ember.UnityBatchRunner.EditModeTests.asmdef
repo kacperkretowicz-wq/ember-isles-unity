@@ -1,0 +1,13 @@
+{
+  "name": "Ember.UnityBatchRunner.EditModeTests",
+  "rootNamespace": "Ember.UnityBatchRunner.Tests",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

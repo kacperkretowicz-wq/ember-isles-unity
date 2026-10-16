@@ -4,7 +4,7 @@
     "projectRoot": "/workspace/wt-tools-depth",
     "baselinePath": "/workspace/wt-tools-depth/Assets/Editor/Quality/DepthRule/depth-baseline.json",
     "summary": {
-        "codeCount": 35,
+        "codeCount": 38,
         "yamlCount": 319,
         "newViolationCount": 0
     },
@@ -118,6 +118,36 @@
             "normalizedExpression": "sortingOrder=original.sortingOrder",
             "classification": "Inne",
             "key": "code|Assets/Editor/ImproveMainResidents.cs|sortingOrder=original.sortingOrder"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 64,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "-1",
+            "normalizedExpression": "sortingOrder=-1",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=-1"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 74,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "-3990",
+            "normalizedExpression": "sortingOrder=-3990",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=-3990"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 90,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=order"
         },
         {
             "path": "Assets/Scripts/CozyPlayerWork.cs",
