@@ -51,7 +51,7 @@ Do tego złoty zestaw sprite25 (dom, drzewo, krzew, ławka), 37 gatunków rośli
 
 **[REPO]** `onboarding.js`, `content.js`:
 - 4 etapy samouczka: posadź → podlej → zbierz → sprzedaj na straganie.
-- 6 rabatek na start (`PLOT_START`).
+- 6 rabatek na start (`PLOT_START`) — **puste** (decyzja właściciela 15.10.2026 11:12): graczka sadzi pierwsze nasiona w samouczku.
 - Prezentowa stokrotka gotowa po ok. 25 s (`GIFT_GROW_MINUTES`).
 - Pierwsza klientka to „Basia zza płotu”. Sprzedaż odbywa się przez panel straganu.
 - Powitanie Pani Haliny. Podpowiedzi „pierwszego razu” czekają na działanie graczki, więc nie ma kaskady.

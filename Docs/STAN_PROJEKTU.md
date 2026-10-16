@@ -1,12 +1,124 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 14.10.2026 20:40 (Europe/Warsaw), Grok Bot (koordynator) — #9+#7 scalone; #8/#10 otwarte; Codex na T52.
-> Ostatnia aktualizacja: 14.10.2026 21:35 (Europe/Warsaw), Grok Bot — PR #8 T03 przebazowane na main (bed + podlewanie/przelanie); wizual na tak/nie.
+> Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
+> Wcześniejsza aktualizacja: 14.10.2026 20:40 (Europe/Warsaw), Grok Bot (koordynator) — #9+#7 scalone; #8/#10 otwarte; Codex na T52.
+> Wcześniejsza aktualizacja: 14.10.2026 21:35 (Europe/Warsaw), Grok Bot — PR #8 T03 przebazowane na main (bed + podlewanie/przelanie); wizual na tak/nie.
 
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
+**15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
+
+## 15.10.2026 15:12 — architektura mapy v3 ZATWIERDZONA (właściciel)
+
+- Właściciel 15:12: „w końcu układ jest git, brawo”. Pliki i liczby: [`Docs/Plan/Architektura_mapy_v3/README.md`](Plan/Architektura_mapy_v3/README.md) (makieta startu, mapa oddalona, plan z legendą, `skala-v3.md`, szkic właściciela 14:47).
+- Kluczowe: ogrodzona działka 20×20 kratek; dom 4×4 kratki (~1,74×); 6 pustych grządek 2×2 w siatce 2×3 jak makieta v1; zoom 1,0 start / 1,4 maks. / 0,25 Całość, kamera trzyma się działki przy zoomie ≥ 0,45; 4 bramy do miejsc z planu (Okolica/Łąka, Zagajnik, łowisko/Pole/Młyn, Leśna Polana); Hay Day = układ i skala, styl i kolory = nasze referencje, animacje jak Cats & Soup; bez przypadkowych obiektów; propozycje spoza planu oznaczone.
+- v1 i v2 odrzucone (v1: mała mapa, mały dom, przypadkowe obiekty; v2: własny rozkład stref zamiast koncepcji właściciela).
+- Wpięte jako nadrzędny wzorzec: `WZORCE_INDEX.md` (MAPA-v3), karty **T52** i **T21** w sekcji „Wzorce (obowiązkowe)” (v3 ma pierwszeństwo nad sprzecznymi kryteriami OWN/07 co do układu).
+- **Następny krok:** przebudowa **T52 (#12)** według v3 — zleca **następny koordynator (nowy Grok Bot)** po przejęciu pracy (Codex, Editor, `-Visual`, effort xhigh, po merge main do `codex/t52-uklad-ogrodu`); obecny koordynator nie startuje budowy (prośba właściciela: przekazanie pracy). Potem grupa A → F1 → T53 → T07… wg planu.
+
+## 15.10.2026 15:10 — stan bieżący i przekazanie koordynacji (Grok Bot)
+
+- **main = `ddf452e`** (#34). Scalone 15.10: #25, #27–#34 (docs, AgentAutomation, CI self-hosted, generator A/B).
+- **Grupa A czeka na właściciela:** #8 T03 (brak 3 zrzutów ziemi), #12 T52 v2 r3 (`ca8a432`, MERGEABLE, CI zielone, Gemini 7–8/10), #14 T04 (7/10), #15 T05 (7/10), #10 T49 (5/10 — wraca do poprawki). Kolejność scalania #8 → #12 → #14 → #15 (→ #10).
+- **Stos B #17–#26 HOLD do F1** (stara baza bez T52/T04; rebase i nowe dowody po grupie A).
+- **T52 wstrzymane:** właściciel odrzucił architekturę mapy v1 i v2 i podał własną koncepcję (szkic 14:47): duża mapa przesuwana palcem, w środku ogrodzona działka z **większym domem** i 6 grządkami w siatce, dużo miejsca na rozwój, długie kręte ścieżki do miejsc do odblokowania, lasy na obrzeżach odkrywane później; zoom: przybliżenie = działka, oddalenie = cała mapa. **Hay Day = wzór układu i skali**, styl i kolory nasze (referencje), animacje jak w Cats & Soup. Trzymamy się planu (24 grządki w 1.0, ceny i poziomy z kart). Architektura v3 w przygotowaniu; budowa dopiero po akceptacji właściciela i wpisaniu do planu.
+- **Grafiki z Inbox (~1000+) używamy bez przeróbek** (decyzja właściciela 15.10). Porównania zrzutów układu ekranu (Tools/EvidenceCompare) — tak. Inspiracje Gemini: wybrane 1, 6, 8 (układ ogrodu, strefy odblokowania, targ) — tylko pomysły, nie 1:1.
+- **Przekazanie:** pełny pakiet dla następnego koordynatora (zasady pracy z właścicielem, decyzje, dostępy bez sekretów, rutyny, ryzyka, pierwsze kroki) poza repo: `Desktop\Mój ogródek\HANDOFF_GROK_BOT.md` na BOK-016 oraz `/workspace/plan/HANDOFF_GROK_BOT.md` na boxie.
+- **Ryzyko:** dysk C na BOK-016 ma ok. 7,7 GB wolnego (rano ~13 GB) — do sprzątnięcia kopii tymczasowych / decyzji właściciela.
+
+## 15.10.2026 — Codex 2: generator porównań evidence A/B
+
+- Zlecenie dodatkowe zatwierdzone o 12:25 według promptu koordynatora z ok. 12:50. Osobny worktree `ember-wt-abcompare`, gałąź `codex/evidence-ab-compare`, baza `7cbc77a`. Zakres zapisu: `Tools/EvidenceCompare/` i ten wpis; bez komend Unity, zmian Assets/ProjectSettings/.github ani zapisu w żywym projekcie.
+- Implementacja: Python 3.12 + istniejący Pillow; pasek wzorzec | kandydat | diff, metadane, siatka tercji/kolumn, manifest/katalog batch i JSON z hashami, wymiarami, procentem i obszarami zmian. Z prev: heatmapa i ramki; bez prev: krawędzie wzorca, jawnie bez oceny 1:1 i bez punktacji jakości. Istniejące pliki nie są nadpisywane.
+- Weryfikacja lokalna: 22/22 unittest PASS (syntetyczne obrazy w tmp), w tym niezależny flood-fill, metryki, batch, EXIF/alfa, Unicode i ochrona plików. Otwarto wzorce T52: OWN, R01 (oryginał i kopia), R04 panel 2, JS i wycinek R05 z płotem. To narzędzie pomocnicze, nie wykonanie/odbiór T52 ani LayoutValidator.
+- Demo z kopii plików T52 w tmp, poza repo: `%USERPROFILE%\ember-agent-logs\ab-compare-demo\`; oba tryby i puste rabaty. `after.png` 540×960 vs `after-v1.png` 1000×1000 wymaga jawnego `--prev-fit contain`: metryka tylko wspólnej części, zapisane dopasowanie i ostrzeżenie. Obejrzano wszystkie trzy paski; bez nowego renderu/testów Unity i bez Gemini. Koszt: 0 kredytów, 0 nowych pakietów.
+- Instrukcja i ślad zgody 12:25: `Tools/EvidenceCompare/README.md`. Publikacja: jeden commit i zwykły push gałęzi, osobny PR do main do oceny koordynatora; bez merge. URL/HEAD, końcowe PNG i akapit do ręcznego doklejenia w `PROMPT_VISUAL_LOOP` trafiają do `%USERPROFILE%\ember-agent-logs\codex-ab-compare-wynik.txt`; plików zasad nie edytowano.
+
+## 15.10.2026 11:10 — CI na self-hosted runnerze BOK-016 (decyzja właściciela 11:03)
+- Pierwszy zielony run: PR #32, 15.10 11:08–11:29 (EditMode 16/16, licencja Unity OK obok otwartego Editora). Minuty GitHub-hosted wyczerpane / blokada płatności do 1.11, więc CI działa na **darmowym self-hosted runnerze na PC BOK-016**: nazwa `bok016-ember`, etykiety `self-hosted,windows,unity,bok016`, katalog `C:\actions-runner\ember`, checkout w `C:\actions-runner\ember\_work` (**nigdy** żywy `ember-unity`).
+- Uruchamianie: zadanie Harmonogramu `EmberActionsRunner` (przy logowaniu użytkownika `kretowicz_k`, ukryte przez `start-hidden.vbs`, log `runner-console.log`). Konto użytkownika (licencja Unity). Nie jest usługą Windows (brak hasła domenowego) - **działa tylko po zalogowaniu i przy włączonym PC**.
+- Workflow `ci.yml`: plan/test/ci na `[self-hosted, windows, unity]`, Unity 6000.6.5f1 bezpośrednio (`-batchmode -nographics -runTests`, ukryte okno, `EMBER_AGENT_MODE=1`), `Library/` zostaje między runami. Reguły bez zmian: concurrency, pomijanie Docs/*.md/draftów, PlayMode tylko z etykietą `playmode` / ręcznie, wymagany check `ci`. Android ręcznie, nadal GitHub-hosted (do 1.11 nie ruszy).
+- Jeden runner = jeden job naraz (kolejka). Batch Unity runnera działa równolegle z otwartym Editorem na innym projekcie (ta sama licencja).
+- Health check co 30 min: `Get-Process Runner.Listener` + status runnera w `gh api repos/kacperkretowicz-wq/ember-isles-unity/actions/runners` (`online`); gdy nie działa: `Start-ScheduledTask EmberActionsRunner`.
+
+## 15.10.2026 11:12 — decyzje właściciela: dok, start, zwierzęta
+
+- **Dok = 5 wejść: Sklep, Spiżarnia, Urządź, Okolica, Album** (biblia r.9.1 i T10 poprawione).
+- **Start = 6 pustych rabat**, graczka sadzi w samouczku (T13; T52 ma dowód z pustymi rabatami; chronione obiekty T02 zostają w scenie). Pytanie F7 zamknięte.
+- **Zwierzęta, w tym pies, na razie pomijamy** — robi je T31 na swoim miejscu w planie. Wymóg psa usunięty z T04/T52 i z zadania F4 oceny koordynatora; brak psa w #14 nie jest błędem.
+- Szczegóły: `Docs/Plan/PLAN_PRODUKCJI/01_DECYZJE_I_AKTUALIZACJE.md` (decyzje 15.10 11:12), `Docs/Plan/WZORCE_INDEX.md`.
+
+## 15.10.2026 ~12:00 — wzorce przypięte do kart, audyt folderu „Mój ogródek” (Grok Bot)
+
+- Przyczyna: wzorce z planu nie były przypięte do kart, więc modele pracowały bez celu (m.in. odrzucony T52 #12). Właściciel 10:45–10:47: pełny audyt folderu, repo jako jedno źródło prawdy.
+- Zrobione (PR docs): sekcja **„Wzorce (obowiązkowe)”** w 43 kartach z warstwą wizualną i linia **„Dokumenty”** w 54 kartach (`Docs/Plan/PLAN_PRODUKCJI/03_PLAN_WYKONAWCZY.md`), karta T53 wpisana po T52, mapa `Docs/Plan/WZORCE_INDEX.md`, audyt `Docs/Plan/AUDYT_MOJ_OGRODEK_15-10.md`.
+- Do repo dodane brakujące materiały: plansze A01–A05 (`Docs/Plan/ikony-i-assety-do-uzycia/`), R02 + manifest storybook, wybrane zrzuty gry JS (`Docs/Plan/Referencje/js-top1/`), STYLE_BIBLE_v1, layout R01, kierunek oprawy, wycinki R05/R07, `ZRODLO_prompt_dla_Astry.md`, `gemini-code-*.md`. Referencje R01/R04–R07 bez duplikatów: `ArtDirection/References/` (README z mapą).
+- Zasada dla wszystkich agentów (AGENTS.md, Docs/Plan/AGENTS.md, `ember-agent-logs\AGENT_RULES_UNITY.txt` doklejany przez start-codex/start-grok): przed kartą przeczytaj kartę, jej „Dokumenty” i „Wzorce”, otwórz każdy obraz.
+- Kandydaci do poprawki (szczegóły w audycie): T03 #8 (brak zrzutów ziemi), T05 #15 (skala dowodu), T49 #10 (szklarnia bez zmiany), T07–T14 #17–#24 (stara baza / brak porównań).
+- Do decyzji właściciela (19:30): propozycje [P] (dok, start i pies rozstrzygnięte 11:12 — sekcja wyżej).
+
+## 15.10.2026 — incydent, stara baza stosu B, plan F1 (Grok Bot)
+
+### Incydent 15.10 rano
+- PC BOK-016 był offline ok. **08:28–09:10** (Europe/Warsaw). Koordynator **nie wysłał alertu**, właściciel sam to zauważył. W tym czasie modele na PC nie pracowały i nie dało się pobrać zrzutów.
+- Przyczyna braku alertu: nie było cyklicznego health checku z natychmiastowym powiadomieniem.
+
+### Stos B na starej bazie
+- Stos B: **#17 T07 → #18 T08 → #19 T09 → #20 T10 → #21 T11 → #22 T12 → #23 T13 → #24 T14** oraz cloud agent **T15 (bc-40854cb0)** wyrosły ze **starego main bez T52 (#12) i T04 (#14)**.
+- Skutek: ich zrzuty/filmy pokazują stary, nieuporządkowany ogród z dziewczynką; po scaleniu grupy A będą konflikty (`MojOgrodekSprite.unity`, `CozyPlayerWork.cs`/`CozyWorkInstaller.cs` usuwane w T04, `NativeGarden.cs`, `GardenActionCommit.cs`).
+- Pełna ocena: `ocena-15-10.md` (koordynator), zadania F1–F7.
+
+### Plan naprawy F1
+1. Akceptacja właściciela grupy A: **#8 T03, #12 T52 (po przebudowie — pierwsza wersja odrzucona 15.10 09:32), #14 T04, #15 T05** (+ #10 T49 po obejrzeniu par).
+2. Scalenie w kolejności #8 → #12 → #14 → #15 (→ #10), każdy po zielonym `ci`.
+3. Przebazowanie #17…#24 (i T15) na nowy main: konflikty rozwiązuje Codex 1, sekwencyjnie, jeden operator Editora.
+4. Ponowne nagranie dowodów T07–T14 na nowym ogrodzie bez dziewczynki; kadr T10 liczony od nowa na układzie T52.
+- Do tego czasu (bez decyzji właściciela): F2 (usunięcie `AgentScripts/T10*.cs` z #20) i F3 (jeden klip animacji na akcję w #17/#18) — Codex 1 od 09:20.
+
+### Nowe zasady (od 15.10)
+- **Sprawdź bazę przed każdą kartą:** nowa karta startuje z aktualnego `origin/main` albo z gałęzi, która zawiera wszystkie wcześniejsze karty z planu (T52/T04 itd.). Koordynator weryfikuje `git merge-base` przed zleceniem; stackowanie na gałęzi bez wymaganych kart jest zabronione.
+- **Health check co 30 min:** PC online, procesy modeli żyją, logi rosną, limity. Przy awarii (PC offline, agent zawieszony, limit) **natychmiastowy alert do właściciela**, bez czekania na pytanie.
+- Dowody wizualne kart oceniane przez Gemini, zanim trafią do właściciela.
+
+### Stan PR (15.10, 09:35)
+| PR | Karta | Gałąź | Stan |
+|---|---|---|---|
+| #8 | T03 podlewanie/zbiór | grok/t03-akcje-bez-awatara | grupa A, czeka na akceptację; brak zrzutu ziemi (F6) |
+| #10 | T49 maski (Editor) | codex/t49-editor | grupa A, czeka na obejrzenie par |
+| #12 | T52 układ ogrodu | codex/t52-uklad-ogrodu | **ODRZUCONY przez właściciela 15.10 09:32** („układ jest zły”); przebudowa wg referencji zatwierdzona 09:38 (karta T52 w 03_PLAN_WYKONAWCZY, Docs/Plan/Referencje/T52) |
+| #14 | T04 bez dziewczynki | codex/t04-bez-awatara | grupa A, po #8 i #12 |
+| #15 | T05 krople bez twarzy | codex/t05-krople-bez-twarzy | grupa A, po #14 |
+| #13 | STAN 23:32 (docs) | coord/stan-2130 | otwarty, nie scalać (zastąpiony tym wpisem) |
+| #17 | T07 Basia | codex/t07-basia-czynnosci | stos B, HOLD; F3 w toku (Codex 1) |
+| #18 | T08 Zdzisław | codex/t08-zdzislaw | stos B, HOLD; F3 w toku (Codex 1) |
+| #19 | T09 życie NPC | codex/t09-zycie-npc | stos B, HOLD do F1 |
+| #20 | T10 HUD i kadr | codex/t10-hud-kadr | stos B, HOLD; F2 w toku (Codex 1) |
+| #21 | T11 dotyk/grupa | grok/t11-dotyk-grupowy | stos B, HOLD do F1 |
+| #22 | T12 dźwięki | codex/t12-audio-reakcje | stos B, HOLD do F1 |
+| #23 | T13 samouczek | grok/t13-tutorial | stos B, HOLD do F1 (+ pytanie F7) |
+| #24 | T14 stragan | grok/t14-sprzedaz | stos B, HOLD do F1 |
+| — | T15 zapis (cloud agent bc-40854cb0) | — | na starej bazie, do przebazowania w F1 |
+
+### Stan modeli (15.10, 09:35)
+- **Codex 1:** F2 + F3 (od 09:20) w żywym Editorze; jedyny operator Editora. Rano limit tygodniowy ~86% — pilnować.
+- **Codex 2:** wolny (zapas).
+- **Grok Build:** T14 skończony (#24); wstrzymany do F1 (nowe karty dopiero na nowej bazie).
+- **Cursor 2/3, cloud agents:** T15 (bc-40854cb0) na starej bazie; nowych zleceń brak do F1.
+- **Gemini:** ocena wizualna grupy A (wtedy fallback `gemini-3-flash-preview`, 3.8-flash dawał 503; od 10:18 główny `gemini-3.8-flash` z backoff).
+- **Claude:** logowanie właściciela po południu 15.10.
+
+### Modele i moc (od 15.10 10:18, decyzja właściciela; testy OK 10:20–10:30)
+| Agent | Model (dokładne id) | Moc | Gdzie ustawione |
+|---|---|---|---|
+| Codex 1 / Codex 2 (PC BOK-016, box) | `gpt-6.1-sol` | per zadanie: `high`/`xhigh` karty Edytora/scen i złożony kod, `medium` proste poprawki i docs (domyślnie `medium`) | `config.toml` w `.codex` i `.codex2` (PC i box); PC launcher `%USERPROFILE%\ember-agent-logs\start-codex.ps1 -Account 1\|2 -Effort ...` (`-c model_reasoning_effort=...`) |
+| Grok Build CLI (PC) | `grok-4.7` (backend: `grok-4.7-build`), nie `-build-fast` | `xhigh` (Extra High), okno sesji 500k | `%USERPROFILE%\.grok\config.toml`: `[models] default="grok-4.7"`, `default_reasoning_effort="xhigh"`, `[model."grok-4.7"] context_window=500000`; launcher `start-grok.ps1` |
+| Cursor (cursor-agent, box: HOME, ~/cursor2, ~/cursor3) | `auto` | — | `~/.cursor/cli-config.json` każdego konta; wywołanie `--model auto`. ~/cursor3: limit do 08.11.2026 |
+| Gemini (ocena zrzutów) | `gemini-3.8-flash` | backoff 5/10/20/40/60 s przy 429/5xx | `/workspace/review/gemini_review.py` (box); `gemini-3-flash-preview` tylko w ostateczności, logowany (`gemini_fallback.log`, pole `fallback`) |
+
+Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (stare ustawienie); nowa moc obowiązuje od następnego uruchomienia.
+
 ## Status kart
 | Karta | Nazwa | Status |
 |---|---|---|
@@ -19,7 +131,7 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 | T05 | krople i rośliny bez twarzy | do zrobienia |
 | T06 | masowy import wszystkich zatwierdzonych assetów 2D do Inbox | narzędzie + paczka Inbox w main (PR #2, #9); integracja w grze → T53 |
 | T49 | konwersja masek i shader przebarwiania | logika w main; Editor w PR #10 (A/B właściciela); CI swap-fix 473d40a |
-| T52 | porzadek ukladu ogrodu (spojna skala, rozmieszczenie wg koncepcji, usuniecie zbednych obiektow) | **wysoki priorytet** - Codex 1 w Editorze zaraz po T49-Editor; zrzuty przed/po do akceptacji wlasciciela |
+| T52 | układ ogrodu według referencji właściciela | **pierwsza wersja (#12) odrzucona 15.10 09:32**; przebudowa wg 07-owner-ref/R01/R04/JS (Codex 1), Gemini ≥8/10 przed pokazaniem właścicielowi |
 | T53 | integracja 1063 assetow z Inbox w calej grze (katalog, mapowanie do roslin/dekoracji/UI, prefaby) | do zrobienia - po LFS PR i T52; Grok Build: katalog/dane i testy, Codex 1: prefaby/scena |
 | T07 | Basia, pełna czynność i powrót dłoni | do zrobienia |
 | T08 | Zdzisław i drugie pełne zachowanie | do zrobienia |
@@ -99,6 +211,15 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - **Kopia zapasowa:** `C:\Users\kretowicz_k\Documents\ember-unity-backup-14-10.zip` (bez Library/Temp/Logs/obj/Builds/source-snapshot).
 - **Plan:** `Docs/Plan/` w repo (oryginał: `Desktop\Mój ogródek`). Stara gra webowa: repo `ember-isles` (ostatni commit `ef5bec0`).
 - CI: `.github/workflows/ci.yml` (GameCI, Unity 6000.6.5f1).
+
+## Zasada CI - oszczedzanie minut GitHub Actions (od 14.10.2026)
+
+- Limit darmowy: 2000 min/miesiac dla prywatnego repo. Minuty sa prawie zuzyte.
+- **Przed kazdym pushem agent uruchamia testy Unity lokalnie na PC** (Unity 6000.6.5f1, batchmode) na zywym projekcie lub w kopii `C:\Users\kretowicz_k\Documents\ember-isles-unity-clean`:
+  `Unity.exe -batchmode -nographics -projectPath <projekt> -runTests -testPlatform EditMode -testResults <plik>.xml`  (PlayMode analogicznie, `-testPlatform PlayMode`). Wynik (liczba testow / bledow) wpisz w opis PR.
+- Na zywym projekcie, gdy edytor jest otwarty, uzyj kopii clean (Unity nie otworzy dwa razy tego samego projektu).
+- CI: brak przebiegu na push do main; PR tylko z Docs/** lub *.md nie odpala Unity; drafty nie odpalaja Unity; na PR tylko EditMode. PlayMode: etykieta `playmode` na PR albo reczny workflow_dispatch.
+- Pracuj na drafcie PR, oznacz jako ready dopiero gdy lokalne testy przeszly. Nie pushuj co commit - grupuj zmiany.
 
 ## Otwarte pytania
 - Rozstrzygnięte zleceniem właściciela T01: pracujemy w żywym folderze, origin wskazuje ember-isles-unity.
@@ -244,3 +365,12 @@ Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 - EditMode 30/30, PlayMode 2/2 PASS; rzeczywista zapisana scena water/harvest bez awatara, normalny profil bez zmian. Kompilacja bez błędów; scena zapisana, dirty=false. Zrzut after.png 1000x1000 w kadrze T52 sprawdzony wizualnie.
 - Brak bazowy: pies nie występował w scenie T52 ani w jej sprite rendererach; T04 zachowuje stan, ale nie deklaruje jego działania (D28/T31 do implementacji). Halina/Basia/Zdzisław zachowują komponenty; biblioteka NPC i wspólny runtime pozostają. Dowody Docs/Evidence/T04/README.md.
 - PR #14 do main utworzony: https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/14 . Scalać dopiero po #8 i #12. Zielone CI oczekuje; T05 jeszcze nie rozpoczęte. 0 kredytów/generacji.
+
+## 15.10.2026 10:30–10:45 — praca bez okien i fokusu na PC właściciela (Grok Bot)
+
+Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (zapis, „modified externally”, zgody) odpowiadamy my.
+- **Przyczyny:** agenci wołali `unity command editor_focus` i `unity recompile --focus` (aktywuje okno Unity); `editor_play` i PlayMode `run_tests` w żywym Editorze; git checkout pod otwartą sceną dawał modal „The open scene(s) have been modified externally” (10:02 zablokował Codex 1). Poranne UAC: Codex 2 (`.codex2`) nie miał ukończonego setupu sandboxa „elevated”, więc każde polecenie odpalało `codex-windows-sandbox-setup.exe` (to też przyczyna „zawieszeń” codex2 o 04:10 i 05:15).
+- **Zasady (obowiązują):** `%USERPROFILE%\ember-agent-logs\AGENT_RULES_UNITY.txt`, doklejane automatycznie przez `start-codex.ps1` i `start-grok.ps1`; skrót w AGENTS.md (PR #29). Testy, buildy i nagrania tylko `run-unity-batch.ps1` (batchmode, ukryte okno, odmawia uruchomienia na żywym ember-unity). Launchery uruchamiać przez `run-hidden.ps1`.
+- **PR #29:** `Assets/Editor/AgentAutomation` (aktywne przy `agent-mode.on` / `EMBER_AGENT_MODE=1`): zapis scen przed Play, Game view „Play Unfocused”, `PrepareForExternalChange()` / `RestoreAfterExternalChange()` wokół operacji git, `AgentDialogs`.
+- **Na PC:** watchdog okien `unity-dialog-watchdog.ps1` (Reload tylko przy czystej scenie, Save przy pytaniu o zapis, reszta → `dialog-alert.txt`); HKCU `ForegroundLockTimeout` = 2147483647 (kopia w `backup-1015`); Codex 2 `[windows] sandbox = "unelevated"` (bez UAC, test 10:34). UAC systemu nie ruszany.
+- **MCP Unity (decyzja właściciela 10:33):** lokalny serwer `unity mcp --project-path <ember-unity>` (com.unity.pipeline, bez tokenu chmury) zarejestrowany w Codex 1/2 (`unity_editor`) i Grok (`unity-pipeline`). Test na żywym Editorze odpali się sam po zwolnieniu Editora przez Codex 1 (`ember-agent-logs\mcp-test\mcp-test-report.txt`).
