@@ -1,11 +1,11 @@
 # Symulacja 7 dni — strojenie straganu (16.10.2026)
 
-Nowy wynik z kodu gałęzi `claude/stragan-ekonomia`. Testy: `CoreStallTuningTests` (+ `CoreStallStoryTests` w Unity). Model i uzasadnienie liczb: `Docs/Plan/MODEL_STRAGANU.md`. To jeden seed (`31051987`) i 7 dni — nie pełny odbiór T24 (100 seedów × 90 dni).
+Nowy wynik z kodu gałęzi `claude/stragan-ekonomia`. Testy: `CoreStallTuningTests` (+ `CoreStallStoryTests` w Unity). Model i uzasadnienie liczb: `Docs/Plan/MODEL_STRAGANU.md`. Główny seed `31051987` i 7 dni, do tego kontrola na 6 seedach i maraton 6–8 h dziennie przez 14 dni (§6) — nie pełny odbiór T24 (100 seedów × 90 dni). Uzupełnienia konta B (16.10, 21:31–) są oznaczone.
 
 ## 1. Metoda
 
 - **Baza:** model tempa T24 z #48 i odblokowania z #53 (te same sesje, seed, gracze i profile wersji gry: gra dziś, plan 1.0, plan 1.0 + W2, plan 1.0 z parcelą za monety). Halina: 45 min odpoczynku, nagroda bez zmian.
-- **„Przed”** = przebiegi #53 (sprzedaż całego koszyka) i kolejka klientek #48. Wynik „przed” jest bajt w bajt taki sam jak na bazie `ed3b191` (sprawdzone: `symulacja-odblokowania.csv`, `symulacja-halina.csv`, `symulacja-tempo*.csv`).
+- **„Przed”** = przebiegi #53 (sprzedaż całego koszyka) i kolejka klientek #48. Wynik „przed” jest bajt w bajt taki sam jak na bazie `ed3b191` (sprawdzone ponownie przez konto B na kodzie końcowym: `symulacja-odblokowania.csv`, `symulacja-halina.csv`, `symulacja-tempo.csv`, `symulacja-tempo-3-dni.csv`, `symulacja-3-dni.csv` wygenerowane z `ed3b191` i z tej gałęzi). Uwaga: `Docs/Tests/symulacja-tempo.csv`, `symulacja-tempo-3-dni.csv` i `symulacja-3-dni.csv` w repo są starsze niż kod już na bazie #53 (zostały z #48) — ta gałąź ich nie zmienia.
 - **„Po”** = gra po zmianie: przycisk „Sprzedaj” woła `GardenStallDemand.SellBasket` (kupcy przy straganie), mapa z zegarem (`PlaceGapHours` = 48 h). Wszystkie liczby straganu w jednym miejscu: `GardenStallTuning.Default`.
 - **Gracz przy straganie z kupcami** nie kupuje nasion gatunku, którego ma w koszyku na dwie pełne partie, a gdy w koszyku leży więcej, niż kupcy wezmą przy dwóch pełnych straganach, sadzi tylko darmowe albo posiadane nasiona. Odkłada dla Haliny najtańsze sztuki jej kwiatu. Bez tej reguły zachłanny gracz kupował drogie nasiona do plonów, których nikt nie kupi, i kończył dzień z 0–5 monetami.
 - **Nowe miary:** sprzedane sztuki i partie, zalegające plony (koszyk D7 i maksimum), minuty z mniej niż 10 monetami (głód), miejsca kupione w tygodniu 1.
@@ -101,9 +101,31 @@ Rozbieżności z #55 (do decyzji, nie rozstrzygam): (1) #55 nie włącza próśb
 
 - **Strażnik tempa #48** (`CoreTempoTests.Violations`) na wszystkich 32 przebiegach „po”: brak naruszeń u rozsądnego, 30 min, 1 h, aktywnego i oszczędnego gracza we wszystkich profilach oraz w starcie #55.
 - **Jeden wyjątek: rozrzutny 135 min** — w 65. min gry (D1 16:00) zbiór kilku stokrotek naraz przekracza dwa progi zbiorów (szczypiorek 16, ogórek 20) w tej samej minucie, w której stopień 3 odkrywa miętę i koper: **4 gatunki naraz** (cel ≤ 3). Bez par i bez miejsc. To zbieg progów T24 (mięta i koper mają ten sam stopień 3; rozsądny gracz ma tu dokładnie 3 naraz), który dotąd ukrywał drogi koszyk rozrzutnego gracza. Test `TempoGuardHoldsWithTheTunedStall` dopuszcza tylko ten jeden zbieg (4 gatunki, nic więcej) i opisuje go. Propozycja: rozłożyć odkrycia (np. najwyżej 2 gatunki na chwilę albo koper na stopień 4) — pytanie do Kacpra.
-- **Krawędź rytmu rozsądnego gracza:** 9 chwil z nowością do 180 min przy H60; przy 50 i 70 monetach 7 (cel 8–14) — te same nowości, ale dwie wypadają w minucie awansu. Ryzyko opisane, nie ukryte.
+- **Krawędź rytmu rozsądnego gracza (główny seed):** 8 chwil z nowością do 180 min przy H60 (przed: 10), czyli dokładnie dolna granica strażnika (8–14); przy 50 i 70 monetach 7 — te same nowości, ale dwie wypadają w minucie awansu.
+- **Inne seedy (konto B):** na 5 z 6 seedów rozsądny gracz po strojeniu ma **7 chwil** (przed: 8–11). Stopień 5 zostaje w dniu 3 (plan: „w okolicy dnia 3”), szklarnia D3 i dworek D5 na każdym seedzie, sprzedaż 28–43% dawnej. Przyczyna: przy ograniczonym popycie gracz sadzi tańsze rośliny, więc stopień 4 przychodzi ok. 135. min zamiast 90., a stopień 5 z dalią tuż po 180. min; nowości zlewają się z minutą awansu. Przegląd 8 ustawień straganu na tych samych 6 seedach (`bash Tools/Tempo/run-stall-sweep.sh`, gracze rozsądny, 30 min, aktywny; plan 1.0):
+
+| Ustawienie (partia sztuk / odstęp kupca / budżet partii) | Chwile rozsądnego do 180 min (6 seedów) | Seedy z naruszeniem | Sprzedaż rozsądnego w tyg. (średnio) | Sprzedaż po / przed (18 przebiegów) | Zakupy rozsądnego |
+|---|---|---:|---:|---|---|
+| **10 szt. / 20 min / 60 monet (wybrane)** | 8, 7, 7, 7, 7, 7 | 5 | 2748 | 0,28–0,43 | D3 + D5 na każdym seedzie |
+| 12 szt. / 20 min / 60 | 7, 7, 7, 7, 7, 7 | 6 | 2841 | 0,33–0,44 | jw. |
+| 15 szt. / 20 min / 60 | 7, 8, 7, 7, 7, 7 | 5 | 3043 | 0,37–0,44 | jw. |
+| 20 szt. / 20 min / 60 | 7, 8, 8, 9, 8, 8 | 1 (główny seed) | 3461 | 0,38–0,49 | jw. |
+| 10 szt. / 15 min / 60 | 7, 8, 7, 8, 7, 7 | 4 | 3151 | 0,35–0,46 | jw. |
+| 15 szt. / 15 min / 60 | 8, 8, 7, 7, 7, 9 | 3 | 3761 | 0,38–0,54 | jw. |
+| 15 szt. / 20 min / 50 | 7, 8, 8, 7, 7, 8 | 3 | 2668 | 0,33–0,41 | jw. |
+| 15 szt. / 20 min / 70 | 7, 8, 7, 7, 7, 7 | 5 | 3472 | 0,42–0,59 | jw. |
+
+  Kolejność seedów: 31051987, 7, 101, 2026, 4242, 99991. Żadne ustawienie nie trzyma 8 chwil na wszystkich seedach, a jedyne bliskie (20 sztuk) łamie główny seed i sprzedaje więcej. Liczba chwil skacze o ±1 przy każdej zmianie — to granica strażnika przy straganie z ograniczonym popytem, nie błąd jednego ustawienia. Zostaje wybór z §2; test `OtherSeedsKeepTheWeekOneShape` dopuszcza na innych seedach tylko to jedno naruszenie (7 chwil u rozsądnego) i pilnuje stopnia 5 w dniu 3. Do decyzji: odbiór strażnika na wielu seedach i czy dolna granica 8 ma obowiązywać przy kupcach (albo rozłożyć progi odkryć T24).
 - **Jeden cel Haliny + 10 min przerwy:** w każdym przebiegu „po” oferta miejsca przychodzi co najmniej 10 min po poprzedniej nowości i kolejna oferta dopiero po zakupie poprzedniej (test `HalinaShowsOneGoalAtATimeWithTheTenMinutePause`).
 - **Miejsca w tygodniu 1:** najwyżej 3 we wszystkich przebiegach, każde co najmniej 48 h po poprzednim (test `WeekOneHasAtMostThreeNewPlacesTwoDaysApart`).
+- **Maraton 6–8 h dziennie (konto B):** taki gracz ma stopień 5 już w dniu 1. Przy samej przerwie 48 h kupował w planie W2 **4 miejsca w tygodniu 1** (szklarnia D1, dworek D3, targ D5, działka pod stodołę D7 — przebieg kontrolny na kodzie `53118f9`). Dlatego doszła druga reguła: najwyżej 3 miejsca w dowolnych 7 dniach (`GardenMapUnlocks.PlacesPerWeek`). Po zmianie, 14 dni planu W2:
+
+| Gracz | Stopień 5 | Zakupy (dzień) | Miejsca w tyg. 1 | Najwięcej w 7 dniach | Monety D7 / D14 |
+|---|---:|---|---:|---:|---|
+| maraton 6 h dziennie | D1 | szklarnia D1, dworek D3, targ X7-11 D5, X7-12 D8, X7-09 D10, X7-10 D12 | 3 | 3 | 4785 / 6185 |
+| maraton 8 h dziennie | D1 | jw. | 3 | 3 | 5902 / 8474 |
+
+  Test `MarathonPlayersGetAtMostThreePlacesInAnySevenDays` (i jednostkowy `FourthPlaceWaitsUntilTheOldestOfThreeIsAWeekOld`). Szklarnia w dniu 1 u maratończyka to skutek stopnia 5 w dniu 1 (progi T24), nie straganu — do wiadomości. Wszystkie przebiegi z §3–§5 dają z nową regułą ten sam wynik bajt w bajt (CSV bez zmian).
 - **Softlock:** 0 minut w każdym przebiegu; bilans monet zgadza się co godzinę; offline nic się nie sprzedaje ani nie kupuje.
 
 ## 7. T14 — sprzedaż w panelu a rozdział 2
@@ -116,13 +138,15 @@ Potwierdzenie partii w panelu (`NativeGarden.ConfirmStallOffer`) zapisuje `sell`
 |---|---|---|
 | .NET 8 offline (`Tools/Tempo/run-offline.sh`), czyste reguły | 79/79 PASS (69 dawnych + 10 nowych) | `Docs/Evidence/STRAGAN/offline-full.log` |
 | Unity EditMode em-1 (batchmode, flock; kod `e4915e0`) | **190/190 Passed** (179 dawnych + 11 nowych), 408 s | `Docs/Evidence/STRAGAN/editmode-em1.xml` |
-| Unity EditMode em-2 (kod końcowy) | wpisane po uruchomieniu | `Docs/Evidence/STRAGAN/` |
+| Unity EditMode em-2 (kod `6cf7ec1`) | **190/190 Passed** | `Docs/Evidence/STRAGAN/editmode-em2.xml` |
+| .NET 8 offline, kod końcowy (konto B: + 6 seedów, maraton, reguła 3 miejsc w 7 dniach) | 82/82 PASS | `Docs/Evidence/STRAGAN/offline-full.log` |
+| Unity EditMode em-3 (kod końcowy) | wpisane po uruchomieniu | `Docs/Evidence/STRAGAN/` |
 
 Raporty symulacji z Unity (em-1) i z .NET są identyczne bajt w bajt (`symulacja-stragan.csv`, `symulacja-stragan-tabele.md`, `symulacja-odblokowania.csv`, `symulacja-tempo.csv`).
 
 ## 9. Ograniczenia
 
-- Jeden seed, 7 dni, stała pogoda, proste strategie gracza (w tym nowa reguła „nie kupuje nasion do plonów, których nikt nie kupi”).
+- Główny seed i 6 seedów kontrolnych, 7 dni (maraton 14), stała pogoda, proste strategie gracza (w tym nowa reguła „nie kupuje nasion do plonów, których nikt nie kupi” — od niej zależy tempo Mądrości przy kupcach, §6).
 - Szklarnia, dworek i działki niczego nie produkują (poza miejscami straganu z dworku). Dekoracji („Urządź”) nie ma w symulacji ani w Unity.
 - Kupiec nie ma życzenia (gatunku), imienia ani premii — to dalsze karty (T14+, `stall.js`).
 - Nie badano ceny malejącej przy zalewie (`market.js`).

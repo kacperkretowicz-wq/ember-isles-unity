@@ -181,6 +181,51 @@
 | start #55 | plan 1.0 | 1 h dziennie | 51 / 308 / 405 / 444 | 0 / 444 | 1639 (275 szt. / 45 partii) | szklarnia-1 D4, dom-2 D6 | 2 | 176 / 179 | 8 / 164 / 8% | 14 | 6 / 10 | 0 | 4 | 681 | daisy 171, radish 30, sunflower 16 | brak |
 | start #55 | plan 1.0 | aktywny 135 min | 360 / 853 / 1589 / 2813 | 453 / 2693 | 3762 (774 szt. / 107 partii) | szklarnia-1 D2, dom-2 D4 | 2 | 231 / 240 | 23 / 429 / 9% | 16 | 9 / 10 | 0 | 2 | 820 | daisy 464, lettuce 49, radish 28 | brak |
 
+## Maraton 6–8 h dziennie (plan 1.0 + W2, 14 dni)
+
+| Gracz | Poziom 5 (dzień) | Zakupy (dzień) | Miejsca w tyg. 1 | Najwięcej w 7 dniach | Monety D7 / D14 | Sprzedaż (14 dni) | Koszyk D14 | Softlock (min) |
+|---|---:|---|---:|---:|---|---:|---:|---:|
+| maraton 6 h dziennie | 1 | szklarnia-1 D1, dom-2 D3, w2-X7-11 D5, w2-X7-12 D8, w2-X7-09 D10, w2-X7-10 D12 | 3 | 3 | 4785 / 6185 | 12265 | 3423 | 0 |
+| maraton 8 h dziennie | 1 | szklarnia-1 D1, dom-2 D3, w2-X7-11 D5, w2-X7-12 D8, w2-X7-09 D10, w2-X7-10 D12 | 3 | 3 | 5902 / 8474 | 14166 | 6665 | 0 |
+
+## Inne seedy (plan 1.0): przed → po
+
+| Seed | Gracz | Monety D3: przed → po | Monety D7: przed → po | Sprzedaż w tyg.: przed → po | Zakupy po (dzień) | Koszyk D7 po | Chwile z nowością do 180 min: przed → po | Naruszenia tempa po |
+|---:|---|---|---|---|---|---:|---|---|
+| 31051987 | rozsądny 90 min | 1172 → 477 | 4254 → 1710 | 7777 → 2830 | szklarnia-1 D3, dom-2 D5 | 216 | 10 → 8 | brak |
+| 31051987 | 30 min dziennie | 804 → 265 | 2488 → 361 | 5167 → 1815 | szklarnia-1 D5, dom-2 D7 | 113 | 11 → 12 | brak |
+| 31051987 | aktywny 135 min | 2378 → 975 | 7496 → 3072 | 12674 → 4083 | szklarnia-1 D2, dom-2 D4 | 250 | 12 → 8 | brak |
+| 7 | rozsądny 90 min | 1352 → 333 | 4461 → 1433 | 8096 → 2634 | szklarnia-1 D3, dom-2 D5 | 212 | 11 → 7 | rozsądny 90 min: 7 chwil z nowością do 180 min gry (cel 8–14) |
+| 7 | 30 min dziennie | 688 → 284 | 2396 → 613 | 5107 → 2068 | szklarnia-1 D4, dom-2 D7 | 137 | 10 → 13 | brak |
+| 7 | aktywny 135 min | 2441 → 958 | 7750 → 2850 | 13059 → 3674 | szklarnia-1 D2, dom-2 D4 | 235 | 12 → 8 | brak |
+| 101 | rozsądny 90 min | 1267 → 429 | 4269 → 1458 | 7764 → 2691 | szklarnia-1 D3, dom-2 D5 | 164 | 11 → 7 | rozsądny 90 min: 7 chwil z nowością do 180 min gry (cel 8–14) |
+| 101 | 30 min dziennie | 788 → 427 | 2408 → 397 | 5107 → 1809 | szklarnia-1 D5, dom-2 D7 | 104 | 12 → 11 | brak |
+| 101 | aktywny 135 min | 2332 → 894 | 7755 → 2954 | 13025 → 3902 | szklarnia-1 D2, dom-2 D4 | 231 | 12 → 8 | brak |
+| 2026 | rozsądny 90 min | 980 → 393 | 3891 → 1650 | 7271 → 2772 | szklarnia-1 D3, dom-2 D5 | 201 | 9 → 7 | rozsądny 90 min: 7 chwil z nowością do 180 min gry (cel 8–14) |
+| 2026 | 30 min dziennie | 721 → 477 | 2372 → 346 | 5070 → 1862 | szklarnia-1 D5, dom-2 D7 | 121 | 12 → 12 | brak |
+| 2026 | aktywny 135 min | 2407 → 1027 | 8311 → 2987 | 13706 → 4088 | szklarnia-1 D3, dom-2 D5 | 210 | 11 → 8 | brak |
+| 4242 | rozsądny 90 min | 836 → 305 | 3630 → 1405 | 6980 → 2960 | szklarnia-1 D3, dom-2 D5 | 148 | 9 → 7 | rozsądny 90 min: 7 chwil z nowością do 180 min gry (cel 8–14) |
+| 4242 | 30 min dziennie | 613 → 282 | 2096 → 333 | 4775 → 1833 | szklarnia-1 D5, dom-2 D7 | 94 | 12 → 12 | brak |
+| 4242 | aktywny 135 min | 2184 → 925 | 7444 → 3029 | 12582 → 4101 | szklarnia-1 D2, dom-2 D4 | 255 | 11 → 7 | brak |
+| 99991 | rozsądny 90 min | 1131 → 311 | 3896 → 1254 | 7355 → 2603 | szklarnia-1 D3, dom-2 D5 | 160 | 8 → 7 | rozsądny 90 min: 7 chwil z nowością do 180 min gry (cel 8–14) |
+| 99991 | 30 min dziennie | 713 → 254 | 2349 → 534 | 5012 → 2174 | szklarnia-1 D4, dom-2 D6 | 103 | 12 → 12 | brak |
+| 99991 | aktywny 135 min | 2279 → 921 | 7731 → 2882 | 13015 → 3742 | szklarnia-1 D2, dom-2 D4 | 256 | 11 → 8 | brak |
+
+## Inne seedy: nowości rozsądnego gracza do 180 min (przed / po)
+
+- seed 31051987, przed: rozsądny 90 min (10 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 76: gatunek lettuce; 90: gatunek marigold; 103: poziom 4, gatunek zinnia, para 10, gatunek daffodil; 116: gatunek chamomile; 166: poziom 5, gatunek dahlia; 176: miejsce szklarnia-1; 180: gatunek carrot
+- seed 31051987, po: rozsądny 90 min (8 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 90: gatunek lettuce, poziom 4, gatunek zinnia, para 10; 105: gatunek marigold; 120: gatunek daffodil; 135: gatunek chamomile; 180: poziom 5, gatunek dahlia
+- seed 7, przed: rozsądny 90 min (11 chwil): 16: poziom 2, gatunek basil; 29: gatunek chives; 50: poziom 3, gatunek cucumber, gatunek mint, gatunek dill; 76: gatunek lettuce; 89: gatunek marigold; 90: poziom 4, gatunek zinnia, para 10, gatunek daffodil; 103: gatunek chamomile; 153: poziom 5, gatunek dahlia; 163: miejsce szklarnia-1; 173: miejsce dom-2; 179: gatunek carrot
+- seed 7, po: rozsądny 90 min (7 chwil): 16: poziom 2, gatunek basil; 29: gatunek chives; 50: poziom 3, gatunek cucumber, gatunek mint, gatunek dill; 77: gatunek lettuce; 90: gatunek marigold; 120: gatunek daffodil; 135: poziom 4, gatunek zinnia, para 10, gatunek chamomile
+- seed 101, przed: rozsądny 90 min (11 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 76: gatunek lettuce; 90: gatunek marigold; 103: gatunek daffodil; 105: poziom 4, gatunek zinnia, para 10; 116: gatunek chamomile; 166: poziom 5, gatunek dahlia; 176: miejsce szklarnia-1; 180: gatunek carrot
+- seed 101, po: rozsądny 90 min (7 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 90: gatunek lettuce; 105: gatunek marigold; 120: gatunek daffodil; 135: gatunek chamomile, poziom 4, gatunek zinnia, para 10
+- seed 2026, przed: rozsądny 90 min (9 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber; 81: gatunek lettuce, poziom 3, gatunek mint, gatunek dill; 90: gatunek marigold; 103: poziom 4, gatunek zinnia, para 10; 116: gatunek daffodil; 133: gatunek chamomile; 180: poziom 5, gatunek dahlia
+- seed 2026, po: rozsądny 90 min (7 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 90: gatunek lettuce; 105: gatunek marigold, poziom 4, gatunek zinnia, para 10; 120: gatunek daffodil; 135: gatunek chamomile
+- seed 4242, przed: rozsądny 90 min (9 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 78: gatunek lettuce; 90: gatunek marigold; 116: gatunek daffodil; 133: poziom 4, gatunek zinnia, para 10; 140: gatunek chamomile; 180: poziom 5, gatunek dahlia
+- seed 4242, po: rozsądny 90 min (7 chwil): 27: poziom 2, gatunek basil; 30: gatunek chives; 50: gatunek cucumber, poziom 3, gatunek mint, gatunek dill; 90: gatunek lettuce; 105: gatunek marigold, poziom 4, gatunek zinnia, para 10; 120: gatunek daffodil; 135: gatunek chamomile
+- seed 99991, przed: rozsądny 90 min (8 chwil): 16: poziom 2, gatunek basil; 29: gatunek chives; 50: poziom 3, gatunek cucumber, gatunek mint, gatunek dill; 65: gatunek lettuce; 78: gatunek marigold; 90: poziom 4, gatunek daffodil, gatunek zinnia, para 10; 103: gatunek chamomile; 180: poziom 5, gatunek dahlia
+- seed 99991, po: rozsądny 90 min (7 chwil): 16: poziom 2, gatunek basil; 29: gatunek chives; 50: poziom 3, gatunek cucumber, gatunek mint, gatunek dill; 65: gatunek lettuce; 80: gatunek marigold; 120: gatunek daffodil; 135: poziom 4, gatunek zinnia, para 10, gatunek chamomile
+
 ## Chwile z 3+ nowościami (bez awansów) do 180 min gry
 
 - po, gra dziś: rozsądny 90 min: 50 min (D1 20:00): gatunek cucumber, gatunek mint, gatunek dill

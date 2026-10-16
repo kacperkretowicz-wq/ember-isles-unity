@@ -75,14 +75,15 @@ Po kupnie Bielonego Dworku przy straganie czeka 4 kupców zamiast 2, więc po po
 
 **Uwaga do wdrożenia:** w grze dziś (`GardenMapBuild.Today`) dom L2 jest „Wkrótce”, więc gracz ma stale 2 miejsca. Liczba miejsc czyta `GardenMapUnlocks.HouseLevel` — po włączeniu domu w profilu wersji (pytanie 4 z #53) dworek od razu doda kupców, bez zmian w straganie.
 
-## 6. Tempo miejsc: najwyżej 3 nowe miejsca w tygodniu 1
+## 6. Tempo miejsc: najwyżej 3 nowe miejsca w tygodniu (także w tygodniu 1)
 
 | Reguła | Wartość | Status |
 |---|---|---|
 | Jeden cel Haliny naraz (`NextGoal`) i nowa oferta najwcześniej 10 min po poprzedniej nowości (`GoalPauseMinutes`) | bez zmian z #53 | pilnowane testem |
 | Kolejne miejsce poza parami rabat (budynek, parcela, działka W2) | najwcześniej **48 h** zegara po poprzednim zakupie miejsca (`PlaceGapHours`) | założenie (Kacper: „2–3 nowe rzeczy w tygodniu 1”) |
+| Najwięcej nowych miejsc w dowolnych 7 dniach zegara | **3** (`PlacesPerWeek`, `WeekHours` = 168): czwarte dopiero tydzień po pierwszym z trzech ostatnich | założenie, dopisane 16.10 22:30 (konto B) |
 
-Pierwsze miejsce da się kupić dopiero na stopniu 5 (nie w dniu 1), więc w 7 dniach mieszczą się najwyżej 3 zakupy (np. szklarnia D3, dworek D5, targ X7-11 D7). W czasie przerwy tabliczka pokazuje „Za N h”, a Halina mówi: „Ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. N h.” Pary rabat nie podlegają tej przerwie (mają swoje progi stopni T24).
+Sama przerwa 48 h nie wystarcza: gracz grający 6–8 h dziennie ma stopień 5 już w dniu 1 i kupował 4 miejsca w tygodniu 1 (dzień 1, 3, 5, 7 — przebieg kontrolny na kodzie `53118f9`). Druga reguła daje twardą granicę: w każdych 7 dniach najwyżej 3 miejsca (maraton 6 h i 8 h przez 14 dni: szklarnia D1, dworek D3, targ D5, potem D8, D10, D12). U graczy z tabel (30–135 min dziennie) obie reguły dają ten sam wynik co sama przerwa 48 h — mają najwyżej 3 miejsca w tygodniu (np. szklarnia D3, dworek D5, targ X7-11 D7). W czasie przerwy tabliczka pokazuje „Za N h”, a Halina mówi: „Ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. N h.”, a gdy czeka się na koniec tygodnia: „W tym tygodniu ogród dostał już 3 nowe miejsca. Kolejne miejsce za ok. N h.” Pary rabat nie podlegają tej przerwie (mają swoje progi stopni T24).
 
 Gdzie działa: wersje z zegarem — `GardenMapUnlocks.Status/Describe/NextGoal(save, build, nowMs)` i `NativeGarden.BuyMapUnlock`, `MapUnlocks()`, `MapGoal()`. Wersje bez zegara (eksport W2, stare testy) pokazują sam katalog — tak jak w #53.
 
