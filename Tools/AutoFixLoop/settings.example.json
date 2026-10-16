@@ -1,0 +1,29 @@
+{
+  "testBuildApproved": false,
+  "calibrated": false,
+  "grid": {
+    "calibrated": false,
+    "tileWidth": 1.0,
+    "tileHeight": 0.5,
+    "originX": 0.0,
+    "originY": 0.0
+  },
+  "views": [
+    {
+      "name": "start",
+      "width": 1080,
+      "height": 2340,
+      "center": [0.0, -10.0],
+      "orthographicSize": 12.0,
+      "mockup": "Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png"
+    },
+    {
+      "name": "overview",
+      "width": 1080,
+      "height": 2340,
+      "center": [0.0, -10.0],
+      "orthographicSize": 24.0,
+      "mockup": "Docs/Plan/Architektura_mapy_v3/makieta-v3-mapa-oddalona.png"
+    }
+  ]
+}
