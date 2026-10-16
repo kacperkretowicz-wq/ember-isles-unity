@@ -57,6 +57,10 @@ public sealed class GardenNeighborOrders : MonoBehaviour
     {
         if (!Ready) return;
         var orders = garden.state.neighborOrders ?? (garden.state.neighborOrders = new GardenNeighborOrderState());
+        // Unity serialization has no null for classes: the scene and JsonUtility restore a missing order
+        // as an empty one (id 0, no item). Reading it would create a stock without a species, which
+        // GardenSaveRepository rejects on every later save. Treat it as no order.
+        if (orders.current != null && (orders.current.id < 1 || string.IsNullOrEmpty(orders.current.itemId))) orders.current = null;
         orders.done = Math.Max(0, orders.done);
         orders.seq = Math.Max(orders.seq, orders.current?.id ?? 0);
         orders.seq = Math.Max(0, orders.seq);
