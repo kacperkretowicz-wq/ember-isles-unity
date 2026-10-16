@@ -505,7 +505,8 @@ def bake_shadows(registry):
         bottom=[x for x,y in profile if y<=lowest+2*upp]
         mid=sum(bottom)/len(bottom)
         contact=list(min(profile,key=lambda q:abs(q[0]-mid) if q[1]<=lowest+upp else math.inf))
-        cast=(vh*(.025 if e['id'] in flat else .22),-vh*(.025 if e['id'] in flat else .22)*.35)
+        is_flat=e['id'] in flat or e.get('rodzina_r14') in ('flower','tuft')
+        cast=(vh*(.025 if is_flat else .22),-vh*(.025 if is_flat else .22)*.35)
         pad=.09;left=min(x for x,y in profile)-pad;right=max(x for x,y in profile)+cast[0]+pad
         bottom=min(y for x,y in profile)+cast[1]-pad;top=max(y for x,y in profile)+pad
         scale=128/(right-left);size=(128,max(16,math.ceil((top-bottom)*scale)))
@@ -526,7 +527,7 @@ def bake_shadows(registry):
         result[e['id']]={'asset':str(path.relative_to(ROOT)),
             'center':[(left+right)/2,(bottom+top)/2], 'size_u':[right-left,top-bottom],
             'contact':contact,'profile_samples':len(profile),'cast':list(cast),'height_u':vh,
-            'grounded':True,'contact_alpha_min':128,'flat':e['id'] in flat,'darkening':.38,
+            'grounded':True,'contact_alpha_min':128,'flat':is_flat,'darkening':.38,
             'multiply_rgb':[.63,.62,.69],'source':e['sprite'],'sha256':sha(path)}
     return result
 

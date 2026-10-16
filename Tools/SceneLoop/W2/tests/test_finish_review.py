@@ -93,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='64')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='69')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -122,8 +122,10 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'R12MarketIsASeparateEarlyLockedPlaceWithAccess',
                  'R13FunctionalZonesHaveOrchardRowsAndTwoMeadows',
                  'R13MarketFurnitureAndShorelinesAreRenderedInPhone',
-                 'R13RejectsInvisibleMarketOrShorelineEquipment']
-        for i in range(64):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
+                 'R13RejectsInvisibleMarketOrShorelineEquipment',
+                 'R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin',
+                 'R14RejectsIdenticalNearestMeadowSources']
+        for i in range(69):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
 
     def test_complete_nested_metadata_passes(self):
@@ -144,6 +146,17 @@ class BoundedPixelGateTests(unittest.TestCase):
     def test_historical_r12c_59_cases_rejected(self):
         xml=self.metadata();xml.set('total','59')
         with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_historical_r13_64_cases_rejected(self):
+        xml=self.metadata();xml.set('total','64')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_r14_methods_rejected(self):
+        for method in ('R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin','R14RejectsIdenticalNearestMeadowSources'):
+            xml=self.metadata()
+            for case in xml.findall('.//test-case'):
+                if case.get('methodname')==method:case.set('methodname','OldCase')
+            with self.assertRaises(AssertionError):check_editmode(xml)
 
     def test_missing_r13_methods_rejected(self):
         for method in ('R13FunctionalZonesHaveOrchardRowsAndTwoMeadows',

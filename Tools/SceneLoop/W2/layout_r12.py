@@ -3,7 +3,7 @@ import copy
 import math
 import random
 
-NATURE = {'gaj','krzak','laka_kwiatowa','rabata_kwiatowa','kamien','przeszkoda_do_oczyszczenia','drzewo_sadu'}
+NATURE = {'gaj','krzak','laka_kwiatowa','rabata_kwiatowa','kamien','przeszkoda_do_oczyszczenia','drzewo_sadu','soliter','kwietnik_rozwidlenia','drogowskaz'}
 
 
 def overlap(a,b,pad=0):
@@ -18,8 +18,10 @@ def ground_box(o, entries):
     """Conservative contact area, distinct from an upright tree's canopy."""
     from prepare import center, project, inverse, visual_box
     e=entries[o['rejestr']];a,b,c,d=visual_box(o,entries)
-    role=o.get('rola_slotu');wide=role in {'laka_kwiatowa','rabata_kwiatowa','staw_ozdobny','kwiaty_targu'}
-    radius=(c-a)*(.44 if wide else .10 if role in {'gaj','drzewo_sadu'} or o.get('rodzaj_przeszkody')=='drzewo' else .22)
+    if e.get('dolne_18_alfa_r14'):
+        x,y=center(o);q=e['dolne_18_alfa_r14'];return (x+q[0],y+q[1],x+q[2],y+q[3])
+    role=o.get('rola_slotu');wide=role in {'laka_kwiatowa','rabata_kwiatowa','staw_ozdobny','kwiaty_targu','kwietnik_rozwidlenia'}
+    radius=(c-a)*(.44 if wide else .10 if role in {'gaj','drzewo_sadu','soliter'} or o.get('rodzaj_przeszkody')=='drzewo' else .22)
     depth=(d-b)*(.20 if wide else .055)
     cx=(a+c)/2;cy=b+depth
     pts=[inverse((cx+sx*radius,cy+sy*depth)) for sx in (-1,1) for sy in (-1,1)]

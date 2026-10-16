@@ -23,6 +23,37 @@ static class W2RulesTests
         var contract=W2PlanContract.Validate(text,registry);
         Record("W2 r12 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
         foreach(var f in contract.Fails)Console.WriteLine(f.Id+": "+f.Message);
+        void NaturalBroken(string name,Action<JObject> mutate,string expected)
+        {
+            var p=JObject.Parse(text);mutate(p);var result=W2NaturalContract.Validate(p,registry);
+            Record("r14 "+name,result.Fails.Any(f=>f.Id==expected),result.Findings.Count);
+        }
+        JToken[] Meadow(JObject p)=>p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["strefa"]=="LAKA-N").ToArray();
+        NaturalBroken("siatka kwiatow odrzucona",p=> {
+            var flowers=Meadow(p);for(int i=0;i<flowers.Length;i++) {flowers[i]["x"]=(i%12)*.3;flowers[i]["y"]=(i/12)*.3;}
+        },"LAKA-N odstepy");
+        NaturalBroken("identyczni sasiedzi roznych rozmiarow odrzuceni",p=> {
+            var f=Meadow(p);f[0]["rejestr"]="r14-w2-11-0";f[1]["rejestr"]="r14-w2-11-2";
+            f[1]["x"]=(double)f[0]["x"]+(double)f[0]["w"]/2-(double)f[1]["w"]/2+.001;
+            f[1]["y"]=(double)f[0]["y"]+(double)f[0]["h"]/2-(double)f[1]["h"]/2;
+        },"LAKA-N sasiedzi");
+        NaturalBroken("monokultura laki odrzucona",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-w2-11-0";},"LAKA-N gatunki");
+        NaturalBroken("duze identyczne kepy odrzucone",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-r6-asset-28-2";},"LAKA-N drobne");
+        NaturalBroken("jednolita sciana lasu odrzucona",p=> {
+            foreach(var o in p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["rola_slotu"]=="gaj"))o["rejestr"]="r14-w2-19-0";
+        },"LAS-W gatunki");
+        NaturalBroken("brak podszytu odrzucony",p=> {
+            foreach(var o in p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["rola_slotu"]=="krzak").ToArray())o.Remove();
+        },"LAS-W podszyt");
+        NaturalBroken("bruk w dzialce 10 odrzucony",p=>p["strefa_targu"]["wielokat"]=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-09")["wielokat"].DeepClone(),"X7-09 poza targiem");
+        NaturalBroken("caly bruk przy krawedzi odrzucony",p=>p["strefa_targu"]["wielokat"][0][0]=-100,"targ calosc kadr");
+        NaturalBroken("2 daleko od wejscia odrzucone",p=>p["strefa_targu"]["wejscie_px"]=new JArray(0,0),"targ 2 wejscie");
+        NaturalBroken("2 przeslaniajace stoisko odrzucone",p=> {
+            var marker=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="TARG-lock");
+            var stall=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="S");marker["x"]=stall["x"].DeepClone();marker["y"]=stall["y"].DeepClone();
+        },"targ tabliczka stoisko");
+        NaturalBroken("brak akcentow polany odrzucony",p=>p["akcenty_r14"]=new JArray(),"polany akcenty");
+        NaturalBroken("oderwane dojscie stawu odrzucone",p=>p["layout_ogrodu"]["sciezki"].Single(o=>(string)o["id"]=="P-r14-staw-1")["punkty"].Last.Replace(new JArray(99,99)),"STAW-1 dojscie");
         void ContractBroken(string name,Action<JObject> mutate,string expected)
         {
             var p=JObject.Parse(text);mutate(p);var result=W2PlanContract.Validate(p.ToString(),registry);

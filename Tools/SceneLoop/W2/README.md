@@ -1,3 +1,48 @@
+# W2 — r14: naturalne łąki, mieszany las i czytelny targ (bez Unity)
+
+`layout_r13.py` zachowuje podział stref i nakłada `layout_r14.py`: ciągłe,
+deterministyczne losowanie bez siatki, zatoki obrysu łąk, gęstsze środki,
+sześć źródeł kwiatów i małe kwiaty pomiędzy kępami. Najbliżsi sąsiedzi są
+porównywani po źródłowym PNG, także przy różnych rozmiarach. Las ma liściaste,
+iglaste i dwa dzikie owocowe, trzy rozmiary, zmienny skraj i podszyt. Kopie
+PNG są bajtowo identyczne z oryginałami; różne skale dotyczą wyłącznie W2.
+
+Targ ma wklęsły obrys poza działkami/tabliczkami i ≥36 px marginesu telefonu.
+W4 stoi z tyłu pośrodku, towar po bokach, sprzedawca obok, ławka/stół i dwie
+donice pozostawiają wejście od zachodniej drogi. Pozycja S r14:
+**(-14,84287; -1,47243)**, kotwica w telefonie **(280; 850)**.
+Punkty klienta i wejścia są przeliczone z układu r14. Poziom **2**, wielkość
+W4, zasady dystansu od domu/drogi, rdzeń, kamera i ekonomia pozostają objęte
+wcześniejszymi regresjami. Dwa solitery, dwa kamienie, dwa kwietniki przy
+rozwidleniach, pusty drogowskaz i dojścia do istniejących ławek porządkują polany.
+
+Kontakt drzew obejmuje dolne 18% rzeczywistego profilu alfy, także niskie
+gałęzie. Rezerwacje targu chronią pełne wyposażenie przed nasadzeniami.
+`W2NaturalContract`, `quality_r14.py`, negatywne regresje C#/Python i rozszerzony
+LayoutValidator pilnują naturalności, kadru, tabliczek oraz akcentów. Bramka
+odbioru wymaga **69 EditMode** i nowych metod r14; historyczne 64/64 r13 nie
+stanowi odbioru r14. Unity w tej rundzie nie uruchamiamy.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/prepare.py
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/verify.py /tmp/r14-geometry.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r12.py /tmp/r14-contact.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r13.py /tmp/r14-zones.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r14.py /tmp/r14-natural.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/compile.py /tmp/r14-compile --rules
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s Tools/SceneLoop/W2/tests
+```
+
+Dowody: `/workspace/koordynacja/review/w2-budowa/r14-audyt/`. `audit_r14.py`
+tworzy kadry 2×/3× r13 Unity ↔ r14 PIL i porównania ze wzorcami repo.
+`polish_r14.py OUT --render PNG` używa gotowych narzędzi
+`/workspace/wt-narzedzia/Tools/Polish` na spójnej prognozie generatora. Nie
+łączy nowego planu ze starą sceną r13. Alarmy heurystyczne i ich klasyfikacja
+są odrębnym dowodem; nie zastępują renderu i LayoutValidatora w silniku.
+
+Poniżej historia r13 i wcześniejszych rund. Dawne pozycje S i liczniki
+nie są bieżącym kontraktem r14.
+
 # W2 — r13: strefy i duży zachodni targ (offline, bez Unity)
 
 Bieżący generator nakłada `layout_r13.py` na przypięte źródła r8 i wcześniejsze

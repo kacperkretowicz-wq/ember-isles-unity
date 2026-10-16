@@ -1,7 +1,15 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 — W2 r13: strefy, polany i duży brukowany targ; offline PASS, odbiór Unity/wyglądu otwarty. W1 i architektura mapy v3 nietknięte.
+> Ostatnia aktualizacja: 17.10.2026 — W2 r14: naturalne łąki, mieszany las, targ i akcenty; offline PASS, odbiór Unity/wyglądu otwarty. W1 i architektura mapy v3 nietknięte.
+
+## 17.10.2026 — W2 r14: naturalny krajobraz i czytelny targ (offline PASS; bez Unity)
+
+- Historyczny odbiór r13 **64/64, 0 FAIL, 48,73% trawy**, nadal NIE dla Kacpra. Po restarcie zabezpieczono częściowe zmiany w `r14-audyt/resume-before/`; pełny backup wejścia w `before/`. Odczytano T52, dokumenty i wszystkie obrazy wzorcowe z repo.
+- Generator: nieregularne łąki **125/113 elementów**, 6 źródeł kwiatów, zmienne rozmiary, drobne kwiaty i gęstsze środki; CV odstępów **0,372/0,385**, 0 identycznych najbliższych par. Las: 4 gatunki (liściaste, iglaste i dwa dzikie owocowe), 3 rozmiary, zatoki skraju i podszyt. Targ w pełnym kadrze z marginesem, poza działkami/tabliczką 10: tylne stoisko, towar po bokach, sprzedawca, meble i donice; 2 przy wejściu. Dwa solitery, dwa kamienie, dwa kwietniki i pusty drogowskaz; ścieżki do istniejących ławek.
+- Naprawiono realne kontakty: nasiona na dojściu, drzewo przy stole, niskie gałęzie przy drodze, trasa przy nodze ławki, przesłanianie stoiska tabliczką oraz stare punkty obsługi targu. Dolne 18% alfy drzew objęte kontrolą Python/C#, nogi mebli niezależną regresją. Polerka odtwarza zgłoszone **1425/52/50/228**; 1425 to rozjazd r13/r14 i proceduralne ID, 50 to przeszkody w swoich działkach. Pełny triage pozostałych alarmów i próby stóp tabliczek: `POLERKA_TRIAGE.json`; 0 realnych nierozwiązanych kandydatów, 0 detached shadows, 0 nowej zieleni/mebli na drogach.
+- Końcowe offline: geometria **492/492**, PlanLogic **5771 PASS / 0 FAIL**, C# **56/56**, Python W2 **81/81**, upstream **56+9**, korpus **14/14**, kontakt/strefy/naturalność/lint **0 FAIL** (1891/0 ostrzeżeń źródłowych); **6 assemblies** skompilowanych. Trawa PIL **50.155785%**. Powtarzalność **350 plików**, ochrona **4565 SHA256**, w tym 4547 bez zmiany i 18 dozwolonych zmian; **131 pełnych rekordów rdzenia**, 4 bramy, kamera, 20 działek i 50 przeszkód bez zmiany. W1/v3, scena/prefab i oryginały nietknięte. Kadry 2×/3× i samoocena 8/10 PIL w `r14-audyt/final/`; nie jest to odbiór właściciela.
+- **Unity nie uruchamiano. 69 EditMode tylko skompilowano**; nowy render, LayoutValidator sceny i save/reload/prefab do koordynatora. Bramka odrzuca historyczne 64/64 r13. Bez commit/push/merge, pakietów, kredytów i odczytu danych logowania. Wyniki `r14-audyt/WYNIKI_FINALNE.json`, ocena `AUDYT.md`; dopisano nadrzędny STATUS.md.
 
 ## 17.10.2026 — W2 r13: strefy i duży plac targowy (offline PASS; bez Unity)
 

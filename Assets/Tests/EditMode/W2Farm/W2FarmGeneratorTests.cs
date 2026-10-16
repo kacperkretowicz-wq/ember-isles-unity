@@ -728,14 +728,14 @@ public sealed class W2FarmGeneratorTests
             Assert.That(now.w,Is.EqualTo(o.w),o.id+" w");Assert.That(now.h,Is.EqualTo(o.h),o.id+" h");
             Assert.That(now.asset,Is.EqualTo(o.asset),o.id+" asset");
         }
-        // Tools/SceneLoop/W2/README.md r10: S moved to (-12.75,0) beside P7-zachod-laka.
-        // Scene regression: R10StallRejectsHouseCornerAndDistanceFromWestRoad.
+        // r14: rear-centred in the phone-safe plaza, still beside the west road.
+        // Independent naturalness contract verifies the plaza and its entrance.
         var originalStall=original.Single(o=>o.id=="S");var stall=current.Single(o=>o.id=="S");
-        Assert.That(stall.x,Is.EqualTo(-12.75d),"S x r10");Assert.That(stall.y,Is.EqualTo(0d),"S y r10");
+        Assert.That(stall.x,Is.EqualTo(-14.84287d),"S x r14");Assert.That(stall.y,Is.EqualTo(-1.47243d),"S y r14");
         Assert.That(stall.w,Is.EqualTo(originalStall.w),"S w");Assert.That(stall.h,Is.EqualTo(originalStall.h),"S h");
         Assert.That(stall.asset,Is.EqualTo(originalStall.asset),"S asset");
         var added=current.Where(o=>o.w2_dosadzenie).ToArray();
-        Assert.That(added.All(o=>o.id.StartsWith("R13-",StringComparison.Ordinal)||
+        Assert.That(added.All(o=>o.id.StartsWith("R13-",StringComparison.Ordinal)||o.id.StartsWith("R14-",StringComparison.Ordinal)||
             o.id.StartsWith("TARG-",StringComparison.Ordinal)||o.id.Contains("-oprawa-")),Is.True);
         Assert.That(current.Where(o=>o.rola_slotu=="laka_kwiatowa").All(o=>o.strefa=="LAKA-N"||o.strefa=="LAKA-S"),Is.True);
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
@@ -771,7 +771,30 @@ public sealed class W2FarmGeneratorTests
             Assert.That(a.y,Is.GreaterThanOrEqualTo(24f/2340),o.id);Assert.That(z.y,Is.LessThanOrEqualTo(1-24f/2340),o.id);
         }
     }
+    [Test] public void R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin()
+    {
+        var report=W2NaturalContract.ValidateJson(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),built.Registry);
+        Assert.That(report.Pass,Is.True,report.ToText());
+        Assert.That(W2LayoutValidator.Check(built).Pass,Is.True);
+    }
+    [Test] public void R14RejectsIdenticalNearestMeadowSources()
+    {
+        var flowers=Objects(W2FarmGenerator.Data+"w2.plan.json").Where(o=>o.strefa=="LAKA-N").ToArray();
+        var a=flowers[0];
+        double Distance(ObjectSnapshot o) {
+            double x=o.x+o.w/2-a.x-a.w/2,y=o.y+o.h/2-a.y-a.h/2;
+            return Math.Pow((x-y)/2,2)+Math.Pow((x+y)/4,2);
+        }
+        var b=flowers.Skip(1).OrderBy(Distance).First();
+        // Different size IDs still have the same original pixels.
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        text=PlanJsonEdit.SetObject(text,a.id,"rejestr","\"r14-w2-11-0\"");
+        text=PlanJsonEdit.SetObject(text,b.id,"rejestr","\"r14-w2-11-2\"");
+        var report=W2NaturalContract.ValidateJson(text,built.Registry);
+        Assert.That(report.Fails.Any(f=>f.Id=="LAKA-N sasiedzi"),Is.True,report.ToText());
+    }
     [TestCase("TARG-sprzedawca")][TestCase("TARG-nasiona")][TestCase("STAW-1-oprawa-0")]
+    [TestCase("R14-soliter-N")][TestCase("R14-kwietnik-N")][TestCase("R14-drogowskaz")]
     public void R13RejectsInvisibleMarketOrShorelineEquipment(string id)
     {
         var visual=built.Items.Single(i=>i.id==id).visual;bool enabled=visual.enabled;

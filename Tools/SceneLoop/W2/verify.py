@@ -64,7 +64,7 @@ def verify():
     archived={o['id'] for o in p['w2_odlozone']}
     check('all r8 identities retained or archived',source_ids<={o['id'] for o in objects}|archived)
     added=[o for o in objects if o['id'] not in source_ids]
-    check('only explicit landscape additions',0<len(added)<=1800 and len(objects)<=2200 and all(o['id'].startswith(('R13-','TARG-','STAW-1-oprawa-','STAW-2-oprawa-')) for o in added))
+    check('only explicit landscape additions',0<len(added)<=1800 and len(objects)<=2200 and all(o['id'].startswith(('R13-','R14-','TARG-','STAW-1-oprawa-','STAW-2-oprawa-')) for o in added))
     original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
     check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony')))
     check('GH archived with exact source geometry',any(o['id']=='GH' and all(o.get(k)==original['GH'].get(k) for k in ('x','y','w','h','asset')) for o in p['w2_odlozone']) and 'GH' not in ids)
@@ -133,6 +133,9 @@ def verify():
     from quality_r13 import inspect as zone_inspect
     zones=zone_inspect(p,r)
     check('r13 functional zones, orchard rows, clearings and large market',not zones,str(zones[:5]))
+    from quality_r14 import inspect as natural_inspect
+    natural=natural_inspect(p,r)
+    check('r14 natural meadows, mixed forest, market clearance and clearing accents',not natural,str(natural[:5]))
     from quality_r12 import inspect
     quality=inspect(p,r,m)
     check('r12 contact/terrain/roads/fences/market',not quality,str(quality[:3]))
