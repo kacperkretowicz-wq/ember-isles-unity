@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using Ember.SceneBuild;
+using Ember.W2Farm;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -19,6 +20,23 @@ static class W2RulesTests
         { cases.Add(new { name,pass=ok,findings });if(!ok)fail++;Console.WriteLine((ok?"PASS ":"FAIL ")+name); }
         var report=PlanLogicValidator.Validate(text,registry);
         Record("W2 rzeczywisty C# 0 FAIL",report.Pass,report.Findings.Count);
+        var contract=W2PlanContract.Validate(text,registry);
+        Record("W2 r9 kontrakt rzeczywisty C# 0 FAIL",contract.Pass,contract.Findings.Count);
+        foreach(var f in contract.Fails)Console.WriteLine(f.Id+": "+f.Message);
+        void ContractBroken(string name,Action<JObject> mutate,string expected)
+        {
+            var p=JObject.Parse(text);mutate(p);var result=W2PlanContract.Validate(p.ToString(),registry);
+            Record(name,result.Fails.Any(f=>f.Id==expected),result.Findings.Count);
+        }
+        JToken[] Lots(JObject p)=>p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["typ"]=="odblokowanie").ToArray();
+        ContractBroken("duplikat poziomu odrzucony",p=>Lots(p)[0]["poziom_propozycja_W7"]=Lots(p)[1]["poziom_propozycja_W7"].DeepClone(),"poziomy");
+        ContractBroken("odwrotna kolejnosc poziomow odrzucona",p=> {
+            var lots=Lots(p);var a=lots[0]["poziom_propozycja_W7"].DeepClone();lots[0]["poziom_propozycja_W7"]=lots[1]["poziom_propozycja_W7"].DeepClone();lots[1]["poziom_propozycja_W7"]=a;
+        },"poziomy");
+        ContractBroken("uciety obrys odrzucony",p=>Lots(p)[0]["wielokat"][0][0]=-1000,"X7-01 kadr");
+        ContractBroken("ucieta tabliczka odrzucona",p=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="X7-01-lock")["x"]=-1000,"X7-01-lock kadr");
+        ContractBroken("zmiana kosztu przeszkody odrzucona",p=>p["layout_ogrodu"]["obiekty"].First(o=>o["oczyszczanie"]!=null)["oczyszczanie"]["koszt"]["monety"]=0,"50 przeszkod r8");
+        ContractBroken("przyspieszenie harmonogramu odrzucone",p=>p["harmonogram_odblokowan"]["wydarzenia"][3]["najwczesniej_minuta_konta"]=0,"harmonogram r8");
         var w1=PlanLogicValidator.Validate(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.plan.json"),AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.registry.json")));
         Record("W1 r6 bez regresji",w1.Pass,w1.Findings.Count);
         void Broken(string name,string key,JToken value,string id)

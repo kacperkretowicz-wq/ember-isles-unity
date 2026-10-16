@@ -9,7 +9,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 
 from PIL import Image
-from prepare import HERE, ROOT, DATA, compose, center, project, read, sha, write, CLUSTERS, visual_box
+from prepare import HERE, ROOT, DATA, compose, center, project, read, sha, write, CLUSTERS, visual_box, normalize
 
 
 def topology(paths):
@@ -49,34 +49,32 @@ def topology(paths):
 
 def verify():
     p=read(DATA/'w2.plan.json');r=read(DATA/'w2.registry.json');m=read(DATA/'build.json')
-    source=read(HERE/'Source/PLAN-r7.json');objects=p['layout_ogrodu']['obiekty'];ids={o['id']:o for o in objects}
+    source=normalize(read(HERE/'Source/r8/PLAN-r8.json'));objects=p['layout_ogrodu']['obiekty'];ids={o['id']:o for o in objects}
     checks=[]
     def check(name,ok,detail=''):
         checks.append({'id':name,'pass':bool(ok),'detail':detail})
     pp,rr,moves=compose()
     check('deterministic composition',pp==p and rr==r and moves==m['moves'])
-    check('source plan pinned',sha(HERE/'Source/PLAN-r7.json')==m['source_plan_sha256'])
-    check('source registry pinned',sha(HERE/'Source/rejestr-r7.json')==m['source_registry_sha256'])
+    check('source plan pinned',sha(HERE/'Source/r8/PLAN-r8.json')==m['source_plan_sha256'])
+    check('source registry pinned',sha(HERE/'Source/r8/rejestr-r8.json')==m['source_registry_sha256'])
+    for name,spec in read(HERE/'Source/r8/pochodzenie.json').items():
+        check('pinned r8 '+name,sha(HERE/'Source/r8'/name)==spec['sha256'] and sha(Path(spec['source']))==spec['sha256'])
     check('composition hashes',sha(DATA/'w2.plan.json')==m['plan_sha256'] and sha(DATA/'w2.registry.json')==m['registry_sha256'])
     source_ids={o['id'] for o in source['layout_ogrodu']['obiekty']}
-    check('all r7 identities retained',source_ids<={o['id'] for o in objects})
+    archived={o['id'] for o in p['w2_odlozone']}
+    check('all r8 identities retained or archived',source_ids<={o['id'] for o in objects}|archived)
     added=[o for o in objects if o['id'] not in source_ids]
-    check('only explicit landscape additions',len(added)==238 and len(objects)<=1300 and all(o.get('w2_dosadzenie') and o['typ']=='dekoracja' for o in added))
+    check('only explicit landscape additions',len(added)==350 and len(objects)<=1300 and all(o.get('w2_dosadzenie') and o['typ']=='dekoracja' for o in added))
     original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
-    fixed=[o for o in objects if o.get('rola_slotu') not in dict(CLUSTERS)]
-    check('core and reservations unmoved',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony'))
-        for o in fixed if o['id'] not in ('S','W','DB15') and not str(o.get('asset','')).endswith('lock-sign.png')))
-    check('only well and accent moved to clear stall',
-          all((ids[k]['x'],ids[k]['y'])==xy for k,xy in {'W':(4.2,17.0),'DB15':(7.41,16.71)}.items()))
-    oldpaths={o['id']:o for o in source['layout_ogrodu']['sciezki']}
+    check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony') or o['id']=='S'))
+    check('GH archived with exact source geometry',any(o['id']=='GH' and all(o.get(k)==original['GH'].get(k) for k in ('x','y','w','h','asset')) for o in p['w2_odlozone']) and 'GH' not in ids)
+    check('30 landscape replacements archived',len(archived)==31 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
+    check('r8 schedule exact',p['harmonogram_odblokowan']==read(HERE/'Source/r8/harmonogram-r8.json'))
+    check('r8 bed catalogue exact',p['rabaty_katalog']==source['rabaty_katalog'])
     newpaths=p['layout_ogrodu']['sciezki']
-    check('r7 road identities widths and targets retained',all(o['szerokosc_kafelki']==oldpaths[o['id']]['szerokosc_kafelki']
-        and o['punkty'][0]==oldpaths[o['id']]['punkty'][0] and o['punkty'][-1]==oldpaths[o['id']]['punkty'][-1] for o in newpaths))
-    check('only west trunk rerouted',all(o==oldpaths[o['id']] for o in newpaths if o['id']!='P7-zachod-laka'))
-    west=next(o for o in newpaths if o['id']=='P7-zachod-laka')
-    check('visible west bend',any(abs(c['bend_world_u'])>=1.5 for c in west['w2_zachodnie_zakrety']))
+    check('no degenerate roads',all(a!=b and (a[0]==b[0] or a[1]==b[1]) for path in newpaths for a,b in zip(path['punkty'],path['punkty'][1:])))
     beds=[o for o in objects if o['typ']=='grzadka'];flowers=[o for o in objects if o['typ']=='roslina']
-    check('22 beds / 6 protected',len(beds)==22 and sum(bool(o.get('chroniony')) for o in beds)==6)
+    check('24 beds / 6 protected',len(beds)==24 and sum(bool(o.get('chroniony')) for o in beds)==6)
     check('36 protected flower layers inactive',len(flowers)==36 and all(o['chroniony'] and o['stan']=='ukryta' and not o['osobny_sprite'] for o in flowers))
     check('Basia table retained',ids['T']['chroniony'] and center(ids['T'])==center(original['T']))
     lots=[o for o in objects if o['typ']=='odblokowanie']
@@ -99,7 +97,21 @@ def verify():
     occluded=[(o['id'],s['id']) for o in objects if o.get('gaj_w2') for s in all_signs
               if intersects(visual_box(o,entries),visual_box(s,entries))]
     check('all 21 W4 silhouettes clear of landscape including entrance',len(all_signs)==21 and not occluded,str(occluded))
-    check('all W4 signs unmoved',all(all(s.get(k)==original[s['id']].get(k) for k in ('x','y','w','h')) for s in all_signs))
+    left,top,right,bottom=p['definicja_kadru']['granice_rzutowane_XY_u'];pad=(right-left)*18/1080
+    for o in objects:
+        if o['typ']=='odblokowanie':
+            points=[project(q) for q in o['wielokat']];box=(min(x for x,y in points),min(y for x,y in points),max(x for x,y in points),max(y for x,y in points))
+        elif o.get('rola_slotu')=='plot_dzialki' or o in all_signs:box=visual_box(o,entries)
+        else:continue
+        a,b,c,d=box
+        check('full phone + 18px '+o['id'],a>=left+pad and c<=right-pad and b>=-bottom+pad and d<=-top-pad,str(box))
+    ordered=sorted(lots,key=lambda o:(math.dist(project(center(o)),project(center(ids['G01']))),o['id']))
+    levels=[o['poziom_propozycja_W7'] for o in ordered]
+    check('unique increasing levels',len(set(levels))==20 and all(a<b for a,b in zip(levels,levels[1:])),str([(o['id'],o['poziom_propozycja_W7']) for o in ordered]))
+    check('catalogue consistent',all(next(e for e in p['katalog_odblokowan']['wpisy'] if e.get('w2')==o['id'])['stopien']==o['poziom_propozycja_W7']>=o['poziom_r8'] for o in lots))
+    obstacles=[o for o in objects if o.get('oczyszczanie')]
+    check('50 obstacles r8',len(obstacles)==50 and Counter(o['rodzaj_przeszkody'] for o in obstacles)=={'drzewo':10,'krzak':20,'kamien':20} and all(o['oczyszczanie']==original[o['id']]['oczyszczanie'] and o['oznaczenie_kosztu']==str(o['oczyszczanie']['koszt']['monety']) for o in obstacles))
+    check('stall from L1',ids['S']['od_poziomu']==1 and ids['S']['stan_odblokowania']=='Unlocked' and not ids['S']['zablokowany'])
     stall=ids['S'];stall_box=visual_box(stall,entries);stall_y=project(center(stall))[1]
     blockers=[o['id'] for o in objects if o['id']!='S' and o.get('rejestr') in entries and entries[o['rejestr']].get('sprite')
               and o['typ']!='roslina' and o.get('rysuj',True) and project(o.get('stopy',center(o)))[1]<stall_y
@@ -109,9 +121,8 @@ def verify():
     check('no barn art',not any('barn' in o.get('asset','').lower() for o in objects))
     # Screen-space cluster radius is a visual constraint beyond base collisions.
     groups=Counter(o.get('gaj_w2') for o in objects if o.get('rola_slotu')=='gaj')
-    check('14 compact groves / 142 trees including orchards',len(groups)==14 and sum(groups.values())==125 and all(6<=n<=13 for n in groups.values())
-          and sum(o.get('rola_slotu') in ('gaj','drzewo_sadu') for o in objects)==142)
-    source_centres={g['id']:tuple(sum(project(center(original[i]))[k] for i in g['obiekty'])/len(g['obiekty']) for k in (0,1)) for g in p['krajobraz_r7']['gaje']}
+    check('14 compact groves / removable tree substitution',len(groups)==14 and sum(groups.values())==115 and all(4<=n<=13 for n in groups.values()))
+    source_centres={g['id']:tuple(sum(project(center(original[i]))[k] for i in g['obiekty'])/len(g['obiekty']) for k in (0,1)) for g in p['krajobraz_r8']['gaje']}
     source_centres.update({k:tuple(v) for k,v in p['w2_budowa']['kepy_podszytu'].items()})
     check('seven low planting islands',len(p['w2_budowa']['kepy_podszytu'])==7)
     for role,radius in CLUSTERS:

@@ -58,6 +58,14 @@ def projection():
             im=src.resize((max(1,round(src.width*upp*k)),max(1,round(src.height*upp*k))),Image.Resampling.LANCZOS)
             box=(round(ax-e['pivot'][0]*im.width),round(ay-(1-e['pivot'][1])*im.height))
             image.alpha_composite(im,box)  # Numerals never occupy grass in the measurement.
+        if o.get('oczyszczanie'):
+            from prepare import visual_box
+            a,b,c,d=visual_box(o,reg)
+            badge=Image.open(ROOT/f'Assets/Scenes/W2/Generated/cost-{o["oczyszczanie"]["koszt"]["monety"]}.png').convert('RGBA')
+            badge=badge.resize((round(.9*k),round(.5*k)),Image.Resampling.LANCZOS)
+            px,py=xy(((a+c)/2,b-.22))
+            image.alpha_composite(badge,(round(px-badge.width/2),round(py-badge.height/2)))
+            # Cost typography, like parcel numerals, never occupies grass.
     return image,coverage
 
 

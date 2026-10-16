@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "Lokalny rejestr planu r7; źródłowe assety i statusy bez zmian.",
+  "status": "Lokalny rejestr r8: wpisy assetów r7 i statusy źródłowe bez zmian.",
   "siatka": {
     "tile_width": 1.0,
     "tile_height": 0.5

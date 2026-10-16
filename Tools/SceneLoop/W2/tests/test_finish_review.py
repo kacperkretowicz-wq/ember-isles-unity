@@ -79,6 +79,10 @@ class BoundedPixelGateTests(unittest.TestCase):
         xml=self.metadata();xml.set('total','25')
         with self.assertRaises(AssertionError):check_editmode(xml)
 
+    def test_old_28_case_evidence_is_rejected(self):
+        xml=self.metadata();xml.set('total','28')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
     def test_missing_sorting_regression_fails(self):
         xml=self.metadata()
         for case in xml.findall('.//test-case'):
@@ -89,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='28')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='41')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -101,8 +105,12 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'CameraSettingsAreRestoredWhenW2RootIsReenabled',
                  'SavedSceneAndPrefabKeepExactPhonePixels',
                  'BuiltWorldSortingIsTotalBeforeTheFirstRender',
-                 'LayoutValidatorRejectsWorldSortingDrift']
-        for i in range(28):ET.SubElement(nested if i<10 else suite,'test-case',result='Passed',methodname=methods[i] if i<10 else f'Other{i}')
+                 'LayoutValidatorRejectsWorldSortingDrift',
+                 'R9LevelsScheduleBedsAndObstaclesMatchPinnedR8',
+                 'LayoutValidatorRejectsClippedParcelOrSignAtEveryPhoneEdge',
+                 'LayoutValidatorRejectsDuplicateSceneLevel',
+                 'LayoutValidatorRejectsChangedObstacleContract']
+        for i in range(41):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
 
     def test_complete_nested_metadata_passes(self):

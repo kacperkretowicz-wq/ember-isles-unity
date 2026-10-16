@@ -3,6 +3,13 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W2 r9: korekta budowy na danych r8 (offline PASS, Unity nie uruchamiano)
+
+- Wejście: `odbior-r8/` (wygląd **NIE**), przypięte PLAN/katalog/harmonogram/rejestr/STATUS r8 w `Tools/SceneLoop/W2/Source/r8/`. Generator ma 24 miejsca rabat (6 aktywnych/18 ram rezerw), 50 przeszkód r8 z kosztami/cieniami oraz oryginalny stragan W4 bez beczek po zachodniej stronie, od L1. GH (łukowa szklarnia mylona z wozem) odłożona z kopią; brak jej sylwetki w rdzeniu. 10 drzew i 20 krzaków zastąpiono przeszkodami; ich rekordy zachowane.
+- Działki mają osobne przesunięcia i nowe połączone dojścia, pełne alfy tabliczek/płotów oraz obrysy w telefonie z marginesem 18 px. 20 poziomów r9 jest unikalnych i rośnie z rzutowaną odległością od domu. R8 zawiera duplikaty: poziomy r9 są minimalnie podniesione względem progów źródłowych, zapisanych osobno; ceny, harmonogram i blokada Soon pozostają. Chroniony rdzeń bez zmiany.
+- Nowe wyniki offline: **401/401** geometria/pochodne, **3812 PASS / 0 FAIL** rzeczywisty PlanLogicValidator C#, lint etapy 0/1 **0 FAIL**, korpus **14/14**, upstream **56+9**, regresje rzeczywistego C# **15/15**, bramka dowodów **14/14**; kompilacja **6 assemblies**. Zestaw **41 EditMode tylko skompilowano** (w tym 8 przypadków obcięcia na czterech krawędziach). Pomiar pełnego telefonu PIL ≈ **58,97% trawy**, bez kosztów/liczb/cieni/tintów; to nie render Unity.
+- Dowody, backup, końcowy audyt i pomiar: `/workspace/koordynacja/review/w2-budowa/r9/`; dopisek do nadrzędnego STATUS.md. **Unity, rzeczywisty render/gęstość, save/reload/prefab i odbiór wyglądu nadal otwarte.** Zastane `.unity/.prefab` bez edycji. Zmiany w drzewie `codex/w2-budowa`, bez commit/push/merge, zmian W1/v3, pakietów i odczytu danych logowania.
+
 ## 16.10.2026 — W2: r7, rozgrzewka i odtworzenie RT/GL (zaimplementowane; offline PASS)
 
 - Wejście `odbior-r7-render/editmode.xml`: **26/28 PASS**. Reload i zimna para bez operacji: ten sam 1 px/1⁄255 w [537,1338]; warm 0 — dowód szumu zimnego renderu silnika. Jedna klatka rozgrzewki nie wystarczyła po reloadzie. Każdy pomiar ma teraz dwie odrzucane klatki, baseline także; test i bramka PNG stosują oba limity **≤2/255 oraz ≤0,01% pikseli (252)** z tym uzasadnieniem. Dokładna równość raportowana osobno.

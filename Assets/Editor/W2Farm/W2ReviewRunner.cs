@@ -127,6 +127,11 @@ namespace Ember.W2Farm
                     var a=root.GetComponentsInChildren<W2SceneItem>(true);var b=instance.GetComponentsInChildren<W2SceneItem>(true);
                     if(a.Length!=b.Length||a.Count(i=>i.kind=="roslina")!=36||a.Any(i=>i.visual&&!i.contactShadow)||root.GetComponentsInChildren<MeshFilter>().Any(m=>!m.sharedMesh))
                         throw new InvalidOperationException("Reload sceny/prefabu utracił obiekty lub zasoby");
+                    string Metadata(W2SceneItem[] items)=>string.Join("\n",items.OrderBy(i=>i.id,StringComparer.Ordinal).Select(i=>
+                        i.id+"|"+i.proposedLevel+"|"+i.removalKind+"|"+i.removalCost+"|"+i.removalDay+"|"+i.removalSeconds+"|"+i.removalXp+"|"+i.removalMaterial));
+                    int costs=a.Count(i=>i.removalBadge),prefabCosts=b.Count(i=>i.removalBadge);
+                    if(costs!=50||prefabCosts!=50||Metadata(a)!=Metadata(b))
+                        throw new InvalidOperationException("Reload sceny/prefabu utracił kontrakt przeszkód lub poziomy r9");
                     // Preserve the original failing sequence: instantiate the
                     // second hierarchy, deactivate it, then render the scene.
                     instance.SetActive(false);
@@ -141,7 +146,7 @@ namespace Ember.W2Farm
                     if(numbers!=20||prefabNumbers!=20||root.GetComponentsInChildren<TextMesh>(true).Length!=0||instance.GetComponentsInChildren<TextMesh>(true).Length!=0)
                         throw new InvalidOperationException("Reload sceny/prefabu zmienił liczby lub zachował etykiety tekstowe");
                     Json(Path.Combine(output,"reload.json"),new { pass=true,sceneItems=a.Length,prefabItems=b.Length,flowers=36,
-                        numbers,prefabNumbers,beforeCamera,savedCamera,reloadedCamera,prefabCamera=CameraState(prefabCamera) });
+                        numbers,prefabNumbers,costs,prefabCosts,beforeCamera,savedCamera,reloadedCamera,prefabCamera=CameraState(prefabCamera) });
                 }
                 finally { Object.DestroyImmediate(instance); }
             }
@@ -158,7 +163,7 @@ namespace Ember.W2Farm
         public static CoverageResult Coverage(W2Build built)
         {
             var camera=built.Root.phoneCamera;var background=camera.backgroundColor;
-            var numbers=built.Items.Where(i=>i.levelNumber).Select(i=>(Renderer)i.levelNumber).ToArray();
+            var numbers=built.Items.SelectMany(i=>new Renderer[]{i.levelNumber,i.removalBadge}).Where(r=>r).ToArray();
             var hidden=built.Root.GetComponentsInChildren<Renderer>().Where(r=>r.enabled&&
                 (!(r is SpriteRenderer)||numbers.Contains(r)||r.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow")).ToArray();
             Texture2D image=null;

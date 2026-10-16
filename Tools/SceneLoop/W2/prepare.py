@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministyczna pochodna r7. Nie zapisuje źródeł, W1, v3 ani importerów Inbox.
+"""Deterministyczna budowa r9 na danych r8. Bez zmian W1/v3 i oryginałów.
 
 Python/Pillow przygotowuje dane i powierzchnie; C# W2FarmGenerator tworzy natywne
 obiekty sceny/prefabu. Bez AI, pakietów, Unity, losowego stanu globalnego i sekretów.
@@ -21,7 +21,7 @@ DATA = HERE / 'Composition'
 ART = ROOT / 'Assets/Scenes/W2/Generated'
 SEED = 72026
 PPU = 48
-CLUSTERS = [('gaj',3.2),('krzak',4.4),('laka_kwiatowa',5.8),('rabata_kwiatowa',4.8)]
+CLUSTERS = [('gaj',3.6),('krzak',5.4),('laka_kwiatowa',7.5),('rabata_kwiatowa',6.0),('kamien',4.4)]
 # Low planting islands between groves/parcel approaches, in the unchanged phone
 # projection. They break large empty lawns without a continuous wall of trees.
 UNDERGROWTH = [(470,355),(470,950),(580,1880),(980,640),
@@ -155,8 +155,13 @@ def west_road(plan):
 
 
 def compose():
-    plan = normalize(read(HERE/'Source/PLAN-r7.json'))
-    registry = normalize(read(HERE/'Source/rejestr-r7.json'))
+    from layout_r9 import arrange, obstacles
+    plan = normalize(read(HERE/'Source/r8/PLAN-r8.json'))
+    registry = normalize(read(HERE/'Source/r8/rejestr-r8.json'))
+    plan['katalog_odblokowan']=normalize(read(HERE/'Source/r8/katalog-odblokowan-r8.json'))
+    plan['harmonogram_odblokowan']=read(HERE/'Source/r8/harmonogram-r8.json')
+    west_road(plan)
+    parcel_moves=arrange(plan,registry)
     objects = plan['layout_ogrodu']['obiekty']
     ids = {o['id']: o for o in objects}
     lots = [o for o in objects if o['typ'] == 'odblokowanie']
@@ -173,13 +178,23 @@ def compose():
     for item_id,x,y in [('W',4.2,17.0),('DB15',7.41,16.71)]:
         o=ids[item_id];o['x'],o['y']=x,y
         o['sortowanie']['kotwica']=list(center(o))
-    west_road(plan)
+    removable=obstacles(plan,registry)
+    # Replace ten trees and twenty shrubs with the r8 clearing silhouettes;
+    # preserve the displaced originals in metadata, never delete source art.
+    substituted=[]
+    for obstacle in removable:
+        role={'drzewo':'gaj','krzak':'krzak'}.get(obstacle['rodzaj_przeszkody'])
+        if role is None:continue
+        source=min((o for o in objects if o.get('rola_slotu')==role),
+                   key=lambda o:(math.dist(project(center(o)),project(center(obstacle))),o['id']))
+        obstacle['zastepuje_dekoracje']=source['id'];substituted.append(source);objects.remove(source)
+    plan['w2_odlozone'].extend(substituted)
     # Add to the existing fourteen groves, using only registered original art.
     # Stable IDs and a local RNG make this independent of editor/random state.
     additions=[]
     groups=[(g['id'],[('gaj',1),('krzak',3),('rabata_kwiatowa',2)])
-            for g in plan['krajobraz_r7']['gaje']]
-    groups += [(f'PODSZYT-W2-{i:02}',[('krzak',8),('laka_kwiatowa',10),('rabata_kwiatowa',4)])
+            for g in plan['krajobraz_r8']['gaje']]
+    groups += [(f'PODSZYT-W2-{i:02}',[('krzak',12),('laka_kwiatowa',20),('rabata_kwiatowa',6)])
                for i in range(1,len(UNDERGROWTH)+1)]
     for gi,(group,counts) in enumerate(groups,1):
         for role,count in counts:
@@ -195,13 +210,14 @@ def compose():
                 additions.append(o)
     objects.extend(additions)
     plan['w2_budowa'] = {'kontrakt': 'W2-r7-zachod', 'seed': SEED,
-        'source_sha256': sha(HERE/'Source/PLAN-r7.json'),
+        'source_sha256': sha(HERE/'Source/r8/PLAN-r8.json'),
         'oddzielna_scena': 'Assets/Scenes/W2/W2Farma.unity',
         'poprawki': ['ciągłe obrysy 20 łąk', 'zwarta zieleń z prześwitami',
                      'W4 przy zachodniej drodze poza osią domu',
-                     'wygięta zachodnia droga; węzły dojść r7 zachowane'],
+                     'asymetryczne działki i przebudowane dojścia bez kolizji'],
         'dosadzenia': [o['id'] for o in additions], 'cel_pustej_trawy_pct': [45,60],
-        'wydanie': False, 'ekonomia': 'propozycja r7; brak aktywności i zakupów'}
+        'runda':9,'parcel_moves':parcel_moves,'poziomy':'unikalne, według odległości od domu; nie niżej niż katalog r8',
+        'wydanie': False, 'ekonomia': 'harmonogram r8; działki Soon, bez aktywności i zakupów'}
     # A construction authorization applies only to this new scene. The original
     # plan's apply_allowed/unity_allowed remain false, with their meaning intact.
     moving = sorted((o for o in objects if o.get('rola_slotu') in
@@ -210,8 +226,9 @@ def compose():
     space = Space()
     signs=Space();entries={e['id']:e for e in registry['assety']}
     for o in objects:
-        if o.get('rola_slotu')=='tabliczka_lock_sign':
-            a,b,c,d=visual_box(o,entries);signs.add((a-.12,b-.12,c+.12,d+.12))
+        if str(o.get('asset','')).endswith('/lock-sign.png') or o in removable:
+            a,b,c,d=visual_box(o,entries)
+            signs.add((a-.16,b-(.5 if o in removable else .12),c+.16,d+.12))
     for o in objects:
         if o['id'] not in moving_ids and o['typ'] not in ('granica', 'roslina'):
             space.add((o['x'], o['y'], o['x']+o['w'], o['y']+o['h']))
@@ -221,7 +238,7 @@ def compose():
         for a, b in zip(p['punkty'], p['punkty'][1:]):
             space.add((min(a[0],b[0])-hw, min(a[1],b[1])-hw,
                        max(a[0],b[0])+hw, max(a[1],b[1])+hw))
-    groves = plan['krajobraz_r7']['gaje']
+    groves = plan['krajobraz_r8']['gaje']
     centres = {g['id']: tuple(sum(project(center(ids[i]))[k]
                        for i in g['obiekty'])/len(g['obiekty']) for k in (0,1))
                for g in groves}
@@ -449,7 +466,16 @@ def bake_level_numbers(plan,registry):
     write(DATA/'level-numbers.json',{'font':str(font_path.relative_to(ROOT)),'font_sha256':sha(font_path),
           'board':str(sign_path.relative_to(ROOT)),'board_sha256':sha(sign_path),'canvas':[512,512],
           'centre_px':[278,278],'glyph_height_px':56,'levels':result,
-          'note':'Wyłącznie mała liczba na desce W4. Poziomy nadal propozycją r7; bez nazw, L, gwiazdki i cen.'})
+          'note':'Unikalny proponowany poziom r9 na desce W4; minimum katalogu r8, kolejność od rdzenia; brak nazw, L i gwiazdki.'})
+
+
+def bake_costs():
+    font=ImageFont.truetype(str(ROOT/'Assets/Fonts/Baloo2-Bold.ttf'),56)
+    for cost in (15,25,35):
+        im=Image.new('RGBA',(144,80));d=ImageDraw.Draw(im)
+        d.rounded_rectangle((2,2,141,77),radius=18,fill='#FFF0CF',outline='#5C3D2E',width=4)
+        d.text((72,36),f'−{cost}',font=font,anchor='mm',fill='#5C3D2E')
+        path=ART/f'cost-{cost}.png';im.save(path);sprite_meta(path,100)
 
 
 def main():
@@ -458,12 +484,14 @@ def main():
     write(DATA/'w2.plan.json',p);write(DATA/'w2.registry.json',r)
     roads=bake_roads(p);shadows=bake_shadows(r)
     bake_level_numbers(p,r)
-    manifest={'seed':SEED,'source_plan_sha256':sha(HERE/'Source/PLAN-r7.json'),
-              'source_registry_sha256':sha(HERE/'Source/rejestr-r7.json'),
+    bake_costs()
+    manifest={'seed':SEED,'source_plan_sha256':sha(HERE/'Source/r8/PLAN-r8.json'),
+              'source_registry_sha256':sha(HERE/'Source/r8/rejestr-r8.json'),
               'plan_sha256':sha(DATA/'w2.plan.json'),'registry_sha256':sha(DATA/'w2.registry.json'),
               'roads':roads,'shadows':shadows,'moves':moves,
               'shadow_reference':'/workspace/hayday/POMIARY.md §11',
-              'notes':'W2 pochodna r7, bez modyfikacji W1/v3; geometria nie jest odbiorem renderu.'}
+              'r8_inputs':read(HERE/'Source/r8/pochodzenie.json'),
+              'notes':'W2 r9 na r8, bez modyfikacji W1/v3; geometria nie jest odbiorem renderu.'}
     write(DATA/'build.json',manifest)
     print(f'W2: {len(p["layout_ogrodu"]["obiekty"])} rekordów, {len(moves)} przesunięć zieleni, {len(shadows)} masek cieni')
 

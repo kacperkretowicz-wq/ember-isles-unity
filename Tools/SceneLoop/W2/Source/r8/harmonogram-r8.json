@@ -1,0 +1,286 @@
+{
+  "wersja": 1,
+  "status": "Kontrakt planu r8, wymaga późniejszego wdrożenia w grze.",
+  "zrodlo": "CLAUDE_ODBLOKOWANIA: jeden cel i co najmniej 10 min; limit tygodnia z polecenia r8.",
+  "jednostka": "Minuty od początku konta; dzień 1 = [0,1440), tydzień 1 = [0,10080).",
+  "min_odstep_min": 10,
+  "limit_tydzien_1": 3,
+  "max_aktywnych_celow": 1,
+  "liczenie": "Liczymy także dwa wprowadzenia startu oraz zakup pary jako osobne nowości.",
+  "wprowadzenie_nie_blokuje_systemu": "S jest aktywny od minuty 0. Cel tutorialowy handlu od minuty 10.",
+  "bramka": "Łącznie: termin + próg katalogu + wymagania + działający system + środki + jeden cel + odstęp. Bez automatycznego zakupu.",
+  "stany": [
+    "Hidden",
+    "Locked",
+    "Soon",
+    "Buyable",
+    "Unlocked"
+  ],
+  "wykluczone_z_zakupu": [
+    "szklarnia-1",
+    "szklarnia-2",
+    "szklarnia-3",
+    "dom-2",
+    "dom-3",
+    "dom-4",
+    "parcela-2",
+    "parcela-3",
+    "parcela-4",
+    "lowisko",
+    "pasieka",
+    "herbaciarnia",
+    "polana",
+    "przystan",
+    "mlyn",
+    "wzgorze",
+    "oranzeria",
+    "w2-X7-01",
+    "w2-X7-02",
+    "w2-X7-03",
+    "w2-X7-04",
+    "w2-X7-05",
+    "w2-X7-06",
+    "w2-X7-07",
+    "w2-X7-08",
+    "w2-X7-09",
+    "w2-X7-10",
+    "w2-X7-11",
+    "w2-X7-12",
+    "w2-X7-13",
+    "w2-X7-14",
+    "w2-X7-15",
+    "w2-X7-16",
+    "w2-X7-17",
+    "w2-X7-18",
+    "w2-X7-19",
+    "w2-X7-20",
+    "w2-K",
+    "w2-KR",
+    "w2-OW"
+  ],
+  "polityka_systemow": "Szklarnia, ulepszenia domu i parcele: Wkrótce do czasu działającego efektu; działki W2 i zagrody także bez zakupu. Nie trafiają do kolejki.",
+  "darmowy_ratunek": {
+    "gatunek": "stokrotka",
+    "koszt_monety": 0
+  },
+  "wydarzenia": [
+    {
+      "id": "tutorial-uprawa",
+      "system": "uprawa",
+      "najwczesniej_minuta_konta": 0,
+      "stopien": 1,
+      "wymaga": [],
+      "obiekty": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "rodzaj": "wprowadzenie_startu"
+    },
+    {
+      "id": "tutorial-stragan",
+      "system": "handel",
+      "najwczesniej_minuta_konta": 10,
+      "stopien": 1,
+      "wymaga": [
+        "tutorial-uprawa"
+      ],
+      "obiekty": [
+        "S"
+      ],
+      "rodzaj": "wprowadzenie_startu"
+    },
+    {
+      "id": "para-08",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 2880,
+      "stopien": 1,
+      "wymaga": [
+        "tutorial-stragan"
+      ],
+      "obiekty": [
+        "A1",
+        "A2"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "oczyszczanie",
+      "system": "oczyszczanie",
+      "najwczesniej_minuta_konta": 10080,
+      "stopien": 1,
+      "wymaga": [
+        "para-08"
+      ],
+      "obiekty": [
+        "O8-X7-01-krzak",
+        "O8-X7-01-kamien",
+        "O8-X7-01-drzewo",
+        "O8-X7-02-krzak",
+        "O8-X7-02-kamien",
+        "O8-X7-03-krzak",
+        "O8-X7-03-kamien",
+        "O8-X7-03-drzewo",
+        "O8-X7-04-krzak",
+        "O8-X7-04-kamien",
+        "O8-X7-05-krzak",
+        "O8-X7-05-kamien",
+        "O8-X7-05-drzewo",
+        "O8-X7-06-krzak",
+        "O8-X7-06-kamien",
+        "O8-X7-07-krzak",
+        "O8-X7-07-kamien",
+        "O8-X7-07-drzewo",
+        "O8-X7-08-krzak",
+        "O8-X7-08-kamien",
+        "O8-X7-09-krzak",
+        "O8-X7-09-kamien",
+        "O8-X7-09-drzewo",
+        "O8-X7-10-krzak",
+        "O8-X7-10-kamien",
+        "O8-X7-11-krzak",
+        "O8-X7-11-kamien",
+        "O8-X7-11-drzewo",
+        "O8-X7-12-krzak",
+        "O8-X7-12-kamien",
+        "O8-X7-13-krzak",
+        "O8-X7-13-kamien",
+        "O8-X7-13-drzewo",
+        "O8-X7-14-krzak",
+        "O8-X7-14-kamien",
+        "O8-X7-15-krzak",
+        "O8-X7-15-kamien",
+        "O8-X7-15-drzewo",
+        "O8-X7-16-krzak",
+        "O8-X7-16-kamien",
+        "O8-X7-17-krzak",
+        "O8-X7-17-kamien",
+        "O8-X7-17-drzewo",
+        "O8-X7-18-krzak",
+        "O8-X7-18-kamien",
+        "O8-X7-19-krzak",
+        "O8-X7-19-kamien",
+        "O8-X7-19-drzewo",
+        "O8-X7-20-krzak",
+        "O8-X7-20-kamien"
+      ],
+      "rodzaj": "nowa_mechanika"
+    },
+    {
+      "id": "para-10",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 12960,
+      "stopien": 4,
+      "wymaga": [
+        "para-08",
+        "oczyszczanie"
+      ],
+      "obiekty": [
+        "R9",
+        "R10"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-12",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 17280,
+      "stopien": 10,
+      "wymaga": [
+        "para-10"
+      ],
+      "obiekty": [
+        "R11",
+        "L1"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-14",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 21600,
+      "stopien": 13,
+      "wymaga": [
+        "para-12"
+      ],
+      "obiekty": [
+        "L2",
+        "M1"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-16",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 25920,
+      "stopien": 15,
+      "wymaga": [
+        "para-14"
+      ],
+      "obiekty": [
+        "U7-1",
+        "U7-2"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-18",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 30240,
+      "stopien": 17,
+      "wymaga": [
+        "para-16"
+      ],
+      "obiekty": [
+        "U7-3",
+        "U7-4"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-20",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 34560,
+      "stopien": 19,
+      "wymaga": [
+        "para-18"
+      ],
+      "obiekty": [
+        "U7-5",
+        "U7-6"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-22",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 38880,
+      "stopien": 21,
+      "wymaga": [
+        "para-20"
+      ],
+      "obiekty": [
+        "V7-1",
+        "V7-2"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-24",
+      "system": "rabaty",
+      "najwczesniej_minuta_konta": 43200,
+      "stopien": 23,
+      "wymaga": [
+        "para-22"
+      ],
+      "obiekty": [
+        "W8-23",
+        "W8-24"
+      ],
+      "rodzaj": "zakup_infrastruktury"
+    }
+  ]
+}

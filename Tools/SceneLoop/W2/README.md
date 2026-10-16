@@ -1,4 +1,46 @@
-# W2 — osobna scena i prefab z r7
+# W2 — budowa r9 na planie r8
+
+## Runda r9 — 16.10.2026, bez Unity
+
+Aktualne wejście to `Source/r8/`: PLAN, katalog, harmonogram, rejestr i STATUS,
+przypięte hashami w `pochodzenie.json`. Pliki r7 oraz W1 i mapa v3 pozostają źródłami
+historycznymi bez edycji. Wyniki są w `Composition/`; buduje je `prepare.py` z
+`layout_r9.py`, a scenę/prefab tworzy wyłącznie `W2FarmGenerator` przez Editor API.
+
+- Dwadzieścia działek ma osobne przesunięcia, nowe dojścia i unikalne proponowane
+  poziomy ściśle rosnące z rzutowaną odległością od domu. R8 ma powtórzenia progów;
+  r9 podnosi je minimalnie do kolejnej wolnej liczby, nigdy poniżej minimum r8.
+  `poziom_r8` i `stopien_r8` zachowują te minima. Indeks, tabliczki i metadane są spójne.
+  Harmonogram, dziewięć par rabat, ceny i blokada Soon działek pozostają zgodne z r8.
+- Pełna alfa wszystkich tabliczek/płotów oraz obrys każdej działki muszą mieścić się
+  w stałym telefonie 1080×2340 z marginesem 18 px. Generator zostawia 20 px przy
+  dopasowaniu działek; kamera i skala assetów pozostają stałe. Rezerwacje omijają rdzeń.
+- Stragan to oryginał W4 bez beczek, przy zachodniej drodze, dostępny od L1,
+  z cieniem. Łukowa szklarnia GH, mylona z krytym wozem, jest odłożona w
+  `w2_odlozone`; nie powstaje w scenie W2. Wspólne dojścia stołu/ławki pozostają.
+- 24 miejsca: sześć chronionych aktywnych rabat z ziemią i 18 zamkniętych ram,
+  w dziewięciu parach r8. Wszystkie 36 chronionych roślin pozostaje nieaktywne.
+- Dokładnie 50 przeszkód r8: 10 drzew, 20 krzaków, 20 kamieni. Dziesięć zwykłych
+  drzew i 20 krzaków zastąpiono przeszkodami; ich rekordy zachowano w `w2_odlozone`.
+  Każda przeszkoda ma oryginalny sprite świata, cień i mały koszt −35/−15/−25.
+  Czas 60/30/45 s, dzień 8, XP 5/3/4 i pojedynczy materiał są z r8.
+  To metadane budowy, bez uruchomionej mechaniki płatności/usuwania.
+- Liczby poziomów i koszty są wyłączone z pokrycia trawy, razem z cieniami,
+  tintami i proceduralnym płotem rdzenia. Pełny kadr i próg alfy 16/255 bez zmiany.
+
+Nowy `W2PlanContract` sprawdza te reguły w rzeczywistym C# bez silnika i przy Build.
+`W2LayoutValidator` sprawdza również rzeczywistą hierarchię i kamerę. Dodano regresje
+obcięcia działki/tabliczki na wszystkich czterech krawędziach, duplikatu poziomu i
+zmiany kontraktu przeszkody. Bramka wymaga **41 przypadków EditMode**, w tym nowych
+metod r9, oraz zachowania 50 oznaczeń w scenie i prefabie. Kompilacja tych testów
+nie oznacza ich wykonania w Unity.
+
+Bieżący raport i dokładne wyniki: `/workspace/koordynacja/review/w2-budowa/STATUS.md`,
+dowody `/workspace/koordynacja/review/w2-budowa/r9/`. Podgląd PIL jest opisany jako
+PIL. Zastanych `.unity/.prefab` nie zapisano ani nie edytowano tekstowo. Odbiór obrazu,
+rzeczywistej trawy, EditMode i reload w Unity pozostaje do wykonania przez koordynatora.
+
+Poniżej zachowano wcześniejsze raporty r7 i poprzednich korekt.
 
 ## Korekta r7 — warm baseline, ograniczony szum renderu i odtwarzanie stanu
 

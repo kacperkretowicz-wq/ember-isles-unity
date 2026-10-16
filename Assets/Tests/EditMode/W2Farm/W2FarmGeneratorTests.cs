@@ -45,6 +45,60 @@ public sealed class W2FarmGeneratorTests
     [Test] public void LayoutValidator_ProtectedObjects_Parcels_Shadows_Depth_Camera()
     { var result=W2LayoutValidator.Check(built);Assert.That(result.Pass,Is.True,result.ToText()); }
 
+    [Test] public void R9LevelsScheduleBedsAndObstaclesMatchPinnedR8()
+    {
+        var result=W2PlanContract.Validate(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),built.Registry);
+        Assert.That(result.Pass,Is.True,result.ToText());
+        Assert.That(built.Items.Count(i=>i.removalBadge),Is.EqualTo(50));
+        Assert.That(built.Items.Count(i=>i.kind=="grzadka"&&!i.protectedObject),Is.EqualTo(18));
+    }
+
+    [TestCase("X7-01", "left")] [TestCase("X7-01", "right")]
+    [TestCase("X7-01", "top")] [TestCase("X7-01", "bottom")]
+    [TestCase("X7-01-lock", "left")] [TestCase("X7-01-lock", "right")]
+    [TestCase("X7-01-lock", "top")] [TestCase("X7-01-lock", "bottom")]
+    public void LayoutValidatorRejectsClippedParcelOrSignAtEveryPhoneEdge(string id,string edge)
+    {
+        var item=built.Items.Single(i=>i.id==id);var before=item.transform.position;
+        var camera=built.Root.phoneCamera;var pos=camera.transform.position;
+        try
+        {
+            if(edge=="left")pos.x-=camera.orthographicSize*camera.aspect;
+            if(edge=="right")pos.x+=camera.orthographicSize*camera.aspect;
+            if(edge=="top")pos.y+=camera.orthographicSize;
+            if(edge=="bottom")pos.y-=camera.orthographicSize;
+            item.transform.position=new Vector3(pos.x,pos.y,0);
+            var report=W2LayoutValidator.Check(built);
+            Assert.That(report.Fails.Any(f=>f.Id==id+" telefon"),Is.True,report.ToText());
+        }
+        finally { item.transform.position=before; }
+    }
+
+    [Test] public void LayoutValidatorRejectsDuplicateSceneLevel()
+    {
+        var item=built.Items.Single(i=>i.id=="X7-01");int before=item.proposedLevel;
+        try
+        {
+            item.proposedLevel=built.Items.Single(i=>i.id=="X7-02").proposedLevel;
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="poziomy sceny"),Is.True);
+        }
+        finally { item.proposedLevel=before; }
+    }
+
+    [TestCase("cost")] [TestCase("badge")] [TestCase("day")]
+    public void LayoutValidatorRejectsChangedObstacleContract(string field)
+    {
+        var item=built.Items.First(i=>i.removalBadge);int cost=item.removalCost,day=item.removalDay;var badge=item.removalBadge;
+        try
+        {
+            if(field=="cost")item.removalCost=0;
+            if(field=="day")item.removalDay=1;
+            if(field=="badge")item.removalBadge=null;
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id=="przeszkody sceny"),Is.True);
+        }
+        finally { item.removalCost=cost;item.removalDay=day;item.removalBadge=badge; }
+    }
+
     static Component[] WorldTargets(W2FarmRoot root)=>root.GetComponentsInChildren<SortingGroup>(true)
         .Cast<Component>().Concat(root.GetComponentsInChildren<Renderer>(true)
             .Where(r=>!r.GetComponentInParent<SortingGroup>(true)&&r.sortingOrder>=0)).ToArray();
@@ -437,7 +491,7 @@ public sealed class W2FarmGeneratorTests
     }
     [Test] public void AddedLandscapeKeepsParcelSignsVisibleAndCoreFixed()
     {
-        var original=Objects("Tools/SceneLoop/W2/Source/PLAN-r7.json");
+        var original=Objects("Tools/SceneLoop/W2/Source/r8/PLAN-r8.json");
         var current=Objects(W2FarmGenerator.Data+"w2.plan.json");
         foreach(var o in original.Where(o=>o.chroniony||o.id=="S"))
         {
@@ -447,7 +501,7 @@ public sealed class W2FarmGeneratorTests
             Assert.That(now.asset,Is.EqualTo(o.asset),o.id+" asset");
         }
         var added=current.Where(o=>o.w2_dosadzenie).ToArray();
-        Assert.That(added.Length,Is.EqualTo(238));
+        Assert.That(added.Length,Is.EqualTo(350));
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
         foreach(var o in current.Where(o=>!string.IsNullOrEmpty(o.gaj_w2)))
         {
@@ -455,7 +509,8 @@ public sealed class W2FarmGeneratorTests
             foreach(var sign in signs)
                 Assert.That(bounds.Intersects(W2LayoutValidator.Visible(sign,built.Registry)),Is.False,item.id+" zasłania "+sign.id);
         }
-        Assert.That(current.Count(o=>o.rola_slotu=="gaj"||o.rola_slotu=="drzewo_sadu"),Is.EqualTo(142));
+        Assert.That(current.Count(o=>o.rola_slotu=="gaj"||o.rola_slotu=="drzewo_sadu")+
+            built.Items.Count(i=>i.removalKind=="drzewo"),Is.EqualTo(142));
     }
     [Test] public void PhoneGrassCoverageStaysBetween45And60WithoutShadowsOrGroundTints()
     {
@@ -465,8 +520,8 @@ public sealed class W2FarmGeneratorTests
         Assert.That(result.pass,Is.True,result.ToString());
         Assert.That(built.Root.phoneCamera.backgroundColor,Is.EqualTo(before));
         Assert.That(enabled.All(r=>r.enabled),Is.True,"pomiar przywraca wszystkie renderery");
-        var numbers=built.Items.Where(i=>i.levelNumber).Select(i=>i.levelNumber).ToArray();
-        Assert.That(numbers.Length,Is.EqualTo(20));
+        var numbers=built.Items.SelectMany(i=>new[]{i.levelNumber,i.removalBadge}).Where(r=>r).ToArray();
+        Assert.That(numbers.Length,Is.EqualTo(70));
         try
         {
             foreach(var number in numbers)number.enabled=false;

@@ -75,6 +75,8 @@ namespace Ember.W2Farm
                 var logic=PlanLogicValidator.Validate(text,registry);
                 if(!logic.Pass) throw new InvalidOperationException(logic.ToText());
             }
+            var contract=W2PlanContract.Validate(text,registry);
+            if(!contract.Pass) throw new InvalidOperationException(contract.ToText());
             var previous=SceneManager.GetActiveScene();
             var temporary=W2TemporaryScene.CreateAdditive();
             var built=new W2Build { Plan=JObject.Parse(text),Manifest=manifest,Registry=registry,
@@ -82,7 +84,7 @@ namespace Ember.W2Farm
             try
             {
                 SceneManager.SetActiveScene(built.Scene);
-                var root=new GameObject("W2 Farma (r7, osobna scena)").AddComponent<W2FarmRoot>();
+                var root=new GameObject("W2 Farma (r9 na r8, osobna scena)").AddComponent<W2FarmRoot>();
                 built.Root=root;root.seed=72026;root.sourcePlanSha256=(string)manifest["source_plan_sha256"];
                 root.compositionSha256=(string)manifest["plan_sha256"];
                 var painter=new W2SurfaceBuilder(built);
@@ -174,6 +176,7 @@ namespace Ember.W2Farm
             item.locked=(bool?)o.Raw?["zablokowany"]==true||o.State=="zamkniete";
             item.protectedObject=(bool?)o.Raw?["chroniony"]==true;
             item.landscapeGroup=(string)o.Raw?["gaj_w2"];
+            item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??0;
             return item;
         }
 
@@ -207,9 +210,22 @@ namespace Ember.W2Farm
             {
                 var lot=built.Plan["layout_ogrodu"]["obiekty"].Single(l=>(string)l["id"]==(string)o.Raw["parent"]);
                 int level=(int)lot["poziom_propozycja_W7"];
+                item.proposedLevel=level;
                 // Same canvas, pivot and scale as the original board. No world
                 // labels or dynamic font atlas, only the proposed level number.
                 item.levelNumber=Artwork(item.transform,"Numer poziomu",Generated+"level-"+level+".png",e,registry,2);
+            }
+            if(o.Raw?["oczyszczanie"] is JObject removal)
+            {
+                item.removalKind=(string)o.Raw["rodzaj_przeszkody"];
+                item.removalCost=(int)removal["koszt"]["monety"];
+                item.removalSeconds=(int)removal["czas_s"];item.removalDay=(int)removal["od_dnia"];
+                item.removalXp=(int)removal["nagroda"]["xp"];
+                item.removalMaterial=((JObject)removal["nagroda"]["materialy"]).Properties().Single().Name;
+                var bounds=PlanSceneBuilder.AlphaBounds(registry,e,item.transform.position);
+                item.removalBadge=Sprite(item.transform,"Oczyszczanie −"+item.removalCost,
+                    Generated+"cost-"+item.removalCost+".png",new Vector2(bounds.center.x,bounds.min.y-.22f),new Vector2(.9f,.5f),PlanSceneBuilder.GroundOrder);
+                SceneDepth.Local(item.removalBadge,2);
             }
             return item;
         }

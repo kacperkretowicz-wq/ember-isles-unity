@@ -17,7 +17,7 @@ namespace Ember.W2Farm
         });
         public static LogicReport Check(W2Build built)
         {
-            var report=new LogicReport();
+            var report=W2PlanContract.Validate(built.Plan.ToString(),built.Registry);
             void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding { Rule="LayoutValidator-W2",Id=id,Pass=ok,Message=message,State="start" });
             var items=built.Items.ToArray();var plan=(JArray)built.Plan["layout_ogrodu"]["obiekty"];
             var worldOrders=W2FarmGenerator.WorldSortingOrders(built.Root);
@@ -27,9 +27,9 @@ namespace Ember.W2Farm
                 "unikalny order grup i geometrii płotu: głębia, Y, stałe ID; bez remisów zależnych od instanceID");
             Check("izolacja",built.Root.gameObject.scene==built.Scene&&built.Root.transform.parent==null&&built.Root.geometryPreview,"osobna scena W2, bez runtime ekonomii");
             Check("identyfikatory",items.Select(i=>i.id).Distinct().Count()==items.Length,"unikalne ID");
-            Check("rabaty",items.Count(i=>i.kind=="grzadka")==22&&items.Count(i=>i.kind=="grzadka"&&i.protectedObject)==6,"22 rabaty, w tym 6 chronionych");
-            Check("ziemia rabat",items.Where(i=>i.kind=="grzadka").All(i=>i.transform.Find("Soil")?.GetComponent<SpriteRenderer>()),"wszystkie 22 ramy mają ziemię, także rabaty zapisane jako warstwy_sprite");
-            Check("szklarnia warstwy",items.Single(i=>i.id=="GH").transform.Find("Glazing")?.GetComponent<SpriteRenderer>(),"rama i szklenie mają wspólne płótno i skalę");
+            Check("rabaty",items.Count(i=>i.kind=="grzadka")==24&&items.Count(i=>i.kind=="grzadka"&&i.protectedObject)==6,"24 miejsca rabat, w tym 6 chronionych");
+            Check("ziemia rabat",items.Where(i=>i.kind=="grzadka").All(i=>
+                (bool)i.transform.Find("Soil")?.GetComponent<SpriteRenderer>()==i.protectedObject),"ziemia wyłącznie w 6 aktywnych; 18 rezerw to ramy");
             var flowers=items.Where(i=>i.kind=="roslina").ToArray();
             Check("kwiaty",flowers.Length==36&&flowers.All(i=>i.protectedObject&&!i.gameObject.activeSelf&&i.transform.parent.GetComponent<W2SceneItem>()?.kind=="grzadka"),"36 zachowanych nieaktywnych dzieci właściwych rabat");
             Check("stol",items.Single(i=>i.id=="T").protectedObject,"stół Basi zachowany");
@@ -46,6 +46,7 @@ namespace Ember.W2Farm
                 Check(id+" sortowanie",group&&worldOrders.TryGetValue(group,out int order)&&group.sortingOrder==order,"Y podstawy/stóp i stałe ID, unikalny order W2");
             }
             var lots=items.Where(i=>i.kind=="odblokowanie").ToArray();
+            Check("poziomy sceny",lots.All(l=>l.proposedLevel==(int)plan.Single(o=>(string)o["id"]==l.id)["poziom_propozycja_W7"]),"proponowany poziom zachowany w scenie/prefabie");
             var fence=items.Where(i=>i.kind=="plot_rdzenia").ToArray();
             Check("plot rdzenia cienie",fence.Length>=60&&fence.All(i=>i.contactShadow&&i.shadowCast.x>0&&i.shadowCast.y<0&&Mathf.Abs(i.shadowDarkening-.38f)<.0001f&&i.contactShadow.sharedMaterial.shader.name=="Ember/W2/MultiplyShadow"),"każde proceduralne przęsło ma kontaktowy cień multiply");
             // The entrance waymarker reuses lock-sign.png, but is not a parcel sign.
@@ -64,6 +65,24 @@ namespace Ember.W2Farm
             var house=items.Single(i=>i.id=="G01");var stall=items.Single(i=>i.id=="S");
             Check("stragan zachod",stall.transform.position.x<house.transform.position.x-built.Registry.HouseWidth/2&&stall.footprint.xMax<house.footprint.xMin,"zachodnia droga, poza osią domu");
             var camera=built.Root.phoneCamera;
+            foreach(var item in items.Where(i=>i.kind=="odblokowanie"||
+                i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true||
+                plan.Any(o=>(string)o["id"]==i.id&&(string)o["rola_slotu"]=="plot_dzialki")))
+            {
+                var bounds=item.kind=="odblokowanie"?item.GetComponentsInChildren<MeshRenderer>().Select(r=>r.bounds).Aggregate((a,b)=>{a.Encapsulate(b);return a;}):Visible(item,built.Registry);
+                Check(item.id+" telefon",InFrame(camera,bounds,W2PlanContract.PhoneMarginPixels),"cała działka/płot/tabliczka, 18 px od krawędzi telefonu");
+            }
+            var obstacles=plan.Where(o=>o["oczyszczanie"]!=null).ToArray();
+            Check("przeszkody sceny",obstacles.Length==50&&obstacles.All(o=> {
+                var item=items.Single(i=>i.id==(string)o["id"]);var r=o["oczyszczanie"];
+                return item.visual&&item.contactShadow&&item.removalBadge&&item.removalBadge.enabled&&
+                    item.removalBadge.transform.parent==item.transform&&item.removalBadge.sortingOrder==2&&
+                    AssetDatabase.GetAssetPath(item.removalBadge.sprite)==W2FarmGenerator.Generated+"cost-"+(int)r["koszt"]["monety"]+".png"&&
+                    item.removalCost==(int)r["koszt"]["monety"]&&item.removalSeconds==(int)r["czas_s"]&&
+                    item.removalDay==8&&item.removalXp==(int)r["nagroda"]["xp"]&&
+                    item.removalKind==(string)o["rodzaj_przeszkody"]&&
+                    item.removalMaterial==((JObject)r["nagroda"]["materialy"]).Properties().Single().Name;
+            }),"50 sprite'ów świata z cieniem i kosztem; kontrakt oczyszczania r8 bez aktywnej ekonomii");
             Check("kamera",camera.orthographic&&camera.transparencySortMode==TransparencySortMode.CustomAxis&&
                 camera.transparencySortAxis==Vector3.up&&Math.Abs(camera.aspect-1080f/2340)<1e-5,"stały telefon 1080×2340 i izometria 2:1");
             Check("dom w telefonie",InFrame(camera,Visible(house,built.Registry)),"rzeczywista alfa domu w stałym kadrze");
@@ -83,10 +102,11 @@ namespace Ember.W2Farm
                 number.transform.localRotation==visual.transform.localRotation;
         }
         public static Bounds Visible(W2SceneItem item,AssetRegistry registry)=>PlanSceneBuilder.AlphaBounds(registry,registry.Get(item.registryId),item.transform.position);
-        static bool InFrame(Camera camera,Bounds b)
+        static bool InFrame(Camera camera,Bounds b,int marginPixels=0)
         {
             var a=camera.WorldToViewportPoint(b.min);var z=camera.WorldToViewportPoint(b.max);
-            return a.x>=0&&a.y>=0&&z.x<=1&&z.y<=1;
+            float mx=marginPixels/1080f,my=marginPixels/2340f;
+            return a.x>=mx&&a.y>=my&&z.x<=1-mx&&z.y<=1-my;
         }
     }
 }
