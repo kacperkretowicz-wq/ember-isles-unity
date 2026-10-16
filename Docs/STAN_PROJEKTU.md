@@ -3,6 +3,13 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 16.10.2026 — W1-r5: stragan przy drodze klientów (Codex, batchmode)
+
+- Decyzje Kacpra 13:14/13:21: G03 poza frontem i osią domu, w zatoczce przy P09 od NE/Okolicy; rezerwacja W4 2×1,2, front +y. Nowe P05, zatoka W1 i trasy sprzedaży. Jedyny inny ruch: krzew W431 o 0,8 kratki, aby zwolnić footprint; reszta obiektów i dróg r4 bez zmian. Dom nadal 778 px; kadr X +0,55u, Y/zoom bez zmiany.
+- **2045 PASS / 0 FAIL C#; SceneLogicLint 10/10 etapów 0 FAIL; render + etykiety 291 PASS / 0 FAIL; EditMode/LayoutValidator 62/62; Python 4/4.** Reguła usytuowania zgodna z decyzją 13:14; cztery negatywne przypadki wykrywane przez C# i Python. Etykiety pozostają przy swoich miejscach po przesunięciu kadru.
+- Własna ocena zleconej korekty: **TAK**; pełny odbiór W1: **NIE** do wymiany straganu w W4 i decyzji właściciela. Obecny sprite pozostaje tymczasowy, dom częściowo przesłania lewy bok markizy. Brak zewnętrznej oceny Gemini/Antigravity. Dowody: [W1-r5](Evidence/W1-r5/README.md), pełne PNG/logi/status `/workspace/koordynacja/review/w1-r5/`. Mapa v3/PlanSceny/ImportedEmber/ProjectSettings/scena produkcyjna: 3308 plików, 0 zmian. Bez stodoły, beczek, generacji, subagentów i wydatków.
+- **Commit/push zablokowane:** `git add` nie może utworzyć `index.lock` worktree (Read-only file system). HEAD nadal `6b3c8bb`, lokalny alias `w1-r4-local`; zmiany w drzewie i pakiet `review/w1-r5/source-changes.tar.gz`. Cel po przywróceniu zapisu: zwykły push HEAD do `claude/w1-petla` / PR #40. Bez obejścia blokady, force push i merge.
+
 ## 16.10.2026 — W1-r4: grafika działki (Codex, sprawdzone batchmode)
 
 - Nowa pochodna kompozycja W1: kamienne ścieżki z `stone.png` stykają się z gankiem; zachodnie pola oraz G08/G09 mają kwietniki, drzewa, krzewy i głazy z pełnych oryginałów. 6 startowych rabat pozostaje widoczne, bez zmiany ich skali/pozycji r3. Cienie wszystkich sprite'ów i słupków: miękkie, prawo/dół; mediana przyciemnienia 38,33%.

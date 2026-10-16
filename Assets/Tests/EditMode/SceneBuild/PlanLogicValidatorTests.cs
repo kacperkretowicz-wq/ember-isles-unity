@@ -84,6 +84,19 @@ public class PlanLogicValidatorTests
         foreach(var (k,v) in new[]{("x","1"),("y","6"),("wejscie","[2.5,8]"),("klient","[2.5,8.5]")}) p=PlanJsonEdit.SetObject(p,"G03",k,v);
         AssertFails(Run(p),"Stragan","G03");
     }
+    [Test] public void PreviousPorchStallPositionFailsRoadsideRule()
+    {
+        var p=File.ReadAllText(W1StartComposition.PlanPath);
+        foreach(var (k,v) in new[]{("x","8"),("y","10.6"),("wejscie","[9,11.8]"),("klient","[9,12.1]")}) p=PlanJsonEdit.SetObject(p,"G03",k,v);
+        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"Stragan","G03 poza osia domu");
+    }
+    [TestCase("{\"footprint\":[3,1.2],\"front\":\"+y\"}","G03 rezerwacja W4")]
+    [TestCase("{\"footprint\":[2,1.2],\"front\":\"+y\",\"droga\":\"P404\",\"dojscie\":\"P05\",\"brama_klientow\":\"NE\"}","G03 widoczny z drogi")]
+    public void InvalidFutureStallReservationFails(string reservation,string id)
+    {
+        var p=PlanJsonEdit.SetObject(File.ReadAllText(W1StartComposition.PlanPath),"G03","rezerwacja_W4",reservation);
+        AssertFails(PlanLogicValidator.Validate(p,AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath))),"Stragan",id);
+    }
     [Test] public void OverlappingObjectsFail()=>AssertFails(Run(PlanJsonEdit.SetObject(PlanJsonEdit.SetObject(Plan(),"G05","x","14.5"),"G05","y","9.2")),"L3","G05");
     [Test] public void UnevenBedGridFails()=>AssertFails(Run(PlanJsonEdit.SetObject(Plan(),"A06","x","16.5")),"L6","blok A");
     [Test] public void RouteUsingRemovedPathFails()=>AssertFails(Run(PlanJsonEdit.SetRoute(Plan(),"Basia","wejscie","[\"NE\",\"P09\",\"P01\",\"P10\",\"BAS\"]")),"L4","trasa Basia");

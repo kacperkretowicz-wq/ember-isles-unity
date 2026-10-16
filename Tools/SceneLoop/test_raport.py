@@ -77,6 +77,18 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(ImageChops.difference(original, marked).getbbox() is not None, changed)
         self.assertIn('w1-calosc.png', (self.out / 'bledy.txt').read_text())
 
+    def test_blocked_preferred_positions_cannot_swap_greenhouse_and_pair(self):
+        self.report['kontrole'] = [
+            {'rule': 'etykieta', 'id': 'LABEL_GH', 'pass': True, 'x': 186, 'y': 458},
+            {'rule': 'etykieta', 'id': 'LABEL_PAIR', 'pass': True, 'x': -79, 'y': 1779}]
+        self.report['obiekty'] = [{'Id': 'house-and-beds', 'ShadowAlpha': .18,
+                                  'Type': 'budynek', 'bounds_px': [0, 450, 1080, 1300]}]
+        self.save()
+        self.assertEqual(self.run_report().returncode, 0)
+        labels = {l['id']: l for l in json.loads((self.out / 'renderchek.json').read_text())['etykiety']}
+        self.assertLess(labels['LABEL_GH']['bounds_px'][1], 450)
+        self.assertGreater(labels['LABEL_PAIR']['bounds_px'][1], 1750)
+
 
 if __name__ == '__main__':
     unittest.main()

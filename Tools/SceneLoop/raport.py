@@ -83,6 +83,14 @@ def main():
         preferred = {"LABEL_GH": (40, 450), "LABEL_PAIR": (25, 1810)}
         start = preferred.get(c["id"], (int(c["x"] - w / 2), int(c["y"] - h - 14)))
         candidates = [start, (40, 1360), (40, 420), (40, safe_bottom - h - 20)]
+        # Keep a label near its own place, including when that place is just offscreen.
+        # A free rectangle at the opposite end of the screen is a misleading label.
+        near_x = max(8, min(world.width-8, anchor[0]))
+        near_y = max(safe_top, min(safe_bottom, anchor[1]))
+        candidates += [(int(near_x-w/2+dx), int(near_y-h/2+dy))
+                       for dy in range(-256, 257, 32) for dx in range(-256, 257, 64)]
+        candidates.sort(key=lambda pos: (max(8, min(world.width-8-w, pos[0]))+w/2-near_x)**2
+                        + (pos[1]+h/2-near_y)**2)
         def hits(x, y):
             if object_mask is not None and object_mask.crop((int(x),int(y),int(x+w),int(y+h))).getbbox():
                 return True
@@ -93,13 +101,14 @@ def main():
         for cx, cy in candidates:
             x0 = max(8, min(world.width - 8 - w, cx))
             y0 = cy
-            if y0 >= safe_top and y0 + h <= safe_bottom and not hits(x0, y0):
+            nearby = abs(y0+h/2-near_y) <= 280 and abs(x0+w/2-near_x) <= max(280, w/2+8)
+            if nearby and y0 >= safe_top and y0 + h <= safe_bottom and not hits(x0, y0):
                 ok = True
                 break
         bounds = [x0, y0, w, h]
         placed.append(bounds)
         rep["etykiety"].append({"id": c["id"], "anchor_px": anchor, "anchor_offscreen": offscreen,
-                               "bounds_px": bounds, "pass": ok})
+                               "bounds_px": bounds, "anchor_distance_y_px": abs(y0+h/2-near_y), "pass": ok})
         c2 = {"rule": "etykieta-uklad", "id": c["id"], "pass": ok, "kadr": "start", "x": x0 + w / 2, "y": y0 + h / 2,
               "bounds_px": bounds,
               "message": f"kapsuła '{text}' w kadrze, bez kolizji z obiektami i innymi etykietami" if ok else f"kapsuła '{text}' bez wolnego miejsca w bezpiecznym pasie"}

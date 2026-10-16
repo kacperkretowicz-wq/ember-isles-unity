@@ -20,6 +20,16 @@ public class W1CompositionTests
             W1StartComposition.Configure(options);
             var built=PlanSceneBuilder.Build(plan,settings,registry,options);
             var house=built.Objects.Single(o=>o.Id=="G01");var entry=registry.House;
+            var stall=built.Objects.Single(o=>o.Id=="G03");
+            var stallPlan=plan.Objects.Single(o=>o.Id=="G03");
+            Assert.That(stall.Anchor,Is.EqualTo(PlanSceneBuilder.W(settings.ToGrid(),stallPlan.BaseCenter)),"rendered stall must occupy its validated W4 footprint");
+            var r4Plan=ScenePlan.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r4.plan.json"));
+            foreach(var id in new[]{"G01","G02","G04","G05","G06","G07","G08","G09","A01","A02","A03","A04","A05","A06"})
+            {
+                var current=plan.Objects.Single(o=>o.Id==id);var previous=r4Plan.Objects.Single(o=>o.Id==id);
+                Assert.That(new[]{current.X,current.Y,current.W,current.H,current.Feet.X,current.Feet.Y},Is.EqualTo(new[]{previous.X,previous.Y,previous.W,previous.H,previous.Feet.X,previous.Feet.Y}),id+" transform unchanged since r4");
+                Assert.That(new[]{current.Asset,current.Soil,current.Registry},Is.EqualTo(new[]{previous.Asset,previous.Soil,previous.Registry}),id+" artwork unchanged since r4");
+            }
             // Contact on the porch boards just in front of the door, source PNG coordinates from top-left.
             var edge=house.Anchor+new Vector2((150-(float)entry.PivotX*entry.PixelW),(entry.PixelH-377-(float)entry.PivotY*entry.PixelH))*(float)registry.UnitsPerPixel(entry);
             var pathEnd=plan.Paths.Where(s=>s.Id.StartsWith("P02/")).Last().B;

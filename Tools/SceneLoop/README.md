@@ -64,7 +64,7 @@ Ogólny `RenderCheck` w QA analizuje zapisany obraz oraz zmierzone kotwice, w ty
 
 # W1-r4 — kamienne ścieżki i zagospodarowanie działki
 
-Domyślna kompozycja korzysta z `Composition/w1-r4.*.json`. Poprzednie r3 i kanoniczne PlanSceny/v3 pozostają źródłami tylko do odczytu. `prepare-w1-r4.py` odtwarza pochodne JSON z zachowanych r3 i metadanych oryginalnych obrazów. Obrysy przejść i rezerwacji są wspólne dla rysunku i walidatora.
+Historyczna kompozycja r4 korzysta z `Composition/w1-r4.*.json`. Poprzednie r3 i kanoniczne PlanSceny/v3 pozostają źródłami tylko do odczytu. `prepare-w1-r4.py` odtwarza pochodne JSON z zachowanych r3 i metadanych oryginalnych obrazów. Obrysy przejść i rezerwacji są wspólne dla rysunku i walidatora. Bieżący domyślny podgląd to r5 (niżej); do odtwarzania obrazu r4 trzeba jawnie podać `-w1Plan` i `-w1Registry` oraz historyczny runner r4. Nowa reguła usytuowania celowo odrzuca dawną pozycję straganu.
 
 ```bash
 python3 Tools/SceneLoop/prepare-w1-r4.py
@@ -80,3 +80,21 @@ Utwórz katalog wyjściowy przed CLI C#. Wrapper wymusza HOME=/home/box, DISPLAY
 `w1-dzialka.png` pokazuje całą działkę w 1800×1200, dodatkowo są pionowe kadry startu i całości oraz diagnostyka cieni. Wszystko przez Camera.Render w osobnym worktree; bez Play Mode i zapisu sceny. `do_zakupu` usuwa ozdobę w etapie zakupu jej slotu. `w_rezerwacji` dopuszcza ozdobę we własnym zamkniętym miejscu tylko przy pełnym zawarciu; drogi, NPC i inne obiekty nadal z nim kolidują. Testy obejmują wyjście poza miejsce i kolizję z inną ozdobą.
 
 Adapter lint pobiera dwa pliki PR #49 z przypiętego commita, zachowuje oryginał i diff reguły rezerwacji, eksportuje stany 0–9; nie wyłącza progów kontroli. Dane historycznego kanonicznego planu mogą celowo FAILować nowe kontrole footprint i metadanych; nową kompozycję waliduje się z jej własnym, jawnym rejestrem.
+
+# W1-r5 — stragan przy drodze klientów
+
+Decyzja Kacpra 16.10 13:14 zastępuje wymóg ustawienia straganu przed domem. `prepare-w1-r5.py` bierze zachowane r4 i przenosi G03 do zatoczki przy P09 od bramy NE (Okolica). P05 prowadzi klienta do lady; W1 i trasy sprzedaży korzystają z tego samego miejsca. Jedyny przesunięty dodatkowy obiekt to krzew W431 kolidujący z nowym footprintem. Pozostałe obiekty i ścieżki r4 pozostają identyczne. Kadr przesuwa się o 0,55u w prawo przy tej samej skali domu 778 px.
+
+Rezerwacja W4: 2×1,2 kratki, front +y, wejście i klient poza bryłą, skala obecnego wariantu 0,41 szerokości domu. To kontrakt dla przyszłego assetu, którego jeszcze nie ma. W1 pozostaje bez odbioru właściciela do wymiany straganu w W4. Nowy walidator bada skraj działki (0–4 kratki), brak frontu/osi domu, pętlę do 1,4 szerokości domu, krótkie dojście od wskazanej drogi i bramę klientów; wszystkie kontrole kolizji/rozbudowy nadal działają. `roadside-lint.py` portuje tę regułę do przypiętego lint PR #49. Oryginał, pełny diff, adapter i hashe są zachowane w dowodach.
+
+```bash
+mkdir -p /workspace/koordynacja/review/w1-r5
+python3 Tools/SceneLoop/prepare-w1-r5.py
+Tools/SceneLint/build.sh Tools/SceneLoop/Composition/w1-r5.plan.json Tools/SceneLoop/Composition/w1-r5.registry.json --json=/workspace/koordynacja/review/w1-r5/PlanLogicValidator.json
+python3 Tools/SceneLoop/lint-w1-r4.py /workspace/koordynacja/review/w1-r5 --plan Tools/SceneLoop/Composition/w1-r5.plan.json --registry Tools/SceneLoop/Composition/w1-r5.registry.json --roadside
+UPM_CACHE_ROOT=/tmp/w1-r4-upm LP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 Tools/SceneLoop/review-batch.sh /workspace/koordynacja/review/w1-r5/editmode.log -job-worker-count 1 -runTests -testPlatform EditMode -assemblyNames Ember.SceneBuild.Tests -testResults /workspace/koordynacja/review/w1-r5/editmode.xml
+UPM_CACHE_ROOT=/tmp/w1-r4-upm LP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 Tools/SceneLoop/review-batch.sh /workspace/koordynacja/review/w1-r5/render.log -job-worker-count 1 -executeMethod Ember.SceneBuild.W1LoopRunner.Run -w1Out /workspace/koordynacja/review/w1-r5/final
+python3 Tools/SceneLoop/raport.py /workspace/koordynacja/review/w1-r5/final --makieta Docs/Plan/Architektura_mapy_v3/makieta-v3-start.png
+```
+
+`UPM_CACHE_ROOT` wskazuje istniejącą zapisywalną kopię bufora. Bez instalacji pakietów, generowania obrazów ani używania odrzuconego `po.png`. Porównania do r4 są regresją własnej gry; v3 pozostaje nienaruszonym wzorcem geometrii, a jej dawne ustawienie straganu zastępuje decyzja 13:14. Obrazy z generatora nie są źródłem układu r5.

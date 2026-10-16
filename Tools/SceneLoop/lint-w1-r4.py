@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run PR #49 SceneLogicLint against the exact ten W1-r4 lifecycle states.
+"""Run PR #49 SceneLogicLint against ten W1-r4/r5 lifecycle states.
 
 The old tool predates do_zakupu. Export each state by omitting only decorations that
 ScenePlan.Parse no longer draws, then lint with the original purchase number.
@@ -7,6 +7,7 @@ Both snapshots and pinned originals are retained. The explicit reservation contr
 ported into its L3 pair check; paths, feet, other objects and all thresholds stay checked.
 """
 import copy
+import argparse
 import difflib
 import hashlib
 import importlib.util
@@ -19,7 +20,12 @@ ROOT=Path(__file__).resolve().parents[2]
 REV='a0ecd2c490499d77fcc983238d3acdec6623c4ee'
 
 def main():
- out=Path(sys.argv[1]).resolve();sources=out/'SceneLogicLint-source';snapshots=out/'lint-states'
+ cli=argparse.ArgumentParser()
+ cli.add_argument('out');cli.add_argument('--plan',default='Tools/SceneLoop/Composition/w1-r4.plan.json')
+ cli.add_argument('--registry',default='Tools/SceneLoop/Composition/w1-r4.registry.json')
+ cli.add_argument('--roadside',action='store_true',help='Port the 16.10 13:14 roadside rule, retaining original and diff')
+ args=cli.parse_args()
+ out=Path(args.out).resolve();sources=out/'SceneLogicLint-source';snapshots=out/'lint-states'
  sources.mkdir(parents=True,exist_ok=True);snapshots.mkdir(exist_ok=True)
  manifest={}
  for name in ['scene_logic_lint.py','zgodnosc_cs.py']:
@@ -51,16 +57,22 @@ def main():
  body_marker='    blocking = [b for b in bodies if b.blocks]\n'
  assert original.count(body_marker)==1
  patched=original.replace(marker,marker+skip).replace(body_marker,predicate+body_marker)
+ if args.roadside:
+  adapter=ROOT/'Tools/SceneLoop/roadside-lint.py'
+  spec=importlib.util.spec_from_file_location('roadside_lint',adapter)
+  roadside=importlib.util.module_from_spec(spec);spec.loader.exec_module(roadside)
+  patched=roadside.adapt(patched)
+  manifest['roadside_adapter']={'path':str(adapter.relative_to(ROOT)),'sha256':hashlib.sha256(adapter.read_bytes()).hexdigest(),'source':'Decyzja Kacpra 16.10 13:14; zgodność z C# Stall'}
  target.with_suffix('.original.py').write_text(original);target.write_text(patched)
- (out/'SceneLogicLint-reservations.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True),patched.splitlines(True),fromfile='PR49/zgodnosc_cs.py',tofile='W1r4/zgodnosc_cs.py')))
+ (out/'SceneLogicLint-reservations.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True),patched.splitlines(True),fromfile='PR49/zgodnosc_cs.py',tofile=('W1r5' if args.roadside else 'W1r4')+'/zgodnosc_cs.py')))
  manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adapted_sha256']=hashlib.sha256(patched.encode()).hexdigest()
- manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adaptation']='L3: contained temporary decoration inside its named closed reservation; all other overlap checks unchanged'
+ manifest['Tools/SceneLogicLint/zgodnosc_cs.py']['adaptation']='L3: contained temporary decoration inside its named closed reservation; all other overlap checks unchanged'+('; Stragan: roadside rule 16.10 13:14, same as C#' if args.roadside else '')
  (out/'lint-tool-sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
  sys.path.insert(0,str(sources))
  spec=importlib.util.spec_from_file_location('scene_logic_lint',sources/'scene_logic_lint.py')
  lint=importlib.util.module_from_spec(spec);spec.loader.exec_module(lint)
- plan=json.loads((ROOT/'Tools/SceneLoop/Composition/w1-r4.plan.json').read_text())
- registry=json.loads((ROOT/'Tools/SceneLoop/Composition/w1-r4.registry.json').read_text())
+ plan=json.loads((ROOT/args.plan).read_text())
+ registry=json.loads((ROOT/args.registry).read_text())
  result={};failed=0
  for stage in range(10):
   state=copy.deepcopy(plan)

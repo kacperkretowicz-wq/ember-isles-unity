@@ -339,23 +339,38 @@ namespace Ember.SceneBuild
             }
         }
 
-        // ---------- Stall near the house as a display place: next to the house, customer on the path, front visible ----------
+        // ---------- 16.10 13:14: selling bay on the road/customer side, clear of the house axis ----------
         static void Stall(Ctx c)
         {
             var stall=c.Bodies.FirstOrDefault(b=>(b.Obj.Name??"").StartsWith("Stragan")); var house=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
             if(stall==null||house==null) { if(c.State=="start") Add(c,"Stragan","G03",false,"brak straganu albo domu w planie"); return; }
             double gx=Math.Max(0,Math.Max(house.X0-stall.X1,stall.X0-house.X1)), gy=Math.Max(0,Math.Max(house.Y0-stall.Y1,stall.Y0-house.Y1));
             double gap=Math.Max(gx,gy);
-            Add(c,"Stragan","G03 przy domu",gap<=3.0&&gap>=.5,gap>3?$"stragan {gap:0.#} kratki od domu (> 3) — nie jest przy domu":gap<.5?"stragan dotyka domu (ganek/dach go zasłoni)":$"stragan {gap:0.#} kratki od domu, po drugiej stronie głównej drogi",stall.Cx,stall.Cy);
+            double distance=U(c,stall.Cx,stall.Cy,house.Cx,house.Cy);
+            Add(c,"Stragan","G03 przy domu",gap>=.5&&distance<=1.4*c.Registry.HouseWidth,$"odstęp od domu {gap:0.##} kratki, dystans {distance/c.Registry.HouseWidth:0.##} szerokości domu (maks. 1,4)",stall.Cx,stall.Cy);
+            double axis=Math.Abs((stall.Cx-stall.Cy)-(house.Cx-house.Cy))*c.Registry.TileWidth/2;
+            bool front=stall.X0<house.X1&&stall.X1>house.X0&&stall.Y0>=house.Y1;
+            Add(c,"Stragan","G03 poza osia domu",!front&&axis>=c.Registry.HouseWidth/2,"stragan ma stać poza frontem i rzutowaną osią domu",stall.Cx,stall.Cy);
+            var boundary=c.Boundary;
+            double edge=boundary==null?double.PositiveInfinity:Math.Min(Math.Min(stall.X0-boundary.X,stall.Y0-boundary.Y),Math.Min(boundary.X+boundary.W-stall.X1,boundary.Y+boundary.H-stall.Y1));
+            Add(c,"Stragan","G03 skraj farmy",edge>=0&&edge<=4,$"odstęp od skraju {edge:0.##} kratki (0–4)",stall.Cx,stall.Cy);
+            var reservation=stall.Obj.Raw?["rezerwacja_W4"];
+            var footprint=reservation?["footprint"] as JArray;
+            bool reserved=footprint?.Count==2&&Math.Abs((double)footprint[0]-(stall.X1-stall.X0))<1e-6&&Math.Abs((double)footprint[1]-(stall.Y1-stall.Y0))<1e-6&&(string)reservation["front"]=="+y";
+            Add(c,"Stragan","G03 rezerwacja W4",reserved,"W4 wymaga jawnej rezerwacji o wymiarach podstawy i froncie +y",stall.Cx,stall.Cy);
             var cl=stall.Obj.Raw?["klient"] as JArray;
             if(cl==null) { Add(c,"Stragan","G03 klient",false,"brak punktu klienta"); return; }
             double kx=(double)cl[0],ky=(double)cl[1];
-            bool front=ky>=stall.Y1-.05;  // counter faces +y (registry note: front toward the customer, lower-left on screen)
+            bool customerFront=ky>=stall.Y1-.05;  // counter faces +y
             double path=UToPaths(c,kx,ky);
-            Add(c,"Stragan","G03 klient",front&&path<=ReachU,!front?"klient nie stoi przed ladą (strona +y)":path>ReachU?$"klient {path:0.##} u od ścieżki":"klient przed ladą, na ścieżce połączonej z drogą główną",kx,ky);
-            double mainY=10.5; var main=c.Plan.Paths.Where(e=>e.Id.StartsWith("P01/")).ToList();
-            if(main.Count>0) mainY=main.Average(e=>(e.A.Y+e.B.Y)/2);
-            Add(c,"Stragan","G03 widoczny z drogi",Math.Abs(stall.Y0-(mainY+.5))<1.01,$"stragan stoi przy głównej drodze (odstęp {stall.Y0-(mainY+.5):0.##} kratki)",stall.Cx,stall.Y0);
+            Add(c,"Stragan","G03 klient",customerFront&&path<=ReachU,!customerFront?"klient nie stoi przed ladą (strona +y)":path>ReachU?$"klient {path:0.##} u od ścieżki":"klient przed ladą, na ścieżce połączonej z drogą główną",kx,ky);
+            string road=(string)reservation?["droga"],approach=(string)reservation?["dojscie"];
+            var roads=c.Ribbons.Where(r=>road!=null&&r.Edge.Id.StartsWith(road+"/")).ToList();
+            double roadDistance=roads.Count==0?double.PositiveInfinity:roads.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1));
+            bool approachExists=approach!=null&&c.Ribbons.Any(r=>r.Edge.Id.StartsWith(approach+"/")&&UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1)<=ReachU);
+            var gate=c.Plan.Objects.FirstOrDefault(o=>o.Id=="G11"&&o.Type=="brama");
+            bool customerSide=(string)reservation?["brama_klientow"]=="NE"&&gate!=null&&U(c,stall.Cx,stall.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth;
+            Add(c,"Stragan","G03 widoczny z drogi",roadDistance<=c.Registry.HouseWidth/4&&approachExists&&customerSide,$"dojście od drogi {road}: {roadDistance:0.##} u; wymagana odnoga i bliskość bramy klientów NE",stall.Cx,stall.Cy);
         }
 
         // ---------- L3/L7: no two standing objects share ground ----------
