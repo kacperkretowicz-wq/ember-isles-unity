@@ -112,10 +112,13 @@ public static class GardenMapUnlocks
     // (arch §8 „Tempo”: jedna nowość co 10–15 min; „inne czekają”). Reguła prezentacji dla Haliny/HUD; tabliczki zostają na mapie.
     public const int GoalPauseMinutes = 10;
     // Tempo nowych miejsc (strojenie straganu, Docs/Plan/MODEL_STRAGANU.md §5): kolejne miejsce poza parami rabat (budynek, parcela,
-    // działka W2) najwcześniej tyle godzin zegara po poprzednim zakupie miejsca. Najwcześniejsze miejsce jest na stopniu 5 (nie w dniu 1),
-    // więc w tygodniu 1 da się kupić najwyżej 3 miejsca (Kacper 16.10: „2–3 nowe rzeczy w tygodniu 1”; aktywny gracz kupował 8).
-    // Reguła działa w wersjach z zegarem (Status/Describe/NextGoal z nowMs, NativeGarden.BuyMapUnlock); bez zegara — sam katalog.
+    // działka W2) najwcześniej tyle godzin zegara po poprzednim zakupie miejsca…
     public const double PlaceGapHours = 48;
+    // …i najwyżej tyle miejsc w dowolnych 7 dniach zegara (Kacper 16.10: „2–3 nowe rzeczy w tygodniu 1”; aktywny gracz kupował 8).
+    // Sama przerwa 48 h dopuszcza 4 miejsca w tygodniu (dzień 1, 3, 5, 7) — tak kupował gracz grający 6–8 h dziennie.
+    // Reguły działają w wersjach z zegarem (Status/Describe/NextGoal z nowMs, NativeGarden.BuyMapUnlock); bez zegara — sam katalog.
+    public const int PlacesPerWeek = 3;
+    public const double WeekHours = 168;
 
     const string PairSource = "cena: plan r.3.3; stopień: T24";
     const string PlanSource = "plan (biblia, arch §8) = JS ef5bec0";
@@ -338,28 +341,47 @@ public static class GardenMapUnlocks
     }
 
     // ---------- tempo miejsc (z zegarem) ----------
+    // Chwile zakupów miejsc od najnowszej (pary rabat się nie liczą; nie ma ich w zapisie).
+    static List<double> PlaceTimes(UnityGardenSave save)
+    {
+        var times = new List<double>();
+        foreach (var purchase in save?.map?.bought ?? Array.Empty<GardenMapPurchase>())
+            if (purchase != null && Find(purchase.id)?.kind != Pair && GardenCultivationClock.ValidTimestamp(purchase.atMs)) times.Add(purchase.atMs);
+        times.Sort((a, b) => b.CompareTo(a));
+        return times;
+    }
+
     /// <summary>Chwila ostatniego zakupu miejsca (pary rabat się nie liczą; nie ma ich w zapisie). 0 = jeszcze żadnego.</summary>
     public static double LastPlaceAtMs(UnityGardenSave save)
     {
-        double last = 0;
-        foreach (var purchase in save?.map?.bought ?? Array.Empty<GardenMapPurchase>())
-            if (purchase != null && Find(purchase.id)?.kind != Pair && GardenCultivationClock.ValidTimestamp(purchase.atMs)) last = Math.Max(last, purchase.atMs);
-        return last;
+        var times = PlaceTimes(save);
+        return times.Count == 0 ? 0 : times[0];
+    }
+
+    // Kolejne miejsce: PlaceGapHours po ostatnim i nie wcześniej, niż najstarsze z PlacesPerWeek ostatnich skończy 7 dni.
+    static (double next, bool week) NextPlace(UnityGardenSave save)
+    {
+        var times = PlaceTimes(save);
+        if (times.Count == 0) return (0, false);
+        double next = times[0] + PlaceGapHours * 3600000d;
+        bool week = false;
+        if (times.Count >= PlacesPerWeek && times[PlacesPerWeek - 1] + WeekHours * 3600000d > next)
+        {
+            next = times[PlacesPerWeek - 1] + WeekHours * 3600000d;
+            week = true;
+        }
+        return (Math.Min(GardenCultivationClock.MaxTimestampMs, next), week);
     }
 
     /// <summary>Od kiedy można kupić kolejne miejsce (0 = od razu).</summary>
-    public static double NextPlaceAtMs(UnityGardenSave save)
-    {
-        double last = LastPlaceAtMs(save);
-        return last <= 0 ? 0 : Math.Min(GardenCultivationClock.MaxTimestampMs, last + PlaceGapHours * 3600000d);
-    }
+    public static double NextPlaceAtMs(UnityGardenSave save) => NextPlace(save).next;
 
     /// <summary>Godziny do kolejnego miejsca (0 = można). Zegar cofnięty przed ostatni zakup nie wydłuża czekania ponad jeden okres.</summary>
     public static int PlaceWaitHours(UnityGardenSave save, double nowMs)
     {
         double next = NextPlaceAtMs(save);
         if (next <= 0 || !GardenCultivationClock.ValidTimestamp(nowMs) || nowMs >= next) return 0;
-        double wait = Math.Min(next - nowMs, PlaceGapHours * 3600000d);
+        double wait = Math.Min(next - nowMs, next - LastPlaceAtMs(save));
         return Math.Max(1, (int)Math.Ceiling(wait / 3600000d));
     }
 
@@ -370,8 +392,10 @@ public static class GardenMapUnlocks
         if (status.state != GardenMapUnlockState.Buyable || entry.kind == Pair) return status;
         int hours = PlaceWaitHours(save, nowMs);
         if (hours == 0) return status;
-        return new GardenMapStatus(entry.id, GardenMapUnlockState.Locked, "Za " + hours + " h",
-            entry.name + ": ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. " + hours + " h.", false, 0);
+        string reason = NextPlace(save).week
+            ? "w tym tygodniu ogród dostał już " + PlacesPerWeek + " nowe miejsca. Kolejne miejsce za ok. " + hours + " h."
+            : "ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. " + hours + " h.";
+        return new GardenMapStatus(entry.id, GardenMapUnlockState.Locked, "Za " + hours + " h", entry.name + ": " + reason, false, 0);
     }
 
     public static GardenMapStatus Status(UnityGardenSave save, string id, GardenMapBuild build, double nowMs)

@@ -268,6 +268,69 @@ namespace Ogrodek.Tests.Core
             }
         }
 
+        // Maratończyk w planie 1.0 + W2 (najwięcej miejsc do kupienia), 14 dni. Stopień 5 ma już w dniu 1, więc sama przerwa 48 h
+        // dawała mu 4 miejsca w tygodniu 1 (dzień 1, 3, 5, 7 — przebieg kontrolny na kodzie 53118f9, SYMULACJA_STRAGAN.md §6).
+        public static readonly (string name, SimSession[] sessions)[] MarathonPlayers =
+        {
+            ("maraton 6 h dziennie", new[] { new SimSession(8, 120), new SimSession(13, 120), new SimSession(19, 120) }),
+            ("maraton 8 h dziennie", new[] { new SimSession(8, 240), new SimSession(16, 240) }),
+        };
+        public const int MarathonDays = 14;
+        static Run[] marathons;
+        public static Run[] Marathons => marathons ?? (marathons = MarathonPlayers.Select(m =>
+        {
+            var player = new CoreMapUnlockSimulationTests.Player(m.name, SimStrategy.Greedy, m.sessions, false, CoreTempoTests.Week1MaxBeds + 2);
+            return new Run("PlanW2", "plan 1.0 + W2", "maraton", player, new GardenSim("maraton, plan 1.0 + W2: " + m.name, player.Strategy, player.Sessions, MarathonDays,
+                sales: SimSales.Stall, build: "PlanW2", pacePlaces: true).Run(), Default);
+        }).ToArray());
+        // Najwięcej miejsc kupionych w dowolnych 7 dniach zegara.
+        public static int MostPlacesInSevenDays(GardenSim sim)
+        {
+            var at = Bought(sim).Select(WallMinutes).ToList();
+            return at.Count == 0 ? 0 : at.Max(start => at.Count(m => m >= start && m < start + 7 * 1440d));
+        }
+
+        [Test]
+        public void FourthPlaceWaitsUntilTheOldestOfThreeIsAWeekOld()
+        {
+            Assert.That(((int)G.StaticField("GardenMapUnlocks", "PlacesPerWeek"), (double)G.StaticField("GardenMapUnlocks", "WeekHours")), Is.EqualTo((3, 168d)));
+            var save = SaveAt(10, 20000);
+            var w2 = G.StaticField("GardenMapBuild", "PlanW2");
+            double t = Saves.Now;
+            object At(string id, double at) => G.Call("GardenMapUnlocks", "Status", save, id, w2, at);
+            Own(save, "szklarnia-1", t);
+            Own(save, "dom-2", t + 48 * Hour);
+            Assert.That((G.Get<string>(At("w2-X7-11", t + 50 * Hour), "sign"), G.Get<string>(At("w2-X7-11", t + 50 * Hour), "reason")),
+                Is.EqualTo(("Za 46 h", "Targ: ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. 46 h.")), "dwa miejsca: zwykła przerwa 48 h");
+            Own(save, "w2-X7-11", t + 96 * Hour);
+            // Trzy miejsca w 7 dniach: czwarte dopiero tydzień po pierwszym z nich (nie 48 h po trzecim).
+            Assert.That((G.Get<string>(At("w2-X7-12", t + 144 * Hour), "sign"), G.Get<string>(At("w2-X7-12", t + 144 * Hour), "reason")),
+                Is.EqualTo(("Za 24 h", "Działka pod stodołę: w tym tygodniu ogród dostał już 3 nowe miejsca. Kolejne miejsce za ok. 24 h.")));
+            Assert.That(G.Get<string>(At("w2-X7-12", t + 100 * Hour), "sign"), Is.EqualTo("Za 68 h"));
+            Assert.That(G.Get(At("w2-X7-12", t + 168 * Hour - 1), "state").ToString(), Is.EqualTo("Locked"));
+            Assert.That(G.Get(At("w2-X7-12", t + 168 * Hour), "state").ToString(), Is.EqualTo("Buyable"), "tydzień po pierwszym z trzech miejsc");
+            Assert.That(G.Get<string>(At("w2-X7-12", t - 1000 * Hour), "sign"), Is.EqualTo("Za 72 h"), "cofnięty zegar: najwyżej tyle, ile od ostatniego zakupu");
+            Assert.That(G.Get(G.Call("GardenMapUnlocks", "Status", save, "w2-X7-12", w2), "state").ToString(), Is.EqualTo("Buyable"), "bez zegara: sam katalog");
+            Own(save, "w2-X7-12", t + 168 * Hour);
+            Assert.That(G.Get<string>(At("w2-X7-09", t + 200 * Hour), "sign"), Is.EqualTo("Za 16 h"), "piąte: 7 dni po drugim miejscu = 48 h po czwartym");
+        }
+
+        [Test]
+        public void MarathonPlayersGetAtMostThreePlacesInAnySevenDays()
+        {
+            foreach (var run in Marathons)
+            {
+                var sim = run.Sim;
+                Assert.That((sim.Problems.Count, sim.SoftlockMinutes), Is.EqualTo((0, 0)), sim.Name + ":\n" + string.Join("\n", sim.Problems.Take(5)));
+                Assert.That(CoreTempoTests.DayOf(sim, "level5"), Is.EqualTo(1), sim.Name + ": stopień 5 już w dniu 1 — przypadek, którego nie trzymała sama przerwa 48 h");
+                Assert.That(PlacesInWeekOne(sim), Is.EqualTo(3), sim.Name + ": " + Purchases(sim));
+                Assert.That(MostPlacesInSevenDays(sim), Is.EqualTo(3), sim.Name + ": " + Purchases(sim));
+                var at = Bought(sim).Select(WallMinutes).ToList();
+                for (int i = 1; i < at.Count; i++) Assert.That(at[i] - at[i - 1], Is.GreaterThanOrEqualTo(48 * 60d), sim.Name + ": " + Purchases(sim));
+                Assert.That(Bought(sim).Count(e => e.Day > 7), Is.GreaterThanOrEqualTo(2), sim.Name + ": w tygodniu 2 kolejne miejsca dalej przychodzą");
+            }
+        }
+
         [Test]
         public void HalinaShowsOneGoalAtATimeWithTheTenMinutePause()
         {
@@ -359,6 +422,12 @@ namespace Ogrodek.Tests.Core
                 Assert.That(Bought(after).Any(e => e.Id == "szklarnia-1"), Is.True, after.Name + ": szklarnia w tygodniu 1");
                 if (run.player != "30 min dziennie") Assert.That(Bought(after).Any(e => e.Id == "dom-2"), Is.True, after.Name + ": dworek w tygodniu 1");
                 Assert.That(HalinaShare(after), Is.LessThanOrEqualTo(1 / 3d), after.Name);
+                // Strażnik tempa #48: na innych seedach rozsądny gracz ma 7 chwil z nowością do 180 min (cel 8–14) — granica opisana
+                // w SYMULACJA_STRAGAN.md §6 (przegląd 8 kandydatów × 6 seedów: każdy ma seedy z 7 chwilami). Nic poza tym jednym naruszeniem.
+                bool reasonable = run.player.StartsWith("rozsądny", StringComparison.Ordinal);
+                var tempo = CoreTempoTests.Violations(new CoreTempoTests.Variant(after.Name, after, reasonable, run.player.Contains("135") ? CoreTempoTests.Week1MaxBeds + 2 : CoreTempoTests.Week1MaxBeds));
+                Assert.That(tempo.Where(v => !(reasonable && v.EndsWith(": 7 chwil z nowością do 180 min gry (cel 8–14)", StringComparison.Ordinal))), Is.Empty, after.Name);
+                if (reasonable) Assert.That(CoreTempoTests.DayOf(after, "level5"), Is.EqualTo(3), after.Name + ": stopień 5 w dniu 3 (plan: „w okolicy dnia 3”)");
             }
         }
 
@@ -402,6 +471,10 @@ namespace Ogrodek.Tests.Core
             foreach (var run in CoreMapUnlockSimulationTests.Customers) md.Append(Row("przed: klientki #48", run.BuildName, run.Player.Name, run.Sim)).Append('\n');
             md.Append("\n## Start uszczuplony z PR #55 (12 monet)\n\n").Append(Header);
             foreach (var run in Start55) md.Append(Row("start #55", run.BuildName, run.Player.Name, run.Sim)).Append('\n');
+            md.Append("\n## Maraton 6–8 h dziennie (plan 1.0 + W2, " + MarathonDays + " dni)\n\n| Gracz | Poziom 5 (dzień) | Zakupy (dzień) | Miejsca w tyg. 1 | Najwięcej w 7 dniach | Monety D7 / D14 | Sprzedaż (" + MarathonDays + " dni) | Koszyk D14 | Softlock (min) |\n|---|---:|---|---:|---:|---|---:|---:|---:|\n");
+            foreach (var run in Marathons)
+                md.Append("| " + run.Player.Name + " | " + CoreTempoTests.DayOf(run.Sim, "level5") + " | " + Purchases(run.Sim) + " | " + PlacesInWeekOne(run.Sim) + " | " + MostPlacesInSevenDays(run.Sim)
+                    + " | " + EndOfDay(run.Sim, 7).Coins + " / " + EndOfDay(run.Sim, MarathonDays).Coins + " | " + run.Sim.SoldCoins + " | " + EndOfDay(run.Sim, MarathonDays).Basket + " | " + run.Sim.SoftlockMinutes + " |\n");
             md.Append("\n## Inne seedy (plan 1.0): przed → po\n\n| Seed | Gracz | Monety D3: przed → po | Monety D7: przed → po | Sprzedaż w tyg.: przed → po | Zakupy po (dzień) | Koszyk D7 po | Chwile z nowością do 180 min: przed → po | Naruszenia tempa po |\n|---:|---|---|---|---|---|---:|---|---|\n");
             foreach (var run in Seeded)
             {
