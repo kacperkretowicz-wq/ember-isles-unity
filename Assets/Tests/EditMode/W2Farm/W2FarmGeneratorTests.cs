@@ -17,7 +17,7 @@ public sealed class W2FarmGeneratorTests
     [Serializable] sealed class GardenSnapshot { public ObjectSnapshot[] obiekty=null; }
     [Serializable] sealed class ObjectSnapshot
     {
-        public string id=null,asset=null,gaj_w2=null,rola_slotu=null;
+        public string id=null,asset=null,gaj_w2=null,rola_slotu=null,strefa=null;
         public bool chroniony=false,w2_dosadzenie=false;
         public double x=0,y=0,w=0,h=0;
     }
@@ -735,16 +735,52 @@ public sealed class W2FarmGeneratorTests
         Assert.That(stall.w,Is.EqualTo(originalStall.w),"S w");Assert.That(stall.h,Is.EqualTo(originalStall.h),"S h");
         Assert.That(stall.asset,Is.EqualTo(originalStall.asset),"S asset");
         var added=current.Where(o=>o.w2_dosadzenie).ToArray();
-        Assert.That(added.Length,Is.EqualTo(350));
+        Assert.That(added.All(o=>o.id.StartsWith("R13-",StringComparison.Ordinal)||
+            o.id.StartsWith("TARG-",StringComparison.Ordinal)||o.id.Contains("-oprawa-")),Is.True);
+        Assert.That(current.Where(o=>o.rola_slotu=="laka_kwiatowa").All(o=>o.strefa=="LAKA-N"||o.strefa=="LAKA-S"),Is.True);
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
-        foreach(var o in current.Where(o=>!string.IsNullOrEmpty(o.gaj_w2)))
+        foreach(var o in current.Where(o=>o.strefa=="SAD"||o.strefa=="LAKA-N"||o.strefa=="LAKA-S"||o.strefa=="LAS-W"||o.strefa=="LAS-E"))
         {
             var item=built.Items.Single(i=>i.id==o.id);var bounds=W2LayoutValidator.Visible(item,built.Registry);
             foreach(var sign in signs)
                 Assert.That(bounds.Intersects(W2LayoutValidator.Visible(sign,built.Registry)),Is.False,item.id+" zasłania "+sign.id);
         }
-        Assert.That(current.Count(o=>o.rola_slotu=="gaj"||o.rola_slotu=="drzewo_sadu")+
-            built.Items.Count(i=>i.removalKind=="drzewo"),Is.EqualTo(142));
+        Assert.That(current.Count(o=>o.rola_slotu=="drzewo_sadu"),Is.GreaterThanOrEqualTo(18));
+        Assert.That(built.Items.Count(i=>i.removalKind=="drzewo"),Is.EqualTo(10));
+    }
+    [Test] public void R13FunctionalZonesHaveOrchardRowsAndTwoMeadows()
+    {
+        var current=Objects(W2FarmGenerator.Data+"w2.plan.json");
+        Assert.That(current.Where(o=>o.rola_slotu=="drzewo_sadu").All(o=>o.strefa=="SAD"),Is.True);
+        Assert.That(current.Where(o=>o.rola_slotu=="gaj").Select(o=>o.strefa).Distinct(),Is.EquivalentTo(new[]{"LAS-W","LAS-E"}));
+        Assert.That(W2LayoutValidator.Check(built).Pass,Is.True);
+    }
+    [Test] public void R13MarketFurnitureAndShorelinesAreRenderedInPhone()
+    {
+        var current=Objects(W2FarmGenerator.Data+"w2.plan.json");
+        var vendor=built.Items.Single(i=>i.id=="TARG-sprzedawca");
+        var vendorBounds=W2LayoutValidator.Visible(vendor,built.Registry);
+        foreach(var record in current.Where(o=>o.strefa=="TARG-W2"&&o.id!=vendor.id))
+            Assert.That(vendorBounds.Intersects(W2LayoutValidator.Visible(built.Items.Single(i=>i.id==record.id),built.Registry)),Is.False,"sprzedawca / "+record.id);
+        foreach(var o in current.Where(o=>o.strefa=="TARG-W2"||o.id.Contains("-oprawa-")))
+        {
+            var item=built.Items.Single(i=>i.id==o.id);Assert.That(item.visual&&item.visual.enabled,Is.True,o.id);
+            var b=W2LayoutValidator.Visible(item,built.Registry);var camera=built.Root.phoneCamera;
+            var a=camera.WorldToViewportPoint(b.min);var z=camera.WorldToViewportPoint(b.max);
+            Assert.That(a.x,Is.GreaterThanOrEqualTo(24f/1080),o.id);Assert.That(z.x,Is.LessThanOrEqualTo(1-24f/1080),o.id);
+            Assert.That(a.y,Is.GreaterThanOrEqualTo(24f/2340),o.id);Assert.That(z.y,Is.LessThanOrEqualTo(1-24f/2340),o.id);
+        }
+    }
+    [TestCase("TARG-sprzedawca")][TestCase("TARG-nasiona")][TestCase("STAW-1-oprawa-0")]
+    public void R13RejectsInvisibleMarketOrShorelineEquipment(string id)
+    {
+        var visual=built.Items.Single(i=>i.id==id).visual;bool enabled=visual.enabled;
+        try
+        {
+            visual.enabled=false;
+            Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id==id+" widoczne wyposazenie"),Is.True);
+        }
+        finally {visual.enabled=enabled;}
     }
     [Test] public void PhoneGrassCoverageStaysBetween45And60WithoutShadowsOrGroundTints()
     {

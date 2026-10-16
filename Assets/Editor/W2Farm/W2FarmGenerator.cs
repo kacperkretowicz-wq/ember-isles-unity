@@ -179,7 +179,7 @@ namespace Ember.W2Farm
             item.footprint=new Rect((float)o.X,(float)o.Y,(float)o.W,(float)o.H);
             item.locked=(bool?)o.Raw?["zablokowany"]==true||o.State=="zamkniete";
             item.protectedObject=(bool?)o.Raw?["chroniony"]==true;
-            item.landscapeGroup=(string)o.Raw?["gaj_w2"];
+            item.landscapeGroup=(string)o.Raw?["strefa"]??(string)o.Raw?["gaj_w2"];
             item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??(o.Id=="S"?(int?)o.Raw?["od_poziomu"]:null)??0;
             return item;
         }

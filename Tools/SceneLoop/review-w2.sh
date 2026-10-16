@@ -12,6 +12,7 @@ fi
 mkdir -p "$review_out"
 review_out=$(cd "$review_out" && pwd)
 export PYTHONDONTWRITEBYTECODE=1
+python3 Tools/SceneLoop/W2/quality_r13.py "$review_out/r13-zone-lint.json" > "$review_out/r13-zone-lint.log"
 python3 Tools/SceneLoop/W2/quality_r12.py "$review_out/r12-contact-lint.json" > "$review_out/r12-contact-lint.log"
 python3 Tools/SceneLoop/W2/verify.py "$review_out/geometry.json" > "$review_out/geometry.log"
 SCENELINT_OUT="$review_out/csharp-bin" Tools/SceneLint/build.sh \

@@ -11,7 +11,7 @@ namespace Ember.W2Farm
     public static class W2ContactGeometry
     {
         static readonly HashSet<string> Nature=new HashSet<string> {
-            "gaj","krzak","laka_kwiatowa","rabata_kwiatowa","kamien","przeszkoda_do_oczyszczenia","drzewo_sadu","staw_ozdobny","kwiaty_targu" };
+            "gaj","krzak","laka_kwiatowa","rabata_kwiatowa","kamien","przeszkoda_do_oczyszczenia","drzewo_sadu","staw_ozdobny","kwiaty_targu","lawka_stawu","trzciny_stawu","kamien_stawu","wyposazenie_targu","sprzedawca_targu","towar_targu","nasiona_targu" };
         public static double[] Base(JToken o)=>new[]{(double)o["x"],(double)o["y"],(double)o["x"]+(double)o["w"],(double)o["y"]+(double)o["h"]};
         public static bool Overlap(double[] a,double[] b,double pad=0)=>a[0]<b[2]+pad&&a[2]>b[0]-pad&&a[1]<b[3]+pad&&a[3]>b[1]-pad;
         public static double[] Contact(JToken o,AssetRegistry registry)

@@ -107,6 +107,7 @@ namespace Ember.W2Farm
                 Check((string)o["id"]+" kadr",fits,"pełny obrys/alfa w telefonie 1080×2340, margines 18 px");
             }
             report.Findings.AddRange(W2ContactGeometry.Validate(p,registry).Findings);
+            report.Findings.AddRange(W2ZoneContract.Validate(p,registry).Findings);
             return report;
         }
         static double[] Position(JToken o)

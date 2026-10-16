@@ -27,9 +27,9 @@ def compare(left,right,path):
 
 def check_editmode(xml):
     assert xml.attrib.get('result')=='Passed' and int(xml.attrib.get('failed',0))==0,xml.attrib
-    assert int(xml.attrib.get('total',0))>=59,xml.attrib
+    assert int(xml.attrib.get('total',0))>=64,xml.attrib
     cases=xml.findall(".//test-suite[@type='TestFixture'][@name='W2FarmGeneratorTests']//test-case")
-    assert len(cases)>=59 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r12'
+    assert len(cases)>=64 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r13'
     methods={c.attrib.get('methodname') for c in cases}
     assert {'UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
             'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
@@ -54,7 +54,10 @@ def check_editmode(xml):
             'R11RejectsLockWithoutVisibleParcelTrace',
             'R12RejectsFloatingOrMissingContactShadow',
             'R12GroundTextureNeverOccupiesMeasuredGrass',
-            'R12MarketIsASeparateEarlyLockedPlaceWithAccess'}<=methods,methods
+            'R12MarketIsASeparateEarlyLockedPlaceWithAccess',
+            'R13FunctionalZonesHaveOrchardRowsAndTwoMeadows',
+            'R13MarketFurnitureAndShorelinesAreRenderedInPhone',
+            'R13RejectsInvisibleMarketOrShorelineEquipment'}<=methods,methods
 
 
 def check_render_identity(out):

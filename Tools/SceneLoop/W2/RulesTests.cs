@@ -78,6 +78,31 @@ static class W2RulesTests
             var shrubs=p["layout_ogrodu"]["obiekty"].Where(v=>(string)v["rola_slotu"]=="krzak").Take(2).ToArray();
             shrubs[1]["x"]=shrubs[0]["x"].DeepClone();shrubs[1]["y"]=shrubs[0]["y"].DeepClone();
         },"podstawy bez nakladania");
+        ContractBroken("r13 brak stref odrzucony",p=>p.Remove("strefy_r13"),"strefy funkcjonalne");
+        ContractBroken("r13 rozsyp kwiatow odrzucony",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="laka_kwiatowa");o["x"]=10;o["y"]=40;
+        },"kwiaty tylko na lakach");
+        ContractBroken("r13 las na polanie odrzucony",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="gaj");o["x"]=30;o["y"]=30;
+        },"las tylko na skrajach");
+        ContractBroken("r13 nieregularny sad odrzucony",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="drzewo_sadu");o["x"]=(double)o["x"]+.4;
+        },"sad w rzedach");
+        ContractBroken("r13 gaszcz stawu odrzucony",p=> {
+            var pond=p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="STAW-1");
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rola_slotu"]=="krzak");o["x"]=(double)pond["x"]+1;o["y"]=(double)pond["y"]+1;
+        },"spokojne stawy");
+        ContractBroken("r13 przypadkowe drzewo dzialki odrzucone",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].First(v=>(string)v["rodzaj_przeszkody"]=="drzewo");
+            ((JObject)o).Remove("oczyszczanie");o["rola_slotu"]="gaj";
+        },"drzewa na dzialkach usuwalne");
+        ContractBroken("r13 brak sprzedawcy odrzucony",p=>p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="TARG-sprzedawca").Remove(),"duzy wyposazony targ");
+        ContractBroken("r13 maly targ odrzucony",p=>p["strefa_targu"]["wielokat"]=JArray.Parse("[[0,0],[1,0],[1,1],[0,0]]"),"duzy wyposazony targ");
+        ContractBroken("r13 targ poza kadrem odrzucony",p=>p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="TARG-nasiona")["x"]=-100,"caly targ w kadrze");
+        ContractBroken("r13 sprzedawca w meblu odrzucony",p=> {
+            var v=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="TARG-sprzedawca");
+            var t=p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="TARG-stol");v["x"]=t["x"].DeepClone();v["y"]=t["y"].DeepClone();
+        },"sprzedawca bez przesloniec");
         var w1=PlanLogicValidator.Validate(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.plan.json"),AssetRegistry.Parse(File.ReadAllText("Tools/SceneLoop/Composition/w1-r6.registry.json")));
         Record("W1 r6 bez regresji",w1.Pass,w1.Findings.Count);
         void Broken(string name,string key,JToken value,string id)

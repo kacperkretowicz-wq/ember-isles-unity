@@ -1,3 +1,51 @@
+# W2 — r13: strefy i duży zachodni targ (offline, bez Unity)
+
+Bieżący generator nakłada `layout_r13.py` na przypięte źródła r8 i wcześniejsze
+korekty geometrii. Jeden sad owocowy w dokładnych rzędach, dwie łąki, las
+liściasty/iglasty gęstniejący na zachodnim i wschodnim skraju, dwie jawne polany,
+spokojne stawy z ławką, kamieniem i trzcinami. Nadmiarowe nasadzenia i stare
+powiązania są zachowane w `w2_odlozone` oraz `r13_sloty_zrodlowe`. W działkach
+stoją wyłącznie jawne przeszkody z oryginalnej pięćdziesiątki.
+
+Targ: duży brukowany plac, cały w stałym kadrze, oryginalny W4 bez beczek,
+Zdzisław jako sprzedawca, dwie skrzynki towaru, skrzynia nasion, ławka/stół i
+kwietne donice. Kłódka **2** w głębi kadru, przed działkami **8–27**. Bruk jest
+częścią rzeczywistej powierzchni dróg i unii pokrycia; nie maskujemy go jako
+trawy. S zachowuje (-12,75; 0), skalę i odsunięcie od domu. Mechanika sprzedaży
+pozostaje poza sceną budowy.
+
+`r13_assets.py` zapisuje niewielką pochodną trzcin z własnej geometrii wektorowej
+(`reeds-r13.svg`, kontur #5c3d2e). Osobna pochodna tej samej ławki służy
+odpoczynkowi nad wodą; oryginalny importer i reguła mebli przy stole nie zmieniają
+się. Pozostałe nowe wpisy rejestru wskazują istniejące oryginały z pochodzeniem
+/hash/GUID. Bez AI, pakietów i kredytów.
+
+```bash
+python3 Tools/SceneLoop/W2/prepare.py
+python3 Tools/SceneLoop/W2/verify.py /tmp/r13-geometry.json
+python3 Tools/SceneLoop/W2/quality_r12.py /tmp/r13-contact.json
+python3 Tools/SceneLoop/W2/quality_r13.py /tmp/r13-zones.json
+python3 Tools/SceneLoop/W2/compile.py /tmp/r13-compile --rules
+python3 -m unittest discover -s Tools/SceneLoop/W2/tests
+python3 Tools/SceneLoop/W2/audit_r13.py /workspace/koordynacja/review/w2-budowa/r13-audyt
+```
+
+`W2ZoneContract` i niezależny Python odrzucają rozsyp kwiatów, drugi/krzywy sad,
+las na polanach, gąszcz przy stawie, przypadkowe drzewa w działkach, mały targ,
+brak sprzedawcy/towaru/nasion/donic i obcięcie wyposażenia. `W2ContactGeometry`
+obejmuje także całe nowe wyposażenie targu i stawów. LayoutValidator sprawdza
+jego rzeczywistą aktywność i alfę w kadrze. Nowa bramka wymaga **64 EditMode**;
+historyczne r12c **59/59** nie odbiera r13. W tym zadaniu wyłącznie kompilujemy
+testy silnika. Odbiór Unity i wyglądu zostaje u koordynatora.
+
+Audyt r12c, kadry przed/po 3×, porównania R04/R01/JS i wyniki offline:
+`/workspace/koordynacja/review/w2-budowa/r13-audyt/`. Podgląd PIL jest jawnie
+opisany; nie stanowi nowego renderu Unity. Kamera, rdzeń 6/36/stół, poziomy,
+50 przeszkód (35/15/25 w danych), W1, mapa v3, sceny i prefab są chronione.
+
+Poniżej historia wcześniejszych rund; dawne liczby nasadzeń i grup nie są
+kontraktem bieżącej kompozycji r13.
+
 # W2 — r12: jakość z bliska, bez Unity
 
 Bieżące zlecenie 16.10 22:36–22:39 zastępuje wcześniejsze L1 straganu: osobny

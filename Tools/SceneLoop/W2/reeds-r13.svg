@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+<ellipse cx="98.0" cy="207.0" rx="68.0" ry="17.0" fill="#789556" stroke="none" stroke-width="0"/>
+<polyline points="70,204 61,87" fill="none" stroke="#5c3d2e" stroke-width="7"/>
+<polyline points="69,202 60,87" fill="none" stroke="#728c49" stroke-width="3"/>
+<rect x="54" y="42" width="14" height="49" rx="7" fill="#997047" stroke="#5c3d2e" stroke-width="3"/>
+<polyline points="58,49 58,81" fill="none" stroke="#c69c60" stroke-width="2"/>
+<polyline points="92,204 99,55" fill="none" stroke="#5c3d2e" stroke-width="7"/>
+<polyline points="91,202 98,55" fill="none" stroke="#728c49" stroke-width="3"/>
+<rect x="92" y="10" width="14" height="49" rx="7" fill="#997047" stroke="#5c3d2e" stroke-width="3"/>
+<polyline points="96,17 96,49" fill="none" stroke="#c69c60" stroke-width="2"/>
+<polyline points="120,204 133,103" fill="none" stroke="#5c3d2e" stroke-width="7"/>
+<polyline points="119,202 132,103" fill="none" stroke="#728c49" stroke-width="3"/>
+<rect x="126" y="58" width="14" height="49" rx="7" fill="#997047" stroke="#5c3d2e" stroke-width="3"/>
+<polyline points="130,65 130,97" fill="none" stroke="#c69c60" stroke-width="2"/>
+<polygon points="79,211 38,127 53,142 91,211" fill="#88a957" stroke="#5c3d2e" stroke-width="2"/>
+<polygon points="91,214 130,117 132,143 104,211" fill="#88a957" stroke="#5c3d2e" stroke-width="2"/>
+<polygon points="56,207 28,157 45,165 67,210" fill="#88a957" stroke="#5c3d2e" stroke-width="2"/>
+<polygon points="116,210 164,152 154,179 131,212" fill="#88a957" stroke="#5c3d2e" stroke-width="2"/>
+</svg>

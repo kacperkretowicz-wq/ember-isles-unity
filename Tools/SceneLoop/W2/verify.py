@@ -64,11 +64,11 @@ def verify():
     archived={o['id'] for o in p['w2_odlozone']}
     check('all r8 identities retained or archived',source_ids<={o['id'] for o in objects}|archived)
     added=[o for o in objects if o['id'] not in source_ids]
-    check('only explicit landscape additions',len(added)==356 and len(objects)<=1310 and all((o.get('w2_dosadzenie') and o['typ']=='dekoracja') or o['id'] in {'TARG-lock','TARG-lawka','TARG-stol','TARG-kwiaty-1','TARG-kwiaty-2','TARG-kwiaty-3'} for o in added))
+    check('only explicit landscape additions',0<len(added)<=1800 and len(objects)<=2200 and all(o['id'].startswith(('R13-','TARG-','STAW-1-oprawa-','STAW-2-oprawa-')) for o in added))
     original={o['id']:o for o in source['layout_ogrodu']['obiekty']}
     check('protected core unchanged',all(all(o.get(k)==original[o['id']].get(k) for k in ('x','y','w','h','asset','chroniony')) for o in objects if o.get('chroniony')))
     check('GH archived with exact source geometry',any(o['id']=='GH' and all(o.get(k)==original['GH'].get(k) for k in ('x','y','w','h','asset')) for o in p['w2_odlozone']) and 'GH' not in ids)
-    check('30 landscape replacements and remnants archived',len(archived)==32 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
+    check('30 landscape replacements and remnants archived',len(archived)>=32 and len([o for o in objects if o.get('zastepuje_dekoracje')])==30)
     check('remnant W7-drogowskaz archived exactly',original['W7-drogowskaz'] in p['w2_odlozone'] and 'W7-drogowskaz' not in ids)
     check('r8 schedule exact',p['harmonogram_odblokowan']==read(HERE/'Source/r8/harmonogram-r8.json'))
     check('r8 bed catalogue exact',p['rabaty_katalog']==source['rabaty_katalog'])
@@ -130,20 +130,9 @@ def verify():
     check('no foreground sprite bounds cover west stall',not blockers,str(blockers))
     check('no activity before unlock',all(o['zablokowany'] and o['stan']=='zamkniete' and not any(o['aktywnosc_przed_odblokowaniem'].values()) for o in lots))
     check('no barn art',not any('barn' in o.get('asset','').lower() for o in objects))
-    # Screen-space cluster radius is a visual constraint beyond base collisions.
-    groups=Counter(o.get('gaj_w2') for o in objects if o.get('rola_slotu')=='gaj')
-    check('14 compact groves / removable tree substitution',len(groups)==14 and sum(groups.values())==115 and all(4<=n<=13 for n in groups.values()))
-    source_centres={g['id']:tuple(sum(project(center(original[i]))[k] for i in g['obiekty'])/len(g['obiekty']) for k in (0,1)) for g in p['krajobraz_r8']['gaje']}
-    source_centres.update({k:tuple(v) for k,v in p['w2_budowa']['kepy_podszytu'].items()})
-    check('seven low planting islands',len(p['w2_budowa']['kepy_podszytu'])==7)
-    # R12 replaces identical radial clumps/open wedges with independent,
-    # contact-safe planting. Require real species diversity and bounded spread.
-    for role,radius in CLUSTERS:
-        members=[o for o in objects if o.get('rola_slotu')==role]
-        distances=[math.dist(project(center(o)),source_centres[o['gaj_w2']]) for o in members]
-        check('bounded natural spread '+role,max(distances)<radius+14.1,str(max(distances)))
-        if role in ('gaj','krzak','laka_kwiatowa'):
-            check('mixed existing variants '+role,len({o['rejestr'] for o in members})>=3)
+    from quality_r13 import inspect as zone_inspect
+    zones=zone_inspect(p,r)
+    check('r13 functional zones, orchard rows, clearings and large market',not zones,str(zones[:5]))
     from quality_r12 import inspect
     quality=inspect(p,r,m)
     check('r12 contact/terrain/roads/fences/market',not quality,str(quality[:3]))

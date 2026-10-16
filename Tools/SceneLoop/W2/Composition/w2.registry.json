@@ -1409,6 +1409,316 @@
       "warstwa": "World",
       "ysort": true,
       "guid": "005da60cc8225e04494b444647551888"
+    },
+    {
+      "id": "r13-crate",
+      "nazwa": "r13-crate",
+      "sprite": "Assets/ImportedEmber/decorations_harvest_crate_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        94,
+        74
+      ],
+      "alfa_px": [
+        4,
+        4,
+        89,
+        69
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.24
+      },
+      "pivot": [
+        0.5,
+        0.05405405405405406
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.7,
+        0.5
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "876a5a78ab81dc74f91c16c4333c3f4b",
+      "pochodzenie_r13": {
+        "asset": "Assets/ImportedEmber/decorations_harvest_crate_default.png",
+        "sha256": "13ad8de4c171c260d17c551e45eb5a93267db7524b3edf9f65641953b01bae27",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-seeds",
+      "nazwa": "r13-seeds",
+      "sprite": "Assets/ImportedEmber/decorations_seed_chest_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        94,
+        88
+      ],
+      "alfa_px": [
+        4,
+        4,
+        89,
+        83
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.24
+      },
+      "pivot": [
+        0.5,
+        0.045454545454545456
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.65,
+        0.5
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "59db7089607ab254eb10e4d81aed08dc",
+      "pochodzenie_r13": {
+        "asset": "Assets/ImportedEmber/decorations_seed_chest_default.png",
+        "sha256": "9b21aba4329a31ab441275ff1d3b602cff23173d0cd891d774ce8066a08a938f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-pot",
+      "nazwa": "r13-pot",
+      "sprite": "Assets/ImportedEmber/decorations_planter_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        96,
+        108
+      ],
+      "alfa_px": [
+        4,
+        4,
+        91,
+        103
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.14
+      },
+      "pivot": [
+        0.5,
+        0.037037037037037035
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4,
+        0.4
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6a3de85ef4fb9a7438c83b139c2b2b6f",
+      "pochodzenie_r13": {
+        "asset": "Assets/ImportedEmber/decorations_planter_default.png",
+        "sha256": "55899c0bfe42b80dd62b1c7d448ab8d97fc0d1cfbfedf1932dddb4652e0b4da0",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-vendor",
+      "nazwa": "r13-vendor",
+      "sprite": "Assets/ImportedEmber/a5-zdzislaw-whole.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        160,
+        160
+      ],
+      "alfa_px": [
+        41,
+        21,
+        104,
+        144
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.17
+      },
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.3,
+        0.3
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "95430fa24d490f34b85197d43c92c765",
+      "pochodzenie_r13": {
+        "asset": "Assets/ImportedEmber/a5-zdzislaw-whole.png",
+        "sha256": "6629c47b401d19ea58c87e166bad5191c21e365f2091ac42eb619337c3b34bae",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-conifer",
+      "nazwa": "r13-conifer",
+      "sprite": "Assets/ImportedEmber/conifer.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        226,
+        282
+      ],
+      "alfa_px": [
+        4,
+        4,
+        221,
+        277
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.25
+      },
+      "pivot": [
+        0.5,
+        0.014184397163120567
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.28,
+        0.28
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "c5d216642ef0d514fa96cb83b1840d65",
+      "pochodzenie_r13": {
+        "asset": "Assets/ImportedEmber/conifer.png",
+        "sha256": "5a54fa7b0c9153df31b802501a17b9255b5dd6c06b6deb0d83ef9abedbeedf8f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-park-bench",
+      "nazwa": "r13-park-bench",
+      "sprite": "Assets/Scenes/W2/Generated/park-bench-r13.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        140,
+        136
+      ],
+      "alfa_px": [
+        4,
+        4,
+        135,
+        131
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.22
+      },
+      "pivot": [
+        0.536,
+        0.294
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.04,
+        0.51
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "d3758f5f6e49c5879bc4f5d9e969cc4d",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/park-bench-r13.png",
+        "sha256": "3b64ecc0bfc19ac9f3be551a13c9dfe54fb71a138aad022146396680c6e9aa09",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      }
+    },
+    {
+      "id": "r13-rush",
+      "nazwa": "r13-rush",
+      "sprite": "Assets/Scenes/W2/Generated/reeds-r13.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        192,
+        256
+      ],
+      "alfa_px": [
+        27,
+        9,
+        166,
+        224
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.17
+      },
+      "pivot": [
+        0.5,
+        0.12109375
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.38,
+        0.38
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "079ea3dd3a4aff505d264ac385e96a14",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/reeds-r13.png",
+        "sha256": "0371dc2377dcf3ff14265f7df7f53cf792dc5930de03068e7b7c490bc1781b97",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false,
+        "zrodlo": "Tools/SceneLoop/W2/reeds-r13.svg",
+        "metoda": "proceduralna geometria wektorowa; zgoda r13 22:44, 0 kredytów"
+      }
     }
   ]
 }

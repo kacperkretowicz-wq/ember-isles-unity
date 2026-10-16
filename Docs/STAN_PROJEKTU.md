@@ -1,7 +1,16 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 16.10.2026 — W2 r12b: naprawiona obsługa opcjonalnego levelNumber w snapshocie; audyt referencji i kompilacja offline PASS, odbiór Unity otwarty. Architektura mapy v3 nadal zatwierdzona i nietknięta.
+> Ostatnia aktualizacja: 17.10.2026 — W2 r13: strefy, polany i duży brukowany targ; offline PASS, odbiór Unity/wyglądu otwarty. W1 i architektura mapy v3 nietknięte.
+
+## 17.10.2026 — W2 r13: strefy i duży plac targowy (offline PASS; bez Unity)
+
+- Historyczny odbiór r12c: **59/59, 0 FAIL, 56,21% trawy**, nadal NIE dla Kacpra. Przed edycją: własna ocena r12c i kadry 2–3×; po: 9 par kadrów 3× i porównania R04/R01/JS w `/workspace/koordynacja/review/w2-budowa/r13-audyt/`. To nowy podgląd **PIL**, nie render Unity; samoocena układu 5→8/10 nie jest odbiorem.
+- Generator: **20 owocowych drzew** w jednym sadzie w dokładnych rzędach, **2 łąki (17+24 kęp)**, las liściasty/iglasty gęstniejący na skrajach, dwie jawne polany. Każdy staw: otwarte otoczenie, dwie kępy trzcin, kamień i ławka. Zbędny rozsyp i stare powiązania zachowane w archiwum planu; w działkach tylko jawne przeszkody z oryginalnej pięćdziesiątki.
+- Targ: **127,935 kratek²**, bruk, oryginalny W4 bez beczek, widoczny sprzedawca, dwie skrzynki plonów, nasiona, ławka/stół i donice, kłódka **L2** odsunięta od krawędzi, dojście z zachodniej drogi. Pełna sylwetka sprzedawcy wolna od wyposażenia; kontakt/teren/drogi/płoty objęte walidacją. Bruk liczony do zajętego terenu, nie jako tint trawy. Nowe trzciny z geometrii wektorowej #5c3d2e; pozostałe grafiki istniejące, oryginały/importery bez zapisu.
+- Nowe offline: geometria **411/411**, PlanLogic **5222 PASS / 0 FAIL**, C# **44/44**, Python W2 **61/61**, upstream **56+9**, korpus **14/14**, lint etapy 0/1 **0 FAIL** (1708/0 ostrzeżeń źródłowych), kontakt i strefy **0 FAIL**, kompilacja **6 assemblies**. Trawa PIL **48,343186%** w całym 1080×2340. Nowe regresje obejmują strefy, rzędy sadu, gąszcz przy wodzie, losowe drzewa działek, wielkość/wyposażenie/kadr targu i przesłoniętą postać.
+- Ochrona: **4718 SHA256** pozostałych plików bez zmiany, w tym **3327 plików chronionych**; **131 pełnych rekordów rdzenia**, kamera, geometria/poziomy/ceny 20 działek i koszty 50 przeszkód bez zmiany. W1/v3, `.unity/.prefab` i oryginały bez zapisu; `git diff --check` PASS.
+- **Unity nie uruchamiano. 64 EditMode tylko skompilowano**; nowy LayoutValidator sceny, XML/render/save/reload/prefab i akceptacja wyglądu do koordynatora. Bramka odrzuca historyczne 59/59 jako odbiór r13. Bez commit/push/merge, pakietów, kredytów i odczytu danych logowania. Backup: `r13-audyt/before/`; wyniki `WYNIKI_FINALNE.json`, ocena `AUDYT.md`; dopisano nadrzędny STATUS.md.
 
 ## 16.10.2026 — W2 r12b: null Unity w snapshocie referencji (offline PASS)
 

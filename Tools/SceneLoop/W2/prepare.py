@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministyczna budowa r12 na danych r8. Bez zmian W1/v3 i oryginałów.
+"""Deterministyczna budowa r13 na danych r8. Bez zmian W1/v3 i oryginałów.
 
 Python/Pillow przygotowuje dane i powierzchnie; C# W2FarmGenerator tworzy natywne
 obiekty sceny/prefabu. Bez AI, pakietów, Unity, losowego stanu globalnego i sekretów.
@@ -321,6 +321,9 @@ def compose():
     plan['w2_budowa'].update(runda=11,poziomy='kolejno według odległości w kratkach od środka rdzenia (10,10); minima i harmonogram r8 zachowane')
     from layout_r12 import refine
     refine(plan, registry)
+    from layout_r13 import refine as zone_layout
+    zone_layout(plan, registry)
+    moves=[{'id':o['id'],'po':list(center(o)),'strefa':o.get('strefa')} for o in plan['layout_ogrodu']['obiekty'] if o.get('strefa')]
     return plan, registry, moves
 
 
@@ -399,6 +402,8 @@ def bake_roads(plan):
             corners=[(aa[0]-uy*hw,aa[1]+ux*hw),(bb[0]-uy*hw,bb[1]+ux*hw),
                      (bb[0]+uy*hw,bb[1]-ux*hw),(aa[0]+uy*hw,aa[1]-ux*hw)]
             draw.polygon([pixel(q) for q in corners], fill=255)
+    # The market is a physical paved surface in the coverage union, not grass tint.
+    ImageDraw.Draw(wide).polygon([pixel(q) for q in plan['strefa_targu']['wielokat']], fill=255)
     # R7 calls for a shared soft outer edge at the full phone's scale, not a
     # staircase of .125-tile corners. The centre/width of the ribbon is unchanged.
     mask=ImageChops.lighter(wide.filter(ImageFilter.GaussianBlur(3.0)),
@@ -415,6 +420,14 @@ def bake_roads(plan):
     inner=mask.filter(ImageFilter.MinFilter(3))
     rim=ImageChops.subtract(mask,inner)
     texture.paste((136,112,75,255),(0,0),rim)
+    plaza=Image.new('L',size);ImageDraw.Draw(plaza).polygon([pixel(q) for q in plan['strefa_targu']['wielokat']],fill=255)
+    paving=Image.new('RGBA',size,'#D8C28F');pd=ImageDraw.Draw(paving)
+    bounds=plaza.getbbox();rng=random.Random('r13-market-paving')
+    for row,y in enumerate(range(bounds[1]-18,bounds[3]+18,18)):
+        for x in range(bounds[0]-36,bounds[2]+36,36):
+            xx=x+(18 if row%2 else 0);colour=rng.choice(['#D8C28F','#DECBA0','#D3BD8D','#DCC79B'])
+            pd.polygon([(xx,y),(xx+18,y+9),(xx,y+18),(xx-18,y+9)],fill=colour,outline='#BDA778')
+    texture.paste(paving,(0,0),plaza)
     texture.putalpha(mask)
     path=ART/'roads.png';texture.save(path);sprite_meta(path,PPU)
     return {'asset':str(path.relative_to(ROOT)),'center':[(left+right)/2,(bottom+top)/2],
@@ -454,7 +467,7 @@ def bake_ground(plan,roads):
         d.ellipse((x-rx,y-ry,x+rx,y+ry),fill=(119,153,85,22 if role=='gaj' else 45))
     patch=patch.filter(ImageFilter.GaussianBlur(7));im=Image.alpha_composite(im,patch)
     d=ImageDraw.Draw(im)
-    d.polygon([pixel(q) for q in plan['strefa_targu']['wielokat']],fill='#D8C28F')
+    # Market paving is baked with roads and counted as occupied.
     # Sparse blades, small and low contrast; not uniform decorations.
     for _ in range(3500):
         x=rng.randrange(w);y=rng.randrange(h)
@@ -471,7 +484,7 @@ def bake_shadows(registry):
     Source pixels, importers and pivots remain immutable.
     """
     result={}
-    flat={'w2-9','w2-21','w2-23','w2-24','w2-25','r6-asset-27','r6-asset-28','r6-asset-29','r7-asset-32','r7-asset-33'}
+    flat={'r13-rush','r13-crate','r13-seeds','w2-9','w2-21','w2-23','w2-24','w2-25','r6-asset-27','r6-asset-28','r6-asset-29','r7-asset-32','r7-asset-33'}
     trunks={'w2-19','w2-22','w2-26','w2-20','r7-asset-34','r7-asset-35'}
     for e in registry['assety']:
         if not e.get('sprite') or not e.get('do_sceny') or e['id']=='stragan-archiwalny-r6':continue
@@ -568,7 +581,7 @@ def main():
               'roads':roads,'ground':ground,'shadows':shadows,'moves':moves,
               'shadow_reference':'/workspace/hayday/POMIARY.md §11',
               'r8_inputs':read(HERE/'Source/r8/pochodzenie.json'),
-              'notes':'W2 r12 na r8: kontakt rzeczywistej alfy, mieszane warianty, bezkolizyjne podstawy i płoty na krawędziach; zachodni plac targowy Locked L2; bez W1/v3, Unity i akceptacji wyglądu.'}
+              'notes':'W2 r13 na r8: funkcjonalne strefy, jeden sad w rzędach, dwie łąki, spokojne stawy, lasy na skrajach; duży brukowany targ Locked L2 ze sprzedawcą i towarem. Kontakt dolnej alfy, bez kolizji podstaw/dróg; W1/v3 i kamera bez zmian. Bez Unity i akceptacji wyglądu.'}
     write(DATA/'build.json',manifest)
     print(f'W2: {len(p["layout_ogrodu"]["obiekty"])} rekordów, {len(moves)} przesunięć zieleni, {len(shadows)} masek cieni')
 
