@@ -1,0 +1,24 @@
+PASS isolated profile selected before Play Mode
+PASS cooldown permits next natural observation
+PASS natural observation starts 0
+PASS left/right side preserved
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS cooldown permits next natural observation
+PASS natural observation starts 1
+PASS left/right side preserved
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS cooldown permits next natural observation
+PASS natural observation starts 2
+PASS left/right side preserved
+PASS public request respects 36 second cooldown
+PASS enable cannot reset cooldown
+PASS presentation does not change full garden save JSON
+PASS normal profile bytes unchanged
+Passed=True
+Failure=
+maxRoot=0
+maxFoot=0,006864309
+maxWritingContact=0
+frames=726

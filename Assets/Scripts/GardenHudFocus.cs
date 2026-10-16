@@ -97,7 +97,7 @@ public sealed class GardenHudFocus : MonoBehaviour
         KeepPersistentUiAboveDrawers();
         DrawerControlsSuppressed = drawer;
         SetControls(selectionVisibility, !drawer);
-        SetControls(taskVisibility, !drawer);
+        SetControls(taskVisibility, false);
         SetControls(weatherVisibility, !drawer);
         SetControls(waterVisibility, !drawer);
         SetControls(harvestVisibility, !drawer);
@@ -138,39 +138,48 @@ public sealed class GardenHudFocus : MonoBehaviour
     {
         Initialize();
         if (!garden || !garden.safeArea) return;
+        var scaler = garden.hud.GetComponent<UnityEngine.UI.CanvasScaler>();
+        if(scaler) scaler.referenceResolution = new Vector2(Screen.width / (float)Mathf.Max(1, Screen.height) > .65f ? 768 : 540, 960);
+        Canvas.ForceUpdateCanvases();
         previousSafeSize = garden.safeArea.rect.size;
-        float width = Mathf.Min(514f, Mathf.Max(320f, previousSafeSize.x - 20f));
+        float heightFit = Mathf.Min(1f, previousSafeSize.y / 960f);
+        float width = Mathf.Min(514f * heightFit * heightFit, Mathf.Max(1f, previousSafeSize.x - 20f));
         float currencyFit = Mathf.Min(1, width / 514f);
-        Place(currencyRow, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -10), new Vector2(514, 64));
-        if (currencyRow) currencyRow.localScale = Vector3.one * currencyFit;
-        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 64));
+        Place(currencyRow, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -10), new Vector2(514, 50));
+        if (currencyRow) { currencyRow.localScale = Vector3.one * currencyFit;
+            foreach(var panel in currencyRow.GetComponentsInChildren<RoundedGardenPanel>(true)) { var rect=panel.transform as RectTransform; if(rect && rect!=currencyRow) rect.sizeDelta=new Vector2(rect.sizeDelta.x,50); }
+        }
+        Place(navigationRow, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(width, 56));
         if (navigationButtons != null)
             for (int i = 0; i < navigationButtons.Length; i++) {
                 Place(navigationButtons[i], Vector2.one * .5f, Vector2.one * .5f,
                     new Vector2((i + .5f - navigationButtons.Length * .5f) * width / navigationButtons.Length, 0),
-                    new Vector2(width / navigationButtons.Length - 6, 64));
+                    new Vector2(width / navigationButtons.Length - 6, 56));
                 if (navigationTexts[i]) navigationTexts[i].rectTransform.sizeDelta = new Vector2(width / navigationButtons.Length - 12, 24);
             }
-        float actionWidth = (width - 12f) * .5f;
-        Place(waterRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2(-(actionWidth + 12f) * .5f, 104), new Vector2(actionWidth, 64));
-        Place(harvestRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2((actionWidth + 12f) * .5f, 104), new Vector2(actionWidth, 64));
-        Place(selectedBed, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 141), new Vector2(width, 52));
-        if (garden.bedLabel) garden.bedLabel.rectTransform.sizeDelta = new Vector2(width - (speciesRect ? 110 : 28), 24);
-        if (garden.actionLabel) garden.actionLabel.rectTransform.sizeDelta = new Vector2(width - 28, 23);
-        if (speciesRect) speciesRect.anchoredPosition = new Vector2(width * .5f - 49, 4);
+        float actionWidth = Mathf.Min(156f, (width - 12f) * .5f);
+        Place(waterRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2(-(actionWidth + 12f) * .5f, 90), new Vector2(actionWidth, 52));
+        Place(harvestRect, new Vector2(.5f, 0), Vector2.one * .5f, new Vector2((actionWidth + 12f) * .5f, 90), new Vector2(actionWidth, 52));
+        Place(selectedBed, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 120), new Vector2(Mathf.Min(390f, width), 66));
+        if (garden.bedLabel) garden.bedLabel.rectTransform.sizeDelta = new Vector2(Mathf.Min(390f, width) - (speciesRect ? 110 : 28), 24);
+        if (garden.actionLabel) garden.actionLabel.rectTransform.sizeDelta = new Vector2(Mathf.Min(390f, width) - 28, 40);
+        if (garden.bedLabel) garden.bedLabel.rectTransform.anchoredPosition = new Vector2(-45, 20);
+        if (garden.actionLabel) { garden.actionLabel.rectTransform.anchoredPosition = new Vector2(0, -10); garden.actionLabel.horizontalOverflow=UnityEngine.HorizontalWrapMode.Wrap; }
+        if (speciesRect) { speciesRect.anchoredPosition = new Vector2(Mathf.Min(390f, width) * .5f - 49, 20); speciesRect.sizeDelta=new Vector2(86,26); }
 
         float taskWidth = width - 112;
         Place(taskChip, new Vector2(.5f, 1), Vector2.one * .5f, new Vector2(-56, -112), new Vector2(taskWidth, 44));
         if (taskHitArea) { taskHitArea.anchorMin = taskHitArea.anchorMax = Vector2.one * .5f; taskHitArea.anchoredPosition = Vector2.zero; taskHitArea.sizeDelta = new Vector2(taskWidth, 64); }
         if (garden.journal && garden.journal.progressHint)
             garden.journal.progressHint.rectTransform.sizeDelta = new Vector2(taskWidth - 16, 40);
-        Place(weatherRect, new Vector2(.5f, 1), Vector2.one * .5f, new Vector2(width * .5f - 50, -112), new Vector2(100, 64));
-        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -154), new Vector2(width - 20, 58));
+        Place(weatherRect, new Vector2(.5f, 1), Vector2.one * .5f, new Vector2(width * .5f - 50, -88), new Vector2(100, 48));
+        Place(statusCard, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -120), new Vector2(width - 20, 58));
         if (garden.statusLabel) garden.statusLabel.rectTransform.sizeDelta = new Vector2(width - 42, 52);
-        if (waterText) waterText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
+        if (waterText) waterText.rectTransform.sizeDelta = new Vector2(actionWidth - 44, 48);
         if (harvestText) harvestText.rectTransform.sizeDelta = new Vector2(actionWidth - 72, 56);
-        if (waterIcon) waterIcon.anchoredPosition = new Vector2(-(actionWidth * .5f - 34), 0);
+        if (waterIcon) waterIcon.anchoredPosition = new Vector2(-(actionWidth * .5f - 24), 0);
         if (harvestIcon) harvestIcon.anchoredPosition = new Vector2(-(actionWidth * .5f - 34), 0);
+        SetControls(taskVisibility, false);
         FitStatusCard();
         KeepPersistentUiAboveDrawers();
     }
@@ -222,7 +231,7 @@ public sealed class GardenHudFocus : MonoBehaviour
     {
         if (taskButton && listening) taskButton.onClick.RemoveListener(OpenChronicle);
         listening = false;
-        SetControls(selectionVisibility, true); SetControls(taskVisibility, true);
+        SetControls(selectionVisibility, true); SetControls(taskVisibility, false);
         SetControls(weatherVisibility, true); SetControls(waterVisibility, true); SetControls(harvestVisibility, true);
         if (statusVisibility) { statusVisibility.alpha = 1; statusVisibility.interactable = false; statusVisibility.blocksRaycasts = false; }
         DrawerControlsSuppressed = false;

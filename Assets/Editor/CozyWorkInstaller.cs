@@ -12,6 +12,6 @@ public static class CozyWorkInstaller
         if(!rig.tool||!rig.tool.sprite)throw new InvalidOperationException("Watering tool must have an imported sprite before wiring gameplay.");
         Undo.RecordObject(rig.tool.transform,"Reference tool size");rig.tool.transform.localScale=Vector3.one*(.32f/(rig.tool.sprite.bounds.size.y*Mathf.Abs(rig.toolSocket.lossyScale.y)));EditorUtility.SetDirty(rig.tool.transform);
         Undo.RecordObject(garden,"Use reference player watering");garden.cozyPlayerWork=work;EditorUtility.SetDirty(garden);EditorUtility.SetDirty(work);EditorSceneManager.MarkSceneDirty(garden.gameObject.scene);EditorSceneManager.SaveScene(garden.gameObject.scene);
-        return "Actual WaterSelected now delegates travel/preparation/pour/return to the reference rig and commits care only after successful presentation.";
+        return "Reference rig presents WaterSelected after NativeGarden has committed care. A missing path does not roll that commit back.";
     }
 }

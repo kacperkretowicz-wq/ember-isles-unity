@@ -1,0 +1,30 @@
+﻿[
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Scenes\\MojOgrodekSprite.unity",
+        "Hash":  "2B232BA6836502A08BE2F4DC6B49AB539E75EA33168B546612B6D40AA1695027"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Scripts\\GardenCameraGesture.cs",
+        "Hash":  "420D667D6262AD7905C8D703488CE8F7ADB066B78BF91F36DAC576FF5CCE2A88"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Scripts\\GardenGestureState.cs",
+        "Hash":  "9A0389E498A4B716063AF32CB0F36A3EF8B12DA409EAFA7D15CBC4CB00033E48"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Scripts\\GardenSelection.cs",
+        "Hash":  "CF5D1AC3FC03717F7B4F2F3DCB935D21428D81F466C955417B97B49F0CC4B317"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Scripts\\NativeGarden.cs",
+        "Hash":  "797874653FBB5B35356479C30157F07811B9A3D8C5FBCA8CB598D3722BD5CCDC"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Tests\\EditMode\\T11TouchGroupTests.cs",
+        "Hash":  "3969A94F88D08EF27771A79DAC70A0E7D463FDF3BB88E10D5C41B4F97AE1B11D"
+    },
+    {
+        "Path":  "C:\\Users\\kretowicz_k\\Documents\\ember-grok-t11\\Assets\\Tests\\PlayMode\\T11TouchIntegrationTests.cs",
+        "Hash":  "E28EC80536ED59373E797E803CB304331D1A4A5FC06D6AC398722FCEBB9FD71E"
+    }
+]
