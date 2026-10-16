@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-10-16T09:46:41.961052+00:00",
+  "base_commit": "7aed89eb0ce5bf3a5c153865ae59e09ed5b8aa28",
+  "offline": {
+    "pass": 51,
+    "fail": 0,
+    "skipped_in_compiled_subset": 0,
+    "command": "bash Tools/Tempo/run-offline.sh",
+    "excluded": "testy pod UNITY_5_3_OR_NEWER: brak walidacji parity/sceny/JsonUtility"
+  },
+  "unity": {
+    "exit_code": 1,
+    "new_xml": false,
+    "available_gb": 10,
+    "blockers": [
+      "licensing IPC connection",
+      "X display :3",
+      "unable to open database file"
+    ]
+  },
+  "sha256": {
+    "Assets/Data/GardenRulesSource.json": "842c6f8387bcac136a62815fa40a486aa7ae6b37a2cd1aad7dba78ca733aa321",
+    "Assets/Data/GardenStorySource.json": "167abc50835c8a07a81c35ce5ac0f5197c398ad9ddf1119643f608a8eea25bcd",
+    "Assets/Scripts/GardenEconomyModel.cs": "35d7a876c96bfe2257cae1fc5eb85c4ba35156bafd17624eada020ee19dacebd",
+    "Assets/Tests/EditMode/Core/CoreCultivationTests.cs": "b09fe23c46c50afbaba7ead94991c78c61553d45e8c2a24462dea6120be3efb2",
+    "Assets/Tests/EditMode/Core/CoreDataContractTests.cs": "34ad4c1594b8d0b1e9d3aeaa1acf549271a0a315bcb400abbdc607d36c6333cb",
+    "Assets/Tests/EditMode/Core/CoreEconomyModelTests.cs": "31b861ac454a0b765cd4517773bc643e98c189a95cfb24d195543ade232487cf",
+    "Assets/Tests/EditMode/Core/CoreEconomyTests.cs": "fed090614fffc8b4f007c9ed7e0c71e2e4465aef1bbe169e9bbe2247cc4116f6",
+    "Assets/Tests/EditMode/Core/CoreGardenRigTests.cs": "fc150b2ca51cbf100bad05f74ca631039714bf4a98bcc8a470e61e24f3859c71",
+    "Assets/Tests/EditMode/Core/CoreGardenSimulator.cs": "20fcb59654ea1b7deb2e5b22dd5740c7c53332cb44fc43a300883c514109e1c3",
+    "Assets/Tests/EditMode/Core/CoreProgressionTests.cs": "bc64c9a522228188c954858720b3201bbc092e8bff3122faa0071ea0105be0ae",
+    "Assets/Tests/EditMode/Core/CoreRefl.cs": "4a43c16c4daeb1d9949bc00da05b65e1dd5f1eb5776c9e5b7b844d5492a38c62",
+    "Assets/Tests/EditMode/Core/CoreSaveTests.cs": "0a9a557ff2632ff0c6dc86cbb080a003b2f79418bf7f497bdde5eded3bbd2511",
+    "Assets/Tests/EditMode/Core/CoreSimulatorParityTests.cs": "832e92faad4274a5adae32e4a6a2bdcc2579bd7559a85c19a7c7c6d8ee39ae3b",
+    "Assets/Tests/EditMode/Core/CoreTempoTests.cs": "7c086a558d1ed6c53d0c4ee2f3ed57650d80b23f917735586aee58a62396c88e",
+    "Assets/Tests/EditMode/Core/CoreThreeDaySimulationTests.cs": "007591d846ffde405ed61ddb7fc76df21a718fa6e1158dfa890f7a94240e64b4",
+    "Tools/Tempo/Runner.cs": "b57db1c8a3cba96fad8d052bdcaddc56d86dfecc9314a5e2208962930d61a298",
+    "Tools/Tempo/run-offline.sh": "af38b0332c5b9b56ce45d244578b66572cd3a95375695db423377363bf4e7d43"
+  }
+}

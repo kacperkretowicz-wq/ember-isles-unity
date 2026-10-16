@@ -74,7 +74,7 @@ public class GardenWorkshopView : MonoBehaviour
     public void Refresh()
     {
         if(garden.state==null)return;
-        if(expandButton){expandButton.interactable=garden.expansion&&garden.expansion.CanExpand;expansionText.text=garden.beds.Length>=24?"Działka pełna · 24 rabatki":"+2 rabatki · "+(garden.expansion?garden.expansion.Price:40)+" monet";}
+        if(expandButton){expandButton.interactable=garden.expansion&&garden.expansion.CanExpand;expansionText.text=garden.beds.Length>=24?"Działka pełna · 24 rabatki":garden.expansion&&garden.WisdomLevel<garden.expansion.RequiredLevel?"+2 rabatki · od stopnia "+garden.expansion.RequiredLevel:"+2 rabatki · "+(garden.expansion?garden.expansion.Price:40)+" monet";}
         touchLayout?.EnsureStockRows();
         for(int i=0;i<StockIds.Length;i++){
             string id=StockIds[i];int inventory=garden.InventoryCount(id),seeds=garden.SeedCount(id);

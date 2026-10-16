@@ -142,7 +142,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         var finished = orders.current;
         if(!garden.ConsumeProducts(finished.itemId,finished.count))return false;
         orders.done++;
-        garden.AddCarePoints(15);
+        garden.AddCarePoints(GardenEconomyModel.OrderWisdom(garden.RuleForSpecies(finished.itemId), finished.count));
         LastGift = orders.done % GiftEvery == 0 ? Gifts[(orders.done / GiftEvery - 1) % Gifts.Length] : null;
         if (LastGift != null)
         {

@@ -1,9 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
+> Ostatnia aktualizacja: 16.10.2026 — Codex, T24: symulacja 3/7 dni i nowe testy offline; próba Unity bez wyniku XML. Odbiór mapy v3 z 15.10 bez zmian.
 
 ## Bieżąca faza
+
+**16.10.2026 — T24, wynik dokończenia Codex:** 15 wariantów symulacji 3/7 dni, kolejka klientek wyłącznie jako „co jeśli”, poprawiony bilans i raport `Docs/Tests/SYMULACJA_TEMPO.md`. Nowe .NET **51/51 PASS**; Unity próbowano zgodnie z flock/HOME/DISPLAY/force-glcore/batchmode przy 10 GB available, lecz licencja IPC i X display :3 blokują start testów (kod 1, bez XML). Model 90 min: D3 1766 monet, 10 rabat D7; klientki: D3 550 monet, Halina 921, **12 rabat D7 — naruszenie celu**, 519 plonów w koszyku. Skorygowano porównanie 90 z 30 min oraz miary zdarzeń/chwil nowości. Pełny odbiór T24 i nowa walidacja Unity nadal otwarte. Commit kodu `2f360f7` w osobnym Git (oryginalne refs read-only); zwykły push exit 128, DNS GitHub, PR nieutworzony. Pakiet `tempo-ekonomia-final.bundle` i instrukcja `Docs/Evidence/TEMPO/PUBLISH.md` umożliwiają odzyskanie. Oryginalne raporty koordynacji poza writable roots; kopie w `Docs/Evidence/TEMPO/`.
+
+**16.10.2026 11:35 — T24, przejęcie po limicie Claude:** przegląd niedokończonej kolejki klientek w symulatorze i raportu tempa. Punkt startowy `7aed89e`, trzy pliki dirty. Wynik Unity 152/152 dotyczy wcześniejszego stanu; nowe zmiany wymagają walidacji. Fetch i publikacja obecnie zablokowane (read-only metadane Git, DNS GitHub). Bieżący postęp: `Docs/Evidence/TEMPO/STATUS.md` — kopia raportu koordynacji w zapisywalnym repo.
 **16.10.2026 — korekta symulatora Core (bez uruchamiania Unity):** `GardenSim.Sell` bez rezerwy odwzorowuje `NativeGarden.SellInventory` (cały koszyk, atomowy limit monet, bez operacji/paragonu straganu); sprzedaż częściowa nadal używa `GardenStall`, ale bez fikcyjnego zdarzenia fabuły `sell`. Jawna inicjalizacja pustych bukietów jak `GardenBouquets.Ensure`. Test parity porównuje też stan po samouczku, kontroluje brak nowych paragonów przy sprzedaży koszyka i przywraca ustawienie LogAssert; dodano regresję limitu monet. Wymagania `CoreThreeDaySimulationTests` bez osłabiania. Weryfikacja wyłącznie statyczna i `git diff --check`; wynik EditMode/3 dni niezweryfikowany. Bez zmian kodu gry i bez commita.
 
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
@@ -241,7 +245,8 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 ## Dziennik
 
 ### 14.10.2026 20:40 - Grok Bot (koordynator)
-- Scalone squash: PR #9 Inbox LFS (d04044d, CI zielone, bez sceny) oraz PR #7 STAN docs (5a4bb7, CI zielone).
+- Scalone squash: PR #9 Inbox LFS (d04044d, CI zielone, bez sceny) oraz PR #7 STAN docs (
+5a4bb7, CI zielone).
 - Otwarte: PR #8 T03 (EditMode 25/25; PlayMode CI ponowione po fail; zmiana widoczna — ziemia/podlewanie — na listę tak/nie); PR #10 T49-Editor (A/B właściciela; CI wcześniej PlayMode PASS na d70a062; Codex dopchnął 473d40a zachowanie swap runnera, nowy CI w toku).
 - PC BOK-016 online: Unity PID 17636; Codex 1 na codex/t52-uklad-ogrodu (T52 cleanup layout, scena lokalnie brudna); Grok Build idle po fixie T03 (grok-t03-fix.log).
 - Nie zlecono T04/T05 — czekamy na zielone CI #8 i decyzję wizualną.

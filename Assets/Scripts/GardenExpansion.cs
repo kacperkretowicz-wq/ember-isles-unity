@@ -17,6 +17,9 @@ public sealed class GardenExpansion : MonoBehaviour
     // Later-parcel positions are retained in the source asset, but are not granted without land purchase.
     public int Capacity => sourceSlots != null && sourceSlots.IsValid ? sourceSlots.plotMax : 0;
     public int Price => ExpansionPrice(Count);
+    // T24: kolejna para od stopnia Mądrości (GardenEconomyModel.PlotPairLevel). Cena bez zmian.
+    public int RequiredLevel => RequiredLevelFor(Count);
+    public static int RequiredLevelFor(int currentCount) => GardenEconomyModel.PlotPairLevel(currentCount);
 
     public static int ExpansionPrice(int currentCount)
     {
@@ -34,6 +37,7 @@ public sealed class GardenExpansion : MonoBehaviour
         if (Count < sourceSlots.plotStart || garden.state.plants == null || garden.state.plants.Length != Count)
             return "Stan ogrodu nie odpowiada rzeczywistym rabatkom.";
         if (Count + sourceSlots.plotStep > Capacity) return "Ta działka ma już wszystkie 24 rabatki.";
+        if (garden.WisdomLevel < RequiredLevel) return "Kolejną parę rabatek przygotujesz na stopniu " + RequiredLevel + " Mądrości.";
         if (garden.state.coins < Price) return "Brakuje " + (Price - garden.state.coins) + " monet na dwie rabatki.";
         return string.Empty;
     }
