@@ -1,0 +1,665 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+
+namespace Ogrodek.Tests.Core
+{
+    // Fabuła z Assets/Data/GardenStorySource.json — te same rozdziały, które czyta GardenStoryBook.
+    [Serializable] public sealed class StoryBookDto { public StoryChapterDto[] chapters; }
+    [Serializable] public sealed class StoryChapterDto { public string id, title; public StoryTaskDto[] tasks; public StoryRewardDto reward; }
+    [Serializable] public sealed class StoryTaskDto { public string kind, text; public int count; public bool stateCheck; }
+    [Serializable] public sealed class StoryRewardDto { public int coins, wisdom, dew; public string text; }
+
+    public enum SimStrategy { Greedy, Saver, Spender, Clicker }
+
+    public sealed class SimSession
+    {
+        public readonly double StartHour, Minutes;
+        public SimSession(double startHour, double minutes) { StartHour = startHour; Minutes = minutes; }
+    }
+
+    public sealed class SimRow
+    {
+        public string Variant, Clock;
+        public int Hour, Day, ActiveMinutes, Coins, Points, Level, Unlocked, Beds, EmptyBeds, Planted, Ripe, Basket, Seeds, Harvests, SoldCoins, Orders, Chapter;
+        public string NewUnlocks = "";
+    }
+
+    /// <summary>
+    /// Czysty symulator pierwszych dni (bez sceny i UI). Każda czynność to ta sama ścieżka co w NativeGarden,
+    /// wywołana na prawdziwych regułach gry: GardenActionCommit, GardenCultivationClock, GardenProgressionRules,
+    /// GardenStall, GardenTutorial, GardenCropInventory. Odwzorowane miejsca NativeGarden są opisane przy metodach.
+    /// Pogoda: stała „bez deszczu” (18°C, 45% chmur) — tak jak gra bez przełącznika deszczu.
+    /// </summary>
+    public sealed class GardenSim
+    {
+        public const double Start = Saves.Now; // 16.10.2026, 08:00 w Warszawie
+        static readonly string[] SourceFlowerOrder = { "daisy", "pansy", "sunflower", "tulip", "lavender", "rose" };
+        static StoryBookDto book;
+
+        public readonly string Name;
+        public readonly SimStrategy Strategy;
+        readonly SimSession[] sessions;
+        readonly int days;
+        public readonly object Save;
+        readonly Delegate rules = Rules.Lookup();
+        static readonly Func<double, double> LocalHour = ms => ((ms / 3600000d) + 2) % 24;
+        double now;
+        public int ActiveMinutes { get; private set; }
+        public readonly List<SimRow> Rows = new List<SimRow>();
+        public readonly List<string> Events = new List<string>();
+        public readonly List<string> Problems = new List<string>();
+        public readonly List<string> Notes = new List<string>();
+        public long CoinsIn, CoinsOut, SoldCoins;
+        public int SoftlockMinutes, IdleMinutes, FulfilledOrders, StoryClaims, Expansions, TapCount;
+        int lastLevel = 1, lastHarvests;
+        string[] lastUnlocked = new string[0];
+        readonly HashSet<string> seenUnlocks = new HashSet<string>();
+        readonly Dictionary<string, string> firsts = new Dictionary<string, string>();
+        double wellReadyAt, lastRabbitWindow = -1;
+
+        public static StoryBookDto Book
+        {
+            get
+            {
+                if (book != null) return book;
+                string json = File.ReadAllText(G.ProjectFile("Assets/Data/GardenStorySource.json"));
+#if UNITY_5_3_OR_NEWER
+                book = UnityEngine.JsonUtility.FromJson<StoryBookDto>(json);
+#else
+                book = System.Text.Json.JsonSerializer.Deserialize<StoryBookDto>(json, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+#endif
+                return book;
+            }
+        }
+
+        public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null)
+        {
+            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days;
+            now = Start;
+            Save = Saves.EmptyStart(6, Start); // decyzja 15.10 11:12 i Kacper 15.10 23:14: 6 pustych + stokrotka
+            // GardenBouquets.Ensure inicjalizuje pusty koszyk w ogrodzie. Jawny stan
+            // zapobiega też różnicy null/pusty obiekt po klonowaniu przez JsonUtility.
+            G.Set(Save, "bouquets", G.New("GardenBouquetState"));
+            if (startUnlocked != null) G.Set(Save, "unlockedSpecies", startUnlocked);
+            EnsureStock();
+            NewOrderIfMissing();
+            lastUnlocked = Unlocked();
+            foreach (var id in lastUnlocked) seenUnlocks.Add(id);
+        }
+
+        // ---------- odwzorowanie NativeGarden ----------
+
+        object Plant(int bed) => Saves.PlantAt(Save, bed);
+        object[] PlantsNow => Saves.Plants(Save);
+        string[] Unlocked() => ((string[])G.Get(Save, "unlockedSpecies")).ToArray();
+        int Coins { get => Saves.Coins(Save); set => G.Set(Save, "coins", value); }
+        int Level => Saves.Level(Save);
+        string Clock(double at) { var t = DateTimeOffset.FromUnixTimeMilliseconds((long)at).ToOffset(TimeSpan.FromHours(2)); return "D" + (1 + (int)((at - Start) / 86400000d)) + " " + t.ToString("HH:mm", CultureInfo.InvariantCulture); }
+        void Event(string text) => Events.Add(Clock(now) + " (" + ActiveMinutes + " min gry) " + text);
+        void First(string key, string text) { if (firsts.ContainsKey(key)) return; firsts[key] = Clock(now) + " / " + ActiveMinutes + " min gry"; Event(text); }
+        public string FirstAt(string key) => firsts.TryGetValue(key, out var value) ? value : "—";
+
+        // NativeGarden.EnsureStock (NativeGarden.cs:427-433)
+        void EnsureStock()
+        {
+            if (G.Get(Save, "unlockedSpecies") == null) G.Set(Save, "unlockedSpecies", new[] { "rose", "daisy", "sunflower", "lavender", "pansy", "tulip" });
+            G.Set(Save, "schema", 5);
+            G.Call("GardenCropInventory", "Ensure", Save);
+            G.Call("GardenHarvestState", "Ensure", Save, now);
+            G.Call("GardenProgressionRules", "Ensure", Save);
+        }
+
+        // NativeGarden.CheckProgression (NativeGarden.cs:65-71)
+        void CheckProgression()
+        {
+            EnsureStock();
+            int before = Coins;
+            var change = G.Call("GardenProgressionRules", "Advance", Save);
+            int bonus = Coins - before;
+            if (bonus < 0) Problems.Add(Clock(now) + ": awans zabrał monety");
+            CoinsIn += bonus;
+            if (G.Get<bool>(change, "LeveledUp"))
+            {
+                int level = G.Get<int>(change, "level");
+                var gifts = (string[])G.Get(change, "giftSpecies");
+                First("level" + level, "awans na poziom " + level + " (+" + bonus + " monet" + (gifts.Length > 0 ? ", prezent: " + string.Join(", ", gifts) : "") + ")");
+            }
+            foreach (string id in (string[])G.Get(change, "species")) if (seenUnlocks.Add(id)) First("unlock:" + id, "odkryto: " + id);
+        }
+
+        // NativeGarden.AddCarePoints (NativeGarden.cs:64)
+        void AddCarePoints(int points)
+        {
+            G.Call("GardenProgressionRules", "Ensure", Save);
+            G.Set(Save, "carePoints", (int)Math.Min(int.MaxValue, (long)G.Get<int>(Save, "carePoints") + Math.Max(0, points)));
+            CheckProgression();
+        }
+
+        // NativeGarden.SettleCultivation (NativeGarden.cs:178-186); w sesji obserwuje lokalną pogodę jak Update().
+        double observedAt = Start;
+        void Settle(bool inSession)
+        {
+            G.Call("GardenCultivationClock", "Ensure", Save, now);
+            if (inSession) G.Call("GardenCultivationClock", "Observe", Save, observedAt, now, G.New("GardenCultivationRules+Weather", 18d, 0d, 8d, 45d));
+            G.Call("GardenCultivationClock", "Advance", Save, rules, now, LocalHour);
+            observedAt = now;
+            if (inSession) CheckProgression();
+        }
+
+        object Accept(int bed, string reason)
+        {
+            TapCount++;
+            EnsureStock();
+            var plant = Plant(bed);
+            return G.Call("GardenActionCommit", "Accept", Save, plant, Rules.Rule(G.Get<string>(plant, "species")), Saves.Care(null, reason, bed, now));
+        }
+
+        // NativeGarden.WaterSelected + ReceiveCareCallback + NotifyPresentationFinished (NativeGarden.cs:198, 241-274, 282-287)
+        public bool Water(int bed)
+        {
+            var plant = Plant(bed);
+            if (!G.Get<bool>(plant, "planted")) return false;
+            if ((bool)G.Call("GardenCultivationRules", "IsFlooded", (double)G.Get<float>(plant, "moisture"))) return Drain(bed);
+            var result = Accept(bed, "water");
+            if (!G.Get<bool>(result, "committed")) return false;
+            AddCarePoints(2); Record("water", 1);
+            G.Call("GardenTutorial", "NotifyWater", Save, bed, now);
+            G.Call("GardenActionCommit", "FinishPresentation", Save, G.Get<string>(result, "operationId"));
+            return true;
+        }
+
+        // NativeGarden.DrainSelected (NativeGarden.cs:199)
+        bool Drain(int bed)
+        {
+            TapCount++;
+            var plant = Plant(bed);
+            var rule = Rules.Rule(G.Get<string>(plant, "species"));
+            if (!G.Get<bool>(plant, "planted") || G.Get<float>(plant, "moisture") <= G.Get<float>(rule, "moistureMax")) return false;
+            G.Set(plant, "moisture", G.Get<float>(rule, "moistureMax") - 5);
+            G.Set(plant, "stress", 0d);
+            AddCarePoints(2); Record("drain", 1);
+            return true;
+        }
+
+        // Zbiór: ReceiveCareCallback „harvest” (NativeGarden.cs:255-264)
+        public bool Harvest(int bed)
+        {
+            var plant = Plant(bed);
+            if (!G.Get<bool>(plant, "planted") || G.Get<float>(plant, "growth") < 1f) return false;
+            string species = G.Get<string>(plant, "species");
+            var result = Accept(bed, "harvest");
+            if (!G.Get<bool>(result, "committed")) { Problems.Add(Clock(now) + ": dojrzała rabata " + bed + " odrzuciła zbiór: " + G.Get<string>(result, "message")); return false; }
+            G.Call("GardenProgressionRules", "RecordHarvest", Save, species);
+            AddCarePoints((int)G.Call("GardenProgressionRules", "HarvestPoints", Rules.Text(species, "rarity")));
+            Record("harvest", 1);
+            G.Call("GardenTutorial", "NotifyHarvest", Save, bed, now, rules);
+            G.Call("GardenActionCommit", "FinishPresentation", Save, G.Get<string>(result, "operationId"));
+            First("harvest", "pierwszy zbiór");
+            return true;
+        }
+
+        // NativeGarden.ChangeSelectedSpecies + HarvestSelected (sadzenie) (NativeGarden.cs:310-323, 450-457)
+        public bool PlantSpecies(int bed, string species)
+        {
+            TapCount++;
+            var plant = Plant(bed);
+            if (G.Get<bool>(plant, "planted")) return false;
+            if (G.Get<string>(plant, "species") != species)
+            {
+                if (!Rules.CanGrow(Save, species)) return false;
+                G.Set(plant, "species", species);
+            }
+            if (!Rules.CanGrow(Save, species)) return false;
+            if (G.Get<long>(Save, "nextPlantCycleId") == long.MaxValue) return false;
+            var stock = Saves.Stock(Save, species, true);
+            if (G.Get<int>(stock, "seeds") > 0) G.Set(stock, "seeds", G.Get<int>(stock, "seeds") - 1);
+            else
+            {
+                int cost = Rules.Int(species, "seedPrice");
+                if (Coins < cost) return false;
+                Coins -= cost; CoinsOut += cost;
+            }
+            G.Call("GardenTutorial", "NotePlotChosen", Save, bed, now);
+            bool gift = (bool)G.Call("GardenTutorial", "ClaimGiftPlant", Save, bed);
+            G.Call("GardenHarvestState", "Begin", Save, plant, now, false);
+            G.Set(plant, "planted", true); G.Set(plant, "growth", 0f);
+            G.Set(plant, "moisture", (float)(double)G.StaticField("GardenCultivationRules", "DefaultPlantMoisture"));
+            G.Set(plant, "gift", gift);
+            G.Call("GardenTutorial", "NotifyPlanted", Save, bed, now);
+            AddCarePoints(2); Record("plant", 1);
+            return true;
+        }
+
+        // Bez rezerwy: NativeGarden.SellInventory. Z rezerwą dla Haliny: gracz
+        // wybiera partie przez GardenStall; ConfirmStallOffer nie zapisuje zdarzenia fabuły „sell”.
+        public int Sell(string keepSpecies, int keep)
+        {
+            if (keepSpecies == null || keep <= 0) return SellInventory();
+            int total = 0;
+            foreach (var stock in Saves.Stocks(Save).ToArray())
+            {
+                string species = G.Get<string>(stock, "species");
+                var rule = Rules.Rule(species);
+                if (rule == null) continue;
+                int reserve = species == keepSpecies ? keep : 0;
+                var lots = G.Items(G.Get(stock, "lots")).OrderBy(lot => (int)G.Call("GardenCropInventory", "UnitPrice", rule, lot)).ToList();
+                foreach (var lot in lots)
+                {
+                    int count = G.Get<int>(lot, "count");
+                    int kept = Math.Min(reserve, count); reserve -= kept;
+                    int sell = count - kept;
+                    if (sell < 1) continue;
+                    int expected = (int)G.Call("GardenCropInventory", "UnitPrice", rule, lot) * sell;
+                    int before = Coins;
+                    var open = G.Call("GardenStall", "OpenLot", Save, rule, G.Get<string>(lot, "quality"), G.Get<string>(lot, "color"), sell);
+                    var paid = G.Call("GardenStall", "ConfirmPending", Save, rules, now);
+                    TapCount += 2;
+                    if (!G.Get<bool>(paid, "committed")) { Problems.Add(Clock(now) + ": stragan odrzucił partię " + species + ": " + G.Get<string>(paid, "message") + " / " + G.Get<string>(open, "message")); continue; }
+                    if (Coins - before != expected) Problems.Add(Clock(now) + ": stragan zapłacił " + (Coins - before) + " zamiast " + expected + " (cena koszyka)");
+                    total += Coins - before;
+                }
+            }
+            if (total > 0) { CoinsIn += total; SoldCoins += total; First("sale", "pierwsza własna sprzedaż (" + total + " monet)"); }
+            return total;
+        }
+
+        // NativeGarden.InventoryValue + SellInventory + Reward: jedna atomowa sprzedaż
+        // całego znanego koszyka, bez OpenLot/ConfirmPending i bez paragonu straganu.
+        int SellInventory()
+        {
+            EnsureStock();
+            long total = 0;
+            foreach (var stock in Saves.Stocks(Save))
+            {
+                var rule = Rules.Rule(G.Get<string>(stock, "species"));
+                if (rule == null) continue;
+                foreach (var lot in G.Items(G.Get(stock, "lots")))
+                    total += (long)(int)G.Call("GardenCropInventory", "UnitPrice", rule, lot) * G.Get<int>(lot, "count");
+            }
+            if (total == 0 || total > int.MaxValue - Coins) return 0;
+            foreach (var stock in Saves.Stocks(Save))
+            {
+                if (Rules.Rule(G.Get<string>(stock, "species")) == null) continue;
+                G.Set(stock, "lots", G.Arr("GardenCropLot", new object[0]));
+                G.Call("GardenCropInventory", "Sync", stock);
+            }
+            int paid = (int)total;
+            Record("sell", paid);
+            Coins += paid; CoinsIn += paid; SoldCoins += paid; TapCount++;
+            First("sale", "pierwsza własna sprzedaż (" + paid + " monet)");
+            return paid;
+        }
+
+        // Pierwsza sprzedaż Basi: NativeGarden.PrepareStallOffer + ConfirmStallOffer (NativeGarden.cs:517-527)
+        public void TutorialSale()
+        {
+            G.Call("GardenStall", "PrepareTutorialOffer", Save, rules, now);
+            int before = Coins;
+            var paid = G.Call("GardenStall", "ConfirmPending", Save, rules, now);
+            if (G.Get<bool>(paid, "committed")) { CoinsIn += Coins - before; SoldCoins += Coins - before; First("tutorialSale", "sprzedaż Basi z samouczka (+" + (Coins - before) + ")"); }
+        }
+
+        // GardenNeighborOrders.New/Fulfill (GardenNeighborOrders.cs:67-91, 130-158), po poprawce pustego zamówienia.
+        object OrderState => G.Get(Save, "neighborOrders");
+        object Order => OrderState == null ? null : G.Get(OrderState, "current");
+        void NewOrderIfMissing()
+        {
+            if (OrderState == null) G.Set(Save, "neighborOrders", G.New("GardenNeighborOrderState"));
+            var current = Order;
+            if (current != null && G.Get<int>(current, "id") >= 1 && !string.IsNullOrEmpty(G.Get<string>(current, "itemId"))) return;
+            G.Set(OrderState, "current", null);
+            var pool = SourceFlowerOrder.Where(id => Rules.CanGrow(Save, id)).ToArray();
+            int seq = G.Get<int>(OrderState, "seq");
+            if (pool.Length == 0 || seq == int.MaxValue) return;
+            seq = Math.Max(0, seq) + 1;
+            G.Set(OrderState, "seq", seq);
+            var rng = G.New("EmberGardenRng", (uint)G.Call("EmberGardenRng", "HashString", G.Get<uint>(Save, "seed").ToString(CultureInfo.InvariantCulture) + ":order:" + seq.ToString(CultureInfo.InvariantCulture)));
+            double remaining = (double)G.CallOn(rng, "Next") * pool.Length * 3;
+            string pick = pool[0];
+            foreach (var flower in pool) { remaining -= 3; if (remaining <= 0) { pick = flower; break; } }
+            int count = (int)G.CallOn(rng, "Int", 2, 3);
+            int reward = (int)Math.Floor(Math.Max(1, Rules.Int(pick, "productPrice")) * count * 1.6 + .5) + 2;
+            var order = G.New("GardenNeighborOrder");
+            G.Set(order, "id", seq); G.Set(order, "itemId", pick); G.Set(order, "count", count); G.Set(order, "reward", reward); G.Set(order, "createdAt", now);
+            G.Set(OrderState, "current", order);
+        }
+
+        bool FulfillOrder()
+        {
+            var order = Order;
+            if (order == null) return false;
+            string item = G.Get<string>(order, "itemId");
+            int count = G.Get<int>(order, "count"), reward = G.Get<int>(order, "reward");
+            if (Saves.Inventory(Save, item) < count) return false;
+            TapCount++;
+            if (!(bool)G.Call("GardenCropInventory", "ConsumeCheapest", Saves.Stock(Save, item), Rules.Rule(item), count)) { Problems.Add(Clock(now) + ": zamówienie nie zużyło plonów"); return false; }
+            G.Set(OrderState, "done", G.Get<int>(OrderState, "done") + 1);
+            AddCarePoints(15);
+            G.Set(OrderState, "current", null);
+            NewOrderIfMissing();
+            Record("order", 1);
+            if (reward > 0 && reward <= int.MaxValue - Coins) { Coins += reward; CoinsIn += reward; }
+            FulfilledOrders++;
+            First("order", "pierwsza prośba Haliny (" + count + " × " + item + ", +" + reward + ")");
+            return true;
+        }
+
+        // Zamiana prośby bez kosztu (GardenNeighborOrders.Swap). Gracz zamienia prośby o rośliny dłuższe niż 2 h.
+        void SwapLongOrders()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                var order = Order;
+                if (order == null || Rules.Float(G.Get<string>(order, "itemId"), "growMinutes") <= 120) return;
+                TapCount++;
+                G.Set(OrderState, "current", null);
+                NewOrderIfMissing();
+            }
+        }
+
+        // GardenStory.Record/TaskProgress/Claim (GardenStory.cs:58-126)
+        object Story { get { var story = G.Get(Save, "story"); if (story == null) { story = G.New("GardenStoryState"); G.Set(Save, "story", story); } return story; } }
+        StoryChapterDto Chapter { get { int chapter = G.Get<int>(Story, "chapter"); return chapter < Book.chapters.Length ? Book.chapters[chapter] : null; } }
+        int[] Progress
+        {
+            get
+            {
+                var chapter = Chapter;
+                int length = chapter?.tasks?.Length ?? 0;
+                var progress = (int[])G.Get(Story, "progress") ?? new int[0];
+                if (progress.Length != length) { var resized = new int[length]; Array.Copy(progress, resized, Math.Min(progress.Length, length)); progress = resized; G.Set(Story, "progress", progress); }
+                return progress;
+            }
+        }
+        void Record(string kind, int amount)
+        {
+            var chapter = Chapter; if (chapter?.tasks == null) return;
+            var progress = Progress;
+            for (int i = 0; i < chapter.tasks.Length; i++)
+                if (!chapter.tasks[i].stateCheck && chapter.tasks[i].kind == kind) progress[i] = (int)Math.Min(chapter.tasks[i].count, (long)progress[i] + amount);
+        }
+        int TaskProgress(StoryTaskDto task, int index)
+        {
+            if (!task.stateCheck) return Progress[index];
+            int actual = task.kind == "plots" ? PlantsNow.Length : task.kind == "dew" ? G.Get<int>(Save, "dew") : task.kind == "wisdom" ? Level
+                : task.kind == "species" ? ((string[])G.Get(G.Get(Save, "progression"), "harvestedSpecies")).Length : 0;
+            return Math.Min(actual, task.count);
+        }
+        bool ClaimStory()
+        {
+            var chapter = Chapter; if (chapter?.tasks == null || chapter.tasks.Length == 0) return false;
+            for (int i = 0; i < chapter.tasks.Length; i++) if (TaskProgress(chapter.tasks[i], i) < chapter.tasks[i].count) return false;
+            TapCount++;
+            var claimed = ((string[])G.Get(Story, "claimed") ?? new string[0]).ToList(); claimed.Add(chapter.id);
+            G.Set(Story, "claimed", claimed.ToArray());
+            G.Set(Story, "chapter", G.Get<int>(Story, "chapter") + 1);
+            G.Set(Story, "progress", new int[0]);
+            G.Set(Save, "wisdom", G.Get<int>(Save, "wisdom") + Math.Max(0, chapter.reward?.wisdom ?? 0));
+            G.Set(Save, "dew", G.Get<int>(Save, "dew") + Math.Max(0, chapter.reward?.dew ?? 0));
+            int coins = chapter.reward?.coins ?? 0;
+            if (coins > 0 && coins <= int.MaxValue - Coins) { Coins += coins; CoinsIn += coins; }
+            StoryClaims++;
+            First("story:" + chapter.id, "rozdział „" + chapter.title + "” odebrany (+" + coins + " monet, +" + (chapter.reward?.wisdom ?? 0) + " Mądrości)");
+            CheckProgression();
+            return true;
+        }
+        static readonly HashSet<string> CountedStateKinds = new HashSet<string> { "plots", "dew", "wisdom", "species" };
+        public string StoryBlocker
+        {
+            get
+            {
+                var chapter = Chapter; if (chapter?.tasks == null) return null;
+                var dead = chapter.tasks.Where(task => task.stateCheck && !CountedStateKinds.Contains(task.kind)).Select(task => task.kind).ToArray();
+                return dead.Length == 0 ? null : "rozdział „" + chapter.title + "” wymaga stanu " + string.Join(", ", dead) + ", którego gra nie liczy";
+            }
+        }
+
+        // GardenExpansion.Expand + NativeGarden.AddPlotPair (GardenExpansion.cs:21-73; NativeGarden.cs:477-487)
+        public static int ExpansionPrice(int count) => (int)Math.Min(int.MaxValue, 40L + Math.Max(0L, (long)count - 6) * 20L);
+        bool Expand()
+        {
+            int count = PlantsNow.Length, price = ExpansionPrice(count);
+            if (count + 2 > 24 || Coins < price) return false;
+            TapCount++;
+            var list = PlantsNow.ToList();
+            for (int i = 0; i < 2; i++) list.Add(Saves.Plant("daisy", false, 0f, (float)(double)G.StaticField("GardenCultivationRules", "DefaultPlantMoisture")));
+            G.Set(Save, "plants", G.Arr("GardenPlantState", list.ToArray()));
+            Coins -= price; CoinsOut += price;
+            Record("plots", 2);
+            Expansions++;
+            First("expand" + (count + 2), "kupiono parę rabat (" + (count + 2) + ") za " + price);
+            CheckProgression();
+            return true;
+        }
+
+        // Studnia (NativeGarden.TryDrawWell, NativeGarden.cs:392-399) i królik w deszczu (NativeGarden.cs:408-410) — tylko wariant „klikacz”.
+        void ClickerExtras()
+        {
+            if (now >= wellReadyAt) { wellReadyAt = now + 60000; G.Set(Save, "wellTotalDrawn", G.Get<int>(Save, "wellTotalDrawn") + 100); TapCount++; AddCarePoints(7); }
+            double window = Math.Floor(now / 7200000d);
+            if (window != lastRabbitWindow) { lastRabbitWindow = window; TapCount += 2; Coins += 12; CoinsIn += 12; Record("observe", 1); }
+            for (int bed = 0; bed < PlantsNow.Length; bed++) if (G.Get<bool>(Plant(bed), "planted")) { Water(bed); Water(bed); }
+        }
+
+        // ---------- decyzje gracza ----------
+
+        double NextSessionStartAfter(double at)
+        {
+            for (int day = 0; day <= days; day++)
+                foreach (var session in sessions)
+                {
+                    double start = Start + day * 86400000d + (session.StartHour - 8) * 3600000d;
+                    if (start >= at) return start;
+                }
+            return double.MaxValue;
+        }
+
+        double SessionEnd(double at)
+        {
+            for (int day = 0; day <= days; day++)
+                foreach (var session in sessions)
+                {
+                    double start = Start + day * 86400000d + (session.StartHour - 8) * 3600000d;
+                    if (at >= start && at < start + session.Minutes * 60000d) return start + session.Minutes * 60000d;
+                }
+            return at;
+        }
+
+        string Choose()
+        {
+            var order = Order;
+            string orderItem = order == null ? null : G.Get<string>(order, "itemId");
+            int orderNeed = order == null ? 0 : Math.Max(0, G.Get<int>(order, "count") - Saves.Inventory(Save, orderItem) - Growing(orderItem));
+            var candidates = Unlocked().Where(id => Rules.CanGrow(Save, id)).Select(id => new
+            {
+                id,
+                seeds = Saves.Seeds(Save, id),
+                price = Rules.Int(id, "seedPrice"),
+                minutes = Rules.Float(id, "growMinutes"),
+                value = (Rules.Int(id, "yieldMin") + Rules.Int(id, "yieldMax")) / 2.0 * Rules.Int(id, "productPrice")
+            }).Where(c => c.seeds > 0 || Coins >= c.price).ToList();
+            if (candidates.Count == 0) return null;
+            if (Strategy == SimStrategy.Spender) return candidates.OrderByDescending(c => c.price).ThenBy(c => c.id).First().id;
+            if (Strategy == SimStrategy.Saver)
+            {
+                var free = candidates.Where(c => c.seeds > 0 || c.price == 0).OrderBy(c => c.minutes).FirstOrDefault();
+                if (free != null && Coins < 150) return free.id;
+                return candidates.Where(c => c.price <= Coins / 10 || c.seeds > 0).OrderByDescending(c => (c.value - (c.seeds > 0 ? 0 : c.price)) / c.minutes).Select(c => c.id).FirstOrDefault() ?? candidates.OrderBy(c => c.price).First().id;
+            }
+            // Zachłanny: największy zysk na godzinę do najbliższej okazji zbioru (w tej sesji albo w następnej).
+            double end = SessionEnd(now);
+            return candidates.OrderByDescending(c =>
+            {
+                double ripe = now + c.minutes * 60000d;
+                double harvestAt = ripe <= end ? ripe : NextSessionStartAfter(ripe);
+                double hours = Math.Max(1 / 60d, (harvestAt - now) / 3600000d);
+                double profit = c.value - (c.seeds > 0 ? 0 : c.price);
+                if (c.id == orderItem && orderNeed > 0) profit += G.Get<int>(order, "reward") / (double)G.Get<int>(order, "count");
+                return profit / hours;
+            }).ThenBy(c => c.id).First().id;
+        }
+
+        int Growing(string species) => species == null ? 0 : PlantsNow.Count(p => G.Get<bool>(p, "planted") && G.Get<string>(p, "species") == species);
+
+        bool WantsExpansion()
+        {
+            int price = ExpansionPrice(PlantsNow.Length);
+            if (Strategy == SimStrategy.Spender) return true;
+            if (Strategy == SimStrategy.Saver) return Coins >= price * 3;
+            return Coins >= price + 40; // zachłanny: zostawia zapas na nasiona
+        }
+
+        void Tutorial()
+        {
+            for (int guard = 0; guard < 8; guard++)
+            {
+                if (!(bool)G.Call("GardenTutorial", "Active", Save)) return;
+                var tutorial = G.Get(Save, "tutorial");
+                string step = G.Get<string>(tutorial, "step");
+                int gift = G.Get<int>(tutorial, "giftPlot");
+                bool moved = step == "welcome" || step == "plant" ? PlantSpecies(gift, "daisy")
+                    : step == "water" ? Water(gift)
+                    : step == "wait" ? (bool)G.Call("GardenTutorial", "NotifyGiftReady", Save, now) || Harvest(gift)
+                    : step == "harvest" ? Harvest(gift)
+                    : step == "sell" && G.Get<bool>(G.Call("GardenTutorial", "Preview", Save), "ready") && SellTutorial();
+                if (!moved) return;
+            }
+        }
+
+        bool SellTutorial() { TutorialSale(); return true; }
+
+        void Act(bool lastMinute)
+        {
+            Tutorial();
+            if ((bool)G.Call("GardenTutorial", "Active", Save)) return; // w samouczku gracz idzie za wskazówką
+            for (int bed = 0; bed < PlantsNow.Length; bed++) Harvest(bed);
+            while (ClaimStory()) { }
+            SwapLongOrders();
+            FulfillOrder();
+            var order = Order;
+            Sell(order == null ? null : G.Get<string>(order, "itemId"), order == null ? 0 : G.Get<int>(order, "count"));
+            FulfillOrder();
+            while (WantsExpansion() && Expand()) { }
+            for (int bed = 0; bed < PlantsNow.Length; bed++)
+                if (!G.Get<bool>(Plant(bed), "planted")) { string pick = Choose(); if (pick != null) PlantSpecies(bed, pick); }
+            for (int bed = 0; bed < PlantsNow.Length; bed++)
+            {
+                var plant = Plant(bed);
+                if (!G.Get<bool>(plant, "planted") || G.Get<float>(plant, "growth") >= 1f) continue;
+                var rule = Rules.Rule(G.Get<string>(plant, "species"));
+                float moisture = G.Get<float>(plant, "moisture"), min = G.Get<float>(rule, "moistureMin"), max = G.Get<float>(rule, "moistureMax");
+                // Podlewa suche; przed wyjściem dolewa, jeśli nie przekroczy górnej granicy.
+                if (moisture < min || lastMinute && moisture + 30 <= max) Water(bed);
+            }
+            if (Strategy == SimStrategy.Clicker) ClickerExtras();
+            while (ClaimStory()) { }
+        }
+
+        // ---------- kontrola stanu ----------
+
+        void Check()
+        {
+            string at = Clock(now);
+            int coins = Coins;
+            if (coins < 0) Problems.Add(at + ": ujemne monety " + coins);
+            long expected = 120 + CoinsIn - CoinsOut;
+            if (coins != expected) Problems.Add(at + ": monety " + coins + " ≠ rejestr " + expected + " (monety z niczego albo zgubione)");
+            foreach (var stock in Saves.Stocks(Save))
+            {
+                int inventory = G.Get<int>(stock, "inventory"), seeds = G.Get<int>(stock, "seeds");
+                var lots = G.Items(G.Get(stock, "lots"));
+                if (inventory < 0 || seeds < 0 || lots.Any(lot => G.Get<int>(lot, "count") <= 0) || inventory != lots.Sum(lot => G.Get<int>(lot, "count")))
+                    Problems.Add(at + ": zły stan koszyka " + G.Get<string>(stock, "species"));
+                string species = G.Get<string>(stock, "species");
+                if (seeds > 0 && !Rules.CanGrow(Save, species) && deadSeeds.Add(species)) Notes.Add(at + ": nasiona " + species + " w koszyku, ale nie da się ich posadzić");
+            }
+            foreach (var plant in PlantsNow)
+            {
+                float growth = G.Get<float>(plant, "growth"), moisture = G.Get<float>(plant, "moisture");
+                if (growth < 0 || growth > 1 || moisture < 0 || moisture > 160) Problems.Add(at + ": roślina poza zakresem");
+            }
+            int level = Level;
+            if (level < lastLevel) Problems.Add(at + ": poziom spadł " + lastLevel + "→" + level);
+            lastLevel = Math.Max(lastLevel, level);
+            var unlocked = Unlocked();
+            if (lastUnlocked.Except(unlocked).Any()) Problems.Add(at + ": zniknęło odkrycie");
+            foreach (string id in unlocked) if (!Rules.CanGrow(Save, id)) Problems.Add(at + ": martwe odblokowanie " + id);
+            lastUnlocked = unlocked;
+            int harvests = G.Get<int>(Save, "harvests");
+            if (harvests < lastHarvests) Problems.Add(at + ": cofnięte zbiory");
+            lastHarvests = harvests;
+        }
+
+        // Softlock: nic nie rośnie, nic do sprzedania, a gracz nie może nic posadzić.
+        public bool Softlocked()
+        {
+            if (PlantsNow.Any(p => G.Get<bool>(p, "planted"))) return false;
+            if (Saves.TotalInventory(Save) > 0) return false;
+            return !Unlocked().Any(id => Rules.CanGrow(Save, id) && (Saves.Seeds(Save, id) > 0 || Coins >= Rules.Int(id, "seedPrice")));
+        }
+
+        // ---------- przebieg ----------
+
+        bool InSession(double at)
+        {
+            for (int day = 0; day < days; day++)
+                foreach (var session in sessions)
+                {
+                    double start = Start + day * 86400000d + (session.StartHour - 8) * 3600000d;
+                    if (at >= start && at < start + session.Minutes * 60000d) return true;
+                }
+            return false;
+        }
+
+        public GardenSim Run()
+        {
+            double end = Start + days * 86400000d;
+            double nextRow = Start;
+            while (now <= end)
+            {
+                if (now >= nextRow) { Settle(InSession(now)); Row(); nextRow += 3600000d; }
+                if (InSession(now))
+                {
+                    Settle(true);
+                    bool last = !InSession(now + 60000d);
+                    Act(last);
+                    ActiveMinutes++;
+                    Check();
+                    if (Softlocked()) { SoftlockMinutes++; if (SoftlockMinutes == 1) Problems.Add(Clock(now) + ": SOFTLOCK — brak monet na nasiona i brak plonów"); }
+                    if (!PlantsNow.Any(p => G.Get<bool>(p, "planted") && G.Get<float>(p, "growth") >= 1f) && Saves.TotalInventory(Save) == 0 && PlantsNow.All(p => G.Get<bool>(p, "planted"))) IdleMinutes++;
+                    now += 60000d;
+                }
+                else
+                {
+                    double next = Math.Min(nextRow, NextSessionStartAfter(now));
+                    if (next > end) next = Math.Min(nextRow, end + 1);
+                    now = Math.Max(now + 1, next);
+                }
+            }
+            var blocker = StoryBlocker;
+            if (blocker != null) Notes.Add("fabuła stoi: " + blocker);
+            return this;
+        }
+
+        void Row()
+        {
+            var unlocked = Unlocked();
+            var row = new SimRow
+            {
+                Variant = Name, Clock = Clock(now), Hour = (int)Math.Round((now - Start) / 3600000d), Day = 1 + (int)((now - Start) / 86400000d),
+                ActiveMinutes = ActiveMinutes, Coins = Coins, Points = Saves.Points(Save), Level = Level, Unlocked = unlocked.Length,
+                Beds = PlantsNow.Length, EmptyBeds = PlantsNow.Count(p => !G.Get<bool>(p, "planted")), Planted = PlantsNow.Count(p => G.Get<bool>(p, "planted")),
+                Ripe = PlantsNow.Count(p => G.Get<bool>(p, "planted") && G.Get<float>(p, "growth") >= 1f), Basket = Saves.TotalInventory(Save), Seeds = Saves.TotalSeeds(Save),
+                Harvests = G.Get<int>(Save, "harvests"), SoldCoins = (int)SoldCoins, Orders = FulfilledOrders, Chapter = G.Get<int>(Story, "chapter")
+            };
+            row.NewUnlocks = string.Join(" ", unlocked.Where(id => Rows.Count > 0 && !RowUnlocks.Contains(id)));
+            foreach (string id in unlocked) RowUnlocks.Add(id);
+            Rows.Add(row);
+        }
+        readonly HashSet<string> RowUnlocks = new HashSet<string>();
+        readonly HashSet<string> deadSeeds = new HashSet<string>();
+    }
+}

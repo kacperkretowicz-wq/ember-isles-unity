@@ -4,6 +4,8 @@
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
 ## Bieżąca faza
+**16.10.2026 — korekta symulatora Core (bez uruchamiania Unity):** `GardenSim.Sell` bez rezerwy odwzorowuje `NativeGarden.SellInventory` (cały koszyk, atomowy limit monet, bez operacji/paragonu straganu); sprzedaż częściowa nadal używa `GardenStall`, ale bez fikcyjnego zdarzenia fabuły `sell`. Jawna inicjalizacja pustych bukietów jak `GardenBouquets.Ensure`. Test parity porównuje też stan po samouczku, kontroluje brak nowych paragonów przy sprzedaży koszyka i przywraca ustawienie LogAssert; dodano regresję limitu monet. Wymagania `CoreThreeDaySimulationTests` bez osłabiania. Weryfikacja wyłącznie statyczna i `git diff --check`; wynik EditMode/3 dni niezweryfikowany. Bez zmian kodu gry i bez commita.
+
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
 **15.10 rano:** grupa A (#8, #12, #14, #15, #10) czeka na akceptację właściciela; stos B (#17–#24) jest HOLD do przebazowania (F1). Szczegóły w sekcji niżej.
