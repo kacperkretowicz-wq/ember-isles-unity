@@ -135,6 +135,18 @@ public static class GardenCropInventory
         foreach (int index in CheapestIndices(stock, rule)) { int take = Math.Min(left, stock.lots[index].count); stock.lots[index].count -= take; left -= take; if (left == 0) break; }
         RemoveEmpty(stock); return true;
     }
+
+    // Removes one chosen lot. A different quality, color or the seed pile stays put.
+    public static bool Take(GardenStock stock, string quality, string color, int count)
+    {
+        if (count < 1 || stock == null || !KnownQuality(quality)) return false;
+        Ensure(stock);
+        var lot = FindLot(stock, new GardenCropSelection(stock.species, quality, color));
+        if (lot == null || lot.count < count) return false;
+        lot.count -= count;
+        RemoveEmpty(stock);
+        return true;
+    }
     static void RemoveEmpty(GardenStock stock)
     { var kept = new List<GardenCropLot>(); foreach (var lot in stock.lots) if (lot.count > 0) kept.Add(lot); stock.lots = kept.ToArray(); Sync(stock); }
 

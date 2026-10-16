@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-15 06:32:43Z" end-time="2026-10-15 06:34:50Z" duration="127,2809965">
+  <test-suite type="TestSuite" id="1027" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-15 06:32:43Z" end-time="2026-10-15 06:34:50Z" duration="127.280997" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1024" name="Ogrodek.Play.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/ember-grok-t14/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-15 06:32:43Z" end-time="2026-10-15 06:34:50Z" duration="127.249870" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26732" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="T01SceneIntegrityTests" fullname="T01SceneIntegrityTests" classname="T01SceneIntegrityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:32:43Z" end-time="2026-10-15 06:32:44Z" duration="1.031648" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" fullname="T01SceneIntegrityTests.AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" methodname="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" classname="T01SceneIntegrityTests" runstate="Runnable" seed="846775604" result="Passed" start-time="2026-10-15 06:32:43Z" end-time="2026-10-15 06:32:44Z" duration="1.003637" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="T07BasiaActivityTests" fullname="T07BasiaActivityTests" classname="T07BasiaActivityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:32:44Z" end-time="2026-10-15 06:33:01Z" duration="17.475320" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" fullname="T07BasiaActivityTests.BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" methodname="BasiaCompletesThreeLoopsAndReturnsContinuouslyFromThreePhases" classname="T07BasiaActivityTests" runstate="Runnable" seed="470354915" result="Passed" start-time="2026-10-15 06:32:44Z" end-time="2026-10-15 06:33:01Z" duration="17.472725" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1005" name="T08ZdzislawActivityTests" fullname="T08ZdzislawActivityTests" classname="T08ZdzislawActivityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:33:01Z" end-time="2026-10-15 06:34:10Z" duration="68.749725" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" fullname="T08ZdzislawActivityTests.ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" methodname="ZdzislawCompletesNotesAndCancelsEveryPhaseWithCooldownAndReducedMotion" classname="T08ZdzislawActivityTests" runstate="Runnable" seed="163224415" result="Passed" start-time="2026-10-15 06:33:01Z" end-time="2026-10-15 06:34:10Z" duration="68.744329" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1007" name="T09NpcLifeTests" fullname="T09NpcLifeTests" classname="T09NpcLifeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:34:10Z" end-time="2026-10-15 06:34:44Z" duration="34.358111" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1008" name="AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" fullname="T09NpcLifeTests.AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" methodname="AutonomousLifeCompletesOneHundredActivitiesWithoutProductionOrDeadlock" classname="T09NpcLifeTests" runstate="Runnable" seed="230501126" result="Passed" start-time="2026-10-15 06:34:10Z" end-time="2026-10-15 06:34:44Z" duration="34.349361" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="660000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1009" name="T10HudNavigationTests" fullname="T10HudNavigationTests" classname="T10HudNavigationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:34:44Z" end-time="2026-10-15 06:34:45Z" duration="0.552846" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1010" name="FourEntrancesKeepCentralChronicleHiddenAndDoNotChangeResources" fullname="T10HudNavigationTests.FourEntrancesKeepCentralChronicleHiddenAndDoNotChangeResources" methodname="FourEntrancesKeepCentralChronicleHiddenAndDoNotChangeResources" classname="T10HudNavigationTests" runstate="Runnable" seed="256995216" result="Passed" start-time="2026-10-15 06:34:44Z" end-time="2026-10-15 06:34:45Z" duration="0.544709" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1011" name="T11TouchIntegrationTests" fullname="T11TouchIntegrationTests" classname="T11TouchIntegrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-15 06:34:45Z" end-time="2026-10-15 06:34:46Z" duration="1.435786" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1012" name="LargeCardSelectsAllAndOneButtonCommitsWholeGroup" fullname="T11TouchIntegrationTests.LargeCardSelectsAllAndOneButtonCommitsWholeGroup" methodname="LargeCardSelectsAllAndOneButtonCommitsWholeGroup" classname="T11TouchIntegrationTests" runstate="Runnable" seed="432633714" result="Passed" start-time="2026-10-15 06:34:45Z" end-time="2026-10-15 06:34:45Z" duration="0.536209" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="ModalAndScrollUiCaptureBeforeWorldAndCancellationRestoresSelection" fullname="T11TouchIntegrationTests.ModalAndScrollUiCaptureBeforeWorldAndCancellationRestoresSelection" methodname="ModalAndScrollUiCaptureBeforeWorldAndCancellationRestoresSelection" classname="T11TouchIntegrationTests" runstate="Runnable" seed="837182517" result="Passed" start-time="2026-10-15 06:34:45Z" end-time="2026-10-15 06:34:46Z" duration="0.521324" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="SecondFingerPointerCancelAndLayoutChangeNeverCommitOrTap" fullname="T11TouchIntegrationTests.SecondFingerPointerCancelAndLayoutChangeNeverCommitOrTap" methodname="SecondFingerPointerCancelAndLayoutChangeNeverCommitOrTap" classname="T11TouchIntegrationTests" runstate="Runnable" seed="698184726" result="Passed" start-time="2026-10-15 06:34:46Z" end-time="2026-10-15 06:34:46Z" duration="0.374407" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1015" name="T12AudioIntegrationTests" fullname="T12AudioIntegrationTests" classname="T12AudioIntegrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-15 06:34:46Z" end-time="2026-10-15 06:34:48Z" duration="1.770155" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1017" name="CommitSignalsIncludeOverwateringAndDuplicateNeverReplays" fullname="T12AudioIntegrationTests.CommitSignalsIncludeOverwateringAndDuplicateNeverReplays" methodname="CommitSignalsIncludeOverwateringAndDuplicateNeverReplays" classname="T12AudioIntegrationTests" runstate="Runnable" seed="800982016" result="Passed" start-time="2026-10-15 06:34:46Z" end-time="2026-10-15 06:34:47Z" duration="0.609334" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="SharedFourVoiceLimitCooldownMuteAndIndependentSliders" fullname="T12AudioIntegrationTests.SharedFourVoiceLimitCooldownMuteAndIndependentSliders" methodname="SharedFourVoiceLimitCooldownMuteAndIndependentSliders" classname="T12AudioIntegrationTests" runstate="Runnable" seed="421203853" result="Passed" start-time="2026-10-15 06:34:47Z" end-time="2026-10-15 06:34:48Z" duration="0.561449" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="VfxReuseCooldownAndCancellationNeverAwardAnything" fullname="T12AudioIntegrationTests.VfxReuseCooldownAndCancellationNeverAwardAnything" methodname="VfxReuseCooldownAndCancellationNeverAwardAnything" classname="T12AudioIntegrationTests" runstate="Runnable" seed="1259963686" result="Passed" start-time="2026-10-15 06:34:48Z" end-time="2026-10-15 06:34:48Z" duration="0.589873" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1019" name="T13TutorialIntegrationTests" fullname="T13TutorialIntegrationTests" classname="T13TutorialIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 06:34:48Z" end-time="2026-10-15 06:34:49Z" duration="1.120529" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1021" name="BasiaPreviewShowsThePriceAndIdleHelpDoesNotSpam" fullname="T13TutorialIntegrationTests.BasiaPreviewShowsThePriceAndIdleHelpDoesNotSpam" methodname="BasiaPreviewShowsThePriceAndIdleHelpDoesNotSpam" classname="T13TutorialIntegrationTests" runstate="Runnable" seed="1172636090" result="Passed" start-time="2026-10-15 06:34:48Z" end-time="2026-10-15 06:34:49Z" duration="0.412105" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1020" name="FreshProfileKeepsPlantedBedsAndSkipSurvivesReload" fullname="T13TutorialIntegrationTests.FreshProfileKeepsPlantedBedsAndSkipSurvivesReload" methodname="FreshProfileKeepsPlantedBedsAndSkipSurvivesReload" classname="T13TutorialIntegrationTests" runstate="Runnable" seed="637721254" result="Passed" start-time="2026-10-15 06:34:49Z" end-time="2026-10-15 06:34:49Z" duration="0.699994" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1022" name="T14StallIntegrationTests" fullname="T14StallIntegrationTests" classname="T14StallIntegrationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 06:34:49Z" end-time="2026-10-15 06:34:50Z" duration="0.744059" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1023" name="StallShowsThePriceThenCancelAndASecondTapDoNotSellAgain" fullname="T14StallIntegrationTests.StallShowsThePriceThenCancelAndASecondTapDoNotSellAgain" methodname="StallShowsThePriceThenCancelAndASecondTapDoNotSellAgain" classname="T14StallIntegrationTests" runstate="Runnable" seed="822063610" result="Passed" start-time="2026-10-15 06:34:49Z" end-time="2026-10-15 06:34:50Z" duration="0.741730" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
