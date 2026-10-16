@@ -159,17 +159,18 @@ namespace Ogrodek.Tests.Core
         public static string ProjectFile(string relative) => Path.Combine(Root, relative.Replace('/', Path.DirectorySeparatorChar));
     }
 
-    // Reguły gatunków dokładnie z Assets/Data/GardenRulesSource.json (to samo co katalog sceny — sprawdza CoreDataContractTests).
+    // Reguły gatunków. Source = dokładnie Assets/Data/GardenRulesSource.json (= plan i katalog sceny — sprawdza CoreDataContractTests).
+    // All = to, czego używa gra: źródło po strojeniu T24 (GardenEconomyModel.Apply), jak NativeGarden.RuleForSpecies.
     public static class Rules
     {
-        static Dictionary<string, object> all;
+        static Dictionary<string, object> source, all;
         static HashSet<string> catalog;
 
-        public static Dictionary<string, object> All
+        public static Dictionary<string, object> Source
         {
             get
             {
-                if (all != null) return all;
+                if (source != null) return source;
                 string json = File.ReadAllText(G.ProjectFile("Assets/Data/GardenRulesSource.json"));
                 var result = new Dictionary<string, object>(StringComparer.Ordinal);
 #if UNITY_5_3_OR_NEWER
@@ -193,9 +194,12 @@ namespace Ogrodek.Tests.Core
                         result[G.Get<string>(rule, "id")] = rule;
                     }
 #endif
-                return all = result;
+                return source = result;
             }
         }
+
+        public static Dictionary<string, object> All =>
+            all ?? (all = Source.ToDictionary(pair => pair.Key, pair => G.Call("GardenEconomyModel", "Apply", pair.Value), StringComparer.Ordinal));
 
         // Gatunki z grafiką w katalogu sceny. Bez wpisu nie da się ich posadzić (NativeGarden.CanGrowSpecies).
         public static HashSet<string> CatalogIds
@@ -218,10 +222,18 @@ namespace Ogrodek.Tests.Core
         public static float Float(string id, string field) => G.Get<float>(Rule(id), field);
         public static string Text(string id, string field) => G.Get<string>(Rule(id), field);
 
+        public static object SourceRule(string id) => Source.TryGetValue(id, out var rule) ? rule : null;
+        public static int SourceInt(string id, string field) => G.Get<int>(SourceRule(id), field);
+        public static float SourceFloat(string id, string field) => G.Get<float>(SourceRule(id), field);
+        public static string SourceText(string id, string field) => G.Get<string>(SourceRule(id), field);
+
         // Cała tabela jako Func<string, PlantRule> — tak gra przekazuje reguły do zegara, zbioru i straganu.
-        public static Delegate Lookup() => G.RuleLookup(CatalogIds.Count > 0
-            ? All.Where(pair => CatalogIds.Contains(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value)
-            : All);
+        public static Delegate Lookup() => G.RuleLookup(InCatalog(All));
+        // To samo dla reguł sprzed T24 (symulacja „przed”, tryb Legacy).
+        public static Delegate SourceLookup() => G.RuleLookup(InCatalog(Source));
+        static Dictionary<string, object> InCatalog(Dictionary<string, object> rules) => CatalogIds.Count > 0
+            ? rules.Where(pair => CatalogIds.Contains(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value)
+            : rules;
 
         // NativeGarden.CanGrowSpecies bez sceny: reguła postępu gruntowa, wpis w katalogu i odkryty gatunek.
         public static bool CanGrow(object save, string species)

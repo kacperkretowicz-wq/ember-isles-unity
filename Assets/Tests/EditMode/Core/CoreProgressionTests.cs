@@ -104,6 +104,8 @@ namespace Ogrodek.Tests.Core
         }
 
         // Kolejność odkryć przy samych zbiorach (poziom 1) = kolejność progów z rosliny.csv.
+        // Od T24 gra mnoży progi zbiorów przez GardenEconomyModel.UnlockHarvestFactor (kolejność bez zmian),
+        // więc próba idzie do progu, który gra naprawdę stosuje dla gatunków z planu ≤ 150 zbiorów.
         [Test]
         public void UnlockOrderFollowsPlanThresholdsAndNeverShrinks()
         {
@@ -111,7 +113,9 @@ namespace Ogrodek.Tests.Core
             G.Set(save, "unlockedSpecies", new[] { "daisy" }); // start wg planu (pytanie P2)
             var order = new List<string>();
             var seen = new HashSet<string>(Unlocked(save));
-            for (int harvests = 0; harvests <= 150; harvests++)
+            int limit = SourceSpecies.Where(r => G.Get<bool>(r, "supportedGround") && G.Get<int>(r, "harvests") <= 150)
+                .Max(r => G.Get<int>(G.Call("GardenEconomyModel", "Unlock", r), "harvests"));
+            for (int harvests = 0; harvests <= limit; harvests++)
             {
                 G.Set(save, "harvests", harvests);
                 var before = Unlocked(save);
