@@ -77,14 +77,15 @@ public static class W1ReviewQuality
     {
         Directory.CreateDirectory(dir);
         var b=built.Objects.Single(o=>o.Id=="G03");
-        var entry=registry.Get("stragan");
+        if(!registry.Get(b.RegistryId).IsSprite) b=built.Objects.Single(o=>o.Id=="R8-targ-klodka");
+        var entry=registry.Get(b.RegistryId);
         var source=new Texture2D(2,2,TextureFormat.RGBA32,false);
         UnityEngine.Object.DestroyImmediate(source); source=W1SpriteVariants.Load(entry,true);
         int pad=W1StallShadow.Padding,w=source.width+2*pad,h=source.height+2*pad;
         var obj=new Texture2D(w,h,TextureFormat.RGBA32,false);
         var shade=new Texture2D(w,h,TextureFormat.RGBA32,false);
         var objectPixels=new Color[w*h];var shadowPixels=new Color[w*h];
-        var sr=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(s=>s.name=="G03 ContactShadow");
+        var sr=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(s=>s.name==b.Id+" ContactShadow");
         var sprite=sr.sprite;var texture=sprite.texture;
         float upp=(float)registry.UnitsPerPixel(entry);
         for(int y=0;y<h;y++) for(int x=0;x<w;x++)
@@ -101,6 +102,13 @@ public static class W1ReviewQuality
         string spritePath=Path.Combine(dir,"stragan.png"),shadowPath=Path.Combine(dir,"stragan_shadow.png");
         File.WriteAllBytes(spritePath,obj.EncodeToPNG());File.WriteAllBytes(shadowPath,shade.EncodeToPNG());
         var options=new ShadowContactOptions { hasPivot=true,pivot=new ShadowPixelPoint(pad+221,pad+245,"kotwica lady"), contactPoints=new[]{new ShadowPixelPoint(pad+95,pad+293,"lewa podpora lady"),new ShadowPixelPoint(pad+304,pad+372,"prawa podpora lady")} };
+        if(W1GroundContact.Enabled(entry))
+        {
+            var points=(JArray)entry.Metadata["kontakt_r8"]["probki"];
+            var low=points.OrderBy(v=>(float)v[1]).First();
+            options=new ShadowContactOptions { hasPivot=true,pivot=new ShadowPixelPoint(pad+(int)low[0],pad+source.height-1-(int)low[1],"podstawa tabliczki"),
+                contactPoints=points.Where((v,i)=>i%System.Math.Max(1,points.Count/4)==0).Select(v=>new ShadowPixelPoint(pad+(int)v[0],pad+source.height-1-(int)v[1],"zmierzona podstawa")).ToArray() };
+        }
         ShadowContactBatch.Run(new[]{new ShadowContactPair("stragan",spritePath,shadowPath)},Path.Combine(dir,"ShadowContact"),options);
         File.WriteAllText(Path.Combine(dir,"shadow-transform.json"),JObject.FromObject(new {
             anchor=new[]{b.Anchor.x,b.Anchor.y},opacity=sr.color.a,shadowPosition=new[]{sr.transform.position.x,sr.transform.position.y},

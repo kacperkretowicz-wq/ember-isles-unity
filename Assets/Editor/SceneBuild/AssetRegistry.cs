@@ -201,4 +201,27 @@ namespace Ember.SceneBuild
             c[3]=hex.Length==9?Convert.ToInt32(hex.Substring(7,2),16)/255.0:1; return c;
         }
     }
+
+    // Pure metadata gate, also compiled by SceneLint without UnityEngine.
+    public static class GroundContactContract
+    {
+        public static IEnumerable<string> Errors(RegistryEntry e)
+        {
+            var c=e.Metadata?["kontakt_r8"];
+            if(c==null) { yield return "brak profilu kontaktowego";yield break; }
+            var off=c["offset_u"] as JArray;
+            if(off?.Count!=2||Math.Abs((double)off[0])>.015||Math.Abs((double)off[1])>.015) yield return "cień przesunięty względem podstawy";
+            double alpha=(double?)c["alfa"]??0,radius=(double?)c["promien_u"]??0;
+            if(alpha<.12||alpha>.28||radius<.02||radius>.06) yield return "brak kontaktu lub niepoprawna alfa/promień";
+            var cast=c["rzut_u"] as JArray;
+            if(cast?.Count!=2||Math.Abs((double)cast[0])>.08||Math.Abs((double)cast[1])>.06) yield return "rzut odłączony od podstawy";
+            var samples=c["probki"] as JArray;
+            if(samples==null||samples.Count==0) { yield return "brak próbek podstawy";yield break; }
+            int bottom=(int?)c["dol_px"]??-1,band=(int?)c["pas_px"]??0;
+            if(bottom<0||band<=0) yield return "brak dolnego obrysu";
+            foreach(var p in samples)
+                if(p is not JArray pair||pair.Count!=2||(double)pair[0]<0||(double)pair[0]>=e.PixelW||(double)pair[1]<bottom||(double)pair[1]>bottom+band)
+                { yield return "próbka poza podstawą";break; }
+        }
+    }
 }

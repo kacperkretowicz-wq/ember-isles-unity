@@ -88,7 +88,7 @@ namespace Ember.SceneBuild
             var startShot=Render(cam,start);
             if(!legacy)
             {
-                var visibility=W1StallVisibility.Measure(built,registry,cam,startShot,Path.Combine(outDir,"stragan-izolowany.png"));
+                var visibility=W1StallVisibility.Measure(built,registry,cam,startShot,Path.Combine(outDir,"stragan-izolowany.png"),plan.Objects.Any(o=>o.Id=="G03"&&o.State=="zamkniete")?"R8-targ-klodka":"G03");
                 checks.Add(new Check { rule="stragan-widocznosc",id="G03",kadr="start",pass=visibility.Pass,value=visibility.visibleFraction,
                     message=$"Stragan W4: {visibility.opaquePixels} pikseli kryjących, {visibility.obscuredPixels} zasłoniętych; cały w kadrze: {visibility.inFrame}" });
                 File.WriteAllText(Path.Combine(outDir,"stragan-widocznosc.json"),JsonConvert.SerializeObject(visibility,Formatting.Indented));
@@ -165,7 +165,7 @@ namespace Ember.SceneBuild
             return 0;
         }
 
-        static bool IsRequired(BuiltObject b)=>b.Type=="budynek"||b.Type=="grzadka"||b.Type=="mebel"||b.Type=="npc";
+        static bool IsRequired(BuiltObject b)=>b.Id=="R8-targ-klodka"||b.Type=="budynek"||b.Type=="grzadka"||b.Type=="mebel"||b.Type=="npc";
 
         // Start frame: mockup scale (house ~778 px) unless the required objects do not fit the safe band; then zoom out just enough.
         static Frame FrameStart(List<BuiltObject> required,float margin)
@@ -250,7 +250,7 @@ namespace Ember.SceneBuild
             Texture2D expected=null;
             try
             {
-                foreach(var o in built.Objects.Where(b=>groups.ContainsKey(b.Id))) SceneDepth.Actor(groups[o.Id],o.Anchor.y);
+                foreach(var o in built.Objects.Where(b=>groups.ContainsKey(b.Id))) SceneDepth.Actor(groups[o.Id],o.GroundY??o.Anchor.y);
                 UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
                 expected=Render(cam,f);
             }
@@ -310,6 +310,21 @@ namespace Ember.SceneBuild
             foreach(var o in built.Objects.Where(o=>o.ShadowSize!=Vector2.zero))
             {
                 var c=PxBL(f,o.ShadowCenter); if(!In(c)) continue;
+                var profile=registry.Get(o.RegistryId);
+                if(profile!=null&&W1GroundContact.Enabled(profile))
+                {
+                    var p=profile.Metadata["kontakt_r8"]["probki"] as JArray;
+                    float upp=(float)registry.UnitsPerPixel(profile);var values=new List<float>();
+                    foreach(var sample in p.Where((v,i)=>i%8==0))
+                    {
+                        var w=o.Anchor+new Vector2((float)sample[0]-(float)profile.PivotX*profile.PixelW,(float)sample[1]-(float)profile.PivotY*profile.PixelH)*upp;
+                        var at=PxBL(f,w);if(!In(at))continue;float l0=Luma(At(bare,at));
+                        if(l0>.02f)values.Add((l0-Luma(At(diag,at)))/l0);
+                    }
+                    double median=values.Count==0?0:values.OrderBy(v=>v).ElementAt(values.Count/2);
+                    Add(checks,"cien-widoczny",o.Id,median>=.08,$"cień kontaktowy: mediana przyciemnienia próbek podstawy {median:P1}",f,o.ShadowCenter,median);
+                    continue;
+                }
                 // Mean luminance drop inside the inner 60% of the ellipse versus the same pixels without shadow.
                 var drops=new List<float>(); var sz=o.ShadowSize;
                 for(int i=-4;i<=4;i++) for(int j=-2;j<=2;j++)
@@ -348,6 +363,16 @@ namespace Ember.SceneBuild
                 Add(checks,"kontakt",o.Id,ok,ok?$"{o.Name}: spód rysunku na ziemi (odchyłka {dy:+0.00;-0.00} u)":dy>0?$"{o.Name} WISI: spód rysunku {dy:0.00} u nad punktem podstawy":$"{o.Name} wbity: spód {-dy:0.00} u poniżej podstawy",f,low,dy);
                 if(o.ShadowSize!=Vector2.zero)
                 {
+                    if(W1GroundContact.Enabled(e))
+                    {
+                        var shadow=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(sr=>sr.name==o.Id+" ContactShadow");
+                        float covered=W1GroundContact.Coverage(shadow,registry,e,o.Anchor);
+                        Add(checks,"lewitacja-kontakt",o.Id,covered>=.98f,$"kontakt alfy cień–podstawa {covered:P1}",f,low,covered);
+                        var depth=built.Root.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>().Single(g=>g.name==o.Id);
+                        float foot=o.Anchor.y+W1GroundContact.FootOffset(registry,e);
+                        Add(checks,"lewitacja-sortowanie",o.Id,depth.sortingOrder==PlanSceneBuilder.DepthOrder(foot),"sortingOrder według zmierzonej podstawy Y",f,low,depth.sortingOrder);
+                        continue;
+                    }
                     float w=(maxX-minX)*upp*(e.PixelW/(float)tex.width);
                     // Bottom edge of tall objects can be a single post; use the wider of bottom band and base diagonal.
                     float needed=Mathf.Max(w,(float)((e.BaseW+e.BaseH)/2*registry.TileWidth))*.7f;

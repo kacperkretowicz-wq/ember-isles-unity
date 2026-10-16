@@ -1,3 +1,30 @@
+# W1-r8 — odbiór offline (16.10.2026)
+
+Domyślne wejścia `W1StartComposition` to `Composition/w1-r8.plan.json` i rejestr r8.
+Generator `prepare-w1-r8.py` odtwarza je z zachowanej r7; źródła, importery, v3 i chroniony rdzeń pozostają nietknięte. G03 jest zamkniętym placem 4,2×1,7, przy zachodniej drodze, z tabliczką W4. Stan `Locked` i etap wczesnego samouczka są kontraktem podglądu; uruchomienie odblokowania należy do T13/T14.
+
+Kontakt ma jeden profil z dolnych pikseli oryginalnej alfy, złączony z krótkim rzutem, alfa 0,265. `CozyWorldDepth.footOffset` sortuje po zmierzonej podstawie bez zmiany importowanych pivotów. Grounding sprawdza także pivot/teren i brak cienia; różnorodność uwzględnia sąsiedztwo na siatce i po projekcji. Python bada również nakładanie alfy kwietnych dekoracji. `LayoutValidator_R8` zawiera pomiar prawdziwego SpriteRenderer i negatywne przesunięcie cienia; jego uruchomienie w Unity nadal jest wymagane do odbioru silnika.
+
+W tej rundzie właściciel zabronił uruchamiania Unity. Poniższe polecenia pracują **wyłącznie offline** (istniejące DLL/Mono służą kompilacji, bez procesu Editor):
+
+```bash
+python3 Tools/SceneLoop/prepare-w1-r8.py
+Tools/SceneLint/build.sh Tools/SceneLoop/Composition/w1-r8.plan.json Tools/SceneLoop/Composition/w1-r8.registry.json
+python3 Tools/SceneLoop/lint-w1-r4.py /tmp/w1-r8-lint --plan Tools/SceneLoop/Composition/w1-r8.plan.json --registry Tools/SceneLoop/Composition/w1-r8.registry.json --roadside
+python3 Tools/SceneLoop/grounding-r8.py --out /tmp/w1-r8-audyt
+python3 Tools/SceneLoop/verify-r8-managed.py --out /tmp/w1-r8-audyt/compile
+python3 Tools/SceneLoop/preview-w1-r8.py --out /workspace/koordynacja/review/w1-r7/r8-audyt
+```
+
+Kompilacja offline wymaga zachowanych plików `Library/Bee/artifacts/*.dag/*.rsp`
+i `.rsp2` z odbioru Unity (opcjonalne `--bee-dir`). Skrypt używa dokładnych
+referencji, symboli i analizatorów tych assemblies; sprawdza listy źródeł oraz
+referencje z aktualnymi asmdef. Brakujące lub niezgodne dane przerywają kontrolę.
+Nie dodaje Newtonsoft do assembly testów. Wyniki DLL i kopie parametrów trafiają
+do `--out`; testy danych uruchamia Mono z nowo skompilowanej assembly testów.
+
+Projekcja wymaga aktualnego `compile/preflight.json` i historycznych kadrów w sąsiednim `odbior/po-merge-2000/final`. Jest jawnie oznaczona **NIE RENDER UNITY**; nie potwierdza filtrowania, oświetlenia, UI ani wydajności silnika. Wyniki i granice: `/workspace/koordynacja/review/w1-r7/STATUS-r8.md`. Poniższa dokumentacja opisuje wcześniejsze rundy i nie znosi zakazu Unity z rundy r8.
+
 # Pętla sceny W1 (plan → render → lista błędów)
 
 Jeden obrót bez ręcznego ustawiania obiektów:

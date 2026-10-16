@@ -18,11 +18,11 @@ namespace Ember.SceneBuild
             public bool Pass=>inFrame&&opaquePixels>100&&obscuredPixels==0;
         }
 
-        public static Result Measure(BuildResult built,AssetRegistry registry,Camera camera,Texture2D full,string isolatedPath=null)
+        public static Result Measure(BuildResult built,AssetRegistry registry,Camera camera,Texture2D full,string isolatedPath=null,string objectId="G03")
         {
-            var stall=built.Objects.Single(o=>o.Id=="G03");
+            var stall=built.Objects.Single(o=>o.Id==objectId);
             var entry=registry.Get(stall.RegistryId);
-            var visual=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(s=>s.transform.parent.name=="G03"&&s.name=="Visuals");
+            var visual=built.Root.GetComponentsInChildren<SpriteRenderer>().Single(s=>s.transform.parent.name==objectId&&s.name=="Visuals");
             var others=built.Root.GetComponentsInChildren<Renderer>().Where(r=>r!=visual&&r.enabled).ToArray();
             var target=RenderTexture.GetTemporary(full.width,full.height,24,RenderTextureFormat.ARGB32);
             var active=RenderTexture.active;var previous=camera.targetTexture;

@@ -33,6 +33,17 @@ def main():
   data=subprocess.check_output(['git','show',REV+':'+path],cwd=ROOT)
   (sources/name).write_bytes(data)
   manifest[path]={'commit':REV,'sha256':hashlib.sha256(data).hexdigest()}
+ # r8's locked market has its own size/sign/tutorial contract, retaining ready-stall checks.
+ plan_input=json.loads((ROOT/args.plan).read_text())
+ if 'zmiany_W1_r8' in plan_input:
+  adapter=ROOT/'Tools/SceneLoop/market-lint.py'
+  spec=importlib.util.spec_from_file_location('market_lint',adapter)
+  market=importlib.util.module_from_spec(spec);spec.loader.exec_module(market)
+  target_market=sources/'scene_logic_lint.py';before=target_market.read_text()
+  target_market.with_suffix('.original.py').write_text(before)
+  after=market.adapt(before);target_market.write_text(after)
+  (out/'SceneLogicLint-market.patch').write_text(''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True))))
+  manifest['market_adapter']={'path':str(adapter.relative_to(ROOT)),'sha256':hashlib.sha256(adapter.read_bytes()).hexdigest(),'adapted_sha256':hashlib.sha256(after.encode()).hexdigest(),'decision':'Kacper 22:39: large locked market replaces ready stall only in W1-r8'}
  # A closed spot is reserved ground, not a standing sprite. Only its explicitly named,
  # fully contained temporary decoration is allowed to share it (same rule as C#).
  target=sources/'zgodnosc_cs.py';original=target.read_text()
