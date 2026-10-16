@@ -1,0 +1,26 @@
+{
+  "occupiedFraction": 0.160443127,
+  "centralChronicle": 0.0,
+  "roof": [
+    [
+      0.04227799,
+      0.533249736,
+      0.7535893,
+      0.8267198
+    ]
+  ],
+  "screen": [
+    390,
+    844
+  ],
+  "safe": [
+    540.0,
+    1168.61536
+  ],
+  "tabs": [
+    "Ogród",
+    "Kronika",
+    "Okolica",
+    "Sklep"
+  ]
+}

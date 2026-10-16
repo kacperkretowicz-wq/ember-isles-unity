@@ -7,15 +7,32 @@ public class GardenCameraGesture : MonoBehaviour
 {
     public Camera view;
     public float worldScale=1;
+    public bool frameGarden;
+    public Vector2 frameMin, frameMax;
     public bool SuppressWorldTap {get;private set;}
     public float ZoomFactor {get;private set;}=1;
+    Rect previousSafe;
     Vector2 start,last;Vector3 home;bool dragging,blocked;float aspect;int gardenBedCount=6;
     void Awake(){view=GetComponent<Camera>();home=transform.position;Fit();}
-    void Fit(){aspect=view.aspect;view.orthographicSize=5.9f*Mathf.Max(.01f,worldScale)/Mathf.Max(.1f,aspect)/ZoomFactor;}
+    void Fit(){
+        aspect=view.aspect;previousSafe=Screen.safeArea;
+        if(!frameGarden){view.orthographicSize=5.9f*Mathf.Max(.01f,worldScale)/Mathf.Max(.1f,aspect)/ZoomFactor;return;}
+        Rect safe=Screen.safeArea;float reference=Screen.width/(float)Mathf.Max(1,Screen.height)>.65f?768:540;float scale=Screen.width/reference;
+        float bottom=(safe.yMin+200*scale)/Mathf.Max(1,Screen.height);
+        float top=(safe.yMax-115*scale)/Mathf.Max(1,Screen.height);
+        float usableHeight=Mathf.Max(.15f,top-bottom);
+        float usableWidth=Mathf.Max(.15f,(safe.width-24*scale)/Mathf.Max(1,Screen.width));
+        Vector2 extent=(frameMax-frameMin)*.5f+Vector2.one*.12f;
+        float size=Mathf.Max(extent.x/(Mathf.Max(.1f,aspect)*usableWidth),extent.y/usableHeight);
+        Vector3 pan=transform.position-home;
+        Vector2 center=(frameMax+frameMin)*.5f;
+        home=new Vector3(center.x-(safe.center.x/Mathf.Max(1,Screen.width)-.5f)*2*size*aspect,center.y-((top+bottom)*.5f-.5f)*2*size,home.z);
+        transform.position=home+pan;view.orthographicSize=size/ZoomFactor;
+    }
     bool OverUi(int finger=-1)=>EventSystem.current&&EventSystem.current.IsPointerOverGameObject(finger);
     void Update()
     {
-        if(!Mathf.Approximately(aspect,view.aspect))Fit();
+        if(!Mathf.Approximately(aspect,view.aspect)||previousSafe!=Screen.safeArea)Fit();
         if(Input.touchCount>1){var a=Input.GetTouch(0);var b=Input.GetTouch(1);if(!OverUi(a.fingerId)&&!OverUi(b.fingerId)){float previous=Vector2.Distance(a.position-a.deltaPosition,b.position-b.deltaPosition);float current=Vector2.Distance(a.position,b.position);if(previous>1)Zoom(current/previous,(a.position+b.position)*.5f);}SuppressWorldTap=true;dragging=true;return;}
         if(Input.GetMouseButtonDown(0)){start=last=Input.mousePosition;blocked=OverUi(Input.touchCount>0?Input.GetTouch(0).fingerId:-1);dragging=false;SuppressWorldTap=false;}
         if(Input.GetMouseButton(0)&&!blocked){Vector2 point=Input.mousePosition;if(Vector2.Distance(point,start)>12)dragging=true;if(dragging){Pan(point-last);SuppressWorldTap=true;}last=point;}

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:36:47Z" duration="50,7597695">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:36:47Z" duration="50.759770" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1007" name="Ember.TintMask.EditModeTests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity/Library/T07/Validation/Library/ScriptAssemblies/Ember.TintMask.EditModeTests.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.137547" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="TintMaskLogicTests" fullname="TintMaskLogicTests" classname="TintMaskLogicTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.134985" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" fullname="TintMaskLogicTests.ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" methodname="ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" classname="TintMaskLogicTests" runstate="Runnable" seed="636290245" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.057659" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="FileNamesDistinguishTintPngFromRawRgba" fullname="TintMaskLogicTests.FileNamesDistinguishTintPngFromRawRgba" methodname="FileNamesDistinguishTintPngFromRawRgba" classname="TintMaskLogicTests" runstate="Runnable" seed="1147594719" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.002304" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" fullname="TintMaskLogicTests.RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" methodname="RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" classname="TintMaskLogicTests" runstate="Runnable" seed="1236816347" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.022297" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" fullname="TintMaskLogicTests.RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" methodname="RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" classname="TintMaskLogicTests" runstate="Runnable" seed="182216798" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.011997" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" fullname="TintMaskLogicTests.TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" methodname="TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" classname="TintMaskLogicTests" runstate="Runnable" seed="1389484237" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:35:56Z" duration="0.003968" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1030" name="Ogrodek.Editor.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-12/new-chat/work/ember-unity/Library/T07/Validation/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:36:47Z" duration="50.608462" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1008" name="T01SafetyTests" fullname="T01SafetyTests" classname="T01SafetyTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:36:00Z" duration="3.178712" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1009" name="LegacyAutoFixerRefusesBeforeWritingTheScene" fullname="T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene" methodname="LegacyAutoFixerRefusesBeforeWritingTheScene" classname="T01SafetyTests" runstate="Runnable" seed="108663958" result="Passed" start-time="2026-10-15 00:35:56Z" end-time="2026-10-15 00:36:00Z" duration="3.177385" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1010" name="T02ProtectedGardenTests" fullname="T02ProtectedGardenTests" classname="T02ProtectedGardenTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-15 00:36:00Z" end-time="2026-10-15 00:36:46Z" duration="46.329106" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" fullname="T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" methodname="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1870601944" result="Passed" start-time="2026-10-15 00:36:00Z" end-time="2026-10-15 00:36:33Z" duration="33.015168" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="BaselineDriftIsRejectedWithoutAutomaticRollback" fullname="T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback" methodname="BaselineDriftIsRejectedWithoutAutomaticRollback" classname="T02ProtectedGardenTests" runstate="Runnable" seed="48033907" result="Passed" start-time="2026-10-15 00:36:33Z" end-time="2026-10-15 00:36:33Z" duration="0.377739" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="EveryProtectedRootAncestorAndDescendantIsBlocked" fullname="T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked" methodname="EveryProtectedRootAncestorAndDescendantIsBlocked" classname="T02ProtectedGardenTests" runstate="Runnable" seed="871567786" result="Passed" start-time="2026-10-15 00:36:33Z" end-time="2026-10-15 00:36:33Z" duration="0.216940" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" fullname="T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" methodname="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1105522778" result="Passed" start-time="2026-10-15 00:36:33Z" end-time="2026-10-15 00:36:37Z" duration="3.914725" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="ProtectedTextureReimportPreservesMetaAndFullBaseline" fullname="T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline" methodname="ProtectedTextureReimportPreservesMetaAndFullBaseline" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1724480798" result="Passed" start-time="2026-10-15 00:36:37Z" end-time="2026-10-15 00:36:38Z" duration="0.641870" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="ReportListsEachProtectedBedScaleTableScaleAndImporterField" fullname="T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField" methodname="ReportListsEachProtectedBedScaleTableScaleAndImporterField" classname="T02ProtectedGardenTests" runstate="Runnable" seed="320397038" result="Passed" start-time="2026-10-15 00:36:38Z" end-time="2026-10-15 00:36:46Z" duration="8.141543" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1017" name="T06InboxTests" fullname="T06InboxTests" classname="T06InboxTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:46Z" duration="0.405726" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1019" name="CorruptSourceIsReportedWithoutCreatingAnAsset" fullname="T06InboxTests.CorruptSourceIsReportedWithoutCreatingAnAsset" methodname="CorruptSourceIsReportedWithoutCreatingAnAsset" classname="T06InboxTests" runstate="Runnable" seed="1352964512" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:46Z" duration="0.014768" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="MissingPinnedSourceRemainsExplicitlyUnavailable" fullname="T06InboxTests.MissingPinnedSourceRemainsExplicitlyUnavailable" methodname="MissingPinnedSourceRemainsExplicitlyUnavailable" classname="T06InboxTests" runstate="Runnable" seed="2013312893" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:46Z" duration="0.004258" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1020" name="PathTraversalCannotLeaveCache" fullname="T06InboxTests.PathTraversalCannotLeaveCache" methodname="PathTraversalCannotLeaveCache" classname="T06InboxTests" runstate="Runnable" seed="986052200" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:46Z" duration="0.004138" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" fullname="T06InboxTests.RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" methodname="RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" classname="T06InboxTests" runstate="Runnable" seed="1981953637" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:46Z" duration="0.373394" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1022" name="T07BasiaBindingsTests" fullname="T07BasiaBindingsTests" classname="T07BasiaBindingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:47Z" duration="0.381528" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1025" name="T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases" fullname="T07BasiaBindingsTests.T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases" classname="T07BasiaBindingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:47Z" duration="0.359778" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1023" name="T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases(&quot;&quot;)" fullname="T07BasiaBindingsTests.T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases(&quot;&quot;)" methodname="T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases" classname="T07BasiaBindingsTests" runstate="Runnable" seed="1618347486" result="Passed" start-time="2026-10-15 00:36:46Z" end-time="2026-10-15 00:36:47Z" duration="0.196071" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1024" name="T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases(&quot;_Visuals&quot;)" fullname="T07BasiaBindingsTests.T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases(&quot;_Visuals&quot;)" methodname="T07OwnsOnlyResolvedUpperBodyBindingsAndHasFourCompletePhases" classname="T07BasiaBindingsTests" runstate="Runnable" seed="897820108" result="Passed" start-time="2026-10-15 00:36:47Z" end-time="2026-10-15 00:36:47Z" duration="0.162189" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1026" name="T08ZdzislawBindingsTests" fullname="T08ZdzislawBindingsTests" classname="T08ZdzislawBindingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 00:36:47Z" end-time="2026-10-15 00:36:47Z" duration="0.311116" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1029" name="BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership" fullname="T08ZdzislawBindingsTests.BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership" classname="T08ZdzislawBindingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-15 00:36:47Z" end-time="2026-10-15 00:36:47Z" duration="0.308422" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1027" name="BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership(&quot;&quot;)" fullname="T08ZdzislawBindingsTests.BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership(&quot;&quot;)" methodname="BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership" classname="T08ZdzislawBindingsTests" runstate="Runnable" seed="396456583" result="Passed" start-time="2026-10-15 00:36:47Z" end-time="2026-10-15 00:36:47Z" duration="0.150512" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1028" name="BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership(&quot;_Visuals&quot;)" fullname="T08ZdzislawBindingsTests.BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership(&quot;_Visuals&quot;)" methodname="BothControllersResolveEveryBindingAndHaveSeparateHeadOwnership" classname="T08ZdzislawBindingsTests" runstate="Runnable" seed="1944835706" result="Passed" start-time="2026-10-15 00:36:47Z" end-time="2026-10-15 00:36:47Z" duration="0.144596" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
