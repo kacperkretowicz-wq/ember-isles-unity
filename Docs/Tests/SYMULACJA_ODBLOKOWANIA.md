@@ -111,7 +111,7 @@ Odpoczynek Haliny i poprawka gracza (robi prośby) zmieniają liczby z `SYMULACJ
 | aktywny 135 min | 816 / 2968 / 8330 → 902 / 3198 / 8316 | D2, 179 min → D2, 135 min | 12 → 12 | — → 16 |
 | klientki: rozsądny 90 min | 25 / 550 / 1401 → 20 / 10 / 73 | D2 → D3 (225 min) | **12 → 10** | 67 → 19 |
 
-Poziom 5 przychodzi u rozsądnego gracza o 14 min wcześniej, bo gracz oddaje prośby (Mądrość za prośbę) i odbiera rozdział 2 fabuły. Rozdział 2 („Bukiet na sprzedaż”) w #48 stał, bo przy aktywnej prośbie symulowana sprzedaż z rezerwą idzie przez stragan, który nie zapisuje zdarzenia fabuły `sell`; gdy Halina odpoczywa, gracz sprzedaje cały koszyk i rozdział się zamyka. To samo zachowanie ma gra (stragan nie liczy `sell` do fabuły) — do sprawdzenia osobno. Wariant klientek 90 min nie łamie już celu rabat (10 zamiast 12 w D7).
+Poziom 5 przychodzi u rozsądnego gracza o 14 min wcześniej, bo gracz oddaje prośby (Mądrość za prośbę) i odbiera rozdział 2 fabuły. Rozdział 2 („Bukiet na sprzedaż”) w #48 stał, bo przy aktywnej prośbie symulowana sprzedaż z rezerwą idzie przez panel straganu (`GardenStall.OpenLot` + `ConfirmPending`), który nie zapisuje zdarzenia fabuły `sell`; gdy Halina odpoczywa, gracz sprzedaje cały koszyk (`SellInventory`, zapisuje `sell`) i rozdział się zamyka. W grze dziś panel wyboru partii nie ma jeszcze przycisku (sprzedaż = cały koszyk), więc fabuła nie stoi — ale gdy panel dostanie przycisk (T14), jego potwierdzenie musi zapisywać `sell`. Wariant klientek 90 min nie łamie już celu rabat (10 zamiast 12 w D7).
 
 ## 8. Testy
 
