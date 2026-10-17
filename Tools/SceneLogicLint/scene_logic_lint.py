@@ -11,6 +11,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zgodnosc_cs  # reguły zgodności z C# PlanLogicValidator (L1–L13)
+import kontrakt_straganu as KS  # kontrakt straganu z ustaleń Kacpra 16.10
 
 EPS = 1e-6
 TOL_NA_SCIEZCE = 0.55      # punkt docelowy uznany za dołączony do ścieżki (kafelki)
@@ -126,7 +127,8 @@ def lint(plan, rejestr=None, etap=0, zgodnosc=None):
     """zgodnosc: None = automatycznie (plany schema_version 2, czyli format C#), True/False = wymuś."""
     R = Raport()
     L = plan["layout_ogrodu"]
-    wszystkie = L["obiekty"]
+    # do_zakupu: ozdoba ustępuje zakupowi nr N — od etapu N nie istnieje (tak jak w ScenePlan.Parse)
+    wszystkie = [o for o in L["obiekty"] if not ("do_zakupu" in o and etap >= o["do_zakupu"])]
     obj = [o for o in wszystkie if widoczny(o, etap)]
     byid = {o["id"]: o for o in wszystkie}
     segs = segmenty(L.get("sciezki", []), etap)
@@ -253,10 +255,23 @@ def lint(plan, rejestr=None, etap=0, zgodnosc=None):
     # stragan
     dom = next((o for o in wszystkie if o["typ"] == "budynek" and "dom" in o["nazwa"].lower()), None)
     stragan = next((o for o in wszystkie if "stragan" in o["nazwa"].lower()), None)
-    if dom and stragan:
+    targ = KS.targ_zamkniety(stragan)
+    if dom and targ:
+        # W1-r8+: duży zamknięty plac targowy (decyzja Kacpra 16.10 22:39) — gotowego straganu jeszcze nie ma
+        tab = KS.tabliczki_placu(wszystkie, stragan["id"], lambda o: o.get("rysuj", True) is not False)
+        braki = KS.bledy_placu(stragan, tab)
+        if braki:
+            R.blad("targ_zamkniety", "Plac targowy %s: %s. Wymagany duży zamknięty plac z kłódką od startu i odblokowaniem we wczesnym samouczku (gotowy stragan zabroniony)." % (stragan["id"], "; ".join(braki)), [stragan["x"], stragan["y"]], stragan["id"])
+        if rect_gap(rect(dom), rect(stragan)) < 0.5:
+            R.blad("stragan", "Plac targowy %s dotyka domu — ma stać z dala od domu (%s)." % (stragan["id"], KS.DECYZJE), [stragan["x"], stragan["y"]], stragan["id"])
+    elif dom and stragan:
         gap = rect_gap(rect(dom), rect(stragan))
-        if gap > STRAGAN_MAX_ODL:
-            R.blad("stragan", "Stragan %s stoi %.2f kafelka od domu (limit %.1f) — ma stać przy domu." % (fmt((stragan["x"], stragan["y"])), gap, STRAGAN_MAX_ODL), [stragan["x"], stragan["y"]], stragan["id"])
+        if not KS.nowy_kontrakt(plan, stragan):
+            R.ostrz("stragan_ustalenia", "Plan bez kontraktu straganu z 16.10 (brak stragan_strona / rezerwacja_W4.droga / kontrakt_straganu): liczę stary wariant „przy domu”, niezgodny z %s." % KS.DECYZJE, None, stragan["id"])
+            if gap > STRAGAN_MAX_ODL:
+                R.blad("stragan", "Stragan %s stoi %.2f kafelka od domu (limit %.1f) — ma stać przy domu." % (fmt((stragan["x"], stragan["y"])), gap, STRAGAN_MAX_ODL), [stragan["x"], stragan["y"]], stragan["id"])
+        elif gap < 0.5:
+            R.blad("stragan", "Stragan %s dotyka domu (%.2f kratki) — ma stać z dala od domu (%s)." % (fmt((stragan["x"], stragan["y"])), gap, KS.DECYZJE), [stragan["x"], stragan["y"]], stragan["id"])
         reg = {}
         if rejestr:
             for a in rejestr.get("assety", []):
@@ -285,7 +300,7 @@ def lint(plan, rejestr=None, etap=0, zgodnosc=None):
         ro = L.get("rysowanie_startu", {})
         if ro.get("beczka_osobno"):
             R.blad("stragan_beczki", "rysowanie_startu.beczka_osobno = true — beczek ma nie być (Kacper 16.10).")
-    else:
+    if not (dom and stragan):
         R.blad("stragan", "W planie brak domu albo straganu.")
     if zgodnosc is None:
         zgodnosc = plan.get("schema_version") == 2

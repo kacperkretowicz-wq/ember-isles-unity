@@ -1,0 +1,13 @@
+{
+ "wpadka": "D",
+ "data": "16.10.2026 13:14",
+ "opis": "Kacper: stragan NIE stoi przed domem (wygląda przypadkowo) — W1-r4 i plan W2 miały stragan na osi domu, a lint na main uznawał to za poprawne („ma stać przy domu”).",
+ "zrodlo": "USTALENIA_KACPRA.md 16.10 13:14; review/w1-r4",
+ "musza_pasc": [
+  {
+   "regula": "stragan_os",
+   "obiekt": "G03"
+  }
+ ],
+ "csharp_musza_pasc": []
+}

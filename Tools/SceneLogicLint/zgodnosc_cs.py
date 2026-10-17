@@ -10,6 +10,7 @@ Działa dla planów schema_version 2 (format, który czyta C#). Każdy wpis ma p
 automatycznie pokazać rozjazd C# ↔ lint.
 """
 import math
+import kontrakt_straganu as KS  # kontrakt straganu z ustaleń Kacpra 16.10
 from collections import defaultdict
 
 JOIN_U, END_U, REACH_U = 0.08, 0.18, 0.30
@@ -207,6 +208,8 @@ def sprawdz(plan, rejestr, etap, R):
             fail("dane", "parse", str(oid), "Obiekt bez id albo powtórzone id: %s (C# odmówi wczytania planu)." % oid, obiekt=oid)
             continue
         ids.add(oid)
+        if "do_zakupu" in raw and etap >= _num(raw.get("do_zakupu"), 0):
+            continue  # ozdoba ustąpiła zakupowi (ScenePlan.Parse jej nie wczyta)
         o = {"id": oid, "typ": raw.get("typ"), "nazwa": raw.get("nazwa") or "", "x": _num(raw.get("x")), "y": _num(raw.get("y")),
              "w": _num(raw.get("w"), 1), "h": _num(raw.get("h"), 1), "raw": raw, "feet": _feet(raw), "draw": _draw(raw, etap)}
         objs.append(o)
@@ -298,6 +301,19 @@ def sprawdz(plan, rejestr, etap, R):
         else:
             b.x0, b.x1, b.y0, b.y1 = o["x"], o["x"] + o["w"], o["y"], o["y"] + o["h"]
         bodies.append(b)
+    # rezerwacje: tymczasowa ozdoba w swoim zamkniętym miejscu (w_rezerwacji) nie jest kolizją — tak jak C#
+    def reserved(child, parent):
+        return (child.o["typ"] == "dekoracja" and child.o["raw"].get("w_rezerwacji") == parent.o["id"]
+                and parent.o["raw"].get("stan") == "zamkniete" and parent.o["typ"] in ("odblokowanie", "obrys")
+                and child.x0 >= parent.x0 - 1e-6 and child.y0 >= parent.y0 - 1e-6
+                and child.x1 <= parent.x1 + 1e-6 and child.y1 <= parent.y1 + 1e-6)
+    for child in bodies:
+        name = child.o["raw"].get("w_rezerwacji")
+        if name is None:
+            continue
+        parent = next((b for b in bodies if b.o["id"] == name), None)
+        if parent is None or not reserved(child, parent):
+            fail("rezerwacja_dekoracji", "L3", child.o["id"] + " rezerwacja", "%s: ozdoba z w_rezerwacji = %s leży poza swoim zamkniętym miejscem (albo miejsce nie istnieje / nie jest zamknięte)." % (child.o["id"], name), (child.cx, child.cy), child.o["id"])
     blocking = [b for b in bodies if b.blocks]
 
     # ---- wstęgi (BuildRibbons) ----
@@ -531,30 +547,35 @@ def sprawdz(plan, rejestr, etap, R):
 
     # ---- Stragan (C#: nazwa zaczyna się od 'Stragan', dom = G01) ----
     stall = next((b for b in bodies if b.o["nazwa"].startswith("Stragan")), None)
-    house = next((b for b in bodies if b.o["id"] == "G01"), None)
-    if stall and house:
-        gx = max(0, max(house.x0 - stall.x1, stall.x0 - house.x1)); gy = max(0, max(house.y0 - stall.y1, stall.y0 - house.y1))
-        gap = max(gx, gy)
-        if gap > 3.0 or gap < 0.5:
-            fail("stragan_odstep", "Stragan", "G03 przy domu", ("Stragan %.1f kratki od domu (> 3) — nie jest przy domu." % gap) if gap > 3 else ("Stragan %.2f kratki od domu (< 0,5) — dotyka domu, ganek/dach go zasłoni." % gap), (stall.cx, stall.cy), stall.o["id"])
-        cl = stall.o["raw"].get("klient")
-        if not (isinstance(cl, list) and len(cl) == 2):
-            fail("stragan_klient", "Stragan", "G03 klient", "Stragan %s: brak punktu klienta." % stall.o["id"], obiekt=stall.o["id"])
-        else:
-            front = cl[1] >= stall.y1 - 0.05
-            d = u_paths(*cl)
-            if not front or d > REACH_U:
-                fail("stragan_klient", "Stragan", "G03 klient", ("Klient %s nie stoi przed ladą (strona +y, lada kończy się na y=%.2f)." % (_p(cl), stall.y1)) if not front else ("Klient straganu %s jest %.2f u od ścieżki (> %.2f u)." % (_p(cl), d, REACH_U)), cl, stall.o["id"])
-        main = [s for s in paths if s["id"].startswith("P01/")]
-        main_y = sum((s["A"][1] + s["B"][1]) / 2 for s in main) / len(main) if main else 10.5
-        if not abs(stall.y0 - (main_y + 0.5)) < 1.01:
-            fail("stragan_przy_drodze", "Stragan", "G03 widoczny z drogi", "Stragan nie stoi przy głównej drodze P01 (odstęp %.2f kratki od y=%.2f%s)." % (stall.y0 - (main_y + 0.5), main_y + 0.5, "" if main else "; brak P01 — C# zakłada y=10,5"), (stall.cx, stall.y0), stall.o["id"])
+    house = next((b for b in bodies if b.o["id"] == "G01"), None) or next(
+        (b for b in bodies if b.o["typ"] == "budynek" and "dom" in b.o["nazwa"].lower()), None)
+    if stall and house and not KS.nowy_kontrakt(plan, stall.o["raw"]):
+            gx = max(0, max(house.x0 - stall.x1, stall.x0 - house.x1)); gy = max(0, max(house.y0 - stall.y1, stall.y0 - house.y1))
+            gap = max(gx, gy)
+            if gap > 3.0 or gap < 0.5:
+                fail("stragan_odstep", "Stragan", "G03 przy domu", ("Stragan %.1f kratki od domu (> 3) — nie jest przy domu." % gap) if gap > 3 else ("Stragan %.2f kratki od domu (< 0,5) — dotyka domu, ganek/dach go zasłoni." % gap), (stall.cx, stall.cy), stall.o["id"])
+            cl = stall.o["raw"].get("klient")
+            if not (isinstance(cl, list) and len(cl) == 2):
+                fail("stragan_klient", "Stragan", "G03 klient", "Stragan %s: brak punktu klienta." % stall.o["id"], obiekt=stall.o["id"])
+            else:
+                front = cl[1] >= stall.y1 - 0.05
+                d = u_paths(*cl)
+                if not front or d > REACH_U:
+                    fail("stragan_klient", "Stragan", "G03 klient", ("Klient %s nie stoi przed ladą (strona +y, lada kończy się na y=%.2f)." % (_p(cl), stall.y1)) if not front else ("Klient straganu %s jest %.2f u od ścieżki (> %.2f u)." % (_p(cl), d, REACH_U)), cl, stall.o["id"])
+            main = [s for s in paths if s["id"].startswith("P01/")]
+            main_y = sum((s["A"][1] + s["B"][1]) / 2 for s in main) / len(main) if main else 10.5
+            if not abs(stall.y0 - (main_y + 0.5)) < 1.01:
+                fail("stragan_przy_drodze", "Stragan", "G03 widoczny z drogi", "Stragan nie stoi przy głównej drodze P01 (odstęp %.2f kratki od y=%.2f%s)." % (stall.y0 - (main_y + 0.5), main_y + 0.5, "" if main else "; brak P01 — C# zakłada y=10,5"), (stall.cx, stall.y0), stall.o["id"])
+    elif stall and house:
+        _stragan_ustalenia(plan, L, objs, stall, house, reg, ribbons, U, u_rect, u_paths, fail)
 
     # ---- L3 podstawy nachodzą (Overlaps) ----
     solid = [b for b in bodies if b.blocks or b.o["typ"] == "npc"]
     for i in range(len(solid)):
         for j in range(i + 1, len(solid)):
             a, b = solid[i], solid[j]
+            if reserved(a, b) or reserved(b, a):
+                continue
             if a.overlaps(b.x0, b.y0, b.x1, b.y1, 0.02):
                 c = ((max(a.x0, b.x0) + min(a.x1, b.x1)) / 2, (max(a.y0, b.y0) + min(a.y1, b.y1)) / 2)
                 fail("kolizja_podstaw", "L3", a.o["id"] + "/" + b.o["id"], "Podstawy %s i %s nachodzą na siebie (obiekt wbity w obiekt; podstawy z rejestru)." % (a.o["id"], b.o["id"]), c, a.o["id"], z=b.o["id"])
@@ -594,3 +615,55 @@ def _screen_x(b, f):
     fx = (f[0] - f[1]) / 2
     xs = [b.x0 - b.y0, b.x1 - b.y0, b.x0 - b.y1, b.x1 - b.y1]
     return min(xs) / 2 - 0.3 < fx < max(xs) / 2 + 0.3
+
+
+def _stragan_ustalenia(plan, L, objs, stall, house, reg, ribbons, U, u_rect, u_paths, fail):
+    """Stragan wg ustaleń Kacpra 16.10 — dane z planu (stragan_strona, rezerwacja_W4, kontrakt_straganu)."""
+    raw = stall.o["raw"]; sid = stall.o["id"]; c = (stall.cx, stall.cy)
+    K = KS.parametry(plan)
+    hw = reg.house_w or (house.x1 - house.x0) * reg.tw
+    strona = L.get("stragan_strona")
+    gx = max(0, max(house.x0 - stall.x1, stall.x0 - house.x1)); gy = max(0, max(house.y0 - stall.y1, stall.y0 - house.y1))
+    if max(gx, gy) < 0.5:
+        fail("stragan_odstep", "Stragan", "G03 z dala od domu", "Stragan %s dotyka domu (%.2f kratki < 0,5) — %s." % (sid, max(gx, gy), KS.DECYZJE), c, sid)
+    d = U(stall.cx, stall.cy, house.cx, house.cy) / hw if hw > 0 else float("inf")
+    if "min_odl_D" in K and d < K["min_odl_D"]:
+        fail("stragan_odstep", "Stragan", "G03 z dala od domu", "Stragan %s stoi %.2f D od domu (kontrakt: co najmniej %.2f D)." % (sid, d, K["min_odl_D"]), c, sid)
+    if "max_odl_D" in K and d > K["max_odl_D"]:
+        fail("stragan_odstep", "Stragan", "G03 z dala od domu", "Stragan %s stoi %.2f D od domu (kontrakt: najwyżej %.2f D)." % (sid, d, K["max_odl_D"]), c, sid)
+    os_ekranu = ((stall.cx - stall.cy) - (house.cx - house.cy)) * reg.tw / 2  # <0 = lewo (zachód) na ekranie
+    przod = stall.x0 < house.x1 and stall.x1 > house.x0 and stall.y0 >= house.y1
+    if abs(os_ekranu) < hw / 2 or (przod and not strona):
+        fail("stragan_os", "Stragan", "G03 poza osią domu", "Stragan %s stoi przed domem / na osi domu (przesunięcie %.2f u < %.2f u) — Kacper 16.10 13:14: nie przed domem." % (sid, abs(os_ekranu), hw / 2), c, sid)
+    if strona in ("zachod", "wschod") and (os_ekranu >= 0 if strona == "zachod" else os_ekranu <= 0):
+        fail("stragan_strona", "Stragan", "G03 strona " + strona, "Stragan %s nie stoi po stronie '%s' domu (stragan_strona w planie)." % (sid, strona), c, sid)
+    res = raw.get("rezerwacja_W4") or {}
+    if res:
+        fp = res.get("footprint") or []
+        if not (len(fp) == 2 and abs(fp[0] - (stall.x1 - stall.x0)) < 1e-6 and abs(fp[1] - (stall.y1 - stall.y0)) < 1e-6 and res.get("front") == "+y"):
+            fail("stragan_rezerwacja", "Stragan", "G03 rezerwacja W4", "Stragan %s: rezerwacja_W4 footprint %s / front %s ≠ podstawa %gx%g i front +y." % (sid, fp, res.get("front"), stall.x1 - stall.x0, stall.y1 - stall.y0), c, sid)
+    cl = raw.get("klient")
+    if not (isinstance(cl, list) and len(cl) == 2):
+        fail("stragan_klient", "Stragan", "G03 klient", "Stragan %s: brak punktu klienta." % sid, obiekt=sid)
+        return
+    if cl[1] < stall.y1 - 0.05:
+        fail("stragan_klient", "Stragan", "G03 klient", "Klient %s nie stoi przed ladą (strona +y, lada kończy się na y=%.2f)." % (_p(cl), stall.y1), cl, sid)
+    elif u_paths(*cl) > REACH_U:
+        fail("stragan_klient", "Stragan", "G03 klient", "Klient straganu %s jest %.2f u od ścieżki (> %.2f u)." % (_p(cl), u_paths(*cl), REACH_U), cl, sid)
+    droga, dojscie, brama = res.get("droga"), res.get("dojscie"), res.get("brama_klientow")
+    if droga:
+        rs = [r for r in ribbons if r["s"]["id"].startswith(droga + "/")]
+        dd = min((u_rect(*cl, r["x0"], r["y0"], r["x1"], r["y1"]) for r in rs), default=float("inf"))
+        if dd > hw / 4:
+            fail("stragan_przy_drodze", "Stragan", "G03 widoczny z drogi", "Klient straganu %s jest %s od drogi %s (limit %.2f u = 0,25 D)." % (_p(cl), ("%.2f u" % dd) if rs else "daleko — brak takiej drogi", droga, hw / 4), cl, sid)
+    if dojscie and not any(r["s"]["id"].startswith(dojscie + "/") and u_rect(*cl, r["x0"], r["y0"], r["x1"], r["y1"]) <= REACH_U for r in ribbons):
+        fail("stragan_przy_drodze", "Stragan", "G03 widoczny z drogi", "Brak dojścia %s przy kliencie straganu %s (≤ %.2f u)." % (dojscie, _p(cl), REACH_U), cl, sid)
+    if brama:
+        g = KS.znajdz_brame([o["raw"] for o in objs], brama)
+        if g is None:
+            fail("stragan_przy_drodze", "Stragan", "G03 brama klientów", "Brama klientów '%s' straganu %s nie istnieje w planie." % (brama, sid), c, sid)
+        elif "max_odl_bramy_D" in K:
+            gf = _feet(g)
+            dg = U(stall.cx, stall.cy, gf[0], gf[1]) / hw if hw > 0 else float("inf")
+            if dg > K["max_odl_bramy_D"]:
+                fail("stragan_przy_drodze", "Stragan", "G03 brama klientów", "Stragan %s stoi %.2f D od bramy klientów %s (kontrakt: najwyżej %.2f D)." % (sid, dg, g.get("id"), K["max_odl_bramy_D"]), c, sid)
