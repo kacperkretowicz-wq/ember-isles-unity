@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d590dc3ab694852bbeb8433459fc4b9, type: 3}
+  m_Name: GardenDecorSprites
+  m_EditorClassIdentifier: Assembly-CSharp::GardenDecorSprites
+  entries:
+  - id: path
+    sprite: {fileID: 21300000, guid: a9a7da522d96fe3438bd7d6355e46670, type: 3}
+  - id: fence
+    sprite: {fileID: 21300000, guid: fcecf103f37d1df418ced5ec0769b371, type: 3}
+  - id: stone
+    sprite: {fileID: 21300000, guid: 3c9ed3b77311f484fa77230d75096592, type: 3}
+  - id: planter
+    sprite: {fileID: 21300000, guid: 9bfb9713015543a45954cfaa8f94c842, type: 3}
+  - id: fence_wood
+    sprite: {fileID: 21300000, guid: d257f8eea32a62a4c86c23fb835fffe8, type: 3}
+  - id: clover
+    sprite: {fileID: 21300000, guid: 18bebd553b0630042a95a97db5e2090b, type: 3}
+  - id: planter_sage
+    sprite: {fileID: 21300000, guid: d86cfbfd5965f7f46b91df1197c7d6c0, type: 3}
+  - id: chair
+    sprite: {fileID: 21300000, guid: ab5c621cc492305439a923156e8070eb, type: 3}
+  - id: flower_pot
+    sprite: {fileID: 21300000, guid: 93c4a14cfa9efab4b91c8a8dfe2018f8, type: 3}
+  - id: meadow_cool
+    sprite: {fileID: 21300000, guid: 1ec760632ae44f042a5170e0593485b7, type: 3}
+  - id: small_table
+    sprite: {fileID: 21300000, guid: 23e87a582f8d32b41aca1d29dde472fa, type: 3}
+  - id: flower_pot_sage
+    sprite: {fileID: 21300000, guid: 38d1c0939f62fcd43bf28a9c0110ff77, type: 3}
+  - id: meadow_warm
+    sprite: {fileID: 21300000, guid: 4cbb683ced7bfa84094b7ea472d665cd, type: 3}
+  - id: round_bush
+    sprite: {fileID: 21300000, guid: 682ccabef0308b048b1ae52a802ee7fe, type: 3}
+  - id: lantern
+    sprite: {fileID: 21300000, guid: 4c40f22565eadf74087b5ba9963ef9b5, type: 3}
+  - id: bench
+    sprite: {fileID: 21300000, guid: 97846c66016eefa488580396e0d99e2d, type: 3}
+  - id: flowering_bush
+    sprite: {fileID: 21300000, guid: d06acfb3e589c6845a6d19bc0a4e3247, type: 3}
+  - id: lantern_sage
+    sprite: {fileID: 21300000, guid: 6d89ae8bc6a3e654899f8691dd3dce42, type: 3}
+  - id: hedge
+    sprite: {fileID: 21300000, guid: a076693417041324a940642e8db0da05, type: 3}
+  - id: feeder
+    sprite: {fileID: 21300000, guid: cf9e511f3a43d7547a872b859229b324, type: 3}
+  - id: table
+    sprite: {fileID: 21300000, guid: 75ac710af9cd7d54aa015d0212986989, type: 3}
+  - id: pond
+    sprite: {fileID: 21300000, guid: 69a6a049a51b4ce4cab1991b502d5e2c, type: 3}
+  - id: pergola
+    sprite: {fileID: 21300000, guid: 36c26feb003197e42acaaae19e38112e, type: 3}
+  - id: can
+    sprite: {fileID: 21300000, guid: 1f71d3547341d0c488354179985ef633, type: 3}

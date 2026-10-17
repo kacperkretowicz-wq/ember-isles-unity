@@ -105,6 +105,8 @@ public class NativeGarden : MonoBehaviour
         EnsureStock();BindSavedSpecies();if(state.tutorialProfile==GardenTutorial.ProfileNew)GardenTutorial.MigrateLoaded(state,NowMs(),RuleForSpecies);cameraGesture?.FitGarden(beds.Length);
         displayedCoins=state.coins;
         CheckProgression(false);
+        // „Urządź”: krok cofnięcia z poprzedniego uruchomienia nie przechodzi na nowe (zakupy i ruchy są już zapisane).
+        GardenDecor.EndSession(state);EnsureDecorView();
         RefreshWeatherSprites();
         story=GetComponent<GardenStory>();neighborOrders=GetComponent<GardenNeighborOrders>();story?.Ensure();neighborOrders?.Ensure();
         waterButton.onClick.AddListener(WaterSelected);
@@ -438,6 +440,7 @@ public class NativeGarden : MonoBehaviour
         GardenCropInventory.Ensure(state);GardenHarvestState.Ensure(state,NowMs());
         GardenProgressionRules.Ensure(state);
         GardenMapUnlocks.Ensure(state);
+        GardenDecor.Ensure(state);
     }
     GardenStock StockFor(string species)
     {
@@ -521,6 +524,27 @@ public class NativeGarden : MonoBehaviour
         if(result.ok){displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
         Status(result.message);return result.ok;
     }
+    // „Urządź” (T26; Kacper 16.10 23:40 pkt 8; Docs/Plan/MODEL_URZADZ.md §7). Szuflada w doku woła te metody; świat rysuje GardenDecorView.
+    // Podgląd nic nie zapisuje; Kup i postaw / przestaw / schowaj / cofnij zapisują od razu; CloseDecor kończy tryb (krok cofnięcia znika).
+    public GardenDecorView decorView;
+    public event Action DecorChanged;
+    public bool DecorOpen{get{EnsureStock();return GardenDecor.IsOpen(state);}}
+    public GardenDecorCard[] DecorCards(){EnsureStock();return GardenDecor.Cards(state);}
+    public GardenDecorItem[] DecorStored(){EnsureStock();return GardenDecor.Stored(state);}
+    public GardenDecorLayout DecorLayout()=>decorView?decorView.SceneLayout():GardenDecorLayout.Default;
+    public GardenDecorResult PreviewDecor(string type,double x,double z,int rot,long movingId=0){EnsureStock();var result=GardenDecor.Preview(state,type,x,z,rot,DecorLayout(),movingId);if(decorView){if(GardenDecor.Find(type)!=null)decorView.ShowGhost(type,result.x,result.z,rot,result.ok);else decorView.HideGhost();}return result;}
+    public GardenDecorResult BuyDecor(string type,double x,double z,int rot){SettleBeforeAction();EnsureStock();var result=GardenDecor.BuyAndPlace(state,type,x,z,rot,NowMs(),DecorLayout());return AfterDecor(result,result.ok?result.coins:0);}
+    public GardenDecorResult MoveDecor(long id,double x,double z,int rot){EnsureStock();return AfterDecor(GardenDecor.MoveTo(state,id,x,z,rot,DecorLayout()),0);}
+    public GardenDecorResult StoreDecor(long id){EnsureStock();return AfterDecor(GardenDecor.Store(state,id),0);}
+    public GardenDecorResult UndoDecor(){EnsureStock();var result=GardenDecor.Undo(state,DecorLayout());return AfterDecor(result,result.ok?result.coins:0);}
+    public void CloseDecor(){decorView?.HideGhost();if(state!=null&&GardenDecor.EndSession(state))Save();}
+    GardenDecorResult AfterDecor(GardenDecorResult result,int spent)
+    {
+        decorView?.HideGhost();
+        if(result.ok){if(spent!=0)displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-spent));Save();if(decorView){decorView.Refresh();RefreshWeatherSprites();}UpdateHud();DecorChanged?.Invoke();}
+        Status(result.message);return result;
+    }
+    void EnsureDecorView(){if(decorView||!halina)return;decorView=GetComponent<GardenDecorView>();if(!decorView)decorView=gameObject.AddComponent<GardenDecorView>();decorView.Configure(this);}
     public bool IsSpeciesUnlocked(string species){EnsureStock();return Array.IndexOf(state.unlockedSpecies,species)>=0;}
     public bool CanGrowSpecies(string species){var rule=GardenProgressionRules.Species(species);return rule!=null&&rule.supportedGround&&speciesCatalog&&speciesCatalog.Find(species)!=null&&IsSpeciesUnlocked(species);}
     public bool IsBouquetSpecies(string species)=>GardenProgressionRules.Species(species)?.group=="flower";
@@ -590,7 +614,7 @@ public class NativeGarden : MonoBehaviour
     }
     void Save(){if(BlockedByNewerSave||saveRepository==null)return;saveRepository.Write(state);}
     void RefreshAfterCare(int index){if(beds!=null&&index>=0&&index<beds.Length&&beds[index]!=null&&beds[index].flowers!=null&&beds[index].soil)UpdateBed(index);UpdateHud();}
-    public void RefreshState(){if(!ReferenceEquals(observedSave,state)){progressionNotice=null;GardenActionCommit.CancelPending(state);}if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore plot objects.");EnsureStock();BindSavedSpecies();if(ActiveRewardFlights==0)displayedCoins=state.coins;else displayedCoins=Mathf.Min(displayedCoins,state.coins);story?.Ensure();neighborOrders?.Ensure();bouquetService?.Ensure();CheckProgression();SelectedBed=Mathf.Clamp(SelectedBed,0,beds.Length-1);selection?.Select(SelectedBed);for(int i=0;i<beds.Length;i++)UpdateBed(i);UpdateHud();workshop?.display?.Refresh();if(isActiveAndEnabled)SettleCultivation(ReferenceEquals(observedSave,state));Save();}
+    public void RefreshState(){if(!ReferenceEquals(observedSave,state)){progressionNotice=null;GardenActionCommit.CancelPending(state);}if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore plot objects.");EnsureStock();BindSavedSpecies();if(ActiveRewardFlights==0)displayedCoins=state.coins;else displayedCoins=Mathf.Min(displayedCoins,state.coins);story?.Ensure();neighborOrders?.Ensure();bouquetService?.Ensure();CheckProgression();SelectedBed=Mathf.Clamp(SelectedBed,0,beds.Length-1);selection?.Select(SelectedBed);for(int i=0;i<beds.Length;i++)UpdateBed(i);UpdateHud();workshop?.display?.Refresh();decorView?.Refresh();if(isActiveAndEnabled)SettleCultivation(ReferenceEquals(observedSave,state));Save();}
     void OnApplicationPause(bool pause){CommitBackground(true,pause);}
     void OnApplicationFocus(bool focus)
     {
