@@ -26,6 +26,8 @@ public sealed class GardenStallSave
     // −1 = zapis sprzed strojenia straganu albo nowy profil: stragan pełny (tylu kupców, ile miejsc).
     public int buyers = -1;
     public double buyersAtMs;
+    // Rezerwa „Nie sprzedawaj” z panelu straganu (T14): gatunki, których żaden klient nie kupi. Starszy zapis = brak rezerw.
+    public string[] keep;
 }
 
 [Serializable]
@@ -221,7 +223,7 @@ public static class GardenStall
 
     static string PaidMessage(bool tutorial, int count, int coins)
     {
-        string text = PieceAccusative(count) + " za " + GardenTutorial.CoinPhrase(coins) + ".";
+        string text = PieceAccusative(count) + " za " + GardenTutorial.CoinAccusative(coins) + ".";
         return tutorial ? "Basia zza płotu kupiła " + text : "Sprzedano " + text;
     }
 

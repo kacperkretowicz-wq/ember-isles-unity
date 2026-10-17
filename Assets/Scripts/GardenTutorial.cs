@@ -113,7 +113,7 @@ public static class GardenTutorial
         "water" => "Sadzonka jest sucha. Dotknij „Podlej”.",
         "wait" => "Rośnie! Ta pierwsza sadzonka to prezent — zakwitnie za chwilę. Zwykłe rośliny potrzebują więcej czasu.",
         "harvest" => "Zakwitła. Dotknij rabatki i wybierz „Zbierz”.",
-        "market" => "Sąsiadka chce kupić Twój pierwszy plon. Otwórz plac targowy za " + CoinPhrase(GardenMapUnlocks.StallCoins) + " — dotknij tabliczki z kłódką.",
+        "market" => "Sąsiadka chce kupić Twój pierwszy plon. Otwórz plac targowy za " + CoinAccusative(GardenMapUnlocks.StallCoins) + " — dotknij tabliczki z kłódką.",
         "sell" => "Przy furtce czeka sąsiadka. Dotknij „Stragan” i sprzedaj jej plon za monety.",
         "done" => "Ogródek jest Twój! Sadź, podlewaj, zbieraj i sprzedawaj w swoim tempie.",
         _ => ""
@@ -130,9 +130,14 @@ public static class GardenTutorial
     {
         int n = Math.Abs(value);
         int mod10 = n % 10, mod100 = n % 100;
-        string word = mod10 == 1 && mod100 != 11 ? "moneta" : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "monety" : "monet";
+        // Polska odmiana: tylko 1 → „moneta”; 2–4 (bez 12–14) → „monety”; reszta, także 21, 31… → „monet”.
+        string word = n == 1 ? "moneta" : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "monety" : "monet";
         return value.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + word;
     }
+
+    /// <summary>Po „za” (biernik): „za 1 monetę”, poza tym jak CoinPhrase („za 2 monety”, „za 21 monet”).</summary>
+    public static string CoinAccusative(int value) =>
+        Math.Abs(value) == 1 ? value.ToString(System.Globalization.CultureInfo.InvariantCulture) + " monetę" : CoinPhrase(value);
 
     public static int FindGiftPlot(UnityGardenSave save)
     {

@@ -141,6 +141,28 @@ public static class GardenStallDemand
         return "W kolejce nie ma teraz klienta. Następny przyjdzie za ok. " + minutes.ToString(CultureInfo.InvariantCulture) + " min.";
     }
 
+    public const string KeptText = "Ten plon jest odłożony. Wyłącz „Nie sprzedawaj”, aby go sprzedać.";
+    public const string AllKeptText = "Wszystko w koszyku jest odłożone. Klienci poczekają.";
+
+    /// <summary>Rezerwa „Nie sprzedawaj” (T14, Kacper 16.10 23:40 pkt 2): czy żaden klient nie kupi tego gatunku.</summary>
+    public static bool IsKept(UnityGardenSave save, string species)
+    {
+        var keep = save?.stall?.keep;
+        return keep != null && !string.IsNullOrEmpty(species) && Array.IndexOf(keep, species) >= 0;
+    }
+
+    /// <summary>Włącza albo wyłącza rezerwę gatunku (wszystkie jakości). Zwraca true, gdy zapis się zmienił.</summary>
+    public static bool SetKept(UnityGardenSave save, string species, bool kept)
+    {
+        if (save == null || string.IsNullOrEmpty(species) || IsKept(save, species) == kept) return false;
+        GardenStall.Ensure(save);
+        var list = new List<string>(save.stall.keep ?? Array.Empty<string>());
+        list.RemoveAll(item => string.IsNullOrEmpty(item) || item == species);
+        if (kept) list.Add(species);
+        save.stall.keep = list.ToArray();
+        return true;
+    }
+
     /// <summary>Licznik dla panelu straganu i HUD (T14): „W kolejce: N” albo „Stragan zamknięty”.</summary>
     public static string QueueText(UnityGardenSave save, double nowMs, GardenStallTuning tuning = null) =>
         Open(save) ? "W kolejce: " + Buyers(save, nowMs, tuning).ToString(CultureInfo.InvariantCulture) : "Stragan zamknięty";
@@ -150,6 +172,7 @@ public static class GardenStallDemand
     {
         tuning ??= GardenStallTuning.Default;
         if (save == null) return GardenStallResult.Reject("Brak zapisu.");
+        if (rule != null && IsKept(save, rule.id)) return GardenStallResult.Reject(KeptText);
         int unit = GardenStall.CatalogUnit(rule, quality);
         if (unit > 0 && count > tuning.Take(unit, int.MaxValue))
             return GardenStallResult.Reject("Klient weźmie najwyżej " + GardenStall.PieceAccusative(tuning.Take(unit, int.MaxValue)) + " naraz.");
@@ -169,6 +192,7 @@ public static class GardenStallDemand
         // Zła cena w zapisie (pendingUnit < 1) odrzuca dalej GardenStall.ConfirmPending („Cena z cennika się nie zgadza”).
         if (fresh && stall.pendingUnit > 0 && stall.pendingCount > tuning.Take(stall.pendingUnit, int.MaxValue))
             return GardenStallResult.Reject("Klient weźmie najwyżej " + GardenStall.PieceAccusative(tuning.Take(stall.pendingUnit, int.MaxValue)) + " naraz. Nic nie sprzedano.");
+        if (fresh && IsKept(save, stall.pendingSpecies)) return GardenStallResult.Reject(KeptText + " Nic nie sprzedano.");
         if (fresh && Buyers(save, nowMs, tuning) < 1) return GardenStallResult.Reject(NoBuyerText(save, nowMs, tuning) + " Nic nie sprzedano.");
         var result = GardenStall.ConfirmPending(save, ruleFor, nowMs);
         if (fresh && result.committed) TakeBuyer(save, nowMs, tuning);
@@ -181,6 +205,7 @@ public static class GardenStallDemand
     /// Obsługa kolejki: każdy czekający klient kupuje z koszyka jedną partię — najcenniejszą (cena × sztuki do limitu).
     /// Albo zmienia koszyk i kolejkę, albo nic (pusty koszyk, pusta kolejka, stragan zamknięty, limit monet). Monet nie dodaje: wypłaca wołający.
     /// keepSpecies/keep: plony odłożone dla Haliny (najtańsze sztuki tego gatunku zostają w koszyku).
+    /// Gatunki z rezerwą „Nie sprzedawaj” (GardenStallSave.keep) zostają w koszyku w całości.
     /// </summary>
     public static GardenStallSale SellBasket(UnityGardenSave save, Func<string, PlantRule> ruleFor, double nowMs, GardenStallTuning tuning = null,
         string keepSpecies = null, int keep = 0)
@@ -193,12 +218,17 @@ public static class GardenStallDemand
         // Ile sztuk każdej partii można sprzedać (po odłożeniu dla Haliny najtańszych sztuk).
         var left = new Dictionary<GardenCropLot, int>();
         var candidates = new List<Pick>();
-        int order = 0, inventory = 0;
+        int order = 0, inventory = 0, held = 0;
         foreach (var stock in save.stock ?? Array.Empty<GardenStock>())
         {
             if (stock == null || stock.lots == null) continue;
             var rule = ruleFor(stock.species);
             if (rule == null) continue;
+            if (IsKept(save, stock.species))
+            {
+                foreach (var lot in stock.lots) if (lot != null && lot.count > 0) { inventory += lot.count; held += lot.count; }
+                continue;
+            }
             var lots = new List<GardenCropLot>(stock.lots);
             lots.Sort((a, b) => GardenCropInventory.UnitPrice(rule, a).CompareTo(GardenCropInventory.UnitPrice(rule, b)));
             int reserve = stock.species == keepSpecies ? Math.Max(0, keep) : 0;
@@ -235,6 +265,7 @@ public static class GardenStallDemand
         {
             string empty = inventory == 0 ? "Koszyk jest pusty. Najpierw zbierz dojrzałe kwiaty."
                 : buyers < 1 ? "W kolejce nie ma teraz klientów. Następny przyjdzie za ok. " + next.ToString(CultureInfo.InvariantCulture) + " min."
+                : held == inventory ? AllKeptText
                 : "W koszyku nie ma nic do sprzedania.";
             return new GardenStallSale(false, false, 0, 0, 0, buyers, next, inventory, empty);
         }
@@ -248,7 +279,7 @@ public static class GardenStallDemand
         save.stall.buyersAtMs = at;
         int coins = (int)total, rest = inventory - pieces;
         int nextAfter = remaining >= Places(save, tuning) ? 0 : NextBuyerMinutes(save, nowMs, tuning);
-        string text = "Klienci kupili " + GardenStall.PieceAccusative(pieces) + " za " + GardenTutorial.CoinPhrase(coins) + ".";
+        string text = "Klienci kupili " + GardenStall.PieceAccusative(pieces) + " za " + GardenTutorial.CoinAccusative(coins) + ".";
         if (rest > 0) text += " W koszyku zostało: " + rest.ToString(CultureInfo.InvariantCulture) + " szt.";
         if (remaining < 1) text += " Następny klient za ok. " + nextAfter.ToString(CultureInfo.InvariantCulture) + " min.";
         return new GardenStallSale(true, false, coins, pieces, plan.Count, remaining, nextAfter, rest, text);

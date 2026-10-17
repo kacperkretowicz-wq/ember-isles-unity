@@ -353,7 +353,9 @@ public class T13TutorialTests
         Assert.That(S("GardenTutorial", "CoinPhrase", 5), Is.EqualTo("5 monet"));
         Assert.That(S("GardenTutorial", "CoinPhrase", 12), Is.EqualTo("12 monet"));
         Assert.That(S("GardenTutorial", "CoinPhrase", 22), Is.EqualTo("22 monety"));
-        Assert.That(S("GardenTutorial", "CoinPhrase", 21), Is.EqualTo("21 moneta"));
+        // 21, 31… biorą dopełniacz liczby mnogiej jak 5 („21 monet”); „21 moneta” było błędem odmiany (poprawione przy T14).
+        Assert.That(S("GardenTutorial", "CoinPhrase", 21), Is.EqualTo("21 monet"));
+        Assert.That(S("GardenTutorial", "CoinPhrase", 31), Is.EqualTo("31 monet"));
     }
 
     [Test]
