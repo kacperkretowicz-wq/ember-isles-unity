@@ -339,7 +339,8 @@ public class T13TutorialTests
         Assert.That(S("GardenCropInventory", "Add", ((Array)F(poor, "stock")).GetValue(0), 1, "plain", null, Now), Is.True);
         Set(Tutorial(poor), "step", "harvest");
         Assert.That(S("GardenTutorial", "NotifyHarvest", poor, (int)F(Tutorial(poor), "giftPlot"), Now, rules), Is.True);
-        Assert.That((Step(poor), F(Tutorial(poor), "customerWaiting"), F(poor, "coins")), Is.EqualTo(("sell", true, 9)));
+        // Krotka musi mieć te same typy co oczekiwana: NUnit w Unity porównuje krotki przez Equals, a (string, object, object) ≠ (string, bool, int).
+        Assert.That((Step(poor), (bool)F(Tutorial(poor), "customerWaiting"), (int)F(poor, "coins")), Is.EqualTo(("sell", true, 9)));
         // Zapis zostawiony na kroku „market” z placem już otwartym przechodzi do sprzedaży po wczytaniu.
         var saved = Fresh();
         T("GardenCropInventory").GetMethod("Ensure", Stat, null, new[] { T("UnityGardenSave") }, null).Invoke(null, new[] { saved });
