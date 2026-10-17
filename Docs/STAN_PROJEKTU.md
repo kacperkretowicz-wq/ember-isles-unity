@@ -10,6 +10,12 @@
 - Nowe wyniki: AutoFixLoop 78/78, SceneLogicLint 14/14 PASS; statyczna kompilacja C# PASS. Hash v3/sceny 9/9 zgodny. Unity/renderu nie uruchomiono: rejestr i zależności #39/#44/#42 nie są obecne w bazie; brak odbioru wizualnego. Dowód: `Docs/Evidence/AutoFix/2026-10-16-implementacja/weryfikacja.md`.
 - Bieżący raport i publikacja draft PR do `grok/scene-logic-lint`: `/workspace/koordynacja/review/autofix/STATUS.md`. Wspólne `.git` jest tylko do odczytu; commit/push przez niezależne metadane Git, bez zmian cudzych gałęzi ani scen.
 
+## 17.10.2026 — narzędzia polerki offline (w toku)
+
+- Zlecenie właściciela: `codex/narzedzia-polerki`, baza `0af8ecd`; zakres zapisu `Tools/Polish/`, ten wpis i dowody `/workspace/koordynacja/review/polerka/`. Bez Unity, zmian W1/W2/v3, instalacji Unity, commitów i merge.
+- Zaimplementowane adaptery plan/rejestr, odczyt sceny Unity W2, pomiar kontaktu, powtórzeń danych/obrazu, CIELAB i arkusze 2×/3×. Walidacja i uruchomienia w toku; brak odbioru wizualnego.
+- Runda r2: kopia wejściowych zmian i danych W2-r14 w `/workspace/koordynacja/review/polerka/r2/`; lokalny HEAD `0af8ecd` (commit PR `13c1aad` dostępny w historii, bez checkout). Baseline unittest: Polish 39/39 i SceneLogicLint 56/56 PASS. Trwa kalibracja alarmów geometrii oraz port kontroli luk styku z #9 (`82a314f`). Systemowy Python nie ma pytest; bez instalacji pakietów do decyzji właściciela.
+
 ## Bieżąca faza
 **M0 - zabezpieczony start.** T01 (#1), T06 (#2), T02 (#5) i T49-logika (#4) scalone do main. Import Inbox lokalny (1063 PNG) bez zmian. W toku: T03 (Grok Build, wznowione) i T49-Editor (Codex 1). Następne: T04/T05. Baseline T02 (authored-before.png) na listę tak/nie 19:30.
 Kredyty Unity AI w M0: 0 wydanych (saldo 997).
