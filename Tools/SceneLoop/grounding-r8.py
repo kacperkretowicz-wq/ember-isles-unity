@@ -94,8 +94,11 @@ def audit(plan, reg, pixels=True):
     return checks
 
 def main():
-    cli=argparse.ArgumentParser();cli.add_argument('--out',required=True);args=cli.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
-    plan=json.loads((BASE/'w1-r8.plan.json').read_text());reg=json.loads((BASE/'w1-r8.registry.json').read_text())
+    cli=argparse.ArgumentParser();cli.add_argument('--out',required=True)
+    cli.add_argument('--plan',type=Path,default=BASE/'w1-r8.plan.json')
+    cli.add_argument('--registry',type=Path,default=BASE/'w1-r8.registry.json')
+    args=cli.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+    plan=json.loads(args.plan.read_text());reg=json.loads(args.registry.read_text())
     checks=audit(plan,reg);(out/'grounding.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n')
     cases=[]
     for name,rid,key,value,rule in [

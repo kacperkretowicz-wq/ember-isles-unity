@@ -16,8 +16,8 @@ ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('grounding',ROOT/'Tools/SceneLoop/grounding-r8.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
-def project(out):
-    p=json.loads((ROOT/'Tools/SceneLoop/Composition/w1-r8.plan.json').read_text());r=json.loads((ROOT/'Tools/SceneLoop/Composition/w1-r8.registry.json').read_text());entries={e['id']:e for e in r['assety']};obs=p['layout_ogrodu']['obiekty']
+def project(out,plan_path=None,registry_path=None,reference=None,label='r8',meadow=None):
+    p=json.loads((plan_path or ROOT/'Tools/SceneLoop/Composition/w1-r8.plan.json').read_text());r=json.loads((registry_path or ROOT/'Tools/SceneLoop/Composition/w1-r8.registry.json').read_text());entries={e['id']:e for e in r['assety']};obs=p['layout_ogrodu']['obiekty']
     proof=json.loads((out/'compile/preflight.json').read_text());byid={o['Id']:o for o in proof['objects']};cached={}
     raw_segments=[]
     for path in p['layout_ogrodu']['sciezki']:
@@ -46,11 +46,19 @@ def project(out):
         seed=(tx.astype(np.uint32)*np.uint32(374761393)+ty.astype(np.uint32)*np.uint32(668265263));seed=(seed^(seed>>13))*np.uint32(1274126177)
         tuft=np.where((seed%521<3)&(tx%3==0),-5,0)
         colors=np.where(((gx>=0)&(gx<=20)&(gy>=0)&(gy<=20))[:,:,None],inside,outside).astype(np.float32)
-        colors+=delta[:,:,None]*np.array([1,1,.6])+tuft[:,:,None];im=Image.fromarray(np.uint8(np.clip(colors,0,255))).convert('RGBA')
+        if meadow:
+            raster=np.array(Image.open(meadow).convert('RGB'));mh,mw=raster.shape[:2]
+            sx=np.clip(np.rint((wx/30+.5)*(mw-1)),0,mw-1).astype(int)
+            sy=np.clip(np.rint((.5-(wy+8.45)/22)*(mh-1)),0,mh-1).astype(int)
+            covered=(np.abs(wx)<=15)&(np.abs(wy+8.45)<=11)
+            colors=np.where(covered[:,:,None],raster[sy,sx],colors)
+        else: colors+=delta[:,:,None]*np.array([1,1,.6])+tuft[:,:,None]
+        im=Image.fromarray(np.uint8(np.clip(colors,0,255))).convert('RGBA')
         draw=ImageDraw.Draw(im)
         # Ground marks (procedural reserved places).
         for o in obs:
             if o.get('stan')!='zamkniete':continue
+            if entries['fundament']['styl'].get('prezentacja')=='niewidoczna':continue
             x,y,w,h=[o[k] for k in ['x','y','w','h']];corners=[(x,y),(x+w,y),(x+w,y+h),(x,y+h)]
             draw.polygon([grid(*a) for a in corners],fill='#D6C99E' if o['id']=='G03' else '#C4D696')
             for a,b in zip(corners,corners[1:]+corners[:1]):
@@ -94,7 +102,7 @@ def project(out):
                 post(x,y,.31);ax,ay=grid(x,y);bx,by=grid(nx,ny);foot=-max(x+y,nx+ny)*.325
                 for h in [.13,.24]:standing_line((ax,ay-h*pp),(bx,by-h*pp),'#AD7B4C',max(1,round(.025*pp)),foot)
         for o in obs:
-            if o.get('stan')=='zamkniete':
+            if o.get('stan')=='zamkniete' and entries['fundament']['styl'].get('prezentacja')!='niewidoczna':
                 for a in [(o['x'],o['y']),(o['x']+o['w'],o['y']),(o['x']+o['w'],o['y']+o['h']),(o['x'],o['y']+o['h'])]:post(*a,.18)
             if o['id'] not in byid:continue
             q=byid[o['id']];e=entries.get(q.get('RegistryId'))
@@ -107,13 +115,16 @@ def project(out):
             if o['typ']=='grzadka':
                 soil=entries['grzadka-ziemia'];src=Image.open(ROOT/soil['sprite']).convert('RGBA');src=src.resize((max(1,round(src.width*scale)),max(1,round(src.height*scale))),Image.Resampling.LANCZOS);paste(src,(x-soil['pivot'][0]*soil['rozmiar_px'][0]*scale,y-(1-soil['pivot'][1])*soil['rozmiar_px'][1]*scale))
             src=sprite(e)[0];src=src.resize((max(1,round(src.width*scale)),max(1,round(src.height*scale))),Image.Resampling.LANCZOS);paste(src,(x-e['pivot'][0]*e['rozmiar_px'][0]*scale,y-(1-e['pivot'][1])*e['rozmiar_px'][1]*scale))
-        draw=ImageDraw.Draw(im);draw.rectangle((0,0,W,44),fill='#734a32');draw.text((12,9),'PROJEKCJA OFFLINE W1-r8 — NIE RENDER UNITY',font=ImageFont.truetype(FONT,19),fill='white')
+        draw=ImageDraw.Draw(im);draw.rectangle((0,0,W,44),fill='#734a32');draw.text((12,9),f'PROJEKCJA OFFLINE W1-{label} — NIE RENDER UNITY',font=ImageFont.truetype(FONT,19),fill='white')
         after=out/'po';after.mkdir(exist_ok=True);im.convert('RGB').save(after/(name+'.png'))
         # Preserve all quadrants at 2x, for inspection of every frame.
         for j,box in enumerate([(0,44,W//2,H//2),(W//2,44,W,H//2),(0,H//2,W//2,H),(W//2,H//2,W,H)],1):
             im.crop(box).resize(((box[2]-box[0])*2,(box[3]-box[1])*2)).convert('RGB').save(after/f'{name}-zoom2-{j}.png')
-        before=Image.open(out.parent/'odbior/po-merge-2000/final'/(name+'.png')).convert('RGB');comparison=Image.new('RGB',(W*2,H+45),'#faf2dc');comparison.paste(before,(0,45));comparison.paste(im.convert('RGB'),(W,45));dd=ImageDraw.Draw(comparison);dd.text((15,10),'PRZED: historyczny render r7',font=ImageFont.truetype(FONT,20),fill='#5c3d2e');dd.text((W+15,10),'PO: projekcja r8, Unity nieuruchomione',font=ImageFont.truetype(FONT,20),fill='#5c3d2e');comparison.save(out/f'compare-{name}-r8.png')
+        before=Image.open((reference or out.parent/'odbior/po-merge-2000/final')/(name+'.png')).convert('RGB');comparison=Image.new('RGB',(W*2,H+45),'#faf2dc');comparison.paste(before,(0,45));comparison.paste(im.convert('RGB'),(W,45));dd=ImageDraw.Draw(comparison);dd.text((15,10),'PRZED: zachowany render Unity',font=ImageFont.truetype(FONT,20),fill='#5c3d2e');dd.text((W+15,10),f'PO: projekcja {label}, Unity nieuruchomione',font=ImageFont.truetype(FONT,20),fill='#5c3d2e');comparison.save(out/f'compare-{name}-{label}.png')
         print('Projected',name)
 
 if __name__=='__main__':
-    cli=argparse.ArgumentParser();cli.add_argument('--out',required=True);project(Path(cli.parse_args().out))
+    cli=argparse.ArgumentParser();cli.add_argument('--out',required=True)
+    for key in ['plan','registry','reference','meadow']:cli.add_argument('--'+key,type=Path)
+    cli.add_argument('--label',default='r8');args=cli.parse_args()
+    project(Path(args.out),args.plan,args.registry,args.reference,args.label,args.meadow)

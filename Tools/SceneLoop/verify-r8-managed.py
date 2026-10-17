@@ -15,6 +15,7 @@ cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument('--out', required=True)
 cli.add_argument('--unity-data', default='/home/box/Unity/Hub/Editor/6000.6.5f1/Editor/Data')
 cli.add_argument('--bee-dir', help='Directory containing the three saved .rsp/.rsp2 pairs')
+cli.add_argument('--meadow', action='store_true', help='Export r9 ground pixels using the actual managed C# sampler')
 args = cli.parse_args()
 root = Path(__file__).resolve().parents[2]
 u = Path(args.unity_data).resolve()
@@ -113,10 +114,13 @@ run('W1ReviewQA.Template.compile', compiler + ['@' + str(rsp)])
 
 # Load tests from the strictly compiled assembly instead of recompiling them
 # with the Editor's broader references for the standalone runner.
-for name, source, assembly, extra in (
+helpers = [
     ('Preflight', 'ManagedPreflight.cs', names[0], [out / 'Ember.SceneBuild.Editor.dll']),
     ('PlanTests', 'ManagedPlanTests.cs', names[1], [out / 'Ember.SceneBuild.Tests.dll']),
-):
+]
+if args.meadow:
+    helpers.append(('Meadow', 'ManagedMeadow.cs', names[0], [out / 'Ember.SceneBuild.Editor.dll']))
+for name, source, assembly, extra in helpers:
     rsp = rewrite(inputs[assembly], name + '.exe', [root / 'Tools/SceneLoop/Offline' / source], extra, False)
     run(name + '.compile', compiler + ['@' + str(rsp)])
 
@@ -126,6 +130,6 @@ for record in audit['assemblies']:
         if Path(ref).name in ('Newtonsoft.Json.dll', 'nunit.framework.dll'):
             runtime_dirs.insert(1, (root / ref).parent)
 env['MONO_PATH'] = ':'.join(dict.fromkeys(map(str, runtime_dirs)))
-for name in ('Preflight', 'PlanTests'):
+for name in [h[0] for h in helpers]:
     run(name, [str(u / 'MonoBleedingEdge/bin/mono'), str(out / (name + '.exe')), str(out)])
     print((out / (name + '.log')).read_text().splitlines()[-1])
