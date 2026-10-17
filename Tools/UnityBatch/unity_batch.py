@@ -24,6 +24,9 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lock_doctor  # noqa: E402  (nr 16: właściciel blokady + ochrona przed zagnieżdżeniem)
+
 # --- kody wyjścia (opisane w README.md) ------------------------------------
 EXIT_OK = 0
 EXIT_USAGE = 2            # zły argument (argparse)
@@ -35,6 +38,7 @@ EXIT_ENVIRONMENT = 7      # licencja, sandboks Codexa, brak X, system plików ty
 EXIT_KILLED = 8           # 137 (SIGKILL/OOM) także po jednym ponowieniu
 EXIT_NO_UNITY = 9         # brak binarium Unity
 EXIT_UNITY_ERROR = 10     # inny niezerowy kod Unity (np. błędy kompilacji)
+EXIT_LOCK_NESTED = 11     # blokadę trzyma przodek tego procesu (zewnętrzny flock) — zakleszczenie
 EXIT_INTERRUPTED = 130    # przerwane sygnałem (Ctrl+C / SIGTERM)
 
 EXIT_DESCRIPTIONS = {
@@ -48,6 +52,7 @@ EXIT_DESCRIPTIONS = {
     EXIT_KILLED: "Unity zabity (137) także po ponowieniu",
     EXIT_NO_UNITY: "brak binarium Unity",
     EXIT_UNITY_ERROR: "Unity zakończył się błędem",
+    EXIT_LOCK_NESTED: "zagnieżdżona blokada (zewnętrzny flock) — zakleszczenie",
     EXIT_INTERRUPTED: "przerwane",
 }
 
@@ -221,6 +226,27 @@ class QueueLock:
                 self.fh = None
 
 
+class InheritedLock:
+    """Blokadę trzyma już przodek (UNITY_BATCH_LOCK_HELD) — nie bierzemy jej drugi raz."""
+
+    def __init__(self, path: str, holder_pid: int):
+        self.path = path
+        self.holder_pid = holder_pid
+
+    def try_acquire(self) -> bool:
+        return True
+
+    def release(self) -> None:
+        pass
+
+
+def lock_busy_reason(path: str) -> str:
+    try:
+        return lock_doctor.busy_reason(path)
+    except Exception as exc:  # diagnostyka nie może zatrzymać kolejki
+        return f"blokada {path} zajęta przez inny bieg (diagnoza niedostępna: {exc})"
+
+
 def wait_for_slot(args, lock: QueueLock, label: str) -> dict:
     """Czeka (z limitem) aż: blokada wolna, RAM > próg i brak innego Unity.
 
@@ -246,7 +272,7 @@ def wait_for_slot(args, lock: QueueLock, label: str) -> dict:
                 parts.append(f"działa inny Unity (PID {', '.join(map(str, others))})")
             reason = "; ".join(parts)
         else:
-            reason = f"blokada {lock.path} zajęta przez inny bieg"
+            reason = lock_busy_reason(lock.path)
         if time.monotonic() >= deadline:
             raise RunnerError(
                 EXIT_WAIT_TIMEOUT,
@@ -543,7 +569,23 @@ def _main(args) -> int:
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, _on_signal)
 
-    lock = QueueLock(args.lock)
+    pf = lock_doctor.preflight(args.lock)
+    if pf.action == "nested-error":
+        summary.update({"kod_wyjscia": EXIT_LOCK_NESTED, "opis_kodu": EXIT_DESCRIPTIONS[EXIT_LOCK_NESTED],
+                        "komunikat": pf.message,
+                        "blokada": {"tryb": "zagniezdzona", "pid": pf.held_by,
+                                    "wlasciciele": [h.describe() for h in pf.holders]}})
+        out_dir.mkdir(parents=True, exist_ok=True)
+        summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+        raise RunnerError(EXIT_LOCK_NESTED, pf.message)
+    if pf.action == "inherited":
+        say(pf.message)
+        lock = InheritedLock(args.lock, pf.held_by)
+        summary["blokada"] = {"tryb": "odziedziczona", "pid": pf.held_by}
+    else:
+        lock = QueueLock(args.lock)
+        env[lock_doctor.HELD_ENV] = lock_doctor.held_env_value(os.getpid(), args.lock)
+        summary["blokada"] = {"tryb": "wlasna", "pid": os.getpid()}
     attempts = 1 if args.no_retry else 2
     rc = None
     try:

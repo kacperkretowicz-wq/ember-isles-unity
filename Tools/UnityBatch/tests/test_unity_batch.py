@@ -323,29 +323,58 @@ class TestEnvironment(RunnerCase):
         self.assertEqual(self.calls(), 0)
 
 
+HOLDER = ("import fcntl, sys\n"
+          "fh = open(sys.argv[1], 'a+')\n"
+          "fcntl.flock(fh, fcntl.LOCK_EX)\n"
+          "print('ok', flush=True)\n"
+          "sys.stdin.read()\n")
+
+
 class TestLock(RunnerCase):
+    def hold_lock(self):
+        """Blokada w OSOBNYM procesie (jak `flock unity-batch.lock ...` innego modelu).
+
+        Od nr 16 (LockDoctor) blokada trzymana przez przodka runnera = zakleszczenie (kod 11),
+        więc obcy właściciel nie może być procesem testu."""
+        holder = subprocess.Popen([sys.executable, "-c", HOLDER, str(self.lock)], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, text=True)
+        self.assertEqual(holder.stdout.readline().strip(), "ok")
+        def cleanup():
+            if holder.poll() is None:
+                holder.kill()
+                holder.wait()
+            holder.stdout.close()
+            if holder.stdin and not holder.stdin.closed:
+                holder.stdin.close()
+        self.addCleanup(cleanup)
+        return holder
+
+    @staticmethod
+    def release(holder):
+        holder.stdin.close()
+        holder.wait(timeout=10)
+
     def test_waits_for_external_flock_holder(self):
-        fh = open(self.lock, "a+")
-        fcntl.flock(fh, fcntl.LOCK_EX)  # jak `flock unity-batch.lock ...` innego modelu
+        holder = self.hold_lock()
         p = subprocess.Popen(self.args("editmode", "--max-wait-min", "0.3"), env=self.env(),
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
             time.sleep(0.8)
             self.assertEqual(self.calls(), 0, "Unity wystartował mimo zajętej blokady")
-            fcntl.flock(fh, fcntl.LOCK_UN)
-            fh.close()
+            self.release(holder)
             out, err = p.communicate(timeout=30)
         finally:
             if p.poll() is None:
                 p.kill()
         self.assertEqual(p.returncode, 0, err)
         self.assertIn("zajęta przez inny bieg", err)
+        self.assertIn(f"PID {holder.pid}", err)  # nr 16: runner mówi, KTO trzyma blokadę
         self.assertEqual(self.calls(), 1)
 
     def test_lock_timeout(self):
-        with open(self.lock, "a+") as fh:
-            fcntl.flock(fh, fcntl.LOCK_EX)
-            r = self.run_runner("--max-wait-min", "0.01")
+        holder = self.hold_lock()
+        r = self.run_runner("--max-wait-min", "0.01")
+        self.release(holder)
         self.assertEqual(r.returncode, unity_batch.EXIT_WAIT_TIMEOUT)
         self.assertIn("blokada", r.stderr)
 
