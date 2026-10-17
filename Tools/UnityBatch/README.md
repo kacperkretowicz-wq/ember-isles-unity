@@ -50,6 +50,7 @@ Wyniki domyślnie w `<projekt>/Logs/UnityBatch/<data-czas>-<tryb>/` (katalog `Lo
 | 8 | 137 (SIGKILL/OOM) także po jednym ponowieniu |
 | 9 | brak binarium Unity |
 | 10 | inny błąd Unity (np. błędy kompilacji, brak metody, przekroczony `--run-timeout-min`) |
+| 11 | blokadę kolejki trzyma **przodek** tego procesu (runner pod zewnętrznym `flock`) — zakleszczenie, Unity nie startuje |
 | 130 | przerwane (Ctrl+C / SIGTERM — runner zatrzymuje też Unity) |
 
 ## Najważniejsze opcje
@@ -110,7 +111,44 @@ Dym runnera (test `Assets/Tests/EditMode/UnityBatchRunner/`):
 Tools/UnityBatch/run-unity.sh editmode --assembly-names Ember.UnityBatchRunner.EditModeTests --max-wait-min 60
 ```
 
+## LockDoctor — kto trzyma blokadę i ochrona przed zagnieżdżeniem (narzędzie nr 16)
+
+Wpadka 17.10 07:49–08:04: `rano-0636.sh` owinął `review-w2.sh` zewnętrznym `flock unity-batch.lock`,
+a `review-batch.sh` w środku brał ten sam lock (`flock -E 74 -w 20`) → pętla exit 74 / `sleep 240`;
+osierocony `sleep` (odziedziczony deskryptor) trzymał blokadę dalej. Kolejka Unity stała ~15 min,
+Claude B czekał ~30 min, wykryte ręcznie.
+
+`lock_doctor.py` (stdlib, używany przez runner):
+
+* **kto trzyma** — wpisy `/proc/locks` + procesy z deskryptorem pliku blokady, które naprawdę trzymają flock
+  (wiersz `lock:` w `/proc/PID/fdinfo/FD`; proces czekający tylko z otwartym plikiem NIE jest liczony):
+  PID, komenda, od kiedy, rodzic, „PRZODEK tego procesu”, „OSIEROCONY” (rodzic 1 albo właściciel flocka nie żyje);
+* **zagnieżdżenie** — właściciel ustawia potomkom `UNITY_BATCH_LOCK_HELD=<pid>:<ścieżka>`; zagnieżdżony runner /
+  `lock-exec.sh` widzi żywego przodka-właściciela i **nie bierze blokady drugi raz**;
+* **zakleszczenie** — gdy blokadę trzyma przodek bez tej zmiennej (zwykły `flock` na zewnątrz), runner kończy się
+  od razu kodem **11** z listą właścicieli i instrukcją, zamiast czekać w kółko;
+* **czekanie** — log czekania runnera mówi, *kto* trzyma blokadę, a przy osieroconym procesie podaje `kill <PID>`
+  (nic nie zabija sam).
+
+```
+python3 Tools/UnityBatch/lock_doctor.py status [--json]        # kto trzyma unity-batch.lock; kod 11 = jestem pod przodkiem
+Tools/UnityBatch/lock-exec.sh -w 20 -E 74 -- bash -c '...'     # zamiennik `flock -E 74 -w 20 LOCK bash -c '...'`
+```
+
+`lock-exec.sh` zachowuje kody `flock` (`-E` przy przekroczeniu `-w`), ustawia `UNITY_BATCH_LOCK_HELD`
+i nie przekazuje deskryptora blokady potomkom (osierocony `sleep` nie zatrzyma kolejki).
+Po akceptacji: w `review-batch.sh` (#40) zamienić `flock -E 74 -w 20 /workspace/koordynacja/unity-batch.lock`
+na `Tools/UnityBatch/lock-exec.sh -w 20 -E 74 --` — wtedy owinięcie z zewnątrz przestaje szkodzić.
+Zasada koordynacji z 08:04 („review-w2.sh / review-batch.sh nigdy pod zewnętrznym flockiem”) zostaje;
+narzędzie ją egzekwuje (kod 11) i robi bezpieczną drogę (`lock-exec.sh`).
+
+Zmiana zachowania: proces, który sam trzyma blokadę i uruchamia runner jako potomka bez `UNITY_BATCH_LOCK_HELD`,
+dostaje teraz kod 11 zamiast czekać (to zawsze było zakleszczenie albo przypadek testowy).
+Ograniczenie: właścicieli w innej przestrzeni PID (sandboks Codexa) nie widać — komunikat to mówi, a flock nadal chroni.
+
 ## summary.json
+
+Od nr 16 zawiera też `blokada`: `{"tryb": "wlasna" | "odziedziczona" | "zagniezdzona", "pid": ...}`.
 
 ```json
 {"tryb": "editmode", "kod_wyjscia": 0, "opis_kodu": "OK", "komunikat": "Testy editmode: 3/3 PASS ...",
@@ -128,6 +166,9 @@ python3 -m unittest discover -s Tools/UnityBatch/tests -v
 Testy używają fałszywego Unity (`tests/fake_unity.py`, podstawiane przez `UNITY_BIN`), podstawionego
 `/proc/meminfo` (`UNITY_BATCH_MEMINFO`), katalogu procesów (`UNITY_BATCH_PROC_ROOT`), katalogu gniazd X
 (`UNITY_BATCH_X11_DIR`) i własnego pliku blokady — nie dotykają prawdziwej kolejki ani Unity.
+`tests/test_lock_doctor.py` (17 testów) używa prawdziwego `flock(1)` na pliku tymczasowym: właściciel + odziedziczony fd,
+czekający bez blokady, osierocony `sleep` (scenariusz 08:04), zagnieżdżony `flock` → kod 11 w < 10 s,
+`lock-exec.sh` w `lock-exec.sh` bez ponownego brania blokady, runner pod zewnętrznym `flock` → 11 bez startu Unity.
 
 ## Ograniczenia
 

@@ -45,5 +45,28 @@ namespace Ember.UnityBatchRunner.Tests
             Assert.That(File.ReadAllText(probe), Is.EqualTo("ok"));
             File.Delete(probe);
         }
+
+        /// <summary>
+        /// Nr 16 LockDoctor: runner przekazuje Unity, kto trzyma blokadę kolejki
+        /// (UNITY_BATCH_LOCK_HELD=&lt;pid&gt;:&lt;ścieżka&gt;), żeby zagnieżdżony skrypt nie brał jej drugi raz.
+        /// </summary>
+        [Test]
+        public void RunnerExportsLockHolderForNestedScripts()
+        {
+            if (!StartedByRunner)
+                Assert.Ignore("Test dymny ma sens tylko pod Tools/UnityBatch (UNITY_BATCH_RUNNER=1).");
+            string held = Environment.GetEnvironmentVariable("UNITY_BATCH_LOCK_HELD");
+            Assert.That(string.IsNullOrEmpty(held), Is.False, "Runner nie ustawił UNITY_BATCH_LOCK_HELD.");
+            int colon = held.IndexOf(':');
+            string pidText = colon < 0 ? held : held.Substring(0, colon);
+            Assert.That(int.TryParse(pidText, out int pid) && pid > 1, Is.True, "Zły PID w UNITY_BATCH_LOCK_HELD: " + held);
+            Assert.That(Directory.Exists("/proc/" + pid), Is.True, "Właściciel blokady (PID " + pid + ") nie żyje.");
+            if (colon >= 0)
+            {
+                string lockPath = held.Substring(colon + 1);
+                Assert.That(Path.IsPathRooted(lockPath), Is.True, "Ścieżka blokady nie jest bezwzględna: " + lockPath);
+                Assert.That(File.Exists(lockPath), Is.True, "Brak pliku blokady: " + lockPath);
+            }
+        }
     }
 }
