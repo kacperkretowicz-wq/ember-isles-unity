@@ -53,6 +53,8 @@ def refine(plan, registry):
     entries['r13-rush']['pochodzenie_r13'].update(nowa_generacja=False,zrodlo='Tools/SceneLoop/W2/reeds-r13.svg',metoda='proceduralna geometria wektorowa; zgoda r13 22:44, 0 kredytów')
     from layout_r14 import variants, habitats, accents
     variants(registry,entries)
+    from layout_r15 import variants as clump_variants, landmarks
+    clump_variants(registry,entries,register)
     template=next(o for o in objects if o.get('rola_slotu')=='krzak')
     def new(item_id,key,role,zone):
         e=entries[key];o=copy.deepcopy(template)
@@ -76,7 +78,7 @@ def refine(plan, registry):
     plan['w2_odlozone_sciezki'].extend(copy.deepcopy([p for p in paths if p['id'].startswith('P-targ-')]))
     paths[:]=[p for p in paths if not p['id'].startswith('P-targ-')]
     # An actual paved surface, separately measured as occupied (bake_roads).
-    market_pixels=[[65,807],[270,768],[420,843],[475,881],[340,975],[265,905],[65,872],[65,807]]
+    market_pixels=[[90,785],[270,768],[420,843],[495,881],[410,1000],[288,896],[90,848],[90,785]]
     ids['S']['strefa']='TARG-W2'
     # Rear-centred stall, with its customer lane opening onto the west road.
     s=ids['S'];at(s,tile(280,850))
@@ -93,13 +95,21 @@ def refine(plan, registry):
     equipment=[('TARG-lawka','w2-6','wyposazenie_targu',185,876),
         ('TARG-stol','w2-5','wyposazenie_targu',167,884),
         ('TARG-sprzedawca','r13-vendor','sprzedawca_targu',334,850),
-        ('TARG-skrzynka-1','r13-crate','towar_targu',159,831),
+        ('TARG-skrzynka-1','r13-crate','towar_targu',220,810),
         ('TARG-skrzynka-2','r13-crate','towar_targu',431,888),
         ('TARG-nasiona','r13-seeds','nasiona_targu',370,827),
         ('TARG-donica-1','r13-pot','kwiaty_targu',134,871),
-        ('TARG-donica-2','r13-pot','kwiaty_targu',386,930)]
+        ('TARG-donica-2','r13-pot','kwiaty_targu',386,930),
+        ('TARG-donica-wejscie','r15-pot-sage','kwiaty_targu',230,880),
+        ('TARG-rezerwa','r7-asset-31','rezerwa_targu',132,823),
+        ('TARG-kosz-1','r15-basket','towar_targu',394,877),
+        ('TARG-kosz-2','r15-basket','towar_targu',222,853)]
     for item_id,key,role,px,py in equipment:
         o=at(new(item_id,key,role,'TARG-W2'),tile(px,py));objects.append(o)
+        if item_id=='TARG-rezerwa':
+            o.update(typ='budynek',zablokowany=True,stan_odblokowania='Locked',dostepny_w_starcie=False,
+                aktywny_w_starcie=False,podejscie=list(tile(142,848)),
+                funkcja_r15='drugie stoisko na później; bez uruchomionej sprzedaży')
     bench=next(o for o in objects if o['id']=='TARG-lawka')
     table=next(o for o in objects if o['id']=='TARG-stol')
     at(table,[center(bench)[0],bench['y']+bench['h']+.1+table['h']/2])
@@ -120,11 +130,20 @@ def refine(plan, registry):
         o=furniture[item_id];a,b,c,d=furniture_contacts[item_id];o['podejscie']=[a-.3,(b+d)/2]
         path={'id':'P-'+item_id.lower(),'szerokosc_kafelki':.20,'typ':'dojscie'}
         attach(path,o['podejscie'],paths,furniture_blocks);trim_attachment(path,paths);paths.append(path)
+    reserve=next(o for o in objects if o['id']=='TARG-rezerwa')
+    path={'id':'P-targ-rezerwa','szerokosc_kafelki':.20,'typ':'dojscie','cel':reserve['id']}
+    # Route with actual equipment contacts as well as logical footprints.
+    blockers=list(furniture_blocks)
+    for o in objects:
+        if o.get('strefa')!='TARG-W2' or o.get('rejestr') not in entries:continue
+        a,b,c,d=ground_box(o,entries)
+        blockers.append({'id':o['id']+'-kontakt','typ':'dekoracja','x':a,'y':b,'w':c-a,'h':d-b})
+    attach(path,reserve['podejscie'],paths,blockers);trim_attachment(path,paths);paths.append(path)
     # Explicit habitats: only two meadow islands; orchard rows in one place.
     zones=[{'id':'RDZEN','typ':'farma','box':[0,0,20,20]},
         {'id':'SAD','typ':'sad','origin':[-14.5,-14.5],'rows':5,'columns':6,'spacing':2.25},
-        {'id':'LAKA-N','typ':'laka','center_px':[480,175],'radius_px':[125,105]},
-        {'id':'LAKA-S','typ':'laka','center_px':[505,1970],'radius_px':[150,95]},
+        {'id':'LAKA-N','typ':'laka','center_px':[480,165],'radius_px':[175,145]},
+        {'id':'LAKA-S','typ':'laka','center_px':[505,1970],'radius_px':[210,150]},
         {'id':'POLANA-N','typ':'polana','center_px':[620,355],'radius_px':[100,60]},
         {'id':'POLANA-S','typ':'polana','center_px':[560,1470],'radius_px':[100,65]},
         {'id':'LAS-W','typ':'las','side':'west'}, {'id':'LAS-E','typ':'las','side':'east'}]
@@ -213,10 +232,11 @@ def refine(plan, registry):
             o.update(rzad=row,kolumna=col);keep(o);members.append(o['id'])
     orchard['obiekty']=members
     accents(plan,entries,new,at,tile,pixel,safe,keep,register)
+    landmarks(plan,entries,new,at,tile,pixel,safe,keep)
     habitats(plan,entries,new,at,tile,pixel,safe,keep)
-    plan['status']='W2 budowa r14 na źródłach r8: naturalne łąki, mieszany las, czytelny targ L2 i akcenty polan; bez odbioru Unity i wyglądu.'
-    plan['w2_budowa'].update(runda=14,strefy=[z['id'] for z in zones],
-        zalozenie_r13='las tylko skraje, jeden sad w rzędach, dwie łąki, polany i spokojne stawy; wszystkie stare rekordy zachowane w archiwum',
+    plan['status']='W2 budowa r15: czytelne kępy łąk, zagajniki i miedze, żywy targ; bez odbioru Unity i wyglądu.'
+    plan['w2_budowa'].update(runda=15,strefy=[z['id'] for z in zones],
+        zalozenie_r13='las na skrajach, jeden sad w rzędach, dwa mieszane zagajniki, dwie łąki czytelnych kęp, miedze i zbiory; polany i spokojne stawy; stare rekordy zachowane w archiwum',
         dosadzenia=[o['id'] for o in objects if o.get('w2_dosadzenie')])
     # Keep metadata free of obsolete claims about fourteen radial groves.
     plan['w2_budowa'].pop('kepy_podszytu',None)

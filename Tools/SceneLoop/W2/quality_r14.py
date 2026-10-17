@@ -82,11 +82,11 @@ def measure(plan,registry):
         metrics[z['id']]={'count':len(flowers),'nearest_spacing_cv':cv,'identical_nearest_pairs':same,
             'species':len(species),'central_density_ratio':density,'tiny_flowers':sum(v<=9 for v in widths),
             'min_width_px':min(widths,default=0),'max_width_px':max(widths,default=0)}
-        check('laka_odstepy',len(flowers)>=50 and cv>=.24,f'{z["id"]}: nearest-distance CV {cv:.4f}; expected ≥0.24')
+        check('laka_odstepy',20<=len(flowers)<=45 and cv>=.24,f'{z["id"]}: {len(flowers)} clumps; nearest-distance CV {cv:.4f}; expected ≥0.24')
         check('laka_sasiedzi',not same,f'{z["id"]}: identical nearest sources {same[:8]}')
         check('laka_gestosc',density>=1.5,f'{z["id"]}: centre/edge density {density:.3f}; expected ≥1.5')
         check('laka_gatunki',len(species)>=5 and max(species.values(),default=0)<=len(flowers)*.45,f'{z["id"]}: source counts {dict(species)}')
-        check('laka_drobne',sum(v<=9 for v in widths)>=len(flowers)*.35 and len(set(round(v,2) for v in widths))>=4,f'{z["id"]}: tiny flowers and size range')
+        check('laka_skala',bool(widths) and min(widths)>=20 and statistics.median(widths)>=26 and max(widths)<=70 and len(set(round(v,2) for v in widths))>=4,f'{z["id"]}: readable clumps 20–70 px; median ≥26; ≥4 sizes')
     for side in ('LAS-W','LAS-E'):
         trees=[o for o in objects if o.get('strefa')==side and o.get('rola_slotu')=='gaj']
         species=Counter(entries[o['rejestr']].get('gatunek_r14',o['rejestr']) for o in trees)
@@ -105,7 +105,7 @@ def measure(plan,registry):
     for lot in [o for o in objects if o['typ']=='odblokowanie']:
         check('targ_poza_dzialka',not intersects(poly,[px(q) for q in lot['wielokat']]),'paving intersects '+lot['id'])
         sign=ids.get(lot['id']+'-lock')
-        if sign:check('targ_poza_tabliczka',not intersects(poly,alpha(sign,8)),'paving obscures sign '+sign['id'])
+        if sign:check('targ_poza_tabliczka',not intersects(poly,alpha(sign,24)),'paving within 24 px of sign '+sign['id'])
     market=[o for o in objects if o.get('strefa')=='TARG-W2'];sx,sy=point(ids['S'])
     xs=[q[0] for q in poly];ys=[q[1] for q in poly]
     goods=[point(o) for o in market if o.get('rola_slotu')=='towar_targu']
@@ -128,6 +128,21 @@ def measure(plan,registry):
     foot_hits=furniture_path_contacts(plan,entries)
     metrics['market']['feet_on_paths']=foot_hits
     check('targ_nogi_na_drodze',not foot_hits,'actual furniture feet intersect paths: '+str(foot_hits))
+    groups=plan.get('grupy_r15',[]);group_ids={i for g in groups for i in g['obiekty']}
+    interior=[o for o in objects if o['id'] in group_ids]
+    trees=[o for o in interior if o.get('rola_slotu')=='drzewo_zagajnika']
+    check('srodek_strefy',len(groups)>=8 and group_ids<=ids.keys() and len(trees)>=15 and
+        sum(point(o)[1]>1450 for o in trees)>=10 and any(point(o)[1]<700 for o in trees),'purposeful interior groups with north and south woodland')
+    check('srodek_zbiory',sum(o.get('rola_slotu')=='miedza' for o in interior)>=6 and
+        sum(o.get('rola_slotu')=='snop_zboza' for o in interior)>=3 and
+        sum(o.get('rola_slotu')=='skrzynia_zbiorow' for o in interior)>=3,'field boundaries and harvest stations')
+    check('srodek_kadr',all(all(24<=x<=1056 and 24<=y<=2316 for x,y in alpha(o)) for o in interior),'all interior artwork fits phone')
+    reserve=ids.get('TARG-rezerwa',{})
+    check('targ_rezerwa',reserve.get('zablokowany') is True and reserve.get('stan_odblokowania')=='Locked' and
+        reserve.get('aktywny_w_starcie') is False,'second stall reserved, without active sales')
+    pots=[point(o) for o in market if o.get('rola_slotu')=='kwiaty_targu']
+    check('targ_zycie',sum(o.get('rejestr')=='r15-basket' for o in market)>=2 and len(goods)>=4 and
+        len(pots)>=3 and any(q[0]<entry[0] for q in pots) and any(q[0]>entry[0] for q in pots),'baskets, vegetables and flower pots on both sides of entrance')
     return findings,metrics
 
 

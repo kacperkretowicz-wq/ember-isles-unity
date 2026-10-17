@@ -17,7 +17,7 @@ def inspect(plan,registry):
     def core(o):return 0<=o['x'] and o['x']+o['w']<=20 and 0<=o['y'] and o['y']+o['h']<=20
     def ellipse(o,z,r='radius_px'):
         q=px(o);return sum(((q[i]-z['center_px'][i])/z[r][i])**2 for i in (0,1))<=1.0001
-    if Counter(z['typ'] for z in zones)!={'farma':1,'sad':1,'laka':2,'polana':2,'las':2,'staw':2}:fail('strefy',{},'Niepełny podział funkcji')
+    if Counter(z['typ'] for z in zones)!={'farma':1,'sad':1,'laka':2,'polana':2,'las':2,'staw':2,'zagajnik':2}:fail('strefy',{},'Niepełny podział funkcji')
     planting=[o for o in objects if not core(o) and o.get('rola_slotu') in {'gaj','krzak','drzewo_sadu','laka_kwiatowa','rabata_kwiatowa'}]
     for o in planting:
         z=next((z for z in zones if z['id']==o.get('strefa')),None)

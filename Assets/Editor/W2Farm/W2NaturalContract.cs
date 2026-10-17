@@ -34,7 +34,7 @@ namespace Ember.W2Farm
                     .OrderBy(j=>Distance(p,points[j])).DefaultIfEmpty(-1).First()).ToArray();
                 var spacing=points.Select((p,i)=>nearest[i]<0?0:Distance(p,points[nearest[i]])).ToArray();
                 double cv=spacing.Length==0||spacing.Average()==0?0:Std(spacing)/spacing.Average();
-                Check(id+" odstepy",flowers.Length>=50&&cv>=.24,$"odchylenie odstępów CV {cv:F3} ≥0,24; bez siatki");
+                Check(id+" odstepy",flowers.Length>=20&&flowers.Length<=45&&cv>=.24,$"20–45 kęp; odstępy CV {cv:F3} ≥0,24; bez siatki");
                 Check(id+" sasiedzi",flowers.Select((o,i)=>nearest[i]<0||spacing[i]>25||Source(o)!=Source(flowers[nearest[i]])).All(v=>v),
                     "zero najbliższych sąsiadów do 25 px z tym samym źródłowym rysunkiem, także przy różnych rozmiarach");
                 int inner=points.Count(p=>Math.Pow((p[0]-(double)zone["center_px"][0])/(double)zone["radius_px"][0],2)+
@@ -44,8 +44,10 @@ namespace Ember.W2Farm
                 var species=flowers.GroupBy(Source).ToArray();
                 Check(id+" gatunki",species.Length>=5&&species.All(g=>g.Count()<=flowers.Length*.45),"≥5 źródłowych gatunków/kolorów, żaden >45%");
                 var widths=flowers.Select(o=>Entry(o).ScaleRelativeToHouse*4.4*k).ToArray();
-                Check(id+" drobne",widths.Count(v=>v<=9)>=flowers.Length*.35&&widths.Select(v=>Math.Round(v,2)).Distinct().Count()>=4,
-                    "≥35% drobnych kwiatów do 9 px, ≥4 rozmiary");
+                var ordered=widths.OrderBy(v=>v).ToArray();
+                double median=ordered.Length==0?0:(ordered[(ordered.Length-1)/2]+ordered[ordered.Length/2])/2;
+                Check(id+" skala",widths.Length>0&&widths.Min()>=20&&median>=26&&widths.Max()<=70&&widths.Select(v=>Math.Round(v,2)).Distinct().Count()>=4,
+                    "czytelne kępy 20–70 px, mediana ≥26 px, ≥4 rozmiary; bez konfetti");
             }
             foreach(string side in new[]{"LAS-W","LAS-E"})
             {
@@ -76,7 +78,7 @@ namespace Ember.W2Farm
                 var outline=lot["wielokat"].Select(q=>Pixel((double)q[0],(double)q[1])).ToArray();
                 Check((string)lot["id"]+" poza targiem",!Intersects(poly,outline),"bruk poza działką");
                 var sign=objects.SingleOrDefault(o=>(string)o["id"]==(string)lot["id"]+"-lock");
-                if(sign!=null)Check((string)sign["id"]+" poza targiem",!Intersects(poly,Alpha(sign,8)),"bruk poza pełną alfą tabliczki +8 px");
+                if(sign!=null)Check((string)sign["id"]+" poza targiem",!Intersects(poly,Alpha(sign,24)),"bruk poza pełną alfą tabliczki +24 px");
             }
             var stall=objects.Single(o=>(string)o["id"]=="S");var s=Point(stall);
             var equipment=objects.Where(o=>(string)o["strefa"]=="TARG-W2").ToArray();
@@ -107,6 +109,22 @@ namespace Ember.W2Farm
                 var target=bench["podejscie"]?.Select(v=>(double)v).ToArray();
                 Check(pond+" dojscie",path!=null&&target!=null&&Distance(path["punkty"].Last.Select(v=>(double)v).ToArray(),target)<.01,"połączona ścieżka do ławki stawu");
             }
+            var groups=(plan["grupy_r15"] as JArray)?.ToArray()??Array.Empty<JToken>();
+            var groupIds=groups.SelectMany(g=>g["obiekty"].Select(v=>(string)v)).ToArray();
+            var interior=objects.Where(o=>groupIds.Contains((string)o["id"])).ToArray();
+            var grove=interior.Where(o=>(string)o["rola_slotu"]=="drzewo_zagajnika").ToArray();
+            Check("srodek strefy",groups.Length>=8&&groupIds.All(id=>objects.Any(o=>(string)o["id"]==id))&&grove.Length>=15&&
+                grove.Count(o=>Point(o)[1]>1450)>=10&&grove.Any(o=>Point(o)[1]<700),"grupy wnętrza, zagajnik północny i południowy");
+            Check("srodek zbiory",interior.Count(o=>(string)o["rola_slotu"]=="miedza")>=6&&
+                interior.Count(o=>(string)o["rola_slotu"]=="snop_zboza")>=3&&interior.Count(o=>(string)o["rola_slotu"]=="skrzynia_zbiorow")>=3,
+                "miedze, snopy i skrzynie w trzech miejscach odkładania zbiorów");
+            Check("srodek kadr",interior.All(o=>Alpha(o).All(q=>q[0]>=24&&q[0]<=1056&&q[1]>=24&&q[1]<=2316)),"pełna alfa akcentów w telefonie");
+            var reserve=objects.SingleOrDefault(o=>(string)o["id"]=="TARG-rezerwa");
+            Check("targ rezerwa",reserve!=null&&(bool?)reserve["zablokowany"]==true&&(string)reserve["stan_odblokowania"]=="Locked"&&
+                (bool?)reserve["aktywny_w_starcie"]==false,"drugie stoisko zamknięte na później");
+            var pots=equipment.Where(o=>(string)o["rola_slotu"]=="kwiaty_targu").Select(Point).ToArray();
+            Check("targ zycie",equipment.Count(o=>(string)o["rejestr"]=="r15-basket")>=2&&goods.Length>=4&&pots.Length>=3&&
+                entry!=null&&pots.Any(q=>q[0]<entry[0])&&pots.Any(q=>q[0]>entry[0]),"kosze, warzywa, donice po obu stronach wejścia");
             return report;
         }
         static bool Intersects(double[][] a,double[][] b)

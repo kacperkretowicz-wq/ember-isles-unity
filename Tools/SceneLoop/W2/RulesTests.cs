@@ -18,6 +18,11 @@ static class W2RulesTests
         var cases=new List<object>();int fail=0;
         void Record(string name,bool ok,int findings)
         { cases.Add(new { name,pass=ok,findings });if(!ok)fail++;Console.WriteLine((ok?"PASS ":"FAIL ")+name); }
+        bool KnownAddition(string id)=>id.StartsWith("R13-",StringComparison.Ordinal)||id.StartsWith("R14-",StringComparison.Ordinal)||
+            id.StartsWith("R15-",StringComparison.Ordinal)||id.StartsWith("TARG-",StringComparison.Ordinal)||id.Contains("-oprawa-");
+        var added=JObject.Parse(text)["layout_ogrodu"]["obiekty"].Where(o=>(bool?)o["w2_dosadzenie"]==true).ToArray();
+        Record("r15 jawne prefiksy dosadzen (regresja EditMode)",added.All(o=>KnownAddition((string)o["id"])),added.Length);
+        Record("r15 nieznany prefiks dosadzenia odrzucony",!KnownAddition("R99-nieznane-dosadzenie"),1);
         var report=PlanLogicValidator.Validate(text,registry);
         Record("W2 rzeczywisty C# 0 FAIL",report.Pass,report.Findings.Count);
         var contract=W2PlanContract.Validate(text,registry);
@@ -28,17 +33,31 @@ static class W2RulesTests
             var p=JObject.Parse(text);mutate(p);var result=W2NaturalContract.Validate(p,registry);
             Record("r14 "+name,result.Fails.Any(f=>f.Id==expected),result.Findings.Count);
         }
-        JToken[] Meadow(JObject p)=>p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["strefa"]=="LAKA-N").ToArray();
+        JToken[] Meadow(JObject p)=>p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["strefa"]=="LAKA-N"&&(string)o["rola_slotu"]=="laka_kwiatowa").ToArray();
         NaturalBroken("siatka kwiatow odrzucona",p=> {
             var flowers=Meadow(p);for(int i=0;i<flowers.Length;i++) {flowers[i]["x"]=(i%12)*.3;flowers[i]["y"]=(i/12)*.3;}
         },"LAKA-N odstepy");
-        NaturalBroken("identyczni sasiedzi roznych rozmiarow odrzuceni",p=> {
-            var f=Meadow(p);f[0]["rejestr"]="r14-w2-11-0";f[1]["rejestr"]="r14-w2-11-2";
-            f[1]["x"]=(double)f[0]["x"]+(double)f[0]["w"]/2-(double)f[1]["w"]/2+.001;
-            f[1]["y"]=(double)f[0]["y"]+(double)f[0]["h"]/2-(double)f[1]["h"]/2;
-        },"LAKA-N sasiedzi");
+        // Match the EditMode fixture: alter sources only, with readable r15 sizes.
+        var neighbourPlan=JObject.Parse(text);var neighbourFlowers=Meadow(neighbourPlan);
+        double Distance(JToken a,JToken b) {
+            double x=(double)b["x"]+(double)b["w"]/2-(double)a["x"]-(double)a["w"]/2;
+            double y=(double)b["y"]+(double)b["h"]/2-(double)a["y"]-(double)a["h"]/2;
+            return Math.Pow((x-y)/2,2)+Math.Pow((x+y)/4,2);
+        }
+        var pair=neighbourFlowers.SelectMany((a,i)=>neighbourFlowers.Skip(i+1).Select(b=>new {a,b}))
+            .OrderBy(p=>Distance(p.a,p.b)).First();
+        pair.a["rejestr"]="r15-w2-11-0";pair.b["rejestr"]="r15-w2-11-2";
+        var neighbours=W2NaturalContract.Validate(neighbourPlan,registry);
+        Record("r15 identyczni sasiedzi: tylko regula sasiedztwa odrzuca",
+            neighbours.Fails.Select(f=>f.Id).SequenceEqual(new[]{"LAKA-N sasiedzi"}),neighbours.Findings.Count);
+        foreach(var f in neighbours.Fails)Console.WriteLine(f.Id+": "+f.Message);
         NaturalBroken("monokultura laki odrzucona",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-w2-11-0";},"LAKA-N gatunki");
-        NaturalBroken("duze identyczne kepy odrzucone",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-r6-asset-28-2";},"LAKA-N drobne");
+        NaturalBroken("duze identyczne kepy odrzucone",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-r6-asset-28-2";},"LAKA-N gatunki");
+        NaturalBroken("konfetti r14 odrzucone",p=> {foreach(var o in Meadow(p))o["rejestr"]="r14-w2-11-0";},"LAKA-N skala");
+        NaturalBroken("pusty srodek odrzucony",p=> {
+            foreach(var o in p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["rola_slotu"]=="drzewo_zagajnika").ToArray())o.Remove();
+        },"srodek strefy");
+        NaturalBroken("aktywne drugie stoisko odrzucone",p=>p["layout_ogrodu"]["obiekty"].Single(o=>(string)o["id"]=="TARG-rezerwa")["zablokowany"]=false,"targ rezerwa");
         NaturalBroken("jednolita sciana lasu odrzucona",p=> {
             foreach(var o in p["layout_ogrodu"]["obiekty"].Where(o=>(string)o["rola_slotu"]=="gaj"))o["rejestr"]="r14-w2-19-0";
         },"LAS-W gatunki");

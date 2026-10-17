@@ -93,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='69')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='75')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -124,9 +124,14 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'R13MarketFurnitureAndShorelinesAreRenderedInPhone',
                  'R13RejectsInvisibleMarketOrShorelineEquipment',
                  'R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin',
-                 'R14RejectsIdenticalNearestMeadowSources']
-        for i in range(69):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
+                 'R14RejectsIdenticalNearestMeadowSources',
+                 'R15RejectsConfettiScale','R15RejectsEmptyInterior','R15RejectsUnlockedSecondStall']
+        for i in range(75):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
+
+    def test_historical_r14_69_cases_rejected(self):
+        xml=self.metadata();xml.set('total','69')
+        with self.assertRaises(AssertionError):check_editmode(xml)
 
     def test_complete_nested_metadata_passes(self):
         check_editmode(self.metadata())

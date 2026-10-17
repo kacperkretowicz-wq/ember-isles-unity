@@ -42,7 +42,7 @@ class NaturalLandscapeTests(unittest.TestCase):
         self.bad(lambda p,r:[o.update(rejestr='r14-w2-11-0') for o in self.meadow(p)],'laka_gatunki')
 
     def test_large_identical_bushes_rejected(self):
-        self.bad(lambda p,r:[o.update(rejestr='r14-r6-asset-28-2') for o in self.meadow(p)],'laka_drobne')
+        self.bad(lambda p,r:[o.update(rejestr='r14-r6-asset-28-2') for o in self.meadow(p)],'laka_gatunki')
 
     def test_ring_with_empty_centre_rejected(self):
         def change(p,r):
@@ -73,7 +73,8 @@ class NaturalLandscapeTests(unittest.TestCase):
 
     def test_goods_on_only_one_side_rejected(self):
         def change(p,r):
-            a,b=[o for o in self.objects(p) if o.get('rola_slotu')=='towar_targu'][:2];b.update(x=a['x'],y=a['y'])
+            goods=[o for o in self.objects(p) if o.get('rola_slotu')=='towar_targu'];a=goods[0]
+            for o in goods[1:]:o.update(x=a['x'],y=a['y'])
         self.bad(change,'targ_uklad')
 
     def test_furniture_walk_crossing_real_leg_rejected(self):

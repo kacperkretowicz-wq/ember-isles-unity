@@ -735,8 +735,11 @@ public sealed class W2FarmGeneratorTests
         Assert.That(stall.w,Is.EqualTo(originalStall.w),"S w");Assert.That(stall.h,Is.EqualTo(originalStall.h),"S h");
         Assert.That(stall.asset,Is.EqualTo(originalStall.asset),"S asset");
         var added=current.Where(o=>o.w2_dosadzenie).ToArray();
-        Assert.That(added.All(o=>o.id.StartsWith("R13-",StringComparison.Ordinal)||o.id.StartsWith("R14-",StringComparison.Ordinal)||
-            o.id.StartsWith("TARG-",StringComparison.Ordinal)||o.id.Contains("-oprawa-")),Is.True);
+        // r15 adds readable meadow clumps and explicit interior groups.
+        foreach(var o in added)
+            Assert.That(o.id.StartsWith("R13-",StringComparison.Ordinal)||o.id.StartsWith("R14-",StringComparison.Ordinal)||
+                o.id.StartsWith("R15-",StringComparison.Ordinal)||o.id.StartsWith("TARG-",StringComparison.Ordinal)||
+                o.id.Contains("-oprawa-"),Is.True,o.id+" nieznane dosadzenie");
         Assert.That(current.Where(o=>o.rola_slotu=="laka_kwiatowa").All(o=>o.strefa=="LAKA-N"||o.strefa=="LAKA-S"),Is.True);
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
         foreach(var o in current.Where(o=>o.strefa=="SAD"||o.strefa=="LAKA-N"||o.strefa=="LAKA-S"||o.strefa=="LAS-W"||o.strefa=="LAS-E"))
@@ -779,22 +782,25 @@ public sealed class W2FarmGeneratorTests
     }
     [Test] public void R14RejectsIdenticalNearestMeadowSources()
     {
-        var flowers=Objects(W2FarmGenerator.Data+"w2.plan.json").Where(o=>o.strefa=="LAKA-N").ToArray();
-        var a=flowers[0];
-        double Distance(ObjectSnapshot o) {
-            double x=o.x+o.w/2-a.x-a.w/2,y=o.y+o.h/2-a.y-a.h/2;
+        var flowers=Objects(W2FarmGenerator.Data+"w2.plan.json").Where(o=>o.strefa=="LAKA-N"&&o.rola_slotu=="laka_kwiatowa").ToArray();
+        double Distance(ObjectSnapshot a,ObjectSnapshot b) {
+            double x=b.x+b.w/2-a.x-a.w/2,y=b.y+b.h/2-a.y-a.h/2;
             return Math.Pow((x-y)/2,2)+Math.Pow((x+y)/4,2);
         }
-        var b=flowers.Skip(1).OrderBy(Distance).First();
-        // Different size IDs still have the same original pixels.
+        // The first clump's nearest neighbour is >25 px away in r15.
+        // Use the closest pair, preserving all positions and spacing statistics.
+        var pair=flowers.SelectMany((a,i)=>flowers.Skip(i+1).Select(b=>new {a,b}))
+            .OrderBy(p=>Distance(p.a,p.b)).First();
+        // Different readable r15 sizes still have the same original pixels.
         string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
-        text=PlanJsonEdit.SetObject(text,a.id,"rejestr","\"r14-w2-11-0\"");
-        text=PlanJsonEdit.SetObject(text,b.id,"rejestr","\"r14-w2-11-2\"");
+        text=PlanJsonEdit.SetObject(text,pair.a.id,"rejestr","\"r15-w2-11-0\"");
+        text=PlanJsonEdit.SetObject(text,pair.b.id,"rejestr","\"r15-w2-11-2\"");
         var report=W2NaturalContract.ValidateJson(text,built.Registry);
-        Assert.That(report.Fails.Any(f=>f.Id=="LAKA-N sasiedzi"),Is.True,report.ToText());
+        Assert.That(report.Fails.Select(f=>f.Id),Is.EquivalentTo(new[]{"LAKA-N sasiedzi"}),report.ToText());
     }
     [TestCase("TARG-sprzedawca")][TestCase("TARG-nasiona")][TestCase("STAW-1-oprawa-0")]
     [TestCase("R14-soliter-N")][TestCase("R14-kwietnik-N")][TestCase("R14-drogowskaz")]
+    [TestCase("TARG-rezerwa")][TestCase("R15-ZAGAJNIK-S-00")][TestCase("R15-ZBIORY-S-snop")]
     public void R13RejectsInvisibleMarketOrShorelineEquipment(string id)
     {
         var visual=built.Items.Single(i=>i.id==id).visual;bool enabled=visual.enabled;
@@ -804,6 +810,26 @@ public sealed class W2FarmGeneratorTests
             Assert.That(W2LayoutValidator.Check(built).Fails.Any(f=>f.Id==id+" widoczne wyposazenie"),Is.True);
         }
         finally {visual.enabled=enabled;}
+    }
+    [Test] public void R15RejectsConfettiScale()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        foreach(var o in Objects(W2FarmGenerator.Data+"w2.plan.json").Where(o=>o.strefa=="LAKA-N"))
+            text=PlanJsonEdit.SetObject(text,o.id,"rejestr","\"r14-w2-11-0\"");
+        Assert.That(W2NaturalContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="LAKA-N skala"),Is.True);
+    }
+    [Test] public void R15RejectsEmptyInterior()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        // Changing the role preserves the object count while removing real grove trees.
+        text=text.Replace("\"rola_slotu\": \"drzewo_zagajnika\"","\"rola_slotu\": \"dekoracja\"");
+        Assert.That(W2NaturalContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="srodek strefy"),Is.True);
+    }
+    [Test] public void R15RejectsUnlockedSecondStall()
+    {
+        Assert.That(built.Items.Single(i=>i.id=="TARG-rezerwa").locked,Is.True,"rezerwowe stoisko jest zamknięte także w zbudowanej scenie");
+        string text=PlanJsonEdit.SetObject(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),"TARG-rezerwa","zablokowany","false");
+        Assert.That(W2NaturalContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="targ rezerwa"),Is.True);
     }
     [Test] public void PhoneGrassCoverageStaysBetween45And60WithoutShadowsOrGroundTints()
     {

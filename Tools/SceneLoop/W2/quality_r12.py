@@ -42,7 +42,7 @@ def inspect(plan,registry,manifest):
         px=round((x-cx+sw/2)/sw*a.width);py=round((cy+sh/2-y)/sh*a.height)
         if not (0<=px<a.width and 0<=py<a.height) or a.getpixel((px,py))<128:
             fail('brak_kontaktu',o,'Brak zwartej alfy cienia pod dolnym punktem podstawy')
-        if o.get('rola_slotu') in NATURE or o.get('rola_slotu') in ('staw_ozdobny','kwiaty_targu','lawka_stawu','trzciny_stawu','kamien_stawu','wyposazenie_targu','sprzedawca_targu','towar_targu','nasiona_targu'):
+        if o.get('rola_slotu') in NATURE or o.get('rola_slotu') in ('staw_ozdobny','kwiaty_targu','lawka_stawu','trzciny_stawu','kamien_stawu','wyposazenie_targu','sprzedawca_targu','towar_targu','nasiona_targu','rezerwa_targu'):
             gb=ground_box(o,entries)
             if any(overlap(gb,b) or overlap(box(o),b) for b in rb):fail('natura_na_drodze',o,'Kontakt lub podstawa przecina wstęgę drogi')
             for f in objects:
@@ -58,7 +58,7 @@ def inspect(plan,registry,manifest):
             g=manifest['ground'];a,b,c,d=visual_box(o,entries);gx,gy=g['center'];gw,gh=g['size_u']
             if a<gx-gw/2 or c>gx+gw/2 or b<gy-gh/2 or d>gy+gh/2:
                 fail('poza_terenem',o,'Widoczna alfa poza generowaną warstwą podłoża')
-    nature=[o for o in objects if o.get('rola_slotu') in NATURE or o.get('rola_slotu') in ('staw_ozdobny','kwiaty_targu','lawka_stawu','trzciny_stawu','kamien_stawu','wyposazenie_targu','sprzedawca_targu','towar_targu','nasiona_targu')]
+    nature=[o for o in objects if o.get('rola_slotu') in NATURE or o.get('rola_slotu') in ('staw_ozdobny','kwiaty_targu','lawka_stawu','trzciny_stawu','kamien_stawu','wyposazenie_targu','sprzedawca_targu','towar_targu','nasiona_targu','rezerwa_targu')]
     contacts=[ground_box(o,entries) for o in nature]
     for i,o in enumerate(nature):
         for j in range(i+1,len(nature)):

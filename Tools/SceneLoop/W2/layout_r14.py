@@ -66,42 +66,8 @@ def habitats(plan,entries,new,at,tile,pixel,safe,keep):
         available=[s for s in sources if entries[s]['sprite'] not in excluded] or sources
         source=rng.choices(available,[weights.get(s,1) for s in available] if weights else None)[0]
         return rng.choice([key for key,e in entries.items() if e.get('gatunek_r14')==source])
-    for zone in [z for z in zones if z['typ']=='laka']:
-        rng=random.Random('r14-meadow:'+zone['id']);cx,cy=zone['center_px'];rx,ry=zone['radius_px']
-        phase=0 if zone['id']=='LAKA-N' else 1.3;members=[];points=[]
-        zone.update(obrys_r14='zatoki i nieregularne płaty',phase_r14=phase,
-            gestosc_r14='gęsty środek, rzadki brzeg; drobne kwiaty pomiędzy kępami')
-        for attempt in range(6500):
-            if len(members)>=125:break
-            x,y=rng.uniform(-1,1),rng.uniform(-1,1);rho=math.hypot(x,y)
-            if rho>boundary(math.atan2(y,x),phase):continue
-            if rng.random()>.06+.94*math.exp(-3.7*rho*rho):continue
-            # A few connected patches separated by grassy pockets, rather
-            # than uniform blue-noise packing over a solid circular carpet.
-            patch=max(math.exp(-((x-a)**2+(y-b)**2)/.065) for a,b in [(-.26,-.19),(.20,.05),(-.05,.35)])
-            if rng.random()>.18+.82*patch:continue
-            px,py=cx+x*rx,cy+y*ry
-            neighbours=sorted(points,key=lambda v:math.hypot(v[0]-px,v[1]-py))
-            near=[v[2] for v in neighbours[:3] if math.hypot(v[0]-px,v[1]-py)<25]
-            # Include existing flowers for which this candidate would become
-            # the nearest neighbour, even if they are not its nearest three.
-            for v in neighbours[3:]:
-                distance=math.hypot(v[0]-px,v[1]-py)
-                if distance>25:break
-                old=min((math.hypot(v[0]-q[0],v[1]-q[1]) for q in points if q is not v),default=math.inf)
-                if distance<old:near.append(v[2])
-            family='tuft' if rng.random()<.24 else 'flower'
-            key=choose(rng,family,near,{'w2-11':3,'w2-15':3,'w2-14':2,'w2-12':1})
-            # No identical source among nearby neighbours, including different
-            # size variants. Rejection, not merely an ornamental colour tint.
-            if any(entries[o['rejestr']].get('oryginal_r14',entries[o['rejestr']]['sprite'])==entries[key]['oryginal_r14'] for o in near):continue
-            o=new(f'R14-{zone["id"]}-{len(members):03}',key,'laka_kwiatowa',zone['id'])
-            at(o,tile(px,py))
-            if not safe(o):continue
-            o.update(gatunek_r14=entries[key]['gatunek_r14'],drobny_kwiat_r14=family=='flower')
-            keep(o);members.append(o['id']);points.append((px,py,o))
-        if len(members)<50:raise RuntimeError('Too few natural meadow flowers: '+zone['id'])
-        zone['obiekty']=members
+    from layout_r15 import meadows
+    meadows(plan,entries,new,at,tile,safe,keep)
     for side in ('W','E'):
         rng=random.Random('r14-forest:'+side);zone=next(z for z in zones if z['id']=='LAS-'+side)
         members=[];points=[]

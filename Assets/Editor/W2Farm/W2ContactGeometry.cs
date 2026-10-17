@@ -11,7 +11,7 @@ namespace Ember.W2Farm
     public static class W2ContactGeometry
     {
         static readonly HashSet<string> Nature=new HashSet<string> {
-            "gaj","krzak","laka_kwiatowa","rabata_kwiatowa","kamien","przeszkoda_do_oczyszczenia","drzewo_sadu","staw_ozdobny","kwiaty_targu","lawka_stawu","trzciny_stawu","kamien_stawu","wyposazenie_targu","sprzedawca_targu","towar_targu","nasiona_targu","soliter","kwietnik_rozwidlenia","drogowskaz" };
+            "gaj","krzak","laka_kwiatowa","rabata_kwiatowa","kamien","przeszkoda_do_oczyszczenia","drzewo_sadu","staw_ozdobny","kwiaty_targu","lawka_stawu","trzciny_stawu","kamien_stawu","wyposazenie_targu","sprzedawca_targu","towar_targu","nasiona_targu","soliter","kwietnik_rozwidlenia","drogowskaz","drzewo_zagajnika","miedza","snop_zboza","skrzynia_zbiorow","rezerwa_targu" };
         public static double[] Base(JToken o)=>new[]{(double)o["x"],(double)o["y"],(double)o["x"]+(double)o["w"],(double)o["y"]+(double)o["h"]};
         public static bool Overlap(double[] a,double[] b,double pad=0)=>a[0]<b[2]+pad&&a[2]>b[0]-pad&&a[1]<b[3]+pad&&a[3]>b[1]-pad;
         public static double[] Contact(JToken o,AssetRegistry registry)
@@ -26,7 +26,7 @@ namespace Ember.W2Farm
             double bottom=ay+(e.PixelH-e.AlphaY1-1-e.PivotY*e.PixelH)*u,top=ay+(e.PixelH-e.AlphaY0-e.PivotY*e.PixelH)*u;
             string role=(string)o["rola_slotu"];
             bool wide=role=="laka_kwiatowa"||role=="rabata_kwiatowa"||role=="staw_ozdobny"||role=="kwiaty_targu"||role=="kwietnik_rozwidlenia";
-            bool tree=role=="gaj"||role=="drzewo_sadu"||role=="soliter"||(string)o["rodzaj_przeszkody"]=="drzewo";
+            bool tree=role=="gaj"||role=="drzewo_sadu"||role=="soliter"||role=="drzewo_zagajnika"||(string)o["rodzaj_przeszkody"]=="drzewo";
             double rx=(right-left)*(wide?.44:tree?.10:.22),ry=(top-bottom)*(wide?.20:.055);
             double cx=(left+right)/2,cy=bottom+ry;
             var points=new List<double[]>();

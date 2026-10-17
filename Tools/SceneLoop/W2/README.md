@@ -1,3 +1,50 @@
+# W2 — r15: czytelne kępy, zagajniki i wyposażony targ (bez Unity)
+
+R15 odpowiada na odrzucenie wyglądu r14. `layout_r15.py` używa sześciu
+źródłowych kwiatów świata w skali 0,155–0,35 D. Łąki mają po 20 kęp, gęsty
+środek i luźniejsze obrzeża; nie występują miniatury 2–9 px z r14. Nowe
+pochodne kwiatów i płotka są bajtowo identyczne z oryginałami. Lokalne skale
+i GUID dotyczą wyłącznie W2; oryginalne importery pozostają bez zmian.
+
+Wnętrze uzupełniają dwa mieszane zagajniki (5+12 drzew), trzy grupy miedz
+z odłożonym zbożem i skrzyniami, solitery i kwietniki przy dojściach. R14
+zachowuje ścieżki do ławek nad stawami. Grupy zbiorów przesuwają się razem:
+płotki zachowują wspólną oś. Rezerwacje obejmują rzeczywiste podstawy, dolną
+alfę drzew, wszystkie drogi, płoty, działki, znaki i chroniony rdzeń.
+
+Plac targowy ma 90 px marginesu od lewej krawędzi telefonu i wycięty narożnik
+przy tabliczce 10; kontrakt wymaga odstępu 24 px od pełnej alfy tabliczki.
+Dwie skrzynki warzyw, dwa kosze, trzy donice, meble i sprzedawca uzupełniają
+stoisko. Drugie stoisko ma `Locked`, `zablokowany=true` i brak aktywnej
+sprzedaży. Kłódka całego targu pozostaje na poziomie 2, a działki 8–27
+rosną według odległości. Bez dodatkowych podpisów i etykiet kosztów.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/prepare.py
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/verify.py /tmp/r15-geometry.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r12.py /tmp/r15-contact.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r13.py /tmp/r15-zones.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/quality_r14.py /tmp/r15-natural.json
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/compile.py /tmp/r15-compile --rules
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s Tools/SceneLoop/W2/tests
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/audit_r15.py /tmp/r15-kadry
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/W2/polish_r14.py /tmp/r15-kadry --render /tmp/r15-kadry/podglad-PIL-bez-nakladki.png
+```
+
+`audit_r15.py` porównuje historyczny Unity r14 z bieżącym PIL, w tym kadry
+2×/3× oraz repozytoryjne wzorce. Eksporter polerki rozpoznaje numer rundy.
+Wywołanie polerki bez eksportu czyta zapisany YAML r14; należy zachować ten
+raport osobno od spójnej prognozy r15. Heurystyczne alarmy wymagają triage.
+
+Dowody i samooceny: `/workspace/koordynacja/review/w2-budowa/r15-audyt/`.
+Scena i prefab pozostają zapisanym r14. **Unity nie uruchamiamy**; 75 EditMode
+wyłącznie kompilujemy. Bramka odbioru odrzuca historyczny XML r14 69/69.
+Nowy render silnika, LayoutValidator sceny, save/reload/prefab oraz odbiór
+wyglądu pozostają u koordynatora. Bez commit/push/merge, pakietów i kredytów.
+
+Poniżej historia wcześniejszych rund; wymaganie drobnych kwiatów r14 jest
+zastąpione przez czytelne kępy r15.
+
 # W2 — r14: naturalne łąki, mieszany las i czytelny targ (bez Unity)
 
 `layout_r13.py` zachowuje podział stref i nakłada `layout_r14.py`: ciągłe,

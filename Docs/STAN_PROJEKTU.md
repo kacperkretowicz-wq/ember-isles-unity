@@ -1,7 +1,25 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 — W2 r14: naturalne łąki, mieszany las, targ i akcenty; offline PASS, odbiór Unity/wyglądu otwarty. W1 i architektura mapy v3 nietknięte.
+> Ostatnia aktualizacja: 17.10.2026 — W2 r15: naprawione dwa testy po odbiorze Unity 73/75; offline C# 61/61 i asercje NUnit 9/9. Wygląd bez zmian; brak nowego odbioru Unity.
+
+## 17.10.2026 — W2 r15: prefiksy dosadzeń i izolacja fixture sąsiedztwa (offline PASS)
+
+- Wejście: `odbior-r15/editmode.xml`, **73/75**, branch `codex/w2-budowa`, HEAD `431e604`, zastany diff r15 zachowany. To wynik Unity sprzed tej poprawki; nie deklarujemy nowego 75/75.
+- `AddedLandscapeKeepsParcelSignsVisibleAndCoreFixed`, linia 738: brak `R15-` na liście prefiksów odrzucał **75 z 1374 dosadzeń**. Dodano jawny prefiks r15 i komunikat z ID; wszystkie asercje rdzenia, straganu, tabliczek i liczby drzew pozostają. Pełna metoda przechodzi offline z rzeczywistymi `Project`/`AlphaBounds`.
+- `R14RejectsIdenticalNearestMeadowSources`: warianty r14 łamały skalę r15, a pierwotna para była oddalona o **47,8066 px**, poza progiem 25 px. Fixture wybiera najbliższą parę **R15-LAKA-N-011/014, 24,0716 px**, bez przesuwania obiektów; zmienia tylko rejestry na warianty tego samego źródła o szerokości **26,784 / 39,744 px**. Wymaga dokładnie jednego FAIL: `LAKA-N sasiedzi`; skala i wszystkie inne reguły muszą przejść. Kontrola C# RulesTests odpowiada temu fixture.
+- Nowe offline: **6 assemblies skompilowanych, C# rules 61/61**, **9/9 prób NUnit z wyekstrahowanymi pełnymi metodami** (odtworzenie obu starych błędów, poprawione metody i negatywne próby). Kontrola odrzuca też zasłoniętą tabliczkę działki, przesunięty rdzeń, nieznane dosadzenie i zmianę liczby drzew. Adaptery zastępują odczyt JsonUtility/hierarchii, nie silnik ani render.
+- Ochrona: **567 hashy**, jedyna zmiana w tym zakresie to `RulesTests.cs`; **566 pozostałych identycznych**, brak utraty plików. Dane, generator, walidatory, scena/prefab i grafiki r15 bez zmiany. Zapis repo wyłącznie w dwóch plikach testów i tym stanie; dopisano nadrzędny `STATUS.md`. Backup/diff/logi: `/workspace/koordynacja/review/w2-budowa/fix-r15-tests/`.
+- **Unity nie uruchamiano**, bez commit/push/merge, pakietów, kredytów i odczytu danych logowania. Nowy przebieg 75 EditMode pozostaje do odbioru koordynatora.
+
+## 17.10.2026 — W2 r15: czytelne kępy, wnętrze i targ (offline PASS; bez Unity)
+
+- Dokończono zastany diff po limicie; backup 59 plików w `r15-audyt/resume-before/`, wejście w `before/`. R14 69/69, 0 FAIL i 50,49% to wyłącznie historyczny odbiór. Karta T52, dokumenty i obrazy wzorcowe repo oraz HAYDAY_POMIARY przeczytane/obejrzane.
+- Łąki **20+20 czytelnych kęp**, 6 źródeł, szerokość **26,784–60,48 px**; 0 pyłu, CV **0,342/0,326**, gęstsze środki i nieregularne brzegi. Dwa zagajniki **5+12 drzew**, trzy grupy miedz/snopa/skrzyni, solitery i kwietniki. Targ: margines 90 px, narożnik poza pełną alfą tabliczki 10 (+24 px), 2 skrzynki warzyw, 2 kosze, 3 donice, rezerwowe stoisko Locked z połączonym dojściem. Naprawiono donicę na drodze/przed straganem, dolny kwietnik przy brzegu, typ/dojście stoiska i duplikat ścieżki płotka w rejestrze.
+- Nowe offline: geometria **538/538**, PlanLogic **5287 PASS / 0 FAIL**, C# **59/59**, Python W2 **87/87**, upstream **56+9**, korpus **14/14**, kontakt/strefy/naturalność/lint **0 FAIL**; 1729/0 ostrzeżeń statusu źródeł, brak rozjazdu C#/lint. Kompilacja **6 assemblies**; **75 EditMode tylko skompilowano**. Trawa **47,426242% PIL**, cały telefon bez cieni, cyfr i tintów.
+- Polerka: żądany surowy odczyt zapisanej sceny r14 w `polerka/`; spójny eksport planu/PIL r15 w `polerka-plan/`. Triage **2794** kandydatów, **0 detached shadows / 0 realnych nierozwiązanych**, brak nowych podstaw na drogach. Kadry 10 obszarów 2×/3×, wzorce repo, telefon 360 px i samooceny w `r15-audyt/`; ocena autora **8/10 PIL**, nie odbiór Kacpra.
+- Ochrona: **131 pełnych rekordów rdzenia**, 4 bramy, kamera, 20 działek i **50 pełnych rekordów przeszkód** identyczne z r14. Audyt **3813 SHA256**, w tym **3357 chronionych**, 0 nieoczekiwanych zmian/utraty plików. W1/v3, scena/prefab i oryginały nietknięte. Dowody: `/workspace/koordynacja/review/w2-budowa/r15-audyt/`, `AUDYT.md`, `WYNIKI_FINALNE.json`, `POLERKA_TRIAGE.json`.
+- **Unity nie uruchamiano.** Nowy LayoutValidator sceny, render/gęstość Unity, XML 75/75, save/reload/prefab i odbiór wyglądu do koordynatora. Bramka odrzuca historyczny XML r14 69/69. Bez commit/push/merge, pakietów, kredytów i odczytu danych logowania. Dopisano nadrzędny STATUS.md.
 
 ## 17.10.2026 — W2 r14: naturalny krajobraz i czytelny targ (offline PASS; bez Unity)
 

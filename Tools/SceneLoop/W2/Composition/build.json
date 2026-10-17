@@ -2,8 +2,8 @@
   "seed": 72026,
   "source_plan_sha256": "3d58e97f9ba52aad6d0cb66c3042603f17dc5f52f01e2aa4e0eb587da7c8866a",
   "source_registry_sha256": "c8a3087a63b95e4d8e6ab31288cc9993fd1735382b1106e4e7da201207741bfd",
-  "plan_sha256": "4a81f8e48ad92923a0fc0a3dcdee34624016131df6c7ac7666d899910227919f",
-  "registry_sha256": "b91f076de0305831ce9504d68f4f2911f713b999be433be04a7146372bc250b5",
+  "plan_sha256": "51fdf0688bf0d622d7d9ce28547528155d250bcf17860ab366636c41d158b098",
+  "registry_sha256": "afd9b24cf79e19e7ecbeabd7ec823c7435e2f67cbd7e0f81162687c66e3da9c5",
   "roads": {
     "asset": "Assets/Scenes/W2/Generated/roads.png",
     "center": [
@@ -15,7 +15,7 @@
       57
     ],
     "ppu": 48,
-    "sha256": "b477cef0b78f9af3f8c14c7e7d700fb8c3fd896d35f4d7d6bdd989e3ead424d4",
+    "sha256": "be6dfcd0a980c77b953c1480d22bbac1d3fce198078b9d054d2ace85a4ed9852",
     "source": "Assets/ImportedEmber/decorations_path_default.png",
     "source_sha256": "e1e529d9052d804f85b6e5c0cd913c2b77575ded5e70fde0c1efe846978a68cc",
     "geometry": "te same osie, szerokości i przedłużenia węzłów co PlanLogicValidator"
@@ -28,9 +28,9 @@
     ],
     "size_u": [
       40.0,
-      77.48723737136712
+      76.98670032218678
     ],
-    "sha256": "8275d82e1bc50b9e51a0506e28ba92098c3311b6ef6e5a0acc89130dc761c269",
+    "sha256": "54cf69031d1a91d8e660e2e23e9217814fd5423b32a7ebfd793e80bcf3a4cd23",
     "base": "#A8C773",
     "coverage": false,
     "seed": "W2-ground-r12"
@@ -2628,6 +2628,742 @@
       "source": "Assets/Scenes/W2/Generated/r14-r7-asset-35-2.png",
       "sha256": "ea4bbae7c4d24c909f364097c68dc12b81fc97b4a69a2d67959c77ebcc6b7be1"
     },
+    "r15-w2-11-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-11-0.png",
+      "center": [
+        0.059638723404255356,
+        0.2569232114361702
+      ],
+      "size_u": [
+        1.0175540425531915,
+        0.580323789893617
+      ],
+      "contact": [
+        -0.05441489361702128,
+        0.12334042553191489
+      ],
+      "profile_samples": 94,
+      "cast": [
+        0.16280936170212768,
+        -0.05698327659574468
+      ],
+      "height_u": 0.7400425531914894,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
+      "sha256": "63e469efb408cb5e92610975b95a13d8cf8deb104e2d992be5878e05acec3b83"
+    },
+    "r15-w2-11-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-11-1.png",
+      "center": [
+        0.0731055319148936,
+        0.31563295212765957
+      ],
+      "size_u": [
+        1.2066791489361703,
+        0.669329840425532
+      ],
+      "contact": [
+        -0.06670212765957448,
+        0.15119148936170212
+      ],
+      "profile_samples": 94,
+      "cast": [
+        0.19957276595744683,
+        -0.06985046808510638
+      ],
+      "height_u": 0.9071489361702129,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-11-1.png",
+      "sha256": "b91db9255547c2098b61e2481e7809d8463f82588da86f51914dce2720ca415a"
+    },
+    "r15-w2-11-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-11-2.png",
+      "center": [
+        0.08849617021276601,
+        0.3792023936170213
+      ],
+      "size_u": [
+        1.4228221276595747,
+        0.77810585106383
+      ],
+      "contact": [
+        -0.08074468085106384,
+        0.18302127659574474
+      ],
+      "profile_samples": 94,
+      "cast": [
+        0.24158808510638305,
+        -0.08455582978723407
+      ],
+      "height_u": 1.0981276595744685,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-11-2.png",
+      "sha256": "a5462e07a511a273f208a4e7ea5b98a5d3f9cb5e6fbe2f020d781e3755aeab8f"
+    },
+    "r15-w2-12-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-12-0.png",
+      "center": [
+        0.057204489795918356,
+        0.275059693877551
+      ],
+      "size_u": [
+        1.0112048979591837,
+        0.6320030612244898
+      ],
+      "contact": [
+        0.0034795918367346943,
+        0.11134693877551022
+      ],
+      "profile_samples": 98,
+      "cast": [
+        0.15616408163265308,
+        -0.05465742857142857
+      ],
+      "height_u": 0.7098367346938776,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
+      "sha256": "d952a7275346c4c3fe26b5e5c455de884a0745e6d8a781299d6b2eda1515f085"
+    },
+    "r15-w2-12-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-12-1.png",
+      "center": [
+        0.07012163265306126,
+        0.3389153571428571
+      ],
+      "size_u": [
+        1.1988963265306123,
+        0.7305774489795919
+      ],
+      "contact": [
+        0.00426530612244898,
+        0.13648979591836735
+      ],
+      "profile_samples": 98,
+      "cast": [
+        0.19142693877551023,
+        -0.06699942857142857
+      ],
+      "height_u": 0.8701224489795919,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-12-1.png",
+      "sha256": "0d1e064d6956eb7d5af0ae8f8201daf9336b6732e877987d9ccf903e780ae974"
+    },
+    "r15-w2-12-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-12-2.png",
+      "center": [
+        0.0848840816326531,
+        0.40838573979591836
+      ],
+      "size_u": [
+        1.413400816326531,
+        0.8502489285714289
+      ],
+      "contact": [
+        0.0051632653061224505,
+        0.16522448979591842
+      ],
+      "profile_samples": 98,
+      "cast": [
+        0.23172734693877559,
+        -0.08110457142857146
+      ],
+      "height_u": 1.05330612244898,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-12-2.png",
+      "sha256": "06a688d68d73558767af41fbf3bc67c4455ad891e876096f13843a71a5483bae"
+    },
+    "r15-w2-14-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-14-0.png",
+      "center": [
+        0.03856399999999999,
+        0.2557443125
+      ],
+      "size_u": [
+        0.9949280000000001,
+        0.5985113750000001
+      ],
+      "contact": [
+        0.0961,
+        0.10540000000000001
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.13912800000000003,
+        -0.04869480000000001
+      ],
+      "height_u": 0.6324000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-14-0.png",
+      "sha256": "3508ef563a9c97e5b5a8f8413a2cba1079fd1964e8ca4282475e7c52da945b83"
+    },
+    "r15-w2-14-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-14-1.png",
+      "center": [
+        0.047272000000000036,
+        0.31460625000000003
+      ],
+      "size_u": [
+        1.178944,
+        0.6907875
+      ],
+      "contact": [
+        0.11780000000000002,
+        0.1292
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.17054400000000003,
+        -0.059690400000000005
+      ],
+      "height_u": 0.7752000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-14-1.png",
+      "sha256": "807987924bfb94ebbcb6394e7c6158fb64a22c25be832c7b83bde5dae6bdc2f6"
+    },
+    "r15-w2-14-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-14-2.png",
+      "center": [
+        0.057224,
+        0.37842050000000005
+      ],
+      "size_u": [
+        1.3892480000000003,
+        0.8031590000000002
+      ],
+      "contact": [
+        0.14260000000000003,
+        0.15640000000000004
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.20644800000000002,
+        -0.0722568
+      ],
+      "height_u": 0.9384000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-14-2.png",
+      "sha256": "3dc72bb2ac5d7a40fa65d115119771b02df80860ef3382bfa3aa6a6bc45b364f"
+    },
+    "r15-w2-15-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-15-0.png",
+      "center": [
+        0.0571314754098361,
+        0.2149165778688525
+      ],
+      "size_u": [
+        0.9818531147540983,
+        0.5216094672131147
+      ],
+      "contact": [
+        -0.013975409836065574,
+        0.08944262295081967
+      ],
+      "profile_samples": 122,
+      "cast": [
+        0.1254432786885246,
+        -0.043905147540983604
+      ],
+      "height_u": 0.5701967213114754,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
+      "sha256": "e86cc92dff3e396c4ccaae90448fa3a2516726796e9ae3755c9f7be65f1f36f3"
+    },
+    "r15-w2-15-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-15-1.png",
+      "center": [
+        0.07003213114754098,
+        0.2630052049180328
+      ],
+      "size_u": [
+        1.1629167213114755,
+        0.5996289344262296
+      ],
+      "contact": [
+        -0.017131147540983608,
+        0.10963934426229509
+      ],
+      "profile_samples": 122,
+      "cast": [
+        0.15376918032786888,
+        -0.05381921311475411
+      ],
+      "height_u": 0.6989508196721312,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-15-1.png",
+      "sha256": "145c7c1743e81b2a5e9d06c9db1082ec4db681d4f76938962e1165da3094d703"
+    },
+    "r15-w2-15-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-w2-15-2.png",
+      "center": [
+        0.08477573770491809,
+        0.31989901639344265
+      ],
+      "size_u": [
+        1.3698465573770493,
+        0.6849232786885247
+      ],
+      "contact": [
+        -0.02073770491803279,
+        0.13272131147540986
+      ],
+      "profile_samples": 122,
+      "cast": [
+        0.18614163934426234,
+        -0.06514957377049181
+      ],
+      "height_u": 0.8460983606557378,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-w2-15-2.png",
+      "sha256": "ad8c43e28831d7c1876d595e71a9e3c93424406d6b9edeaee75acc193495021c"
+    },
+    "r15-r6-asset-28-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-28-0.png",
+      "center": [
+        0.10771199999999992,
+        0.12457607142857141
+      ],
+      "size_u": [
+        1.4079771428571428,
+        0.5719907142857144
+      ],
+      "contact": [
+        -0.006562285714285762,
+        0.0
+      ],
+      "profile_samples": 111,
+      "cast": [
+        0.1908342857142857,
+        -0.06679199999999999
+      ],
+      "height_u": 0.8674285714285714,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-28-0.png",
+      "sha256": "09d991c2b9c5efb536d2c2156d5613519cee334dbbac2406715521c25cb5d65c"
+    },
+    "r15-r6-asset-28-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-28-1.png",
+      "center": [
+        0.13463999999999998,
+        0.1557589285714286
+      ],
+      "size_u": [
+        1.7149714285714286,
+        0.6699107142857144
+      ],
+      "contact": [
+        -0.008202857142857203,
+        0.0
+      ],
+      "profile_samples": 111,
+      "cast": [
+        0.23854285714285714,
+        -0.08349
+      ],
+      "height_u": 1.0842857142857143,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-28-1.png",
+      "sha256": "8c274369183bcb6186ea64a1cc86309f935ed7e976160e8e7e3bedf34223ed8f"
+    },
+    "r15-r6-asset-28-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-28-2.png",
+      "center": [
+        0.15708000000000005,
+        0.18027656250000001
+      ],
+      "size_u": [
+        1.9708,
+        0.754446875
+      ],
+      "contact": [
+        0.00417999999999993,
+        0.01375
+      ],
+      "profile_samples": 111,
+      "cast": [
+        0.2783,
+        -0.09740499999999999
+      ],
+      "height_u": 1.265,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-28-2.png",
+      "sha256": "fc49914e333d39457538de0f47be57a213c62a6200a4a8bfdb32ecdc8d4357b2"
+    },
+    "r15-r6-asset-29-0": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-29-0.png",
+      "center": [
+        0.10065942857142851,
+        0.1107220607142857
+      ],
+      "size_u": [
+        1.3902514285714285,
+        0.5430669642857142
+      ],
+      "contact": [
+        -0.004752000000000046,
+        0.009398400000000003
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.18253714285714287,
+        -0.063888
+      ],
+      "height_u": 0.8297142857142857,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-29-0.png",
+      "sha256": "5624329922fbbc3cf59bf1f533f049c8745e39999fdd1c8c973f81c25c74edd3"
+    },
+    "r15-r6-asset-29-1": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-29-1.png",
+      "center": [
+        0.12582428571428567,
+        0.13791675000000003
+      ],
+      "size_u": [
+        1.6928142857142858,
+        0.6348053571428571
+      ],
+      "contact": [
+        -0.005940000000000058,
+        0.011748000000000005
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.22817142857142858,
+        -0.07986
+      ],
+      "height_u": 1.0371428571428571,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-29-1.png",
+      "sha256": "9dfe07b5eef2432b75c4bf45ed9f102d878390710462e895cf5b6dff0a49eb1f"
+    },
+    "r15-r6-asset-29-2": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-r6-asset-29-2.png",
+      "center": [
+        0.14679499999999995,
+        0.15912533593750006
+      ],
+      "size_u": [
+        1.94495,
+        0.714161328125
+      ],
+      "contact": [
+        -0.006930000000000067,
+        0.013706000000000005
+      ],
+      "profile_samples": 110,
+      "cast": [
+        0.2662,
+        -0.09316999999999999
+      ],
+      "height_u": 1.21,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/r15-r6-asset-29-2.png",
+      "sha256": "38c10b8fd82ed878fbced8337492e282dcbdc29f3e98c935b338a0e6ecaf50ce"
+    },
+    "r15-sheaf": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-sheaf.png",
+      "center": [
+        0.15369302325581397,
+        0.43531002906976757
+      ],
+      "size_u": [
+        1.3366883720930232,
+        1.2740311046511628
+      ],
+      "contact": [
+        0.005116279069767442,
+        0.0
+      ],
+      "profile_samples": 85,
+      "cast": [
+        0.29715348837209304,
+        -0.10400372093023257
+      ],
+      "height_u": 1.3506976744186048,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/ImportedEmber/decorations_wheat_sheaf_default.png",
+      "sha256": "cef86087779f7008d7f1ef2d60d83eb8eced26fd92e6cece424907ba67f608b5"
+    },
+    "r15-pot-sage": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-pot-sage.png",
+      "center": [
+        0.07700000000000001,
+        0.19542578124999999
+      ],
+      "size_u": [
+        0.9430000000000002,
+        0.6851484375000001
+      ],
+      "contact": [
+        -0.0035000000000000005,
+        0.0
+      ],
+      "profile_samples": 88,
+      "cast": [
+        0.15400000000000003,
+        -0.0539
+      ],
+      "height_u": 0.7000000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/ImportedEmber/decorations_planter_sage.png",
+      "sha256": "b0b41ddafbd234b980294f69989f3690e40ee78f1620b5b398dcf280720621f5"
+    },
+    "r15-seeds": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-seeds.png",
+      "center": [
+        0.11087999999999998,
+        0.26078999999999997
+      ],
+      "size_u": [
+        1.44576,
+        0.85842
+      ],
+      "contact": [
+        0.186,
+        0.0
+      ],
+      "profile_samples": 88,
+      "cast": [
+        0.22176,
+        -0.077616
+      ],
+      "height_u": 1.008,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/ImportedEmber/decorations_seed_chest_variant.png",
+      "sha256": "3296f0475656a3d8c0371a93a0ab72c50effa10d222c8bc1129fc41211bbecde"
+    },
+    "r15-fence": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-fence.png",
+      "center": [
+        0.09922000000000003,
+        0.22333843749999993
+      ],
+      "size_u": [
+        1.4234400000000003,
+        0.7673231250000001
+      ],
+      "contact": [
+        0.4675,
+        0.0
+      ],
+      "profile_samples": 96,
+      "cast": [
+        0.19844000000000003,
+        -0.069454
+      ],
+      "height_u": 0.9020000000000001,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/field-fence-r15.png",
+      "sha256": "b445c580adc78695368cda4f517417b82f96d4bd87e87d687e022b5ad6a03ca7"
+    },
+    "r15-basket": {
+      "asset": "Assets/Scenes/W2/Generated/shadow-r15-basket.png",
+      "center": [
+        0.08291782945736437,
+        0.14778076550387603
+      ],
+      "size_u": [
+        1.0822387596899228,
+        0.5918493217054265
+      ],
+      "contact": [
+        0.002899224806201551,
+        0.0
+      ],
+      "profile_samples": 128,
+      "cast": [
+        0.16583565891472873,
+        -0.05804248062015505
+      ],
+      "height_u": 0.7537984496124033,
+      "grounded": true,
+      "contact_alpha_min": 128,
+      "flat": false,
+      "darkening": 0.38,
+      "multiply_rgb": [
+        0.63,
+        0.62,
+        0.69
+      ],
+      "source": "Assets/Scenes/W2/Generated/basket-r15.png",
+      "sha256": "1f4bc77bac5f480995600dd304021da1e4ad7e64019d01deb402288b6ffd7423"
+    },
     "r14-waymarker": {
       "asset": "Assets/Scenes/W2/Generated/shadow-r14-waymarker.png",
       "center": [
@@ -2721,8 +3457,8 @@
     {
       "id": "TARG-skrzynka-1",
       "po": [
-        -17.99149,
-        1.241
+        -17.50769,
+        -1.38169
       ],
       "strefa": "TARG-W2"
     },
@@ -2755,6 +3491,38 @@
       "po": [
         -7.1697299999999995,
         0.50257
+      ],
+      "strefa": "TARG-W2"
+    },
+    {
+      "id": "TARG-donica-wejscie",
+      "po": [
+        -13.68825,
+        1.9284999999999999
+      ],
+      "strefa": "TARG-W2"
+    },
+    {
+      "id": "TARG-rezerwa",
+      "po": [
+        -19.08639,
+        1.52109
+      ],
+      "strefa": "TARG-W2"
+    },
+    {
+      "id": "TARG-kosz-1",
+      "po": [
+        -9.6651,
+        -2.40021
+      ],
+      "strefa": "TARG-W2"
+    },
+    {
+      "id": "TARG-kosz-2",
+      "po": [
+        -15.26695,
+        0.7572000000000001
       ],
       "strefa": "TARG-W2"
     },
@@ -3439,1906 +4207,602 @@
       "strefa": "ROZWIDLENIA"
     },
     {
-      "id": "R14-LAKA-N-000",
+      "id": "R15-ZAGAJNIK-S-00",
       "po": [
-        -42.27305,
-        -42.069469999999995
+        25.094855,
+        30.782865
       ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-001",
-      "po": [
-        -44.209115,
-        -42.816845
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-002",
-      "po": [
-        -42.856725000000004,
-        -41.417025
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-003",
-      "po": [
-        -41.073965,
-        -41.675335
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-004",
-      "po": [
-        -41.948405,
-        -40.537165
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-005",
-      "po": [
-        -44.748214999999995,
-        -39.816784999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-006",
-      "po": [
-        -42.644515,
-        -37.483895
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-007",
-      "po": [
-        -41.645705,
-        -38.319105
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-008",
-      "po": [
-        -40.8841,
-        -40.477289999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-009",
-      "po": [
-        -39.03416,
-        -39.36973
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-010",
-      "po": [
-        -46.266025,
-        -40.457655
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-011",
-      "po": [
-        -45.490565000000004,
-        -39.855795
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-012",
-      "po": [
-        -42.05397,
-        -39.277559999999994
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-013",
-      "po": [
-        -45.038605,
-        -40.435435
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-014",
-      "po": [
-        -43.094455,
-        -39.457885000000005
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-015",
-      "po": [
-        -41.07158999999999,
-        -38.942809999999994
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-016",
-      "po": [
-        -45.686455,
-        -40.928745
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-017",
-      "po": [
-        -42.724219999999995,
-        -39.991699999999994
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-018",
-      "po": [
-        -42.678555,
-        -38.383915
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-019",
-      "po": [
-        -43.776755,
-        -41.627185
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-020",
-      "po": [
-        -45.98567499999999,
-        -41.651345
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-021",
-      "po": [
-        -42.7568,
-        -42.00056
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-022",
-      "po": [
-        -41.914829999999995,
-        -39.79835
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-023",
-      "po": [
-        -44.748205,
-        -37.747205
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-024",
-      "po": [
-        -44.117749999999994,
-        -40.897769999999994
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-025",
-      "po": [
-        -40.642885,
-        -40.876325
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-026",
-      "po": [
-        -44.134845,
-        -41.879985000000005
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-027",
-      "po": [
-        -42.225325000000005,
-        -39.788755
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-028",
-      "po": [
-        -40.701335,
-        -39.886345
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-029",
-      "po": [
-        -42.142545,
-        -41.035624999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-030",
-      "po": [
-        -46.894765,
-        -44.752685
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-031",
-      "po": [
-        -43.180715,
-        -42.997945
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-032",
-      "po": [
-        -41.082995,
-        -37.865685
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-033",
-      "po": [
-        -43.438195,
-        -38.744965
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-034",
-      "po": [
-        -42.079885,
-        -38.528405
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-035",
-      "po": [
-        -41.09825,
-        -37.01567
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-036",
-      "po": [
-        -46.996134999999995,
-        -41.582164999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-037",
-      "po": [
-        -44.713315,
-        -42.389525
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-038",
-      "po": [
-        -41.542425,
-        -41.432215
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-039",
-      "po": [
-        -40.18653,
-        -38.859609999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-040",
-      "po": [
-        -44.366119999999995,
-        -41.45623
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-041",
-      "po": [
-        -46.672305,
-        -43.164685
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-042",
-      "po": [
-        -41.231275000000004,
-        -39.996585
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-043",
-      "po": [
-        -46.31666,
-        -45.19887
-      ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-044",
+      "id": "R15-ZAGAJNIK-S-01",
       "po": [
-        -41.387904999999996,
-        -39.608574999999995
+        27.82757,
+        30.17772
       ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-045",
-      "po": [
-        -42.069914999999995,
-        -37.598904999999995
-      ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-046",
+      "id": "R15-ZAGAJNIK-S-02",
       "po": [
-        -43.41676,
-        -41.68349
+        30.741415,
+        29.273684999999997
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-047",
+      "id": "R15-ZAGAJNIK-S-03",
       "po": [
-        -45.042905000000005,
-        -40.871495
+        27.034865,
+        34.165135
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-048",
+      "id": "R15-ZAGAJNIK-S-04",
       "po": [
-        -43.389485,
-        -41.058365
+        29.518485,
+        32.124445
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-049",
+      "id": "R15-ZAGAJNIK-S-05",
       "po": [
-        -43.39601,
-        -42.169669999999996
+        32.2513,
+        31.148410000000002
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-050",
+      "id": "R15-ZAGAJNIK-S-06",
       "po": [
-        -40.650425,
-        -37.753945
+        28.993844999999997,
+        37.032025000000004
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-051",
+      "id": "R15-ZAGAJNIK-S-07",
       "po": [
-        -41.75326,
-        -41.88352999999999
+        34.176165,
+        37.628024999999994
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-052",
+      "id": "R15-ZAGAJNIK-S-08",
       "po": [
-        -45.017655,
-        -41.553405
+        34.276495,
+        35.253985
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-053",
+      "id": "R15-ZAGAJNIK-S-09",
       "po": [
-        -47.255185000000004,
-        -43.202795
+        34.002919999999996,
+        41.48419
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-054",
+      "id": "R15-ZAGAJNIK-S-10",
       "po": [
-        -41.778535000000005,
-        -36.293465000000005
+        35.971475000000005,
+        41.457675
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-055",
+      "id": "R15-ZAGAJNIK-S-11",
       "po": [
-        -42.999604999999995,
-        -35.795055
+        36.161015,
+        39.283984999999994
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-S"
     },
     {
-      "id": "R14-LAKA-N-056",
+      "id": "R15-ZAGAJNIK-N-00",
       "po": [
-        -44.00347,
-        -41.146879999999996
+        -21.533835,
+        -16.173735
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-N"
     },
     {
-      "id": "R14-LAKA-N-057",
+      "id": "R15-ZAGAJNIK-N-01",
       "po": [
-        -40.477215,
-        -38.818885
+        -19.580569999999998,
+        -16.26693
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-N"
     },
     {
-      "id": "R14-LAKA-N-058",
+      "id": "R15-ZAGAJNIK-N-02",
       "po": [
-        -45.21631,
-        -39.42688
+        -18.234225000000002,
+        -18.865465
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-N"
     },
     {
-      "id": "R14-LAKA-N-059",
+      "id": "R15-ZAGAJNIK-N-03",
       "po": [
-        -39.955165,
-        -41.367505
+        -15.294825,
+        -18.259005
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-N"
     },
     {
-      "id": "R14-LAKA-N-060",
+      "id": "R15-ZAGAJNIK-N-04",
       "po": [
-        -41.87694,
-        -40.97636
+        -16.878325,
+        -14.241425
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZAGAJNIK-N"
     },
     {
-      "id": "R14-LAKA-N-061",
+      "id": "R15-MIEDZA-N-plot-1",
       "po": [
-        -41.57295,
-        -40.58322
+        -42.939,
+        -44.727810000000005
       ],
-      "strefa": "LAKA-N"
+      "strefa": "MIEDZA-N"
     },
     {
-      "id": "R14-LAKA-N-062",
+      "id": "R15-MIEDZA-N-plot-2",
       "po": [
-        -46.03753,
-        -39.96563
+        -40.80011,
+        -44.727810000000005
       ],
-      "strefa": "LAKA-N"
+      "strefa": "MIEDZA-N"
     },
     {
-      "id": "R14-LAKA-N-063",
+      "id": "R15-MIEDZA-N-snop",
       "po": [
-        -43.82176,
-        -40.24802
+        -39.476040000000005,
+        -45.54262
       ],
-      "strefa": "LAKA-N"
+      "strefa": "MIEDZA-N"
     },
     {
-      "id": "R14-LAKA-N-064",
+      "id": "R15-MIEDZA-N-skrzynia",
       "po": [
-        -44.273905,
-        -39.128454999999995
+        -43.70289,
+        -46.71392
       ],
-      "strefa": "LAKA-N"
+      "strefa": "MIEDZA-N"
     },
     {
-      "id": "R14-LAKA-N-065",
+      "id": "R15-ZBIORY-S-plot-1",
       "po": [
-        -43.07454,
-        -40.663419999999995
+        59.92646,
+        62.69907
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-S"
     },
     {
-      "id": "R14-LAKA-N-066",
+      "id": "R15-ZBIORY-S-plot-2",
       "po": [
-        -46.125295,
-        -43.196275
+        62.06534,
+        62.69907
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-S"
     },
     {
-      "id": "R14-LAKA-N-067",
+      "id": "R15-ZBIORY-S-snop",
       "po": [
-        -44.70276,
-        -40.98164
+        63.38942,
+        61.88425
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-S"
     },
     {
-      "id": "R14-LAKA-N-068",
+      "id": "R15-ZBIORY-S-skrzynia",
       "po": [
-        -42.13473,
-        -43.308159999999994
+        59.16257,
+        60.71296
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-S"
     },
     {
-      "id": "R14-LAKA-N-069",
+      "id": "R15-ZBIORY-N-plot-1",
       "po": [
-        -42.514179999999996,
-        -41.547059999999995
+        -25.924249999999997,
+        -14.51929
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-N"
     },
     {
-      "id": "R14-LAKA-N-070",
+      "id": "R15-ZBIORY-N-plot-2",
       "po": [
-        -39.832135,
-        -39.316895
+        -23.785359999999997,
+        -14.51929
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-N"
     },
     {
-      "id": "R14-LAKA-N-071",
+      "id": "R15-ZBIORY-N-snop",
       "po": [
-        -44.50967,
-        -40.32033
+        -22.46129,
+        -15.3341
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-N"
     },
     {
-      "id": "R14-LAKA-N-072",
+      "id": "R15-ZBIORY-N-skrzynia",
       "po": [
-        -47.882864999999995,
-        -44.710015
+        -26.688139999999997,
+        -16.5054
       ],
-      "strefa": "LAKA-N"
+      "strefa": "ZBIORY-N"
     },
     {
-      "id": "R14-LAKA-N-073",
+      "id": "R15-SPACER-N-drzewo",
       "po": [
-        -42.580324999999995,
-        -38.958895
+        -16.709655,
+        -22.144805
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SPACER-N"
     },
     {
-      "id": "R14-LAKA-N-074",
+      "id": "R15-SPACER-N-kwiaty",
       "po": [
-        -42.443675,
-        -36.360555
+        -14.20405,
+        -16.90661
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SPACER-N"
     },
     {
-      "id": "R14-LAKA-N-075",
+      "id": "R15-SPACER-S-drzewo",
       "po": [
-        -38.515834999999996,
-        -38.507144999999994
+        36.862145,
+        39.066435
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SPACER-S"
     },
     {
-      "id": "R14-LAKA-N-076",
+      "id": "R15-SPACER-S-kwiaty",
       "po": [
-        -41.90327,
-        -39.01135
+        41.54946,
+        41.118829999999996
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SPACER-S"
     },
     {
-      "id": "R14-LAKA-N-077",
+      "id": "R15-SOLITER-S-drzewo",
       "po": [
-        -42.811429999999994,
-        -43.1305
+        64.550165,
+        61.002565000000004
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SOLITER-S"
     },
     {
-      "id": "R14-LAKA-N-078",
+      "id": "R15-SOLITER-S-kwiaty",
       "po": [
-        -42.601519999999994,
-        -40.66
+        64.77547999999999,
+        66.26243000000001
       ],
-      "strefa": "LAKA-N"
+      "strefa": "SOLITER-S"
     },
     {
-      "id": "R14-LAKA-N-079",
+      "id": "R15-LAKA-N-000",
       "po": [
-        -40.352655,
-        -38.171295
+        -46.84787,
+        -39.95287
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-080",
+      "id": "R15-LAKA-N-001",
       "po": [
-        -43.372845,
-        -42.594725
+        -45.711724999999994,
+        -42.177125
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-081",
+      "id": "R15-LAKA-N-002",
       "po": [
-        -43.44246,
-        -40.589119999999994
+        -39.656175,
+        -41.508125
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-082",
+      "id": "R15-LAKA-N-003",
       "po": [
-        -41.046765,
-        -38.580635
+        -46.90818,
+        -43.94894
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-083",
+      "id": "R15-LAKA-N-004",
       "po": [
-        -42.953415,
-        -40.980264999999996
+        -44.53237,
+        -45.64107
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-084",
+      "id": "R15-LAKA-N-005",
       "po": [
-        -42.89928999999999,
-        -38.084709999999994
+        -42.21747,
+        -39.29431
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-085",
+      "id": "R15-LAKA-N-006",
       "po": [
-        -47.621975,
-        -45.607835
+        -44.265364999999996,
+        -39.091435
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-086",
+      "id": "R15-LAKA-N-007",
       "po": [
-        -43.155245,
-        -36.796095
+        -38.671634999999995,
+        -38.951645
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-087",
+      "id": "R15-LAKA-N-008",
       "po": [
-        -41.202645,
-        -40.516055
+        -42.691295000000004,
+        -40.888605000000005
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-088",
+      "id": "R15-LAKA-N-009",
       "po": [
-        -43.93022,
-        -40.516389999999994
+        -48.354305000000004,
+        -45.748315000000005
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-089",
+      "id": "R15-LAKA-N-010",
       "po": [
-        -42.579089999999994,
-        -41.0365
+        -48.80759,
+        -42.82507
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-090",
+      "id": "R15-LAKA-N-011",
       "po": [
-        -46.600795000000005,
-        -43.985515
+        -40.726845,
+        -38.573395
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-091",
+      "id": "R15-LAKA-N-012",
       "po": [
-        -45.421969999999995,
-        -41.419599999999996
+        -41.86972,
+        -36.21567
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-092",
+      "id": "R15-LAKA-N-013",
       "po": [
-        -43.663735,
-        -43.220105000000004
+        -43.387364999999996,
+        -42.550444999999996
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-093",
+      "id": "R15-LAKA-N-014",
       "po": [
-        -43.116049999999994,
-        -40.21225
+        -39.96317,
+        -37.20472
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-094",
+      "id": "R15-LAKA-N-015",
       "po": [
-        -41.923325,
-        -42.496705
+        -45.053914999999996,
+        -37.121514999999995
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-095",
+      "id": "R15-LAKA-N-016",
       "po": [
-        -42.74059999999999,
-        -40.40098
+        -43.07162,
+        -37.69503
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-096",
+      "id": "R15-LAKA-N-017",
       "po": [
-        -43.103265,
-        -38.920494999999995
+        -44.037924999999994,
+        -44.212865
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-097",
+      "id": "R15-LAKA-N-018",
       "po": [
-        -43.811319999999995,
-        -39.934569999999994
+        -47.93186,
+        -48.065889999999996
       ],
       "strefa": "LAKA-N"
     },
     {
-      "id": "R14-LAKA-N-098",
+      "id": "R15-LAKA-N-019",
       "po": [
-        -47.54336,
-        -42.188649999999996
+        -43.022805000000005,
+        -33.384215000000005
       ],
       "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-099",
-      "po": [
-        -41.15401,
-        -37.45422
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-100",
-      "po": [
-        -43.276865,
-        -37.394275
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-101",
-      "po": [
-        -44.263484999999996,
-        -39.873405
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-102",
-      "po": [
-        -41.391765,
-        -39.015184999999995
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-103",
-      "po": [
-        -44.531845,
-        -40.636995
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-104",
-      "po": [
-        -42.167089999999995,
-        -39.03456
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-105",
-      "po": [
-        -45.881615,
-        -39.186155
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-106",
-      "po": [
-        -41.08244,
-        -41.28807
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-107",
-      "po": [
-        -42.626549999999995,
-        -39.37679
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-108",
-      "po": [
-        -45.724745,
-        -45.317795000000004
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-109",
-      "po": [
-        -42.260459999999995,
-        -35.85603
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-110",
-      "po": [
-        -45.084085,
-        -43.382535000000004
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-111",
-      "po": [
-        -41.554905000000005,
-        -36.936915
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-112",
-      "po": [
-        -43.59475,
-        -39.450489999999995
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-113",
-      "po": [
-        -45.270999999999994,
-        -42.67095
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-114",
-      "po": [
-        -46.100964999999995,
-        -44.091395
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-115",
-      "po": [
-        -45.07958,
-        -44.23029
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-116",
-      "po": [
-        -43.433434999999996,
-        -38.034535
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-117",
-      "po": [
-        -46.21286,
-        -40.95377
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-118",
-      "po": [
-        -45.887249999999995,
-        -42.25055
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-119",
-      "po": [
-        -45.488785,
-        -43.926065
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-120",
-      "po": [
-        -45.18819,
-        -39.75938
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-121",
-      "po": [
-        -45.54427,
-        -40.469429999999996
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-122",
-      "po": [
-        -43.46476,
-        -40.32937999999999
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-123",
-      "po": [
-        -45.182105,
-        -39.066165
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-N-124",
-      "po": [
-        -39.050945,
-        -38.101965
-      ],
-      "strefa": "LAKA-N"
-    },
-    {
-      "id": "R14-LAKA-S-000",
-      "po": [
-        49.196740000000005,
-        49.62670000000001
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-001",
-      "po": [
-        51.348455,
-        48.412155
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-002",
-      "po": [
-        49.18341,
-        50.34078
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-003",
-      "po": [
-        47.74208,
-        46.54204
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-004",
-      "po": [
-        46.813674999999996,
-        51.825005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-005",
-      "po": [
-        51.67736,
-        49.983000000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-006",
-      "po": [
-        49.949415,
-        47.888585
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-007",
-      "po": [
-        46.874365000000004,
-        49.165395000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-008",
-      "po": [
-        47.3481,
-        49.844730000000006
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-009",
-      "po": [
-        48.864394999999995,
-        50.990874999999996
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-010",
-      "po": [
-        50.573165,
-        50.604965
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-011",
-      "po": [
-        47.49836500000001,
-        51.284765
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-012",
-      "po": [
-        48.062455,
-        50.358385
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-013",
-      "po": [
-        51.610034999999996,
-        53.523925
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-014",
-      "po": [
-        51.016655,
-        52.732895
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-015",
-      "po": [
-        46.595780000000005,
-        49.937180000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-016",
-      "po": [
-        51.10595,
-        47.340050000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-017",
-      "po": [
-        49.138284999999996,
-        48.709444999999995
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-018",
-      "po": [
-        50.182565,
-        49.110005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-019",
-      "po": [
-        47.197385000000004,
-        51.831385000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-020",
-      "po": [
-        50.488080000000004,
-        51.425720000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-021",
-      "po": [
-        50.795035000000006,
-        49.655685000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-022",
-      "po": [
-        43.79026,
-        50.250710000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-023",
-      "po": [
-        47.758770000000005,
-        52.61171
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-024",
-      "po": [
-        45.789345000000004,
-        49.569935
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-025",
-      "po": [
-        49.555325,
-        50.781525
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-026",
-      "po": [
-        49.63129,
-        49.253080000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-027",
-      "po": [
-        50.047395,
-        53.087475000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-028",
-      "po": [
-        47.028325,
-        53.512745
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-029",
-      "po": [
-        47.740300000000005,
-        52.268240000000006
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-030",
-      "po": [
-        48.705470000000005,
-        47.850150000000006
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-031",
-      "po": [
-        51.48498,
-        52.9318
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-032",
-      "po": [
-        51.559205,
-        50.523955
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-033",
-      "po": [
-        47.346285,
-        48.018575000000006
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-034",
-      "po": [
-        48.646405,
-        52.840905
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-035",
-      "po": [
-        47.31855,
-        50.52438
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-036",
-      "po": [
-        51.186905,
-        51.124355
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-037",
-      "po": [
-        48.620515,
-        50.264015
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-038",
-      "po": [
-        46.270405,
-        51.235215
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-039",
-      "po": [
-        48.212525,
-        49.564885000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-040",
-      "po": [
-        47.33494,
-        50.14016
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-041",
-      "po": [
-        49.75688,
-        50.131060000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-042",
-      "po": [
-        49.70727,
-        46.754090000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-043",
-      "po": [
-        49.021395,
-        51.999314999999996
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-044",
-      "po": [
-        45.052135,
-        48.543555
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-045",
-      "po": [
-        51.680200000000006,
-        51.3821
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-046",
-      "po": [
-        49.645480000000006,
-        53.743280000000006
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-047",
-      "po": [
-        48.590905,
-        46.724395
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-048",
-      "po": [
-        47.747305,
-        49.524944999999995
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-049",
-      "po": [
-        48.215785000000004,
-        48.415935000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-050",
-      "po": [
-        51.041645,
-        52.165445000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-051",
-      "po": [
-        46.084410000000005,
-        51.73461
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-052",
-      "po": [
-        52.49201,
-        51.11656
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-053",
-      "po": [
-        46.52711,
-        47.1908
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-054",
-      "po": [
-        49.798465,
-        51.585175
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-055",
-      "po": [
-        49.968425,
-        49.857875
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-056",
-      "po": [
-        48.134405,
-        52.755875
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-057",
-      "po": [
-        50.281075,
-        52.074715000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-058",
-      "po": [
-        53.407520000000005,
-        48.52942
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-059",
-      "po": [
-        46.877120000000005,
-        51.09741
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-060",
-      "po": [
-        49.04522,
-        54.31993000000001
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-061",
-      "po": [
-        49.335330000000006,
-        49.96445000000001
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-062",
-      "po": [
-        46.158384999999996,
-        50.338265
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-063",
-      "po": [
-        47.300995,
-        52.262225
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-064",
-      "po": [
-        45.322125,
-        50.809925
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-065",
-      "po": [
-        48.89847,
-        49.997820000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-066",
-      "po": [
-        52.79824,
-        47.894000000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-067",
-      "po": [
-        46.723605,
-        50.522385
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-068",
-      "po": [
-        48.24104500000001,
-        53.691005000000004
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-069",
-      "po": [
-        50.113530000000004,
-        49.47146
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-070",
-      "po": [
-        47.188075,
-        46.971914999999996
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-071",
-      "po": [
-        48.236455,
-        51.289404999999995
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-072",
-      "po": [
-        52.217505,
-        52.795765
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-073",
-      "po": [
-        50.183875,
-        50.952745
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-074",
-      "po": [
-        47.89331000000001,
-        48.940850000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-075",
-      "po": [
-        44.863200000000006,
-        48.041450000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-076",
-      "po": [
-        53.33832,
-        49.930130000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-077",
-      "po": [
-        44.897155,
-        50.211085
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-078",
-      "po": [
-        46.730815,
-        47.880114999999996
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-079",
-      "po": [
-        52.712225,
-        47.406365
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-080",
-      "po": [
-        44.85047,
-        49.32471
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-081",
-      "po": [
-        48.978225,
-        46.442005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-082",
-      "po": [
-        49.127395,
-        48.204085
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-083",
-      "po": [
-        51.16057,
-        53.172450000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-084",
-      "po": [
-        51.491405,
-        52.081865
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-085",
-      "po": [
-        52.370810000000006,
-        50.14012
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-086",
-      "po": [
-        46.834275,
-        46.326715
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-087",
-      "po": [
-        49.46831,
-        49.00614
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-088",
-      "po": [
-        51.982005,
-        49.292935
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-089",
-      "po": [
-        50.83628,
-        51.390910000000005
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-090",
-      "po": [
-        48.476385,
-        48.992725
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-091",
-      "po": [
-        51.696795,
-        52.533425
-      ],
-      "strefa": "LAKA-S"
-    },
-    {
-      "id": "R14-LAKA-S-092",
-      "po": [
-        51.390625,
-        49.963155
-      ],
-      "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-093",
+      "id": "R15-LAKA-S-000",
       "po": [
-        52.005485,
-        51.747565
+        48.26733,
+        51.36536
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-094",
+      "id": "R15-LAKA-S-001",
       "po": [
-        52.107580000000006,
-        47.725170000000006
+        52.11693,
+        50.11368
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-095",
+      "id": "R15-LAKA-S-002",
       "po": [
-        48.131155,
-        52.366845000000005
+        45.417595000000006,
+        50.874285
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-096",
+      "id": "R15-LAKA-S-003",
       "po": [
-        47.531675,
-        48.608515000000004
+        52.739760000000004,
+        52.03531
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-097",
+      "id": "R15-LAKA-S-004",
       "po": [
-        45.47316,
-        50.305550000000004
+        50.00539,
+        51.29398
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-098",
+      "id": "R15-LAKA-S-005",
       "po": [
-        46.611920000000005,
-        50.854870000000005
+        50.16744,
+        48.36142
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-099",
+      "id": "R15-LAKA-S-006",
       "po": [
-        46.344474999999996,
-        52.583144999999995
+        54.17221,
+        51.26609
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-100",
+      "id": "R15-LAKA-S-007",
       "po": [
-        49.87979,
-        51.85566
+        46.25855,
+        48.03487
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-101",
+      "id": "R15-LAKA-S-008",
       "po": [
-        50.879025,
-        53.625115
+        47.10832,
+        52.86562
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-102",
+      "id": "R15-LAKA-S-009",
       "po": [
-        47.721965,
-        47.238485
+        50.349465,
+        53.972705000000005
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-103",
+      "id": "R15-LAKA-S-010",
       "po": [
-        48.15411,
-        51.813590000000005
+        47.04069,
+        49.43441
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-104",
+      "id": "R15-LAKA-S-011",
       "po": [
-        45.637465,
-        48.501165
+        52.6281,
+        47.52137
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-105",
+      "id": "R15-LAKA-S-012",
       "po": [
-        50.179295,
-        50.454855
+        48.467060000000004,
+        49.50969
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-106",
+      "id": "R15-LAKA-S-013",
       "po": [
-        50.779810000000005,
-        53.14425000000001
+        48.815085,
+        45.758695
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-107",
+      "id": "R15-LAKA-S-014",
       "po": [
-        51.31295,
-        52.67446
+        50.279395,
+        49.901765000000005
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-108",
+      "id": "R15-LAKA-S-015",
       "po": [
-        49.122675,
-        49.217575
+        53.72105,
+        49.12793
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-109",
+      "id": "R15-LAKA-S-016",
       "po": [
-        47.159994999999995,
-        52.958985
+        53.077235,
+        53.343345
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-110",
+      "id": "R15-LAKA-S-017",
       "po": [
-        48.517525,
-        47.431215
+        48.94818,
+        47.738820000000004
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-111",
+      "id": "R15-LAKA-S-018",
       "po": [
-        52.713330000000006,
-        53.064890000000005
+        42.33731,
+        49.99017
       ],
       "strefa": "LAKA-S"
     },
     {
-      "id": "R14-LAKA-S-112",
+      "id": "R15-LAKA-S-019",
       "po": [
-        51.103905000000005,
-        50.526295000000005
+        54.79777,
+        46.45328
       ],
       "strefa": "LAKA-S"
     },
@@ -5505,21 +4969,13 @@
     {
       "id": "R14-LAS-W-020",
       "po": [
-        -21.206295,
-        0.423865
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-021",
-      "po": [
         35.162505,
         63.009325000000004
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-022",
+      "id": "R14-LAS-W-021",
       "po": [
         0.653455,
         29.208215
@@ -5527,7 +4983,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-023",
+      "id": "R14-LAS-W-022",
       "po": [
         -7.648420000000001,
         13.73695
@@ -5535,7 +4991,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-024",
+      "id": "R14-LAS-W-023",
       "po": [
         19.13567,
         46.42191
@@ -5543,7 +4999,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-025",
+      "id": "R14-LAS-W-024",
       "po": [
         54.521195,
         79.106685
@@ -5551,7 +5007,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-026",
+      "id": "R14-LAS-W-025",
       "po": [
         -4.8704600000000005,
         22.45445
@@ -5559,7 +5015,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-027",
+      "id": "R14-LAS-W-026",
       "po": [
         -52.860355,
         -26.993825
@@ -5567,7 +5023,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-028",
+      "id": "R14-LAS-W-027",
       "po": [
         53.191635000000005,
         81.55406500000001
@@ -5575,7 +5031,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-029",
+      "id": "R14-LAS-W-028",
       "po": [
         48.100965,
         69.698415
@@ -5583,7 +5039,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-030",
+      "id": "R14-LAS-W-029",
       "po": [
         -40.748885,
         -18.310295
@@ -5591,7 +5047,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-031",
+      "id": "R14-LAS-W-030",
       "po": [
         -53.397475,
         -25.862875
@@ -5599,7 +5055,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-032",
+      "id": "R14-LAS-W-031",
       "po": [
         47.732335,
         72.081465
@@ -5607,7 +5063,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-033",
+      "id": "R14-LAS-W-032",
       "po": [
         -56.15234,
         -32.204600000000006
@@ -5615,7 +5071,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-034",
+      "id": "R14-LAS-W-033",
       "po": [
         -57.784745,
         -29.388085
@@ -5623,7 +5079,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-035",
+      "id": "R14-LAS-W-034",
       "po": [
         -3.576435,
         22.832885
@@ -5631,7 +5087,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-036",
+      "id": "R14-LAS-W-035",
       "po": [
         -61.590345,
         -38.429975
@@ -5639,7 +5095,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-037",
+      "id": "R14-LAS-W-036",
       "po": [
         39.829435000000004,
         60.690585
@@ -5647,7 +5103,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-038",
+      "id": "R14-LAS-W-037",
       "po": [
         10.879265,
         35.097855
@@ -5655,7 +5111,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-039",
+      "id": "R14-LAS-W-038",
       "po": [
         -40.281315000000006,
         -11.599275
@@ -5663,7 +5119,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-040",
+      "id": "R14-LAS-W-039",
       "po": [
         -51.648894999999996,
         -29.862935
@@ -5671,7 +5127,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-041",
+      "id": "R14-LAS-W-040",
       "po": [
         21.859995,
         52.202685
@@ -5679,7 +5135,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-042",
+      "id": "R14-LAS-W-041",
       "po": [
         16.453555,
         44.869865
@@ -5687,7 +5143,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-043",
+      "id": "R14-LAS-W-042",
       "po": [
         48.867745,
         67.45897500000001
@@ -5695,7 +5151,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-044",
+      "id": "R14-LAS-W-043",
       "po": [
         24.933155,
         51.634404999999994
@@ -5703,7 +5159,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-045",
+      "id": "R14-LAS-W-044",
       "po": [
         -14.797564999999999,
         13.723275000000001
@@ -5711,7 +5167,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-046",
+      "id": "R14-LAS-W-045",
       "po": [
         -38.077040000000004,
         -8.98825
@@ -5719,7 +5175,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-047",
+      "id": "R14-LAS-W-046",
       "po": [
         27.053505,
         47.979655
@@ -5727,7 +5183,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-048",
+      "id": "R14-LAS-W-047",
       "po": [
         57.31963,
         78.53826
@@ -5735,7 +5191,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-049",
+      "id": "R14-LAS-W-048",
       "po": [
         31.00104,
         53.40092
@@ -5743,7 +5199,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-050",
+      "id": "R14-LAS-W-049",
       "po": [
         31.88359,
         57.284499999999994
@@ -5751,7 +5207,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-051",
+      "id": "R14-LAS-W-050",
       "po": [
         -33.159945,
         -7.398575
@@ -5759,7 +5215,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-052",
+      "id": "R14-LAS-W-051",
       "po": [
         17.481735,
         46.318434999999994
@@ -5767,7 +5223,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-053",
+      "id": "R14-LAS-W-052",
       "po": [
         -1.784685,
         27.823155
@@ -5775,7 +5231,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-054",
+      "id": "R14-LAS-W-053",
       "po": [
         -4.943185,
         20.235185
@@ -5783,7 +5239,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-055",
+      "id": "R14-LAS-W-054",
       "po": [
         7.102589999999999,
         33.15952
@@ -5791,7 +5247,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-056",
+      "id": "R14-LAS-W-055",
       "po": [
         45.957229999999996,
         75.41506000000001
@@ -5799,7 +5255,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-057",
+      "id": "R14-LAS-W-056",
       "po": [
         -29.815955,
         -1.154675
@@ -5807,7 +5263,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-058",
+      "id": "R14-LAS-W-057",
       "po": [
         51.828375,
         74.970055
@@ -5815,7 +5271,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-059",
+      "id": "R14-LAS-W-058",
       "po": [
         -62.983935,
         -32.872135
@@ -5823,7 +5279,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-060",
+      "id": "R14-LAS-W-059",
       "po": [
         33.964265,
         61.042625
@@ -5831,7 +5287,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-061",
+      "id": "R14-LAS-W-060",
       "po": [
         14.181755,
         35.202775
@@ -5839,7 +5295,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-062",
+      "id": "R14-LAS-W-061",
       "po": [
         39.659349999999996,
         62.63187
@@ -5847,7 +5303,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-063",
+      "id": "R14-LAS-W-062",
       "po": [
         17.361755,
         37.354315
@@ -5855,7 +5311,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-064",
+      "id": "R14-LAS-W-063",
       "po": [
         6.3313999999999995,
         30.824370000000002
@@ -5863,7 +5319,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-065",
+      "id": "R14-LAS-W-064",
       "po": [
         -6.910220000000001,
         22.85696
@@ -5871,7 +5327,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-066",
+      "id": "R14-LAS-W-065",
       "po": [
         9.091365,
         36.420655
@@ -5879,7 +5335,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-067",
+      "id": "R14-LAS-W-066",
       "po": [
         -32.981415000000005,
         -6.314615
@@ -5887,7 +5343,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-068",
+      "id": "R14-LAS-W-067",
       "po": [
         32.021855,
         58.931455
@@ -5895,7 +5351,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-069",
+      "id": "R14-LAS-W-068",
       "po": [
         50.30346,
         80.26652
@@ -5903,7 +5359,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-070",
+      "id": "R14-LAS-W-069",
       "po": [
         58.680234999999996,
         77.600165
@@ -5911,7 +5367,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-071",
+      "id": "R14-LAS-W-070",
       "po": [
         -25.36025,
         -4.37012
@@ -5919,7 +5375,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-072",
+      "id": "R14-LAS-W-071",
       "po": [
         -24.27456,
         4.7933
@@ -5927,7 +5383,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-073",
+      "id": "R14-LAS-W-072",
       "po": [
         14.120645,
         38.225485000000006
@@ -5935,7 +5391,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-074",
+      "id": "R14-LAS-W-073",
       "po": [
         37.67742,
         67.471
@@ -5943,7 +5399,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-075",
+      "id": "R14-LAS-W-074",
       "po": [
         -38.149634999999996,
         -12.906245
@@ -5951,7 +5407,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-076",
+      "id": "R14-LAS-W-075",
       "po": [
         5.020635,
         31.553975
@@ -5959,7 +5415,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-077",
+      "id": "R14-LAS-W-076",
       "po": [
         33.352995,
         57.377385000000004
@@ -5967,7 +5423,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-078",
+      "id": "R14-LAS-W-077",
       "po": [
         26.17451,
         52.32922
@@ -5975,7 +5431,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-079",
+      "id": "R14-LAS-W-078",
       "po": [
         -61.624785,
         -39.826225
@@ -5983,7 +5439,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-080",
+      "id": "R14-LAS-W-079",
       "po": [
         -50.786645,
         -24.946965
@@ -5991,7 +5447,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-081",
+      "id": "R14-LAS-W-080",
       "po": [
         -45.9968,
         -25.45952
@@ -5999,7 +5455,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-082",
+      "id": "R14-LAS-W-081",
       "po": [
         -23.39841,
         -1.43613
@@ -6007,7 +5463,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-083",
+      "id": "R14-LAS-W-082",
       "po": [
         -39.16579,
         -12.429870000000001
@@ -6015,7 +5471,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-084",
+      "id": "R14-LAS-W-083",
       "po": [
         -48.01524,
         -24.123289999999997
@@ -6023,7 +5479,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-085",
+      "id": "R14-LAS-W-084",
       "po": [
         24.269325000000002,
         53.286665
@@ -6031,7 +5487,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-086",
+      "id": "R14-LAS-W-085",
       "po": [
         45.679345,
         72.479405
@@ -6039,15 +5495,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-087",
-      "po": [
-        -22.061705,
-        1.4470450000000001
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-088",
+      "id": "R14-LAS-W-086",
       "po": [
         21.942085,
         43.760205
@@ -6055,7 +5503,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-089",
+      "id": "R14-LAS-W-087",
       "po": [
         22.003884999999997,
         46.100715
@@ -6063,7 +5511,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-090",
+      "id": "R14-LAS-W-088",
       "po": [
         33.052434999999996,
         55.320555
@@ -6071,7 +5519,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-091",
+      "id": "R14-LAS-W-089",
       "po": [
         -1.134515,
         28.995224999999998
@@ -6079,7 +5527,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-092",
+      "id": "R14-LAS-W-090",
       "po": [
         49.370175,
         74.74523500000001
@@ -6087,7 +5535,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-093",
+      "id": "R14-LAS-W-091",
       "po": [
         -46.639325,
         -17.214505
@@ -6095,7 +5543,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-094",
+      "id": "R14-LAS-W-092",
       "po": [
         36.902545,
         61.372685
@@ -6103,7 +5551,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-095",
+      "id": "R14-LAS-W-093",
       "po": [
         -4.096920000000001,
         26.19922
@@ -6111,7 +5559,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-096",
+      "id": "R14-LAS-W-094",
       "po": [
         -25.30288,
         0.15044
@@ -6119,7 +5567,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-097",
+      "id": "R14-LAS-W-095",
       "po": [
         -44.684355,
         -14.892335
@@ -6127,7 +5575,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-098",
+      "id": "R14-LAS-W-096",
       "po": [
         -38.42993,
         -17.82791
@@ -6135,7 +5583,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-099",
+      "id": "R14-LAS-W-097",
       "po": [
         -7.611635000000001,
         14.839635000000001
@@ -6143,7 +5591,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-100",
+      "id": "R14-LAS-W-098",
       "po": [
         -52.2259,
         -29.01202
@@ -6151,7 +5599,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-101",
+      "id": "R14-LAS-W-099",
       "po": [
         -27.354675,
         -1.452915
@@ -6159,7 +5607,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-102",
+      "id": "R14-LAS-W-100",
       "po": [
         -56.164204999999995,
         -27.647714999999998
@@ -6167,7 +5615,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-103",
+      "id": "R14-LAS-W-101",
       "po": [
         25.257054999999998,
         49.438755
@@ -6175,7 +5623,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-104",
+      "id": "R14-LAS-W-102",
       "po": [
         -51.068335000000005,
         -27.016144999999998
@@ -6183,7 +5631,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-105",
+      "id": "R14-LAS-W-103",
       "po": [
         -59.81956,
         -34.78326
@@ -6191,7 +5639,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-106",
+      "id": "R14-LAS-W-104",
       "po": [
         2.453035,
         24.779045
@@ -6199,7 +5647,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-107",
+      "id": "R14-LAS-W-105",
       "po": [
         -41.519205,
         -20.337395
@@ -6207,7 +5655,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-108",
+      "id": "R14-LAS-W-106",
       "po": [
         44.456689999999995,
         66.91426
@@ -6215,7 +5663,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-109",
+      "id": "R14-LAS-W-107",
       "po": [
         -25.890855,
         -1.810045
@@ -6223,7 +5671,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-110",
+      "id": "R14-LAS-W-108",
       "po": [
         -35.50519,
         -12.19912
@@ -6231,7 +5679,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-111",
+      "id": "R14-LAS-W-109",
       "po": [
         -46.157340000000005,
         -19.47711
@@ -6239,7 +5687,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-112",
+      "id": "R14-LAS-W-110",
       "po": [
         45.92995,
         64.53313
@@ -6247,7 +5695,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-113",
+      "id": "R14-LAS-W-111",
       "po": [
         53.429545000000005,
         74.486735
@@ -6255,7 +5703,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-114",
+      "id": "R14-LAS-W-112",
       "po": [
         50.337935,
         72.368625
@@ -6263,7 +5711,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-115",
+      "id": "R14-LAS-W-113",
       "po": [
         -56.442495,
         -36.021705
@@ -6271,7 +5719,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-116",
+      "id": "R14-LAS-W-114",
       "po": [
         -25.494215,
         3.073765
@@ -6279,7 +5727,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-117",
+      "id": "R14-LAS-W-115",
       "po": [
         -8.738885,
         16.197795000000003
@@ -6287,7 +5735,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-118",
+      "id": "R14-LAS-W-116",
       "po": [
         -58.25451,
         -38.23035
@@ -6295,7 +5743,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-119",
+      "id": "R14-LAS-W-117",
       "po": [
         -50.516515000000005,
         -28.223575
@@ -6303,7 +5751,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-120",
+      "id": "R14-LAS-W-118",
       "po": [
         -35.244855,
         -8.618694999999999
@@ -6311,7 +5759,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-121",
+      "id": "R14-LAS-W-119",
       "po": [
         44.52778,
         69.43307
@@ -6319,7 +5767,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-122",
+      "id": "R14-LAS-W-120",
       "po": [
         -58.130965,
         -41.183144999999996
@@ -6327,7 +5775,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-123",
+      "id": "R14-LAS-W-121",
       "po": [
         43.484025,
         65.262265
@@ -6335,7 +5783,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-124",
+      "id": "R14-LAS-W-122",
       "po": [
         26.985905,
         57.521445
@@ -6343,7 +5791,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-125",
+      "id": "R14-LAS-W-123",
       "po": [
         53.19231,
         78.96994000000001
@@ -6351,7 +5799,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-126",
+      "id": "R14-LAS-W-124",
       "po": [
         -12.139505,
         17.716505
@@ -6359,7 +5807,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-127",
+      "id": "R14-LAS-W-125",
       "po": [
         -60.528385,
         -30.715315
@@ -6367,7 +5815,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-128",
+      "id": "R14-LAS-W-126",
       "po": [
         40.750005,
         68.946005
@@ -6375,7 +5823,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-129",
+      "id": "R14-LAS-W-127",
       "po": [
         -49.289725,
         -23.198895
@@ -6383,7 +5831,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-130",
+      "id": "R14-LAS-W-128",
       "po": [
         -14.488620000000001,
         9.93595
@@ -6391,7 +5839,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-131",
+      "id": "R14-LAS-W-129",
       "po": [
         -13.239514999999999,
         10.912645000000001
@@ -6399,7 +5847,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-132",
+      "id": "R14-LAS-W-130",
       "po": [
         -36.734944999999996,
         -8.576915
@@ -6407,7 +5855,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-133",
+      "id": "R14-LAS-W-131",
       "po": [
         -10.916235,
         16.200765
@@ -6415,7 +5863,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-134",
+      "id": "R14-LAS-W-132",
       "po": [
         23.611245,
         46.222555
@@ -6423,7 +5871,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-135",
+      "id": "R14-LAS-W-133",
       "po": [
         14.092554999999999,
         39.710175
@@ -6431,7 +5879,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-136",
+      "id": "R14-LAS-W-134",
       "po": [
         -19.411535,
         10.644015
@@ -6439,7 +5887,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-137",
+      "id": "R14-LAS-W-135",
       "po": [
         -46.535015,
         -21.773505
@@ -6447,7 +5895,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-138",
+      "id": "R14-LAS-W-136",
       "po": [
         19.45891,
         40.024649999999994
@@ -6455,7 +5903,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-139",
+      "id": "R14-LAS-W-137",
       "po": [
         -35.074670000000005,
         -6.69507
@@ -6463,7 +5911,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-140",
+      "id": "R14-LAS-W-138",
       "po": [
         28.250134999999997,
         50.536765
@@ -6471,7 +5919,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-141",
+      "id": "R14-LAS-W-139",
       "po": [
         57.93534,
         80.9337
@@ -6479,7 +5927,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-142",
+      "id": "R14-LAS-W-140",
       "po": [
         -32.665065,
         -4.052265
@@ -6487,7 +5935,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-143",
+      "id": "R14-LAS-W-141",
       "po": [
         -61.615695,
         -41.091435000000004
@@ -6495,7 +5943,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-144",
+      "id": "R14-LAS-W-142",
       "po": [
         -49.478764999999996,
         -29.990415
@@ -6503,7 +5951,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-145",
+      "id": "R14-LAS-W-143",
       "po": [
         15.382624999999999,
         42.757915
@@ -6511,7 +5959,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-146",
+      "id": "R14-LAS-W-144",
       "po": [
         3.3215149999999998,
         26.485085
@@ -6519,7 +5967,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-147",
+      "id": "R14-LAS-W-145",
       "po": [
         -54.8735,
         -25.94324
@@ -6527,7 +5975,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-148",
+      "id": "R14-LAS-W-146",
       "po": [
         -59.812245,
         -32.884735
@@ -6535,7 +5983,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-149",
+      "id": "R14-LAS-W-147",
       "po": [
         -31.595155000000002,
         -1.8916749999999998
@@ -6543,7 +5991,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-150",
+      "id": "R14-LAS-W-148",
       "po": [
         1.285435,
         31.534745
@@ -6551,7 +5999,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-151",
+      "id": "R14-LAS-W-149",
       "po": [
         -58.990725000000005,
         -31.800214999999998
@@ -6559,7 +6007,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-152",
+      "id": "R14-LAS-W-150",
       "po": [
         -49.238130000000005,
         -20.843349999999997
@@ -6567,7 +6015,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-153",
+      "id": "R14-LAS-W-151",
       "po": [
         -1.686555,
         19.500115
@@ -6575,7 +6023,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-154",
+      "id": "R14-LAS-W-152",
       "po": [
         16.3015,
         40.08576
@@ -6583,7 +6031,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-155",
+      "id": "R14-LAS-W-153",
       "po": [
         39.402519999999996,
         58.611309999999996
@@ -6591,7 +6039,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-156",
+      "id": "R14-LAS-W-154",
       "po": [
         8.103535,
         32.859985
@@ -6599,7 +6047,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-157",
+      "id": "R14-LAS-W-155",
       "po": [
         56.247265,
         86.78722499999999
@@ -6607,7 +6055,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-158",
+      "id": "R14-LAS-W-156",
       "po": [
         21.149365,
         49.135525
@@ -6615,7 +6063,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-159",
+      "id": "R14-LAS-W-157",
       "po": [
         -5.036944999999999,
         15.796014999999999
@@ -6623,7 +6071,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-160",
+      "id": "R14-LAS-W-158",
       "po": [
         -34.759405,
         -4.706875
@@ -6631,7 +6079,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-161",
+      "id": "R14-LAS-W-159",
       "po": [
         28.254344999999997,
         52.783285
@@ -6639,7 +6087,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-162",
+      "id": "R14-LAS-W-160",
       "po": [
         29.71233,
         59.16898
@@ -6647,7 +6095,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-163",
+      "id": "R14-LAS-W-161",
       "po": [
         -60.645445,
         -42.087585
@@ -6655,7 +6103,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-164",
+      "id": "R14-LAS-W-162",
       "po": [
         30.364515,
         60.290254999999995
@@ -6663,7 +6111,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-165",
+      "id": "R14-LAS-W-163",
       "po": [
         7.837325,
         35.091325
@@ -6671,7 +6119,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-166",
+      "id": "R14-LAS-W-164",
       "po": [
         -19.432965,
         6.4029750000000005
@@ -6679,7 +6127,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-167",
+      "id": "R14-LAS-W-165",
       "po": [
         -4.83427,
         18.588070000000002
@@ -6687,7 +6135,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-168",
+      "id": "R14-LAS-W-166",
       "po": [
         -56.510875000000006,
         -30.947245
@@ -6695,7 +6143,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-169",
+      "id": "R14-LAS-W-167",
       "po": [
         -48.320595,
         -25.780765
@@ -6703,7 +6151,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-170",
+      "id": "R14-LAS-W-168",
       "po": [
         8.36009,
         38.50711
@@ -6711,7 +6159,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-171",
+      "id": "R14-LAS-W-169",
       "po": [
         56.155425,
         79.075375
@@ -6719,7 +6167,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-172",
+      "id": "R14-LAS-W-170",
       "po": [
         -0.5312,
         26.93005
@@ -6727,7 +6175,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-173",
+      "id": "R14-LAS-W-171",
       "po": [
         26.583705000000002,
         56.30343499999999
@@ -6735,7 +6183,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-174",
+      "id": "R14-LAS-W-172",
       "po": [
         -58.501374999999996,
         -35.920535
@@ -6743,7 +6191,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-175",
+      "id": "R14-LAS-W-173",
       "po": [
         -58.831515,
         -35.244265000000006
@@ -6751,7 +6199,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-176",
+      "id": "R14-LAS-W-174",
       "po": [
         37.492605,
         62.720645
@@ -6759,7 +6207,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-177",
+      "id": "R14-LAS-W-175",
       "po": [
         -63.26478,
         -41.07817
@@ -6767,7 +6215,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-178",
+      "id": "R14-LAS-W-176",
       "po": [
         -45.04762,
         -16.93974
@@ -6775,7 +6223,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-179",
+      "id": "R14-LAS-W-177",
       "po": [
         22.118515000000002,
         51.345935
@@ -6783,7 +6231,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-180",
+      "id": "R14-LAS-W-178",
       "po": [
         50.17905,
         75.94935000000001
@@ -6791,7 +6239,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-181",
+      "id": "R14-LAS-W-179",
       "po": [
         26.078195,
         48.934605
@@ -6799,15 +6247,23 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-182",
+      "id": "R14-LAS-W-180",
       "po": [
-        -57.77134,
-        -27.80595
+        -24.368355,
+        1.224825
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-183",
+      "id": "R14-LAS-W-181",
+      "po": [
+        40.857285000000005,
+        58.784655
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-182",
       "po": [
         -55.54477000000001,
         -28.40732
@@ -6815,7 +6271,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-184",
+      "id": "R14-LAS-W-183",
       "po": [
         -29.998515,
         -9.755115
@@ -6823,7 +6279,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-185",
+      "id": "R14-LAS-W-184",
       "po": [
         52.453574999999994,
         77.311615
@@ -6831,7 +6287,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-186",
+      "id": "R14-LAS-W-185",
       "po": [
         -28.633405,
         -6.740505
@@ -6839,7 +6295,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-187",
+      "id": "R14-LAS-W-186",
       "po": [
         34.764855,
         63.807514999999995
@@ -6847,7 +6303,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-188",
+      "id": "R14-LAS-W-187",
       "po": [
         -62.9654,
         -38.341710000000006
@@ -6855,7 +6311,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-189",
+      "id": "R14-LAS-W-188",
       "po": [
         -31.297675,
         -8.217375
@@ -6863,10 +6319,18 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-190",
+      "id": "R14-LAS-W-189",
       "po": [
         55.035335,
         74.930415
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-190",
+      "po": [
+        -21.310045,
+        2.859225
       ],
       "strefa": "LAS-W"
     },
@@ -7193,8 +6657,8 @@
     {
       "id": "R14-LAS-W-231",
       "po": [
-        -23.949085,
-        3.099325
+        -23.94908,
+        3.09932
       ],
       "strefa": "LAS-W"
     },
@@ -7457,29 +6921,37 @@
     {
       "id": "R14-LAS-W-264",
       "po": [
-        21.933235,
-        47.784875
+        -17.98975,
+        6.1006
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-265",
       "po": [
-        57.706125,
-        82.858505
+        21.933235,
+        47.784875
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-266",
       "po": [
-        -55.011735,
-        -24.611715
+        60.529545,
+        83.367325
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-267",
+      "po": [
+        27.531834999999997,
+        54.679115
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-268",
       "po": [
         41.734739999999995,
         61.337089999999996
@@ -7487,7 +6959,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-268",
+      "id": "R14-LAS-W-269",
       "po": [
         -16.807475,
         11.851065
@@ -7495,7 +6967,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-269",
+      "id": "R14-LAS-W-270",
       "po": [
         -15.47574,
         14.20648
@@ -7503,7 +6975,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-270",
+      "id": "R14-LAS-W-271",
       "po": [
         -16.591345,
         6.393735
@@ -7511,7 +6983,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-271",
+      "id": "R14-LAS-W-272",
       "po": [
         -13.588054999999999,
         12.149725
@@ -7519,7 +6991,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-272",
+      "id": "R14-LAS-W-273",
       "po": [
         41.827545,
         68.008935
@@ -7527,7 +6999,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-273",
+      "id": "R14-LAS-W-274",
       "po": [
         1.802545,
         23.594635
@@ -7535,18 +7007,10 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-274",
+      "id": "R14-LAS-W-275",
       "po": [
         -24.683705,
         -1.632455
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-275",
-      "po": [
-        29.064960000000003,
-        54.94782
       ],
       "strefa": "LAS-W"
     },
@@ -7617,8 +7081,8 @@
     {
       "id": "R14-LAS-W-284",
       "po": [
-        28.041725,
-        55.978625
+        28.04172,
+        55.978629999999995
       ],
       "strefa": "LAS-W"
     },
@@ -7721,37 +7185,53 @@
     {
       "id": "R14-LAS-W-297",
       "po": [
-        11.13137,
-        41.046749999999996
+        38.876815,
+        57.122254999999996
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-298",
       "po": [
-        -26.737645,
-        1.4196950000000002
+        32.164685,
+        52.608045
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-299",
       "po": [
-        60.039489999999994,
-        79.25946
+        54.729355,
+        77.72839499999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-300",
       "po": [
-        53.468284999999995,
-        80.425315
+        12.39688,
+        33.186769999999996
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-301",
+      "po": [
+        -23.157655,
+        6.960995
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-302",
+      "po": [
+        15.595485,
+        41.027525
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-303",
       "po": [
         3.9819449999999996,
         29.206205
@@ -7759,26 +7239,10 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-302",
+      "id": "R14-LAS-W-304",
       "po": [
         -56.872614999999996,
         -29.814835
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-303",
-      "po": [
-        -25.212405,
-        1.9932750000000001
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-304",
-      "po": [
-        61.012294999999995,
-        83.95949499999999
       ],
       "strefa": "LAS-W"
     },
@@ -7825,21 +7289,29 @@
     {
       "id": "R14-LAS-W-310",
       "po": [
-        -47.244625,
-        -27.033115
+        -65.687875,
+        -38.829905000000004
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-311",
       "po": [
-        -65.705565,
-        -39.430724999999995
+        -47.879560000000005,
+        -21.97054
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-312",
+      "po": [
+        -68.03743999999999,
+        -37.806990000000006
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-313",
       "po": [
         -56.769104999999996,
         -34.103485
@@ -7847,7 +7319,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-313",
+      "id": "R14-LAS-W-314",
       "po": [
         21.776445,
         41.347495
@@ -7855,7 +7327,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-314",
+      "id": "R14-LAS-W-315",
       "po": [
         55.971745,
         73.33793499999999
@@ -7863,7 +7335,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-315",
+      "id": "R14-LAS-W-316",
       "po": [
         -21.576475,
         8.267164999999999
@@ -7871,7 +7343,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-316",
+      "id": "R14-LAS-W-317",
+      "po": [
+        11.993975,
+        31.190775
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-318",
       "po": [
         3.444635,
         31.854265
@@ -7879,7 +7359,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-317",
+      "id": "R14-LAS-W-319",
       "po": [
         -36.898134999999996,
         -14.617255
@@ -7887,15 +7367,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-318",
+      "id": "R14-LAS-W-320",
       "po": [
         41.205375000000004,
-        57.754324999999994
+        57.754325
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-319",
+      "id": "R14-LAS-W-321",
       "po": [
         13.711475,
         32.715754999999994
@@ -7903,7 +7383,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-320",
+      "id": "R14-LAS-W-322",
       "po": [
         18.431015000000002,
         48.617905
@@ -7911,7 +7391,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-321",
+      "id": "R14-LAS-W-323",
       "po": [
         4.649355,
         25.656595
@@ -7919,15 +7399,31 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-322",
+      "id": "R14-LAS-W-324",
       "po": [
-        18.039825,
-        40.334755
+        -46.926615,
+        -27.749565
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-323",
+      "id": "R14-LAS-W-325",
+      "po": [
+        31.421415,
+        60.393345
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-326",
+      "po": [
+        -46.902825,
+        -18.826545
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-327",
       "po": [
         38.227149999999995,
         59.782489999999996
@@ -7935,39 +7431,39 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-324",
-      "po": [
-        43.071635,
-        66.35455499999999
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-325",
-      "po": [
-        -57.38875,
-        -35.39810000000001
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-326",
-      "po": [
-        -23.605655,
-        6.867885
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-327",
-      "po": [
-        6.335535,
-        36.877105
-      ],
-      "strefa": "LAS-W"
-    },
-    {
       "id": "R14-LAS-W-328",
+      "po": [
+        -26.843159999999997,
+        0.9589000000000001
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-329",
+      "po": [
+        -42.225155,
+        -23.427855
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-330",
+      "po": [
+        4.792735,
+        34.167865
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-331",
+      "po": [
+        -48.273745,
+        -28.118925
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-332",
       "po": [
         47.621835,
         62.042905
@@ -7975,7 +7471,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-329",
+      "id": "R14-LAS-W-333",
       "po": [
         -31.291404999999997,
         -11.971975
@@ -7983,7 +7479,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-330",
+      "id": "R14-LAS-W-334",
       "po": [
         40.950305,
         71.21257499999999
@@ -7991,7 +7487,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-331",
+      "id": "R14-LAS-W-335",
       "po": [
         51.54727,
         72.86017
@@ -7999,7 +7495,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-332",
+      "id": "R14-LAS-W-336",
       "po": [
         23.86926,
         54.114929999999994
@@ -8007,7 +7503,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-333",
+      "id": "R14-LAS-W-337",
       "po": [
         -32.85531,
         -11.76314
@@ -8015,7 +7511,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-334",
+      "id": "R14-LAS-W-338",
       "po": [
         7.53456,
         28.941
@@ -8023,7 +7519,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-335",
+      "id": "R14-LAS-W-339",
       "po": [
         -14.686925,
         8.199815
@@ -8031,7 +7527,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-336",
+      "id": "R14-LAS-W-340",
       "po": [
         5.20155,
         28.03448
@@ -8039,7 +7535,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-337",
+      "id": "R14-LAS-W-341",
       "po": [
         -7.083875,
         16.004485
@@ -8047,7 +7543,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-338",
+      "id": "R14-LAS-W-342",
       "po": [
         -33.694185000000004,
         -4.950335
@@ -8055,15 +7551,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-339",
+      "id": "R14-LAS-W-343",
       "po": [
         43.372685000000004,
-        67.742265
+        67.74226499999999
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-340",
+      "id": "R14-LAS-W-344",
       "po": [
         1.085255,
         26.989345
@@ -8071,7 +7567,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-341",
+      "id": "R14-LAS-W-345",
       "po": [
         9.399930000000001,
         34.56184
@@ -8079,7 +7575,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-342",
+      "id": "R14-LAS-W-346",
       "po": [
         -1.39794,
         18.7769
@@ -8087,7 +7583,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-343",
+      "id": "R14-LAS-W-347",
+      "po": [
+        29.268915,
+        55.359205
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-348",
       "po": [
         -54.680205,
         -35.291095
@@ -8095,7 +7599,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-344",
+      "id": "R14-LAS-W-349",
       "po": [
         12.46676,
         40.37493
@@ -8103,7 +7607,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-345",
+      "id": "R14-LAS-W-350",
       "po": [
         43.310114999999996,
         62.359415
@@ -8111,7 +7615,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-346",
+      "id": "R14-LAS-W-351",
       "po": [
         31.009075,
         54.976055
@@ -8119,7 +7623,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-347",
+      "id": "R14-LAS-W-352",
       "po": [
         -40.955704999999995,
         -22.639785
@@ -8127,15 +7631,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-348",
+      "id": "R14-LAS-W-353",
       "po": [
-        19.37106,
-        42.036539999999995
+        19.371055000000002,
+        42.036535
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-349",
+      "id": "R14-LAS-W-354",
       "po": [
         13.388665,
         40.510105
@@ -8143,7 +7647,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-350",
+      "id": "R14-LAS-W-355",
       "po": [
         49.093665,
         72.357745
@@ -8151,7 +7655,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-351",
+      "id": "R14-LAS-W-356",
       "po": [
         -32.915205,
         -9.929395
@@ -8159,7 +7663,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-352",
+      "id": "R14-LAS-W-357",
       "po": [
         38.013405,
         57.533035
@@ -8167,7 +7671,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-353",
+      "id": "R14-LAS-W-358",
       "po": [
         53.600465,
         84.093915
@@ -8175,7 +7679,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-354",
+      "id": "R14-LAS-W-359",
       "po": [
         -8.147269999999999,
         18.48755
@@ -8183,7 +7687,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-355",
+      "id": "R14-LAS-W-360",
       "po": [
         -58.630785,
         -37.439435
@@ -8191,7 +7695,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-356",
+      "id": "R14-LAS-W-361",
       "po": [
         -59.600395,
         -29.225694999999998
@@ -8199,7 +7703,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-357",
+      "id": "R14-LAS-W-362",
       "po": [
         -41.380855000000004,
         -13.588054999999999
@@ -8207,7 +7711,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-358",
+      "id": "R14-LAS-W-363",
       "po": [
         -29.48667,
         -8.0884
@@ -8215,7 +7719,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-359",
+      "id": "R14-LAS-W-364",
       "po": [
         49.253355,
         78.593245
@@ -8223,7 +7727,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-360",
+      "id": "R14-LAS-W-365",
       "po": [
         -63.91554,
         -36.54023
@@ -8231,7 +7735,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-361",
+      "id": "R14-LAS-W-366",
+      "po": [
+        47.285385,
+        74.083185
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-367",
       "po": [
         -1.7497,
         23.742350000000002
@@ -8239,7 +7751,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-362",
+      "id": "R14-LAS-W-368",
       "po": [
         -38.231425,
         -10.745745
@@ -8247,7 +7759,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-363",
+      "id": "R14-LAS-W-369",
       "po": [
         -54.011235000000006,
         -28.503245
@@ -8255,7 +7767,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-364",
+      "id": "R14-LAS-W-370",
       "po": [
         3.1392100000000003,
         30.6281
@@ -8263,23 +7775,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-365",
-      "po": [
-        -47.435775,
-        -21.075194999999997
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-366",
-      "po": [
-        2.418885,
-        32.989574999999995
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-367",
+      "id": "R14-LAS-W-371",
       "po": [
         -43.261915,
         -25.315555
@@ -8287,7 +7783,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-368",
+      "id": "R14-LAS-W-372",
       "po": [
         -11.95938,
         14.66479
@@ -8295,7 +7791,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-369",
+      "id": "R14-LAS-W-373",
       "po": [
         -49.54675,
         -26.36052
@@ -8303,7 +7799,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-370",
+      "id": "R14-LAS-W-374",
       "po": [
         29.799125,
         56.669925
@@ -8311,31 +7807,23 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-371",
+      "id": "R14-LAS-W-375",
       "po": [
-        10.886165,
-        32.236175
+        -16.587215,
+        9.188345
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-372",
+      "id": "R14-LAS-W-376",
       "po": [
-        -36.539245,
-        -20.232785
+        35.609764999999996,
+        58.066945000000004
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-373",
-      "po": [
-        9.351714999999999,
-        31.153555
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-374",
+      "id": "R14-LAS-W-377",
       "po": [
         34.089285,
         59.604955
@@ -8343,7 +7831,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-375",
+      "id": "R14-LAS-W-378",
+      "po": [
+        11.914845,
+        41.344095
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-379",
       "po": [
         53.595365,
         83.000125
@@ -8351,7 +7847,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-376",
+      "id": "R14-LAS-W-380",
       "po": [
         44.097519999999996,
         61.27045
@@ -8359,7 +7855,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-377",
+      "id": "R14-LAS-W-381",
+      "po": [
+        -28.227515,
+        -3.566455
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-382",
       "po": [
         39.321464999999996,
         67.622765
@@ -8367,7 +7871,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-378",
+      "id": "R14-LAS-W-383",
       "po": [
         33.438669999999995,
         62.29588
@@ -8375,7 +7879,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-379",
+      "id": "R14-LAS-W-384",
       "po": [
         36.366415,
         64.064705
@@ -8383,7 +7887,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-380",
+      "id": "R14-LAS-W-385",
       "po": [
         42.575595,
         71.595955
@@ -8391,7 +7895,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-381",
+      "id": "R14-LAS-W-386",
       "po": [
         55.952839999999995,
         71.36842
@@ -8399,39 +7903,47 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-382",
+      "id": "R14-LAS-W-387",
       "po": [
-        26.916575,
-        54.615955
+        -54.378985,
+        -26.607085
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-383",
+      "id": "R14-LAS-W-388",
       "po": [
-        -15.049365,
-        15.369335
+        -32.371984999999995,
+        -13.154535
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-384",
+      "id": "R14-LAS-W-389",
       "po": [
-        -28.851565,
-        -1.8237249999999998
+        60.786635000000004,
+        81.230465
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-385",
+      "id": "R14-LAS-W-390",
       "po": [
-        -41.553585000000005,
-        -21.995265
+        -60.785835000000006,
+        -36.69900500000001
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-386",
+      "id": "R14-LAS-W-391",
+      "po": [
+        15.516255,
+        45.522325
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-392",
       "po": [
         -3.143125,
         26.389764999999997
@@ -8439,7 +7951,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-387",
+      "id": "R14-LAS-W-393",
+      "po": [
+        6.499475,
+        36.753625
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-394",
       "po": [
         36.110665,
         65.318615
@@ -8447,7 +7967,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-388",
+      "id": "R14-LAS-W-395",
       "po": [
         34.099219999999995,
         56.868019999999994
@@ -8455,7 +7975,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-389",
+      "id": "R14-LAS-W-396",
       "po": [
         -43.64943,
         -13.019630000000001
@@ -8463,7 +7983,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-390",
+      "id": "R14-LAS-W-397",
       "po": [
         51.548455,
         78.036615
@@ -8471,7 +7991,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-391",
+      "id": "R14-LAS-W-398",
       "po": [
         -50.567364999999995,
         -22.659255
@@ -8479,15 +7999,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-392",
-      "po": [
-        12.79297,
-        33.65428
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-393",
+      "id": "R14-LAS-W-399",
       "po": [
         46.359584999999996,
         76.93872499999999
@@ -8495,7 +8007,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-394",
+      "id": "R14-LAS-W-400",
       "po": [
         -54.450374999999994,
         -32.301474999999996
@@ -8503,7 +8015,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-395",
+      "id": "R14-LAS-W-401",
       "po": [
         29.67974,
         51.54165
@@ -8511,7 +8023,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-396",
+      "id": "R14-LAS-W-402",
       "po": [
         -30.59024,
         0.020939999999999986
@@ -8519,7 +8031,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-397",
+      "id": "R14-LAS-W-403",
       "po": [
         50.774175,
         70.151475
@@ -8527,7 +8039,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-398",
+      "id": "R14-LAS-W-404",
       "po": [
         -27.305535,
         -4.344245
@@ -8535,15 +8047,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-399",
+      "id": "R14-LAS-W-405",
       "po": [
-        -16.140195,
-        10.675655
+        -16.14019,
+        10.67566
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-400",
+      "id": "R14-LAS-W-406",
       "po": [
         -14.484675000000001,
         6.858175
@@ -8551,7 +8063,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-401",
+      "id": "R14-LAS-W-407",
       "po": [
         -37.309975,
         -21.928614999999997
@@ -8559,7 +8071,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-402",
+      "id": "R14-LAS-W-408",
       "po": [
         -1.906895,
         24.758045
@@ -8567,7 +8079,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-403",
+      "id": "R14-LAS-W-409",
       "po": [
         57.21912,
         76.32905000000001
@@ -8575,7 +8087,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-404",
+      "id": "R14-LAS-W-410",
       "po": [
         -39.157755,
         -8.557395
@@ -8583,7 +8095,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-405",
+      "id": "R14-LAS-W-411",
       "po": [
         -54.535865,
         -30.164625
@@ -8591,7 +8103,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-406",
+      "id": "R14-LAS-W-412",
       "po": [
         -42.657345,
         -21.820755000000002
@@ -8599,7 +8111,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-407",
+      "id": "R14-LAS-W-413",
       "po": [
         50.681585,
         71.38786499999999
@@ -8607,7 +8119,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-408",
+      "id": "R14-LAS-W-414",
       "po": [
         44.491335,
         64.177555
@@ -8615,7 +8127,23 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-409",
+      "id": "R14-LAS-W-415",
+      "po": [
+        -57.56298,
+        -27.55287
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-416",
+      "po": [
+        56.874635,
+        82.383325
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-417",
       "po": [
         22.916240000000002,
         50.55343
@@ -8623,7 +8151,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-410",
+      "id": "R14-LAS-W-418",
       "po": [
         62.490674999999996,
         82.248065
@@ -8631,7 +8159,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-411",
+      "id": "R14-LAS-W-419",
       "po": [
         -20.271044999999997,
         6.894475
@@ -8639,23 +8167,55 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-412",
+      "id": "R14-LAS-W-420",
       "po": [
-        -27.95264,
-        -3.37183
+        -31.607815,
+        -7.435255
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-413",
+      "id": "R14-LAS-W-421",
       "po": [
-        33.243255,
-        53.479205
+        -28.71009,
+        -2.30214
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-414",
+      "id": "R14-LAS-W-422",
+      "po": [
+        62.430275,
+        83.674945
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-423",
+      "po": [
+        34.247945,
+        53.416245
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-424",
+      "po": [
+        -13.910359999999999,
+        15.66853
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-425",
+      "po": [
+        58.962785000000004,
+        85.811845
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-426",
       "po": [
         -5.540905,
         24.443735
@@ -8663,7 +8223,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-415",
+      "id": "R14-LAS-W-427",
       "po": [
         20.14294,
         49.90981
@@ -8671,15 +8231,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-416",
-      "po": [
-        58.937695,
-        85.176795
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-417",
+      "id": "R14-LAS-W-428",
       "po": [
         35.71729,
         61.773109999999996
@@ -8687,7 +8239,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-418",
+      "id": "R14-LAS-W-429",
       "po": [
         47.93848,
         78.53556
@@ -8695,7 +8247,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-419",
+      "id": "R14-LAS-W-430",
       "po": [
         -37.189125000000004,
         -18.718965
@@ -8703,23 +8255,23 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-420",
+      "id": "R14-LAS-W-431",
       "po": [
-        -31.422625,
-        -6.752295
+        -61.881565,
+        -37.200514999999996
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-421",
+      "id": "R14-LAS-W-432",
       "po": [
-        -53.47478,
-        -35.00238
+        21.33978,
+        42.01379
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-422",
+      "id": "R14-LAS-W-433",
       "po": [
         51.62264,
         79.34027
@@ -8727,15 +8279,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-423",
-      "po": [
-        54.699479999999994,
-        77.25351
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-424",
+      "id": "R14-LAS-W-434",
       "po": [
         -4.532345,
         24.399124999999998
@@ -8743,23 +8287,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-425",
-      "po": [
-        21.592605,
-        42.197655
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-426",
+      "id": "R14-LAS-W-435",
       "po": [
         17.521885,
-        42.075945000000004
+        42.075945
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-427",
+      "id": "R14-LAS-W-436",
       "po": [
         29.915045,
         47.246154999999995
@@ -8767,23 +8303,23 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-428",
+      "id": "R14-LAS-W-437",
       "po": [
-        48.495645,
-        75.36359499999999
+        26.304685000000003,
+        45.986425
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-429",
+      "id": "R14-LAS-W-438",
       "po": [
-        33.7207,
-        52.60257
+        23.511825,
+        49.746525
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-430",
+      "id": "R14-LAS-W-439",
       "po": [
         -18.087035,
         12.037305
@@ -8791,39 +8327,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-431",
+      "id": "R14-LAS-W-440",
       "po": [
-        -17.004315,
-        8.203054999999999
+        2.26031,
+        22.584190000000003
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-432",
-      "po": [
-        -10.496625,
-        17.656615
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-433",
-      "po": [
-        4.416874999999999,
-        33.743315
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-434",
-      "po": [
-        47.541889999999995,
-        68.58337
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-435",
+      "id": "R14-LAS-W-441",
       "po": [
         48.772175000000004,
         71.370985
@@ -8831,15 +8343,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-436",
-      "po": [
-        14.894924999999999,
-        45.371925
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-437",
+      "id": "R14-LAS-W-442",
       "po": [
         24.56501,
         44.63944
@@ -8847,7 +8351,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-438",
+      "id": "R14-LAS-W-443",
       "po": [
         -28.616365000000002,
         1.015515
@@ -8855,7 +8359,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-439",
+      "id": "R14-LAS-W-444",
       "po": [
         38.923345,
         64.188405
@@ -8863,47 +8367,39 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-440",
+      "id": "R14-LAS-W-445",
+      "po": [
+        10.332514999999999,
+        31.214005
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-446",
       "po": [
         36.650405,
-        58.362895
+        58.362894999999995
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-441",
+      "id": "R14-LAS-W-447",
       "po": [
-        38.689245,
-        56.929465
+        60.268649999999994,
+        85.63645000000001
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-442",
+      "id": "R14-LAS-W-448",
       "po": [
-        37.079559999999994,
-        57.69262
+        29.66279,
+        54.1755
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-443",
-      "po": [
-        35.046485,
-        56.353755
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-444",
-      "po": [
-        41.673845,
-        59.899885
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-445",
+      "id": "R14-LAS-W-449",
       "po": [
         37.220495,
         56.291185
@@ -8911,7 +8407,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-446",
+      "id": "R14-LAS-W-450",
       "po": [
         -8.218625,
         21.153905
@@ -8919,7 +8415,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-447",
+      "id": "R14-LAS-W-451",
       "po": [
         -38.359970000000004,
         -21.28848
@@ -8927,7 +8423,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-448",
+      "id": "R14-LAS-W-452",
+      "po": [
+        57.271835,
+        84.568925
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-453",
       "po": [
         45.975195,
         65.724735
@@ -8935,31 +8439,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-449",
-      "po": [
-        -32.202290000000005,
-        -8.15671
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-450",
-      "po": [
-        -60.60974,
-        -43.83934
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-451",
-      "po": [
-        -32.605625,
-        -13.343115
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-452",
+      "id": "R14-LAS-W-454",
       "po": [
         -61.787345,
         -35.268975000000005
@@ -8967,7 +8447,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-453",
+      "id": "R14-LAS-W-455",
       "po": [
         11.271015,
         34.022595
@@ -8975,42 +8455,26 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-454",
-      "po": [
-        -8.807985,
-        18.862245
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-455",
-      "po": [
-        -57.866020000000006,
-        -31.3714
-      ],
-      "strefa": "LAS-W"
-    },
-    {
       "id": "R14-LAS-W-456",
       "po": [
-        -0.11588499999999999,
-        24.613345
+        25.59128,
+        54.8075
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-457",
       "po": [
-        44.397475,
-        74.84738499999999
+        27.346525,
+        52.779335
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-458",
       "po": [
-        45.943934999999996,
-        62.886095
+        20.638215,
+        40.545725000000004
       ],
       "strefa": "LAS-W"
     },
@@ -9049,16 +8513,16 @@
     {
       "id": "R14-LAS-W-463",
       "po": [
-        -68.09502,
-        -37.61464
+        15.26748,
+        36.76282
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-464",
       "po": [
-        -59.874235,
-        -38.181495
+        42.484125,
+        65.095145
       ],
       "strefa": "LAS-W"
     },
@@ -9073,37 +8537,77 @@
     {
       "id": "R14-LAS-W-466",
       "po": [
-        1.235025,
-        24.560585
+        -58.179970000000004,
+        -32.51165
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-467",
       "po": [
-        53.598205,
-        75.636375
+        54.233785,
+        80.763505
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-468",
       "po": [
-        -46.488395,
-        -18.777825
+        -53.403055,
+        -31.486075
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-469",
       "po": [
-        -61.633325,
-        -31.274205000000002
+        -17.932805,
+        9.532675000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-LAS-W-470",
+      "po": [
+        17.946855000000003,
+        40.036335
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-471",
+      "po": [
+        -8.498195,
+        19.061995
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-472",
+      "po": [
+        53.598209999999995,
+        75.63637
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-473",
+      "po": [
+        -65.01761,
+        -39.70615
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-474",
+      "po": [
+        14.006115000000001,
+        36.269585
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-475",
       "po": [
         38.877905,
         69.17014499999999
@@ -9111,7 +8615,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-471",
+      "id": "R14-LAS-W-476",
       "po": [
         13.661475,
         33.648635
@@ -9119,7 +8623,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-472",
+      "id": "R14-LAS-W-477",
       "po": [
         -43.655435,
         -16.156525000000002
@@ -9127,7 +8631,31 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-473",
+      "id": "R14-LAS-W-478",
+      "po": [
+        35.185935,
+        56.596385000000005
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-479",
+      "po": [
+        -62.80248,
+        -34.047880000000006
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-480",
+      "po": [
+        3.338815,
+        33.363875
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-481",
       "po": [
         30.859435,
         52.219865
@@ -9135,15 +8663,15 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-474",
+      "id": "R14-LAS-W-482",
       "po": [
-        -62.18977,
-        -34.024060000000006
+        43.862855,
+        71.263505
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-475",
+      "id": "R14-LAS-W-483",
       "po": [
         -21.56313,
         4.1366000000000005
@@ -9151,31 +8679,39 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-476",
+      "id": "R14-LAS-W-484",
       "po": [
-        23.216215000000002,
-        52.733905
+        2.301375,
+        32.507865
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-477",
+      "id": "R14-LAS-W-485",
       "po": [
-        31.059075,
-        59.386495000000004
+        33.095245000000006,
+        52.913394999999994
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-478",
+      "id": "R14-LAS-W-486",
       "po": [
-        0.96764,
-        22.20834
+        47.850359999999995,
+        64.38926000000001
       ],
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-479",
+      "id": "R14-LAS-W-487",
+      "po": [
+        -15.697805,
+        8.168275
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-LAS-W-488",
       "po": [
         51.074335,
         75.913095
@@ -9183,7 +8719,7 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-480",
+      "id": "R14-LAS-W-489",
       "po": [
         49.220295,
         73.57317499999999
@@ -9191,1154 +8727,1058 @@
       "strefa": "LAS-W"
     },
     {
-      "id": "R14-LAS-W-481",
-      "po": [
-        11.470845,
-        30.872885
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-482",
-      "po": [
-        42.012305000000005,
-        72.425855
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-483",
-      "po": [
-        15.79268,
-        35.950019999999995
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-484",
-      "po": [
-        44.801845,
-        62.641685
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-485",
-      "po": [
-        -45.107465000000005,
-        -18.027224999999998
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-486",
-      "po": [
-        -52.173275,
-        -31.132235
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-487",
-      "po": [
-        -58.600825,
-        -34.198285
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-488",
-      "po": [
-        -10.512365,
-        14.839175
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-LAS-W-489",
-      "po": [
-        -1.966655,
-        25.915255000000002
-      ],
-      "strefa": "LAS-W"
-    },
-    {
       "id": "R14-PODSZYT-W-000",
       "po": [
-        61.982075,
-        84.328275
+        63.3969,
+        83.64517
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-001",
       "po": [
-        30.81771,
-        50.619279999999996
+        29.990209999999998,
+        49.931039999999996
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-002",
       "po": [
-        49.56838,
-        65.73024
+        49.048995,
+        65.433695
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-003",
       "po": [
-        -61.85512,
-        -42.45055
+        -61.57488,
+        -42.12159
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-PODSZYT-W-004",
+      "po": [
+        -6.7393149999999995,
+        14.033475
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-005",
       "po": [
-        -5.768095,
-        14.618314999999999
+        50.07418,
+        71.03875
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-006",
       "po": [
-        49.047489999999996,
-        70.47561999999999
+        40.09254,
+        61.549659999999996
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-007",
       "po": [
-        40.645869999999995,
-        61.616679999999995
+        -49.870664999999995,
+        -28.163465
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-008",
       "po": [
-        -49.792305,
-        -28.400725
+        50.51557,
+        68.80333999999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-009",
       "po": [
-        49.117905,
-        68.73390500000001
+        28.0961,
+        47.95239
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-PODSZYT-W-010",
+      "po": [
+        58.986685,
+        79.702265
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-011",
       "po": [
-        58.5665,
-        80.28799000000001
+        16.176395,
+        36.278935000000004
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-012",
       "po": [
-        14.691275000000001,
-        36.672975
+        19.533800000000003,
+        38.60348
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-013",
       "po": [
-        19.08588,
-        38.439099999999996
+        60.15052,
+        78.32372
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-014",
       "po": [
-        59.842879999999994,
-        77.63566
+        -24.94217,
+        -3.67831
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-015",
       "po": [
-        -24.572139999999997,
-        -2.65278
+        -60.816635,
+        -39.542845
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-016",
       "po": [
-        -60.869295,
-        -39.217855
+        -44.20476,
+        -24.074279999999998
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-017",
       "po": [
-        -44.233940000000004,
-        -24.24834
+        -22.68282,
+        -0.84493
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-018",
       "po": [
-        -22.43718,
-        -0.73864
+        22.298019999999998,
+        45.12909
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-019",
       "po": [
-        22.681179999999998,
-        44.28823
+        -37.40395,
+        -17.88264
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-020",
       "po": [
-        -37.65636,
-        -17.66868
+        -40.636660000000006,
+        -19.499399999999998
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-021",
       "po": [
-        -40.112315,
-        -18.577725
+        46.500615,
+        66.17861500000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-022",
       "po": [
-        46.921549999999996,
-        65.87275
+        54.33757,
+        75.70621
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-023",
       "po": [
-        55.519295,
-        75.77179500000001
+        52.225404999999995,
+        73.790845
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-024",
       "po": [
-        52.51943,
-        73.52679
+        -55.41376,
+        -34.76946
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-025",
       "po": [
-        -55.222795,
-        -35.206175
+        -56.963300000000004,
+        -36.87075
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-026",
       "po": [
-        -57.112975,
-        -36.483925
+        -57.796545,
+        -40.390565
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-027",
       "po": [
-        -56.792385,
-        -39.303575
+        44.294205,
+        65.37363500000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-028",
       "po": [
-        45.441825,
-        66.457375
+        19.791755,
+        40.950845
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-029",
       "po": [
-        20.426515000000002,
-        41.867485
+        -60.017215,
+        -40.272555000000004
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-030",
       "po": [
-        -60.092025,
-        -39.629755
+        -47.867785000000005,
+        -28.577985
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-031",
       "po": [
-        -47.6501,
-        -28.8792
+        -0.9002950000000001,
+        21.220835
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-032",
       "po": [
-        -1.27507,
-        20.70228
+        40.76525,
+        59.32751
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-033",
       "po": [
-        39.969249999999995,
-        59.20428
+        -4.04688,
+        16.52289
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-034",
       "po": [
-        -3.93438,
-        17.41301
+        -59.19963,
+        -41.80584
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-035",
       "po": [
-        -58.53942,
-        -41.01117
+        -62.62373,
+        -40.53627
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-036",
       "po": [
-        -62.38789,
-        -40.48757
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-037",
-      "po": [
-        -28.883660000000003,
-        -7.47581
+        41.479825,
+        59.245875
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-038",
       "po": [
-        -26.702479999999998,
-        -5.79461
+        -27.56197,
+        -6.44586
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-039",
       "po": [
-        56.092,
-        74.82809
+        55.447399999999995,
+        76.34353
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-040",
       "po": [
-        49.590945,
-        67.479585
+        49.25821,
+        68.06001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-041",
       "po": [
-        28.9977,
-        47.62729
+        29.780839999999998,
+        48.59342
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-042",
       "po": [
-        -54.2541,
-        -38.38622
+        -54.492695,
+        -38.180685
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-043",
       "po": [
-        -45.83976,
-        -27.38007
+        -46.26408,
+        -28.94689
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-044",
       "po": [
-        47.569829999999996,
-        69.0905
+        46.612725,
+        68.630665
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-045",
       "po": [
-        0.17136,
-        23.034979999999997
+        0.83878,
+        24.10725
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-046",
       "po": [
-        36.58502,
-        56.05456
+        37.08856,
+        57.06167
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-047",
       "po": [
-        -53.67096,
-        -32.526030000000006
+        -54.50705,
+        -33.35155
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-048",
       "po": [
-        -34.200874999999996,
-        -12.006625000000001
+        -32.994935,
+        -10.993324999999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-049",
       "po": [
-        -35.93931,
-        -16.75555
+        -35.504065,
+        -16.297005
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-050",
       "po": [
-        -42.612030000000004,
-        -22.436320000000002
+        -41.756834999999995,
+        -22.421275
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-051",
       "po": [
-        -25.815379999999998,
-        -5.823980000000001
+        -26.198394999999998,
+        -5.952515
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-052",
       "po": [
-        42.31087,
-        63.257059999999996
+        42.021274999999996,
+        62.336545
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-053",
       "po": [
-        -34.969155,
-        -17.892885
+        -34.253295,
+        -17.092375
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-054",
       "po": [
-        -46.714884999999995,
-        -28.183775
+        -47.608880000000006,
+        -27.81226
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-055",
       "po": [
-        26.42503,
-        47.44237
+        26.31349,
+        47.96011
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-056",
       "po": [
-        -25.82976,
-        -3.61491
+        -25.506245000000003,
+        -3.094675
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-057",
       "po": [
-        -54.43059,
-        -36.41445
+        -55.06441,
+        -37.75246
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-058",
       "po": [
-        -37.833330000000004,
-        -18.659010000000002
+        -38.50604,
+        -19.60568
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-059",
       "po": [
-        25.85926,
-        46.62619
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-060",
-      "po": [
-        -21.000135,
-        -0.05600500000000001
+        25.88782,
+        46.43081
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-061",
       "po": [
-        42.50579,
-        62.47068
+        42.436915,
+        63.074955
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-062",
       "po": [
-        3.322355,
-        25.189425
+        3.0672499999999996,
+        24.51193
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-063",
       "po": [
-        25.369709999999998,
-        45.08084
+        25.99881,
+        44.92414
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-064",
       "po": [
-        31.945854999999998,
-        52.104205
+        32.681195,
+        52.074695000000006
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-065",
       "po": [
-        30.357615000000003,
-        49.986435
+        30.23647,
+        50.51959
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-066",
       "po": [
-        59.724579999999996,
-        81.77777
+        60.001815,
+        81.491405
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-067",
       "po": [
-        18.21455,
-        38.93616
+        18.3352,
+        39.24534
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-068",
       "po": [
-        61.734919999999995,
-        80.24190999999999
+        40.186719999999994,
+        57.664669999999994
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-069",
       "po": [
-        -13.366715,
-        9.219775
+        33.597085,
+        53.772785
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-070",
       "po": [
-        -46.02187,
-        -24.90841
+        12.793255,
+        34.161405
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-071",
       "po": [
-        22.017055000000003,
-        42.638445000000004
+        -13.40052,
+        9.21018
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-072",
       "po": [
-        56.640765,
-        73.877575
+        21.941879999999998,
+        42.57772
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-073",
       "po": [
-        41.95127,
-        59.05464
+        57.48428,
+        74.12077
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-074",
       "po": [
-        14.617275,
-        34.050715
+        13.24877,
+        31.38734
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-075",
       "po": [
-        5.267685,
-        26.390304999999998
+        42.234,
+        57.93805
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-076",
       "po": [
-        38.819649999999996,
-        60.644349999999996
+        15.055480000000001,
+        34.92797
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-077",
       "po": [
-        -55.889275,
-        -34.586115
+        6.49422,
+        26.86105
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-078",
       "po": [
-        49.011849999999995,
-        62.55119
+        -46.022220000000004,
+        -27.455930000000002
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-079",
       "po": [
-        -31.068345,
-        -10.944795
+        38.94625,
+        60.661069999999995
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-080",
       "po": [
-        52.28124,
-        74.72071
+        -40.708705,
+        -21.574845
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-081",
       "po": [
-        -32.220420000000004,
-        -10.67007
+        -47.360285,
+        -27.095695
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-082",
       "po": [
-        8.584265,
-        30.548865
+        48.68823,
+        63.61417
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-083",
       "po": [
-        -1.02633,
-        19.72461
+        -29.701755,
+        -11.411855000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-084",
       "po": [
-        -53.85692,
-        -33.71898
+        52.57674,
+        74.26097
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-085",
       "po": [
-        43.869865,
-        64.085615
+        -31.79816,
+        -11.360850000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-086",
       "po": [
-        -40.581805,
-        -21.134425
+        8.8773,
+        29.12106
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-087",
       "po": [
-        39.200725,
-        59.621045
+        -1.32635,
+        19.942189999999997
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-088",
       "po": [
-        -58.4378,
-        -36.40225
+        -53.74221,
+        -33.42908
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-089",
       "po": [
-        -28.08082,
-        -6.24821
+        43.67016,
+        63.43904
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-090",
       "po": [
-        -42.117580000000004,
-        -24.54541
+        -39.90691,
+        -21.81654
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-091",
       "po": [
-        11.480385,
-        32.975505
+        38.977745,
+        59.121075000000005
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-092",
       "po": [
-        -34.718715,
-        -18.753025
+        -57.33234,
+        -35.81487
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-093",
       "po": [
-        11.398959999999999,
-        32.271879999999996
+        -27.26237,
+        -6.9254999999999995
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-094",
       "po": [
-        44.171965,
-        62.228545
+        -41.88394,
+        -24.58871
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-095",
       "po": [
-        57.8327,
-        72.90822
+        44.51121,
+        61.97027
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-096",
       "po": [
-        -40.58301,
-        -21.88757
+        56.88371,
+        73.40494
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-097",
       "po": [
-        14.141475,
-        35.610985
+        -31.705785000000002,
+        -11.813675
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-098",
       "po": [
-        -53.096555,
-        -30.818805
+        61.29053,
+        82.89033
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-099",
       "po": [
-        31.787045,
-        52.830965
+        -53.45433,
+        -30.898300000000003
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-100",
       "po": [
-        51.64185,
-        71.37783
+        29.875525,
+        52.439524999999996
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-101",
       "po": [
-        -13.464185,
-        8.652865
+        51.573915,
+        70.77307499999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-102",
       "po": [
-        -37.015454999999996,
-        -20.551575
+        -13.536615000000001,
+        7.1375850000000005
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-103",
       "po": [
-        58.11143,
-        78.13871
+        -36.067105,
+        -20.255905
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-104",
       "po": [
-        -41.585730000000005,
-        -19.70092
+        58.194399999999995,
+        77.43979999999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-105",
       "po": [
-        52.210715,
-        72.365005
+        -40.85568,
+        -20.77205
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-106",
       "po": [
-        45.4713,
-        64.96572
+        52.12677,
+        72.18142
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-107",
       "po": [
-        63.832915,
-        83.126745
+        45.73586,
+        64.93968000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-108",
       "po": [
-        33.314989999999995,
-        54.53342
+        63.28968,
+        82.43718000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-109",
       "po": [
-        -36.542595,
-        -17.381104999999998
+        63.5207,
+        85.4564
+      ],
+      "strefa": "LAS-W"
+    },
+    {
+      "id": "R14-PODSZYT-W-110",
+      "po": [
+        34.578869999999995,
+        54.386849999999995
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-111",
       "po": [
-        22.71067,
-        43.44435
+        -36.768364999999996,
+        -17.259835
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-112",
       "po": [
-        30.596104999999998,
-        48.110935000000005
+        22.55228,
+        43.208079999999995
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-113",
       "po": [
-        34.957209999999996,
-        53.5101
+        30.934795,
+        49.371875
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-114",
       "po": [
-        49.719125,
-        69.924415
+        27.4943,
+        47.97519
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-115",
       "po": [
-        26.403785,
-        45.904305
+        4.00423,
+        23.548509999999997
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-116",
       "po": [
-        37.60893,
-        60.1611
+        25.865165,
+        45.643615
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-117",
       "po": [
-        40.089905,
-        58.437485
+        11.508610000000001,
+        31.28927
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-118",
       "po": [
-        38.120435,
-        58.094365
+        37.848915,
+        60.623975
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-119",
       "po": [
-        36.201755,
-        58.465185
+        38.368815,
+        56.896805
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-120",
       "po": [
-        42.222865,
-        61.615615
+        -37.246855,
+        -20.064735000000002
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-121",
       "po": [
-        39.326715,
-        57.367485
+        47.06125,
+        66.11546000000001
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-122",
       "po": [
-        -37.275220000000004,
-        -19.74787
+        22.313789999999997,
+        41.19731
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-123",
       "po": [
-        48.17967,
-        66.9578
+        40.620369999999994,
+        60.25149
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-124",
       "po": [
-        -60.46746,
-        -42.627250000000004
+        -8.981580000000001,
+        13.083309999999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-125",
       "po": [
-        -31.172835,
-        -12.872315
+        16.37614,
+        37.04681
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-126",
       "po": [
-        46.65061,
-        64.15525
+        -52.507725,
+        -31.288205
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-127",
       "po": [
-        40.463945,
-        60.921655
+        18.39299,
+        40.78351
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-128",
       "po": [
-        -9.110275,
-        13.221515
+        53.76052,
+        76.44933999999999
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-129",
       "po": [
-        -59.195305,
-        -36.657795
+        14.478254999999999,
+        33.937845
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-130",
       "po": [
-        55.52551,
-        77.21596
+        35.755095,
+        57.265045
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-131",
       "po": [
-        13.689855,
-        34.601805
+        32.797925,
+        53.478855
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-132",
       "po": [
-        32.700865,
-        53.243565
+        33.42935,
+        54.4005
       ],
       "strefa": "LAS-W"
     },
     {
       "id": "R14-PODSZYT-W-133",
       "po": [
-        2.01753,
-        24.15866
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-134",
-      "po": [
-        13.556505,
-        31.843535
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-135",
-      "po": [
-        16.494004999999998,
-        37.238095
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-136",
-      "po": [
-        46.727689999999996,
-        63.41953
-      ],
-      "strefa": "LAS-W"
-    },
-    {
-      "id": "R14-PODSZYT-W-137",
-      "po": [
-        -50.53482,
-        -29.25761
+        48.17064,
+        65.18826
       ],
       "strefa": "LAS-W"
     },
@@ -15406,5 +14846,5 @@
       "sha256": "4bcd89d4da8fc44a92b0d2ae008eb6bd558eeb04784f8002cf7c4e4c47baedb2"
     }
   },
-  "notes": "W2 r13 na r8: funkcjonalne strefy, jeden sad w rzędach, dwie łąki, spokojne stawy, lasy na skrajach; duży brukowany targ Locked L2 ze sprzedawcą i towarem. Kontakt dolnej alfy, bez kolizji podstaw/dróg; W1/v3 i kamera bez zmian. Bez Unity i akceptacji wyglądu."
+  "notes": "W2 r15 na r8: czytelne kępy dwóch łąk, sad w rzędach, dwa zagajniki, miedze ze zbiorami, spokojne stawy i lasy na skrajach; targ Locked L2 ze sprzedawcą, koszami, donicami i drugim zablokowanym stoiskiem. Kontakt dolnej alfy, bez kolizji podstaw/dróg; W1/v3 i kamera bez zmian. Bez Unity i akceptacji wyglądu."
 }
