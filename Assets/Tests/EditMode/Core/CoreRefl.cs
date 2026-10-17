@@ -11,11 +11,23 @@ namespace Ogrodek.Tests.Core
 {
     // EditMode nie widzi Assembly-CSharp (jak w T13–T15), więc typy gry bierzemy przez refleksję.
     // Ten plik kompiluje się też poza Unity (szybka kontrola .NET), stąd brak zależności od UnityEngine.
+    // Pola, metody i konstruktory są wyszukiwane raz na (typ, nazwa): symulator tygodnia woła je miliony razy, a w Mono
+    // (Unity) GetMethods/GetParameters/GetField przy każdym wywołaniu robiły z 324 przebiegów T24 ponad 180 s jednego testu.
     public static class G
     {
         public const BindingFlags Inst = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         public const BindingFlags Stat = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
         static readonly Dictionary<string, Type> Types = new Dictionary<string, Type>();
+        static readonly Dictionary<(Type, string), MemberInfo> Members = new Dictionary<(Type, string), MemberInfo>();
+        static readonly Dictionary<(Type, string, BindingFlags), Overload[]> Methods = new Dictionary<(Type, string, BindingFlags), Overload[]>();
+        static readonly Dictionary<(Type, int), Overload[]> Constructors = new Dictionary<(Type, int), Overload[]>();
+
+        // Metoda albo konstruktor z typami parametrów (ref/out jak typ elementu) — to, co sprawdza Fits.
+        sealed class Overload
+        {
+            public readonly MethodBase Method; public readonly Type[] Parameters;
+            public Overload(MethodBase method) { Method = method; Parameters = method.GetParameters().Select(p => p.ParameterType.IsByRef ? p.ParameterType.GetElementType() : p.ParameterType).ToArray(); }
+        }
 
         public static Type T(string name)
         {
@@ -30,19 +42,46 @@ namespace Ogrodek.Tests.Core
             throw new AssertionException("Brak typu " + name);
         }
 
-        public static object New(string type, params object[] ctorArgs) =>
-            ctorArgs.Length == 0 ? Activator.CreateInstance(T(type), true) : Activator.CreateInstance(T(type), ctorArgs);
+        // Jak Activator.CreateInstance: publiczny konstruktor. Gdy argumenty pasują dokładnie do jedynego konstruktora o tej liczbie
+        // parametrów — wywołanie z pamięci; w innym razie (konwersje liczb, kilka kandydatów) wybiera Activator, jak dotąd.
+        // Wyjątek konstruktora wychodzi w obu drogach jako TargetInvocationException.
+        public static object New(string type, params object[] ctorArgs)
+        {
+            var created = T(type);
+            if (ctorArgs.Length == 0) return Activator.CreateInstance(created, true);
+            var key = (created, ctorArgs.Length);
+            if (!Constructors.TryGetValue(key, out var ctors))
+                Constructors[key] = ctors = created.GetConstructors(BindingFlags.Public | BindingFlags.Instance).Where(c => c.GetParameters().Length == ctorArgs.Length).Select(c => new Overload(c)).ToArray();
+            return ctors.Length == 1 && Fits(ctors[0].Parameters, ctorArgs) ? ((ConstructorInfo)ctors[0].Method).Invoke(ctorArgs) : Activator.CreateInstance(created, ctorArgs);
+        }
 
         static MemberInfo Member(Type type, string name)
         {
+            if (Members.TryGetValue((type, name), out var cached)) return cached;
             for (var t = type; t != null; t = t.BaseType)
             {
                 var field = t.GetField(name, Inst | Stat | BindingFlags.DeclaredOnly);
-                if (field != null) return field;
+                if (field != null) return Members[(type, name)] = field;
                 var property = t.GetProperty(name, Inst | Stat | BindingFlags.DeclaredOnly);
-                if (property != null) return property;
+                if (property != null) return Members[(type, name)] = property;
             }
             throw new AssertionException("Brak pola " + type.Name + "." + name);
+        }
+
+        static Overload[] Overloads(Type type, string method, BindingFlags flags)
+        {
+            var key = (type, method, flags);
+            if (!Methods.TryGetValue(key, out var found))
+                Methods[key] = found = type.GetMethods(flags).Where(m => m.Name == method).Select(m => new Overload(m)).ToArray();
+            return found;
+        }
+
+        // Przeciążenie pasujące do argumentów; count = liczba dopasowań (wywołujący wymaga dokładnie jednego).
+        static MethodInfo Match(Overload[] overloads, Func<Overload, bool> fits, out int count)
+        {
+            MethodInfo match = null; count = 0;
+            foreach (var overload in overloads) if (fits(overload)) { match = (MethodInfo)overload.Method; count++; }
+            return match;
         }
 
         public static object Get(object target, string name)
@@ -66,13 +105,12 @@ namespace Ogrodek.Tests.Core
             return member is FieldInfo field ? field.GetValue(null) : ((PropertyInfo)member).GetValue(null);
         }
 
-        static bool Fits(ParameterInfo[] parameters, object[] args)
+        static bool Fits(Type[] parameters, object[] args)
         {
             if (parameters.Length != args.Length) return false;
             for (int i = 0; i < args.Length; i++)
             {
-                var type = parameters[i].ParameterType;
-                if (type.IsByRef) type = type.GetElementType();
+                var type = parameters[i];
                 if (args[i] == null) { if (type.IsValueType && Nullable.GetUnderlyingType(type) == null) return false; continue; }
                 if (!type.IsInstanceOfType(args[i])) return false;
             }
@@ -92,24 +130,24 @@ namespace Ogrodek.Tests.Core
         // Wywołanie statyczne. Przeciążenia rozróżniamy po typach argumentów.
         public static object Call(string type, string method, params object[] args)
         {
-            var found = T(type).GetMethods(Stat).Where(m => m.Name == method && Fits(m.GetParameters(), args)).ToArray();
-            if (found.Length != 1) throw new AssertionException(type + "." + method + " pasuje " + found.Length + " razy.");
-            return Invoke(found[0], null, args);
+            var found = Match(Overloads(T(type), method, Stat), o => Fits(o.Parameters, args), out int count);
+            if (count != 1) throw new AssertionException(type + "." + method + " pasuje " + count + " razy.");
+            return Invoke(found, null, args);
         }
 
         public static object CallOn(object target, string method, params object[] args)
         {
-            var found = target.GetType().GetMethods(Inst).Where(m => m.Name == method && Fits(m.GetParameters(), args)).ToArray();
-            if (found.Length != 1) throw new AssertionException(target.GetType().Name + "." + method + " pasuje " + found.Length + " razy.");
-            return Invoke(found[0], target, args);
+            var found = Match(Overloads(target.GetType(), method, Inst), o => Fits(o.Parameters, args), out int count);
+            if (count != 1) throw new AssertionException(target.GetType().Name + "." + method + " pasuje " + count + " razy.");
+            return Invoke(found, target, args);
         }
 
         // Metody z parametrem out: zwraca wynik, a args zawiera wartości out.
         public static object CallOut(string type, string method, object[] args)
         {
-            var found = T(type).GetMethods(Stat).Where(m => m.Name == method && m.GetParameters().Length == args.Length).ToArray();
-            if (found.Length != 1) throw new AssertionException(type + "." + method + " pasuje " + found.Length + " razy.");
-            try { return found[0].Invoke(null, args); }
+            var found = Match(Overloads(T(type), method, Stat), o => o.Parameters.Length == args.Length, out int count);
+            if (count != 1) throw new AssertionException(type + "." + method + " pasuje " + count + " razy.");
+            try { return found.Invoke(null, args); }
             catch (TargetInvocationException error) when (error.InnerException != null)
             {
                 System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error.InnerException).Throw();
