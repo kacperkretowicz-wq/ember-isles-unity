@@ -1,0 +1,44 @@
+{
+  "ref": "origin/tools/korpus-wpadek",
+  "commit": "a0ecd2c490499d77fcc983238d3acdec6623c4ee",
+  "pliki": {
+    "Tools/KorpusWpadek/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "Tools/KorpusWpadek/README.md": "72afe9e20776fe814f24f94be3af1754ca1438512d4ecc8df094344914779b50",
+    "Tools/KorpusWpadek/fixtures/A-stragan-obrys-beczki/csharp-0fail.txt": "e864724155117a68ddd2cdd8c1979a082dd36085df3441727f65be08813cdf1b",
+    "Tools/KorpusWpadek/fixtures/A-stragan-obrys-beczki/expected.json": "bd85a8f83fecdc4d2ab2dd622578ca797c55cec56ac2c7fe82d1b0335ca9eedc",
+    "Tools/KorpusWpadek/fixtures/A-stragan-obrys-beczki/plan.json": "52ce9a1e10372f30c02af8a318d46da079f731f8eb3ac61df4e34e9aef9097af",
+    "Tools/KorpusWpadek/fixtures/A-stragan-obrys-beczki/rejestr.json": "a4efb611271149427ac396a715929e2371d81276a8137a81f28e513cfe5ec407",
+    "Tools/KorpusWpadek/fixtures/B-w1r3-runda2/csharp-runda2.txt": "536cab4289b275e6dbee66a0f1a78227e4c9ec1d22e99d5f964c167e462ffe65",
+    "Tools/KorpusWpadek/fixtures/B-w1r3-runda2/expected.json": "527b7977b1075dfeb38b4b546f3265be368c69fe2c2e5f9254aef2663ce42ff7",
+    "Tools/KorpusWpadek/fixtures/B-w1r3-runda2/plan.json": "0aa740cb58ff624cdd27836960d4417470fd0d0ecf15991746976c326aba68ac",
+    "Tools/KorpusWpadek/fixtures/B-w1r3-runda2/rejestr.json": "e55421d66704e30dc02e56a358023b271d9367e2cf475ba6fb7b723f8d58150b",
+    "Tools/KorpusWpadek/fixtures/C-w1r3-runda1/expected.json": "a017cb97f361e37490fd1eaabb75229c11b81cb16600877edd5a553c3dbed888",
+    "Tools/KorpusWpadek/fixtures/C-w1r3-runda1/plan.json": "4f15417453b7bf041df770c53cfc0470c6ccc6a27ff5bdcaecb0e63fcd2cdac0",
+    "Tools/KorpusWpadek/fixtures/C-w1r3-runda1/rejestr.json": "e55421d66704e30dc02e56a358023b271d9367e2cf475ba6fb7b723f8d58150b",
+    "Tools/KorpusWpadek/fixtures/_baza-czysta/expected.json": "1bb16ba3e1c6f2c944e543298f2b074506e85a3baa81db0492586fdb91bca5e6",
+    "Tools/KorpusWpadek/fixtures/_baza-czysta/plan.json": "417f6ab6e679f307979db73deb760f000d3c67d0714dcf87f8341cd453a1bc69",
+    "Tools/KorpusWpadek/fixtures/_baza-czysta/rejestr.json": "e55421d66704e30dc02e56a358023b271d9367e2cf475ba6fb7b723f8d58150b",
+    "Tools/KorpusWpadek/raporty/w1-r3-fdd24a8.txt": "835c9d6ab42a449a1835faa4960cca971de8434e794ee4710240532c342c3c5a",
+    "Tools/KorpusWpadek/raporty/w2-plan-obserwacje.txt": "6f58835fa0196b6354be08e40563fa3d3a80d03e4810771c2d10cc1bd980953c",
+    "Tools/KorpusWpadek/raporty/wpadka-A-docs-plan.txt": "e38600309cb028650b302ffac3358880da60c6aef75b9145fdf2cb5125f07774",
+    "Tools/KorpusWpadek/run_corpus.py": "85b7ecc6295ff4bb217ae7b0d2e3c0ec3496f27fa2b86d7a60f4819cb43f5ce2",
+    "Tools/KorpusWpadek/tests/test_korpus.py": "23fd0872ece6757e38da65e48b1690f6599bd5bbfd3003c50e02d9e06b758353",
+    "Tools/SceneLogicLint/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "Tools/SceneLogicLint/README.md": "f215a162db8761161c746b5bbf864d09b2705cb631c57d01ee68881e94b20ce9",
+    "Tools/SceneLogicLint/scene_logic_lint.py": "8db85cc56ba5ad396f7dc2cd8610f85131889b16498a6aeb0af130de68f3ba23",
+    "Tools/SceneLogicLint/tests/test_scene_logic_lint.py": "24682dfa3428447abb1349126d3d9d711b958f35e18594cab7c84d87c2f8c794",
+    "Tools/SceneLogicLint/tests/test_zgodnosc_cs.py": "3d822087456ddda82a32e37392efe399bfeeaea826c827eb2b9b17e40482ccbb",
+    "Tools/SceneLogicLint/zgodnosc_cs.py": "35abb81b93e9e2a3c6a2acc836a87521b4e50df1025080faab96d03f7aca705d"
+  },
+  "lokalne_poprawki_r10": {
+    "Tools/SceneLogicLint/scene_logic_lint.py": {
+      "upstream_sha256": "8db85cc56ba5ad396f7dc2cd8610f85131889b16498a6aeb0af130de68f3ba23",
+      "sha256": "d1e70be8a0fe35e7e5022d09239a383f79af90b37c35a3ccf216964306cf0f37"
+    },
+    "Tools/SceneLogicLint/zgodnosc_cs.py": {
+      "upstream_sha256": "35abb81b93e9e2a3c6a2acc836a87521b4e50df1025080faab96d03f7aca705d",
+      "sha256": "49a07b937dd95f594a79cfdb68d55a40762ca1ea5cf62a683239e1d62cd3847a"
+    }
+  },
+  "opis_poprawek_r10": "Wyłącznie W2-r7-zachod z runda>=10: stragan min. 2 D od domu, front +y, klient/odnoga przy P7-zachod-laka. Pozostałe reguły i fixture upstream bez zmian."
+}

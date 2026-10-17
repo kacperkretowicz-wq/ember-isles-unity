@@ -1,0 +1,34 @@
+{
+  "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png",
+    "sha256": "7c670b0b6a244b65c4e2698e8a80a0f9ea4f55e2363f295c7fded47e1e1cacb9"
+  },
+  "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png.meta": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1.png.meta",
+    "sha256": "d17bb29e1393c10bfd346217e8d6e195e87471fb002f871cf44b9bcb932021e7"
+  },
+  "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1_shadow.png": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1_shadow.png",
+    "sha256": "7d6f1e00924ed7d130401d25f57b0804cf5a7328ccd9d255b9411726f2facaf3"
+  },
+  "Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1_shadow.png.meta": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Buildings/w4-stall-l1_shadow.png.meta",
+    "sha256": "4a7166b52db69b48ee440fee2986a57da7bf35eecee5e7ed24b99f7c92ac0a4a"
+  },
+  "Assets/ImportedEmber/Inbox/Props/lock-sign.png": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Props/lock-sign.png",
+    "sha256": "fe0faec7d83626cb1ef071310aa6cda508c9e174b32e4ba308914e45ceef5cea"
+  },
+  "Assets/ImportedEmber/Inbox/Props/lock-sign.png.meta": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Props/lock-sign.png.meta",
+    "sha256": "c2ea302aba088dc335e9ccdaf664adfcccc0f9e5abb65d264d023ad5b2001cc5"
+  },
+  "Assets/ImportedEmber/Inbox/Props/lock-sign_shadow.png": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Props/lock-sign_shadow.png",
+    "sha256": "3a60f3cf627318ac2b672632a29cea528527c3912b7f347d6da536ef2a45fe93"
+  },
+  "Assets/ImportedEmber/Inbox/Props/lock-sign_shadow.png.meta": {
+    "source": "/workspace/wt-w4-assets/Assets/ImportedEmber/Inbox/Props/lock-sign_shadow.png.meta",
+    "sha256": "01582bd7e4a3ff751289a3678ce3a3bd50dedbeeac854da73b121ceca5342c43"
+  }
+}

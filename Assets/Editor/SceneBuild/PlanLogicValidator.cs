@@ -366,6 +366,9 @@ namespace Ember.SceneBuild
         // ---------- Roadside selling bay: retained NE rule; W1-r7 explicitly selects west/NW ----------
         static void Stall(Ctx c)
         {
+            // W2 is a separate scene: coordinator r7 explicitly requires the west road.
+            // Keep the W1 NE contract and all its thresholds unchanged for every other plan.
+            if((string)c.Root["w2_budowa"]?["kontrakt"]=="W2-r7-zachod") { WestStall(c); return; }
             var stall=c.Bodies.FirstOrDefault(b=>(b.Obj.Name??"").StartsWith("Stragan")); var house=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
             if(stall==null||house==null) { if(c.State=="start") Add(c,"Stragan","G03",false,"brak straganu albo domu w planie"); return; }
             if(stall.Obj.Type=="odblokowanie")
@@ -410,6 +413,32 @@ namespace Ember.SceneBuild
             bool customerSide=(string)reservation?["brama_klientow"]==(west?"NW":"NE")&&gate!=null&&U(c,stall.Cx,stall.Cy,gate.Feet.X,gate.Feet.Y)<=(west?1.4:1)*c.Registry.HouseWidth
                 &&(!west||road=="P01"&&stall.Cx-stall.Cy<house.Cx-house.Cy);
             Add(c,"Stragan","G03 widoczny z drogi",roadDistance<=c.Registry.HouseWidth/4&&approachExists&&customerSide,$"dojście od drogi {road}: {roadDistance:0.##} u; wymagana odnoga i bliskość bramy klientów {(west?"NW (zachód)":"NE")}",stall.Cx,stall.Cy);
+        }
+
+        static void WestStall(Ctx c)
+        {
+            var s=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="S"); var h=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
+            if(s==null||h==null) { Add(c,"Stragan","W2 S/G01",false,"brak straganu lub domu"); return; }
+            var reservation=s.Obj.Raw?["rezerwacja_W4"];
+            var footprint=reservation?["footprint"] as JArray;
+            Add(c,"Stragan","W2 rezerwacja W4",footprint?.Count==2&&Math.Abs((double)footprint[0]-s.Obj.W)<1e-6&&Math.Abs((double)footprint[1]-s.Obj.H)<1e-6&&(string)reservation["front"]=="+y",
+                "podstawa W4 i front +y muszą być zapisane jawnie",s.Cx,s.Cy);
+            double dx=((s.Cx-s.Cy)-(h.Cx-h.Cy))*c.Registry.TileWidth/2;
+            bool r10=(int?)c.Root["w2_budowa"]?["runda"]>=10;
+            double houseDistance=U(c,s.Cx,s.Cy,h.Cx,h.Cy);
+            Add(c,"Stragan","W2 zachod i os domu",s.X1<h.X0&&dx<=-c.Registry.HouseWidth/2&&
+                (r10?houseDistance>=2*c.Registry.HouseWidth:houseDistance<=1.4*c.Registry.HouseWidth),
+                r10?"zachodnie pobocze, co najmniej 2 D od domu":"stragan po zachodniej stronie, poza osią domu, w promieniu 1,4 D",s.Cx,s.Cy);
+            var cl=s.Obj.Raw?["klient"] as JArray;
+            double kx=cl==null?double.NaN:(double)cl[0],ky=cl==null?double.NaN:(double)cl[1];
+            string roadId=r10?"P7-zachod-laka":"P01";
+            var road=c.Ribbons.Where(r=>r.Edge.Id.StartsWith(roadId+"/",StringComparison.Ordinal)).ToArray();
+            bool branch=c.Ribbons.Any(r=>r.Edge.Id.StartsWith("P-stall/",StringComparison.Ordinal)&&UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1)<=ReachU);
+            var gate=c.Plan.Objects.FirstOrDefault(o=>o.Id=="G-SW"&&o.Type=="brama");
+            bool contract=(string)reservation?["droga"]==roadId&&(string)reservation?["dojscie"]=="P-stall"&&(string)reservation?["brama_klientow"]=="G-SW";
+            Add(c,"Stragan","W2 zachodnia droga",contract&&gate!=null&&branch&&cl!=null&&ky>=s.Y1-.05&&road.Length>0&&road.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1))<=c.Registry.HouseWidth/4&&
+                (r10||U(c,s.Cx,s.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth),
+                "klient przed ladą, odnoga P-stall przy zapisanej zachodniej drodze",s.Cx,s.Cy);
         }
 
         // ---------- L3/L7: no two standing objects share ground ----------

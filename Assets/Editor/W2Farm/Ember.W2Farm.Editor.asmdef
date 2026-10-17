@@ -1,0 +1,1 @@
+{"name":"Ember.W2Farm.Editor","includePlatforms":["Editor"],"references":["Ember.W2Farm.Runtime","Ember.SceneBuild.Editor","Ember.Quality.DepthRule","Unity.Newtonsoft.Json"]}
