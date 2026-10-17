@@ -35,5 +35,7 @@ crashlytics-build.properties
 sysinfo.txt
 .DS_Store
 Thumbs.db
+# Python tools (all nested directories)
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
