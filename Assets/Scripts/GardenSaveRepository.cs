@@ -157,6 +157,8 @@ public sealed class GardenSaveRepository
         if (data.schema < 5) GardenProgressionRules.Ensure(data);
         // Schema 6 dokłada domenę mapy. Starszy zapis nie ma kupionych miejsc: pusta lista, pary wynikają z liczby rabat.
         if (data.schema < 6) GardenMapUnlocks.Ensure(data);
+        // Schema 7 dokłada domenę „Urządź”. Starszy zapis nie ma ozdób: pusta lista, licznik id od 1.
+        if (data.schema < 7) GardenDecor.Ensure(data);
         ParkExtraPlots(data);
         Validate(data, enforceCatalog);
         return data;
@@ -305,6 +307,11 @@ public sealed class GardenSaveRepository
             // Nieznane id (nowszy katalog) zostają w zapisie, jak nieznane plony.
             if (data.neighborOrders != null && !GardenCultivationClock.ValidTimestamp(data.neighborOrders.restUntilMs))
                 throw new FormatException("Invalid order rest.");
+        }
+        if (data.schema >= 7)
+        {
+            string decor = GardenDecor.Invalid(data.decor);
+            if (decor != null) throw new FormatException(decor);
         }
         if (data.clock != null && (!GardenCultivationClock.ValidTimestamp(data.clock.lastSimAtMs) ||
             !GardenCultivationClock.ValidTimestamp(data.clock.lastSeenAtMs) ||

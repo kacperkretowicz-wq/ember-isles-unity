@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Ogrodek.Tests.Core
 {
-    // Zapis: każde pole bieżącego schematu (6) przeżywa zapis i odczyt, migracje nie gubią domen, zepsuty plik nie wywraca gry.
+    // Zapis: każde pole bieżącego schematu (7) przeżywa zapis i odczyt, migracje nie gubią domen, zepsuty plik nie wywraca gry.
     // Uzupełnia T15 (etapy przerwania, .bak, hash) o pełne porównanie pól.
     public class CoreSaveTests
     {
@@ -78,13 +78,19 @@ namespace Ogrodek.Tests.Core
                 "weatherHistory", Make("GardenWeatherHistory", "intervals", G.Arr("GardenWeatherInterval",
                     Make("GardenWeatherInterval", "fromMs", Saves.Now - 7200000d, "toMs", Saves.Now - 3600000d, "temp", 16d, "rain", 1d, "wind", 14d, "cloud", 82d, "source", "observed-demo"),
                     Make("GardenWeatherInterval", "fromMs", Saves.Now - 3600000d, "toMs", Saves.Now, "temp", 18d, "rain", .5d, "wind", 8d, "cloud", 45d, "source", "observed-demo"))),
-                "progression", Make("GardenProgressionState", "initialized", true, "celebrated", 3, "harvestedSpecies", new[] { "daisy", "radish" }),
+                "progression", Make("GardenProgressionState", "initialized", true, "celebrated", 3, "harvestedSpecies", new[] { "daisy", "radish" },
+                    "speciesAtMs", Saves.Now - 600000d, "speciesInMoment", 1),
                 "tutorial", Make("GardenTutorialSave", "step", "sell", "welcomeLine", 1, "skipped", true, "completedAtMs", Saves.Now - 100d, "giftPlot", 1,
                     "giftUsed", true, "stepAtMs", Saves.Now - 200d, "idleDismissals", 2, "helpAsked", true, "customerWaiting", true, "saleClaimed", true,
                     "customerSpecies", "daisy", "customerQuality", "fine", "customerColor", "pink", "customerCount", 1, "customerUnit", 3,
                     "firstDayRevealed", "2026-10-16", "firstDayOpened", "2026-10-17"),
                 "map", Make("GardenMapState", "initialized", true,
                     "bought", G.Arr("GardenMapPurchase", Make("GardenMapPurchase", "id", "szklarnia-1", "atMs", Saves.Now - 9000d, "coins", 420))),
+                "decor", Make("GardenDecorState", "initialized", true, "nextId", 4L,
+                    "items", G.Arr("GardenDecorItem",
+                        Make("GardenDecorItem", "id", 1L, "type", "bench", "x", 5f, "z", 6.5f, "rot", 1, "stored", true, "coins", 150, "boughtAtMs", Saves.Now - 8000d),
+                        Make("GardenDecorItem", "id", 3L, "type", "lantern", "x", -2.5f, "z", 9.5f, "rot", 2, "stored", true, "coins", 120, "boughtAtMs", Saves.Now - 4000d)),
+                    "undo", Make("GardenDecorUndo", "kind", "move", "id", 3L, "x", 3.5f, "z", 8.5f, "rot", 3, "stored", true, "coins", 1, "atMs", Saves.Now - 3000d)),
                 "stall", Make("GardenStallSave", "pendingOperationId", "stall-9", "pendingSpecies", "daisy", "pendingQuality", "plain", "pendingColor", "white",
                     "pendingCount", 1, "pendingUnit", 2, "pendingTutorial", true, "nextOperation", 10, "buyers", 1, "buyersAtMs", Saves.Now - 60000d,
                     "receipts", G.Arr("GardenStallReceipt", Make("GardenStallReceipt", "operationId", "stall-8", "outcome", "committed", "coins", 6, "count", 2,

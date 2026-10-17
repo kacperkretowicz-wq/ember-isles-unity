@@ -305,7 +305,7 @@ namespace Ogrodek.Tests.Core
             G.Set(old, "map", G.New("GardenMapState"));
             G.Call("GardenMapUnlocks", "Ensure", old);
             Assert.That(G.Get<bool>(G.Get(old, "map"), "initialized"), Is.True);
-            Assert.That((int)G.StaticField("GardenCultivationClock", "SaveSchema"), Is.EqualTo(6));
+            Assert.That((int)G.StaticField("GardenCultivationClock", "SaveSchema"), Is.GreaterThanOrEqualTo(6), "domena mapy jest w zapisie od schema 6");
         }
 
         [Test]
