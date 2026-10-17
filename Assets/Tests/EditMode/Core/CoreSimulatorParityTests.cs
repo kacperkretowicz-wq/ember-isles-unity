@@ -16,7 +16,7 @@ namespace Ogrodek.Tests.Core
     // i w symulatorze, a potem porównuje cały zapis. Rozjazd = symulator kłamie o grze.
     public class CoreSimulatorParityTests
     {
-        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals" };
+        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals", "buyersAtMs" };
 
         static object Bed(GameObject parent, int index, string species)
         {
@@ -53,7 +53,8 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void SimulatorDoesWhatNativeGardenDoes()
         {
-            var sim = new GardenSim("zgodność", SimStrategy.Greedy, CoreThreeDaySimulationTests.Daily);
+            // Strojenie straganu: NativeGarden.SellInventory obsługuje kolejkę klientów (GardenStallDemand) — symulator w trybie Stall.
+            var sim = new GardenSim("zgodność", SimStrategy.Greedy, CoreThreeDaySimulationTests.Daily, sales: SimSales.Stall);
             var state = JsonUtility.FromJson(JsonUtility.ToJson(sim.Save), G.T("UnityGardenSave"));
             var go = new GameObject("rdzen-zgodnosc");
             go.SetActive(false);
@@ -79,13 +80,23 @@ namespace Ogrodek.Tests.Core
                     G.Call("GardenTutorial", "NotifyGiftReady", state, GardenSim.Start);
                 }
 
-                // Samouczek: prezentowa stokrotka, podlanie, zbiór, sprzedaż Basi.
+                // Samouczek: prezentowa stokrotka, podlanie, zbiór, plac targowy (krok „market”), sprzedaż Basi.
                 G.CallOn(garden, "SelectBed", 1);
                 G.CallOn(garden, "HarvestSelected"); Assert.That(sim.PlantSpecies(1, "daisy"), Is.True);
                 G.CallOn(garden, "WaterSelected"); Assert.That(sim.Water(1), Is.True);
                 Ripe(1);
                 G.CallOn(garden, "HarvestSelected"); Assert.That(sim.Harvest(1), Is.True);
+                Assert.That((G.Get<string>(G.Get(state, "tutorial"), "step"), G.Get<string>(G.Get(sim.Save, "tutorial"), "step")), Is.EqualTo(("market", "market")));
+                // Plac targowy (Kacper 16.10 22:39 i 23:40 pkt 7): samouczek otwiera go przed sprzedażą Basi — w grze NativeGarden.BuyMapUnlock,
+                // w symulatorze GardenSim.OpenMarket (to samo: GardenMapUnlocks.TryBuy + GardenTutorial.NotifyMarketOpened).
+                bool bought;
+                bool ignoredBuy = LogAssert.ignoreFailingMessages;
+                try { LogAssert.ignoreFailingMessages = true; bought = (bool)G.CallOn(garden, "BuyMapUnlock", "stragan"); }
+                finally { LogAssert.ignoreFailingMessages = ignoredBuy; }
+                Assert.That(bought, Is.True, G.Get<string>(garden, "LastStatus"));
+                Assert.That(sim.OpenMarket(), Is.True);
                 G.CallOn(garden, "PrepareStallOffer", GardenSim.Start); G.CallOn(garden, "ConfirmStallOffer"); sim.TutorialSale();
+                Assert.That((G.Get<string>(G.Get(state, "tutorial"), "step"), Saves.Coins(state)), Is.EqualTo(("done", 120 - 10 + 2)), "plac 10 monet, Basia 2 monety");
                 var afterTutorial = new List<string>();
                 Compare(sim.Save, state, "save", afterTutorial);
                 Assert.That(afterTutorial, Is.Empty, "Rozjazd po sprzedaży samouczka:\n" + string.Join("\n", afterTutorial));
@@ -111,7 +122,7 @@ namespace Ogrodek.Tests.Core
                 Assert.That(G.Get<int>(G.Get(sim.Save, "stall"), "nextOperation"), Is.EqualTo(nextOperation), "SellInventory nie otwiera oferty straganu");
                 Assert.That(G.Items(G.Get(G.Get(sim.Save, "stall"), "receipts")).Length, Is.EqualTo(receipts), "SellInventory nie tworzy paragonu");
 
-                Assert.That(Saves.Coins(state), Is.GreaterThan(120 + 2 - 4), "sprzedaż rzodkiewek coś przyniosła");
+                Assert.That(Saves.Coins(state), Is.GreaterThan(120 + 2 - 4 - 10), "sprzedaż rzodkiewek coś przyniosła (10 monet poszło na plac targowy)");
                 var differences = new List<string>();
                 Compare(sim.Save, state, "save", differences);
                 Assert.That(differences, Is.Empty, "Symulator różni się od NativeGarden:\n" + string.Join("\n", differences));

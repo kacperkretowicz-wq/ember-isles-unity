@@ -5,6 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Runtime tutorial card, idle arrow and Basia's stall. Built in code, like the audio panel.
 /// Sprzedaj confirms the quoted lot. Anuluj and Zamknij leave the basket and the coins alone.
+/// Krok „market”: przycisk „Plac targowy” kupuje plac (NativeGarden.BuyMapUnlock) — dopóki scena W2 nie ma tabliczki z kłódką.
 /// It does not edit the scene or spawn a player character.
 /// </summary>
 public sealed class GardenTutorialView : MonoBehaviour
@@ -13,7 +14,7 @@ public sealed class GardenTutorialView : MonoBehaviour
     Font font;
     GameObject root, welcome, guide, arrow, stall, parcel, doneCard;
     Text stepLabel, hintLabel, welcomeBody, arrowLabel, stallBody, parcelBody, doneBody;
-    Button skipButton, guideSkip, helpButton, welcomeNext, arrowDismiss, stallOpen, stallConfirm, stallClose, parcelOpen, doneClose;
+    Button skipButton, guideSkip, helpButton, welcomeNext, arrowDismiss, stallOpen, stallConfirm, stallClose, parcelOpen, doneClose, marketOpen;
     bool built, doneCardClosed;
     public Button SkipButton => skipButton;
     public Button GuideSkipButton => guideSkip;
@@ -23,6 +24,7 @@ public sealed class GardenTutorialView : MonoBehaviour
     public Button StallConfirmButton => stallConfirm;
     public Button StallCancelButton => stallClose;
     public Button ParcelOpenButton => parcelOpen;
+    public Button MarketOpenButton => marketOpen;
     public Text StepLabel => stepLabel;
     public int ArrowCount => arrow != null && arrow.activeSelf ? 1 : 0;
 
@@ -65,6 +67,7 @@ public sealed class GardenTutorialView : MonoBehaviour
         arrowDismiss = Button(arrow.transform, "Rozumiem", 0, -38, DismissArrow);
         stall = Card(root.transform, "Stragan", out stallBody);
         stallOpen = Button(guide.transform, "Stragan", 0, -68, () => { stall.SetActive(true); stall.transform.SetAsLastSibling(); });
+        marketOpen = Button(guide.transform, "Plac targowy", 0, -68, OpenMarket);
         stallConfirm = Button(stall.transform, "Sprzedaj", -80, -90, ConfirmSale);
         stallClose = Button(stall.transform, "Anuluj", 80, -90, CancelSale);
         Button(stall.transform, "Zamknij", 0, -160, CancelSale);
@@ -103,6 +106,9 @@ public sealed class GardenTutorialView : MonoBehaviour
             arrowLabel.text = GardenTutorial.Active(save) ? GardenTutorial.StepText(save.tutorial.step) : "";
             if (arrow.transform.parent != null) arrow.transform.SetAsLastSibling();
         }
+        bool market = GardenTutorial.WaitsForMarket(save);
+        marketOpen.gameObject.SetActive(market);
+        if (market) marketOpen.GetComponentInChildren<Text>().text = "Plac · " + GardenTutorial.CoinPhrase(GardenMapUnlocks.StallCoins);
         var preview = GardenTutorial.Preview(save);
         bool sell = active && save.tutorial.step == "sell";
         stallOpen.gameObject.SetActive(sell);
@@ -137,6 +143,7 @@ public sealed class GardenTutorialView : MonoBehaviour
         if (!built || garden == null || garden.state == null) return;
         double now = Now();
         if (GardenTutorial.NotifyGiftReady(garden.state, now)) garden.PersistTutorial();
+        if (GardenTutorial.SettleMarket(garden.state, now, garden.RuleForSpecies)) garden.PersistTutorial();
         Redraw(now);
     }
 
@@ -182,6 +189,13 @@ public sealed class GardenTutorialView : MonoBehaviour
         if (garden == null) return;
         garden.CancelStallOffer();
         if (stall != null) stall.SetActive(false);
+        Redraw(Now());
+    }
+
+    void OpenMarket()
+    {
+        if (garden == null) return;
+        garden.BuyMapUnlock(GardenMapUnlocks.StallId);
         Redraw(Now());
     }
 

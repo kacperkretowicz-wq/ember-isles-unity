@@ -4,7 +4,8 @@ using System.Globalization;
 
 /// <summary>
 /// Basic stall for version 1.0: one chosen lot, catalog price, confirm or cancel.
-/// Market saturation, the customer premium, tips, stall looks, news and the bazaar stay later.
+/// Buyers at the stall (how many lots, how many pieces per lot) live in GardenStallDemand; the game opens and confirms
+/// lots through GardenStallDemand.OpenLot/ConfirmLot. The customer premium, tips, stall looks, news and the bazaar stay later.
 /// A plain daisy therefore pays the rule price (2 coins), never the board prices 150 or 300.
 /// The tutorial sale is the quest. Its flag is stored once and is not paid again after reload.
 /// This type does not spawn a player character.
@@ -21,6 +22,10 @@ public sealed class GardenStallSave
     public bool pendingTutorial;
     public int nextOperation = 1;
     public GardenStallReceipt[] receipts;
+    // Kupcy przy straganie (GardenStallDemand): ilu czeka i od kiedy liczy się dojście następnego.
+    // −1 = zapis sprzed strojenia straganu albo nowy profil: stragan pełny (tylu kupców, ile miejsc).
+    public int buyers = -1;
+    public double buyersAtMs;
 }
 
 [Serializable]
@@ -205,6 +210,9 @@ public static class GardenStall
         ClearPending(stall);
         return new GardenStallResult(false, false, false, false, true, 0, 0, 0, null, "Sprzedaż anulowana. Plony zostały w koszyku.");
     }
+
+    /// <summary>Czy ta operacja jest już rozliczona (sprzedana albo anulowana).</summary>
+    public static bool HasReceipt(UnityGardenSave save, string operationId) => Find(save?.stall, operationId) != null;
 
     static bool SameOffer(GardenStallSave stall, string species, string quality, string color, int count, int unit, bool tutorial) =>
         !string.IsNullOrEmpty(stall.pendingOperationId) && stall.pendingTutorial == tutorial && stall.pendingSpecies == species

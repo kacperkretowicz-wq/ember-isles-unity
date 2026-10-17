@@ -4,6 +4,8 @@ using System;
 /// Four visible stages from onboarding.js: plant, water, harvest, sell.
 /// The one-time daisy gift uses GardenCultivationRules.GiftGrowMinutes (about 25 s).
 /// A normal daisy keeps the catalog 15 minutes. GardenStall confirms the sale.
+/// Etap „Sprzedaj” zaczyna się od kroku „market”: odblokuj plac targowy (GardenMapUnlocks.StallId, 10 monet), potem sprzedaż Basi
+/// (Kacper 16.10 22:39 i 23:40 pkt 7). Gdy plac już jest albo gracza na niego nie stać, krok przechodzi sam do sprzedaży.
 /// This type does not spawn a player character.
 /// </summary>
 [Serializable]
@@ -79,7 +81,7 @@ public static class GardenTutorial
         new[] { "welcome", "plant" },
         new[] { "water" },
         new[] { "wait", "harvest" },
-        new[] { "sell" }
+        new[] { "market", "sell" }
     };
 
     public static bool IsLegacy(string step)
@@ -111,6 +113,7 @@ public static class GardenTutorial
         "water" => "Sadzonka jest sucha. Dotknij „Podlej”.",
         "wait" => "Rośnie! Ta pierwsza sadzonka to prezent — zakwitnie za chwilę. Zwykłe rośliny potrzebują więcej czasu.",
         "harvest" => "Zakwitła. Dotknij rabatki i wybierz „Zbierz”.",
+        "market" => "Sąsiadka chce kupić Twój pierwszy plon. Otwórz plac targowy za " + CoinPhrase(GardenMapUnlocks.StallCoins) + " — dotknij tabliczki z kłódką.",
         "sell" => "Przy furtce czeka sąsiadka. Dotknij „Stragan” i sprzedaj jej plon za monety.",
         "done" => "Ogródek jest Twój! Sadź, podlewaj, zbieraj i sprzedawaj w swoim tempie.",
         _ => ""
@@ -186,6 +189,7 @@ public static class GardenTutorial
             if (tutorial.completedAtMs <= 0) tutorial.completedAtMs = nowMs;
             return true;
         }
+        if (tutorial.step == "market") return SettleMarket(save, nowMs, ruleFor);
         if (tutorial.step != "sell") return false;
         if (tutorial.saleClaimed)
         {
@@ -283,11 +287,36 @@ public static class GardenTutorial
         {
             if (!Advance(save, "wait", nowMs)) return false;
             Advance(save, "harvest", nowMs);
-            PrepareCustomer(save, ruleFor, nowMs);
+            SettleMarket(save, nowMs, ruleFor);
             return true;
         }
         if (step != "harvest") return false;
         if (!Advance(save, "harvest", nowMs)) return false;
+        SettleMarket(save, nowMs, ruleFor);
+        return true;
+    }
+
+    /// <summary>Krok „market”: czy samouczek czeka na odblokowanie placu targowego (tabliczka z kłódką, 10 monet).</summary>
+    public static bool WaitsForMarket(UnityGardenSave save) => Active(save) && save.tutorial.step == "market";
+
+    /// <summary>
+    /// NativeGarden.BuyMapUnlock(StallId) po udanym zakupie placu: krok „market” przechodzi do sprzedaży Basi.
+    /// Zwraca true, gdy samouczek się zmienił (trzeba zapisać).
+    /// </summary>
+    public static bool NotifyMarketOpened(UnityGardenSave save, double nowMs, Func<string, PlantRule> ruleFor) =>
+        WaitsForMarket(save) && GardenMapUnlocks.IsUnlocked(save, GardenMapUnlocks.StallId) && SettleMarket(save, nowMs, ruleFor);
+
+    /// <summary>
+    /// Krok „market” bez czekania tam, gdzie czekać nie ma na co: plac już odblokowany (np. tabliczką na mapie albo w starszym zapisie)
+    /// albo gracza na niego nie stać (wydał monety na nasiona) — wtedy Basia kupuje przy furtce jak dawniej, a plac zostaje pierwszym
+    /// celem Haliny (GardenMapUnlocks.NextGoal). Samouczek nigdy nie utyka na monetach. Wołane po zbiorze, po zakupie i co klatkę w widoku.
+    /// </summary>
+    public static bool SettleMarket(UnityGardenSave save, double nowMs, Func<string, PlantRule> ruleFor)
+    {
+        if (!WaitsForMarket(save)) return false;
+        bool open = GardenMapUnlocks.IsUnlocked(save, GardenMapUnlocks.StallId);
+        if (!open && save.coins >= GardenMapUnlocks.StallCoins) return false;
+        if (!Advance(save, "market", nowMs)) return false;
         PrepareCustomer(save, ruleFor, nowMs);
         return true;
     }
@@ -363,7 +392,8 @@ public static class GardenTutorial
         "plant" => "water",
         "water" => "wait",
         "wait" => "harvest",
-        "harvest" => "sell",
+        "harvest" => "market",
+        "market" => "sell",
         "sell" => "done",
         _ => null
     };

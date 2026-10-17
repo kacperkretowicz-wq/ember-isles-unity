@@ -100,7 +100,7 @@ namespace Ogrodek.Tests.Core
             }
             // 1.0 = 24 rabaty, dom L1–L2, szklarnia L1, 2 parcele (biblia r.10, D09, D24).
             Assert.That(Catalog.Where(e => Text(e, "release") == "1.0" && Text(e, "kind") != "para").Select(e => Text(e, "id")),
-                Is.EquivalentTo(new[] { "szklarnia-1", "dom-2", "parcela-2", "lowisko" }));
+                Is.EquivalentTo(new[] { "stragan", "szklarnia-1", "dom-2", "parcela-2", "lowisko" }), "Kacper 16.10 22:39: plac targowy jako wczesne odblokowanie");
             // Plan W2 r7: 20 działek, stopnie 7–16, razem 34 000 monet — propozycja, wydanie do decyzji.
             var lots = Catalog.Where(e => Text(e, "kind") == "dzialka").ToArray();
             Assert.That(lots.Length, Is.EqualTo(20));
@@ -142,7 +142,9 @@ namespace Ogrodek.Tests.Core
         {
             // Gra dziś: działa tylko GardenExpansion. Reszta katalogu po progu pokazuje „Wkrótce”, bez zakupu.
             var save = SaveAt(50, chapter: 13);
-            foreach (var entry in Catalog.Where(e => Text(e, "kind") != "para"))
+            // Wyjątek od 16.10 22:39: plac targowy ze straganem działa w każdej wersji gry (pierwsze odblokowanie).
+            Assert.That((State(SaveAt(1), "stragan"), Sign(SaveAt(1), "stragan")), Is.EqualTo(("Buyable", "10 monet")), "gra dziś: plac targowy od startu z tabliczką");
+            foreach (var entry in Catalog.Where(e => Text(e, "kind") != "para" && Text(e, "id") != "stragan"))
             {
                 string id = Text(entry, "id");
                 Own(save, Chain(id).Where(r => !(bool)G.Call("GardenMapUnlocks", "IsBought", save, r)).ToArray());
@@ -193,7 +195,10 @@ namespace Ogrodek.Tests.Core
                 var goal = G.Call("GardenMapUnlocks", "NextGoal", save, Build(build));
                 return goal == null ? null : G.Get<string>(goal, "id") + ":" + G.Get(goal, "state");
             }
-            Assert.That(Goal(SaveAt(1), "Plan10"), Is.EqualTo("para-08:Buyable"), "po samouczku: pierwsza para (arch §8 dzień 1)");
+            // Kacper 16.10 22:39: plac targowy to pierwsze odblokowanie — cel przed parą 7–8. Dalej kolejność #53 z kupionym placem.
+            Assert.That(Goal(CoreMapUnlockTests.SaveAt(1), "Plan10"), Is.EqualTo("stragan:Buyable"), "zaraz po starcie: plac targowy");
+            object SaveAt(int level, int beds = 6, int coins = 100000, int chapter = 0) { var opened = CoreMapUnlockTests.SaveAt(level, beds, coins, chapter); Own(opened, "stragan"); return opened; }
+            Assert.That(Goal(SaveAt(1), "Plan10"), Is.EqualTo("para-08:Buyable"), "po samouczku i placu: pierwsza para (arch §8 dzień 1)");
             Assert.That(Goal(SaveAt(1, beds: 8), "Plan10"), Is.EqualTo("para-10:Locked"), "nic do kupienia: najbliższa tabliczka");
             Assert.That(Goal(SaveAt(4, beds: 10), "Plan10"), Is.EqualTo("szklarnia-1:Locked"), "para 11–12 od stopnia 10, szklarnia od 5");
             var five = SaveAt(5, beds: 10, coins: 0);

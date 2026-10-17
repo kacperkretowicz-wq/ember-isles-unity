@@ -133,6 +133,7 @@ public class NativeGarden : MonoBehaviour
     }
     void Update()
     {
+        if(Time.unscaledTime>=nextQueueServe){nextQueueServe=Time.unscaledTime+2f;ServeStallQueue();}
         if(!cameraGesture)gardenCamera.orthographicSize=5.9f/gardenCamera.aspect;
         SetMobileSafeArea();
         float t=Time.time;
@@ -354,7 +355,13 @@ public class NativeGarden : MonoBehaviour
         foreach(var stock in state.stock){if(species!=null&&stock.species!=species)continue;var rule=RuleForSpecies(stock.species);if(rule==null)continue;foreach(var lot in stock.lots)total+=(long)GardenCropInventory.UnitPrice(rule,lot)*lot.count;}
         return total;
     }
-    public void SellInventory(){long total=InventoryValue();if(total==0){Status("Koszyk jest pusty. Najpierw zbierz dojrzałe kwiaty.");return;}if(total>int.MaxValue-state.coins){Status("Ten koszyk przekracza limit sprzedaży.");return;}foreach(var stock in state.stock)if(RuleForSpecies(stock.species)!=null){stock.lots=Array.Empty<GardenCropLot>();GardenCropInventory.Sync(stock);}story?.Record("sell",(int)total);Reward(beds[SelectedBed].root.position,(int)total);CompletedActions++;Status("Sprzedano plony za "+total+" monet.");UpdateHud();Save();}
+    // Strojenie straganu (Docs/Plan/MODEL_STRAGANU.md): stragan sprzedaje każdemu klientowi w kolejce — każdy kupuje z koszyka jedną partię,
+    // plony na bieżącą prośbę Haliny zostają. „Sprzedaj” obsługuje kolejkę od razu; poza tym gra robi to sama (ServeStallQueue w Update).
+    public void SellInventory(){EnsureStock();var sale=GardenStallDemand.ServeQueue(state,RuleForSpecies,NowMs());if(!sale.sold){Status(sale.message);return;}PaySale(sale);}
+    void PaySale(GardenStallSale sale){story?.Record("sell",sale.coins);Reward(beds[SelectedBed].root.position,sale.coins);CompletedActions++;Status(sale.message);UpdateHud();Save();}
+    float nextQueueServe;
+    // Kolejka obsługiwana automatycznie (T14, Kacper 16.10 22:36). Nie w samouczku: Basia jest jego klientką i czeka na swoją partię.
+    public bool ServeStallQueue(){if(state?.plants==null||GardenTutorial.Active(state)||!GardenStallDemand.Open(state))return false;EnsureStock();double now=NowMs();if(GardenStallDemand.Buyers(state,now)<1||InventoryValue()==0)return false;var sale=GardenStallDemand.ServeQueue(state,RuleForSpecies,now);if(!sale.sold)return false;PaySale(sale);return true;}
     public void Reward(Vector3 source,int amount)
     {
         if(amount<=0||amount>int.MaxValue-state.coins)return;
@@ -411,7 +418,7 @@ public class NativeGarden : MonoBehaviour
     IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);}
     public void ShowTab(int tab){sheet.SetActive(true);sheetPortrait.enabled=tab==4;
         if(tab==4)dialogue.text="Pani Halina\n\nDzień dobry, sąsiadzie!\nOgród kwitnie w oczach.\nCzy możesz podlać róże?";
-        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":"\nPlony: "+total+" monet\nSprzedaj opróżni koszyk plonów.");}
+        else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();int buyers=GardenStallDemand.Buyers(state,NowMs());dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":!GardenStallDemand.Open(state)?"\nPlony: "+total+" monet\n"+GardenStallDemand.ClosedText:"\nPlony: "+total+" monet\n"+GardenStallDemand.QueueText(state,NowMs())+" (każdy klient kupi jedną partię: do "+GardenStallTuning.Default.lotSize+" szt. i "+GardenStallTuning.Default.budget+" monet)."+(buyers<1?"\nNastępny za ok. "+GardenStallDemand.NextBuyerMinutes(state,NowMs())+" min.":""));}
         else if(tab==0)dialogue.text="Nasiona\n\n"+beds[SelectedBed].rule.name+"\nCena: "+beds[SelectedBed].rule.seedPrice+" monet\n\nWybierz pustą rabatkę i naciśnij Posadź, aby kupić i posadzić nasiona.";
         else if(tab==3)dialogue.text="Kronika ogrodu";
         else dialogue.text="Narzędzia\n\nDotknij rabatki, potem wybierz Podlej lub Zbierz.\n\nPodlewaj suche rabatki. Dojrzałe kwiaty możesz zebrać i sprzedać.";
@@ -490,10 +497,11 @@ public class NativeGarden : MonoBehaviour
     // Profil wersji: dziś działa tylko rozbudowa o pary rabat, reszta katalogu jest zapowiedzią „Wkrótce”.
     public GardenMapBuild MapBuild{get;set;}=GardenMapBuild.Today;
     public event Action<string> MapUnlocked;
-    public GardenMapStatus[] MapUnlocks(){EnsureStock();return GardenMapUnlocks.Describe(state,MapBuild);}
-    public GardenMapStatus MapUnlock(string id){EnsureStock();return GardenMapUnlocks.Status(state,id,MapBuild);}
+    // Z zegarem: kolejne miejsce poza parami rabat najwcześniej GardenMapUnlocks.PlaceGapHours po poprzednim (tempo miejsc).
+    public GardenMapStatus[] MapUnlocks(){EnsureStock();return GardenMapUnlocks.Describe(state,MapBuild,NowMs());}
+    public GardenMapStatus MapUnlock(string id){EnsureStock();return GardenMapUnlocks.Status(state,id,MapBuild,NowMs());}
     // Jeden bieżący cel rozwoju (Halina, HUD): co kupić albo na co czekać. Pozostałe tabliczki zostają na mapie.
-    public GardenMapStatus? MapGoal(){EnsureStock();return GardenMapUnlocks.NextGoal(state,MapBuild);}
+    public GardenMapStatus? MapGoal(){EnsureStock();return GardenMapUnlocks.NextGoal(state,MapBuild,NowMs());}
     public bool BuyMapUnlock(string id)
     {
         if(state?.plants==null)return false;
@@ -506,8 +514,12 @@ public class NativeGarden : MonoBehaviour
             if(status.state!=GardenMapUnlockState.Buyable||!expansion){Status(status.reason);return false;}
             bool expanded=expansion.Expand();Status(expansion.LastResult);if(expanded)MapUnlocked?.Invoke(entry.id);return expanded;
         }
-        var result=GardenMapUnlocks.TryBuy(state,id,MapBuild,NowMs());
-        if(result.ok){displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
+        double now=NowMs();
+        // Tempo miejsc: katalog pozwala kupić, ale od poprzedniego miejsca nie minęło PlaceGapHours — tabliczka „Za N h”.
+        if(entry!=null&&GardenMapUnlocks.Status(state,entry,MapBuild).state==GardenMapUnlockState.Buyable){var paced=GardenMapUnlocks.Status(state,entry,MapBuild,now);if(paced.state!=GardenMapUnlockState.Buyable){Status(paced.reason);return false;}}
+        var result=GardenMapUnlocks.TryBuy(state,id,MapBuild,now);
+        // Samouczek: plac targowy otwiera krok „market” → sprzedaż Basi (Kacper 16.10 23:40 pkt 7).
+        if(result.ok){GardenTutorial.NotifyMarketOpened(state,now,RuleForSpecies);displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
         Status(result.message);return result.ok;
     }
     public bool IsSpeciesUnlocked(string species){EnsureStock();return Array.IndexOf(state.unlockedSpecies,species)>=0;}
@@ -546,7 +558,10 @@ public class NativeGarden : MonoBehaviour
     }
     public void ConfirmStallOffer()
     {
-        var result = GardenStall.ConfirmPending(state, RuleForSpecies, NowMs());
+        // Partia z panelu obsługuje klienta z kolejki (GardenStallDemand); Basia z samouczka jest swoją własną klientką.
+        var result = GardenStallDemand.ConfirmLot(state, RuleForSpecies, NowMs());
+        // T14: potwierdzona partia to sprzedaż jak „Sprzedaj” — liczy się do zadania „sell” w rozdziale 2 („Bukiet na sprzedaż”).
+        if (result.committed) story?.Record("sell", result.coins);
         if (result.changed) { displayedCoins = state.coins; PersistTutorial(); }
         Status(result.message);
     }

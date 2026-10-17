@@ -86,7 +86,7 @@ namespace Ogrodek.Tests.Core
                 "map", Make("GardenMapState", "initialized", true,
                     "bought", G.Arr("GardenMapPurchase", Make("GardenMapPurchase", "id", "szklarnia-1", "atMs", Saves.Now - 9000d, "coins", 420))),
                 "stall", Make("GardenStallSave", "pendingOperationId", "stall-9", "pendingSpecies", "daisy", "pendingQuality", "plain", "pendingColor", "white",
-                    "pendingCount", 1, "pendingUnit", 2, "pendingTutorial", true, "nextOperation", 10,
+                    "pendingCount", 1, "pendingUnit", 2, "pendingTutorial", true, "nextOperation", 10, "buyers", 1, "buyersAtMs", Saves.Now - 60000d,
                     "receipts", G.Arr("GardenStallReceipt", Make("GardenStallReceipt", "operationId", "stall-8", "outcome", "committed", "coins", 6, "count", 2,
                         "species", "daisy", "quality", "fine", "color", "pink"))));
         }

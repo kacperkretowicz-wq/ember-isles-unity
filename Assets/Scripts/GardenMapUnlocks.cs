@@ -59,7 +59,8 @@ public sealed class GardenMapBuild
         this.systems = new HashSet<string>(systems ?? Array.Empty<string>(), StringComparer.Ordinal);
     }
 
-    public bool Ready(string system) => systems.Contains("*") || systems.Contains(system);
+    // Stragan (plac targowy) działa w każdej wersji gry: to jedno z pierwszych odblokowań (Kacper 16.10 22:39).
+    public bool Ready(string system) => system == GardenMapUnlocks.StallSystem || systems.Contains("*") || systems.Contains(system);
     public bool Releases(string release) => release == GardenMapUnlocks.Release10 || release == GardenMapUnlocks.ReleaseLater && postLaunch || release == GardenMapUnlocks.ReleaseUndecided && undecided;
 
     // Gra dziś: działa tylko rozbudowa o pary rabat (GardenExpansion).
@@ -104,6 +105,11 @@ public static class GardenMapUnlocks
     public const int Version = 1;
     public const string Pair = "para", Building = "budynek", Parcel = "parcela", Place = "miejsce", Lot = "dzialka";
     public const string BedsSystem = "rabaty";
+    // Stragan = osobny plac targowy, jedno z pierwszych odblokowań: tabliczka od startu, zakup w pierwszej sesji samouczka
+    // (Kacper 16.10 22:39). Bez niego przy straganie nie ma klientów (GardenStallDemand). Koszt: założenie do decyzji —
+    // mieści się w starcie #55 (12 monet), więc odblokowanie nie czeka na pierwszą sprzedaż.
+    public const string StallId = "stragan", StallSystem = "stragan";
+    public const int StallCoins = 10;
     public const string Release10 = "1.0", ReleaseLater = "po_premierze", ReleaseUndecided = "do_decyzji";
     public const int StartBeds = 6, MaxBeds = 24;
     // Kolejny poziom budynku pojawia się tyle stopni przed progiem zakupu (HAYDAY_ZASADY 32: wcześniej, nie wszystko naraz).
@@ -111,8 +117,19 @@ public static class GardenMapUnlocks
     // Halina proponuje kolejne miejsce (NextGoal) najwcześniej tyle minut gry po poprzedniej nowości — gatunku, parze, miejscu
     // (arch §8 „Tempo”: jedna nowość co 10–15 min; „inne czekają”). Reguła prezentacji dla Haliny/HUD; tabliczki zostają na mapie.
     public const int GoalPauseMinutes = 10;
+    // Tempo nowych miejsc (strojenie straganu, Docs/Plan/MODEL_STRAGANU.md §5): kolejne miejsce poza parami rabat (budynek, parcela,
+    // działka W2) najwcześniej tyle godzin zegara po poprzednim zakupie miejsca…
+    public const double PlaceGapHours = 48;
+    // …i najwyżej tyle miejsc w dowolnych 7 dniach zegara (Kacper 16.10: „2–3 nowe rzeczy w tygodniu 1”; aktywny gracz kupował 8).
+    // Sama przerwa 48 h dopuszcza 4 miejsca w tygodniu (dzień 1, 3, 5, 7) — tak kupował gracz grający 6–8 h dziennie.
+    // Reguły działają w wersjach z zegarem (Status/Describe/NextGoal z nowMs, NativeGarden.BuyMapUnlock); bez zegara — sam katalog.
+    // Plac targowy jest poza tempem (Kacper 16.10 23:40 pkt 4): otwiera go samouczek, więc nie liczy się do 3 miejsc w tygodniu,
+    // nie zaczyna przerwy 48 h i sam nigdy na nią nie czeka. Limit dotyczy miejsc po samouczku (Paced).
+    public const int PlacesPerWeek = 3;
+    public const double WeekHours = 168;
 
     const string PairSource = "cena: plan r.3.3; stopień: T24";
+    const string StallSource = "Kacper 16.10 22:39 (stragan = plac targowy, wczesne odblokowanie); koszt 10: założenie (start #55 = 12 monet)";
     const string PlanSource = "plan (biblia, arch §8) = JS ef5bec0";
     const string PlaceSource = "plan r.5 (zał.)";
     const string W2Source = "W2 r7 — propozycja do zatwierdzenia";
@@ -145,6 +162,8 @@ public static class GardenMapUnlocks
     static GardenMapUnlock[] BuildCatalog()
     {
         var list = new List<GardenMapUnlock>();
+        // Plac targowy ze straganem: stopień 1, tabliczka od startu (revealLevel 0), kupowany w pierwszej sesji.
+        list.Add(new GardenMapUnlock(StallId, Place, StallSystem, "Plac targowy", 1, StallCoins, 0, Release10, StallSource));
         // Pary rabat 7–24 na działce 1. Pierwsza widoczna od startu (arch §2: obrys G09), kolejne po zakupie poprzedniej.
         for (int count = StartBeds; count + 2 <= MaxBeds; count += 2)
         {
@@ -322,7 +341,105 @@ public static class GardenMapUnlocks
         {
             var entry = Entries[i];
             var status = Status(save, entry, build);
-            int pair = entry.kind == Pair ? 0 : 1;
+            // Stragan wyprzedza nawet pary: bez niego nie ma sprzedaży (pierwsze odblokowanie).
+            int pair = entry.id == StallId ? -1 : entry.kind == Pair ? 0 : 1;
+            (int group, int first, int second, int index) key;
+            if (status.state == GardenMapUnlockState.Buyable) key = (0, pair, entry.level, i);
+            else if (status.state == GardenMapUnlockState.Locked && Offered(entry, build)) key = (1, entry.level, pair, i);
+            else continue;
+            if (key.CompareTo(best) < 0) { best = key; goal = status; }
+        }
+        return goal;
+    }
+
+    // ---------- tempo miejsc (z zegarem) ----------
+    /// <summary>Czy zakup wpisu liczy się do tempa miejsc (przerwa 48 h i 3 miejsca w 7 dniach). Pary rabat i plac targowy — nie.</summary>
+    public static bool Paced(string id) => id != StallId && Find(id)?.kind != Pair;
+
+    // Chwile zakupów miejsc od najnowszej (pary rabat i plac targowy się nie liczą).
+    static List<double> PlaceTimes(UnityGardenSave save)
+    {
+        var times = new List<double>();
+        foreach (var purchase in save?.map?.bought ?? Array.Empty<GardenMapPurchase>())
+            if (purchase != null && Paced(purchase.id) && GardenCultivationClock.ValidTimestamp(purchase.atMs)) times.Add(purchase.atMs);
+        times.Sort((a, b) => b.CompareTo(a));
+        return times;
+    }
+
+    /// <summary>Chwila ostatniego zakupu miejsca liczonego do tempa (bez par rabat i placu targowego). 0 = jeszcze żadnego.</summary>
+    public static double LastPlaceAtMs(UnityGardenSave save)
+    {
+        var times = PlaceTimes(save);
+        return times.Count == 0 ? 0 : times[0];
+    }
+
+    // Kolejne miejsce: PlaceGapHours po ostatnim i nie wcześniej, niż najstarsze z PlacesPerWeek ostatnich skończy 7 dni.
+    static (double next, bool week) NextPlace(UnityGardenSave save)
+    {
+        var times = PlaceTimes(save);
+        if (times.Count == 0) return (0, false);
+        double next = times[0] + PlaceGapHours * 3600000d;
+        bool week = false;
+        if (times.Count >= PlacesPerWeek && times[PlacesPerWeek - 1] + WeekHours * 3600000d > next)
+        {
+            next = times[PlacesPerWeek - 1] + WeekHours * 3600000d;
+            week = true;
+        }
+        return (Math.Min(GardenCultivationClock.MaxTimestampMs, next), week);
+    }
+
+    /// <summary>Od kiedy można kupić kolejne miejsce (0 = od razu).</summary>
+    public static double NextPlaceAtMs(UnityGardenSave save) => NextPlace(save).next;
+
+    /// <summary>Godziny do kolejnego miejsca (0 = można). Zegar cofnięty przed ostatni zakup nie wydłuża czekania ponad jeden okres.</summary>
+    public static int PlaceWaitHours(UnityGardenSave save, double nowMs)
+    {
+        double next = NextPlaceAtMs(save);
+        if (next <= 0 || !GardenCultivationClock.ValidTimestamp(nowMs) || nowMs >= next) return 0;
+        double wait = Math.Min(next - nowMs, next - LastPlaceAtMs(save));
+        return Math.Max(1, (int)Math.Ceiling(wait / 3600000d));
+    }
+
+    /// <summary>Stan wpisu z tempem miejsc: miejsce „do kupienia” czeka jako „Za N h”, dopóki nie minie przerwa po poprzednim miejscu.
+    /// Pary rabat i plac targowy nie czekają (Paced).</summary>
+    public static GardenMapStatus Status(UnityGardenSave save, GardenMapUnlock entry, GardenMapBuild build, double nowMs)
+    {
+        var status = Status(save, entry, build);
+        if (status.state != GardenMapUnlockState.Buyable || !Paced(entry.id)) return status;
+        int hours = PlaceWaitHours(save, nowMs);
+        if (hours == 0) return status;
+        string reason = NextPlace(save).week
+            ? "w ostatnich 7 dniach ogród dostał już " + PlacesPerWeek + " nowe miejsca. Kolejne miejsce za ok. " + hours + " h."
+            : "ogród urządza jeszcze poprzednie miejsce. Kolejne miejsce za ok. " + hours + " h.";
+        return new GardenMapStatus(entry.id, GardenMapUnlockState.Locked, "Za " + hours + " h", entry.name + ": " + reason, false, 0);
+    }
+
+    public static GardenMapStatus Status(UnityGardenSave save, string id, GardenMapBuild build, double nowMs)
+    {
+        var entry = Find(id);
+        return entry == null ? new GardenMapStatus(id, GardenMapUnlockState.Hidden, "", "Nie ma takiego miejsca.", false, 0) : Status(save, entry, build, nowMs);
+    }
+
+    public static GardenMapStatus[] Describe(UnityGardenSave save, GardenMapBuild build, double nowMs)
+    {
+        var list = new GardenMapStatus[Entries.Length];
+        for (int i = 0; i < Entries.Length; i++) list[i] = Status(save, Entries[i], build, nowMs);
+        return list;
+    }
+
+    /// <summary>Jeden cel Haliny z tempem miejsc: ta sama kolejność co NextGoal, ale czekające miejsce jest celem „Za N h”, nie zakupem.</summary>
+    public static GardenMapStatus? NextGoal(UnityGardenSave save, GardenMapBuild build, double nowMs)
+    {
+        if (save == null) throw new ArgumentNullException(nameof(save));
+        build ??= GardenMapBuild.Today;
+        GardenMapStatus? goal = null;
+        (int group, int first, int second, int index) best = (int.MaxValue, 0, 0, 0);
+        for (int i = 0; i < Entries.Length; i++)
+        {
+            var entry = Entries[i];
+            var status = Status(save, entry, build, nowMs);
+            // Stragan wyprzedza nawet pary: bez niego nie ma sprzedaży (pierwsze odblokowanie).
+            int pair = entry.id == StallId ? -1 : entry.kind == Pair ? 0 : 1;
             (int group, int first, int second, int index) key;
             if (status.state == GardenMapUnlockState.Buyable) key = (0, pair, entry.level, i);
             else if (status.state == GardenMapUnlockState.Locked && Offered(entry, build)) key = (1, entry.level, pair, i);

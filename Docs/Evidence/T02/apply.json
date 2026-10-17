@@ -62,7 +62,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/table[1]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1297910490-0",
       "field": "localScale",
-      "proposed": "renderer height 1,1",
+      "proposed": "renderer height 1.1",
       "status": "skipped",
       "reason": "protected object/descendant/ancestor"
     },
@@ -94,7 +94,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/chair[2]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-911178066-0",
       "field": "localScale",
-      "proposed": "renderer height 0,85",
+      "proposed": "renderer height 0.85",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -246,7 +246,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-left[8]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-723836243-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -278,7 +278,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-back[9]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-946187137-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -310,7 +310,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-right[10]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-423879667-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -342,7 +342,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-far-right[11]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1361093768-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -542,7 +542,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-south-east[19]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1076627489-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -574,7 +574,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-south-west[20]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1651169300-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -606,7 +606,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-north-east[21]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-710057995-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -734,7 +734,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/tree-fore[26]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-213918096-0",
       "field": "localScale",
-      "proposed": "renderer height 2,4",
+      "proposed": "renderer height 2.4",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -766,7 +766,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Domek · house-l2-default · 7 oryginalnych warstw[27]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1754052525-0",
       "field": "localScale",
-      "proposed": "renderer height 3,8",
+      "proposed": "renderer height 3.8",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -1134,7 +1134,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Studnia · oryginalny zasób A5-04[40]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1690935236-0",
       "field": "localScale",
-      "proposed": "renderer height 1,1",
+      "proposed": "renderer height 1.1",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
@@ -1190,7 +1190,7 @@
       "target": "/Mój Ogródek · oryginalne sprite’y Ember Isles[0]/Świat 2.5D[0]/Latarnia przy ganku[43]",
       "id": "GlobalObjectId_V1-2-2f0eaffb69d529f46abc4f1c3163db42-1008458340-0",
       "field": "localScale",
-      "proposed": "renderer height 0,75",
+      "proposed": "renderer height 0.75",
       "status": "skipped",
       "reason": "legacy Apply blocked pending owner T02 acceptance"
     },
