@@ -4,6 +4,7 @@
 > **Przygotował:** Grok Bot (executor koordynacji). Dokument tylko **zbiera** stan i decyzje. Niczego tu nie zmieniono ani nie rozstrzygnięto.
 > **Sekretów tu nie ma.** Są tylko nazwy katalogów kont i zmiennych. Nigdy nie czytaj ani nie wypisuj `auth.json`, `.credentials*`, `*.env`, `hosts.yml`, keyringów itp.
 > **Oznaczenia:** ✅ zweryfikowane w plikach, `gh` lub `ps` w trakcie pisania; ⚠️ **NIEZWERYFIKOWANE** (z dziennika, pamięci albo starego pliku, nie dało się potwierdzić).
+> **Kopia w repo:** `Docs/Handoff/PRZEKAZANIE_2026-10-17.md`, gałąź `docs/przekazanie-2026-10-17`, draft PR #60 (tylko dokumentacja, nie scalać bez potrzeby; worktree `/workspace/wt-docs-przekazanie`, sparse checkout tylko `Docs/Handoff`).
 > **Do aktualizacji o 10:30:** sekcje 1, 5 (procenty limitów), 6 i 7 (patrz sekcja 8).
 
 ---
@@ -26,7 +27,7 @@
 ## 1. Streszczenie stanu (17.10, ok. 03:00)
 
 - **Projekt:** przytulna mobilna gra ogrodnicza 2D „Mój Ogródek / Ember Isles”. To port z three.js do **Unity 6000.6.5f1** w stylu Hay Day (Hay Day daje układ i skalę, nasze referencje styl i kolory, Cats & Soup animacje). Repo: prywatne `github.com/kacperkretowicz-wq/ember-isles-unity`. ✅
-- **main = `0af8ecd`** (16.10 19:31, merge #49). Od 19:32 16.10 nic nie scalono. ✅ Otwartych PR: **24**. ✅
+- **main = `0af8ecd`** (16.10 19:31, merge #49). Od 19:32 16.10 nic nie scalono. ✅ Otwartych PR: **24** w chwili sprawdzania, teraz 25 z draftem #60 tego dokumentu. ✅
 - **Kacper odrzucił wygląd 16.10 o 22:36:** W1 (#40) jest lepszy, ale nieprzyjęty, a W2 (#54, wtedy r11) nieprzyjęty. W nocy trwają rundy poprawek:
   - **W1:** r8 i r9 wypchnięte do #40, head `6928608` (02:18): lint 0 FAIL, render 452/0, EditMode 156/0. ✅ Brak odbioru wizualnego r9 przez koordynatora i brak kolejnej rundy. W1 stoi od ok. 02:18.
   - **W2:** r12–r15 wypchnięte do #54, head `1edfc10` (02:16): EditMode 75/75, odbiór 0 FAIL, trawa 47,76%. ✅ **r16 przerwał limit konta** (`.codex2`). Odbiór r16 pada na `layout_r16.py` („Nie można podłączyć P-r16-pasieka”). Zmiany r16 są **niezacommitowane** w `/workspace/wt-w2-budowa` (119 pozycji w `git status`). Poprawka r16b jest zaplanowana na 04:07. ✅
