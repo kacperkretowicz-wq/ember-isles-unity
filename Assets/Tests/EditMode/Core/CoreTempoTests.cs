@@ -31,6 +31,8 @@ namespace Ogrodek.Tests.Core
         public const int FirstHourMaxEvents = FirstHourMaxMoments * 2;
         // arch §8 „Nie otwieramy kilku nowości naraz”: najwyżej 3 nowe rzeczy (gatunki, pary) w jednej chwili; sam awans ich nie dokłada.
         public const int MaxNoveltiesAtOnce = 3;
+        // Kacper 16.10 23:40 pkt 6: najwyżej 2 nowe gatunki w jednej chwili — przez cały tydzień, u każdego gracza (GardenProgressionRules.PaceDiscoveries).
+        public const int MaxSpeciesAtOnce = 2;
         // arch §8 „Rytm po trzecim dniu”: tydzień 1 = 1–2 pary rabat (8–10 rabat).
         public const int Week1MinBeds = 8, Week1MaxBeds = 10;
         // arch §8 dzień 3: „poziomu 5 nie obiecujemy w dniu 3” i szklarnia (poz. 5) dopiero w dniu 3 → poziom 5 nie w dniu 1.
@@ -81,6 +83,11 @@ namespace Ogrodek.Tests.Core
             var inRange = sim.Novelties.Where(n => n.Kind != "poziom" && n.ActiveMinute > fromMinute && n.ActiveMinute <= toMinute).ToArray();
             return inRange.Length == 0 ? 0 : inRange.GroupBy(n => n.ActiveMinute).Max(g => g.Count());
         }
+        public static int SpeciesAtOnce(GardenSim sim, int fromMinute = 0, int toMinute = int.MaxValue)
+        {
+            var inRange = sim.Novelties.Where(n => n.Kind == "gatunek" && n.ActiveMinute > fromMinute && n.ActiveMinute <= toMinute).ToArray();
+            return inRange.Length == 0 ? 0 : inRange.GroupBy(n => n.ActiveMinute).Max(g => g.Count());
+        }
         public static double MedianGap(GardenSim sim, int fromMinute, int toMinute)
         {
             var moments = new List<int> { fromMinute };
@@ -113,6 +120,15 @@ namespace Ogrodek.Tests.Core
             if (firstHourEvents > FirstHourMaxEvents) list.Add(variant.Name + ": " + firstHourEvents + " zdarzeń w 1. godzinie (tolerancja testu ≤ " + FirstHourMaxEvents + ")");
             int burst = MaxAtOnce(sim, start, FirstHours);
             if (burst > MaxNoveltiesAtOnce) list.Add(variant.Name + ": " + burst + " nowości naraz (cel ≤ " + MaxNoveltiesAtOnce + ")");
+            // T24 (Kacper 16.10 23:40 pkt 6): gatunki odkrywane najwyżej po 2 w jednej chwili, przez cały przebieg (także po nocy offline).
+            int species = SpeciesAtOnce(sim);
+            if (species > MaxSpeciesAtOnce) list.Add(variant.Name + ": " + species + " nowe gatunki naraz (cel ≤ " + MaxSpeciesAtOnce + ")");
+            // T24 (Kacper 16.10 23:40 pkt 5): co najmniej 8 chwil z nowością w pierwszych 3 h — u każdego gracza, nie tylko rozsądnego.
+            if (!variant.Reasonable && sim.ActiveMinutes >= FirstHours)
+            {
+                int moments = Moments(sim, start, FirstHours).Length;
+                if (moments < MinMoments) list.Add(variant.Name + ": " + moments + " chwil z nowością do " + FirstHours + " min gry (cel ≥ " + MinMoments + ")");
+            }
             int level5 = DayOf(sim, "level5");
             if (level5 < Level5EarliestDay) list.Add(variant.Name + ": poziom 5 w dniu " + level5 + " (cel: nie w dniu 1)");
             int beds = EndOfDay(sim, Days).Beds;

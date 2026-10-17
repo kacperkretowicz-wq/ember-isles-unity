@@ -73,10 +73,10 @@ Tabela jest generowana przez test `CoreEconomyModelTests.WritesTheModelTable` z 
 | Szczypiorek (`chives`) | tak | bylina | 18 | 9.9 | 2.2 | 7 | 3–6 → **2–3** | 3 | 13.5 → **7.5** | 7.3 | 1.84 | ~8 → 1 | 4 → **16** | — |
 | Ogórek Gruntowy (`cucumber`) | tak | jednoroczna | 25 | 25 | 3.5 | 8 → **6** | 3–6 → **2–4** | 4 | 18 → **12** | 11.7 | 1.54 | ~8 → 1 | 5 → **20** | — |
 | Bazylia Wołowa (`basil`) | tak | jednoroczna | 26 | 26 | 3.6 | 9 → **6** | 2–5 → **2–3** | 5 | 17.5 → **12.5** | 11.9 | 1.47 | ~8 → 1 | 7 → **28** | 2 |
-| Sałata (`lettuce`) | tak | jednoroczna | 30 | 30 | 3.9 | 6 | 2–3 | 6 | 15 | 12.8 | 1.17 | ~8 → 1 | 8 → **32** | — |
-| Aksamitka (`marigold`) | tak | jednoroczna | 36 | 36 | 4.2 | 6 | 2–4 | 4 | 12 | 14 | 0.86 | ~8 → 1 | 10 → **40** | — |
-| Żonkil (`daffodil`) | tak | jednoroczna | 120 | 120 | 7.8 | 12 | 3–5 | 6 | 24 | 25.6 | 0.94 | ~12 → 3 | 13 → **52** | — |
-| Rumianek (`chamomile`) | tak | jednoroczna | 30 | 30 | 3.9 | 5 | 3–5 | 3 | 12 | 12.8 | 0.94 | ~8 → 1 | 15 → **60** | — |
+| Sałata (`lettuce`) | tak | jednoroczna | 30 | 30 | 3.9 | 6 | 2–3 | 6 | 15 | 12.8 | 1.17 | ~8 → 1 | 8 → **32** | **3** |
+| Aksamitka (`marigold`) | tak | jednoroczna | 36 | 36 | 4.2 | 6 | 2–4 | 4 | 12 | 14 | 0.86 | ~8 → 1 | 10 → **40** | **3** |
+| Żonkil (`daffodil`) | tak | jednoroczna | 120 | 120 | 7.8 | 12 | 3–5 | 6 | 24 | 25.6 | 0.94 | ~12 → 3 | 13 → **52** | **3** |
+| Rumianek (`chamomile`) | tak | jednoroczna | 30 | 30 | 3.9 | 5 | 3–5 | 3 | 12 | 12.8 | 0.94 | ~8 → 1 | 15 → **60** | **3** |
 | Bratek (`pansy`) | tak | jednoroczna | 90 | 90 | 6.7 | 10 | 3–6 | 4 | 18 | 22.1 | 0.81 | ~8 → 2 | 20 → **80** | — |
 | Mięta Pieprzowa (`mint`) | tak | bylina | 60 | 33 | 4.1 | 12 | 3–6 → **2–3** | 5 | 22.5 → **12.5** | 13.4 | 1.68 | ~8 → 1 | 20 → **80** | 3 |
 | Koper Ogrodowy (`dill`) | — | jednoroczna | 65 | 65 | 5.7 | 14 → **9** | 3–5 → **2–4** | 6 | 24 → **18** | 18.8 | 1.28 | ~12 → 2 | 23 → **92** | 3 |
@@ -151,6 +151,10 @@ Nowy wariant „co jeśli” działa tylko w symulatorze: przy 90 min/dzień daj
 ## 9. Jak zmieniać balans
 
 Jedno miejsce: `GardenEconomyModel`. Kurs Mądrości (`WisdomPerD`) przesuwa wszystkie awanse, `UnlockHarvestFactor` — odkrycia, `PairLevels` — rozbudowę, tabela `Table` — pojedyncze gatunki. Po każdej zmianie: testy `CoreEconomyModelTests` (kurs, brak „wyjątkowej uprawy”, każda zmiana ma powód) i `CoreTempoTests` (tempo tygodnia; FAIL, gdy wraca stan sprzed T24). Raport symulacji zapisuje się do `OGRODEK_SIM_OUT`.
+
+## 9a. Tempo odkryć gatunków (T24, 17.10.2026 — decyzje Kacpra 16.10 23:40 pkt 5–6)
+
+Pogrubiony stopień 3 przy sałacie, aksamitce, żonkilu i rumianku w tabeli §5 to **druga droga odkrycia** (`GardenEconomyModel.DiscoveryLevels`): „albo próg zbiorów, albo stopień 3”. Progi zbiorów bez zmian. Do tego reguła prezentacji w `GardenProgressionRules.PaceDiscoveries`: najwyżej 2 nowe gatunki w jednej chwili, gatunki gotowe do odkrycia czekają w kolejce i wychodzą po jednym najwcześniej 10 min po poprzednim odkryciu; gatunek z prezentu awansu przychodzi z awansem, a awans otwiera kolejkę. Wynik i przegląd wariantów: `Docs/Tests/SYMULACJA_ODKRYCIA.md` (288 przebiegów, każdy gracz ≥ 8 chwil z nowością w pierwszych 3 h, ≤ 2 gatunki naraz). Strażnik tempa `CoreTempoTests.Violations` sprawdza teraz ≥ 8 chwil u każdego gracza (nie tylko rozsądnego) i ≤ 2 gatunki naraz przez cały tydzień.
 
 ## 10. Pytania do Kacpra (tak/nie)
 

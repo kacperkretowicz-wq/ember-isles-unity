@@ -16,7 +16,7 @@ namespace Ogrodek.Tests.Core
     // i w symulatorze, a potem porównuje cały zapis. Rozjazd = symulator kłamie o grze.
     public class CoreSimulatorParityTests
     {
-        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals", "buyersAtMs" };
+        static readonly string[] TimeFields = { "plantedAtMs", "atMs", "stepAtMs", "completedAtMs", "harvestedAtMs", "lastSimAtMs", "lastSeenAtMs", "createdAt", "intervals", "buyersAtMs", "speciesAtMs" };
 
         static object Bed(GameObject parent, int index, string species)
         {

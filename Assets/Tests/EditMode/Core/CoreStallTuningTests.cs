@@ -436,25 +436,18 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void TempoGuardHoldsWithTheTunedStall()
         {
-            // Strażnik tempa #48 (CoreTempoTests.Violations) na wszystkich przebiegach po strojeniu.
-            // Wyjątek: rozrzutny 135 min — w 65. min gry jeden zbiór kilku stokrotek naraz przekracza dwa progi zbiorów
-            // (szczypiorek 16, ogórek 20) w tej samej chwili, w której stopień 3 odkrywa miętę i koper. To 4 gatunki naraz z progów T24,
-            // bez pary i bez miejsca. Opis i pytanie: Docs/Tests/SYMULACJA_STRAGAN.md §6.
-            // Od 16.10 22:50 (plac targowy jako odblokowanie, start #55) ten sam zbieg ma też gracz 30 min ze startem 12 monet
-            // (D2 09:00 po nocy: szczypiorek, ogórek, mięta, koper). Dopuszczony jest tylko ten jeden zestaw 4 gatunków.
-            var known4 = new[] { "chives", "cucumber", "dill", "mint" };
+            // Strażnik tempa #48 (CoreTempoTests.Violations) na wszystkich przebiegach po strojeniu — bez wyjątków.
+            // Do 16.10 test dopuszczał znany zbieg 4 gatunków naraz (szczypiorek, ogórek, mięta, koper z progów T24) u rozrzutnego 135 min
+            // i u gracza 30 min ze startem #55. Tempo odkryć T24 (GardenProgressionRules.PaceDiscoveries, Kacper 16.10 23:40 pkt 6)
+            // usuwa ten zbieg: najwyżej 2 gatunki naraz w każdym przebiegu (Docs/Tests/SYMULACJA_ODKRYCIA.md).
             var problems = AllAfter.SelectMany(run => CoreTempoTests.Violations(run.TempoVariant)).ToList();
-            var known = problems.Where(p => p.EndsWith(": 4 nowości naraz (cel ≤ 3)", StringComparison.Ordinal)).ToList();
+            Assert.That(problems, Is.Empty, string.Join("\n", problems));
             foreach (var run in AllAfter)
             {
                 var bursts = run.Sim.Novelties.Where(n => n.Kind != "poziom" && n.ActiveMinute <= CoreTempoTests.FirstHours).GroupBy(n => n.ActiveMinute).Where(g => g.Count() > CoreTempoTests.MaxNoveltiesAtOnce).ToList();
-                foreach (var burst in bursts)
-                    Assert.That((burst.All(n => n.Kind == "gatunek"), string.Join(",", burst.Select(n => n.Id).OrderBy(id => id, StringComparer.Ordinal))), Is.EqualTo((true, string.Join(",", known4))),
-                        run.Sim.Name + ": " + string.Join(", ", burst.Select(n => n.Kind + " " + n.Id)));
+                Assert.That(bursts, Is.Empty, run.Sim.Name);
+                Assert.That(CoreTempoTests.SpeciesAtOnce(run.Sim), Is.LessThanOrEqualTo(CoreTempoTests.MaxSpeciesAtOnce), run.Sim.Name);
             }
-            Assert.That(problems.Except(known), Is.Empty, string.Join("\n", problems.Except(known)));
-            // Rozsądny gracz ma pełny rytm planu (8–14 chwil do 180 min, poziom 5 w dniach 2–4, 8–10 rabat) we wszystkich profilach.
-            foreach (var run in AllAfter.Where(r => r.Player.Reasonable)) Assert.That(CoreTempoTests.Violations(run.TempoVariant), Is.Empty, run.Sim.Name);
         }
 
         [Test]
@@ -495,11 +488,11 @@ namespace Ogrodek.Tests.Core
                 Assert.That(Bought(after).Any(e => e.Id == "szklarnia-1"), Is.True, after.Name + ": szklarnia w tygodniu 1");
                 if (run.player != "30 min dziennie") Assert.That(Bought(after).Any(e => e.Id == "dom-2"), Is.True, after.Name + ": dworek w tygodniu 1");
                 Assert.That(HalinaShare(after), Is.LessThanOrEqualTo(1 / 3d), after.Name);
-                // Strażnik tempa #48: na innych seedach rozsądny gracz ma 7 chwil z nowością do 180 min (cel 8–14) — granica opisana
-                // w SYMULACJA_STRAGAN.md §6 (przegląd 8 kandydatów × 6 seedów: każdy ma seedy z 7 chwilami). Nic poza tym jednym naruszeniem.
+                // Strażnik tempa #48 bez wyjątków. Do 16.10 rozsądny gracz miał tu 7 chwil z nowością do 180 min na 5 z 6 seedów (cel 8–14);
+                // Kacper 16.10 23:40 pkt 5: progu nie obniżamy — naprawa przez tempo odkryć T24 (Docs/Tests/SYMULACJA_ODKRYCIA.md).
                 bool reasonable = run.player.StartsWith("rozsądny", StringComparison.Ordinal);
                 var tempo = CoreTempoTests.Violations(new CoreTempoTests.Variant(after.Name, after, reasonable, run.player.Contains("135") ? CoreTempoTests.Week1MaxBeds + 2 : CoreTempoTests.Week1MaxBeds));
-                Assert.That(tempo.Where(v => !(reasonable && v.EndsWith(": 7 chwil z nowością do 180 min gry (cel 8–14)", StringComparison.Ordinal))), Is.Empty, after.Name);
+                Assert.That(tempo, Is.Empty, after.Name);
                 if (reasonable) Assert.That(CoreTempoTests.DayOf(after, "level5"), Is.EqualTo(3), after.Name + ": stopień 5 w dniu 3 (plan: „w okolicy dnia 3”)");
             }
         }

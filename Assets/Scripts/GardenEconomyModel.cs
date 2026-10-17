@@ -77,6 +77,23 @@ public static class GardenEconomyModel
     // kolejność odkryć z planu bez zmian. Przy 6–10 rabatach plan odsłaniał 28 gatunków w 1,5–3 h gry.
     public const int UnlockHarvestFactor = 4, MaxUnlockHarvests = 899;
 
+    // ---------- 5a. Tempo odkryć: druga droga „ALBO stopień” dla wczesnych gatunków (T24, Kacper 16.10 23:40 pkt 5–6) ----------
+    // Progi zbiorów zostają (plan × 4). Czterem wczesnym gatunkom dochodzi stopień 3 — reguła „zbiory ALBO stopień” bez zmian (biblia r.3.2).
+    // Gracz sadzący długie uprawy ma mało zbiorów (rozrzutny: 33–45 w pierwszych 3 h zamiast ~95) i bez tej drogi po 95. minucie gry
+    // nie miał nic do odkrycia (5–6 chwil z nowością). Po stopniu 3 czeka na niego kolejka, a GardenProgressionRules.PaceDiscoveries
+    // wydaje z niej jeden gatunek co 10 min. Przegląd 288 przebiegów (4 wersje gry × 6 graczy × 6 seedów × start 120/12 monet):
+    // każdy ma ≥ 9 chwil z nowością w pierwszych 3 h, żadna chwila nie ma 3+ gatunków (Docs/Tests/SYMULACJA_ODKRYCIA.md).
+    static readonly (string id, int level, string reason)[] DiscoveryLevels =
+    {
+        ("lettuce", 3, "tempo odkryć: albo 32 zbiory, albo stopień 3 (gracz z długimi uprawami ma kolejkę po stopniu 3)"),
+        ("marigold", 3, "tempo odkryć: albo 40 zbiorów, albo stopień 3"),
+        ("daffodil", 3, "tempo odkryć: albo 52 zbiory, albo stopień 3"),
+        ("chamomile", 3, "tempo odkryć: albo 60 zbiorów, albo stopień 3"),
+    };
+    static int? DiscoveryLevel(string id){foreach(var row in DiscoveryLevels)if(row.id==id)return row.level;return null;}
+    static string DiscoveryReason(string id){foreach(var row in DiscoveryLevels)if(row.id==id)return row.reason;return null;}
+    public static string[] DiscoveryLevelSpecies{get{var ids=new string[DiscoveryLevels.Length];for(int i=0;i<ids.Length;i++)ids[i]=DiscoveryLevels[i].id;return ids;}}
+
     // ---------- 6. Tabela gatunków: plan → T24 ----------
     // Tylko pola, które zmieniamy. Brak wpisu = liczba z planu. Poza zakresem 1–10 zmieniamy wyłącznie progi zbiorów.
     sealed class Tuning
@@ -161,7 +178,7 @@ public static class GardenEconomyModel
         ById.TryGetValue(source.id, out var row);
         // GardenProgressionRules.Eligible traktuje próg ≥ 900 jako „nigdy” (znacznik gatunków fabularnych).
         int harvests = (int)Math.Min(MaxUnlockHarvests, (long)source.harvests * UnlockHarvestFactor);
-        int level = row?.level ?? source.level;
+        int level = DiscoveryLevel(source.id) ?? row?.level ?? source.level;
         if (harvests == source.harvests && level == source.level) return source;
         return new GardenSpeciesUnlock(source.id, source.name, source.group, harvests, level, source.greenhouse, source.dewPrice, source.storyOnly, source.supportedGround);
     }
@@ -184,7 +201,7 @@ public static class GardenEconomyModel
         {
             var tuned = Unlock(source);
             if (tuned.harvests != source.harvests) list.Add(new GardenEconomyChange(source.id, "unlockHarvests", source.harvests, tuned.harvests, "próg zbiorów × " + UnlockHarvestFactor));
-            if (tuned.level != source.level) list.Add(new GardenEconomyChange(source.id, "reqLevel", source.level, tuned.level, ById.TryGetValue(source.id, out var row) ? row.reason : ""));
+            if (tuned.level != source.level) list.Add(new GardenEconomyChange(source.id, "reqLevel", source.level, tuned.level, DiscoveryReason(source.id) ?? (ById.TryGetValue(source.id, out var row) ? row.reason : "")));
         }
         return list.ToArray();
     }

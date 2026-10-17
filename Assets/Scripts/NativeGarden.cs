@@ -64,7 +64,7 @@ public class NativeGarden : MonoBehaviour
     public void AddCarePoints(int points){GardenProgressionRules.Ensure(state);state.carePoints=(int)Math.Min(int.MaxValue,(long)state.carePoints+Math.Max(0,points));CheckProgression();}
     public void CheckProgression(bool announce=true)
     {
-        EnsureStock();var changed=GardenProgressionRules.Advance(state);if(!changed.Changed)return;LastProgression=changed;
+        EnsureStock();var changed=GardenProgressionRules.Advance(state,NowMs());if(!changed.Changed)return;LastProgression=changed;
         if(changed.coins>0){Save();PlayRewardFlights(halina?halina.position:transform.position,changed.coins);}
         if(announce){var text=new List<string>();if(changed.LeveledUp)text.Add("Awans: stopień "+WisdomLevel+" · +"+changed.coins+" monet");if(changed.giftSpecies.Length>0)text.Add(changed.giftSpecies.Length==1?"Prezent: "+SpeciesName(changed.giftSpecies[0])+" · 1 sadzonka":"Prezenty: "+changed.giftSpecies.Length+" sadzonki w koszyku");else if(changed.species.Length>0)text.Add("Odkryto: "+SpeciesName(changed.species[0])+(changed.species.Length>1?" (+"+(changed.species.Length-1)+")":""));progressionNotice=string.Join("\n",text);}
         ProgressionChanged?.Invoke(changed);
@@ -534,6 +534,8 @@ public class NativeGarden : MonoBehaviour
         if(rule.greenhouse)return "Ta roślina wymaga szklarni. Nasiona pozostają w koszyku.";
         if(rule.dewPrice>0)return "Ta uprawa wymaga Rosy · dostępna w dalszym rozwoju ogrodu.";
         if(IsSpeciesUnlocked(species))return "Gatunek odkryty · można sadzić w gruncie.";
+        // Tempo odkryć (T24): warunek spełniony, ale gatunek czeka w kolejce — najwyżej 2 nowe gatunki naraz, kolejny co kilka minut.
+        if(GardenProgressionRules.Eligible(rule,state.harvests,WisdomLevel))return "Ten gatunek już czeka w kolejce odkryć · pojawi się za kilka minut.";
         int remaining=Math.Max(0,rule.harvests-state.harvests);string text="Jeszcze "+remaining+" "+(remaining==1?"zbiór":remaining>=2&&remaining<=4?"zbiory":"zbiorów");return text+(rule.level>1?" lub stopień "+rule.level+" Mądrości":"")+".";
     }
     bool ReconcilePlotObjects(int target)

@@ -122,15 +122,29 @@ namespace Ogrodek.Tests.Core
         {
             double factor = Const("UnlockHarvestFactor");
             var tuned = SourceSpecies.Where(r => G.Get<bool>(r, "supportedGround")).Select(r => new { source = r, effective = Unlock(r) }).ToArray();
+            // Tempo odkryć (T24, Kacper 16.10 23:40 pkt 5–6): tylko gatunki z GardenEconomyModel.DiscoveryLevels dostają drugą drogę przez stopień 3.
+            var paced = (string[])G.StaticField("GardenEconomyModel", "DiscoveryLevelSpecies");
+            Assert.That(paced, Is.EquivalentTo(new[] { "lettuce", "marigold", "daffodil", "chamomile" }));
+            var gifts = Enumerable.Range(2, 19).Select(level => (string)G.Call("GardenProgressionRules", "Gift", level)).Where(id => id != null).ToArray();
             foreach (var pair in tuned)
             {
                 string id = G.Get<string>(pair.source, "id");
                 int sourceHarvests = G.Get<int>(pair.source, "harvests"), harvests = G.Get<int>(pair.effective, "harvests");
                 Assert.That(harvests, Is.LessThan(900), id + ": próg ≥ 900 = „nigdy” w GardenProgressionRules.Eligible");
                 Assert.That(harvests, Is.EqualTo(Math.Min(899, sourceHarvests * factor)), id);
-                Assert.That(G.Get<int>(pair.effective, "level"), Is.EqualTo(G.Get<int>(pair.source, "level")), id + ": stopień z planu (prezenty 2–10)");
+                int sourceLevel = G.Get<int>(pair.source, "level"), level = G.Get<int>(pair.effective, "level");
+                if (paced.Contains(id))
+                {
+                    Assert.That((sourceLevel, level), Is.EqualTo((1, 3)), id + ": druga droga przez stopień 3, próg zbiorów bez zmian");
+                    Assert.That(gifts, Does.Not.Contain(id), id + ": prezenty awansów zostają z planu");
+                }
+                else Assert.That(level, Is.EqualTo(sourceLevel), id + ": stopień z planu (prezenty 2–10)");
                 Assert.That(G.Get<bool>(pair.effective, "supportedGround"), Is.True);
             }
+            // Każda nowa droga przez stopień jest na liście zmian z powodem.
+            var levelChanges = Changes().Where(c => G.Get<string>(c, "field") == "reqLevel").ToArray();
+            Assert.That(levelChanges.Select(c => G.Get<string>(c, "species")), Is.EquivalentTo(paced));
+            foreach (var change in levelChanges) Assert.That(G.Get<string>(change, "reason"), Does.StartWith("tempo odkryć"));
             // Kolejność progów zbiorów z planu zachowana.
             var bySource = tuned.OrderBy(p => G.Get<int>(p.source, "harvests")).Select(p => G.Get<int>(p.effective, "harvests")).ToArray();
             Assert.That(bySource, Is.Ordered);

@@ -87,6 +87,9 @@ namespace Ogrodek.Tests.Core
         // Stragan od startu (świat „przed”): nie liczy się do kupionych miejsc w tabelach.
         public readonly bool StallPreowned;
         public readonly int StartCoins;
+        // Tempo odkryć (T24, Kacper 16.10 23:40 pkt 5–6): true = gra (GardenProgressionRules.Advance z zegarem + drogi „ALBO stopień 3”).
+        // false = świat „przed” (#58): wszystkie gotowe gatunki naraz i bez nowych dróg przez stopień — do porównania przed/po.
+        public readonly bool PaceDiscoveries;
         public int StallLots, StallPieces, MaxBasket, LowCoinMinutes;
         readonly object mapBuild;
         readonly SimSession[] sessions;
@@ -104,6 +107,8 @@ namespace Ogrodek.Tests.Core
         public long CoinsIn, CoinsOut, SoldCoins;
         public int SoftlockMinutes, IdleMinutes, FulfilledOrders, StoryClaims, Expansions, TapCount;
         public readonly List<SimNovelty> Novelties = new List<SimNovelty>();
+        // Liczba zbiorów po każdej minucie gry (indeks = minuta gry − 1) — do strojenia progów odkryć (T24).
+        public readonly List<int> HarvestLog = new List<int>();
         // Rozbicie przepływu monet (do raportu „skąd monety”) i zasiewy według gatunku.
         public long SeedCoins, PairCoins, OrderCoins, StoryCoins, LevelCoins, RabbitCoins, TutorialCoins;
         public readonly SortedDictionary<string, int> PlantedBySpecies = new SortedDictionary<string, int>(StringComparer.Ordinal);
@@ -131,9 +136,9 @@ namespace Ogrodek.Tests.Core
         }
 
         public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket,
-            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120, uint seed = 0)
+            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120, uint seed = 0, bool paceDiscoveries = true)
         {
-            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales;
+            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales; PaceDiscoveries = paceDiscoveries;
             StallTuning = stallTuning ?? G.StaticField("GardenStallTuning", "Default"); PacePlaces = pacePlaces; StartCoins = startCoins;
             BuildName = build; mapBuild = G.StaticField("GardenMapBuild", build);
             // Legacy = gra sprzed T24: Halina bez odpoczynku (orders.js). Model = gra dziś: GardenNeighborOrderRules.RestMinutes.
@@ -209,7 +214,12 @@ namespace Ogrodek.Tests.Core
             EnsureStock();
             int before = Coins;
             if (Legacy) LegacyUnlocks();
-            var change = G.Call("GardenProgressionRules", "Advance", Save);
+            // Gra woła Advance z zegarem (tempo odkryć T24: najwyżej 2 gatunki naraz). Legacy = gra sprzed T24: bez tempa odkryć
+            // i bez nowych dróg „ALBO stopień” (GardenEconomyModel.DiscoveryLevels) — odkrycia robi tylko LegacyUnlocks.
+            var legacyUnlocked = Legacy ? G.Get(Save, "unlockedSpecies") : null;
+            var change = Legacy || !PaceDiscoveries ? G.Call("GardenProgressionRules", "Advance", Save) : G.Call("GardenProgressionRules", "Advance", Save, now);
+            if (Legacy) G.Set(Save, "unlockedSpecies", legacyUnlocked);
+            else if (!PaceDiscoveries) WithoutDiscoveryLevels(change);
             int bonus = Coins - before;
             if (bonus < 0) Problems.Add(Clock(now) + ": awans zabrał monety");
             CoinsIn += bonus; LevelCoins += bonus;
@@ -220,8 +230,19 @@ namespace Ogrodek.Tests.Core
                 for (int reached = G.Get<int>(change, "fromLevel") + 1; reached <= level; reached++) Novelty("poziom", reached.ToString(CultureInfo.InvariantCulture));
                 First("level" + level, "awans na poziom " + level + " (+" + bonus + " monet" + (gifts.Length > 0 ? ", prezent: " + string.Join(", ", gifts) : "") + ")");
             }
-            foreach (string id in (string[])G.Get(change, "species")) if (seenUnlocks.Add(id)) { Novelty("gatunek", id); First("unlock:" + id, "odkryto: " + id); }
+            if (!Legacy) foreach (string id in (string[])G.Get(change, "species")) if (seenUnlocks.Add(id)) { Novelty("gatunek", id); First("unlock:" + id, "odkryto: " + id); }
             NoteOffer();
+        }
+
+        // Świat „przed” (#58): gatunki z GardenEconomyModel.DiscoveryLevels odkrywały się tylko progiem zbiorów (bez stopnia 3).
+        void WithoutDiscoveryLevels(object change)
+        {
+            int harvests = G.Get<int>(Save, "harvests");
+            var early = ((string[])G.StaticField("GardenEconomyModel", "DiscoveryLevelSpecies"))
+                .Where(id => harvests < G.Get<int>(G.Call("GardenProgressionRules", "EffectiveSpecies", id), "harvests")).ToArray();
+            if (early.Length == 0) return;
+            G.Set(Save, "unlockedSpecies", Unlocked().Where(id => !early.Contains(id)).ToArray());
+            G.Set(change, "species", ((string[])G.Get(change, "species")).Where(id => !early.Contains(id)).ToArray());
         }
 
         // Przed T24 GardenProgressionRules.Advance odkrywał według surowych progów planu. Tryb Legacy dokłada
@@ -1007,6 +1028,7 @@ namespace Ogrodek.Tests.Core
                     bool last = !InSession(now + 60000d);
                     Act(last);
                     ActiveMinutes++;
+                    HarvestLog.Add(G.Get<int>(Save, "harvests"));
                     NoteMap();
                     Check();
                     if (Softlocked()) { SoftlockMinutes++; if (SoftlockMinutes == 1) Problems.Add(Clock(now) + ": SOFTLOCK — brak monet na nasiona i brak plonów"); }

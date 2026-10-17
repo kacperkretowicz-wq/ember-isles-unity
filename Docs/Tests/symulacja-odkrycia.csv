@@ -1,0 +1,325 @@
+wariant;wersja;gracz;seed;start_monet;chwile_3h;chwile_1h;gatunki_naraz_maks;naruszenia;poziom5_dzien;monety_d7;odkryte_d7
+przed;plan 1.0;rozsądny 90 min;31051987;120;8;3;3;1;3;1700;28
+przed;plan 1.0;rozsądny 90 min;7;120;7;3;3;2;3;1426;28
+przed;plan 1.0;rozsądny 90 min;101;120;7;3;3;2;3;1448;28
+przed;plan 1.0;rozsądny 90 min;2026;120;7;3;3;2;3;1640;28
+przed;plan 1.0;rozsądny 90 min;4242;120;7;3;3;2;3;1367;27
+przed;plan 1.0;rozsądny 90 min;99991;120;7;3;3;2;3;1538;28
+przed;plan 1.0;30 min dziennie;31051987;120;12;4;3;1;4;381;21
+przed;plan 1.0;30 min dziennie;7;120;13;4;3;1;4;603;21
+przed;plan 1.0;30 min dziennie;101;120;12;4;3;1;5;386;21
+przed;plan 1.0;30 min dziennie;2026;120;11;4;3;1;4;343;21
+przed;plan 1.0;30 min dziennie;4242;120;11;4;3;1;4;400;21
+przed;plan 1.0;30 min dziennie;99991;120;12;4;3;1;4;515;21
+przed;plan 1.0;1 h dziennie;31051987;120;9;4;2;0;4;598;22
+przed;plan 1.0;1 h dziennie;7;120;8;3;3;1;5;371;22
+przed;plan 1.0;1 h dziennie;101;120;7;3;3;2;7;1040;19
+przed;plan 1.0;1 h dziennie;2026;120;9;4;2;0;6;955;20
+przed;plan 1.0;1 h dziennie;4242;120;7;3;3;2;6;922;22
+przed;plan 1.0;1 h dziennie;99991;120;9;4;2;0;4;570;22
+przed;plan 1.0;aktywny 135 min;31051987;120;8;4;2;0;2;2958;30
+przed;plan 1.0;aktywny 135 min;7;120;8;5;3;1;2;2911;30
+przed;plan 1.0;aktywny 135 min;101;120;8;4;2;0;2;2788;30
+przed;plan 1.0;aktywny 135 min;2026;120;8;4;2;0;3;2977;29
+przed;plan 1.0;aktywny 135 min;4242;120;7;4;3;2;2;2893;29
+przed;plan 1.0;aktywny 135 min;99991;120;8;5;3;1;2;2875;30
+przed;plan 1.0;oszczędny 135 min;31051987;120;8;4;3;1;3;3050;29
+przed;plan 1.0;oszczędny 135 min;7;120;9;4;2;0;3;2942;29
+przed;plan 1.0;oszczędny 135 min;101;120;7;3;3;2;3;2759;29
+przed;plan 1.0;oszczędny 135 min;2026;120;8;4;3;1;3;2802;29
+przed;plan 1.0;oszczędny 135 min;4242;120;7;4;3;2;3;2780;29
+przed;plan 1.0;oszczędny 135 min;99991;120;8;4;2;0;3;2702;29
+przed;plan 1.0;rozrzutny 135 min;31051987;120;6;1;3;2;2;2955;29
+przed;plan 1.0;rozrzutny 135 min;7;120;6;1;3;2;3;4529;23
+przed;plan 1.0;rozrzutny 135 min;101;120;4;1;3;2;3;4991;24
+przed;plan 1.0;rozrzutny 135 min;2026;120;4;1;3;2;3;4825;24
+przed;plan 1.0;rozrzutny 135 min;4242;120;3;1;3;2;3;4812;23
+przed;plan 1.0;rozrzutny 135 min;99991;120;4;1;3;2;3;4872;23
+po;gra dziś;rozsądny 90 min;31051987;120;9;4;2;0;3;2145;29
+po;gra dziś;rozsądny 90 min;31051987;12;10;5;2;0;3;1994;29
+po;gra dziś;rozsądny 90 min;7;120;9;4;2;0;3;2016;28
+po;gra dziś;rozsądny 90 min;7;12;11;7;2;0;3;1980;29
+po;gra dziś;rozsądny 90 min;101;120;9;4;2;0;3;2070;29
+po;gra dziś;rozsądny 90 min;101;12;10;5;2;0;3;1900;29
+po;gra dziś;rozsądny 90 min;2026;120;9;4;2;0;3;2068;29
+po;gra dziś;rozsądny 90 min;2026;12;10;5;2;0;3;1905;28
+po;gra dziś;rozsądny 90 min;4242;120;9;4;2;0;3;2116;29
+po;gra dziś;rozsądny 90 min;4242;12;10;5;2;0;3;1782;28
+po;gra dziś;rozsądny 90 min;99991;120;9;4;2;0;3;2076;29
+po;gra dziś;rozsądny 90 min;99991;12;11;7;1;0;3;1910;28
+po;gra dziś;30 min dziennie;31051987;120;12;5;2;0;4;1318;21
+po;gra dziś;30 min dziennie;31051987;12;13;6;2;0;4;1265;21
+po;gra dziś;30 min dziennie;7;120;12;5;2;0;4;1372;21
+po;gra dziś;30 min dziennie;7;12;11;5;2;0;4;1161;21
+po;gra dziś;30 min dziennie;101;120;12;5;2;0;5;1326;21
+po;gra dziś;30 min dziennie;101;12;13;6;2;0;5;1219;21
+po;gra dziś;30 min dziennie;2026;120;11;5;2;0;4;1277;21
+po;gra dziś;30 min dziennie;2026;12;13;6;2;0;4;1241;21
+po;gra dziś;30 min dziennie;4242;120;11;5;2;0;4;1173;21
+po;gra dziś;30 min dziennie;4242;12;12;6;2;0;5;1163;21
+po;gra dziś;30 min dziennie;99991;120;12;5;2;0;4;1309;21
+po;gra dziś;30 min dziennie;99991;12;12;6;2;0;4;1174;21
+po;gra dziś;1 h dziennie;31051987;120;11;4;2;0;4;1306;22
+po;gra dziś;1 h dziennie;31051987;12;12;5;1;0;4;1221;23
+po;gra dziś;1 h dziennie;7;120;9;3;2;0;5;1208;22
+po;gra dziś;1 h dziennie;7;12;10;7;2;0;5;1356;22
+po;gra dziś;1 h dziennie;101;120;9;3;2;0;7;1460;19
+po;gra dziś;1 h dziennie;101;12;11;5;1;0;5;1267;22
+po;gra dziś;1 h dziennie;2026;120;10;4;1;0;6;1375;20
+po;gra dziś;1 h dziennie;2026;12;11;5;1;0;4;1142;22
+po;gra dziś;1 h dziennie;4242;120;9;3;2;0;5;1322;22
+po;gra dziś;1 h dziennie;4242;12;10;4;2;0;5;1199;22
+po;gra dziś;1 h dziennie;99991;120;11;4;1;0;4;1309;22
+po;gra dziś;1 h dziennie;99991;12;11;7;1;0;6;1348;20
+po;gra dziś;aktywny 135 min;31051987;120;9;4;2;0;2;3349;30
+po;gra dziś;aktywny 135 min;31051987;12;10;5;2;0;2;3084;30
+po;gra dziś;aktywny 135 min;7;120;10;5;2;0;2;3288;30
+po;gra dziś;aktywny 135 min;7;12;10;5;2;0;2;3138;30
+po;gra dziś;aktywny 135 min;101;120;9;4;2;0;2;3151;30
+po;gra dziś;aktywny 135 min;101;12;10;5;2;0;2;3097;30
+po;gra dziś;aktywny 135 min;2026;120;9;4;2;0;3;3358;30
+po;gra dziś;aktywny 135 min;2026;12;11;5;1;0;2;3110;30
+po;gra dziś;aktywny 135 min;4242;120;9;4;2;0;2;3170;30
+po;gra dziś;aktywny 135 min;4242;12;11;5;1;0;2;2969;30
+po;gra dziś;aktywny 135 min;99991;120;10;5;1;0;3;3240;30
+po;gra dziś;aktywny 135 min;99991;12;10;5;2;0;2;3114;30
+po;gra dziś;oszczędny 135 min;31051987;120;10;4;1;0;3;3059;30
+po;gra dziś;oszczędny 135 min;31051987;12;10;4;2;0;3;2863;30
+po;gra dziś;oszczędny 135 min;7;120;10;5;2;0;3;3070;30
+po;gra dziś;oszczędny 135 min;7;12;10;4;1;0;2;2859;30
+po;gra dziś;oszczędny 135 min;101;120;8;4;2;0;3;2923;30
+po;gra dziś;oszczędny 135 min;101;12;11;4;1;0;3;2782;30
+po;gra dziś;oszczędny 135 min;2026;120;10;4;1;0;3;2988;30
+po;gra dziś;oszczędny 135 min;2026;12;10;4;1;0;3;2826;30
+po;gra dziś;oszczędny 135 min;4242;120;9;4;2;0;3;3055;30
+po;gra dziś;oszczędny 135 min;4242;12;10;4;2;0;3;2861;30
+po;gra dziś;oszczędny 135 min;99991;120;9;5;1;0;3;3013;30
+po;gra dziś;oszczędny 135 min;99991;12;10;4;2;0;3;2786;30
+po;gra dziś;rozrzutny 135 min;31051987;120;9;1;2;0;2;2865;30
+po;gra dziś;rozrzutny 135 min;31051987;12;11;4;2;0;2;4245;29
+po;gra dziś;rozrzutny 135 min;7;120;9;1;2;0;3;4245;23
+po;gra dziś;rozrzutny 135 min;7;12;11;5;1;0;2;4561;23
+po;gra dziś;rozrzutny 135 min;101;120;8;1;2;0;3;4791;24
+po;gra dziś;rozrzutny 135 min;101;12;11;4;1;0;2;4484;25
+po;gra dziś;rozrzutny 135 min;2026;120;8;1;2;0;3;4613;24
+po;gra dziś;rozrzutny 135 min;2026;12;11;4;1;0;2;3191;29
+po;gra dziś;rozrzutny 135 min;4242;120;9;1;1;0;3;4576;23
+po;gra dziś;rozrzutny 135 min;4242;12;11;4;1;0;2;4291;28
+po;gra dziś;rozrzutny 135 min;99991;120;8;1;2;0;3;4636;23
+po;gra dziś;rozrzutny 135 min;99991;12;11;4;2;0;2;4324;27
+po;plan 1.0;rozsądny 90 min;31051987;120;9;4;2;0;3;1529;28
+po;plan 1.0;rozsądny 90 min;31051987;12;10;5;2;0;3;1388;28
+po;plan 1.0;rozsądny 90 min;7;120;9;4;2;0;3;1426;28
+po;plan 1.0;rozsądny 90 min;7;12;11;7;1;0;3;1203;28
+po;plan 1.0;rozsądny 90 min;101;120;9;4;2;0;3;1329;27
+po;plan 1.0;rozsądny 90 min;101;12;10;5;2;0;3;1281;28
+po;plan 1.0;rozsądny 90 min;2026;120;9;4;2;0;3;1644;28
+po;plan 1.0;rozsądny 90 min;2026;12;10;5;2;0;3;1234;27
+po;plan 1.0;rozsądny 90 min;4242;120;9;4;2;0;3;1638;28
+po;plan 1.0;rozsądny 90 min;4242;12;10;5;2;0;3;1078;27
+po;plan 1.0;rozsądny 90 min;99991;120;9;4;2;0;3;1538;28
+po;plan 1.0;rozsądny 90 min;99991;12;11;7;1;0;3;1325;28
+po;plan 1.0;30 min dziennie;31051987;120;13;5;2;0;4;381;21
+po;plan 1.0;30 min dziennie;31051987;12;15;6;2;0;4;520;21
+po;plan 1.0;30 min dziennie;7;120;14;5;2;0;4;603;21
+po;plan 1.0;30 min dziennie;7;12;12;5;2;0;4;211;21
+po;plan 1.0;30 min dziennie;101;120;13;5;2;0;5;386;21
+po;plan 1.0;30 min dziennie;101;12;14;6;2;0;5;360;21
+po;plan 1.0;30 min dziennie;2026;120;12;5;2;0;4;343;21
+po;plan 1.0;30 min dziennie;2026;12;14;6;2;0;4;301;21
+po;plan 1.0;30 min dziennie;4242;120;13;5;2;0;4;400;21
+po;plan 1.0;30 min dziennie;4242;12;13;6;2;0;5;208;21
+po;plan 1.0;30 min dziennie;99991;120;14;5;2;0;4;515;21
+po;plan 1.0;30 min dziennie;99991;12;13;6;2;0;4;240;21
+po;plan 1.0;1 h dziennie;31051987;120;11;4;2;0;4;598;22
+po;plan 1.0;1 h dziennie;31051987;12;12;5;1;0;4;432;22
+po;plan 1.0;1 h dziennie;7;120;9;3;2;0;5;371;22
+po;plan 1.0;1 h dziennie;7;12;10;7;2;0;5;536;22
+po;plan 1.0;1 h dziennie;101;120;9;3;2;0;7;1040;19
+po;plan 1.0;1 h dziennie;101;12;11;5;1;0;5;447;22
+po;plan 1.0;1 h dziennie;2026;120;10;4;1;0;6;955;20
+po;plan 1.0;1 h dziennie;2026;12;11;5;1;0;4;435;22
+po;plan 1.0;1 h dziennie;4242;120;9;3;2;0;5;478;22
+po;plan 1.0;1 h dziennie;4242;12;10;4;2;0;5;256;22
+po;plan 1.0;1 h dziennie;99991;120;11;4;1;0;4;570;22
+po;plan 1.0;1 h dziennie;99991;12;11;7;1;0;6;928;20
+po;plan 1.0;aktywny 135 min;31051987;120;9;4;2;0;2;2974;30
+po;plan 1.0;aktywny 135 min;31051987;12;10;5;2;0;2;2778;30
+po;plan 1.0;aktywny 135 min;7;120;10;5;2;0;2;3087;30
+po;plan 1.0;aktywny 135 min;7;12;10;5;2;0;2;2836;30
+po;plan 1.0;aktywny 135 min;101;120;9;4;2;0;2;2947;30
+po;plan 1.0;aktywny 135 min;101;12;10;5;2;0;2;2672;29
+po;plan 1.0;aktywny 135 min;2026;120;9;4;2;0;3;3121;30
+po;plan 1.0;aktywny 135 min;2026;12;11;5;1;0;2;2968;30
+po;plan 1.0;aktywny 135 min;4242;120;9;4;2;0;2;2837;30
+po;plan 1.0;aktywny 135 min;4242;12;11;5;1;0;2;2665;30
+po;plan 1.0;aktywny 135 min;99991;120;10;5;1;0;3;3009;29
+po;plan 1.0;aktywny 135 min;99991;12;10;5;2;0;2;2832;30
+po;plan 1.0;oszczędny 135 min;31051987;120;10;4;1;0;3;3050;29
+po;plan 1.0;oszczędny 135 min;31051987;12;10;4;2;0;3;2745;29
+po;plan 1.0;oszczędny 135 min;7;120;10;5;2;0;3;2942;29
+po;plan 1.0;oszczędny 135 min;7;12;10;4;1;0;2;2779;29
+po;plan 1.0;oszczędny 135 min;101;120;8;4;2;0;3;2759;29
+po;plan 1.0;oszczędny 135 min;101;12;11;4;1;0;3;2697;29
+po;plan 1.0;oszczędny 135 min;2026;120;10;4;1;0;3;2802;29
+po;plan 1.0;oszczędny 135 min;2026;12;10;4;1;0;3;2589;29
+po;plan 1.0;oszczędny 135 min;4242;120;9;4;2;0;3;2780;29
+po;plan 1.0;oszczędny 135 min;4242;12;10;4;2;0;3;2729;29
+po;plan 1.0;oszczędny 135 min;99991;120;9;5;1;0;3;2702;29
+po;plan 1.0;oszczędny 135 min;99991;12;10;4;2;0;3;2669;29
+po;plan 1.0;rozrzutny 135 min;31051987;120;9;1;2;0;2;2955;29
+po;plan 1.0;rozrzutny 135 min;31051987;12;11;4;2;0;2;4158;29
+po;plan 1.0;rozrzutny 135 min;7;120;9;1;2;0;3;4529;23
+po;plan 1.0;rozrzutny 135 min;7;12;11;5;1;0;2;4797;23
+po;plan 1.0;rozrzutny 135 min;101;120;8;1;2;0;3;4991;24
+po;plan 1.0;rozrzutny 135 min;101;12;11;4;1;0;2;4720;25
+po;plan 1.0;rozrzutny 135 min;2026;120;8;1;2;0;3;4825;24
+po;plan 1.0;rozrzutny 135 min;2026;12;11;4;1;0;2;2976;29
+po;plan 1.0;rozrzutny 135 min;4242;120;9;1;1;0;3;4812;23
+po;plan 1.0;rozrzutny 135 min;4242;12;11;4;1;0;2;4313;28
+po;plan 1.0;rozrzutny 135 min;99991;120;8;1;2;0;3;4872;23
+po;plan 1.0;rozrzutny 135 min;99991;12;11;4;2;0;2;4560;27
+po;plan 1.0 + W2;rozsądny 90 min;31051987;120;9;4;2;0;3;1529;28
+po;plan 1.0 + W2;rozsądny 90 min;31051987;12;10;5;2;0;3;1388;28
+po;plan 1.0 + W2;rozsądny 90 min;7;120;9;4;2;0;3;1426;28
+po;plan 1.0 + W2;rozsądny 90 min;7;12;11;7;1;0;3;1203;28
+po;plan 1.0 + W2;rozsądny 90 min;101;120;9;4;2;0;3;1329;27
+po;plan 1.0 + W2;rozsądny 90 min;101;12;10;5;2;0;3;1281;28
+po;plan 1.0 + W2;rozsądny 90 min;2026;120;9;4;2;0;3;1644;28
+po;plan 1.0 + W2;rozsądny 90 min;2026;12;10;5;2;0;3;1234;27
+po;plan 1.0 + W2;rozsądny 90 min;4242;120;9;4;2;0;3;1638;28
+po;plan 1.0 + W2;rozsądny 90 min;4242;12;10;5;2;0;3;1078;27
+po;plan 1.0 + W2;rozsądny 90 min;99991;120;9;4;2;0;3;1538;28
+po;plan 1.0 + W2;rozsądny 90 min;99991;12;11;7;1;0;3;1325;28
+po;plan 1.0 + W2;30 min dziennie;31051987;120;13;5;2;0;4;381;21
+po;plan 1.0 + W2;30 min dziennie;31051987;12;15;6;2;0;4;520;21
+po;plan 1.0 + W2;30 min dziennie;7;120;14;5;2;0;4;603;21
+po;plan 1.0 + W2;30 min dziennie;7;12;12;5;2;0;4;211;21
+po;plan 1.0 + W2;30 min dziennie;101;120;13;5;2;0;5;386;21
+po;plan 1.0 + W2;30 min dziennie;101;12;14;6;2;0;5;360;21
+po;plan 1.0 + W2;30 min dziennie;2026;120;12;5;2;0;4;343;21
+po;plan 1.0 + W2;30 min dziennie;2026;12;14;6;2;0;4;301;21
+po;plan 1.0 + W2;30 min dziennie;4242;120;13;5;2;0;4;400;21
+po;plan 1.0 + W2;30 min dziennie;4242;12;13;6;2;0;5;208;21
+po;plan 1.0 + W2;30 min dziennie;99991;120;14;5;2;0;4;515;21
+po;plan 1.0 + W2;30 min dziennie;99991;12;13;6;2;0;4;240;21
+po;plan 1.0 + W2;1 h dziennie;31051987;120;11;4;2;0;4;598;22
+po;plan 1.0 + W2;1 h dziennie;31051987;12;12;5;1;0;4;432;22
+po;plan 1.0 + W2;1 h dziennie;7;120;9;3;2;0;5;371;22
+po;plan 1.0 + W2;1 h dziennie;7;12;10;7;2;0;5;536;22
+po;plan 1.0 + W2;1 h dziennie;101;120;9;3;2;0;7;1040;19
+po;plan 1.0 + W2;1 h dziennie;101;12;11;5;1;0;5;447;22
+po;plan 1.0 + W2;1 h dziennie;2026;120;10;4;1;0;6;955;20
+po;plan 1.0 + W2;1 h dziennie;2026;12;11;5;1;0;4;435;22
+po;plan 1.0 + W2;1 h dziennie;4242;120;9;3;2;0;5;478;22
+po;plan 1.0 + W2;1 h dziennie;4242;12;10;4;2;0;5;256;22
+po;plan 1.0 + W2;1 h dziennie;99991;120;11;4;1;0;4;570;22
+po;plan 1.0 + W2;1 h dziennie;99991;12;11;7;1;0;6;928;20
+po;plan 1.0 + W2;aktywny 135 min;31051987;120;9;4;2;0;2;2974;30
+po;plan 1.0 + W2;aktywny 135 min;31051987;12;10;5;2;0;2;2778;30
+po;plan 1.0 + W2;aktywny 135 min;7;120;10;5;2;0;2;3087;30
+po;plan 1.0 + W2;aktywny 135 min;7;12;10;5;2;0;2;2836;30
+po;plan 1.0 + W2;aktywny 135 min;101;120;9;4;2;0;2;2947;30
+po;plan 1.0 + W2;aktywny 135 min;101;12;10;5;2;0;2;2672;29
+po;plan 1.0 + W2;aktywny 135 min;2026;120;9;4;2;0;3;3121;30
+po;plan 1.0 + W2;aktywny 135 min;2026;12;11;5;1;0;2;2968;30
+po;plan 1.0 + W2;aktywny 135 min;4242;120;9;4;2;0;2;2837;30
+po;plan 1.0 + W2;aktywny 135 min;4242;12;11;5;1;0;2;2665;30
+po;plan 1.0 + W2;aktywny 135 min;99991;120;10;5;1;0;3;3009;29
+po;plan 1.0 + W2;aktywny 135 min;99991;12;10;5;2;0;2;2832;30
+po;plan 1.0 + W2;oszczędny 135 min;31051987;120;10;4;1;0;3;3050;29
+po;plan 1.0 + W2;oszczędny 135 min;31051987;12;10;4;2;0;3;2745;29
+po;plan 1.0 + W2;oszczędny 135 min;7;120;10;5;2;0;3;2942;29
+po;plan 1.0 + W2;oszczędny 135 min;7;12;10;4;1;0;2;2779;29
+po;plan 1.0 + W2;oszczędny 135 min;101;120;8;4;2;0;3;2759;29
+po;plan 1.0 + W2;oszczędny 135 min;101;12;11;4;1;0;3;2697;29
+po;plan 1.0 + W2;oszczędny 135 min;2026;120;10;4;1;0;3;2802;29
+po;plan 1.0 + W2;oszczędny 135 min;2026;12;10;4;1;0;3;2589;29
+po;plan 1.0 + W2;oszczędny 135 min;4242;120;9;4;2;0;3;2780;29
+po;plan 1.0 + W2;oszczędny 135 min;4242;12;10;4;2;0;3;2729;29
+po;plan 1.0 + W2;oszczędny 135 min;99991;120;9;5;1;0;3;2702;29
+po;plan 1.0 + W2;oszczędny 135 min;99991;12;10;4;2;0;3;2669;29
+po;plan 1.0 + W2;rozrzutny 135 min;31051987;120;9;1;2;0;2;2955;29
+po;plan 1.0 + W2;rozrzutny 135 min;31051987;12;11;4;2;0;2;4158;29
+po;plan 1.0 + W2;rozrzutny 135 min;7;120;9;1;2;0;3;4529;23
+po;plan 1.0 + W2;rozrzutny 135 min;7;12;11;5;1;0;2;4797;23
+po;plan 1.0 + W2;rozrzutny 135 min;101;120;8;1;2;0;3;4991;24
+po;plan 1.0 + W2;rozrzutny 135 min;101;12;11;4;1;0;2;4720;25
+po;plan 1.0 + W2;rozrzutny 135 min;2026;120;8;1;2;0;3;4825;24
+po;plan 1.0 + W2;rozrzutny 135 min;2026;12;11;4;1;0;2;2976;29
+po;plan 1.0 + W2;rozrzutny 135 min;4242;120;9;1;1;0;3;4812;23
+po;plan 1.0 + W2;rozrzutny 135 min;4242;12;11;4;1;0;2;4313;28
+po;plan 1.0 + W2;rozrzutny 135 min;99991;120;8;1;2;0;3;4872;23
+po;plan 1.0 + W2;rozrzutny 135 min;99991;12;11;4;2;0;2;4560;27
+po;plan 1.0, parcela za monety;rozsądny 90 min;31051987;120;9;4;2;0;3;1529;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;31051987;12;10;5;2;0;3;1388;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;7;120;9;4;2;0;3;1426;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;7;12;11;7;1;0;3;1203;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;101;120;9;4;2;0;3;1329;27
+po;plan 1.0, parcela za monety;rozsądny 90 min;101;12;10;5;2;0;3;1281;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;2026;120;9;4;2;0;3;1644;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;2026;12;10;5;2;0;3;1234;27
+po;plan 1.0, parcela za monety;rozsądny 90 min;4242;120;9;4;2;0;3;1638;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;4242;12;10;5;2;0;3;1078;27
+po;plan 1.0, parcela za monety;rozsądny 90 min;99991;120;9;4;2;0;3;1538;28
+po;plan 1.0, parcela za monety;rozsądny 90 min;99991;12;11;7;1;0;3;1325;28
+po;plan 1.0, parcela za monety;30 min dziennie;31051987;120;13;5;2;0;4;381;21
+po;plan 1.0, parcela za monety;30 min dziennie;31051987;12;15;6;2;0;4;520;21
+po;plan 1.0, parcela za monety;30 min dziennie;7;120;14;5;2;0;4;603;21
+po;plan 1.0, parcela za monety;30 min dziennie;7;12;12;5;2;0;4;211;21
+po;plan 1.0, parcela za monety;30 min dziennie;101;120;13;5;2;0;5;386;21
+po;plan 1.0, parcela za monety;30 min dziennie;101;12;14;6;2;0;5;360;21
+po;plan 1.0, parcela za monety;30 min dziennie;2026;120;12;5;2;0;4;343;21
+po;plan 1.0, parcela za monety;30 min dziennie;2026;12;14;6;2;0;4;301;21
+po;plan 1.0, parcela za monety;30 min dziennie;4242;120;13;5;2;0;4;400;21
+po;plan 1.0, parcela za monety;30 min dziennie;4242;12;13;6;2;0;5;208;21
+po;plan 1.0, parcela za monety;30 min dziennie;99991;120;14;5;2;0;4;515;21
+po;plan 1.0, parcela za monety;30 min dziennie;99991;12;13;6;2;0;4;240;21
+po;plan 1.0, parcela za monety;1 h dziennie;31051987;120;11;4;2;0;4;598;22
+po;plan 1.0, parcela za monety;1 h dziennie;31051987;12;12;5;1;0;4;432;22
+po;plan 1.0, parcela za monety;1 h dziennie;7;120;9;3;2;0;5;371;22
+po;plan 1.0, parcela za monety;1 h dziennie;7;12;10;7;2;0;5;536;22
+po;plan 1.0, parcela za monety;1 h dziennie;101;120;9;3;2;0;7;1040;19
+po;plan 1.0, parcela za monety;1 h dziennie;101;12;11;5;1;0;5;447;22
+po;plan 1.0, parcela za monety;1 h dziennie;2026;120;10;4;1;0;6;955;20
+po;plan 1.0, parcela za monety;1 h dziennie;2026;12;11;5;1;0;4;435;22
+po;plan 1.0, parcela za monety;1 h dziennie;4242;120;9;3;2;0;5;478;22
+po;plan 1.0, parcela za monety;1 h dziennie;4242;12;10;4;2;0;5;256;22
+po;plan 1.0, parcela za monety;1 h dziennie;99991;120;11;4;1;0;4;570;22
+po;plan 1.0, parcela za monety;1 h dziennie;99991;12;11;7;1;0;6;928;20
+po;plan 1.0, parcela za monety;aktywny 135 min;31051987;120;9;4;2;0;2;2974;30
+po;plan 1.0, parcela za monety;aktywny 135 min;31051987;12;10;5;2;0;2;2778;30
+po;plan 1.0, parcela za monety;aktywny 135 min;7;120;10;5;2;0;2;3087;30
+po;plan 1.0, parcela za monety;aktywny 135 min;7;12;10;5;2;0;2;2836;30
+po;plan 1.0, parcela za monety;aktywny 135 min;101;120;9;4;2;0;2;2947;30
+po;plan 1.0, parcela za monety;aktywny 135 min;101;12;10;5;2;0;2;2672;29
+po;plan 1.0, parcela za monety;aktywny 135 min;2026;120;9;4;2;0;3;3121;30
+po;plan 1.0, parcela za monety;aktywny 135 min;2026;12;11;5;1;0;2;2968;30
+po;plan 1.0, parcela za monety;aktywny 135 min;4242;120;9;4;2;0;2;2837;30
+po;plan 1.0, parcela za monety;aktywny 135 min;4242;12;11;5;1;0;2;2665;30
+po;plan 1.0, parcela za monety;aktywny 135 min;99991;120;10;5;1;0;3;3009;29
+po;plan 1.0, parcela za monety;aktywny 135 min;99991;12;10;5;2;0;2;2832;30
+po;plan 1.0, parcela za monety;oszczędny 135 min;31051987;120;10;4;1;0;3;3050;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;31051987;12;10;4;2;0;3;2745;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;7;120;10;5;2;0;3;2942;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;7;12;10;4;1;0;2;2779;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;101;120;8;4;2;0;3;2759;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;101;12;11;4;1;0;3;2697;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;2026;120;10;4;1;0;3;2802;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;2026;12;10;4;1;0;3;2589;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;4242;120;9;4;2;0;3;2780;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;4242;12;10;4;2;0;3;2729;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;99991;120;9;5;1;0;3;2702;29
+po;plan 1.0, parcela za monety;oszczędny 135 min;99991;12;10;4;2;0;3;2669;29
+po;plan 1.0, parcela za monety;rozrzutny 135 min;31051987;120;9;1;2;0;2;2955;29
+po;plan 1.0, parcela za monety;rozrzutny 135 min;31051987;12;11;4;2;0;2;4158;29
+po;plan 1.0, parcela za monety;rozrzutny 135 min;7;120;9;1;2;0;3;4529;23
+po;plan 1.0, parcela za monety;rozrzutny 135 min;7;12;11;5;1;0;2;4797;23
+po;plan 1.0, parcela za monety;rozrzutny 135 min;101;120;8;1;2;0;3;4991;24
+po;plan 1.0, parcela za monety;rozrzutny 135 min;101;12;11;4;1;0;2;4720;25
+po;plan 1.0, parcela za monety;rozrzutny 135 min;2026;120;8;1;2;0;3;4825;24
+po;plan 1.0, parcela za monety;rozrzutny 135 min;2026;12;11;4;1;0;2;2976;29
+po;plan 1.0, parcela za monety;rozrzutny 135 min;4242;120;9;1;1;0;3;4812;23
+po;plan 1.0, parcela za monety;rozrzutny 135 min;4242;12;11;4;1;0;2;4313;28
+po;plan 1.0, parcela za monety;rozrzutny 135 min;99991;120;8;1;2;0;3;4872;23
+po;plan 1.0, parcela za monety;rozrzutny 135 min;99991;12;11;4;2;0;2;4560;27
