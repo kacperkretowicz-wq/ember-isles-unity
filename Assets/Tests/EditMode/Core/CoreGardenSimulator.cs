@@ -853,12 +853,23 @@ namespace Ogrodek.Tests.Core
 
         // ---------- „Urządź” (GardenDecor; NativeGarden.BuyDecor) ----------
 
-        // Gracz odkłada monety na bieżący cel Haliny (NextGoal, także z kłódką) i 40 na nasiona; ozdoby kupuje z reszty.
+        // Gracz odkłada monety na bieżący cel Haliny (NextGoal) i na najbliższe miejsce widoczne na mapie (tabliczka z kłódką do 2 stopni
+        // wcześniej, np. szklarnia „od stopnia 5”) oraz 40 na nasiona; ozdoby kupuje z reszty.
         // Kolekcjoner: najtańsza pozycja, której jeszcze nie ma (prezenty Haliny się liczą). Rozrzutny kupuje, gdy go stać.
         int DecorReserve()
         {
             var goal = Goal();
-            return 40 + (goal == null ? 0 : Catalog[G.Get<string>(goal, "id")].Coins);
+            int reserve = goal == null ? 0 : Catalog[G.Get<string>(goal, "id")].Coins;
+            MapEntry next = null;
+            foreach (var status in MapStatuses())
+            {
+                string state = StateOf(status);
+                if (state != "Buyable" && state != "Locked") continue;
+                var entry = Catalog[G.Get<string>(status, "id")];
+                if (entry.Kind == "para" || entry.Level > Level + 2 || !(bool)G.Call("GardenMapUnlocks", "Offered", entry.Entry, mapBuild)) continue;
+                if (next == null || entry.Level < next.Level || entry.Level == next.Level && entry.Coins < next.Coins) next = entry;
+            }
+            return 40 + Math.Max(reserve, next?.Coins ?? 0);
         }
         bool WantsDecor(int price)
         {

@@ -1,0 +1,421 @@
+przebieg;wersja;gracz;urzadza;dzien;min_gry;monety;stopien;bez_celu_mapa;cele_szuflady;bez_celu_z_szuflada;ozdoby_w_ogrodzie;wydane_na_ozdoby;miejsca
+seed 31051987;plan 1.0;rozsądny 90 min;0;1;90;170;3;0;500;0;0;0;1
+seed 31051987;plan 1.0;rozsądny 90 min;0;2;180;555;4;0;1050;0;0;0;1
+seed 31051987;plan 1.0;rozsądny 90 min;0;3;270;465;5;65;1620;0;0;0;2
+seed 31051987;plan 1.0;rozsądny 90 min;0;4;360;753;6;353;2460;0;0;0;2
+seed 31051987;plan 1.0;rozsądny 90 min;0;5;450;601;6;601;2340;0;0;0;3
+seed 31051987;plan 1.0;rozsądny 90 min;0;6;540;1169;7;1169;3060;0;0;0;3
+seed 31051987;plan 1.0;rozsądny 90 min;0;7;630;1529;7;1529;3060;0;0;0;3
+seed 31051987;plan 1.0;rozsądny 90 min;1;1;90;145;3;0;475;0;2;25;1
+seed 31051987;plan 1.0;rozsądny 90 min;1;2;180;485;4;0;980;0;4;70;1
+seed 31051987;plan 1.0;rozsądny 90 min;1;3;270;275;5;0;1470;0;7;190;2
+seed 31051987;plan 1.0;rozsądny 90 min;1;4;360;503;6;103;2250;0;8;250;2
+seed 31051987;plan 1.0;rozsądny 90 min;1;5;450;201;6;201;1980;0;10;400;3
+seed 31051987;plan 1.0;rozsądny 90 min;1;6;540;259;7;259;2190;0;15;910;3
+seed 31051987;plan 1.0;rozsądny 90 min;1;7;630;169;7;169;1740;0;18;1360;3
+seed 31051987;plan 1.0;30 min dziennie;0;1;30;85;2;5;320;0;0;0;1
+seed 31051987;plan 1.0;30 min dziennie;0;2;60;208;3;0;500;0;0;0;1
+seed 31051987;plan 1.0;30 min dziennie;0;3;90;332;4;0;1050;0;0;0;1
+seed 31051987;plan 1.0;30 min dziennie;0;4;120;522;5;0;1620;0;0;0;1
+seed 31051987;plan 1.0;30 min dziennie;0;5;150;432;5;32;1500;0;0;0;2
+seed 31051987;plan 1.0;30 min dziennie;0;6;180;673;6;273;2340;0;0;0;2
+seed 31051987;plan 1.0;30 min dziennie;0;7;210;381;6;381;2160;0;0;0;3
+seed 31051987;plan 1.0;30 min dziennie;1;1;30;60;2;0;295;0;2;25;1
+seed 31051987;plan 1.0;30 min dziennie;1;2;60;200;3;0;475;0;2;25;1
+seed 31051987;plan 1.0;30 min dziennie;1;3;90;335;4;0;985;0;2;25;1
+seed 31051987;plan 1.0;30 min dziennie;1;4;120;161;5;0;1520;0;5;100;2
+seed 31051987;plan 1.0;30 min dziennie;1;5;150;360;5;0;1400;0;5;100;2
+seed 31051987;plan 1.0;30 min dziennie;1;6;180;468;6;68;1880;0;8;280;2
+seed 31051987;plan 1.0;30 min dziennie;1;7;210;61;6;61;1710;0;10;450;3
+seed 31051987;plan 1.0;1 h dziennie;0;1;60;153;2;73;320;0;0;0;1
+seed 31051987;plan 1.0;1 h dziennie;0;2;120;220;4;0;1050;0;0;0;1
+seed 31051987;plan 1.0;1 h dziennie;0;3;180;494;4;0;1050;0;0;0;1
+seed 31051987;plan 1.0;1 h dziennie;0;4;240;295;5;0;1660;0;0;0;2
+seed 31051987;plan 1.0;1 h dziennie;0;5;300;480;5;80;1620;0;0;0;2
+seed 31051987;plan 1.0;1 h dziennie;0;6;360;273;6;273;2460;0;0;0;3
+seed 31051987;plan 1.0;1 h dziennie;0;7;420;598;6;598;2340;0;0;0;3
+seed 31051987;plan 1.0;1 h dziennie;1;1;60;103;2;23;270;0;3;50;1
+seed 31051987;plan 1.0;1 h dziennie;1;2;120;170;4;0;1000;0;3;50;1
+seed 31051987;plan 1.0;1 h dziennie;1;3;180;444;4;0;1000;0;3;50;1
+seed 31051987;plan 1.0;1 h dziennie;1;4;240;155;5;0;1520;0;6;140;2
+seed 31051987;plan 1.0;1 h dziennie;1;5;300;340;5;0;1520;0;6;140;2
+seed 31051987;plan 1.0;1 h dziennie;1;6;360;133;6;133;2360;0;6;140;3
+seed 31051987;plan 1.0;1 h dziennie;1;7;420;198;6;198;1980;0;10;400;3
+seed 31051987;plan 1.0;aktywny 135 min;0;1;135;520;3;0;500;0;0;0;1
+seed 31051987;plan 1.0;aktywny 135 min;0;2;270;1032;5;212;1620;0;0;0;1
+seed 31051987;plan 1.0;aktywny 135 min;0;3;405;1033;6;633;2340;0;0;0;2
+seed 31051987;plan 1.0;aktywny 135 min;0;4;540;1494;7;1094;3060;0;0;0;2
+seed 31051987;plan 1.0;aktywny 135 min;0;5;675;1697;8;1577;3060;0;0;0;3
+seed 31051987;plan 1.0;aktywny 135 min;0;6;810;2370;8;2250;3060;0;0;0;3
+seed 31051987;plan 1.0;aktywny 135 min;0;7;945;2974;9;2854;3060;0;0;0;3
+seed 31051987;plan 1.0;aktywny 135 min;1;1;135;430;3;0;410;0;4;90;1
+seed 31051987;plan 1.0;aktywny 135 min;1;2;270;532;5;0;1160;0;11;500;1
+seed 31051987;plan 1.0;aktywny 135 min;1;3;405;453;6;53;1800;0;12;580;2
+seed 31051987;plan 1.0;aktywny 135 min;1;4;540;444;7;44;2050;0;16;1050;2
+seed 31051987;plan 1.0;aktywny 135 min;1;5;675;337;8;217;1740;0;18;1360;3
+seed 31051987;plan 1.0;aktywny 135 min;1;6;810;170;8;50;900;0;20;2200;3
+seed 31051987;plan 1.0;aktywny 135 min;1;7;945;774;9;654;900;0;20;2200;3
+seed 31051987;plan 1.0;oszczędny 135 min;0;1;135;424;3;0;500;0;0;0;1
+seed 31051987;plan 1.0;oszczędny 135 min;0;2;270;910;4;90;1050;0;0;0;1
+seed 31051987;plan 1.0;oszczędny 135 min;0;3;405;934;6;534;2460;0;0;0;2
+seed 31051987;plan 1.0;oszczędny 135 min;0;4;540;1382;7;982;3240;0;0;0;2
+seed 31051987;plan 1.0;oszczędny 135 min;0;5;675;1504;7;1504;3060;0;0;0;3
+seed 31051987;plan 1.0;oszczędny 135 min;0;6;810;2314;8;2194;3060;0;0;0;3
+seed 31051987;plan 1.0;oszczędny 135 min;0;7;945;3050;8;2930;3060;0;0;0;3
+seed 31051987;plan 1.0;oszczędny 135 min;1;1;135;414;3;0;490;0;1;10;1
+seed 31051987;plan 1.0;oszczędny 135 min;1;2;270;900;4;80;1040;0;1;10;1
+seed 31051987;plan 1.0;oszczędny 135 min;1;3;405;889;6;489;2415;0;3;45;2
+seed 31051987;plan 1.0;oszczędny 135 min;1;4;540;1022;7;622;2880;0;9;360;2
+seed 31051987;plan 1.0;oszczędny 135 min;1;5;675;494;7;494;2050;0;15;1010;3
+seed 31051987;plan 1.0;oszczędny 135 min;1;6;810;754;8;634;1500;0;18;1560;3
+seed 31051987;plan 1.0;oszczędny 135 min;1;7;945;890;8;770;900;0;19;2160;3
+seed 31051987;plan 1.0;rozrzutny 135 min;0;1;135;108;3;0;500;0;0;0;1
+seed 31051987;plan 1.0;rozrzutny 135 min;0;2;270;600;5;0;1660;0;0;0;1
+seed 31051987;plan 1.0;rozrzutny 135 min;0;3;405;615;6;215;2460;0;0;0;2
+seed 31051987;plan 1.0;rozrzutny 135 min;0;4;540;1077;7;677;3060;0;0;0;2
+seed 31051987;plan 1.0;rozrzutny 135 min;0;5;675;1134;7;1134;3060;0;0;0;3
+seed 31051987;plan 1.0;rozrzutny 135 min;0;6;810;1710;8;1590;3060;0;0;0;3
+seed 31051987;plan 1.0;rozrzutny 135 min;0;7;945;2955;9;2835;3060;0;0;0;3
+seed 31051987;plan 1.0;rozrzutny 135 min;1;1;135;0;3;0;310;0;7;190;1
+seed 31051987;plan 1.0;rozrzutny 135 min;1;2;270;180;5;0;1160;0;11;500;1
+seed 31051987;plan 1.0;rozrzutny 135 min;1;3;405;14;6;0;1710;0;13;670;2
+seed 31051987;plan 1.0;rozrzutny 135 min;1;4;540;107;7;0;2040;0;16;1060;2
+seed 31051987;plan 1.0;rozrzutny 135 min;1;5;675;28;8;0;1500;0;19;1600;2
+seed 31051987;plan 1.0;rozrzutny 135 min;1;6;810;82;8;0;1500;0;19;1600;3
+seed 31051987;plan 1.0;rozrzutny 135 min;1;7;945;1;9;0;900;0;20;2200;3
+seed 31051987;gra dziś;rozsądny 90 min;0;1;90;170;3;90;500;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;2;180;555;4;555;1050;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;3;270;885;5;885;1620;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;4;360;1173;6;1173;2460;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;5;450;1538;7;1538;3240;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;6;540;1829;7;1829;3060;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;0;7;630;2145;8;2025;3060;0;0;0;1
+seed 31051987;gra dziś;rozsądny 90 min;1;1;90;30;3;0;360;0;6;140;1
+seed 31051987;gra dziś;rozsądny 90 min;1;2;180;235;4;235;730;0;9;320;1
+seed 31051987;gra dziś;rozsądny 90 min;1;3;270;385;5;385;1160;0;11;500;1
+seed 31051987;gra dziś;rozsądny 90 min;1;4;360;273;6;273;1600;0;15;900;1
+seed 31051987;gra dziś;rozsądny 90 min;1;5;450;218;7;218;2080;0;18;1320;1
+seed 31051987;gra dziś;rozsądny 90 min;1;6;540;349;7;349;1740;0;19;1480;1
+seed 31051987;gra dziś;rozsądny 90 min;1;7;630;425;8;305;1500;0;20;1720;1
+seed 31051987;gra dziś;30 min dziennie;0;1;30;85;2;5;320;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;2;60;208;3;128;500;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;3;90;332;4;332;1050;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;4;120;522;5;522;1620;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;5;150;852;5;852;1500;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;6;180;1093;6;1093;2340;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;0;7;210;1318;6;1318;2160;0;0;0;1
+seed 31051987;gra dziś;30 min dziennie;1;1;30;60;2;0;295;0;2;25;1
+seed 31051987;gra dziś;30 min dziennie;1;2;60;92;3;12;360;0;6;140;1
+seed 31051987;gra dziś;30 min dziennie;1;3;90;169;4;169;730;0;9;320;1
+seed 31051987;gra dziś;30 min dziennie;1;4;120;169;5;169;1250;0;10;410;1
+seed 31051987;gra dziś;30 min dziennie;1;5;150;217;5;217;1040;0;11;500;1
+seed 31051987;gra dziś;30 min dziennie;1;6;180;284;6;284;1600;0;14;780;1
+seed 31051987;gra dziś;30 min dziennie;1;7;210;375;6;375;1270;0;15;930;1
+seed 31051987;gra dziś;1 h dziennie;0;1;60;153;2;73;320;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;2;120;220;4;220;1050;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;3;180;494;4;494;1050;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;4;240;715;5;715;1660;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;5;300;900;5;900;1620;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;6;360;1123;6;1123;2460;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;0;7;420;1306;6;1306;2340;0;0;0;1
+seed 31051987;gra dziś;1 h dziennie;1;1;60;103;2;23;270;0;3;50;1
+seed 31051987;gra dziś;1 h dziennie;1;2;120;30;4;30;860;0;7;190;1
+seed 31051987;gra dziś;1 h dziennie;1;3;180;174;4;174;730;0;9;320;1
+seed 31051987;gra dziś;1 h dziennie;1;4;240;215;5;215;1160;0;11;500;1
+seed 31051987;gra dziś;1 h dziennie;1;5;300;400;5;400;1160;0;11;500;1
+seed 31051987;gra dziś;1 h dziennie;1;6;360;223;6;223;1600;0;15;900;1
+seed 31051987;gra dziś;1 h dziennie;1;7;420;256;6;256;1450;0;16;1050;1
+seed 31051987;gra dziś;aktywny 135 min;0;1;135;520;3;440;500;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;2;270;1032;5;1032;1620;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;3;405;1453;6;1453;2340;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;4;540;1914;7;1914;3060;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;5;675;2427;8;2307;3060;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;6;810;2864;8;2744;3060;0;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;0;7;945;3349;9;3229;3060;169;0;0;1
+seed 31051987;gra dziś;aktywny 135 min;1;1;135;330;3;250;310;0;7;190;1
+seed 31051987;gra dziś;aktywny 135 min;1;2;270;532;5;532;1160;0;11;500;1
+seed 31051987;gra dziś;aktywny 135 min;1;3;405;523;6;523;1450;0;15;930;1
+seed 31051987;gra dziś;aktywny 135 min;1;4;540;554;7;554;1740;0;18;1360;1
+seed 31051987;gra dziś;aktywny 135 min;1;5;675;227;8;107;900;0;20;2200;1
+seed 31051987;gra dziś;aktywny 135 min;1;6;810;664;8;544;900;0;20;2200;1
+seed 31051987;gra dziś;aktywny 135 min;1;7;945;249;9;129;0;129;21;3100;1
+seed 31051987;gra dziś;oszczędny 135 min;0;1;135;424;3;344;500;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;2;270;910;4;910;1050;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;3;405;1354;6;1354;2460;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;4;540;1802;7;1802;3240;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;5;675;2210;7;2210;3060;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;6;810;2651;8;2531;3060;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;0;7;945;3059;9;2939;3060;0;0;0;1
+seed 31051987;gra dziś;oszczędny 135 min;1;1;135;234;3;154;310;0;7;190;1
+seed 31051987;gra dziś;oszczędny 135 min;1;2;270;590;4;590;730;0;9;320;1
+seed 31051987;gra dziś;oszczędny 135 min;1;3;405;454;6;454;1600;0;15;900;1
+seed 31051987;gra dziś;oszczędny 135 min;1;4;540;482;7;482;2080;0;18;1320;1
+seed 31051987;gra dziś;oszczędny 135 min;1;5;675;730;7;730;1740;0;19;1480;1
+seed 31051987;gra dziś;oszczędny 135 min;1;6;810;931;8;811;1500;0;20;1720;1
+seed 31051987;gra dziś;oszczędny 135 min;1;7;945;1339;9;1219;1500;0;20;1720;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;1;135;108;3;28;500;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;2;270;600;5;600;1660;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;3;405;1035;6;1035;2460;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;4;540;1497;7;1497;3060;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;5;675;1957;7;1957;3060;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;6;810;2413;8;2293;3060;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;0;7;945;2865;9;2745;3060;0;0;0;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;1;135;0;3;0;310;0;7;190;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;2;270;180;5;180;1160;0;11;500;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;3;405;174;6;174;1450;0;15;930;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;4;540;227;7;227;1740;0;18;1360;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;5;675;448;8;328;1500;0;19;1600;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;6;810;302;8;182;900;0;20;2200;1
+seed 31051987;gra dziś;rozrzutny 135 min;1;7;945;762;9;642;900;0;20;2200;1
+seed 7;plan 1.0;rozsądny 90 min;0;1;90;290;3;0;500;0;0;0;1
+seed 7;plan 1.0;rozsądny 90 min;0;2;180;374;4;0;1050;0;0;0;1
+seed 7;plan 1.0;rozsądny 90 min;0;3;270;352;5;0;1620;0;0;0;2
+seed 7;plan 1.0;rozsądny 90 min;0;4;360;662;6;262;2340;0;0;0;2
+seed 7;plan 1.0;rozsądny 90 min;0;5;450;485;6;485;2340;0;0;0;3
+seed 7;plan 1.0;rozsądny 90 min;0;6;540;836;7;836;3060;0;0;0;3
+seed 7;plan 1.0;rozsądny 90 min;0;7;630;1426;7;1426;3060;0;0;0;3
+seed 7;plan 1.0;rozsądny 90 min;1;1;90;263;3;0;475;0;2;25;1
+seed 7;plan 1.0;rozsądny 90 min;1;2;180;462;4;0;980;0;4;70;1
+seed 7;plan 1.0;rozsądny 90 min;1;3;270;88;5;0;1340;0;9;320;2
+seed 7;plan 1.0;rozsądny 90 min;1;4;360;378;6;0;2180;0;9;320;2
+seed 7;plan 1.0;rozsądny 90 min;1;5;450;12;6;12;1890;0;11;490;3
+seed 7;plan 1.0;rozsądny 90 min;1;6;540;167;7;167;2430;0;13;670;3
+seed 7;plan 1.0;rozsądny 90 min;1;7;630;225;7;225;1900;0;17;1200;3
+seed 7;plan 1.0;30 min dziennie;0;1;30;164;2;84;320;0;0;0;1
+seed 7;plan 1.0;30 min dziennie;0;2;60;198;3;0;500;0;0;0;1
+seed 7;plan 1.0;30 min dziennie;0;3;90;274;4;0;1050;0;0;0;1
+seed 7;plan 1.0;30 min dziennie;0;4;120;257;5;0;1620;0;0;0;2
+seed 7;plan 1.0;30 min dziennie;0;5;150;417;5;17;1500;0;0;0;2
+seed 7;plan 1.0;30 min dziennie;0;6;180;702;6;302;2340;0;0;0;2
+seed 7;plan 1.0;30 min dziennie;0;7;210;603;6;603;2160;0;0;0;3
+seed 7;plan 1.0;30 min dziennie;1;1;30;139;2;59;295;0;2;25;1
+seed 7;plan 1.0;30 min dziennie;1;2;60;226;3;0;475;0;2;25;1
+seed 7;plan 1.0;30 min dziennie;1;3;90;285;4;0;1005;0;3;45;1
+seed 7;plan 1.0;30 min dziennie;1;4;120;189;5;0;1520;0;5;100;2
+seed 7;plan 1.0;30 min dziennie;1;5;150;347;5;0;1400;0;5;100;2
+seed 7;plan 1.0;30 min dziennie;1;6;180;450;6;50;1880;0;8;280;2
+seed 7;plan 1.0;30 min dziennie;1;7;210;41;6;41;1710;0;10;450;3
+seed 7;plan 1.0;aktywny 135 min;0;1;135;520;3;0;500;0;0;0;1
+seed 7;plan 1.0;aktywny 135 min;0;2;270;1028;5;208;1620;0;0;0;1
+seed 7;plan 1.0;aktywny 135 min;0;3;405;1054;6;654;2340;0;0;0;2
+seed 7;plan 1.0;aktywny 135 min;0;4;540;1489;7;1089;3060;0;0;0;2
+seed 7;plan 1.0;aktywny 135 min;0;5;675;1584;7;1584;3060;0;0;0;3
+seed 7;plan 1.0;aktywny 135 min;0;6;810;2344;8;2224;3060;0;0;0;3
+seed 7;plan 1.0;aktywny 135 min;0;7;945;3087;9;2967;3060;0;0;0;3
+seed 7;plan 1.0;aktywny 135 min;1;1;135;430;3;0;410;0;4;90;1
+seed 7;plan 1.0;aktywny 135 min;1;2;270;528;5;0;1160;0;11;500;1
+seed 7;plan 1.0;aktywny 135 min;1;3;405;474;6;74;1800;0;12;580;2
+seed 7;plan 1.0;aktywny 135 min;1;4;540;579;7;179;2190;0;15;910;2
+seed 7;plan 1.0;aktywny 135 min;1;5;675;224;7;224;1740;0;18;1360;3
+seed 7;plan 1.0;aktywny 135 min;1;6;810;744;8;624;1500;0;19;1600;3
+seed 7;plan 1.0;aktywny 135 min;1;7;945;887;9;767;900;0;20;2200;3
+seed 101;plan 1.0;rozsądny 90 min;0;1;90;311;3;0;500;0;0;0;1
+seed 101;plan 1.0;rozsądny 90 min;0;2;180;469;4;0;1050;0;0;0;1
+seed 101;plan 1.0;rozsądny 90 min;0;3;270;431;5;31;1620;0;0;0;2
+seed 101;plan 1.0;rozsądny 90 min;0;4;360;737;6;337;2460;0;0;0;2
+seed 101;plan 1.0;rozsądny 90 min;0;5;450;543;6;543;2340;0;0;0;3
+seed 101;plan 1.0;rozsądny 90 min;0;6;540;898;7;898;3060;0;0;0;3
+seed 101;plan 1.0;rozsądny 90 min;0;7;630;1329;7;1329;3060;0;0;0;3
+seed 101;plan 1.0;rozsądny 90 min;1;1;90;221;3;0;410;0;4;90;1
+seed 101;plan 1.0;rozsądny 90 min;1;2;180;359;4;0;940;0;5;110;1
+seed 101;plan 1.0;rozsądny 90 min;1;3;270;111;5;0;1340;0;9;320;2
+seed 101;plan 1.0;rozsądny 90 min;1;4;360;417;6;17;2180;0;9;320;2
+seed 101;plan 1.0;rozsądny 90 min;1;5;450;53;6;53;1890;0;11;490;3
+seed 101;plan 1.0;rozsądny 90 min;1;6;540;228;7;228;2430;0;13;670;3
+seed 101;plan 1.0;rozsądny 90 min;1;7;630;279;7;279;2050;0;16;1050;3
+seed 101;plan 1.0;30 min dziennie;0;1;30;68;2;0;320;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;0;2;60;179;3;0;500;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;0;3;90;415;4;0;1050;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;0;4;120;496;4;0;1010;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;0;5;150;415;5;15;1620;0;0;0;2
+seed 101;plan 1.0;30 min dziennie;0;6;180;590;6;190;2340;0;0;0;2
+seed 101;plan 1.0;30 min dziennie;0;7;210;386;6;386;2160;0;0;0;3
+seed 101;plan 1.0;30 min dziennie;1;1;30;68;2;0;320;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;1;2;60;179;3;0;500;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;1;3;90;415;4;0;1050;0;0;0;1
+seed 101;plan 1.0;30 min dziennie;1;4;120;356;4;0;910;0;6;140;1
+seed 101;plan 1.0;30 min dziennie;1;5;150;275;5;0;1520;0;6;140;2
+seed 101;plan 1.0;30 min dziennie;1;6;180;450;6;50;2240;0;6;140;2
+seed 101;plan 1.0;30 min dziennie;1;7;210;66;6;66;1880;0;9;320;3
+seed 101;plan 1.0;aktywny 135 min;0;1;135;479;3;0;500;0;0;0;1
+seed 101;plan 1.0;aktywny 135 min;0;2;270;877;5;57;1620;0;0;0;1
+seed 101;plan 1.0;aktywny 135 min;0;3;405;906;6;506;2340;0;0;0;2
+seed 101;plan 1.0;aktywny 135 min;0;4;540;1362;7;962;3060;0;0;0;2
+seed 101;plan 1.0;aktywny 135 min;0;5;675;1600;8;1480;3060;0;0;0;3
+seed 101;plan 1.0;aktywny 135 min;0;6;810;2356;9;2236;3060;0;0;0;3
+seed 101;plan 1.0;aktywny 135 min;0;7;945;2947;9;2827;3060;0;0;0;3
+seed 101;plan 1.0;aktywny 135 min;1;1;135;429;3;0;450;0;3;50;1
+seed 101;plan 1.0;aktywny 135 min;1;2;270;467;5;0;1250;0;10;410;1
+seed 101;plan 1.0;aktywny 135 min;1;3;405;496;6;96;1970;0;10;410;2
+seed 101;plan 1.0;aktywny 135 min;1;4;540;452;7;52;2190;0;15;910;2
+seed 101;plan 1.0;aktywny 135 min;1;5;675;240;8;120;1740;0;18;1360;3
+seed 101;plan 1.0;aktywny 135 min;1;6;810;756;9;636;1500;0;19;1600;3
+seed 101;plan 1.0;aktywny 135 min;1;7;945;747;9;627;900;0;20;2200;3
+seed 2026;plan 1.0;rozsądny 90 min;0;1;90;191;3;0;500;0;0;0;1
+seed 2026;plan 1.0;rozsądny 90 min;0;2;180;525;4;0;1050;0;0;0;1
+seed 2026;plan 1.0;rozsądny 90 min;0;3;270;382;5;0;1620;0;0;0;2
+seed 2026;plan 1.0;rozsądny 90 min;0;4;360;699;6;299;2340;0;0;0;2
+seed 2026;plan 1.0;rozsądny 90 min;0;5;450;491;6;491;2340;0;0;0;3
+seed 2026;plan 1.0;rozsądny 90 min;0;6;540;946;7;946;3060;0;0;0;3
+seed 2026;plan 1.0;rozsądny 90 min;0;7;630;1644;8;1524;3060;0;0;0;3
+seed 2026;plan 1.0;rozsądny 90 min;1;1;90;141;3;0;450;0;3;50;1
+seed 2026;plan 1.0;rozsądny 90 min;1;2;180;475;4;0;1000;0;3;50;1
+seed 2026;plan 1.0;rozsądny 90 min;1;3;270;192;5;0;1470;0;7;190;2
+seed 2026;plan 1.0;rozsądny 90 min;1;4;360;449;6;49;2130;0;8;250;2
+seed 2026;plan 1.0;rozsądny 90 min;1;5;450;171;6;171;2060;0;9;320;3
+seed 2026;plan 1.0;rozsądny 90 min;1;6;540;166;7;166;2320;0;14;780;3
+seed 2026;plan 1.0;rozsądny 90 min;1;7;630;284;8;164;1740;0;18;1360;3
+seed 2026;plan 1.0;30 min dziennie;0;1;30;84;2;4;320;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;0;2;60;204;3;0;500;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;0;3;90;278;4;0;1050;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;0;4;120;584;5;0;1620;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;0;5;150;324;5;0;1500;0;0;0;2
+seed 2026;plan 1.0;30 min dziennie;0;6;180;622;5;222;1500;0;0;0;2
+seed 2026;plan 1.0;30 min dziennie;0;7;210;343;6;343;2160;0;0;0;3
+seed 2026;plan 1.0;30 min dziennie;1;1;30;84;2;4;320;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;1;2;60;204;3;0;500;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;1;3;90;278;4;0;1050;0;0;0;1
+seed 2026;plan 1.0;30 min dziennie;1;4;120;484;5;0;1520;0;5;100;1
+seed 2026;plan 1.0;30 min dziennie;1;5;150;224;5;0;1400;0;5;100;2
+seed 2026;plan 1.0;30 min dziennie;1;6;180;472;5;72;1350;0;6;150;2
+seed 2026;plan 1.0;30 min dziennie;1;7;210;63;6;63;1880;0;8;280;3
+seed 2026;plan 1.0;aktywny 135 min;0;1;135;542;3;0;500;0;0;0;1
+seed 2026;plan 1.0;aktywny 135 min;0;2;270;925;4;105;1010;0;0;0;1
+seed 2026;plan 1.0;aktywny 135 min;0;3;405;1018;5;618;1500;0;0;0;2
+seed 2026;plan 1.0;aktywny 135 min;0;4;540;1466;6;1066;2160;0;0;0;2
+seed 2026;plan 1.0;aktywny 135 min;0;5;675;1669;7;1669;3060;0;0;0;3
+seed 2026;plan 1.0;aktywny 135 min;0;6;810;2505;8;2385;3060;0;0;0;3
+seed 2026;plan 1.0;aktywny 135 min;0;7;945;3121;9;3001;3060;0;0;0;3
+seed 2026;plan 1.0;aktywny 135 min;1;1;135;442;3;0;400;0;5;100;1
+seed 2026;plan 1.0;aktywny 135 min;1;2;270;605;4;0;730;0;9;320;1
+seed 2026;plan 1.0;aktywny 135 min;1;3;405;518;5;118;1040;0;11;500;2
+seed 2026;plan 1.0;aktywny 135 min;1;4;540;536;6;136;1270;0;15;930;2
+seed 2026;plan 1.0;aktywny 135 min;1;5;675;309;7;309;1740;0;18;1360;3
+seed 2026;plan 1.0;aktywny 135 min;1;6;810;305;8;185;900;0;20;2200;3
+seed 2026;plan 1.0;aktywny 135 min;1;7;945;921;9;801;900;0;20;2200;3
+seed 4242;plan 1.0;rozsądny 90 min;0;1;90;223;3;0;500;0;0;0;1
+seed 4242;plan 1.0;rozsądny 90 min;0;2;180;521;4;0;1050;0;0;0;1
+seed 4242;plan 1.0;rozsądny 90 min;0;3;270;494;5;94;1620;0;0;0;2
+seed 4242;plan 1.0;rozsądny 90 min;0;4;360;792;6;392;2340;0;0;0;2
+seed 4242;plan 1.0;rozsądny 90 min;0;5;450;736;7;736;3060;0;0;0;3
+seed 4242;plan 1.0;rozsądny 90 min;0;6;540;1016;7;1016;3060;0;0;0;3
+seed 4242;plan 1.0;rozsądny 90 min;0;7;630;1638;8;1518;3060;0;0;0;3
+seed 4242;plan 1.0;rozsądny 90 min;1;1;90;173;3;0;450;0;3;50;1
+seed 4242;plan 1.0;rozsądny 90 min;1;2;180;451;4;0;980;0;4;70;1
+seed 4242;plan 1.0;rozsądny 90 min;1;3;270;174;5;0;1340;0;9;320;2
+seed 4242;plan 1.0;rozsądny 90 min;1;4;360;472;6;72;2060;0;9;320;2
+seed 4242;plan 1.0;rozsądny 90 min;1;5;450;160;6;160;1710;0;11;490;3
+seed 4242;plan 1.0;rozsądny 90 min;1;6;540;209;7;209;2320;0;14;780;3
+seed 4242;plan 1.0;rozsądny 90 min;1;7;630;223;8;103;1740;0;18;1360;3
+seed 4242;plan 1.0;30 min dziennie;0;1;30;93;2;13;320;0;0;0;1
+seed 4242;plan 1.0;30 min dziennie;0;2;60;206;3;0;500;0;0;0;1
+seed 4242;plan 1.0;30 min dziennie;0;3;90;144;4;0;1050;0;0;0;1
+seed 4242;plan 1.0;30 min dziennie;0;4;120;54;5;0;1620;0;0;0;2
+seed 4242;plan 1.0;30 min dziennie;0;5;150;314;5;0;1500;0;0;0;2
+seed 4242;plan 1.0;30 min dziennie;0;6;180;1;5;1;1500;0;0;0;3
+seed 4242;plan 1.0;30 min dziennie;0;7;210;400;6;400;2160;0;0;0;3
+seed 4242;plan 1.0;30 min dziennie;1;1;30;68;2;0;295;0;2;25;1
+seed 4242;plan 1.0;30 min dziennie;1;2;60;181;3;0;475;0;2;25;1
+seed 4242;plan 1.0;30 min dziennie;1;3;90;119;4;0;1025;0;2;25;1
+seed 4242;plan 1.0;30 min dziennie;1;4;120;449;5;0;1595;0;2;25;1
+seed 4242;plan 1.0;30 min dziennie;1;5;150;289;5;0;1475;0;2;25;2
+seed 4242;plan 1.0;30 min dziennie;1;6;180;296;5;0;1430;0;4;70;2
+seed 4242;plan 1.0;30 min dziennie;1;7;210;184;6;184;2060;0;5;100;3
+seed 4242;plan 1.0;aktywny 135 min;0;1;135;485;3;0;500;0;0;0;1
+seed 4242;plan 1.0;aktywny 135 min;0;2;270;912;5;92;1620;0;0;0;1
+seed 4242;plan 1.0;aktywny 135 min;0;3;405;928;6;528;2340;0;0;0;2
+seed 4242;plan 1.0;aktywny 135 min;0;4;540;1365;7;965;3060;0;0;0;2
+seed 4242;plan 1.0;aktywny 135 min;0;5;675;1625;8;1505;3060;0;0;0;3
+seed 4242;plan 1.0;aktywny 135 min;0;6;810;2180;8;2060;3060;0;0;0;3
+seed 4242;plan 1.0;aktywny 135 min;0;7;945;2837;9;2717;3060;0;0;0;3
+seed 4242;plan 1.0;aktywny 135 min;1;1;135;395;3;0;410;0;4;90;1
+seed 4242;plan 1.0;aktywny 135 min;1;2;270;502;5;0;1250;0;10;410;1
+seed 4242;plan 1.0;aktywny 135 min;1;3;405;428;6;28;1880;0;11;500;2
+seed 4242;plan 1.0;aktywny 135 min;1;4;540;455;7;55;2190;0;15;910;2
+seed 4242;plan 1.0;aktywny 135 min;1;5;675;265;8;145;1740;0;18;1360;3
+seed 4242;plan 1.0;aktywny 135 min;1;6;810;580;8;460;1500;0;19;1600;3
+seed 4242;plan 1.0;aktywny 135 min;1;7;945;637;9;517;900;0;20;2200;3
+seed 99991;plan 1.0;rozsądny 90 min;0;1;90;189;3;0;500;0;0;0;1
+seed 99991;plan 1.0;rozsądny 90 min;0;2;180;480;4;0;1050;0;0;0;1
+seed 99991;plan 1.0;rozsądny 90 min;0;3;270;384;5;0;1620;0;0;0;2
+seed 99991;plan 1.0;rozsądny 90 min;0;4;360;715;6;315;2340;0;0;0;2
+seed 99991;plan 1.0;rozsądny 90 min;0;5;450;466;6;466;2160;0;0;0;3
+seed 99991;plan 1.0;rozsądny 90 min;0;6;540;1106;7;1106;3060;0;0;0;3
+seed 99991;plan 1.0;rozsądny 90 min;0;7;630;1538;8;1418;3060;0;0;0;3
+seed 99991;plan 1.0;rozsądny 90 min;1;1;90;42;3;0;450;0;3;50;1
+seed 99991;plan 1.0;rozsądny 90 min;1;2;180;370;4;0;1000;0;3;50;1
+seed 99991;plan 1.0;rozsądny 90 min;1;3;270;291;5;0;1550;0;4;70;2
+seed 99991;plan 1.0;rozsądny 90 min;1;4;360;450;6;50;2130;0;7;210;2
+seed 99991;plan 1.0;rozsądny 90 min;1;5;450;209;7;209;2610;0;10;450;3
+seed 99991;plan 1.0;rozsądny 90 min;1;6;540;153;7;153;2190;0;14;870;3
+seed 99991;plan 1.0;rozsądny 90 min;1;7;630;263;8;143;1740;0;17;1320;3
+seed 99991;plan 1.0;30 min dziennie;0;1;30;191;2;111;320;0;0;0;1
+seed 99991;plan 1.0;30 min dziennie;0;2;60;190;3;0;500;0;0;0;1
+seed 99991;plan 1.0;30 min dziennie;0;3;90;235;4;0;1050;0;0;0;1
+seed 99991;plan 1.0;30 min dziennie;0;4;120;177;5;0;1620;0;0;0;2
+seed 99991;plan 1.0;30 min dziennie;0;5;150;362;5;0;1500;0;0;0;2
+seed 99991;plan 1.0;30 min dziennie;0;6;180;125;6;125;2160;0;0;0;3
+seed 99991;plan 1.0;30 min dziennie;0;7;210;515;6;515;2160;0;0;0;3
+seed 99991;plan 1.0;30 min dziennie;1;1;30;141;2;61;270;0;3;50;1
+seed 99991;plan 1.0;30 min dziennie;1;2;60;209;3;0;450;0;3;50;1
+seed 99991;plan 1.0;30 min dziennie;1;3;90;275;4;0;1000;0;3;50;1
+seed 99991;plan 1.0;30 min dziennie;1;4;120;496;5;0;1470;0;6;150;1
+seed 99991;plan 1.0;30 min dziennie;1;5;150;277;5;0;1350;0;6;150;2
+seed 99991;plan 1.0;30 min dziennie;1;6;180;465;6;65;1950;0;7;210;2
+seed 99991;plan 1.0;30 min dziennie;1;7;210;25;6;25;1800;0;9;360;3
+seed 99991;plan 1.0;aktywny 135 min;0;1;135;493;3;0;500;0;0;0;1
+seed 99991;plan 1.0;aktywny 135 min;0;2;270;925;4;105;1010;0;0;0;1
+seed 99991;plan 1.0;aktywny 135 min;0;3;405;993;6;593;2340;0;0;0;2
+seed 99991;plan 1.0;aktywny 135 min;0;4;540;1418;7;1018;3060;0;0;0;2
+seed 99991;plan 1.0;aktywny 135 min;0;5;675;1627;7;1627;3060;0;0;0;3
+seed 99991;plan 1.0;aktywny 135 min;0;6;810;2397;8;2277;3060;0;0;0;3
+seed 99991;plan 1.0;aktywny 135 min;0;7;945;3009;9;2889;3060;0;0;0;3
+seed 99991;plan 1.0;aktywny 135 min;1;1;135;403;3;0;410;0;4;90;1
+seed 99991;plan 1.0;aktywny 135 min;1;2;270;605;4;0;730;0;9;320;1
+seed 99991;plan 1.0;aktywny 135 min;1;3;405;493;6;93;1880;0;11;500;2
+seed 99991;plan 1.0;aktywny 135 min;1;4;540;508;7;108;2190;0;15;910;2
+seed 99991;plan 1.0;aktywny 135 min;1;5;675;267;7;267;1740;0;18;1360;3
+seed 99991;plan 1.0;aktywny 135 min;1;6;810;197;8;77;900;0;20;2200;3
+seed 99991;plan 1.0;aktywny 135 min;1;7;945;809;9;689;900;0;20;2200;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;1;90;126;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;2;180;384;4;0;1050;0;0;0;1
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;3;270;286;5;0;1620;0;0;0;2
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;4;360;580;6;180;2340;0;0;0;2
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;5;450;383;6;383;2160;0;0;0;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;6;540;784;7;784;3060;0;0;0;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;0;7;630;1388;8;1268;3060;0;0;0;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;1;90;126;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;2;180;384;4;0;1050;0;0;0;1
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;3;270;136;5;0;1470;0;6;150;2
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;4;360;430;6;30;2190;0;6;150;2
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;5;450;23;6;23;1800;0;9;360;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;6;540;134;7;134;2430;0;12;630;3
+start #55 (12 monet);plan 1.0;rozsądny 90 min;1;7;630;309;8;189;1900;0;16;1160;3
+start #55 (12 monet);plan 1.0;30 min dziennie;0;1;30;0;2;0;320;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;0;2;60;169;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;0;3;90;224;4;0;1050;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;0;4;120;146;5;0;1620;0;0;0;2
+start #55 (12 monet);plan 1.0;30 min dziennie;0;5;150;300;5;0;1620;0;0;0;2
+start #55 (12 monet);plan 1.0;30 min dziennie;0;6;180;611;6;211;2340;0;0;0;2
+start #55 (12 monet);plan 1.0;30 min dziennie;0;7;210;520;6;520;2160;0;0;0;3
+start #55 (12 monet);plan 1.0;30 min dziennie;1;1;30;0;2;0;320;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;1;2;60;169;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;1;3;90;224;4;0;1050;0;0;0;1
+start #55 (12 monet);plan 1.0;30 min dziennie;1;4;120;146;5;0;1620;0;0;0;2
+start #55 (12 monet);plan 1.0;30 min dziennie;1;5;150;300;5;0;1620;0;0;0;2
+start #55 (12 monet);plan 1.0;30 min dziennie;1;6;180;461;6;61;2190;0;6;150;2
+start #55 (12 monet);plan 1.0;30 min dziennie;1;7;210;160;6;160;1800;0;9;360;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;1;135;246;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;2;270;766;5;0;1660;0;0;0;1
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;3;405;793;6;393;2460;0;0;0;2
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;4;540;1264;7;864;3240;0;0;0;2
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;5;675;1512;8;1392;3060;0;0;0;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;6;810;2143;8;2023;3060;0;0;0;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;0;7;945;2778;9;2658;3060;0;0;0;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;1;135;246;3;0;500;0;0;0;1
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;2;270;516;5;0;1410;0;8;250;1
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;3;405;473;6;73;2180;0;9;320;2
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;4;540;484;7;84;2500;0;14;780;2
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;5;675;312;8;192;1900;0;17;1200;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;6;810;543;8;423;1500;0;19;1600;3
+start #55 (12 monet);plan 1.0;aktywny 135 min;1;7;945;578;9;458;900;0;20;2200;3
