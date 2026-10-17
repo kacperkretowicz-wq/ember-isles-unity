@@ -1,0 +1,1410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="197" result="Failed(Child)" total="197" passed="196" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:43Z" duration="527.5646408">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="197" result="Failed" site="Child" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:43Z" duration="527.564641" total="197" passed="196" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1007" name="Ember.TintMask.EditModeTests.dll" fullname="/workspace/wt-claude-rdzen/Library/ScriptAssemblies/Ember.TintMask.EditModeTests.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.053712" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89977" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="TintMaskLogicTests" fullname="TintMaskLogicTests" classname="TintMaskLogicTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.052427" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" fullname="TintMaskLogicTests.ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" methodname="ChannelOrderAndBlendMatchJsForRoofWallsPorchFlowersAndBuildings" classname="TintMaskLogicTests" runstate="Runnable" seed="774110062" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.023335" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="FileNamesDistinguishTintPngFromRawRgba" fullname="TintMaskLogicTests.FileNamesDistinguishTintPngFromRawRgba" methodname="FileNamesDistinguishTintPngFromRawRgba" classname="TintMaskLogicTests" runstate="Runnable" seed="675999051" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.000926" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" fullname="TintMaskLogicTests.RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" methodname="RawRgbaBecomesPngWithoutSrgbCorrectionOrTouchingSpriteAlpha" classname="TintMaskLogicTests" runstate="Runnable" seed="1434463897" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.010933" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" fullname="TintMaskLogicTests.RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" methodname="RgbaMetadataReadsStrideAndRejectsMismatchedDimensions" classname="TintMaskLogicTests" runstate="Runnable" seed="234676926" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.001523" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" fullname="TintMaskLogicTests.TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" methodname="TintPngFiltersMatchTheJsOracleAndRejectBrokenSizes" classname="TintMaskLogicTests" runstate="Runnable" seed="1353214250" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.002376" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1231" name="Ogrodek.Editor.Tests.dll" fullname="/workspace/wt-claude-rdzen/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="192" result="Failed" site="Child" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:43Z" duration="527.503394" total="192" passed="191" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89977" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1232" name="Ogrodek" fullname="Ogrodek" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:18Z" duration="501.817561" total="116" passed="116" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1233" name="Tests" fullname="Ogrodek.Tests" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:18Z" duration="501.817333" total="116" passed="116" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1234" name="Core" fullname="Ogrodek.Tests.Core" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 01:02:18Z" duration="501.816977" total="116" passed="116" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1098" name="CoreCultivationTests" fullname="Ogrodek.Tests.Core.CoreCultivationTests" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:57Z" duration="0.843140" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1104" name="CatchUpStopsAtSeventyTwoHours" fullname="Ogrodek.Tests.Core.CoreCultivationTests.CatchUpStopsAtSeventyTwoHours" methodname="CatchUpStopsAtSeventyTwoHours" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="2110754958" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.033591" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="ClockFarInTheFutureIsRepairedWithoutGrowth" fullname="Ogrodek.Tests.Core.CoreCultivationTests.ClockFarInTheFutureIsRepairedWithoutGrowth" methodname="ClockFarInTheFutureIsRepairedWithoutGrowth" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="203405249" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.001496" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="DryAndFloodedSoilSlowGrowth" fullname="Ogrodek.Tests.Core.CoreCultivationTests.DryAndFloodedSoilSlowGrowth" methodname="DryAndFloodedSoilSlowGrowth" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="1798131708" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.001240" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="EmptyBedTakesNoWaterAndNoHarvest" fullname="Ogrodek.Tests.Core.CoreCultivationTests.EmptyBedTakesNoWaterAndNoHarvest" methodname="EmptyBedTakesNoWaterAndNoHarvest" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="1588644302" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:56Z" duration="0.002464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="EveryGroundSpeciesRipensInCatalogTimeWithGoodCare" fullname="Ogrodek.Tests.Core.CoreCultivationTests.EveryGroundSpeciesRipensInCatalogTimeWithGoodCare" methodname="EveryGroundSpeciesRipensInCatalogTimeWithGoodCare" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="2008943023" result="Passed" start-time="2026-10-17 00:53:56Z" end-time="2026-10-17 00:53:57Z" duration="0.637740" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="GiftDaisyRipensInAboutTwentyFiveSecondsAndNormalDaisyKeepsFifteenMinutes" fullname="Ogrodek.Tests.Core.CoreCultivationTests.GiftDaisyRipensInAboutTwentyFiveSecondsAndNormalDaisyKeepsFifteenMinutes" methodname="GiftDaisyRipensInAboutTwentyFiveSecondsAndNormalDaisyKeepsFifteenMinutes" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="25238027" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.001658" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="LongBreakEqualsLivePlayAndClockGoingBackDoesNothing" fullname="Ogrodek.Tests.Core.CoreCultivationTests.LongBreakEqualsLivePlayAndClockGoingBackDoesNothing" methodname="LongBreakEqualsLivePlayAndClockGoingBackDoesNothing" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="282704367" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.018751" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1107" name="MoistureStaysWithinBoundsInAnyWeather" fullname="Ogrodek.Tests.Core.CoreCultivationTests.MoistureStaysWithinBoundsInAnyWeather" methodname="MoistureStaysWithinBoundsInAnyWeather" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="671761233" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.109875" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="OfflineTimeNeverHarvestsSellsOrPays" fullname="Ogrodek.Tests.Core.CoreCultivationTests.OfflineTimeNeverHarvestsSellsOrPays" methodname="OfflineTimeNeverHarvestsSellsOrPays" classname="Ogrodek.Tests.Core.CoreCultivationTests" runstate="Runnable" seed="882637196" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.033868" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1108" name="CoreDataContractTests" fullname="Ogrodek.Tests.Core.CoreDataContractTests" classname="Ogrodek.Tests.Core.CoreDataContractTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.172655" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1111" name="EveryGroundSpeciesHasArtAndARule" fullname="Ogrodek.Tests.Core.CoreDataContractTests.EveryGroundSpeciesHasArtAndARule" methodname="EveryGroundSpeciesHasArtAndARule" classname="Ogrodek.Tests.Core.CoreDataContractTests" runstate="Runnable" seed="1862096505" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.002326" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1109" name="PlanPlantTableIsTheGameRuleTable" fullname="Ogrodek.Tests.Core.CoreDataContractTests.PlanPlantTableIsTheGameRuleTable" methodname="PlanPlantTableIsTheGameRuleTable" classname="Ogrodek.Tests.Core.CoreDataContractTests" runstate="Runnable" seed="1508121068" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.010565" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1110" name="PlanWisdomTableIsTheGameLevelTable" fullname="Ogrodek.Tests.Core.CoreDataContractTests.PlanWisdomTableIsTheGameLevelTable" methodname="PlanWisdomTableIsTheGameLevelTable" classname="Ogrodek.Tests.Core.CoreDataContractTests" runstate="Runnable" seed="1752860304" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.001931" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1112" name="SceneCatalogRulesAreTheSourceJson" fullname="Ogrodek.Tests.Core.CoreDataContractTests.SceneCatalogRulesAreTheSourceJson" methodname="SceneCatalogRulesAreTheSourceJson" classname="Ogrodek.Tests.Core.CoreDataContractTests" runstate="Runnable" seed="1558606747" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.152633" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1113" name="CoreEconomyModelTests" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.032187" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1116" name="AnnualSeedsLeaveAProfitAndUnderValuedCropsAreListed" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.AnnualSeedsLeaveAProfitAndUnderValuedCropsAreListed" methodname="AnnualSeedsLeaveAProfitAndUnderValuedCropsAreListed" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="1555263844" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.002145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1115" name="NoCropIsAnOutstandingMoneyMaker" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.NoCropIsAnOutstandingMoneyMaker" methodname="NoCropIsAnOutstandingMoneyMaker" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="743603732" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.000870" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="PlotPairsOpenByWisdomLevelAtPlanPrices" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.PlotPairsOpenByWisdomLevelAtPlanPrices" methodname="PlotPairsOpenByWisdomLevelAtPlanPrices" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="1755180212" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.002858" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1114" name="TimeValueFollowsTheGdcAnchors" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.TimeValueFollowsTheGdcAnchors" methodname="TimeValueFollowsTheGdcAnchors" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="1547419735" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.002413" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="TuningNeverTouchesTheSourceAndListsEveryChange" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.TuningNeverTouchesTheSourceAndListsEveryChange" methodname="TuningNeverTouchesTheSourceAndListsEveryChange" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="553226029" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.006087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="UnlockThresholdsKeepPlanOrderAndStayReachable" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.UnlockThresholdsKeepPlanOrderAndStayReachable" methodname="UnlockThresholdsKeepPlanOrderAndStayReachable" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="1640852417" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.006081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="WisdomComesFromHarvestValueNotFromTaps" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.WisdomComesFromHarvestValueNotFromTaps" methodname="WisdomComesFromHarvestValueNotFromTaps" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="926062818" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.001790" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="WritesTheModelTable" fullname="Ogrodek.Tests.Core.CoreEconomyModelTests.WritesTheModelTable" methodname="WritesTheModelTable" classname="Ogrodek.Tests.Core.CoreEconomyModelTests" runstate="Runnable" seed="66365233" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.007364" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1122" name="CoreEconomyTests" fullname="Ogrodek.Tests.Core.CoreEconomyTests" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:58Z" duration="1.277862" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1127" name="HarvestCountsOncePerCropCycle" fullname="Ogrodek.Tests.Core.CoreEconomyTests.HarvestCountsOncePerCropCycle" methodname="HarvestCountsOncePerCropCycle" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1024986804" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:57Z" duration="0.002500" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="RandomTapStormNeverDuplicatesCropsOrBreaksState" fullname="Ogrodek.Tests.Core.CoreEconomyTests.RandomTapStormNeverDuplicatesCropsOrBreaksState" methodname="RandomTapStormNeverDuplicatesCropsOrBreaksState" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1528317366" result="Passed" start-time="2026-10-17 00:53:57Z" end-time="2026-10-17 00:53:58Z" duration="1.248360" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="StallRefusesMissingLotsSeedsAndOverflow" fullname="Ogrodek.Tests.Core.CoreEconomyTests.StallRefusesMissingLotsSeedsAndOverflow" methodname="StallRefusesMissingLotsSeedsAndOverflow" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1227867280" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.007002" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="StallSellsTheChosenLotOnceAtCatalogPrice" fullname="Ogrodek.Tests.Core.CoreEconomyTests.StallSellsTheChosenLotOnceAtCatalogPrice" methodname="StallSellsTheChosenLotOnceAtCatalogPrice" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="551313149" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.004100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="TutorialSaleToBasiaPaysOnlyOnce" fullname="Ogrodek.Tests.Core.CoreEconomyTests.TutorialSaleToBasiaPaysOnlyOnce" methodname="TutorialSaleToBasiaPaysOnlyOnce" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1698442043" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.002450" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="UnitPriceIsCatalogPriceTimesQualityRounded" fullname="Ogrodek.Tests.Core.CoreEconomyTests.UnitPriceIsCatalogPriceTimesQualityRounded" methodname="UnitPriceIsCatalogPriceTimesQualityRounded" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="62368378" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.009355" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="UnripeHarvestChangesNothingAndLeavesTheIdFree" fullname="Ogrodek.Tests.Core.CoreEconomyTests.UnripeHarvestChangesNothingAndLeavesTheIdFree" methodname="UnripeHarvestChangesNothingAndLeavesTheIdFree" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1854903287" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.000746" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1129" name="WateringReplayPoursOnceAndFloodingWaitsForDrain" fullname="Ogrodek.Tests.Core.CoreEconomyTests.WateringReplayPoursOnceAndFloodingWaitsForDrain" methodname="WateringReplayPoursOnceAndFloodingWaitsForDrain" classname="Ogrodek.Tests.Core.CoreEconomyTests" runstate="Runnable" seed="1515772072" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.001204" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1131" name="CoreGardenRigTests" fullname="Ogrodek.Tests.Core.CoreGardenRigTests" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.062275" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1135" name="BouquetAddsThirtyPercentAndTheFreeStyleBonus" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.BouquetAddsThirtyPercentAndTheFreeStyleBonus" methodname="BouquetAddsThirtyPercentAndTheFreeStyleBonus" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="714346294" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.004147" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="BuyingSeedsChargesTheExactPriceAndNeverGoesNegative" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.BuyingSeedsChargesTheExactPriceAndNeverGoesNegative" methodname="BuyingSeedsChargesTheExactPriceAndNeverGoesNegative" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="1241589938" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.005541" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="EmptyOrderFromTheSceneDoesNotStopSaving" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.EmptyOrderFromTheSceneDoesNotStopSaving" methodname="EmptyOrderFromTheSceneDoesNotStopSaving" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="1258365494" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.010775" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="GardenBuysMapUnlocksOnlyWhenTheBuildOffersThem" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.GardenBuysMapUnlocksOnlyWhenTheBuildOffersThem" methodname="GardenBuysMapUnlocksOnlyWhenTheBuildOffersThem" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="461425355" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.007452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="HalinaOrderRewardFollowsTheSourceFormula" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.HalinaOrderRewardFollowsTheSourceFormula" methodname="HalinaOrderRewardFollowsTheSourceFormula" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="781429484" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.012956" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="HalinaRestsAfterAFulfilledOrderAndSwapCannotSkipIt" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.HalinaRestsAfterAFulfilledOrderAndSwapCannotSkipIt" methodname="HalinaRestsAfterAFulfilledOrderAndSwapCannotSkipIt" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="45934971" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.013394" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-rig' is inactive!
+
+IgnoreFailingMessages:false
+]]></output>
+              </test-case>
+              <test-case id="1136" name="PairsOfBedsCostFortyMoreEachTimeUpToTwentyFour" fullname="Ogrodek.Tests.Core.CoreGardenRigTests.PairsOfBedsCostFortyMoreEachTimeUpToTwentyFour" methodname="PairsOfBedsCostFortyMoreEachTimeUpToTwentyFour" classname="Ogrodek.Tests.Core.CoreGardenRigTests" runstate="Runnable" seed="1816223461" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:53:58Z" duration="0.000400" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1139" name="CoreMapUnlockSimulationTests" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:56:27Z" duration="148.386261" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1145" name="HalinaRestKeepsHerASideIncome" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.HalinaRestKeepsHerASideIncome" methodname="HalinaRestKeepsHerASideIncome" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="38421807" result="Passed" start-time="2026-10-17 00:53:58Z" end-time="2026-10-17 00:55:19Z" duration="80.901633" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1144" name="PlanWeekOneReachesHouseAndGreenhouse" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.PlanWeekOneReachesHouseAndGreenhouse" methodname="PlanWeekOneReachesHouseAndGreenhouse" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="1573336607" result="Passed" start-time="2026-10-17 00:55:19Z" end-time="2026-10-17 00:55:56Z" duration="37.081710" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1142" name="SignsAppearBeforeThePlayerCanBuy" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.SignsAppearBeforeThePlayerCanBuy" methodname="SignsAppearBeforeThePlayerCanBuy" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="1984604064" result="Passed" start-time="2026-10-17 00:55:56Z" end-time="2026-10-17 00:56:10Z" duration="14.095577" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="TempoGuardHoldsWithPurchases" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.TempoGuardHoldsWithPurchases" methodname="TempoGuardHoldsWithPurchases" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="1789007079" result="Passed" start-time="2026-10-17 00:56:10Z" end-time="2026-10-17 00:56:10Z" duration="0.015722" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="TodayIsTheT24Baseline" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.TodayIsTheT24Baseline" methodname="TodayIsTheT24Baseline" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="1870486698" result="Passed" start-time="2026-10-17 00:56:10Z" end-time="2026-10-17 00:56:27Z" duration="16.191615" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="UnlockRunsHaveNoSoftlockAndCoinsBalance" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.UnlockRunsHaveNoSoftlockAndCoinsBalance" methodname="UnlockRunsHaveNoSoftlockAndCoinsBalance" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="1056209843" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.057978" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1146" name="WritesTheUnlockReport" fullname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests.WritesTheUnlockReport" methodname="WritesTheUnlockReport" classname="Ogrodek.Tests.Core.CoreMapUnlockSimulationTests" runstate="Runnable" seed="996324091" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.036577" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1147" name="CoreMapUnlockTests" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.081453" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1148" name="CatalogMatchesThePlanAndT24" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.CatalogMatchesThePlanAndT24" methodname="CatalogMatchesThePlanAndT24" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1927098946" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.010382" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="EnsureCreatesAnEmptyDomainOnce" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.EnsureCreatesAnEmptyDomainOnce" methodname="EnsureCreatesAnEmptyDomainOnce" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="462121165" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.003061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="EverySystemIsShownLockedBeforeItCanBeBought" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.EverySystemIsShownLockedBeforeItCanBeBought" methodname="EverySystemIsShownLockedBeforeItCanBeBought" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="99283537" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.029739" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1157" name="HalinaRestsAfterAnOrderAndTheClockCannotStretchIt" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.HalinaRestsAfterAnOrderAndTheClockCannotStretchIt" methodname="HalinaRestsAfterAnOrderAndTheClockCannotStretchIt" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1791816682" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001423" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="HalinaShowsOneGoalAtATime" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.HalinaShowsOneGoalAtATime" methodname="HalinaShowsOneGoalAtATime" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1486540142" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.002975" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1151" name="HouseAndGreenhouseFollowThePlanInVersionOne" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.HouseAndGreenhouseFollowThePlanInVersionOne" methodname="HouseAndGreenhouseFollowThePlanInVersionOne" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1098324295" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="PairStateFollowsTheBedCount" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.PairStateFollowsTheBedCount" methodname="PairStateFollowsTheBedCount" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="731561900" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="ParcelWaitsForDeliveriesOfMaterials" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.ParcelWaitsForDeliveriesOfMaterials" methodname="ParcelWaitsForDeliveriesOfMaterials" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1355766626" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001268" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="PurchaseIsAtomicAndPaysOnce" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.PurchaseIsAtomicAndPaysOnce" methodname="PurchaseIsAtomicAndPaysOnce" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1009797302" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.002695" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1150" name="TodayOnlyBedPairsCanBeBought" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.TodayOnlyBedPairsCanBeBought" methodname="TodayOnlyBedPairsCanBeBought" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="1814020701" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.006892" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1158" name="W2ContractFileMatchesTheCatalog" fullname="Ogrodek.Tests.Core.CoreMapUnlockTests.W2ContractFileMatchesTheCatalog" methodname="W2ContractFileMatchesTheCatalog" classname="Ogrodek.Tests.Core.CoreMapUnlockTests" runstate="Runnable" seed="62059086" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.003407" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1159" name="CoreProgressionTests" fullname="Ogrodek.Tests.Core.CoreProgressionTests" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.217108" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1161" name="EveryLevelPaysOnceAndAReplayPaysNothing" fullname="Ogrodek.Tests.Core.CoreProgressionTests.EveryLevelPaysOnceAndAReplayPaysNothing" methodname="EveryLevelPaysOnceAndAReplayPaysNothing" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1939214354" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.000944" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="EveryUnlockedSpeciesCanReallyBePlanted" fullname="Ogrodek.Tests.Core.CoreProgressionTests.EveryUnlockedSpeciesCanReallyBePlanted" methodname="EveryUnlockedSpeciesCanReallyBePlanted" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1995068029" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.012969" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1168" name="HarvestRegistryKeepsEachSpeciesOnce" fullname="Ogrodek.Tests.Core.CoreProgressionTests.HarvestRegistryKeepsEachSpeciesOnce" methodname="HarvestRegistryKeepsEachSpeciesOnce" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="241534722" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.000526" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1167" name="LevelGiftsTwoToTenArePlantableAtOnce" fullname="Ogrodek.Tests.Core.CoreProgressionTests.LevelGiftsTwoToTenArePlantableAtOnce" methodname="LevelGiftsTwoToTenArePlantableAtOnce" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1612523320" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1162" name="OldProfileAcknowledgesEarlierLevelsWithoutPaying" fullname="Ogrodek.Tests.Core.CoreProgressionTests.OldProfileAcknowledgesEarlierLevelsWithoutPaying" methodname="OldProfileAcknowledgesEarlierLevelsWithoutPaying" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1022813801" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.000428" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1163" name="RewardThatWouldOverflowCoinsWaitsAndKeepsTheLevel" fullname="Ogrodek.Tests.Core.CoreProgressionTests.RewardThatWouldOverflowCoinsWaitsAndKeepsTheLevel" methodname="RewardThatWouldOverflowCoinsWaitsAndKeepsTheLevel" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1703799827" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.000310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1160" name="ThresholdsRiseAndLevelNeverDrops" fullname="Ogrodek.Tests.Core.CoreProgressionTests.ThresholdsRiseAndLevelNeverDrops" methodname="ThresholdsRiseAndLevelNeverDrops" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1180842793" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.175452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1164" name="UnlockNeedsHarvestsOrLevelNeverBoth" fullname="Ogrodek.Tests.Core.CoreProgressionTests.UnlockNeedsHarvestsOrLevelNeverBoth" methodname="UnlockNeedsHarvestsOrLevelNeverBoth" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="293096268" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001844" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="UnlockOrderFollowsPlanThresholdsAndNeverShrinks" fullname="Ogrodek.Tests.Core.CoreProgressionTests.UnlockOrderFollowsPlanThresholdsAndNeverShrinks" methodname="UnlockOrderFollowsPlanThresholdsAndNeverShrinks" classname="Ogrodek.Tests.Core.CoreProgressionTests" runstate="Runnable" seed="1017683263" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.018883" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1169" name="CoreSaveTests" fullname="Ogrodek.Tests.Core.CoreSaveTests" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.133224" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1177" name="BrokenMapOrRestFallsBackToTheBackup" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenMapOrRestFallsBackToTheBackup" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.031953" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1174" name="BrokenMapOrRestFallsBackToTheBackup(&quot;duplicate&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenMapOrRestFallsBackToTheBackup(&quot;duplicate&quot;)" methodname="BrokenMapOrRestFallsBackToTheBackup" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="917933972" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.019468" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+                </test-case>
+                <test-case id="1175" name="BrokenMapOrRestFallsBackToTheBackup(&quot;negative&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenMapOrRestFallsBackToTheBackup(&quot;negative&quot;)" methodname="BrokenMapOrRestFallsBackToTheBackup" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1141299171" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.005318" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+                </test-case>
+                <test-case id="1176" name="BrokenMapOrRestFallsBackToTheBackup(&quot;rest&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenMapOrRestFallsBackToTheBackup(&quot;rest&quot;)" methodname="BrokenMapOrRestFallsBackToTheBackup" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="932374071" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.006112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1189" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.045935" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1182" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1279704535" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.006434" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+                </test-case>
+                <test-case id="1183" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;   \n&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;   \n&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1409583752" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.005117" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+                </test-case>
+                <test-case id="1184" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;null&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;null&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1725504478" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.004187" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+                </test-case>
+                <test-case id="1185" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="554932003" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.004155" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+                </test-case>
+                <test-case id="1186" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{\&quot;schema\&quot;:5,\&quot;coins\&quot;:12&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{\&quot;schema\&quot;:5,\&quot;coins\&quot;:12&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="823251633" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.007201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+                </test-case>
+                <test-case id="1187" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;\0\0\0&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;\0\0\0&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="2031612651" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.005868" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+                </test-case>
+                <test-case id="1188" name="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{\&quot;schema\&quot;:5,\&quot;coins\&quot;:12}&quot;)" fullname="Ogrodek.Tests.Core.CoreSaveTests.BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing(&quot;{\&quot;schema\&quot;:5,\&quot;coins\&quot;:12}&quot;)" methodname="BrokenOrEmptyFileFallsBackToTheBackupWithoutThrowing" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1161202071" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.010749" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-case id="1171" name="EveryFieldOfTheCurrentSchemaSurvivesWriteAndLoad" fullname="Ogrodek.Tests.Core.CoreSaveTests.EveryFieldOfTheCurrentSchemaSurvivesWriteAndLoad" methodname="EveryFieldOfTheCurrentSchemaSurvivesWriteAndLoad" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="117805395" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.007512" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="FixtureSetsEverySavedField" fullname="Ogrodek.Tests.Core.CoreSaveTests.FixtureSetsEverySavedField" methodname="FixtureSetsEverySavedField" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="225742679" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.002053" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1190" name="InterruptedWriteLeavesThePreviousSaveIntact" fullname="Ogrodek.Tests.Core.CoreSaveTests.InterruptedWriteLeavesThePreviousSaveIntact" methodname="InterruptedWriteLeavesThePreviousSaveIntact" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="2102863277" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.018324" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1181" name="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall" fullname="Ogrodek.Tests.Core.CoreSaveTests.LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.012501" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1178" name="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(1)" fullname="Ogrodek.Tests.Core.CoreSaveTests.LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(1)" methodname="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="2099644909" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.004543" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1179" name="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(2)" fullname="Ogrodek.Tests.Core.CoreSaveTests.LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(2)" methodname="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="712354588" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.003405" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1180" name="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(3)" fullname="Ogrodek.Tests.Core.CoreSaveTests.LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall(3)" methodname="LegacySchemaKeepsStoryOrdersBouquetsTutorialAndStall" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1209071227" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.003585" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1191" name="MissingOrderComesBackAsAnEmptyOrderObject" fullname="Ogrodek.Tests.Core.CoreSaveTests.MissingOrderComesBackAsAnEmptyOrderObject" methodname="MissingOrderComesBackAsAnEmptyOrderObject" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="1955468475" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001183" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1173" name="SchemaFiveGainsAnEmptyMapAndKeepsEveryOtherField" fullname="Ogrodek.Tests.Core.CoreSaveTests.SchemaFiveGainsAnEmptyMapAndKeepsEveryOtherField" methodname="SchemaFiveGainsAnEmptyMapAndKeepsEveryOtherField" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="425446223" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.005465" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1172" name="SchemaFourGainsProgressionAndKeepsEveryOtherField" fullname="Ogrodek.Tests.Core.CoreSaveTests.SchemaFourGainsProgressionAndKeepsEveryOtherField" methodname="SchemaFourGainsProgressionAndKeepsEveryOtherField" classname="Ogrodek.Tests.Core.CoreSaveTests" runstate="Runnable" seed="720644633" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.005718" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1192" name="CoreSimulatorParityTests" fullname="Ogrodek.Tests.Core.CoreSimulatorParityTests" classname="Ogrodek.Tests.Core.CoreSimulatorParityTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.044062" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1193" name="SimulatorDoesWhatNativeGardenDoes" fullname="Ogrodek.Tests.Core.CoreSimulatorParityTests.SimulatorDoesWhatNativeGardenDoes" methodname="SimulatorDoesWhatNativeGardenDoes" classname="Ogrodek.Tests.Core.CoreSimulatorParityTests" runstate="Runnable" seed="1241796433" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.041629" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:false
+
+IgnoreFailingMessages:true
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+Coroutine couldn't be started because the the game object 'rdzen-zgodnosc' is inactive!
+
+IgnoreFailingMessages:false
+]]></output>
+              </test-case>
+              <test-case id="1194" name="WholeBasketSaleRejectsOverflowWithoutSellingAnyLot" fullname="Ogrodek.Tests.Core.CoreSimulatorParityTests.WholeBasketSaleRejectsOverflowWithoutSellingAnyLot" methodname="WholeBasketSaleRejectsOverflowWithoutSellingAnyLot" classname="Ogrodek.Tests.Core.CoreSimulatorParityTests" runstate="Runnable" seed="1275343105" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.001265" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1195" name="CoreStallStoryTests" fullname="Ogrodek.Tests.Core.CoreStallStoryTests" classname="Ogrodek.Tests.Core.CoreStallStoryTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.019680" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1196" name="PanelSaleCountsForTheSecondChapterLikeTheSellButton" fullname="Ogrodek.Tests.Core.CoreStallStoryTests.PanelSaleCountsForTheSecondChapterLikeTheSellButton" methodname="PanelSaleCountsForTheSecondChapterLikeTheSellButton" classname="Ogrodek.Tests.Core.CoreStallStoryTests" runstate="Runnable" seed="284377931" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.013837" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+
+IgnoreFailingMessages:false
+
+IgnoreFailingMessages:true
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+Coroutine couldn't be started because the the game object 't14-sell' is inactive!
+
+IgnoreFailingMessages:false
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1197" name="CoreStallTuningTests" fullname="Ogrodek.Tests.Core.CoreStallTuningTests" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 01:01:44Z" duration="316.824808" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1199" name="BuyersWaitUpToTheStallPlacesAndTheManorDoublesThem" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.BuyersWaitUpToTheStallPlacesAndTheManorDoublesThem" methodname="BuyersWaitUpToTheStallPlacesAndTheManorDoublesThem" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="696998730" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.004595" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1200" name="BuyerTakesTheMostValuableLotWithinTenPiecesAndSixtyCoins" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.BuyerTakesTheMostValuableLotWithinTenPiecesAndSixtyCoins" methodname="BuyerTakesTheMostValuableLotWithinTenPiecesAndSixtyCoins" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="752153363" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:56:27Z" duration="0.002638" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1206" name="EveryPlayerOpensTheStallInTheTutorialBeforeBasia" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.EveryPlayerOpensTheStallInTheTutorialBeforeBasia" methodname="EveryPlayerOpensTheStallInTheTutorialBeforeBasia" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1618391672" result="Passed" start-time="2026-10-17 00:56:27Z" end-time="2026-10-17 00:58:06Z" duration="98.342754" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1208" name="FourthPlaceWaitsUntilTheOldestOfThreeIsAWeekOld" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.FourthPlaceWaitsUntilTheOldestOfThreeIsAWeekOld" methodname="FourthPlaceWaitsUntilTheOldestOfThreeIsAWeekOld" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1614237717" result="Passed" start-time="2026-10-17 00:58:06Z" end-time="2026-10-17 00:58:06Z" duration="0.004170" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1210" name="HalinaShowsOneGoalAtATimeWithTheTenMinutePause" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.HalinaShowsOneGoalAtATimeWithTheTenMinutePause" methodname="HalinaShowsOneGoalAtATimeWithTheTenMinutePause" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="205143485" result="Passed" start-time="2026-10-17 00:58:06Z" end-time="2026-10-17 00:58:06Z" duration="0.002883" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1209" name="MarathonPlayersGetAtMostThreePlacesInAnySevenDays" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.MarathonPlayersGetAtMostThreePlacesInAnySevenDays" methodname="MarathonPlayersGetAtMostThreePlacesInAnySevenDays" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="834125158" result="Passed" start-time="2026-10-17 00:58:06Z" end-time="2026-10-17 00:58:06Z" duration="0.011986" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="MarketSquareStaysOutsideThePlacePace" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.MarketSquareStaysOutsideThePlacePace" methodname="MarketSquareStaysOutsideThePlacePace" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="174161416" result="Passed" start-time="2026-10-17 00:58:06Z" end-time="2026-10-17 00:58:06Z" duration="0.002401" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1213" name="OtherSeedsKeepTheWeekOneShape" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.OtherSeedsKeepTheWeekOneShape" methodname="OtherSeedsKeepTheWeekOneShape" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="972509095" result="Passed" start-time="2026-10-17 00:58:06Z" end-time="2026-10-17 00:59:00Z" duration="54.313513" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="PanelLotNeedsABuyerAndStaysWithinTheLot" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.PanelLotNeedsABuyerAndStaysWithinTheLot" methodname="PanelLotNeedsABuyerAndStaysWithinTheLot" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1632848934" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.003384" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1204" name="QueueServesEveryCustomerAndKeepsHalinasRequest" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.QueueServesEveryCustomerAndKeepsHalinasRequest" methodname="QueueServesEveryCustomerAndKeepsHalinasRequest" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1886784170" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.001641" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1205" name="StallEndsTheBasketFloodWithoutTheQueueHunger" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.StallEndsTheBasketFloodWithoutTheQueueHunger" methodname="StallEndsTheBasketFloodWithoutTheQueueHunger" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="102038580" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.002620" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1202" name="StallIsAnEarlyUnlockWithASignFromTheStart" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.StallIsAnEarlyUnlockWithASignFromTheStart" methodname="StallIsAnEarlyUnlockWithASignFromTheStart" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="364833063" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.003354" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1212" name="StallSaleCountsForTheSecondChapterInTheSimulator" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.StallSaleCountsForTheSecondChapterInTheSimulator" methodname="StallSaleCountsForTheSecondChapterInTheSimulator" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1877619886" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.001433" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1211" name="TempoGuardHoldsWithTheTunedStall" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.TempoGuardHoldsWithTheTunedStall" methodname="TempoGuardHoldsWithTheTunedStall" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="5756920" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 00:59:00Z" duration="0.004196" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1198" name="TunedRunsHaveNoSoftlockAndCoinsBalance" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.TunedRunsHaveNoSoftlockAndCoinsBalance" methodname="TunedRunsHaveNoSoftlockAndCoinsBalance" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="1634334670" result="Passed" start-time="2026-10-17 00:59:00Z" end-time="2026-10-17 01:01:44Z" duration="164.058568" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1207" name="WeekOneHasAtMostThreeNewPlacesTwoDaysApart" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.WeekOneHasAtMostThreeNewPlacesTwoDaysApart" methodname="WeekOneHasAtMostThreeNewPlacesTwoDaysApart" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="863228273" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:44Z" duration="0.008013" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1214" name="WritesTheStallReport" fullname="Ogrodek.Tests.Core.CoreStallTuningTests.WritesTheStallReport" methodname="WritesTheStallReport" classname="Ogrodek.Tests.Core.CoreStallTuningTests" runstate="Runnable" seed="586194079" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:44Z" duration="0.050098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1215" name="CoreTempoTests" fullname="Ogrodek.Tests.Core.CoreTempoTests" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:02:12Z" duration="27.510113" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1220" name="ClickingDoesNotBuyLevels" fullname="Ogrodek.Tests.Core.CoreTempoTests.ClickingDoesNotBuyLevels" methodname="ClickingDoesNotBuyLevels" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="1876424543" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:44Z" duration="0.000597" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1221" name="CustomerQueueRespectsOpeningIntervalsCapacityAndPatience" fullname="Ogrodek.Tests.Core.CoreTempoTests.CustomerQueueRespectsOpeningIntervalsCapacityAndPatience" methodname="CustomerQueueRespectsOpeningIntervalsCapacityAndPatience" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="1575296839" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:44Z" duration="0.002393" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1222" name="CustomerSaleConsumesCheapestLotsOnceAndPreservesOverflow" fullname="Ogrodek.Tests.Core.CoreTempoTests.CustomerSaleConsumesCheapestLotsOnceAndPreservesOverflow" methodname="CustomerSaleConsumesCheapestLotsOnceAndPreservesOverflow" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="485572225" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:44Z" duration="0.004336" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1218" name="GuardFailsTheTempoFromBeforeT24" fullname="Ogrodek.Tests.Core.CoreTempoTests.GuardFailsTheTempoFromBeforeT24" methodname="GuardFailsTheTempoFromBeforeT24" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="2073173599" result="Passed" start-time="2026-10-17 01:01:44Z" end-time="2026-10-17 01:01:52Z" duration="7.852717" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1219" name="LegacyModeReproducesThePreT24Game" fullname="Ogrodek.Tests.Core.CoreTempoTests.LegacyModeReproducesThePreT24Game" methodname="LegacyModeReproducesThePreT24Game" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="1908583122" result="Passed" start-time="2026-10-17 01:01:52Z" end-time="2026-10-17 01:02:05Z" duration="13.124569" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1217" name="ModelTempoMeetsThePlan" fullname="Ogrodek.Tests.Core.CoreTempoTests.ModelTempoMeetsThePlan" methodname="ModelTempoMeetsThePlan" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="399370782" result="Passed" start-time="2026-10-17 01:02:05Z" end-time="2026-10-17 01:02:05Z" duration="0.001142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1216" name="ModelVariantsHaveNoSoftlockOrBrokenState" fullname="Ogrodek.Tests.Core.CoreTempoTests.ModelVariantsHaveNoSoftlockOrBrokenState" methodname="ModelVariantsHaveNoSoftlockOrBrokenState" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="2099177471" result="Passed" start-time="2026-10-17 01:02:05Z" end-time="2026-10-17 01:02:10Z" duration="4.776071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1223" name="ThreeDayCustomerRunMatchesWeekPrefixAndReducesCash" fullname="Ogrodek.Tests.Core.CoreTempoTests.ThreeDayCustomerRunMatchesWeekPrefixAndReducesCash" methodname="ThreeDayCustomerRunMatchesWeekPrefixAndReducesCash" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="1505249402" result="Passed" start-time="2026-10-17 01:02:10Z" end-time="2026-10-17 01:02:11Z" duration="1.684359" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1224" name="WritesTheTempoReport" fullname="Ogrodek.Tests.Core.CoreTempoTests.WritesTheTempoReport" methodname="WritesTheTempoReport" classname="Ogrodek.Tests.Core.CoreTempoTests" runstate="Runnable" seed="918414479" result="Passed" start-time="2026-10-17 01:02:11Z" end-time="2026-10-17 01:02:12Z" duration="0.052113" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1225" name="CoreThreeDaySimulationTests" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 01:02:12Z" end-time="2026-10-17 01:02:18Z" duration="6.209654" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1228" name="DetectorCatchesARealSoftlock" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests.DetectorCatchesARealSoftlock" methodname="DetectorCatchesARealSoftlock" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" seed="282486634" result="Passed" start-time="2026-10-17 01:02:12Z" end-time="2026-10-17 01:02:12Z" duration="0.001259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1227" name="EveryVariantFinishesTheTutorialSaleAndKeepsPlaying" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests.EveryVariantFinishesTheTutorialSaleAndKeepsPlaying" methodname="EveryVariantFinishesTheTutorialSaleAndKeepsPlaying" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" seed="16620981" result="Passed" start-time="2026-10-17 01:02:12Z" end-time="2026-10-17 01:02:17Z" duration="5.281959" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1226" name="NoVariantSoftlocksGoesNegativeDuplicatesOrUnlocksDeadContent" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests.NoVariantSoftlocksGoesNegativeDuplicatesOrUnlocksDeadContent" methodname="NoVariantSoftlocksGoesNegativeDuplicatesOrUnlocksDeadContent" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" seed="1942869878" result="Passed" start-time="2026-10-17 01:02:17Z" end-time="2026-10-17 01:02:17Z" duration="0.000513" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1229" name="SimulationIsDeterministic" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests.SimulationIsDeterministic" methodname="SimulationIsDeterministic" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" seed="746437738" result="Passed" start-time="2026-10-17 01:02:17Z" end-time="2026-10-17 01:02:18Z" duration="0.907996" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1230" name="WritesTheHourlyReport" fullname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests.WritesTheHourlyReport" methodname="WritesTheHourlyReport" classname="Ogrodek.Tests.Core.CoreThreeDaySimulationTests" runstate="Runnable" seed="2051430283" result="Passed" start-time="2026-10-17 01:02:18Z" end-time="2026-10-17 01:02:18Z" duration="0.006117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1008" name="T01SafetyTests" fullname="T01SafetyTests" classname="T01SafetyTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-17 01:02:18Z" end-time="2026-10-17 01:02:20Z" duration="2.317942" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1009" name="LegacyAutoFixerRefusesBeforeWritingTheScene" fullname="T01SafetyTests.LegacyAutoFixerRefusesBeforeWritingTheScene" methodname="LegacyAutoFixerRefusesBeforeWritingTheScene" classname="T01SafetyTests" runstate="Runnable" seed="1512628538" result="Passed" start-time="2026-10-17 01:02:18Z" end-time="2026-10-17 01:02:20Z" duration="2.315884" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1010" name="T02ProtectedGardenTests" fullname="T02ProtectedGardenTests" classname="T02ProtectedGardenTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-17 01:02:20Z" end-time="2026-10-17 01:02:41Z" duration="20.771710" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" fullname="T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" methodname="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" classname="T02ProtectedGardenTests" runstate="Runnable" seed="817082855" result="Passed" start-time="2026-10-17 01:02:20Z" end-time="2026-10-17 01:02:34Z" duration="13.974052" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="BaselineDriftIsRejectedWithoutAutomaticRollback" fullname="T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback" methodname="BaselineDriftIsRejectedWithoutAutomaticRollback" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1710155568" result="Passed" start-time="2026-10-17 01:02:34Z" end-time="2026-10-17 01:02:34Z" duration="0.145636" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="EveryProtectedRootAncestorAndDescendantIsBlocked" fullname="T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked" methodname="EveryProtectedRootAncestorAndDescendantIsBlocked" classname="T02ProtectedGardenTests" runstate="Runnable" seed="64505636" result="Passed" start-time="2026-10-17 01:02:34Z" end-time="2026-10-17 01:02:34Z" duration="0.089756" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" fullname="T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" methodname="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1139023604" result="Passed" start-time="2026-10-17 01:02:34Z" end-time="2026-10-17 01:02:37Z" duration="2.241361" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="ProtectedTextureReimportPreservesMetaAndFullBaseline" fullname="T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline" methodname="ProtectedTextureReimportPreservesMetaAndFullBaseline" classname="T02ProtectedGardenTests" runstate="Runnable" seed="365373958" result="Passed" start-time="2026-10-17 01:02:37Z" end-time="2026-10-17 01:02:37Z" duration="0.350069" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="ReportListsEachProtectedBedScaleTableScaleAndImporterField" fullname="T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField" methodname="ReportListsEachProtectedBedScaleTableScaleAndImporterField" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1656725583" result="Passed" start-time="2026-10-17 01:02:37Z" end-time="2026-10-17 01:02:41Z" duration="3.965698" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1017" name="T03ActionCommitTests" fullname="T03ActionCommitTests" classname="T03ActionCommitTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:42Z" duration="0.730059" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1020" name="CancelAfterCommitKeepsTheHarvest" fullname="T03ActionCommitTests.CancelAfterCommitKeepsTheHarvest" methodname="CancelAfterCommitKeepsTheHarvest" classname="T03ActionCommitTests" runstate="Runnable" seed="596444319" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:41Z" duration="0.160728" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="ReducedMotionStillCommits" fullname="T03ActionCommitTests.ReducedMotionStillCommits" methodname="ReducedMotionStillCommits" classname="T03ActionCommitTests" runstate="Runnable" seed="29145830" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:41Z" duration="0.137708" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1022" name="ReloadedPendingWaterDoesNotLockTheNextPour" fullname="T03ActionCommitTests.ReloadedPendingWaterDoesNotLockTheNextPour" methodname="ReloadedPendingWaterDoesNotLockTheNextPour" classname="T03ActionCommitTests" runstate="Runnable" seed="717376839" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:41Z" duration="0.135100" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1019" name="TenRepeatedCallbacksProduceOneResult" fullname="T03ActionCommitTests.TenRepeatedCallbacksProduceOneResult" methodname="TenRepeatedCallbacksProduceOneResult" classname="T03ActionCommitTests" runstate="Runnable" seed="1790412222" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:41Z" duration="0.150377" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="WaterAndHarvestCommitWithoutAnAvatarObject" fullname="T03ActionCommitTests.WaterAndHarvestCommitWithoutAnAvatarObject" methodname="WaterAndHarvestCommitWithoutAnAvatarObject" classname="T03ActionCommitTests" runstate="Runnable" seed="353790750" result="Passed" start-time="2026-10-17 01:02:41Z" end-time="2026-10-17 01:02:42Z" duration="0.134550" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1023" name="T03SoilMoistureTests" fullname="T03SoilMoistureTests" classname="T03SoilMoistureTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.022643" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1027" name="FloodedPourNamesTheBedAndSaysSoInPolish" fullname="T03SoilMoistureTests.FloodedPourNamesTheBedAndSaysSoInPolish" methodname="FloodedPourNamesTheBedAndSaysSoInPolish" classname="T03SoilMoistureTests" runstate="Runnable" seed="1194093522" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.004165" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1026" name="FloodSlowsGrowthUntilDryingLiftsItAndLightensTheSoil" fullname="T03SoilMoistureTests.FloodSlowsGrowthUntilDryingLiftsItAndLightensTheSoil" methodname="FloodSlowsGrowthUntilDryingLiftsItAndLightensTheSoil" classname="T03SoilMoistureTests" runstate="Runnable" seed="1513850047" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.005573" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1024" name="SoilColorDarkensWithMoistureAndFloodTurnsBlue" fullname="T03SoilMoistureTests.SoilColorDarkensWithMoistureAndFloodTurnsBlue" methodname="SoilColorDarkensWithMoistureAndFloodTurnsBlue" classname="T03SoilMoistureTests" runstate="Runnable" seed="841168593" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.005609" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1025" name="WateringCanCrossTheFloodLineAndTheNextPourWaits" fullname="T03SoilMoistureTests.WateringCanCrossTheFloodLineAndTheNextPourWaits" methodname="WateringCanCrossTheFloodLineAndTheNextPourWaits" classname="T03SoilMoistureTests" runstate="Runnable" seed="981838663" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001885" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1028" name="T06InboxTests" fullname="T06InboxTests" classname="T06InboxTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.158442" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1030" name="CorruptSourceIsReportedWithoutCreatingAnAsset" fullname="T06InboxTests.CorruptSourceIsReportedWithoutCreatingAnAsset" methodname="CorruptSourceIsReportedWithoutCreatingAnAsset" classname="T06InboxTests" runstate="Runnable" seed="745492014" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.007725" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="MissingPinnedSourceRemainsExplicitlyUnavailable" fullname="T06InboxTests.MissingPinnedSourceRemainsExplicitlyUnavailable" methodname="MissingPinnedSourceRemainsExplicitlyUnavailable" classname="T06InboxTests" runstate="Runnable" seed="1271552421" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001058" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1031" name="PathTraversalCannotLeaveCache" fullname="T06InboxTests.PathTraversalCannotLeaveCache" methodname="PathTraversalCannotLeaveCache" classname="T06InboxTests" runstate="Runnable" seed="562913493" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001100" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1029" name="RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" fullname="T06InboxTests.RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" methodname="RepeatedImportRetainsGuidPixelsAndUncompressedSpriteSettings" classname="T06InboxTests" runstate="Runnable" seed="407493116" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.146005" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1033" name="T08ZdzislawBindingsTests" fullname="T08ZdzislawBindingsTests" classname="T08ZdzislawBindingsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.212207" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1034" name="SingleControllerResolvesEveryBindingAndHasSeparateHeadOwnership" fullname="T08ZdzislawBindingsTests.SingleControllerResolvesEveryBindingAndHasSeparateHeadOwnership" methodname="SingleControllerResolvesEveryBindingAndHasSeparateHeadOwnership" classname="T08ZdzislawBindingsTests" runstate="Runnable" seed="1574232984" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.198674" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1035" name="T09StationLeaseTests" fullname="T09StationLeaseTests" classname="T09StationLeaseTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.141916" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1040" name="CadenceIsDeterministicAndWithinTwentyToFortyFiveSeconds" fullname="T09StationLeaseTests.CadenceIsDeterministicAndWithinTwentyToFortyFiveSeconds" methodname="CadenceIsDeterministicAndWithinTwentyToFortyFiveSeconds" classname="T09StationLeaseTests" runstate="Runnable" seed="1259848821" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.005087" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1039" name="DisabledOwnerAndStaleLeasesNeverDeadlockOneHundredChanges" fullname="T09StationLeaseTests.DisabledOwnerAndStaleLeasesNeverDeadlockOneHundredChanges" methodname="DisabledOwnerAndStaleLeasesNeverDeadlockOneHundredChanges" classname="T09StationLeaseTests" runstate="Runnable" seed="633253655" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.126459" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1036" name="ExclusiveStationAndGlobalCapAlsoLimitOneOwner" fullname="T09StationLeaseTests.ExclusiveStationAndGlobalCapAlsoLimitOneOwner" methodname="ExclusiveStationAndGlobalCapAlsoLimitOneOwner" classname="T09StationLeaseTests" runstate="Runnable" seed="763319111" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001525" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="InvalidOwnersAndNonFiniteClocksCannotConsumeCapacity" fullname="T09StationLeaseTests.InvalidOwnersAndNonFiniteClocksCannotConsumeCapacity" methodname="InvalidOwnersAndNonFiniteClocksCannotConsumeCapacity" classname="T09StationLeaseTests" runstate="Runnable" seed="101299970" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001370" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="RenewalExpiresAtBoundaryAndOldTokenCannotReleaseNewOwner" fullname="T09StationLeaseTests.RenewalExpiresAtBoundaryAndOldTokenCannotReleaseNewOwner" methodname="RenewalExpiresAtBoundaryAndOldTokenCannotReleaseNewOwner" classname="T09StationLeaseTests" runstate="Runnable" seed="1756341759" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001824" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1038" name="SameOwnerReplacementAlsoRejectsOldGeneration" fullname="T09StationLeaseTests.SameOwnerReplacementAlsoRejectsOldGeneration" methodname="SameOwnerReplacementAlsoRejectsOldGeneration" classname="T09StationLeaseTests" runstate="Runnable" seed="194821951" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.001779" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1042" name="T10HudBindingsTests" fullname="T10HudBindingsTests" classname="T10HudBindingsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.086362" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1043" name="AuthoredHudHasFourEntrancesAndHiddenCentralChronicleWithRoofFraming" fullname="T10HudBindingsTests.AuthoredHudHasFourEntrancesAndHiddenCentralChronicleWithRoofFraming" methodname="AuthoredHudHasFourEntrancesAndHiddenCentralChronicleWithRoofFraming" classname="T10HudBindingsTests" runstate="Runnable" seed="948333204" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.084988" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1044" name="T11TouchGroupTests" fullname="T11TouchGroupTests" classname="T11TouchGroupTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:43Z" duration="0.708629" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1050" name="ARejectedTargetDoesNotUndoOrDuplicateOtherCommits" fullname="T11TouchGroupTests.ARejectedTargetDoesNotUndoOrDuplicateOtherCommits" methodname="ARejectedTargetDoesNotUndoOrDuplicateOtherCommits" classname="T11TouchGroupTests" runstate="Runnable" seed="1385442883" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.137648" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="BasketFillingDuringBatchKeepsFirstHarvestAndRejectsRemaining" fullname="T11TouchGroupTests.BasketFillingDuringBatchKeepsFirstHarvestAndRejectsRemaining" methodname="BasketFillingDuringBatchKeepsFirstHarvestAndRejectsRemaining" classname="T11TouchGroupTests" runstate="Runnable" seed="1669693651" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:42Z" duration="0.149156" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1049" name="CancelledStrokeRestoresPreviousSelection" fullname="T11TouchGroupTests.CancelledStrokeRestoresPreviousSelection" methodname="CancelledStrokeRestoresPreviousSelection" classname="T11TouchGroupTests" runstate="Runnable" seed="1213338612" result="Passed" start-time="2026-10-17 01:02:42Z" end-time="2026-10-17 01:02:43Z" duration="0.129878" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1046" name="HoldAt350msStartsSelectionAndNeverTaps" fullname="T11TouchGroupTests.HoldAt350msStartsSelectionAndNeverTaps" methodname="HoldAt350msStartsSelectionAndNeverTaps" classname="T11TouchGroupTests" runstate="Runnable" seed="1751134543" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.002354" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1051" name="SparseSwipeCrossesTwentyFourBedsWithoutSkippingOrRepeating" fullname="T11TouchGroupTests.SparseSwipeCrossesTwentyFourBedsWithoutSkippingOrRepeating" methodname="SparseSwipeCrossesTwentyFourBedsWithoutSkippingOrRepeating" classname="T11TouchGroupTests" runstate="Runnable" seed="8889062" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.140083" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="TapAndPanUseDensityIndependentTwelveDp" fullname="T11TouchGroupTests.TapAndPanUseDensityIndependentTwelveDp" methodname="TapAndPanUseDensityIndependentTwelveDp" classname="T11TouchGroupTests" runstate="Runnable" seed="1456923218" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.001916" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1048" name="TwentyFourTargetsCommitOnceAndSecondPressDoesNothing" fullname="T11TouchGroupTests.TwentyFourTargetsCommitOnceAndSecondPressDoesNothing" methodname="TwentyFourTargetsCommitOnceAndSecondPressDoesNothing" classname="T11TouchGroupTests" runstate="Runnable" seed="1351398392" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.141354" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1047" name="UiCaptureAndCancelCannotLeakATap" fullname="T11TouchGroupTests.UiCaptureAndCancelCannotLeakATap" methodname="UiCaptureAndCancelCannotLeakATap" classname="T11TouchGroupTests" runstate="Runnable" seed="1470320991" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.001496" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1053" name="T12AudioBindingsTests" fullname="T12AudioBindingsTests" classname="T12AudioBindingsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.169173" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1055" name="MissingAudioAndDisabledFeedbackNeverThrowOrChangeGameplay" fullname="T12AudioBindingsTests.MissingAudioAndDisabledFeedbackNeverThrowOrChangeGameplay" methodname="MissingAudioAndDisabledFeedbackNeverThrowOrChangeGameplay" classname="T12AudioBindingsTests" runstate="Runnable" seed="673747344" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.002489" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1056" name="MissingVfxAndUnboundBubbleCanBeDisabledAndDestroyed" fullname="T12AudioBindingsTests.MissingVfxAndUnboundBubbleCanBeDisabledAndDestroyed" methodname="MissingVfxAndUnboundBubbleCanBeDisabledAndDestroyed" classname="T12AudioBindingsTests" runstate="Runnable" seed="234010636" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.002291" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1054" name="SourceMappingHasEightDistinctPresentMonoPcmClips" fullname="T12AudioBindingsTests.SourceMappingHasEightDistinctPresentMonoPcmClips" methodname="SourceMappingHasEightDistinctPresentMonoPcmClips" classname="T12AudioBindingsTests" runstate="Runnable" seed="954450009" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.154876" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1057" name="T13TutorialTests" fullname="T13TutorialTests" classname="T13TutorialTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.082463" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1063" name="ExistingProfileStaysUntouchedAndBasiaDoesNotCompleteTheSale" fullname="T13TutorialTests.ExistingProfileStaysUntouchedAndBasiaDoesNotCompleteTheSale" methodname="ExistingProfileStaysUntouchedAndBasiaDoesNotCompleteTheSale" classname="T13TutorialTests" runstate="Runnable" seed="1970833472" result="Failed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.019243" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: (sell, True, 9)
+  But was:  (sell, True, 9)
+]]></message>
+            <stack-trace><![CDATA[at T13TutorialTests.ExistingProfileStaysUntouchedAndBasiaDoesNotCompleteTheSale () [0x007a3] in /workspace/wt-claude-rdzen/Assets/Tests/EditMode/T13TutorialTests.cs:342
+]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1064" name="FirstDayParcelOpensOnceOnTheNextLocalMorning" fullname="T13TutorialTests.FirstDayParcelOpensOnceOnTheNextLocalMorning" methodname="FirstDayParcelOpensOnceOnTheNextLocalMorning" classname="T13TutorialTests" runstate="Runnable" seed="1998327942" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.018771" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1058" name="FourStagesAdvanceOnlyFromTheCurrentStepAndSurviveReload" fullname="T13TutorialTests.FourStagesAdvanceOnlyFromTheCurrentStepAndSurviveReload" methodname="FourStagesAdvanceOnlyFromTheCurrentStepAndSurviveReload" classname="T13TutorialTests" runstate="Runnable" seed="652985103" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.010256" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1060" name="GiftDaisyFinishesNearTwentyFiveSecondsAndANormalDaisyKeepsFifteenMinutes" fullname="T13TutorialTests.GiftDaisyFinishesNearTwentyFiveSecondsAndANormalDaisyKeepsFifteenMinutes" methodname="GiftDaisyFinishesNearTwentyFiveSecondsAndANormalDaisyKeepsFifteenMinutes" classname="T13TutorialTests" runstate="Runnable" seed="1824275566" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.004779" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1061" name="GiftIsClaimedOnceAndHarvestRestoresTheFifteenMinuteDaisy" fullname="T13TutorialTests.GiftIsClaimedOnceAndHarvestRestoresTheFifteenMinuteDaisy" methodname="GiftIsClaimedOnceAndHarvestRestoresTheFifteenMinuteDaisy" classname="T13TutorialTests" runstate="Runnable" seed="1752716195" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.005154" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1062" name="IdleHelpAppearsOnceAndStopsAfterTwoDismissals" fullname="T13TutorialTests.IdleHelpAppearsOnceAndStopsAfterTwoDismissals" methodname="IdleHelpAppearsOnceAndStopsAfterTwoDismissals" classname="T13TutorialTests" runstate="Runnable" seed="126198053" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.010552" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1059" name="SkippingAHintLeavesWateringOpenAndStaysSkipped" fullname="T13TutorialTests.SkippingAHintLeavesWateringOpenAndStaysSkipped" methodname="SkippingAHintLeavesWateringOpenAndStaysSkipped" classname="T13TutorialTests" runstate="Runnable" seed="1580558995" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.003419" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1065" name="TutorialDoesNotSpawnAPlayerAndJustFinishedClosesAfterTwoMinutes" fullname="T13TutorialTests.TutorialDoesNotSpawnAPlayerAndJustFinishedClosesAfterTwoMinutes" methodname="TutorialDoesNotSpawnAPlayerAndJustFinishedClosesAfterTwoMinutes" classname="T13TutorialTests" runstate="Runnable" seed="99546892" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.002676" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1066" name="TutorialRepositoryWriteDoesNotTouchTheNormalProfile" fullname="T13TutorialTests.TutorialRepositoryWriteDoesNotTouchTheNormalProfile" methodname="TutorialRepositoryWriteDoesNotTouchTheNormalProfile" classname="T13TutorialTests" runstate="Runnable" seed="1997981507" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.003188" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1067" name="T14StallTests" fullname="T14StallTests" classname="T14StallTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.047413" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1070" name="CancelAndACancelledAttemptDoNotSell" fullname="T14StallTests.CancelAndACancelledAttemptDoNotSell" methodname="CancelAndACancelledAttemptDoNotSell" classname="T14StallTests" runstate="Runnable" seed="1221456026" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.008126" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1068" name="CatalogPriceIsTheRuleAndTheBoardPricesStayOut" fullname="T14StallTests.CatalogPriceIsTheRuleAndTheBoardPricesStayOut" methodname="CatalogPriceIsTheRuleAndTheBoardPricesStayOut" classname="T14StallTests" runstate="Runnable" seed="912945717" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.006141" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1072" name="OldSaveKeepsItsCoinsWhenTheStallFieldAppears" fullname="T14StallTests.OldSaveKeepsItsCoinsWhenTheStallFieldAppears" methodname="OldSaveKeepsItsCoinsWhenTheStallFieldAppears" classname="T14StallTests" runstate="Runnable" seed="817300939" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.007552" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1071" name="PlantWaterHarvestSellReloadsToTheCoinAndTheQuestIsOnce" fullname="T14StallTests.PlantWaterHarvestSellReloadsToTheCoinAndTheQuestIsOnce" methodname="PlantWaterHarvestSellReloadsToTheCoinAndTheQuestIsOnce" classname="T14StallTests" runstate="Runnable" seed="1998181358" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.012993" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1069" name="SelectedLotPaysOnceAndLeavesOtherLotsAndSeeds" fullname="T14StallTests.SelectedLotPaysOnceAndLeavesOtherLotsAndSeeds" methodname="SelectedLotPaysOnceAndLeavesOtherLotsAndSeeds" classname="T14StallTests" runstate="Runnable" seed="822096048" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.010765" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1073" name="T15SaveSafetyTests" fullname="T15SaveSafetyTests" classname="T15SaveSafetyTests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.223454" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1074" name="CommittedFileMatchesItsSha256AndRoundTripsCoins" fullname="T15SaveSafetyTests.CommittedFileMatchesItsSha256AndRoundTripsCoins" methodname="CommittedFileMatchesItsSha256AndRoundTripsCoins" classname="T15SaveSafetyTests" runstate="Runnable" seed="1539896782" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.004896" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1082" name="CorruptPrimaryDoesNotReplaceTheGoodBackupOrLogTheSecret" fullname="T15SaveSafetyTests.CorruptPrimaryDoesNotReplaceTheGoodBackupOrLogTheSecret" methodname="CorruptPrimaryDoesNotReplaceTheGoodBackupOrLogTheSecret" classname="T15SaveSafetyTests" runstate="Runnable" seed="47913368" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.039484" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Nie można odczytać zapisu Unity (główny, ArgumentException).
+]]></output>
+        </test-case>
+        <test-case id="1080" name="DiskFullLeavesTheCommittedProfile" fullname="T15SaveSafetyTests.DiskFullLeavesTheCommittedProfile" methodname="DiskFullLeavesTheCommittedProfile" classname="T15SaveSafetyTests" runstate="Runnable" seed="68005420" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.017223" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1095" name="FocusReturnWhilePausedDoesNotResume" fullname="T15SaveSafetyTests.FocusReturnWhilePausedDoesNotResume" methodname="FocusReturnWhilePausedDoesNotResume" classname="T15SaveSafetyTests" runstate="Runnable" seed="1535283023" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.001575" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1092" name="FutureSchemaThrowsAndLeavesBothFiles" fullname="T15SaveSafetyTests.FutureSchemaThrowsAndLeavesBothFiles" methodname="FutureSchemaThrowsAndLeavesBothFiles" classname="T15SaveSafetyTests" runstate="Runnable" seed="499777213" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.012852" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1081" name="HashMismatchRecoversTheGoodBackupWithoutOverwritingIt" fullname="T15SaveSafetyTests.HashMismatchRecoversTheGoodBackupWithoutOverwritingIt" methodname="HashMismatchRecoversTheGoodBackupWithoutOverwritingIt" classname="T15SaveSafetyTests" runstate="Runnable" seed="1288408111" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.014422" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+        </test-case>
+        <test-case id="1083" name="InconsistentLotTotalIsNotPublished" fullname="T15SaveSafetyTests.InconsistentLotTotalIsNotPublished" methodname="InconsistentLotTotalIsNotPublished" classname="T15SaveSafetyTests" runstate="Runnable" seed="724659233" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.008941" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1078" name="KillAfterValidatedTemporaryKeepsTheCommittedProfile" fullname="T15SaveSafetyTests.KillAfterValidatedTemporaryKeepsTheCommittedProfile" methodname="KillAfterValidatedTemporaryKeepsTheCommittedProfile" classname="T15SaveSafetyTests" runstate="Runnable" seed="361344575" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.010023" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1076" name="KillBeforeTheFileKeepsTheCommittedProfile" fullname="T15SaveSafetyTests.KillBeforeTheFileKeepsTheCommittedProfile" methodname="KillBeforeTheFileKeepsTheCommittedProfile" classname="T15SaveSafetyTests" runstate="Runnable" seed="809907653" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.009213" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1077" name="KillDuringThePartialFileKeepsTheCommittedProfile" fullname="T15SaveSafetyTests.KillDuringThePartialFileKeepsTheCommittedProfile" methodname="KillDuringThePartialFileKeepsTheCommittedProfile" classname="T15SaveSafetyTests" runstate="Runnable" seed="896049651" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.009446" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1087" name="LegacySchemaMigratesPerBedStockWithoutResettingCoins" fullname="T15SaveSafetyTests.LegacySchemaMigratesPerBedStockWithoutResettingCoins" classname="T15SaveSafetyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.024617" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1084" name="LegacySchemaMigratesPerBedStockWithoutResettingCoins(1)" fullname="T15SaveSafetyTests.LegacySchemaMigratesPerBedStockWithoutResettingCoins(1)" methodname="LegacySchemaMigratesPerBedStockWithoutResettingCoins" classname="T15SaveSafetyTests" runstate="Runnable" seed="1123825285" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.008866" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1085" name="LegacySchemaMigratesPerBedStockWithoutResettingCoins(2)" fullname="T15SaveSafetyTests.LegacySchemaMigratesPerBedStockWithoutResettingCoins(2)" methodname="LegacySchemaMigratesPerBedStockWithoutResettingCoins" classname="T15SaveSafetyTests" runstate="Runnable" seed="278400806" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.007417" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1086" name="LegacySchemaMigratesPerBedStockWithoutResettingCoins(3)" fullname="T15SaveSafetyTests.LegacySchemaMigratesPerBedStockWithoutResettingCoins(3)" methodname="LegacySchemaMigratesPerBedStockWithoutResettingCoins" classname="T15SaveSafetyTests" runstate="Runnable" seed="949827255" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.007382" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1097" name="NewerSaveBlocksResetAndPause" fullname="T15SaveSafetyTests.NewerSaveBlocksResetAndPause" methodname="NewerSaveBlocksResetAndPause" classname="T15SaveSafetyTests" runstate="Runnable" seed="1538341307" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.004779" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1091" name="OddPlotCountStillRejectsThePrimary" fullname="T15SaveSafetyTests.OddPlotCountStillRejectsThePrimary" methodname="OddPlotCountStillRejectsThePrimary" classname="T15SaveSafetyTests" runstate="Runnable" seed="1171830832" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.007279" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Nie można odczytać zapisu Unity (główny, FormatException).
+]]></output>
+        </test-case>
+        <test-case id="1088" name="OmittedSchemaIsTreatedAsVersionOne" fullname="T15SaveSafetyTests.OmittedSchemaIsTreatedAsVersionOne" methodname="OmittedSchemaIsTreatedAsVersionOne" classname="T15SaveSafetyTests" runstate="Runnable" seed="1973180108" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.002881" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1094" name="PauseAndFocusLossSaveOneRevision" fullname="T15SaveSafetyTests.PauseAndFocusLossSaveOneRevision" methodname="PauseAndFocusLossSaveOneRevision" classname="T15SaveSafetyTests" runstate="Runnable" seed="1520216526" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.000960" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1096" name="PauseDoesNotReplayGrowthAndEditorFocusDoesNotSaveAgain" fullname="T15SaveSafetyTests.PauseDoesNotReplayGrowthAndEditorFocusDoesNotSaveAgain" methodname="PauseDoesNotReplayGrowthAndEditorFocusDoesNotSaveAgain" classname="T15SaveSafetyTests" runstate="Runnable" seed="844799639" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.008074" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1090" name="PlotsBeyondThePremiereCapStayInTheHoldingZone" fullname="T15SaveSafetyTests.PlotsBeyondThePremiereCapStayInTheHoldingZone" methodname="PlotsBeyondThePremiereCapStayInTheHoldingZone" classname="T15SaveSafetyTests" runstate="Runnable" seed="2093216644" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.019908" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1093" name="ReloadKeepsCycleOperationAndClaimedSaleWithoutLoggingThem" fullname="T15SaveSafetyTests.ReloadKeepsCycleOperationAndClaimedSaleWithoutLoggingThem" methodname="ReloadKeepsCycleOperationAndClaimedSaleWithoutLoggingThem" classname="T15SaveSafetyTests" runstate="Runnable" seed="615773380" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.004418" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1089" name="SchemaFourGainsProgressionWithoutResettingCoins" fullname="T15SaveSafetyTests.SchemaFourGainsProgressionWithoutResettingCoins" methodname="SchemaFourGainsProgressionWithoutResettingCoins" classname="T15SaveSafetyTests" runstate="Runnable" seed="325370985" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.008963" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1075" name="SecondWriteKeepsThePreviousGoodBackup" fullname="T15SaveSafetyTests.SecondWriteKeepsThePreviousGoodBackup" methodname="SecondWriteKeepsThePreviousGoodBackup" classname="T15SaveSafetyTests" runstate="Runnable" seed="827020785" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.006127" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1079" name="ValidatedTemporaryIsUsedWhenThePrimaryIsMissing" fullname="T15SaveSafetyTests.ValidatedTemporaryIsUsedWhenThePrimaryIsMissing" methodname="ValidatedTemporaryIsUsedWhenThePrimaryIsMissing" classname="T15SaveSafetyTests" runstate="Runnable" seed="177959015" result="Passed" start-time="2026-10-17 01:02:43Z" end-time="2026-10-17 01:02:43Z" duration="0.003300" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /home/box/.config/unity3d/Ember Isles/Mój Ogródek — Unity Prototype/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

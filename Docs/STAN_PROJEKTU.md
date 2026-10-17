@@ -1,9 +1,11 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 16.10.2026 wieczór — Claude, strojenie straganu (kupcy przy straganie, tempo miejsc, T14 sell; draft PR na bazie #53). Wcześniej tego dnia: Claude, odblokowania mapy (#53); Codex, T24 (#48). Odbiór mapy v3 z 15.10 bez zmian.
+> Ostatnia aktualizacja: 17.10.2026 rano — Claude (konto B), #58: dowód Unity rundy 2 (em-7 197/197), tabele straganu przeliczone; potem panel T14. Wcześniej: 16.10 wieczór — Claude, strojenie straganu (kupcy przy straganie, tempo miejsc, T14 sell; draft PR na bazie #53). Wcześniej tego dnia: Claude, odblokowania mapy (#53); Codex, T24 (#48). Odbiór mapy v3 z 15.10 bez zmian.
 
 ## Bieżąca faza
+
+**17.10.2026 08:30 — #58 runda 2 z dowodem Unity (Claude, konto B):** em-6 (kod `7c6e164`) miał 196/197 — FAIL `T13TutorialTests.ExistingProfileStaysUntouchedAndBasiaDoesNotCompleteTheSale` („Expected (sell, True, 9) But was (sell, True, 9)”): test porównywał krotkę z refleksji `(string, object, object)` z `(string, bool, int)`, a NUnit 3.5 w Unity porównuje krotki przez `Equals`. Kod gry był dobry; poprawka samego testu (rzutowanie, ta sama asercja) w `c481a3b`. **Unity em-7 (kod `c481a3b`): 197/197 Passed** — `Docs/Evidence/STRAGAN/editmode-em7.xml`. Tabele symulacji straganu przeliczone z em-7 (= .NET bajt w bajt; wcześniej były sprzed rundy 2): rozsądny gracz bez zmian (170/467/603/1700, sprzedaż 2830), plac targowy poza tempem miejsc — w planie W2 tydzień 1 = plac + szklarnia D3, dworek D5, targ X7-11 D7; aktywny 135 min: szklarnia D2, dworek D4. Następny krok: panel T14 (`Docs/Plan/SPEC_T14_PANEL_STRAGANU.md`).
 
 **16.10.2026 23:00 — zmiana modelu straganu po decyzji Kacpra 22:36/22:39 (Claude, #58):** stragan sprzedaje każdemu klientowi w kolejce (kolejka 2/4, klient co 20 min, każdy kupuje z koszyka partię do 10 szt. i 60 monet; obsługa automatyczna w grze co 2 s poza samouczkiem, z rezerwą na prośbę Haliny; `GardenStallDemand.ServeQueue`, `NativeGarden.ServeStallQueue`). Plac targowy = wczesne odblokowanie: wpis mapy `stragan` (stopień 1, 10 monet, tabliczka od startu, pierwszy cel), bez niego brak klientów. Symulacja przeliczona: rozsądny gracz (plan 1.0) 170/467/603/1700 monet D1/D3/D5/D7, sprzedaż 2830, plac D1, szklarnia D3, dworek D5; „przed” bez zmian. Offline 85/85 PASS; Unity em-4 195/196 (FAIL testu zgodności bez placu, poprawione), **em-5 (kod `173423a`) 196/196 Passed** — `Docs/Evidence/STRAGAN/editmode-em5.xml`.
 
