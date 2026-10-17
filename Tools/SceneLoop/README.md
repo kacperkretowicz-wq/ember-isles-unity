@@ -1,6 +1,30 @@
-# W1-r8 — odbiór offline (16.10.2026)
+# W1-r9 — polerka po r8e (17.10.2026)
 
-Domyślne wejścia `W1StartComposition` to `Composition/w1-r8.plan.json` i rejestr r8.
+Domyślne wejścia `W1StartComposition` wskazują `Composition/w1-r9.*.json`.
+`prepare-w1-r9.py` tworzy pochodną zachowanego r8: jednolite płoty na granicy pól,
+niewidoczne znaczniki rezerwacji przy zachowanej logice, ciepłą wariację trawy
+i pięć detali z istniejących grafik. Źródłowe v3, ścieżki, chroniony rdzeń,
+oryginały i importery bez zmian. Nie uruchamiać Unity w tej rundzie.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/prepare-w1-r9.py
+Tools/SceneLoop/review-w1-r9.sh --offline /tmp/w1-r9-review
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/preview-w1-r8.py --out /tmp/w1-r9-review --plan Tools/SceneLoop/Composition/w1-r9.plan.json --registry Tools/SceneLoop/Composition/w1-r9.registry.json --reference /workspace/koordynacja/review/w1-r7/odbior/r8e/final --label r9 --meadow /tmp/w1-r9-review/compile/meadow.ppm
+PYTHONDONTWRITEBYTECODE=1 python3 Tools/SceneLoop/export-polish-r9.py --out /tmp/w1-r9-review
+PYTHONDONTWRITEBYTECODE=1 python3 /workspace/wt-narzedzia/Tools/Polish/polish.py --scene W1 --root /workspace/wt-w1-r4 --render /tmp/w1-r9-review/po/w1-start.png --data /tmp/w1-r9-review/polish-scene.json --reference Docs/Plan/Referencje/T52/02-R04-panel2-halina-dom-rabaty.jpg --out /tmp/w1-r9-polish
+```
+
+Wskaż nowe katalogi wynikowe. `--offline` kończy wrapper przed wywołaniami Unity;
+wariant bez tej flagi służy późniejszemu odbiorowi przez koordynatora. Zawiera
+te same bramki co r8 oraz nowe kontrole planu, podparcia i kompilacji. Eksport
+Polish `--data` dotyczy projekcji sprite'ów/cieni, nie mierzonych rendererów ani
+proceduralnego płotu. Kandydaci Polish wymagają oceny okiem, nie są FAIL walidatora.
+Wyniki, porównania i samoocena 2–3×: `/workspace/koordynacja/review/w1-r7/r9-audyt/`;
+aktualny status: `/workspace/koordynacja/review/w1-r7/STATUS-r9.md`.
+
+# W1-r8 — historyczny odbiór offline (16.10.2026)
+
+Historyczne wejścia rundy r8 to `Composition/w1-r8.plan.json` i rejestr r8.
 Generator `prepare-w1-r8.py` odtwarza je z zachowanej r7; źródła, importery, v3 i chroniony rdzeń pozostają nietknięte. G03 jest zamkniętym placem 4,2×1,7, przy zachodniej drodze, z tabliczką W4. Stan `Locked` i etap wczesnego samouczka są kontraktem podglądu; uruchomienie odblokowania należy do T13/T14.
 
 Kontakt ma jeden profil z dolnych pikseli oryginalnej alfy, złączony z krótkim rzutem, alfa 0,265. `CozyWorldDepth.footOffset` sortuje po zmierzonej podstawie bez zmiany importowanych pivotów. Grounding sprawdza także pivot/teren i brak cienia; różnorodność uwzględnia sąsiedztwo na siatce i po projekcji. Python bada również nakładanie alfy kwietnych dekoracji. `LayoutValidator_R8` zawiera pomiar prawdziwego SpriteRenderer i negatywne przesunięcie cienia; jego uruchomienie w Unity nadal jest wymagane do odbioru silnika.

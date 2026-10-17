@@ -242,6 +242,13 @@ namespace Ember.SceneBuild
 
         static void Spot(Transform parent,Grid grid,AssetRegistry registry,RegistryEntry e,PlanObject o,BuildResult result)
         {
+            var logicalCorners=new[]{W(grid,o.X,o.Y),W(grid,o.X+o.W,o.Y),W(grid,o.X+o.W,o.Y+o.H),W(grid,o.X,o.Y+o.H)};
+            // Keep reservation bounds for diagnostics/unlocks, without drawing editor-like marks.
+            if(e.StyleText("prezentacja","")=="niewidoczna")
+            {
+                result.Objects.Add(new BuiltObject { Id=o.Id,Type=o.Type,RegistryId=e.Id,Name=o.Name,Anchor=W(grid,o.BaseCenter),Visual=BoundsOf(logicalCorners),Important=false });
+                return;
+            }
             var fill=AssetRegistry.ParseColor(e.StyleText("kolor","#C4D696"));
             var dash=AssetRegistry.ParseColor(e.StyleText("kreska","#9C7A50"));
             var corners=new[]{new Point(o.X,o.Y),new Point(o.X+o.W,o.Y),new Point(o.X+o.W,o.Y+o.H),new Point(o.X,o.Y+o.H)};

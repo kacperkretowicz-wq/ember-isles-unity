@@ -9,6 +9,34 @@ public class W1GroundingTests
 {
     static string Plan=>File.ReadAllText(W1StartComposition.PlanPath);
     static AssetRegistry Registry=>AssetRegistry.Parse(File.ReadAllText(W1StartComposition.RegistryPath));
+    [Test] public void R9_ReservationsAreLogicalAndBoundaryUsesOneFenceFamily()
+    {
+        var reg=Registry;var plan=ScenePlan.Parse(Plan);
+        Assert.That(reg.Get("fundament").StyleText("prezentacja",""),Is.EqualTo("niewidoczna"));
+        Assert.That(plan.Objects.Where(o=>o.Registry=="r7-plot").All(o=>!o.Draw),Is.True);
+        Assert.That(plan.Objects.Count(o=>PlanSceneRules.ShowsClosedSpot(plan,o)),Is.EqualTo(3));
+    }
+    [Test] public void R9_MeadowHasSoftVariationAndSparseDarkerBlades()
+    {
+        var source=new Color32(176,202,131,255);int low=255,high=0,dark=0,total=0;
+        for(int y=0;y<220;y++)for(int x=0;x<300;x++)
+        {
+            var c=W1GroundSurface.MeadowPixel(x*.03f-4.5f,y*.03f-9,source);
+            low=System.Math.Min(low,c.r);high=System.Math.Max(high,c.r);
+            if(c.r<source.r-9)dark++;total++;
+            Assert.That(c.g,Is.GreaterThan(c.r));Assert.That(c.r,Is.GreaterThan(c.b));
+        }
+        Assert.That(high-low,Is.InRange(20,40));
+        Assert.That(dark/(float)total,Is.InRange(.0005f,.02f));
+    }
+    [Test] public void R9_MeadowEdgesBlendIntoBaseGroundWithoutARectangularSeam()
+    {
+        var source=new Color32(168,193,126,255);
+        foreach(var p in new[]{new Vector2(-15,-8.45f),new Vector2(15,-8.45f),
+            new Vector2(0,2.55f),new Vector2(0,-19.45f),
+            new Vector2(14.99f,-7),new Vector2(-14.99f,-10)})
+            Assert.That(W1GroundSurface.MeadowPixel(p.x,p.y,source),Is.EqualTo(source),p.ToString());
+    }
     [Test] public void R8_PlanHasGroundedDiversePlantingAndLockedMarket()
     {
         var report=PlanLogicValidator.Validate(Plan,Registry);
@@ -56,6 +84,8 @@ public class W1GroundingTests
             var options=new PlanBuildOptions { Gate=AssetGate.GeometryW1,Preview=true };W1StartComposition.Configure(options);
             var built=PlanSceneBuilder.Build(plan,settings,reg,options);
             Assert.That(built.Objects.Single(o=>o.Id=="G03").Type,Is.EqualTo("odblokowanie"));
+            Assert.That(built.Root.GetComponentsInChildren<Transform>().Any(t=>t.name.EndsWith(" Spot")),Is.False,
+                "r9 retains reservation bounds without drawing fill/dashes/stakes");
             foreach(var o in built.Objects.Where(o=>reg.Get(o.RegistryId)?.IsSprite==true))
             {
                 var e=reg.Get(o.RegistryId);
