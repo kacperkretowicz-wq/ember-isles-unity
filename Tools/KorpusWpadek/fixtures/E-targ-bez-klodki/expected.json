@@ -1,0 +1,33 @@
+{
+ "wpadka": "E",
+ "data": "16.10.2026 22:39",
+ "opis": "Kacper: stragan to DUŻY osobny plac targowy, z tabliczką kłódki od startu i odblokowaniem we wczesnym samouczku; nie mały obiekt i nie gotowy asset. Wcześniej (r7) stragan był oznaczony L7 — HAYDAY_POMIARY: rozjazd S/L7.",
+ "zrodlo": "USTALENIA_KACPRA.md 16.10 22:39; review/HAYDAY_POMIARY.md",
+ "musza_pasc": [
+  {
+   "regula": "targ_zamkniety",
+   "obiekt": "G03",
+   "zawiera": "za mały"
+  },
+  {
+   "regula": "targ_zamkniety",
+   "obiekt": "G03",
+   "zawiera": "brak tabliczki"
+  },
+  {
+   "regula": "targ_zamkniety",
+   "obiekt": "G03",
+   "zawiera": "wczesny_samouczek"
+  },
+  {
+   "regula": "targ_zamkniety",
+   "obiekt": "G03",
+   "zawiera": "gotowy asset"
+  },
+  {
+   "regula": "stragan_os",
+   "obiekt": "G03"
+  }
+ ],
+ "csharp_musza_pasc": []
+}

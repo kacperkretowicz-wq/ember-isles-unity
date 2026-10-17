@@ -1,0 +1,8 @@
+{
+ "wpadka": "_baza",
+ "opis": "Kontrola nowego kontraktu: plan W1-r9 (claude/w1-petla 6928608) — duży zamknięty plac targowy G03 przy zachodniej drodze, rezerwacje ozdób, do_zakupu. Główny lint bez łatek musi dać 0 BŁĘDÓW na etapach 0–9 (przed 17.10: 132 FAIL na main, W1 łatał kopię lintu w locie).",
+ "data": "17.10.2026",
+ "musza_pasc": [],
+ "czysty": true,
+ "csharp_musza_pasc": []
+}
