@@ -1,0 +1,3625 @@
+{
+    "schema": 1,
+    "generatedUtc": "2026-10-16T07:17:33.0867370Z",
+    "projectRoot": "/workspace/wt-claude-w1",
+    "baselinePath": "/workspace/wt-claude-w1/Assets/Editor/Quality/DepthRule/depth-baseline.json",
+    "summary": {
+        "codeCount": 42,
+        "yamlCount": 319,
+        "newViolationCount": 7
+    },
+    "codeFindings": [
+        {
+            "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+            "line": 44,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "binding.order",
+            "normalizedExpression": "sortingOrder=binding.order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/CozyLayeredRigBuilder.cs|sortingOrder=binding.order"
+        },
+        {
+            "path": "Assets/Editor/CozyLayeredRigBuilder.cs",
+            "line": 52,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "10",
+            "normalizedExpression": "sortingOrder=10",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/CozyLayeredRigBuilder.cs|sortingOrder=10"
+        },
+        {
+            "path": "Assets/Editor/CozyRigAndAnimationBuilder.cs",
+            "line": 40,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "-10",
+            "normalizedExpression": "sortingOrder=-10",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/CozyRigAndAnimationBuilder.cs|sortingOrder=-10"
+        },
+        {
+            "path": "Assets/Editor/CozyStationLayerBuilder.cs",
+            "line": 12,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/CozyStationLayerBuilder.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Editor/CozyStationLayerBuilder.cs",
+            "line": 18,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "0",
+            "normalizedExpression": "sortingOrder=0",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/CozyStationLayerBuilder.cs|sortingOrder=0"
+        },
+        {
+            "path": "Assets/Editor/CozyVFXAndBubbleFactory.cs",
+            "line": 19,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "20000",
+            "normalizedExpression": "sortingOrder=20000",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/CozyVFXAndBubbleFactory.cs|sortingOrder=20000"
+        },
+        {
+            "path": "Assets/Editor/CozyVFXAndBubbleFactory.cs",
+            "line": 25,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "20000",
+            "normalizedExpression": "sortingOrder=20000",
+            "classification": "Stała",
+            "key": "code|Assets/Editor/CozyVFXAndBubbleFactory.cs|sortingOrder=20000"
+        },
+        {
+            "path": "Assets/Editor/ImproveMainResidents.cs",
+            "line": 122,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "original.sortingLayerName",
+            "normalizedExpression": "sortingLayerName=original.sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/ImproveMainResidents.cs|sortingLayerName=original.sortingLayerName"
+        },
+        {
+            "path": "Assets/Editor/ImproveMainResidents.cs",
+            "line": 123,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "original.sortingOrder + i",
+            "normalizedExpression": "sortingOrder=original.sortingOrder+i",
+            "classification": "Względne",
+            "key": "code|Assets/Editor/ImproveMainResidents.cs|sortingOrder=original.sortingOrder+i"
+        },
+        {
+            "path": "Assets/Editor/ImproveMainResidents.cs",
+            "line": 130,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "original.sortingLayerName",
+            "normalizedExpression": "sortingLayerName=original.sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/ImproveMainResidents.cs|sortingLayerName=original.sortingLayerName"
+        },
+        {
+            "path": "Assets/Editor/ImproveMainResidents.cs",
+            "line": 130,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "original.sortingOrder",
+            "normalizedExpression": "sortingOrder=original.sortingOrder",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/ImproveMainResidents.cs|sortingOrder=original.sortingOrder"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 186,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "ShadowOrder",
+            "normalizedExpression": "sortingOrder=ShadowOrder",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=ShadowOrder"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 211,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 349,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "ShadowOrder",
+            "normalizedExpression": "sortingOrder=ShadowOrder",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=ShadowOrder"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 373,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/PlanSceneBuilder.cs",
+            "line": 385,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/W1LoopRunner.cs",
+            "line": 230,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "PlanSceneBuilder.DepthOrder(o.Anchor.y)",
+            "normalizedExpression": "sortingOrder=PlanSceneBuilder.DepthOrder(o.Anchor.y)",
+            "classification": "FormułaY",
+            "key": "code|Assets/Editor/SceneBuild/W1LoopRunner.cs|sortingOrder=PlanSceneBuilder.DepthOrder(o.Anchor.y)"
+        },
+        {
+            "path": "Assets/Editor/SceneBuild/W1LoopRunner.cs",
+            "line": 236,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "pair.Value",
+            "normalizedExpression": "sortingOrder=pair.Value",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/SceneBuild/W1LoopRunner.cs|sortingOrder=pair.Value"
+        },
+        {
+            "path": "Assets/Scripts/CozyPlayerWork.cs",
+            "line": 36,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "20000",
+            "normalizedExpression": "sortingOrder=20000",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/CozyPlayerWork.cs|sortingOrder=20000"
+        },
+        {
+            "path": "Assets/Scripts/CozyWorldDepth.cs",
+            "line": 11,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)",
+            "normalizedExpression": "sortingOrder=5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)",
+            "classification": "FormułaY",
+            "key": "code|Assets/Scripts/CozyWorldDepth.cs|sortingOrder=5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)"
+        },
+        {
+            "path": "Assets/Scripts/GardenActionReactions.cs",
+            "line": 95,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order+6",
+            "normalizedExpression": "sortingOrder=order+6",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenActionReactions.cs|sortingOrder=order+6"
+        },
+        {
+            "path": "Assets/Scripts/GardenActionReactions.cs",
+            "line": 96,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order+90",
+            "normalizedExpression": "sortingOrder=order+90",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenActionReactions.cs|sortingOrder=order+90"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 22,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "\"Default\"",
+            "normalizedExpression": "sortingLayerName=\"Default\"",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingLayerName=\"Default\""
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 158,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "sortingLayerName",
+            "normalizedExpression": "sortingLayerName=sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingLayerName=sortingLayerName"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 159,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "sortingOrder != 0 ? sortingOrder :\n                5000 - Mathf.RoundToInt((displayRoot ? displayRoot.position.y : transform.position.y) / Mathf.Sin(.72f) * 100) + 30",
+            "normalizedExpression": "sortingOrder=sortingOrder!=0?sortingOrder:5000-Mathf.RoundToInt((displayRoot?displayRoot.position.y:transform.position.y)/Mathf.Sin(.72f)*100)+30",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingOrder=sortingOrder!=0?sortingOrder:5000-Mathf.RoundToInt((displayRoot?displayRoot.position.y:transform.position.y)/Mathf.Sin(.72f)*100)+30"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 186,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "n * 2",
+            "normalizedExpression": "sortingOrder=n*2",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingOrder=n*2"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 187,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "sortingLayerName",
+            "normalizedExpression": "sortingLayerName=sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingLayerName=sortingLayerName"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 197,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "8",
+            "normalizedExpression": "sortingOrder=8",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingOrder=8"
+        },
+        {
+            "path": "Assets/Scripts/GardenBouquetDisplay.cs",
+            "line": 198,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "sortingLayerName",
+            "normalizedExpression": "sortingLayerName=sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenBouquetDisplay.cs|sortingLayerName=sortingLayerName"
+        },
+        {
+            "path": "Assets/Scripts/GardenCareEffects.cs",
+            "line": 22,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "garden.beds[index].soil.sortingOrder+60",
+            "normalizedExpression": "sortingOrder=garden.beds[index].soil.sortingOrder+60",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenCareEffects.cs|sortingOrder=garden.beds[index].soil.sortingOrder+60"
+        },
+        {
+            "path": "Assets/Scripts/GardenCareEffects.cs",
+            "line": 23,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "tool.sortingOrder-1",
+            "normalizedExpression": "sortingOrder=tool.sortingOrder-1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenCareEffects.cs|sortingOrder=tool.sortingOrder-1"
+        },
+        {
+            "path": "Assets/Scripts/GardenContactShadow.cs",
+            "line": 15,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "\"Default\"",
+            "normalizedExpression": "sortingLayerName=\"Default\"",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/GardenContactShadow.cs|sortingLayerName=\"Default\""
+        },
+        {
+            "path": "Assets/Scripts/GardenContactShadow.cs",
+            "line": 16,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "-3990",
+            "normalizedExpression": "sortingOrder=-3990",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/GardenContactShadow.cs|sortingOrder=-3990"
+        },
+        {
+            "path": "Assets/Scripts/GardenContactShadow.cs",
+            "line": 65,
+            "property": "sortingLayerName",
+            "assignmentOperator": "=",
+            "expression": "sortingLayerName",
+            "normalizedExpression": "sortingLayerName=sortingLayerName",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenContactShadow.cs|sortingLayerName=sortingLayerName"
+        },
+        {
+            "path": "Assets/Scripts/GardenContactShadow.cs",
+            "line": 65,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "sortingOrder",
+            "normalizedExpression": "sortingOrder=sortingOrder",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenContactShadow.cs|sortingOrder=sortingOrder"
+        },
+        {
+            "path": "Assets/Scripts/GardenResidentDepth.cs",
+            "line": 11,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)+15",
+            "normalizedExpression": "sortingOrder=5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)+15",
+            "classification": "FormułaY",
+            "key": "code|Assets/Scripts/GardenResidentDepth.cs|sortingOrder=5000-Mathf.RoundToInt((transform.position.y+footOffset)/Mathf.Sin(.72f)*100)+15"
+        },
+        {
+            "path": "Assets/Scripts/GardenSelection.cs",
+            "line": 21,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "(group?group.sortingOrder:bed.soil.sortingOrder)+5",
+            "normalizedExpression": "sortingOrder=(group?group.sortingOrder:bed.soil.sortingOrder)+5",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenSelection.cs|sortingOrder=(group?group.sortingOrder:bed.soil.sortingOrder)+5"
+        },
+        {
+            "path": "Assets/Scripts/GardenSelection.cs",
+            "line": 21,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "outline.sortingOrder-1",
+            "normalizedExpression": "sortingOrder=outline.sortingOrder-1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenSelection.cs|sortingOrder=outline.sortingOrder-1"
+        },
+        {
+            "path": "Assets/Scripts/GardenWaterSplash.cs",
+            "line": 10,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenWaterSplash.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Scripts/GardenWaterSplash.cs",
+            "line": 11,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order+1",
+            "normalizedExpression": "sortingOrder=order+1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/GardenWaterSplash.cs|sortingOrder=order+1"
+        },
+        {
+            "path": "Assets/Scripts/NativeGarden.cs",
+            "line": 223,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "30000",
+            "normalizedExpression": "sortingOrder=30000",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/NativeGarden.cs|sortingOrder=30000"
+        },
+        {
+            "path": "Assets/Scripts/NativeGarden.cs",
+            "line": 393,
+            "property": "sortingOrder",
+            "assignmentOperator": "+=",
+            "expression": "shift",
+            "normalizedExpression": "sortingOrder+=shift",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/NativeGarden.cs|sortingOrder+=shift"
+        }
+    ],
+    "yamlFindings": [
+        {
+            "path": "Assets/Prefabs/CozyVFX/VFX_Watering.prefab",
+            "fileId": "5372444877564089348",
+            "componentType": "ParticleSystemRenderer",
+            "gameObjectFileId": "6717813526841941429",
+            "gameObjectName": "VFX_Watering",
+            "property": "m_SortingOrder",
+            "value": "20000",
+            "key": "yaml|Assets/Prefabs/CozyVFX/VFX_Watering.prefab|5372444877564089348"
+        },
+        {
+            "path": "Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab",
+            "fileId": "6013505715750296633",
+            "componentType": "ParticleSystemRenderer",
+            "gameObjectFileId": "1161119993721058938",
+            "gameObjectName": "VFX_WateringHearts",
+            "property": "m_SortingOrder",
+            "value": "20000",
+            "key": "yaml|Assets/Prefabs/CozyVFX/VFX_WateringHearts.prefab|6013505715750296633"
+        },
+        {
+            "path": "Assets/Prefabs/CozyVFX/WorldBubbleUI.prefab",
+            "fileId": "4598915954062837099",
+            "componentType": "Canvas",
+            "gameObjectFileId": "1543720880800554453",
+            "gameObjectName": "WorldBubbleUI",
+            "property": "m_SortingOrder",
+            "value": "20000",
+            "key": "yaml|Assets/Prefabs/CozyVFX/WorldBubbleUI.prefab|4598915954062837099"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Butterfly.prefab",
+            "fileId": "698005914966741680",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "3147681877483980620",
+            "gameObjectName": "body",
+            "property": "m_SortingOrder",
+            "value": "10011",
+            "key": "yaml|Assets/Prefabs/Imported/Butterfly.prefab|698005914966741680"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Butterfly.prefab",
+            "fileId": "6536679071219632236",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "3226376552617232840",
+            "gameObjectName": "right-wing",
+            "property": "m_SortingOrder",
+            "value": "10010",
+            "key": "yaml|Assets/Prefabs/Imported/Butterfly.prefab|6536679071219632236"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Butterfly.prefab",
+            "fileId": "9090119389722732807",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "285492624957579056",
+            "gameObjectName": "left-wing",
+            "property": "m_SortingOrder",
+            "value": "10010",
+            "key": "yaml|Assets/Prefabs/Imported/Butterfly.prefab|9090119389722732807"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "2251631847767823468",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2447072745879513980",
+            "gameObjectName": "porch",
+            "property": "m_SortingOrder",
+            "value": "3817",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|2251631847767823468"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "2349980032200999448",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "5724117589444884078",
+            "gameObjectName": "shutters",
+            "property": "m_SortingOrder",
+            "value": "3816",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|2349980032200999448"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "3357629172924025600",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "3912532054351958768",
+            "gameObjectName": "details",
+            "property": "m_SortingOrder",
+            "value": "3819",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|3357629172924025600"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "5082929666724161400",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1164549475084898866",
+            "gameObjectName": "roof",
+            "property": "m_SortingOrder",
+            "value": "3818",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|5082929666724161400"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "7016059879604751985",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "3873682326313689259",
+            "gameObjectName": "trim",
+            "property": "m_SortingOrder",
+            "value": "3814",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|7016059879604751985"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "8444266315692894422",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "4292728066873669753",
+            "gameObjectName": "door",
+            "property": "m_SortingOrder",
+            "value": "3815",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|8444266315692894422"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Cottage.prefab",
+            "fileId": "9136292814930330061",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "6904973686631206498",
+            "gameObjectName": "walls",
+            "property": "m_SortingOrder",
+            "value": "3813",
+            "key": "yaml|Assets/Prefabs/Imported/Cottage.prefab|9136292814930330061"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "2341319484481983111",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "6396167122960210958",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11006",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|2341319484481983111"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "3330451112032600331",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "7478086791045380441",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11004",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|3330451112032600331"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "3969878629909847037",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "9010730954127850288",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11003",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|3969878629909847037"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "4798636215596801114",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "4477699965719460955",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11002",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|4798636215596801114"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "6653440228647464090",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "6021062219908858681",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11000",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|6653440228647464090"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "7417803611756418245",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "3582962866742835121",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11005",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|7417803611756418245"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Halina.prefab",
+            "fileId": "7491490052505063974",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "4707495971361621564",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11001",
+            "key": "yaml|Assets/Prefabs/Imported/Halina.prefab|7491490052505063974"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Rabbit.prefab",
+            "fileId": "2270559594434794599",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "8465628929500870692",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "12000",
+            "key": "yaml|Assets/Prefabs/Imported/Rabbit.prefab|2270559594434794599"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "683428055729261200",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "4535620982660545657",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|683428055729261200"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "1357944410977684329",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "9085535911896392865",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|1357944410977684329"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "1368880548700278164",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1045613855507106378",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|1368880548700278164"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "1766912525908925398",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "5620339474620433040",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|1766912525908925398"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "2107973258942818613",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "8315492073775888415",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|2107973258942818613"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "2851104878462171587",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "4018382292382191473",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4489",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|2851104878462171587"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "3933024363618262903",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "8136943717049469326",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4491",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|3933024363618262903"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/RoseBed.prefab",
+            "fileId": "9155386109295274379",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "6248692771343230303",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Prefabs/Imported/RoseBed.prefab|9155386109295274379"
+        },
+        {
+            "path": "Assets/Prefabs/Imported/Well.prefab",
+            "fileId": "1443546823221704090",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "305552895312683622",
+            "gameObjectName": "Well",
+            "property": "m_SortingOrder",
+            "value": "3998",
+            "key": "yaml|Assets/Prefabs/Imported/Well.prefab|1443546823221704090"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "35224417",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "35224415",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4483",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|35224417"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "38309972",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "38309970",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4699",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|38309972"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "46483944",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "46483943",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|46483944"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "49745004",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "49745001",
+            "gameObjectName": "Basia",
+            "property": "m_SortingOrder",
+            "value": "4697",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|49745004"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "49745008",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "49745001",
+            "gameObjectName": "Basia",
+            "property": "m_SortingOrder",
+            "value": "4697",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|49745008"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "87637850",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "87637847",
+            "gameObjectName": "Layer_Body",
+            "property": "m_SortingOrder",
+            "value": "3",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|87637850"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "97533282",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "97533279",
+            "gameObjectName": "Pan Zdzis\\u0142aw",
+            "property": "m_SortingOrder",
+            "value": "4480",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|97533282"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "97533286",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "97533279",
+            "gameObjectName": "Pan Zdzis\\u0142aw",
+            "property": "m_SortingOrder",
+            "value": "4480",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|97533286"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "111000524",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "111000520",
+            "gameObjectName": "Rabatka 2 \\xB7 Stokrotka",
+            "property": "m_SortingOrder",
+            "value": "4858",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|111000524"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "112988397",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "112988394",
+            "gameObjectName": "Layer_ForearmR",
+            "property": "m_SortingOrder",
+            "value": "6",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|112988397"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "114318513",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "114318512",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|114318513"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "162522415",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "162522414",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|162522415"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "190914440",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "190914439",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|190914440"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "213918097",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "213918095",
+            "gameObjectName": "tree-fore",
+            "property": "m_SortingOrder",
+            "value": "4728",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|213918097"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "213918099",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "213918095",
+            "gameObjectName": "tree-fore",
+            "property": "m_SortingOrder",
+            "value": "4847",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|213918099"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "228666499",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "228666498",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|228666499"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "239228977",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "239228975",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4677",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|239228977"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "282859436",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "282859434",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11001",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|282859436"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "313669485",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "313669483",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11003",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|313669485"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "325195987",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "325195984",
+            "gameObjectName": "Layer_UpperArmL",
+            "property": "m_SortingOrder",
+            "value": "5",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|325195987"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "332905243",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "332905241",
+            "gameObjectName": "Front_Layer",
+            "property": "m_SortingOrder",
+            "value": "1",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|332905243"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "359144136",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "359144135",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|359144136"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "371628120",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "371628118",
+            "gameObjectName": "bush-fore-2",
+            "property": "m_SortingOrder",
+            "value": "5442",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|371628120"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "371628122",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "371628118",
+            "gameObjectName": "bush-fore-2",
+            "property": "m_SortingOrder",
+            "value": "5267",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|371628122"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "373618716",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "373618714",
+            "gameObjectName": "bush-fore-4",
+            "property": "m_SortingOrder",
+            "value": "5947",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|373618716"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "373618718",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "373618714",
+            "gameObjectName": "bush-fore-4",
+            "property": "m_SortingOrder",
+            "value": "5564",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|373618718"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "376818257",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "376818256",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|376818257"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "387419775",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "387419773",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|387419775"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "392713630",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "392713628",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11005",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|392713630"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "410219655",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "410219654",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|410219655"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "421738188",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "421738184",
+            "gameObjectName": "Rabatka 1 \\xB7 R\\xF3\\u017Ca Angielska",
+            "property": "m_SortingOrder",
+            "value": "4748",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|421738188"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "423879668",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "423879666",
+            "gameObjectName": "tree-right",
+            "property": "m_SortingOrder",
+            "value": "4105",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|423879668"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "423879670",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "423879666",
+            "gameObjectName": "tree-right",
+            "property": "m_SortingOrder",
+            "value": "4480",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|423879670"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "441085775",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "441085773",
+            "gameObjectName": "shutters",
+            "property": "m_SortingOrder",
+            "value": "3816",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|441085775"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "442985480",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "442985478",
+            "gameObjectName": "bush-south-2",
+            "property": "m_SortingOrder",
+            "value": "4919",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|442985480"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "442985482",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "442985478",
+            "gameObjectName": "bush-south-2",
+            "property": "m_SortingOrder",
+            "value": "4958",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|442985482"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "454716752",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "454716750",
+            "gameObjectName": "bush-fore-3",
+            "property": "m_SortingOrder",
+            "value": "5716",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|454716752"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "454716754",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "454716750",
+            "gameObjectName": "bush-fore-3",
+            "property": "m_SortingOrder",
+            "value": "5428",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|454716754"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "468131654",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "468131652",
+            "gameObjectName": "bush-fore-1",
+            "property": "m_SortingOrder",
+            "value": "5109",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|468131654"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "468131656",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "468131652",
+            "gameObjectName": "bush-fore-1",
+            "property": "m_SortingOrder",
+            "value": "5071",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|468131656"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "518110657",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "518110655",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11004",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|518110657"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "529732546",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "529732543",
+            "gameObjectName": "Cie\\u0144 latarni",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|529732546"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "539229589",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "539229587",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4697",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|539229589"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "543095801",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "543095798",
+            "gameObjectName": "Layer_ForearmL",
+            "property": "m_SortingOrder",
+            "value": "6",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|543095801"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "546469576",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "546469574",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4863",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|546469576"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "564897924",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "564897922",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4481",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|564897924"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "567253633",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "567253632",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|567253633"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "569738458",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "569738456",
+            "gameObjectName": "walls",
+            "property": "m_SortingOrder",
+            "value": "3813",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|569738458"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "591655034",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "591655033",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|591655034"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "615018437",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "615018435",
+            "gameObjectName": "Prz\\u0119s\\u0142o 2",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|615018437"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "615018439",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "615018435",
+            "gameObjectName": "Prz\\u0119s\\u0142o 2",
+            "property": "m_SortingOrder",
+            "value": "4953",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|615018439"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "636254676",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "636254674",
+            "gameObjectName": "Prz\\u0119s\\u0142o 1",
+            "property": "m_SortingOrder",
+            "value": "4781",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|636254676"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "636254678",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "636254674",
+            "gameObjectName": "Prz\\u0119s\\u0142o 1",
+            "property": "m_SortingOrder",
+            "value": "4900",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|636254678"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "642917015",
+            "componentType": "ParticleSystemRenderer",
+            "gameObjectFileId": "642917013",
+            "gameObjectName": "Deszcz \\xB7 Particle System",
+            "property": "m_SortingOrder",
+            "value": "25000",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|642917015"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "661239756",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "661239754",
+            "gameObjectName": "Malowana trawa",
+            "property": "m_SortingOrder",
+            "value": "-5000",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|661239756"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "693486426",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "693486425",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|693486426"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "700573821",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "700573820",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|700573821"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "710057996",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "710057994",
+            "gameObjectName": "tree-north-east",
+            "property": "m_SortingOrder",
+            "value": "4765",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|710057996"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "710057998",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "710057994",
+            "gameObjectName": "tree-north-east",
+            "property": "m_SortingOrder",
+            "value": "4869",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|710057998"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "721789847",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "721789846",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|721789847"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "723836244",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "723836242",
+            "gameObjectName": "tree-left",
+            "property": "m_SortingOrder",
+            "value": "3607",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|723836244"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "723836246",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "723836242",
+            "gameObjectName": "tree-left",
+            "property": "m_SortingOrder",
+            "value": "4186",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|723836246"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "725491595",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "725491593",
+            "gameObjectName": "porch",
+            "property": "m_SortingOrder",
+            "value": "3817",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|725491595"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "758481909",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "758481908",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|758481909"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "826427480",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "826427477",
+            "gameObjectName": "Cie\\u0144 sto\\u0142u",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|826427480"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "845466735",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "845466733",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4701",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|845466735"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "845733822",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "845733821",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4489",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|845733822"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "861930693",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "861930690",
+            "gameObjectName": "Layer_LegR",
+            "property": "m_SortingOrder",
+            "value": "2",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|861930693"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "886293153",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "886293152",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|886293153"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "892173115",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "892173113",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "12000",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|892173115"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "911178067",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "911178065",
+            "gameObjectName": "chair",
+            "property": "m_SortingOrder",
+            "value": "4650",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|911178067"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "911178069",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "911178065",
+            "gameObjectName": "chair",
+            "property": "m_SortingOrder",
+            "value": "4835",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|911178069"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "920203422",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "920203420",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4491",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|920203422"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "946187138",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "946187136",
+            "gameObjectName": "tree-back",
+            "property": "m_SortingOrder",
+            "value": "3752",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|946187138"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "946187140",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "946187136",
+            "gameObjectName": "tree-back",
+            "property": "m_SortingOrder",
+            "value": "4271",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|946187140"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "952145289",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "952145288",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|952145289"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "963236349",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "963236347",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4700",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|963236349"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "963349363",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "963349362",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|963349363"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "967027845",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "967027843",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4701",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|967027845"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "979263161",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "979263159",
+            "gameObjectName": "bush-south-3",
+            "property": "m_SortingOrder",
+            "value": "5219",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|979263161"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "979263163",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "979263159",
+            "gameObjectName": "bush-south-3",
+            "property": "m_SortingOrder",
+            "value": "5135",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|979263163"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1008458342",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1008458339",
+            "gameObjectName": "Latarnia przy ganku",
+            "property": "m_SortingOrder",
+            "value": "4063",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1008458342"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1008458344",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1008458339",
+            "gameObjectName": "Latarnia przy ganku",
+            "property": "m_SortingOrder",
+            "value": "4504",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1008458344"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1010138286",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1010138285",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1010138286"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1021944576",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1021944574",
+            "gameObjectName": "bush-porch",
+            "property": "m_SortingOrder",
+            "value": "4013",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1021944576"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1021944578",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1021944574",
+            "gameObjectName": "bush-porch",
+            "property": "m_SortingOrder",
+            "value": "4424",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1021944578"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1023247441",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1023247439",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4484",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1023247441"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1028705900",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1028705898",
+            "gameObjectName": "roof",
+            "property": "m_SortingOrder",
+            "value": "3818",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1028705900"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1061421005",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1061421004",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4861",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1061421005"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1064815848",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1064815846",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4485",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1064815848"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1074203619",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1074203618",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1074203619"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1076627490",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1076627488",
+            "gameObjectName": "tree-south-east",
+            "property": "m_SortingOrder",
+            "value": "5629",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1076627490"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1076627492",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1076627488",
+            "gameObjectName": "tree-south-east",
+            "property": "m_SortingOrder",
+            "value": "5378",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1076627492"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1077585951",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1077585949",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4702",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1077585951"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1102405425",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1102405423",
+            "gameObjectName": "Prz\\u0119s\\u0142o 4",
+            "property": "m_SortingOrder",
+            "value": "5051",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1102405425"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1102405427",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1102405423",
+            "gameObjectName": "Prz\\u0119s\\u0142o 4",
+            "property": "m_SortingOrder",
+            "value": "5059",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1102405427"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1103872179",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1103872178",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1103872179"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1105561434",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1105561433",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1105561434"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1106557827",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1106557825",
+            "gameObjectName": "door",
+            "property": "m_SortingOrder",
+            "value": "3815",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1106557827"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1122171757",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1122171755",
+            "gameObjectName": "Back_Layer",
+            "property": "m_SortingOrder",
+            "value": "-1",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1122171757"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1162299841",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1162299837",
+            "gameObjectName": "Rabatka 3 \\xB7 S\\u0142onecznik",
+            "property": "m_SortingOrder",
+            "value": "4968",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1162299841"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1219233072",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1219233070",
+            "gameObjectName": "bush-south-4",
+            "property": "m_SortingOrder",
+            "value": "5351",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1219233072"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1219233074",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1219233070",
+            "gameObjectName": "bush-south-4",
+            "property": "m_SortingOrder",
+            "value": "5213",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1219233074"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1242366842",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1242366841",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1242366842"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1297910491",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1297910489",
+            "gameObjectName": "table",
+            "property": "m_SortingOrder",
+            "value": "4629",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1297910491"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1297910493",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1297910489",
+            "gameObjectName": "table",
+            "property": "m_SortingOrder",
+            "value": "4823",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1297910493"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1304147109",
+            "componentType": "Canvas",
+            "gameObjectFileId": "1304147106",
+            "gameObjectName": "HUD \\xB7 p\\u0142\\xF3tno mobilne",
+            "property": "m_SortingOrder",
+            "value": "32000",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1304147109"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1313543785",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1313543783",
+            "gameObjectName": "Prz\\u0119s\\u0142o 0",
+            "property": "m_SortingOrder",
+            "value": "4691",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1313543785"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1313543787",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1313543783",
+            "gameObjectName": "Prz\\u0119s\\u0142o 0",
+            "property": "m_SortingOrder",
+            "value": "4847",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1313543787"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1314738905",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1314738903",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11002",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1314738905"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1336700356",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1336700355",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1336700356"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1361093769",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1361093767",
+            "gameObjectName": "tree-far-right",
+            "property": "m_SortingOrder",
+            "value": "4457",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1361093769"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1361093771",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1361093767",
+            "gameObjectName": "tree-far-right",
+            "property": "m_SortingOrder",
+            "value": "4687",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1361093771"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1372115787",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1372115784",
+            "gameObjectName": "Layer_Face",
+            "property": "m_SortingOrder",
+            "value": "8",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1372115787"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1383064912",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1383064909",
+            "gameObjectName": "Layer_Hair",
+            "property": "m_SortingOrder",
+            "value": "9",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1383064912"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1400595867",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1400595866",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1400595867"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1400870219",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1400870218",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1400870219"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1430566467",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1430566464",
+            "gameObjectName": "Layer_UpperArmR",
+            "property": "m_SortingOrder",
+            "value": "5",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1430566467"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1445092318",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1445092316",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4687",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1445092318"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1490132295",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1490132293",
+            "gameObjectName": "Blask",
+            "property": "m_SortingOrder",
+            "value": "4064",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1490132295"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1493882170",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1493882169",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1493882170"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1508996587",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "1508996584",
+            "gameObjectName": "Cie\\u0144 Basi",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1508996587"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1528831103",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1528831101",
+            "gameObjectName": "Back_Layer",
+            "property": "m_SortingOrder",
+            "value": "-1",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1528831103"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1529470896",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1529470895",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4675",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1529470896"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1542467781",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1542467779",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4480",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1542467781"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1549259218",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1549259217",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1549259218"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1560255704",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1560255702",
+            "gameObjectName": "bush-east-2",
+            "property": "m_SortingOrder",
+            "value": "5755",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1560255704"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1560255706",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1560255702",
+            "gameObjectName": "bush-east-2",
+            "property": "m_SortingOrder",
+            "value": "5451",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1560255706"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1593346918",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "1593346915",
+            "gameObjectName": "Cie\\u0144 Zdzis\\u0142awa",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1593346918"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1596315082",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1596315080",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4873",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1596315082"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1621825854",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1621825853",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1621825854"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1623687335",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1623687334",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1623687335"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1631675333",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1631675331",
+            "gameObjectName": "bush-mid-left",
+            "property": "m_SortingOrder",
+            "value": "4445",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1631675333"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1631675335",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1631675331",
+            "gameObjectName": "bush-mid-left",
+            "property": "m_SortingOrder",
+            "value": "4679",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1631675335"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1651169301",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1651169299",
+            "gameObjectName": "tree-south-west",
+            "property": "m_SortingOrder",
+            "value": "4241",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1651169301"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1651169303",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1651169299",
+            "gameObjectName": "tree-south-west",
+            "property": "m_SortingOrder",
+            "value": "4559",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1651169303"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1664851500",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1664851498",
+            "gameObjectName": "UnverifiedEyelidArtHidden",
+            "property": "m_SortingOrder",
+            "value": "4486",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1664851500"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1666791025",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1666791021",
+            "gameObjectName": "Rabatka 5 \\xB7 Bratek",
+            "property": "m_SortingOrder",
+            "value": "4973",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1666791025"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1670521440",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1670521438",
+            "gameObjectName": "bush-west-1",
+            "property": "m_SortingOrder",
+            "value": "4099",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1670521440"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1670521442",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1670521438",
+            "gameObjectName": "bush-west-1",
+            "property": "m_SortingOrder",
+            "value": "4475",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1670521442"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1680223124",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1680223123",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1680223124"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1688215420",
+            "componentType": "LineRenderer",
+            "gameObjectFileId": "1688215418",
+            "gameObjectName": "Piaskowa nawierzchnia",
+            "property": "m_SortingOrder",
+            "value": "1201",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1688215420"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1690935238",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1690935235",
+            "gameObjectName": "Studnia \\xB7 oryginalny zas\\xF3b A5-04",
+            "property": "m_SortingOrder",
+            "value": "3998",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1690935238"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1690935240",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1690935235",
+            "gameObjectName": "Studnia \\xB7 oryginalny zas\\xF3b A5-04",
+            "property": "m_SortingOrder",
+            "value": "4410",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1690935240"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1729087725",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1729087724",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1729087725"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1754052527",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1754052524",
+            "gameObjectName": "Domek \\xB7 house-l2-default \\xB7 7 oryginalnych warstw",
+            "property": "m_SortingOrder",
+            "value": "4519",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1754052527"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1759603996",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1759603994",
+            "gameObjectName": "bush-east-1",
+            "property": "m_SortingOrder",
+            "value": "5184",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1759603996"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1759603998",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1759603994",
+            "gameObjectName": "bush-east-1",
+            "property": "m_SortingOrder",
+            "value": "5115",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1759603998"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1762509110",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1762509109",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1762509110"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1763004060",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1763004056",
+            "gameObjectName": "Rabatka 6 \\xB7 Tulipan",
+            "property": "m_SortingOrder",
+            "value": "5083",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1763004060"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1780329625",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1780329624",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1780329625"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1801139885",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1801139883",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4482",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1801139885"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1803460705",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1803460703",
+            "gameObjectName": "UnverifiedEyelidArtHidden",
+            "property": "m_SortingOrder",
+            "value": "4703",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1803460705"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1808514401",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1808514400",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "5057",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1808514401"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1811532396",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1811532394",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11006",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1811532396"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1812135262",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1812135260",
+            "gameObjectName": "bush-mid-right",
+            "property": "m_SortingOrder",
+            "value": "4382",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1812135262"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1812135264",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1812135260",
+            "gameObjectName": "bush-mid-right",
+            "property": "m_SortingOrder",
+            "value": "4642",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1812135264"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1833470478",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1833470476",
+            "gameObjectName": "Konewka",
+            "property": "m_SortingOrder",
+            "value": "10",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1833470478"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1842657950",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1842657948",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "5059",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1842657950"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1845029181",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1845029180",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1845029181"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1861800664",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1861800660",
+            "gameObjectName": "Rabatka 4 \\xB7 Lawenda",
+            "property": "m_SortingOrder",
+            "value": "4864",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1861800664"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1872644344",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "1872644341",
+            "gameObjectName": "Cie\\u0144 studni",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1872644344"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1886423880",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1886423878",
+            "gameObjectName": "Furtka \\xB7 wej\\u015Bcie \\u015Bcie\\u017Cki",
+            "property": "m_SortingOrder",
+            "value": "4836",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1886423880"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1886423882",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1886423878",
+            "gameObjectName": "Furtka \\xB7 wej\\u015Bcie \\u015Bcie\\u017Cki",
+            "property": "m_SortingOrder",
+            "value": "4912",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1886423882"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1902593056",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1902593055",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1902593056"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1907338322",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1907338320",
+            "gameObjectName": "BouquetActivityArm",
+            "property": "m_SortingOrder",
+            "value": "4630",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1907338322"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1922743803",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1922743801",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "4705",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1922743803"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1948769573",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1948769572",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1948769573"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1965414405",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1965414403",
+            "gameObjectName": "Front_Layer",
+            "property": "m_SortingOrder",
+            "value": "1",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1965414405"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1975476505",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1975476502",
+            "gameObjectName": "Layer_Outfit",
+            "property": "m_SortingOrder",
+            "value": "4",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1975476505"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1992596232",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1992596230",
+            "gameObjectName": "Prz\\u0119s\\u0142o 3",
+            "property": "m_SortingOrder",
+            "value": "4961",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1992596232"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "1992596234",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "1992596230",
+            "gameObjectName": "Prz\\u0119s\\u0142o 3",
+            "property": "m_SortingOrder",
+            "value": "5006",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|1992596234"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2031614025",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2031614024",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2031614025"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2038097261",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2038097260",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2038097261"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2039307247",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2039307245",
+            "gameObjectName": "bush-south-1",
+            "property": "m_SortingOrder",
+            "value": "4617",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2039307247"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2039307249",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "2039307245",
+            "gameObjectName": "bush-south-1",
+            "property": "m_SortingOrder",
+            "value": "4780",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2039307249"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2041471044",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2041471042",
+            "gameObjectName": "bush-front-right",
+            "property": "m_SortingOrder",
+            "value": "5305",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2041471044"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2041471046",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "2041471042",
+            "gameObjectName": "bush-front-right",
+            "property": "m_SortingOrder",
+            "value": "5186",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2041471046"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2042118413",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2042118411",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11000",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2042118413"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2053905997",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2053905995",
+            "gameObjectName": "trim",
+            "property": "m_SortingOrder",
+            "value": "3814",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2053905997"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2060619366",
+            "componentType": "MeshRenderer",
+            "gameObjectFileId": "2060619363",
+            "gameObjectName": "Cie\\u0144 Haliny",
+            "property": "m_SortingOrder",
+            "value": "-3990",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2060619366"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2061582585",
+            "componentType": "LineRenderer",
+            "gameObjectFileId": "2061582583",
+            "gameObjectName": "Brzeg \\u015Bcie\\u017Cki",
+            "property": "m_SortingOrder",
+            "value": "1200",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2061582585"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2067008057",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2067008055",
+            "gameObjectName": "details",
+            "property": "m_SortingOrder",
+            "value": "3819",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2067008057"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2097791176",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2097791173",
+            "gameObjectName": "Layer_LegL",
+            "property": "m_SortingOrder",
+            "value": "1",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2097791176"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2134892357",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2134892355",
+            "gameObjectName": "Prz\\u0119s\\u0142o 5",
+            "property": "m_SortingOrder",
+            "value": "5141",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2134892357"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2134892359",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "2134892355",
+            "gameObjectName": "Prz\\u0119s\\u0142o 5",
+            "property": "m_SortingOrder",
+            "value": "5113",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2134892359"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2138329135",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2138329133",
+            "gameObjectName": "bush-front-left",
+            "property": "m_SortingOrder",
+            "value": "4932",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2138329135"
+        },
+        {
+            "path": "Assets/Scenes/MojOgrodekSprite.unity",
+            "fileId": "2138329137",
+            "componentType": "SortingGroup",
+            "gameObjectFileId": "2138329133",
+            "gameObjectName": "bush-front-left",
+            "property": "m_SortingOrder",
+            "value": "4966",
+            "key": "yaml|Assets/Scenes/MojOgrodekSprite.unity|2138329137"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "46483944",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "46483943",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/_Recovery/0.unity|46483944"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "49745004",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "49745001",
+            "gameObjectName": "Basia",
+            "property": "m_SortingOrder",
+            "value": "4697",
+            "key": "yaml|Assets/_Recovery/0.unity|49745004"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "97533282",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "97533279",
+            "gameObjectName": "Pan Zdzis\\u0142aw",
+            "property": "m_SortingOrder",
+            "value": "4480",
+            "key": "yaml|Assets/_Recovery/0.unity|97533282"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "114318513",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "114318512",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/_Recovery/0.unity|114318513"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "162522415",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "162522414",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/_Recovery/0.unity|162522415"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "190914440",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "190914439",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/_Recovery/0.unity|190914440"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "213918097",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "213918095",
+            "gameObjectName": "tree-fore",
+            "property": "m_SortingOrder",
+            "value": "4728",
+            "key": "yaml|Assets/_Recovery/0.unity|213918097"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "228666499",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "228666498",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/_Recovery/0.unity|228666499"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "239228977",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "239228975",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4677",
+            "key": "yaml|Assets/_Recovery/0.unity|239228977"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "282859436",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "282859434",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11001",
+            "key": "yaml|Assets/_Recovery/0.unity|282859436"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "313669485",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "313669483",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11003",
+            "key": "yaml|Assets/_Recovery/0.unity|313669485"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "359144136",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "359144135",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/_Recovery/0.unity|359144136"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "371628120",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "371628118",
+            "gameObjectName": "bush-fore-2",
+            "property": "m_SortingOrder",
+            "value": "5442",
+            "key": "yaml|Assets/_Recovery/0.unity|371628120"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "373618716",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "373618714",
+            "gameObjectName": "bush-fore-4",
+            "property": "m_SortingOrder",
+            "value": "5947",
+            "key": "yaml|Assets/_Recovery/0.unity|373618716"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "376818257",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "376818256",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/_Recovery/0.unity|376818257"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "392713630",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "392713628",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11005",
+            "key": "yaml|Assets/_Recovery/0.unity|392713630"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "410219655",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "410219654",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/_Recovery/0.unity|410219655"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "423879668",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "423879666",
+            "gameObjectName": "tree-right",
+            "property": "m_SortingOrder",
+            "value": "4205",
+            "key": "yaml|Assets/_Recovery/0.unity|423879668"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "441085775",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "441085773",
+            "gameObjectName": "shutters",
+            "property": "m_SortingOrder",
+            "value": "3816",
+            "key": "yaml|Assets/_Recovery/0.unity|441085775"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "442985480",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "442985478",
+            "gameObjectName": "bush-south-2",
+            "property": "m_SortingOrder",
+            "value": "4919",
+            "key": "yaml|Assets/_Recovery/0.unity|442985480"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "454716752",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "454716750",
+            "gameObjectName": "bush-fore-3",
+            "property": "m_SortingOrder",
+            "value": "5716",
+            "key": "yaml|Assets/_Recovery/0.unity|454716752"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "468131654",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "468131652",
+            "gameObjectName": "bush-fore-1",
+            "property": "m_SortingOrder",
+            "value": "5109",
+            "key": "yaml|Assets/_Recovery/0.unity|468131654"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "518110657",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "518110655",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11004",
+            "key": "yaml|Assets/_Recovery/0.unity|518110657"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "546469576",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "546469574",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4863",
+            "key": "yaml|Assets/_Recovery/0.unity|546469576"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "567253633",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "567253632",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/_Recovery/0.unity|567253633"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "569738458",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "569738456",
+            "gameObjectName": "walls",
+            "property": "m_SortingOrder",
+            "value": "3813",
+            "key": "yaml|Assets/_Recovery/0.unity|569738458"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "591655034",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "591655033",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4881",
+            "key": "yaml|Assets/_Recovery/0.unity|591655034"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "615018437",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "615018435",
+            "gameObjectName": "Prz\\u0119s\\u0142o 2",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/_Recovery/0.unity|615018437"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "636254676",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "636254674",
+            "gameObjectName": "Prz\\u0119s\\u0142o 1",
+            "property": "m_SortingOrder",
+            "value": "4781",
+            "key": "yaml|Assets/_Recovery/0.unity|636254676"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "642917015",
+            "componentType": "ParticleSystemRenderer",
+            "gameObjectFileId": "642917013",
+            "gameObjectName": "Deszcz \\xB7 Particle System",
+            "property": "m_SortingOrder",
+            "value": "25000",
+            "key": "yaml|Assets/_Recovery/0.unity|642917015"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "661239756",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "661239754",
+            "gameObjectName": "Malowana trawa",
+            "property": "m_SortingOrder",
+            "value": "-5000",
+            "key": "yaml|Assets/_Recovery/0.unity|661239756"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "693486426",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "693486425",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/_Recovery/0.unity|693486426"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "700573821",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "700573820",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/_Recovery/0.unity|700573821"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "710057996",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "710057994",
+            "gameObjectName": "tree-north-east",
+            "property": "m_SortingOrder",
+            "value": "4765",
+            "key": "yaml|Assets/_Recovery/0.unity|710057996"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "721789847",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "721789846",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "5067",
+            "key": "yaml|Assets/_Recovery/0.unity|721789847"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "723836244",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "723836242",
+            "gameObjectName": "tree-left",
+            "property": "m_SortingOrder",
+            "value": "3607",
+            "key": "yaml|Assets/_Recovery/0.unity|723836244"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "725491595",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "725491593",
+            "gameObjectName": "porch",
+            "property": "m_SortingOrder",
+            "value": "3817",
+            "key": "yaml|Assets/_Recovery/0.unity|725491595"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "758481909",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "758481908",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/_Recovery/0.unity|758481909"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "845733822",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "845733821",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4489",
+            "key": "yaml|Assets/_Recovery/0.unity|845733822"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "886293153",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "886293152",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/_Recovery/0.unity|886293153"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "892173115",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "892173113",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "12000",
+            "key": "yaml|Assets/_Recovery/0.unity|892173115"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "911178067",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "911178065",
+            "gameObjectName": "chair",
+            "property": "m_SortingOrder",
+            "value": "4650",
+            "key": "yaml|Assets/_Recovery/0.unity|911178067"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "912551131",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "912551129",
+            "gameObjectName": "Konewka \\xB7 nowy rekwizyt",
+            "property": "m_SortingOrder",
+            "value": "11008",
+            "key": "yaml|Assets/_Recovery/0.unity|912551131"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "920203422",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "920203420",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4491",
+            "key": "yaml|Assets/_Recovery/0.unity|920203422"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "946187138",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "946187136",
+            "gameObjectName": "tree-back",
+            "property": "m_SortingOrder",
+            "value": "3752",
+            "key": "yaml|Assets/_Recovery/0.unity|946187138"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "952145289",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "952145288",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/_Recovery/0.unity|952145289"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "963349363",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "963349362",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/_Recovery/0.unity|963349363"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "979263161",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "979263159",
+            "gameObjectName": "bush-south-3",
+            "property": "m_SortingOrder",
+            "value": "5219",
+            "key": "yaml|Assets/_Recovery/0.unity|979263161"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1010138286",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1010138285",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/_Recovery/0.unity|1010138286"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1021944576",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1021944574",
+            "gameObjectName": "bush-porch",
+            "property": "m_SortingOrder",
+            "value": "4013",
+            "key": "yaml|Assets/_Recovery/0.unity|1021944576"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1028705900",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1028705898",
+            "gameObjectName": "roof",
+            "property": "m_SortingOrder",
+            "value": "3818",
+            "key": "yaml|Assets/_Recovery/0.unity|1028705900"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1061421005",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1061421004",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4861",
+            "key": "yaml|Assets/_Recovery/0.unity|1061421005"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1074203619",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1074203618",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/_Recovery/0.unity|1074203619"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1076627490",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1076627488",
+            "gameObjectName": "tree-south-east",
+            "property": "m_SortingOrder",
+            "value": "5629",
+            "key": "yaml|Assets/_Recovery/0.unity|1076627490"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1102405425",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1102405423",
+            "gameObjectName": "Prz\\u0119s\\u0142o 4",
+            "property": "m_SortingOrder",
+            "value": "5051",
+            "key": "yaml|Assets/_Recovery/0.unity|1102405425"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1103872179",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1103872178",
+            "gameObjectName": "Kwiat 2",
+            "property": "m_SortingOrder",
+            "value": "4871",
+            "key": "yaml|Assets/_Recovery/0.unity|1103872179"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1105561434",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1105561433",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/_Recovery/0.unity|1105561434"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1106557827",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1106557825",
+            "gameObjectName": "door",
+            "property": "m_SortingOrder",
+            "value": "3815",
+            "key": "yaml|Assets/_Recovery/0.unity|1106557827"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1219233072",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1219233070",
+            "gameObjectName": "bush-south-4",
+            "property": "m_SortingOrder",
+            "value": "5351",
+            "key": "yaml|Assets/_Recovery/0.unity|1219233072"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1242366842",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1242366841",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4884",
+            "key": "yaml|Assets/_Recovery/0.unity|1242366842"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1297910491",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1297910489",
+            "gameObjectName": "table",
+            "property": "m_SortingOrder",
+            "value": "4629",
+            "key": "yaml|Assets/_Recovery/0.unity|1297910491"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1304147109",
+            "componentType": "Canvas",
+            "gameObjectFileId": "1304147106",
+            "gameObjectName": "HUD \\xB7 p\\u0142\\xF3tno mobilne",
+            "property": "m_SortingOrder",
+            "value": "32000",
+            "key": "yaml|Assets/_Recovery/0.unity|1304147109"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1313543785",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1313543783",
+            "gameObjectName": "Prz\\u0119s\\u0142o 0",
+            "property": "m_SortingOrder",
+            "value": "4691",
+            "key": "yaml|Assets/_Recovery/0.unity|1313543785"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1314738905",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1314738903",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11002",
+            "key": "yaml|Assets/_Recovery/0.unity|1314738905"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1336700356",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1336700355",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/_Recovery/0.unity|1336700356"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1361093769",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1361093767",
+            "gameObjectName": "tree-far-right",
+            "property": "m_SortingOrder",
+            "value": "4457",
+            "key": "yaml|Assets/_Recovery/0.unity|1361093769"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1400595867",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1400595866",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/_Recovery/0.unity|1400595867"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1400870219",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1400870218",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4499",
+            "key": "yaml|Assets/_Recovery/0.unity|1400870219"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1445092318",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1445092316",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4687",
+            "key": "yaml|Assets/_Recovery/0.unity|1445092318"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1493882170",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1493882169",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/_Recovery/0.unity|1493882170"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1529470896",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1529470895",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "4675",
+            "key": "yaml|Assets/_Recovery/0.unity|1529470896"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1549259218",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1549259217",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4685",
+            "key": "yaml|Assets/_Recovery/0.unity|1549259218"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1560255704",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1560255702",
+            "gameObjectName": "bush-east-2",
+            "property": "m_SortingOrder",
+            "value": "5755",
+            "key": "yaml|Assets/_Recovery/0.unity|1560255704"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1596315082",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1596315080",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "4873",
+            "key": "yaml|Assets/_Recovery/0.unity|1596315082"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1621825854",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1621825853",
+            "gameObjectName": "Kwiat 1",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/_Recovery/0.unity|1621825854"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1623687335",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1623687334",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/_Recovery/0.unity|1623687335"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1631675333",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1631675331",
+            "gameObjectName": "bush-mid-left",
+            "property": "m_SortingOrder",
+            "value": "4445",
+            "key": "yaml|Assets/_Recovery/0.unity|1631675333"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1651169301",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1651169299",
+            "gameObjectName": "tree-south-west",
+            "property": "m_SortingOrder",
+            "value": "4241",
+            "key": "yaml|Assets/_Recovery/0.unity|1651169301"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1670521440",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1670521438",
+            "gameObjectName": "bush-west-1",
+            "property": "m_SortingOrder",
+            "value": "4099",
+            "key": "yaml|Assets/_Recovery/0.unity|1670521440"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1680223124",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1680223123",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/_Recovery/0.unity|1680223124"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1729087725",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1729087724",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4698",
+            "key": "yaml|Assets/_Recovery/0.unity|1729087725"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1759603996",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1759603994",
+            "gameObjectName": "bush-east-1",
+            "property": "m_SortingOrder",
+            "value": "5184",
+            "key": "yaml|Assets/_Recovery/0.unity|1759603996"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1762509110",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1762509109",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4874",
+            "key": "yaml|Assets/_Recovery/0.unity|1762509110"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1780329625",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1780329624",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/_Recovery/0.unity|1780329625"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1808514401",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1808514400",
+            "gameObjectName": "Ziemia",
+            "property": "m_SortingOrder",
+            "value": "5057",
+            "key": "yaml|Assets/_Recovery/0.unity|1808514401"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1811532396",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1811532394",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11006",
+            "key": "yaml|Assets/_Recovery/0.unity|1811532396"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1812135262",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1812135260",
+            "gameObjectName": "bush-mid-right",
+            "property": "m_SortingOrder",
+            "value": "4382",
+            "key": "yaml|Assets/_Recovery/0.unity|1812135262"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1842657950",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1842657948",
+            "gameObjectName": "Drewniane obramowanie",
+            "property": "m_SortingOrder",
+            "value": "5059",
+            "key": "yaml|Assets/_Recovery/0.unity|1842657950"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1845029181",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1845029180",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/_Recovery/0.unity|1845029181"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1902593056",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1902593055",
+            "gameObjectName": "Kwiat 4",
+            "property": "m_SortingOrder",
+            "value": "4502",
+            "key": "yaml|Assets/_Recovery/0.unity|1902593056"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1948769573",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1948769572",
+            "gameObjectName": "Kwiat 3",
+            "property": "m_SortingOrder",
+            "value": "5070",
+            "key": "yaml|Assets/_Recovery/0.unity|1948769573"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "1992596232",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "1992596230",
+            "gameObjectName": "Prz\\u0119s\\u0142o 3",
+            "property": "m_SortingOrder",
+            "value": "4961",
+            "key": "yaml|Assets/_Recovery/0.unity|1992596232"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2031614025",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2031614024",
+            "gameObjectName": "Kwiat 5",
+            "property": "m_SortingOrder",
+            "value": "4688",
+            "key": "yaml|Assets/_Recovery/0.unity|2031614025"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2038097261",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2038097260",
+            "gameObjectName": "Kwiat 0",
+            "property": "m_SortingOrder",
+            "value": "4695",
+            "key": "yaml|Assets/_Recovery/0.unity|2038097261"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2039307247",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2039307245",
+            "gameObjectName": "bush-south-1",
+            "property": "m_SortingOrder",
+            "value": "4617",
+            "key": "yaml|Assets/_Recovery/0.unity|2039307247"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2041471044",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2041471042",
+            "gameObjectName": "bush-front-right",
+            "property": "m_SortingOrder",
+            "value": "5305",
+            "key": "yaml|Assets/_Recovery/0.unity|2041471044"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2042118413",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2042118411",
+            "gameObjectName": "art",
+            "property": "m_SortingOrder",
+            "value": "11000",
+            "key": "yaml|Assets/_Recovery/0.unity|2042118413"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2053905997",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2053905995",
+            "gameObjectName": "trim",
+            "property": "m_SortingOrder",
+            "value": "3814",
+            "key": "yaml|Assets/_Recovery/0.unity|2053905997"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2067008057",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2067008055",
+            "gameObjectName": "details",
+            "property": "m_SortingOrder",
+            "value": "3819",
+            "key": "yaml|Assets/_Recovery/0.unity|2067008057"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2134892357",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2134892355",
+            "gameObjectName": "Prz\\u0119s\\u0142o 5",
+            "property": "m_SortingOrder",
+            "value": "5141",
+            "key": "yaml|Assets/_Recovery/0.unity|2134892357"
+        },
+        {
+            "path": "Assets/_Recovery/0.unity",
+            "fileId": "2138329135",
+            "componentType": "SpriteRenderer",
+            "gameObjectFileId": "2138329133",
+            "gameObjectName": "bush-front-left",
+            "property": "m_SortingOrder",
+            "value": "4932",
+            "key": "yaml|Assets/_Recovery/0.unity|2138329135"
+        }
+    ]
+}

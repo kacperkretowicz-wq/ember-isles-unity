@@ -1,1 +1,1 @@
-{"name":"Ember.SceneBuild.Editor","includePlatforms":["Editor"],"references":["Unity.Newtonsoft.Json","Ember.SceneBuild.Runtime"]}
+{"name": "Ember.SceneBuild.Editor", "includePlatforms": ["Editor"], "references": ["Unity.Newtonsoft.Json", "Ember.SceneBuild.Runtime", "Ember.Quality.DepthRule"]}

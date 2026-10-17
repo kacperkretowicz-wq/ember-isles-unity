@@ -1,0 +1,111 @@
+# Raport ZoomSheet
+
+Współrzędne: piksele od lewego górnego rogu, oś Y w dół.
+
+| Zrzut | Werdykt | Wymiary źródła | Wymiary arkusza | Regiony |
+|---|---:|---:|---:|---:|
+| w1-start-etykiety | FAIL | 1080×2340 | 1994×4308 | 14 |
+
+## w1-start-etykiety
+- FAIL: regiony 14, FAIL 3, WARN 0.
+- Arkusz: `/workspace/koordynacja/review/w1-r2/after/ZoomSheet/w1-start-etykiety.zoomsheet.png`
+- **A01**: A01: przy 25% zostaje 54% detalu — czytelny.
+  - A01: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 96%) — czytelny.
+  - A01: przy 25% zostaje 54% detalu (krawędzie 54%, kontrast 91%) — czytelny.
+  - PASS: A01 na iPhone SE: 122.9×93.4 pt, widoczny.
+  - PASS: A01 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A01 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A01 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **A02**: A02: przy 25% zostaje 56% detalu — czytelny.
+  - A02: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 97%) — czytelny.
+  - A02: przy 25% zostaje 56% detalu (krawędzie 56%, kontrast 93%) — czytelny.
+  - PASS: A02 na iPhone SE: 122.9×93.4 pt, widoczny.
+  - PASS: A02 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A02 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A02 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **A03**: A03: przy 25% zostaje 54% detalu — czytelny.
+  - A03: przy 50% zostaje 75% detalu (krawędzie 75%, kontrast 95%) — czytelny.
+  - A03: przy 25% zostaje 54% detalu (krawędzie 54%, kontrast 89%) — czytelny.
+  - PASS: A03 na iPhone SE: 122.9×93.4 pt, widoczny.
+  - PASS: A03 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A03 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A03 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **A04**: A04: przy 25% zostaje 55% detalu — czytelny.
+  - A04: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 96%) — czytelny.
+  - A04: przy 25% zostaje 55% detalu (krawędzie 55%, kontrast 91%) — czytelny.
+  - PASS: A04 na iPhone SE: 122.9×93.4 pt, widoczny.
+  - PASS: A04 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A04 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A04 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **A05**: A05: przy 25% zostaje 55% detalu — czytelny.
+  - A05: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 97%) — czytelny.
+  - A05: przy 25% zostaje 55% detalu (krawędzie 55%, kontrast 92%) — czytelny.
+  - PASS: A05 na iPhone SE: 122.9×93.4 pt, widoczny.
+  - PASS: A05 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A05 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A05 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **A06**: A06: FAIL — detal jest zasłonięty lub zbyt mały na urządzeniu.
+  - A06: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 97%) — czytelny.
+  - A06: przy 25% zostaje 56% detalu (krawędzie 56%, kontrast 94%) — czytelny.
+  - FAIL: A06 na iPhone SE: 122.9×93.4 pt, pod HUD.
+  - PASS: A06 na Standard notch: 127.8×97.1 pt, widoczny.
+  - PASS: A06 na Pro Max: 140.9×107.1 pt, widoczny.
+  - PASS: A06 na Dynamic Island: 128.9×97.9 pt, widoczny.
+- **G01**: G01: przy 25% zostaje 62% detalu — czytelny.
+  - G01: przy 50% zostaje 82% detalu (krawędzie 82%, kontrast 96%) — czytelny.
+  - G01: przy 25% zostaje 62% detalu (krawędzie 62%, kontrast 92%) — czytelny.
+  - PASS: G01 na iPhone SE: 270.1×240.6 pt, widoczny.
+  - PASS: G01 na Standard notch: 280.9×250.3 pt, widoczny.
+  - PASS: G01 na Pro Max: 309.8×276.0 pt, widoczny.
+  - PASS: G01 na Dynamic Island: 283.4×252.3 pt, widoczny.
+- **G03**: G03: przy 25% zostaje 30% detalu — nieczytelny.
+  - G03: przy 50% zostaje 52% detalu (krawędzie 52%, kontrast 90%) — czytelny.
+  - G03: przy 25% zostaje 30% detalu (krawędzie 30%, kontrast 84%) — nieczytelny.
+  - PASS: G03 na iPhone SE: 110.8×91.3 pt, widoczny.
+  - PASS: G03 na Standard notch: 115.2×95.0 pt, widoczny.
+  - PASS: G03 na Pro Max: 127.0×104.8 pt, widoczny.
+  - PASS: G03 na Dynamic Island: 116.2×95.8 pt, widoczny.
+- **G04**: G04: przy 25% zostaje 53% detalu — czytelny.
+  - G04: przy 50% zostaje 76% detalu (krawędzie 76%, kontrast 92%) — czytelny.
+  - G04: przy 25% zostaje 53% detalu (krawędzie 53%, kontrast 81%) — czytelny.
+  - PASS: G04 na iPhone SE: 56.6×53.5 pt, widoczny.
+  - PASS: G04 na Standard notch: 58.9×55.6 pt, widoczny.
+  - PASS: G04 na Pro Max: 64.9×61.3 pt, widoczny.
+  - PASS: G04 na Dynamic Island: 59.4×56.1 pt, widoczny.
+- **G05**: G05: przy 25% zostaje 51% detalu — czytelny.
+  - G05: przy 50% zostaje 75% detalu (krawędzie 75%, kontrast 92%) — czytelny.
+  - G05: przy 25% zostaje 51% detalu (krawędzie 51%, kontrast 82%) — czytelny.
+  - PASS: G05 na iPhone SE: 59.4×57.6 pt, widoczny.
+  - PASS: G05 na Standard notch: 61.8×60.0 pt, widoczny.
+  - PASS: G05 na Pro Max: 68.1×66.1 pt, widoczny.
+  - PASS: G05 na Dynamic Island: 62.3×60.4 pt, widoczny.
+- **G06**: G06: przy 25% zostaje 51% detalu — czytelny.
+  - G06: przy 50% zostaje 77% detalu (krawędzie 77%, kontrast 90%) — czytelny.
+  - G06: przy 25% zostaje 51% detalu (krawędzie 51%, kontrast 77%) — czytelny.
+  - PASS: G06 na iPhone SE: 37.8×52.8 pt, widoczny.
+  - PASS: G06 na Standard notch: 39.4×54.9 pt, widoczny.
+  - PASS: G06 na Pro Max: 43.4×60.5 pt, widoczny.
+  - PASS: G06 na Dynamic Island: 39.7×55.3 pt, widoczny.
+- **G07**: G07: przy 25% zostaje 59% detalu — czytelny.
+  - G07: przy 50% zostaje 81% detalu (krawędzie 81%, kontrast 94%) — czytelny.
+  - G07: przy 25% zostaje 59% detalu (krawędzie 59%, kontrast 85%) — czytelny.
+  - PASS: G07 na iPhone SE: 44.1×91.3 pt, widoczny.
+  - PASS: G07 na Standard notch: 45.9×95.0 pt, widoczny.
+  - PASS: G07 na Pro Max: 50.6×104.8 pt, widoczny.
+  - PASS: G07 na Dynamic Island: 46.3×95.8 pt, widoczny.
+- **LABEL\_GH**: LABEL_GH: FAIL — detal jest zasłonięty lub zbyt mały na urządzeniu.
+  - LABEL_GH: przy 50% zostaje 88% detalu (krawędzie 96%, kontrast 88%) — czytelny.
+  - LABEL_GH: przy 25% zostaje 69% detalu (krawędzie 90%, kontrast 69%) — czytelny.
+  - FAIL: LABEL_GH na iPhone SE: 191.3×22.2 pt, pod HUD.
+  - PASS: LABEL_GH na Standard notch: 199.0×23.1 pt, widoczny.
+  - PASS: LABEL_GH na Pro Max: 219.4×25.5 pt, widoczny.
+  - PASS: LABEL_GH na Dynamic Island: 200.7×23.3 pt, widoczny.
+- **LABEL\_PAIR**: LABEL_PAIR: przy 25% zostaje 69% detalu — czytelny.
+  - LABEL_PAIR: przy 50% zostaje 87% detalu (krawędzie 95%, kontrast 87%) — czytelny.
+  - LABEL_PAIR: przy 25% zostaje 69% detalu (krawędzie 86%, kontrast 69%) — czytelny.
+  - PASS: LABEL_PAIR na iPhone SE: 110.1×22.2 pt, widoczny.
+  - PASS: LABEL_PAIR na Standard notch: 114.5×23.1 pt, widoczny.
+  - PASS: LABEL_PAIR na Pro Max: 126.2×25.5 pt, widoczny.
+  - PASS: LABEL_PAIR na Dynamic Island: 115.5×23.3 pt, widoczny.
+
+Progi: detal WARN <50%, FAIL <30%; kontrast WARN <50%, FAIL <30%; rozmiar WARN <16.0 pt, FAIL <12.0 pt.

@@ -1,0 +1,1584 @@
+{
+  "pass": true,
+  "fails": 0,
+  "findings": [
+    {
+      "Rule": "L10",
+      "Id": "A01",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A02",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A03",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A04",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A05",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A06",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G01",
+      "Message": "asset z rejestru: dom (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 7.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G03",
+      "Message": "asset z rejestru: stragan (warunkowy)",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G04",
+      "Message": "asset z rejestru: stol-basi (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G05",
+      "Message": "asset z rejestru: lawka (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G06",
+      "Message": "asset z rejestru: krzeslo (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 14.120000000000001,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G07",
+      "Message": "asset z rejestru: basia (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.950000000000001,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L10",
+      "Id": "G11",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G12",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 0.5,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G13",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 19.5,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G14",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 19.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "graf",
+      "Message": "jeden spójny graf (37 krawędzi)",
+      "State": "start",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P01",
+      "Message": "koniec przy celu G12 (prog), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P01",
+      "Message": "koniec przy celu G13 (prog), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P02",
+      "Message": "koniec przy celu G01 (wejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 9.5,
+      "Y": 9.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P03",
+      "Message": "koniec przy celu G08 (wejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 5.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P04",
+      "Message": "koniec przy celu G14 (prog), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P05",
+      "Message": "koniec przy celu G03 (wejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P06",
+      "Message": "koniec przy celu G09 (podejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 5.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P09",
+      "Message": "koniec przy celu G11 (prog), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P11",
+      "Message": "koniec przy celu G04 (podejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P12",
+      "Message": "koniec przy celu G05 (podejscie), 0 u",
+      "State": "start",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P13",
+      "Message": "koniec przy celu G07 (stopy), 0.03 u",
+      "State": "start",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L8",
+      "Id": "A01",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A02",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A03",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G01",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 9.5,
+      "Y": 9.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G03",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 14.12,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G08",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 5.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G09",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 5.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G11",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G12",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G13",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G14",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L1",
+      "Id": "G07",
+      "Message": "stopy na ziemi, poza meblami i dachem",
+      "State": "start",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L8",
+      "Id": "G07 stopy",
+      "Message": "stopy 0 u od brzegu ścieżki",
+      "State": "start",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L1",
+      "Id": "Basia/stół",
+      "Message": "Basia stoi na ziemi przy stole, 0.52 kratki od blatu",
+      "State": "start",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L1",
+      "Id": "W1",
+      "Message": "zatoka NPC na ziemi",
+      "State": "start",
+      "Pass": true,
+      "X": 10.5,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L1",
+      "Id": "W2",
+      "Message": "zatoka NPC na ziemi",
+      "State": "start",
+      "Pass": true,
+      "X": 4.5,
+      "Y": 9.75
+    },
+    {
+      "Rule": "L1",
+      "Id": "W3",
+      "Message": "zatoka NPC na ziemi",
+      "State": "start",
+      "Pass": true,
+      "X": 19.25,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L13",
+      "Id": "G05",
+      "Message": "siedziskiem do blatu G04, odstęp 0.32 kratki",
+      "State": "start",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L13",
+      "Id": "G06",
+      "Message": "siedziskiem do blatu G04, odstęp 0.15 kratki",
+      "State": "start",
+      "Pass": true,
+      "X": 14.120000000000001,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "plot",
+      "Message": "obwód 80 kratek, przęsła 76, otwory 4 (bram 4)",
+      "State": "start",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L5",
+      "Id": "G11",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "start",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "G11 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "start",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L5",
+      "Id": "G12",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "start",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "G12 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "start",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "G13",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "start",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "G13 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "start",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "G14",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "G14 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "start",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L6",
+      "Id": "grzadki-rozmiar",
+      "Message": "6 grządek 2x2",
+      "State": "start",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L6",
+      "Id": "blok A",
+      "Message": "blok A: 2x3 równa siatka",
+      "State": "start",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 przy domu",
+      "Message": "stragan 2.4 kratki od domu, po drugiej stronie głównej drogi",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 klient",
+      "Message": "klient przed ladą, na ścieżce połączonej z drogą główną",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.5
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 widoczny z drogi",
+      "Message": "stragan stoi przy głównej drodze (odstęp 0.7 kratki)",
+      "State": "start",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 11.4
+    },
+    {
+      "Rule": "L10",
+      "Id": "A01",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A02",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A03",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A04",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A05",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "A06",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.0,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B01",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 2.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B02",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B03",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 2.0,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B04",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B05",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 2.0,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "B06",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C01",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 8.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C02",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C03",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C04",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.0,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C05",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 8.0,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "C06",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D01",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.0,
+      "Y": 2.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D02",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 2.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D03",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.0,
+      "Y": 4.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D04",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 4.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D05",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.0,
+      "Y": 6.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "D06",
+      "Message": "asset z rejestru: grzadka-rama (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 6.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G01",
+      "Message": "asset z rejestru: dom (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 7.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G03",
+      "Message": "asset z rejestru: stragan (warunkowy)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L10",
+      "Id": "G04",
+      "Message": "asset z rejestru: stol-basi (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G05",
+      "Message": "asset z rejestru: lawka (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G06",
+      "Message": "asset z rejestru: krzeslo (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.120000000000001,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G07",
+      "Message": "asset z rejestru: basia (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.950000000000001,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L10",
+      "Id": "G11",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G12",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.5,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G13",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 19.5,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L10",
+      "Id": "G14",
+      "Message": "asset z rejestru: brama-slupki (zatwierdzony)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 19.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "graf",
+      "Message": "jeden spójny graf (41 krawędzi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P01",
+      "Message": "koniec przy celu G12 (prog), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P01",
+      "Message": "koniec przy celu G13 (prog), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P02",
+      "Message": "koniec przy celu G01 (wejscie), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 9.5,
+      "Y": 9.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P03",
+      "Message": "koniec przy celu G08 (wejscie), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 5.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P04",
+      "Message": "koniec przy celu G14 (prog), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P05",
+      "Message": "koniec przy celu G03 (wejscie), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P06",
+      "Message": "koniec przy celu LABEL_PAIR (etykieta), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 5.0,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P09",
+      "Message": "koniec przy celu G11 (prog), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P11",
+      "Message": "koniec przy celu G04 (podejscie), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P12",
+      "Message": "koniec przy celu G05 (podejscie), 0 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "koniec P13",
+      "Message": "koniec przy celu G07 (stopy), 0.03 u",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L8",
+      "Id": "A01",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A02",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A03",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 14.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "A06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 18.5,
+      "Y": 16.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B01",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.5,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B02",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 5.5,
+      "Y": 15.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B03",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 5.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.5,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "B06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 5.5,
+      "Y": 17.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "C01",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 8.0,
+      "Y": 13.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "C02",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 13.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "C03",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.0,
+      "Y": 13.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "C04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.0,
+      "Y": 18.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "C05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 8.0,
+      "Y": 18.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "C06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.0,
+      "Y": 18.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "D01",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.5,
+      "Y": 2.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "D02",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.5,
+      "Y": 2.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "D03",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.5,
+      "Y": 4.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "D04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.5,
+      "Y": 4.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "D05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 12.5,
+      "Y": 6.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "D06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 17.5,
+      "Y": 6.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G01",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 9.5,
+      "Y": 9.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G03",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G04",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G05",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 16.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G06",
+      "Message": "dojście ze ścieżki (podejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.12,
+      "Y": 10.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G08",
+      "Message": "dojście ze ścieżki (wejscie, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.0,
+      "Y": 5.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G11",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L8",
+      "Id": "G12",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G13",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L8",
+      "Id": "G14",
+      "Message": "dojście ze ścieżki (prog, 0 u od brzegu drogi)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L1",
+      "Id": "G07",
+      "Message": "stopy na ziemi, poza meblami i dachem",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L8",
+      "Id": "G07 stopy",
+      "Message": "stopy 0 u od brzegu ścieżki",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L1",
+      "Id": "Basia/stół",
+      "Message": "Basia stoi na ziemi przy stole, 0.52 kratki od blatu",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.95,
+      "Y": 9.55
+    },
+    {
+      "Rule": "L1",
+      "Id": "W1",
+      "Message": "zatoka NPC na ziemi",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 10.5,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L1",
+      "Id": "W2",
+      "Message": "zatoka NPC na ziemi",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 4.5,
+      "Y": 9.75
+    },
+    {
+      "Rule": "L1",
+      "Id": "W3",
+      "Message": "zatoka NPC na ziemi",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 19.25,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L13",
+      "Id": "G05",
+      "Message": "siedziskiem do blatu G04, odstęp 0.32 kratki",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 15.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L13",
+      "Id": "G06",
+      "Message": "siedziskiem do blatu G04, odstęp 0.15 kratki",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.120000000000001,
+      "Y": 9.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "plot",
+      "Message": "obwód 80 kratek, przęsła 76, otwory 4 (bram 4)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L5",
+      "Id": "G11",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "G11 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 14.5,
+      "Y": 0.0
+    },
+    {
+      "Rule": "L5",
+      "Id": "G12",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "G12 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 0.0,
+      "Y": 10.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "G13",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L4",
+      "Id": "G13 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 20.0,
+      "Y": 8.5
+    },
+    {
+      "Rule": "L5",
+      "Id": "G14",
+      "Message": "brama na linii płotu (na gruncie)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L4",
+      "Id": "G14 droga",
+      "Message": "ścieżka dochodzi do progu bramy",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 13.5,
+      "Y": 20.0
+    },
+    {
+      "Rule": "L6",
+      "Id": "grzadki-rozmiar",
+      "Message": "24 grządek 2x2",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L6",
+      "Id": "blok A",
+      "Message": "blok A: 2x3 równa siatka",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L6",
+      "Id": "blok B",
+      "Message": "blok B: 2x3 równa siatka",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L6",
+      "Id": "blok C",
+      "Message": "blok C: 3x2 równa siatka",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L6",
+      "Id": "blok D",
+      "Message": "blok D: 2x3 równa siatka",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 przy domu",
+      "Message": "stragan 2.4 kratki od domu, po drugiej stronie głównej drogi",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 12.0
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 klient",
+      "Message": "klient przed ladą, na ścieżce połączonej z drogą główną",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 13.5
+    },
+    {
+      "Rule": "Stragan",
+      "Id": "G03 widoczny z drogi",
+      "Message": "stragan stoi przy głównej drodze (odstęp 0.7 kratki)",
+      "State": "po 9 zakupach",
+      "Pass": true,
+      "X": 7.5,
+      "Y": 11.4
+    },
+    {
+      "Rule": "L9",
+      "Id": "stragan",
+      "Message": "szerokość/dom 0.41 (v3: 0.41)",
+      "State": "rejestr",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L9",
+      "Id": "basia",
+      "Message": "wysokość/dom 0.38 (v3: 0.38)",
+      "State": "rejestr",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    },
+    {
+      "Rule": "L9",
+      "Id": "grzadka-rama",
+      "Message": "dom/grządka 2.2 (v3: 2.2)",
+      "State": "rejestr",
+      "Pass": true,
+      "X": "NaN",
+      "Y": "NaN"
+    }
+  ],
+  "warnings": [
+    "G03 (Stragan): asset 'stragan' warunkowy — dopuszczony wyłącznie w odbiorze geometrii W1 (Kacper 15.10 23:14 pkt 3: stragan przy domu, skala 0,41 domu obowiązkowo. Odbiór assetu otwarty: agy4 22:22 NIE dla oryginału bez cienia; cień daje system (ten rejestr). Beczki w rysunku: DO DECYZJI (ARCHITEKTURA §16 pkt 1).)"
+  ]
+}

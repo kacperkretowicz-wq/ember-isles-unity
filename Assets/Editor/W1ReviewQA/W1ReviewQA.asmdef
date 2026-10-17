@@ -1,0 +1,1 @@
+{"name": "W1ReviewQA", "includePlatforms": ["Editor"], "references": ["Ember.SceneBuild.Editor", "Ember.SceneBuild.Runtime", "Unity.Newtonsoft.Json", "Ember.Quality.ShadowContact", "Ember.Quality.ZoomSheet", "Ember.Quality.DepthRule"]}

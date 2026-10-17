@@ -3,6 +3,109 @@
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
 > Ostatnia aktualizacja: 15.10.2026 15:25 (Europe/Warsaw), Grok Bot (koordynator) — **architektura mapy v3 ZATWIERDZONA przez właściciela 15:12** (`Docs/Plan/Architektura_mapy_v3/`); następny krok: przebudowa T52 (#12) wg v3 przez następnego koordynatora.
 
+## 17.10.2026 — W1-r9: polerka po odbiorze r8e (sprawdzone offline)
+
+- Baza `c89acb0`, PR #40; przejęto 15 ścieżek częściowego r9 po przerwaniu poprzedniego konta, zabezpieczone w `r9-audyt/przejecie/`. Historyczny odbiór koordynatora r8e: render 436/0, EditMode 153/0 — to nie wynik r9.
+- Zakres: jedna rodzina płotów na granicy pól, niewidoczne znaczniki rezerwacji przy zachowanej logice, ciepła wariacja trawy i kępki w jednej warstwie gruntu, istniejące donice/ławka/kwiaty przy dojściach. Źródła r8 i kopia stanu wejściowego zachowane w `review/w1-r7/r9-audyt/before/`.
+- Wznowiona kontrola wykryła FAIL marginesu lewej donicy: 0,01365 kratki przy minimum 0,02. Korekta Y 8,85 → 8,75 daje 0,11365; próg zachowany, dodana regresja. Autoocena 3×: druga nowa kępka `(11,1;16,2) → (11,7;15,4)` cała w kadrze, bez przecięć alfy. Autoocena Całości 2×: wygaszenie wariacji przy brzegu tekstury usuwa prostokątny szew gruntu.
+- **Nowe wyniki offline:** PlanLogicValidator **3649/0**, grounding **867/0**, negatywne **17/17**, SceneLogicLint **10 etapów / 0 FAIL** (historyczne ostrzeżenie bloku C w etapie 5), regresje lint **3/3 + 3/3**, Python **18/18**, C# Mono **42/42**; 3 assemblies + szablon QA + 3 helpery skompilowane. Generator deterministyczny; pięć nowych detali całych w kadrze, 0 wspólnych pikseli alfy, min. odstęp do dróg 0,0841 kratki. **3601/3601 chronionych hashy, w tym 8/8 v3, bez zmian**; 94/96 dawnych rekordów identycznych, dwa tylko ukryte przęsła.
+- Polish uruchomiono na wskazanym renderze r8e i finalnej projekcji; 119 historycznych + 9 nowych kandydatów sklasyfikowano. Checklista i porównania 2–3×: `r9-audyt/SAMOOCENA.md`, finalne kadry/logi `r9-audyt/final-checks-v3/`, pomiary `r9-audyt/ocena-final-v3/`. **Własna ocena korekt: PASS offline; do pokazania Kacprowi nadal wymagany nowy odbiór Unity/koordynatora.** Unity nie uruchamiano; LayoutValidator tylko skompilowany. Bez commit/push/merge, zmian scen/oryginałów/importerów, kredytów, pakietów i odczytu logowania. Pełny status: `/workspace/koordynacja/review/w1-r7/STATUS-r9.md`.
+
+## 17.10.2026 — W1-r8: rozmieszczenie W419/drzewa po r8d (sprawdzone offline)
+
+- Po restarcie sprawdzono dirty tree (HEAD `6e28602`, `w1-r4-local`, PR #40); zachowano 39 ścieżek wejściowych i patch w `/workspace/koordynacja/review/w1-r7/r8-layout-fix/before/`. Odbiór Unity koordynatora r8d nadal miał **434 PASS / 2 FAIL L2**. Nowa regresja odtwarza przecięcia pełnego sprite'a W419 i korony z geometrią płotu; wcześniejsza korekta r8c tego nie usuwała.
+- Zmieniono tylko dwa obiekty pochodnego r8: W419 `(16,14;18,02) → (10,80;13,75)` do pola nasadzeń obok startowych rabat, poza G09 (usunięto jego `w_rezerwacji`, nadal `do_zakupu=1`); R7-gaj-dolny-01 `(20,35;22,25) → (22,35;24,25)`. Pełne obrysy mają konserwatywny odstęp od płotu **3,7606 / 1,4354 kratki** (wymagane ≥0,3); korona nie przecina podstaw żadnego kwietnika. W419 cały w kadrze startu.
+- Nowe wyniki: **35/35 kontroli rozmieszczenia**, testy Python **7/7**, grounding **764/0**, negatywne **17/17**; SceneLogicLint **10 etapów / 0 FAIL**, regresje **3/3 + 3/3**; PlanLogicValidator **3538/0**, kompilacja 3 assemblies + QA i helpery PASS, C# Mono **39/39**. 4301/4305 istniejących plików kontrolnych identycznych; zmienione cztery to generator, plan, grounding i wrapper odbioru; dodano dwa pliki regresji. Generator deterministyczny, registry identyczny. Trzy projekcje: **0 zmienionych pikseli poza dwoma obiektami/cieniami**.
+- Obrazy i checklista, w tym detal 3×: `r8-layout-fix/`; pełny dopisek w `/workspace/koordynacja/review/w1-r7/STATUS-r8.md`. **Unity nie uruchamiano; brak nowego renderu/EditMode/LayoutValidator.** Regresja płotu obejmuje wskazaną parę względem całego płotu i sąsiednich kwietników/drzew, bez deklaracji globalnego odbioru pozostałych historycznych nasadzeń. Bez commit/push/merge, zmiany skali/pivotów, sceny, oryginałów, pakietów i odczytu logowania.
+
+## 16.10.2026 — W1-r8: korekta W419 po odbiorze r8c (offline)
+
+- Odbiór koordynatora `review/w1-r7/odbior/r8c/final`: plan **0 FAIL**, render **434 PASS / 2 FAIL L2** przy parze `W419` / `R7-gaj-dolny-01`. To nowy wynik Unity koordynatora; wcześniejszy status „Unity nie uruchamiano” dotyczył prac autora offline. Obie kontrole zmierzonego `sortingOrder` w r8c miały PASS.
+- Minimalna korekta pochodnego planu/generatora: tylko W419 `(16,30; 18,18) → (16,14; 18,02)`, pionowo w górę ekranu o **18,39 px**, wewnątrz G09. `footOffset` pozostaje −0,520u, `sortingOrder` wynika z nowego Y podstawy: **6857 → 6841**; drzewo nadal **7208**. Drzewo, rejestr, pivoty, skale, PNG, kamera, pozostałe obiekty i ścieżki bez zmian.
+- **Nowy wynik offline:** regresja pary/Y/scope **78 PASS / 0 FAIL** (zgodność 66/66 zmierzonych orderów r8c; oryginalny styk alfy odtworzony, po korekcie brak wspólnych pikseli i identyczne obie kolejności rysowania pary). Odstęp pełnych bounds alfy **11,57 px**, cienia od korony **3,03 px** w starcie. PlanLogicValidator **3542/0**, grounding **732/0**, negatywne regresje **11/11**, SceneLogicLint **10 etapów / 0 FAIL**, C# Mono **39/39**, kompilacja 3 assemblies i szablonu QA PASS. Generator odtwarza identyczny plan/rejestr; **4186/4188** kontrolowanych plików bez zmian (zmienił się wyłącznie generator i plan). Trzy projekcje przed/po: **0 zmienionych pikseli poza W419/cieniem**; obejrzano kadry i detal 3×.
+- Kopia dirty tree, `sort-regression.json`, `projection-diff.json`, checklista i `compare-*.png`: `/workspace/koordynacja/review/w1-r7/r8-sort-fix/`; dopisek w `STATUS-r8.md`. **Unity nie uruchamiano; brak nowego renderu/EditMode/LayoutValidator.** Mechanizm różnicy L2 w silniku pozostaje niepotwierdzony; korekta usuwa styk w danych bez zmiany walidatora. Bez commita/push/merge i odczytu plików logowania.
+
+## 16.10.2026 — W1-r8: CS0246 naprawiony, kompilacja zgodna z asmdef (offline)
+
+- Odbiór koordynatora `review/w1-r7/odbior/r8/editmode.log` zatrzymał CS0246 w `W1GroundingTests`: test bezpośrednio używał Newtonsoft mimo braku referencji w `Ember.SceneBuild.Tests.asmdef`. Historyczny PASS skryptu Mono był zbyt szeroki (wspólny zestaw DLL dla wszystkich assemblies), nie potwierdzał granic asmdef. Pakiet Newtonsoft 3.2.2 już istnieje; nie zmieniono pakietów ani 21 asmdef.
+- Test przekazuje tekst JSON do istniejącego pomocnika `PlanJsonEdit` w assembly Editor z dozwoloną referencją; bez użycia typów Newtonsoft w testach. Poprawiono `verify-r8-managed.py`: rzeczywiste `.rsp/.rsp2` z odbioru, kontrola źródeł/referencji względem asmdef, brak szerokiego fallbacku; zależne assemblies korzystają z nowo skompilowanego Editor. Runner Mono ładuje nową assembly testów.
+- **Nowy wynik offline: 3 assemblies / 26 źródeł C# PASS** (całe 14 nowych/zmienionych plików r8 pod Assets), szablon QA i 2 programy pomocnicze PASS; **39/39 testów danych**, PlanLogicValidator **3542 PASS / 0 FAIL**, składnia 6 plików Python PASS. Zachowana wersja testu odtwarza CS0246 przy tych samych referencjach. 3319 plików grafiki/scen/planów/konfiguracji bez zmian względem początku naprawy.
+- Dowody: `/workspace/koordynacja/review/w1-r7/r8-compile-fix/`, dopisek w `STATUS-r8.md`. **Unity nie uruchamiano**, brak nowego wyniku EditMode/render/LayoutValidator. Wygląd r8 bez zmian; bez commita/push/merge, subagentów, pakietów i odczytu danych logowania.
+
+## 16.10.2026 — W1-r8: poprawa nasadzeń, kontaktu z gruntem i zamknięty targ
+
+- Decyzje 22:36–22:44 wdrożone przez nowy generator/plan/rejestr r8: różne oryginalne kwietniki/łąki/donice, jabłonie w sadzie, cieplejsza trawa na jednej warstwie gruntu. Pojedynczy profil cienia z rzeczywistej podstawy alfy, sortowanie wg Y podstawy; brak zmiany istniejących importerów/pivotów/skali. G03 jako zamknięty plac 4,2×1,7 z tabliczką W4 i dojściem przy zachodniej drodze; metadane wczesnego samouczka, bez implementacji zakupu T13/T14.
+- Nowe wyniki **offline**: PlanLogicValidator **3542 PASS / 0 FAIL**; SceneLogicLint 10 etapów **0 FAIL**; alfa/kontakt/teren/różnorodność/targ **732 PASS / 0 FAIL**, 11/11 negatywnych regresji; C# Mono 39/39; Python 4/4 + 56/56; kompilacja 3 assemblies i 2 programów kontrolnych PASS. 3313 istniejących chronionych plików oraz dane rdzenia bez zmian; generator odtwarza identyczne pliki, GUID bez duplikatów.
+- Autoaudyt przed/po i wszystkie trzy kadry w zoomie 2×–3×: `/workspace/koordynacja/review/w1-r7/r8-audyt/`; status i ograniczenia: `/workspace/koordynacja/review/w1-r7/STATUS-r8.md`. Ocena kierunku/projekcji: TAK; pełny odbiór W1 nadal NIE. **Unity/render/EditMode nie uruchamiano na polecenie właściciela** — historyczne 373/0 nie są wynikiem r8. Dodano test LayoutValidator z przesunięciem rzeczywistego cienia, skompilowany, nieuruchomiony w Unity.
+- Bez commita/push/merge, subagentów, pakietów, kredytów i odczytu logowania. W4 oraz źródłowe v3/sceny zachowane. Nowe kopie tabliczki/cienia W4 są identyczne bajtowo; niczego nie usunięto.
+
+## 16.10.2026 — W1-r7c: dwa cienie przęseł (kontrole offline)
+
+- Na zachowanym dirty tree W1-r7 poprawiono wyłącznie cień `r7-plot` dla `R7-rabaty-obrzeza-05/-06`: profil uwzględnia projektowaną podstawę i dolny lewy słupek. Plan, kadr, A05, zachodni stragan oraz pozostałe cienie bez zmian. Generator odtwarza identyczne pliki.
+- Nowy wynik: **PlanLogicValidator 2765 PASS / 0 FAIL; SceneLogicLint 10/10 etapów 0 FAIL; 30/30 testów planu offline; kompilacja assemblies Editor/testów PASS.** Obliczenie zgodne z bramką `cien-pokrycie`: przed FAIL, po PASS (szerokość 0,741 → 0,903u). 3312 plików kontrolnych bez zmian.
+- **Unity nie uruchamiano na polecenie właściciela.** Historyczne 81/81 EditMode oraz render 371 PASS / 2 FAIL nie są nowym odbiorem; render korekty wykona koordynator. Raport: `/workspace/koordynacja/review/w1-r7c/STATUS.md`. Bez commita, push i merge; wcześniejsze niezacommitowane zmiany zachowane.
+
+## 16.10.2026 — W1-r7: korekta kadru i zachodnia zatoka (w toku)
+
+- Baza `1beca6e`, lokalna `w1-r4-local` / PR #40. Zlecenie: A05 całe w bezpiecznym kadrze, stragan W4 L1 przy zachodniej drodze zgodnie z W2 PLAN-r7, zwarte nasadzenia prawego/dolnego obrzeża. Nowe wejścia `w1-r7.plan.json` i registry; r6/v3/oryginały zachowane. 6 rabat i stół bez ruchu.
+- Zmieniono pochodną alejkę P01/P04/P07 i dojście P05; testy i render jeszcze nieuruchomione. Dowody oraz raport bieżący: `/workspace/koordynacja/review/w1-r7/`. Wcześniejsze wyniki poniżej są historyczne.
+
+## 16.10.2026 — W1/W4: tolerancja porównania kotwicy w teście
+
+- Na bazie `3872862` poprawiono wyłącznie asercję kotwicy G03 w `W1CompositionTests.LayoutValidator_W1R4_PorchContactAndEveryDecorationHasShadow`: odległość `Vector2.Distance` ≤ `1e-3f` zamiast dokładnej równości. Pozycje, plan, walidator i assety bez zmian.
+- Wcześniejsze XML `review/w4-assets/w1/odbior{,2}/editmode.xml`: 79/80, jedyny FAIL w tej asercji. Nowa symulacja float32 poza Unity odtwarza różnicę `4,76837158203125e-7`; tolerancja ją akceptuje, przesunięcie `0,01` odrzuca. `git diff --check` PASS. **Unity nie uruchamiano na polecenie właściciela; brak nowego wyniku EditMode.** Git metadata read-only, bez commita/push. Polski raport: `/workspace/koordynacja/review/w4-assets/FIX.md`.
+
+## 16.10.2026 — W4 assety gotowe; integracja W1 czeka na odbiór Unity
+
+- Nowe autorskie PNG RGBA 512×512 i `.meta`: `Inbox/Buildings/w4-stall-l1` oraz `Inbox/Props/lock-sign`, każdy z osobnym `_shadow`. Odtwarzalny Python/Pillow + manifest w `Tools/W4Assets` (gałąź `codex/w4-assets`); paleta kurnika/domu W1, kontur #5c3d2e, rzut 2:1. 4/4 kontroli assetów, identyczne SHA256 po ponownej generacji, unikalne GUID; alfa cieni 69/255 i 70/255. Podglądy obok oryginałów obejrzane. 0 kredytów, nowych pakietów i subagentów.
+- W1 (`/workspace/wt-w1-r4`, `w1-r4-local`, PR #40): kopia straganu i cienia, nowa pochodna kompozycja r6: G03 (10,08; 2,40), P05 do klienta (11,08; 4,20), zatoka W1 (12,5; 3,7). P09 i pozostałe obiekty jak r5. Pełny raster zamiast historycznej maski, cień jeden raz; kadr z marginesem 0,06u. Obliczony dom 764,54 px / 0,983 makiety, w dotychczasowej tolerancji 0,98–1,02. Dodano test rzeczywistej widoczności i negatywny przypadek starej pozycji; ich obecność nie oznacza PASS.
+- Nowe wyniki: **PlanLogicValidator 2045 PASS / 0 FAIL; SceneLogicLint 10/10 etapów 0 FAIL; Python 4/4; kompilacja 3 assemblies C# PASS poza Unity.** Hashy 3308 istniejących plików w każdym worktree bez zmian (v3, PlanSceny, oryginały ImportedEmber, ProjectSettings, sceny). Projekcja PIL: 0 wspólnych pikseli alfy domu i straganu — oszacowanie, nie render Unity.
+- **Render i EditMode ZABLOKOWANE:** Unity przez `review-batch.sh`, HOME=/home/box, wspólny flock; starty przy 7/6 GB available kończą się brakiem klienta licencji i X display :3, przed wykonaniem testów. Xvfb nie może tworzyć gniazd. Bez odczytu plików logowania. Odbiór do uruchomienia przez `Tools/SceneLoop/review-w4.sh` w środowisku z działającym Unity. Właściciel nie odebrał jeszcze obrazu.
+- **Oba commity zablokowane:** Git nie może utworzyć `index.lock` worktree (read-only filesystem). Zmiany zostają w obu drzewach; bez obchodzenia blokady, push i merge. Pełny polski raport, logi, podglądy i pakiety źródeł: `/workspace/koordynacja/review/w4-assets/STATUS.md`. Bieżące dowody W1 w `Docs/Evidence/W1-r6/`; starsze wyniki r5 poniżej są historyczne.
+
+## 16.10.2026 — W1-r5: stragan przy drodze klientów (Codex, batchmode)
+
+- Decyzje Kacpra 13:14/13:21: G03 poza frontem i osią domu, w zatoczce przy P09 od NE/Okolicy; rezerwacja W4 2×1,2, front +y. Nowe P05, zatoka W1 i trasy sprzedaży. Jedyny inny ruch: krzew W431 o 0,8 kratki, aby zwolnić footprint; reszta obiektów i dróg r4 bez zmian. Dom nadal 778 px; kadr X +0,55u, Y/zoom bez zmiany.
+- **2045 PASS / 0 FAIL C#; SceneLogicLint 10/10 etapów 0 FAIL; render + etykiety 291 PASS / 0 FAIL; EditMode/LayoutValidator 62/62; Python 4/4.** Reguła usytuowania zgodna z decyzją 13:14; cztery negatywne przypadki wykrywane przez C# i Python. Etykiety pozostają przy swoich miejscach po przesunięciu kadru.
+- Własna ocena zleconej korekty: **TAK**; pełny odbiór W1: **NIE** do wymiany straganu w W4 i decyzji właściciela. Obecny sprite pozostaje tymczasowy, dom częściowo przesłania lewy bok markizy. Brak zewnętrznej oceny Gemini/Antigravity. Dowody: [W1-r5](Evidence/W1-r5/README.md), pełne PNG/logi/status `/workspace/koordynacja/review/w1-r5/`. Mapa v3/PlanSceny/ImportedEmber/ProjectSettings/scena produkcyjna: 3308 plików, 0 zmian. Bez stodoły, beczek, generacji, subagentów i wydatków.
+- **Commit/push zablokowane:** `git add` nie może utworzyć `index.lock` worktree (Read-only file system). HEAD nadal `6b3c8bb`, lokalny alias `w1-r4-local`; zmiany w drzewie i pakiet `review/w1-r5/source-changes.tar.gz`. Cel po przywróceniu zapisu: zwykły push HEAD do `claude/w1-petla` / PR #40. Bez obejścia blokady, force push i merge.
+
+## 16.10.2026 — W1-r4: grafika działki (Codex, sprawdzone batchmode)
+
+- Nowa pochodna kompozycja W1: kamienne ścieżki z `stone.png` stykają się z gankiem; zachodnie pola oraz G08/G09 mają kwietniki, drzewa, krzewy i głazy z pełnych oryginałów. 6 startowych rabat pozostaje widoczne, bez zmiany ich skali/pozycji r3. Cienie wszystkich sprite'ów i słupków: miękkie, prawo/dół; mediana przyciemnienia 38,33%.
+- C# sprawdza footprint/podstawę, pełne metadane rejestru na beczki i wszystkie 10 etapów. Oryginalny korpus A z PR #49 wykrywa oba błędy; dekoracje zwalniają kupowane sloty, rezerwacje pozostają blokujące.
+- **2015 PASS / 0 FAIL C#**, **10/10 etapów SceneLogicLint 0 FAIL**, **289 PASS / 0 FAIL render + etykiety**, **59/59 EditMode**, **3/3 Python**. Jawne ostrzeżenia: warunkowy status straganu; niepełny blok C po piątym zakupie. Testy nie oznaczają odbioru właściciela ani produkcyjnego UI.
+- Własna ocena wyglądu w zakresie W1-r4: **TAK**. Dwie ukończone rundy; w drugiej przeniesiono drzewo zasłaniające rabatę. Dowody: [`Docs/Evidence/W1-r4/README.md`](Evidence/W1-r4/README.md), PNG/logi/checklista w `/workspace/koordynacja/review/w1-r4/`. V3/PlanSceny/ImportedEmber/ProjectSettings/scena produkcyjna: 0 zmian (3307 plików kontrolnych). 0 kredytów, 0 pakietów, bez subagentów.
+- **Commit/push zablokowane:** Git nie może utworzyć `index.lock` w `/workspace/ember-unity/.git/worktrees/wt-w1-r4` (Read-only file system). Bez obejścia blokady. Zmiany zostają w `/workspace/wt-w1-r4`, gałąź lokalna `w1-r4-local`, HEAD `fdd24a8`; celem pozostaje `origin/claude/w1-petla` / draft PR #40. Pakiet źródeł i błąd w zewnętrznym STATUS.md; bez merge.
+
+## 16.10.2026 — W1-r3: dokończenie (Antigravity)
+
+- Dokończenie rundy 3 draft PR #40 po przerwaniu agenta. Poprawiono wszystkie 4 punkty kompozycji:
+  1. P02: przesunięto zakończenie ścieżki na `[8.95, 9.82]` przy drzwiach domu G01 (0,26 kratki poza obrysem) — 0 kolizji pod domem.
+  2. Zatoka NPC W1: przeniesiono na `[6.7, 10.05]` obok ścieżki i straganu, poza bryłą G01.
+  3. Trasy Basi: wyeliminowano nieistniejącą P13, trasy 'wejscie' i 'sprzedaz' przekierowano na istniejące ścieżki (P01/P09/P04/P05).
+  4. Ścieżki w dolnej działce: P08 połączono z P04 w punkcie `[13.5, 18.5]` (brak ślepego końca po zakupie 9 par, brak luki 0,14 u).
+- Walidator planu (LayoutValidator / PlanLogicValidator): **0 FAIL**.
+- SceneLogicLint (10/10 etapów): **0 błędów, 0 ostrzeżeń (0 FAIL)**.
+- Render check W1: **197 PASS, 0 FAIL**.
+- Testy EditMode Unity: **67/67 PASS** (w tym W1CompositionTests 51/51).
+- Zgodność zasad: mapa v3, PlanSceny, oryginały ImportedEmber, ProjectSettings i scena produkcyjna pozostają nietknięte.
+
+## 16.10.2026 — W1-r2: poprawki draft PR #40 (Codex)
+
+- Nowy wynik po werdykcie 8:30 NIE: dom **643 → 778 px (0,827 → 1,000× makiety)**, trawa **44,6% → 30,1295%**, etykieta pary w kadrze `(40,1360,317,64)`. Stragan przy ganku, szerokość **0,410 domu**, cień **0,27**; **ShadowContact PASS: 100% styku, 0% wycieku, ΔL*=8,568**.
+- Jedna implementacja i jedna ukończona seria renderów; pierwszy start SIGKILL przed obrazem, ponowienie bez zmiany kompozycji. Plan przed implementacją i dowody: [`Docs/Evidence/W1-r2/README.md`](Evidence/W1-r2/README.md); pełne logi `/workspace/koordynacja/review/w1-r2/`. EditMode **51/51 PASS** (LayoutValidator_W1R2, identyczne poligony ścieżek), Python **3/3 PASS**, kontrole W1 **195/195 PASS**, oryginalny plan **175/175 PASS**.
+- **Pełny odbiór wizualny/UI nadal NIE:** ZoomSheet 3 FAIL (A06 i LABEL_GH pod HUD w cropie SE; stragan 29,8659% detalu przy 25%, próg 30%). Ogólny RenderCheck 74 PASS /123 FAIL pełnego planu na częściowym kadrze i porównania do kolażu. DepthRule 7 wcześniejszych wpisów poza baseline, **0 nowych przez r2**; progów/baseline nie zmieniano.
+- **Znany brak: ścieżki pozostają geometrią W1**, w tym stara odnoga do logicznego miejsca straganu; docelowa oprawa i integracja podejść otwarte. Zmiana kotwicy G03 dotyczy wyłącznie rysunku podglądu. Mapa v3, PlanSceny, scena produkcyjna, importery i chronione oryginały nietknięte; Apply false. Narzędzia QA użyte przez git show, bez merge; 0 kredytów, 0 pakietów, bez subagentów. Kod i dowody wypchnięte na tę samą gałąź `claude/w1-petla`: **`bb8c6d19a37e8593df9338f661f193019c6347bf`**, draft PR #40, bez merge.
+
+## 16.10.2026 — W1: pętla zakończona po handoff Claude (Codex)
+
+- Codex przejął `claude/w1-petla` z `f6ca711` i trzema niezacommitowanymi plikami po session limit Claude Opus ok. 00:53 Europe/Warsaw. Oryginalny diff zabezpieczony w `/workspace/koordynacja/noc/claude-w1/dirty-przed-codex.patch`.
+- Etapy 1–2 wykonane przez Claude; nowy wynik: 19/19 testów walidatora planu PASS (bez Unity). Etap 3 trwa: dokończona synchronizacja SortingGroup przed Camera.Render, diagnostyka ścieżek bez słupków/belek, cienie słupków i wybór pionowego kadru. JSON i lista błędów obejmują też układ etykiet; wrapper sprawdza RAM/proces Unity wewnątrz wspólnej blokady.
+- Nowy obrót 2: Unity 6000.6.5f1 / OpenGL, kompilacja i Camera.Render zakończone rc=0: 129 PASS / 13 FAIL, dom 0,827× makiety, pusta trawa 44,6%. Obraz Basi poprawiony; pozostałe wskazania rozpoznane jako pomiar prześwitujących krawędzi oraz słupków Gate post i rasteryzacji. Dalsza poprawka pomiarów ma test celowo odwróconego sortowania, 2/2 testów raportu PASS i kompilację źródeł C# PASS; ponowiony test Unity EditMode 50/50 PASS (01:09); pierwsza próba przerwana SIGKILL przed testami, log zachowany. Następny krok: obrót 3/3.
+- Historyczny obrót 1: 88 PASS / 42 FAIL. Poprawki nie są jeszcze potwierdzone renderem; następny krok to obrót 2 w osobnym worktree, bez zapisu sceny produkcyjnej i bez zmiany mapy v3.
+
+- **Wynik końcowy pętli (01:10):** 3/3 obroty, plan 175 PASS / 0 FAIL, render 212 PASS / 0 FAIL; Unity EditMode 50/50, Python 2/2. Dowody: [`Docs/Evidence/W1/README.md`](Evidence/W1/README.md). Podgląd 1080×2340, dom 0,827× makiety, trawa 44,6%. **Odbiór wizualny NIE:** kadr odbiega od v3, stragan warunkowy, L8 na działającym UI/telefonie niezweryfikowane; Antigravity odmówiło read_file w trybie bezobsługowym (brak oceny). Scena produkcyjna nietknięta, Apply nadal false, 0 kredytów. Publikacja: [draft PR #40](https://github.com/kacperkretowicz-wq/ember-isles-unity/pull/40), kod i dowody wypchnięte; bez merge. Następny krok: odbiór kadru/straganu oraz integracja i weryfikacja UI na telefonach.
 ## 16.10.2026 — AutoFixLoop (implementacja narzędzia)
 
 - Gałąź `grok/autofix-loop`, baza SceneLogicLint `6eab26b` (#45); zakres: orkiestracja maks. 3 rund i testy z mockami, bez zmian mapy v3 i sceny produkcyjnej.

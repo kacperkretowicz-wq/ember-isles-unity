@@ -1,0 +1,23 @@
+{
+    "schema": 1,
+    "generatedUtc": "2026-10-16T07:13:22.6386410Z",
+    "name": "stragan",
+    "spritePath": "/workspace/koordynacja/review/w1-r2/after/stragan.png",
+    "shadowPath": "/workspace/koordynacja/review/w1-r2/after/stragan_shadow.png",
+    "result": {
+        "verdict": "PASS",
+        "problems": [],
+        "contactGaps": [],
+        "spillRegions": [],
+        "dimensionsMatch": true,
+        "contactCoveragePercent": 100.0,
+        "spillPercent": 0.0,
+        "deltaLStar": 8.568161010742188,
+        "typicalShadowAlpha": 0.2705882489681244,
+        "requiredAlphaForDeltaLStar": 0.2541930079460144,
+        "evaluatedContactColumns": 452,
+        "coveredContactColumns": 452,
+        "shadowPixels": 46184,
+        "spillPixels": 0
+    }
+}

@@ -39,16 +39,20 @@ public class SceneBuildTests
     {
         // Replace the runner's untitled scene; additive creation rejects unsaved scenes.
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-        var settings=ScriptableObject.CreateInstance<PlanGridSettings>();settings.calibrated=true;
+        var settings=ScriptableObject.CreateInstance<PlanGridSettings>();settings.calibrated=true;settings.tileHeight=.65f;
+        var registry=AssetRegistry.Parse(AssetRegistryTests.Mini);
+        const string bed="{\"schema_version\":2,\"zatwierdzenie\":{\"apply_allowed\":true},\"layout_ogrodu\":{\"obiekty\":[{\"id\":\"test\",\"typ\":\"grzadka\",\"x\":0,\"y\":0,\"w\":2,\"h\":2,\"asset\":\"Assets/ImportedEmber/bed-frame.png\"}],\"sciezki\":[]}}";
         try
         {
-            var untouched=new GameObject("Protected existing");var p=ScenePlan.Parse(Small);
-            LogAssert.Expect(LogType.Error,"Missing prefab/sprite: test Assets/missing-w0.prefab");var first=PlanSceneBuilder.Build(p,settings);
+            var untouched=new GameObject("Protected existing");var p=ScenePlan.Parse(bed);
+            var first=PlanSceneBuilder.Build(p,settings,registry,new PlanBuildOptions()).Root;
             var pos=first.transform.Find("test").position;
-            LogAssert.Expect(LogType.Error,"Missing prefab/sprite: test Assets/missing-w0.prefab");var second=PlanSceneBuilder.Build(p,settings);
+            var second=PlanSceneBuilder.Build(p,settings,registry,new PlanBuildOptions()).Root;
             Assert.That(scene.GetRootGameObjects().Count(g=>g.GetComponent<GeneratedPlanRoot>()),Is.EqualTo(1));Assert.That(second.transform.Find("test").position,Is.EqualTo(pos));Assert.That(untouched,Is.Not.Null);
             Undo.PerformUndo();Assert.That(scene.GetRootGameObjects().Count(g=>g.GetComponent<GeneratedPlanRoot>()),Is.EqualTo(1));
-            p.ApplyAllowed=false;Assert.Throws<InvalidOperationException>(()=>PlanSceneBuilder.Build(p,settings));Assert.That(untouched,Is.Not.Null);
+            p.ApplyAllowed=false;Assert.Throws<InvalidOperationException>(()=>PlanSceneBuilder.Build(p,settings,registry,new PlanBuildOptions()));Assert.That(untouched,Is.Not.Null);
+            // A missing registry entry refuses the build instead of drawing a magenta placeholder.
+            Assert.Throws<InvalidOperationException>(()=>PlanSceneBuilder.Build(ScenePlan.Parse(Small),settings,registry,new PlanBuildOptions()));
         }
         finally { UnityEngine.Object.DestroyImmediate(settings);EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single); }
     }

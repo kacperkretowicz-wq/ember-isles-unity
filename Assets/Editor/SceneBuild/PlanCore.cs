@@ -23,10 +23,12 @@ namespace Ember.SceneBuild
     }
     public sealed class PlanObject
     {
-        public string Id, Asset, Soil, Type;
+        public string Id, Asset, Soil, Type, Name, Registry, SoilRegistry, State;
         public double X,Y,W,H;
         public Point Feet;
         public bool Draw=true, Important=true;
+        public JObject Raw;
+        public Point BaseCenter => new Point(X+W/2,Y+H/2);
     }
     public sealed class Segment
     {
@@ -36,6 +38,7 @@ namespace Ember.SceneBuild
     }
     public sealed class ScenePlan
     {
+        public const string DefaultPath="Docs/Plan/PlanSceny/ogrod.plan.json";
         public bool ApplyAllowed;
         public List<PlanObject> Objects=new List<PlanObject>();
         public List<Segment> Paths=new List<Segment>(), Fence=new List<Segment>();
@@ -64,8 +67,10 @@ namespace Ember.SceneBuild
                 string type=(string)o["typ"],state=(string)o["stan"];
                 foreach(string key in new[]{"stopy","prog","wejscie","podejscie"}) if(o[key]!=null) plan.Targets.Add(P(o[key]));
                 plan.Objects.Add(new PlanObject { Id=id,Asset=(string)o["asset"],Soil=(string)o["ziemia"],Type=type,X=x,Y=y,W=w,H=h,
+                    Name=(string)o["nazwa"],Registry=(string)o["rejestr"],SoilRegistry=(string)o["rejestr_ziemi"],State=state,Raw=(JObject)o,
                     Feet=o["stopy"]!=null?P(o["stopy"]):o["prog"]!=null?P(o["prog"]):new Point(x+w/2,y+h),
-                    Draw=(bool?)o["rysuj"]!=false && (bool?)o["osobny_sprite"]!=false && type!="granica" && state!="zamkniete" && (state!="ukryta"||N(o,"zakup")<=purchases) });
+                    Draw=(bool?)o["rysuj"]!=false && (bool?)o["osobny_sprite"]!=false && type!="granica" && state!="zamkniete" && (state!="ukryta"||N(o,"zakup")<=purchases)
+                         && (o["do_zakupu"]==null||purchases<N(o,"do_zakupu")) });
             }
             foreach(var path in garden["sciezki"]??new JArray())
             {

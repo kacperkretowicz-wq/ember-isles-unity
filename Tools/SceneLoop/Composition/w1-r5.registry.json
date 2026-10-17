@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "status": "REJESTR W1 (16.10.2026, Claude): jedyne źródło skali, kotwicy stóp, cienia i warstwy dla PlanSceneBuilder",
+  "data": "2026-10-16",
+  "zasady": [
+    "PlanSceneBuilder bierze skalę wyłącznie z tego pliku; w,h planu to rezerwacja gruntu, nie skala sprite'a.",
+    "Brak wpisu, rola inna niż świat/proceduralny, do_sceny=false albo status odrzucony = budowa odmówiona.",
+    "Status warunkowy dopuszcza obiekt tylko w odbiorze geometrii W1/W2 (ARCHITEKTURA §15) i trafia do raportu jako otwarty.",
+    "Ikony i UI (wzorce_ikon) nigdy nie są obiektami sceny (L10).",
+    "pivot = punkt w sprite (0..1, od lewego-dolnego rogu płótna PNG), który leży na kotwicy planu.",
+    "kotwica srodek_podstawy: środek podstawy w planie (x+w/2, y+h/2); kotwica stopy: punkt 'stopy' obiektu planu.",
+    "podstawa = narysowana podstawa w kafelkach przy skali z rejestru; musi mieścić się w rezerwacji planu."
+  ],
+  "siatka": {
+    "tile_width": 1.0,
+    "tile_height": 0.65,
+    "zrodlo": "nachylenie krawędzi bed-frame.png (0,64-0,70), bed-soil-ok.png, whole_2x (0,65); romb 2x2 ramy grządki pokrywa się z siatką H/T=0,65 (ARCHITEKTURA §6: H/T dopasować do istniejących grządek)"
+  },
+  "odniesienie": {
+    "asset": "dom",
+    "szerokosc_kafelki": 4.4,
+    "zrodlo": "skala-v3 §2: dom ≈ 2,2 szerokości grządki 2x2; romb grządki 2x2 = 2,0 kafelka szerokości"
+  },
+  "cien_standard": {
+    "kolor": "#4A4026",
+    "alfa": 0.18,
+    "alfa_min": 0.12,
+    "alfa_max": 0.28,
+    "min_wysokosc_u": 0.12,
+    "pokrycie_dolnej_krawedzi": 0.7,
+    "zrodlo": "LOGIKA L3 i zlecenie W1 (#4A4026, alfa 0,18)"
+  },
+  "wzorce_ikon": [
+    "Assets/ImportedEmber/Inbox/Icons/",
+    "Assets/ImportedEmber/Inbox/UI/",
+    "Assets/ImportedEmber/Inbox/Map/",
+    "Assets/ImportedEmber/Inbox/Weather/",
+    "Assets/ImportedEmber/Inbox/Masks/"
+  ],
+  "assety": [
+    {
+      "id": "dom",
+      "nazwa": "Dom (wygląd L2, ekonomia L1)",
+      "sprite": "Assets/ImportedEmber/Inbox/House/whole_2x-fdcd8e9f8f5e.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "Kacper 15.10 23:14 pkt 4 (dom L2 wygląd + ekonomia L1: TAK); makieta v3 zatwierdzona 15.10 15:12",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        504,
+        450
+      ],
+      "alfa_px": [
+        4,
+        4,
+        499,
+        445
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 1.0
+      },
+      "pivot": [
+        0.481,
+        0.361
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        4.0,
+        4.0
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.04,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Ganek należy do rysunku (G02 bez osobnego sprite'a). Pivot = środek rombu podstawy między narożnikami lewym (15,300) i prawym (470,275) px."
+    },
+    {
+      "id": "grzadka-rama",
+      "nazwa": "Rama grządki 2x2",
+      "sprite": "Assets/ImportedEmber/bed-frame.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "chroniony oryginał (AGENTS.md: 6 rabat chronione, D04); makieta v3",
+      "typy": [
+        "grzadka"
+      ],
+      "rozmiar_px": [
+        208,
+        160
+      ],
+      "alfa_px": [
+        4,
+        4,
+        203,
+        155
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.4545
+      },
+      "pivot": [
+        0.5,
+        0.4375
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.0,
+        2.0
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.04,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Romb ramy (dolny wierzchołek 104,155 px) pokrywa się z siatką 2x2 przy 100 px/kafelek i H/T=0,65."
+    },
+    {
+      "id": "grzadka-ziemia",
+      "nazwa": "Ziemia grządki (stan ok)",
+      "sprite": "Assets/ImportedEmber/bed-soil-ok.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "chroniony oryginał (bed-soil-ok, T02); makieta v3",
+      "typy": [
+        "ziemia"
+      ],
+      "rozmiar_px": [
+        208,
+        160
+      ],
+      "alfa_px": [
+        27,
+        26,
+        181,
+        126
+      ],
+      "skala": {
+        "jak_asset": "grzadka-rama"
+      },
+      "pivot": [
+        0.5,
+        0.4375
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.0,
+        2.0
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "To samo płótno 208x160 co rama; dziedziczy skalę ramy i rysuje się tuż pod nią."
+    },
+    {
+      "id": "stragan",
+      "nazwa": "Stragan pełny (markiza, szyld na słupkach, towar na ladzie)",
+      "sprite": "Assets/ImportedEmber/estate_stall.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "Decyzja Kacpra 16.10 13:14: tymczasowy asset do wymiany w W4, miejsce przy drodze klientów",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        460,
+        380
+      ],
+      "alfa_px": [
+        34,
+        4,
+        409,
+        375
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.41
+      },
+      "pivot": [
+        0.481,
+        0.355
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        2.0,
+        1.2
+      ],
+      "cien": {
+        "tryb": "sylwetka",
+        "szerokosc": 1.1,
+        "wysokosc": 0.36,
+        "przesuniecie": [
+          0.0,
+          0.34
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "W1-r3: centralna lada i markiza; maska bocznych dodatków w W1SpriteVariants; oryginał tylko do odczytu. W1-r5: zachowane podstawa 2×1,2, skala 0,41 domu i front +y; nowy W4 ma pasować do rezerwacji G03."
+    },
+    {
+      "id": "stol-basi",
+      "nazwa": "Stół Basi",
+      "sprite": "Assets/ImportedEmber/table.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "chroniony oryginał (AGENTS.md: stół Basi chroniony, D04)",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        116,
+        110
+      ],
+      "alfa_px": [
+        4,
+        4,
+        111,
+        105
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.21
+      },
+      "pivot": [
+        0.5,
+        0.341
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.86,
+        0.86
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.15,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "rola_mebla": "stol",
+      "uwagi": "Blat kwadratowy (narożniki lewy/prawy na tej samej wysokości). Skala z makiety v3: 0,20-0,21 szerokości domu."
+    },
+    {
+      "id": "lawka",
+      "nazwa": "Ławka przy stole",
+      "sprite": "Assets/ImportedEmber/bench.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "makieta v3 (oryginał użyty w scenie); INWENTARZ §2 6a JEST",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        140,
+        136
+      ],
+      "alfa_px": [
+        4,
+        4,
+        135,
+        131
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.22
+      },
+      "pivot": [
+        0.536,
+        0.294
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.04,
+        0.51
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.15,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "rola_mebla": "siedzisko",
+      "kierunek_siedziska": "+y",
+      "uwagi": "Oparcie od strony -y, siedzisko patrzy w +y (lewo-dół ekranu)."
+    },
+    {
+      "id": "krzeslo",
+      "nazwa": "Krzesło przy stole",
+      "sprite": "Assets/ImportedEmber/chair.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "makieta v3 (oryginał); INWENTARZ §2 6b JEST. Jedyny widok: siedzisko w +x.",
+      "typy": [
+        "mebel"
+      ],
+      "rozmiar_px": [
+        74,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        69,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.14
+      },
+      "pivot": [
+        0.486,
+        0.26
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.61,
+        0.61
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.2,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "rola_mebla": "siedzisko",
+      "kierunek_siedziska": "+x",
+      "uwagi": "Oparcie od strony -x, siedzisko patrzy w +x (prawo-dół). a2-04-chair_2x to ten sam rysunek. Widok -x/-y: BRAK wariantu (nie odbijać, światło z lewej)."
+    },
+    {
+      "id": "basia",
+      "nazwa": "Basia (NPC)",
+      "sprite": "Assets/ImportedEmber/a5-basia-whole.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "istniejąca postać (INWENTARZ §2 7 JEST; nie generować nowej tożsamości)",
+      "typy": [
+        "npc"
+      ],
+      "rozmiar_px": [
+        160,
+        160
+      ],
+      "alfa_px": [
+        56,
+        21,
+        115,
+        144
+      ],
+      "skala": {
+        "wymiar": "wysokosc",
+        "wzgledem_domu": 0.38
+      },
+      "pivot": [
+        0.4875,
+        0.1
+      ],
+      "kotwica": "stopy",
+      "podstawa": [
+        0.4,
+        0.4
+      ],
+      "cien": {
+        "tryb": "sylwetka",
+        "szerokosc": 0.9,
+        "wysokosc": 0.3,
+        "przesuniecie": [
+          0.0,
+          0.0
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "0,38 to WYSOKOŚĆ domu (skala-v3 §2, ARCHITEKTURA §6 'NPC: wysokość ok. 0,38 wysokości domu'). Jako szerokość postać byłaby wyższa od dachu."
+    },
+    {
+      "id": "szklarnia-l1",
+      "nazwa": "Szklarnia L1 (po zakupie)",
+      "sprite": "Assets/ImportedEmber/Inbox/Buildings/w7-greenhouse-l1_2x-729f978d67bf.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "INWENTARZ §3 JEST; na starcie zamknięta (fundament), odbiór skali przed zakupem",
+      "typy": [
+        "odblokowanie"
+      ],
+      "rozmiar_px": [
+        590,
+        450
+      ],
+      "alfa_px": [
+        50,
+        50,
+        539,
+        399
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.9
+      },
+      "pivot": [
+        0.436,
+        0.471
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        4.0,
+        4.0
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.04,
+        "wysokosc": 1.0
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Nieużywana w kadrze startu (G08 stan zamkniete). Krawędzie podstawy mają nachylenie 0,41-0,46, siatka 0,65: przed zakupem odbiór kąta rzutu (L12)."
+    },
+    {
+      "id": "brama-sprite",
+      "nazwa": "Furtka (sprite)",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/fence-gate_2x-5f33a0c65405.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "INWENTARZ §2 17: JEST części; skrzydło biegnie wzdłuż osi y, więc pasuje tylko do bram NW/SE. W0 r2: bramy wisiały.",
+      "typy": [
+        "brama"
+      ],
+      "rozmiar_px": [
+        134,
+        140
+      ],
+      "alfa_px": [
+        4,
+        4,
+        129,
+        135
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.16
+      },
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.0,
+        0.2
+      ],
+      "orientacja": "y",
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "W1 używa bram proceduralnych 'brama-slupki' (przerwa w płocie ze słupkami, PLAN_SCENY pkt 17)."
+    },
+    {
+      "id": "brama-slupki",
+      "nazwa": "Brama: przerwa w płocie ze słupkami",
+      "rola": "proceduralny",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "PLAN_SCENY_OGROD pkt 17 ('przerwa w płocie ze słupkami'); geometria W1",
+      "typy": [
+        "brama"
+      ],
+      "styl": {
+        "kolor": "#AD7B4C",
+        "kontur": "#5C3D2E",
+        "wysokosc_slupka_dom": 0.11,
+        "szerokosc_slupka_kafelki": 0.09,
+        "szerokosc_otworu_kafelki": 1.0
+      },
+      "kotwica": "prog",
+      "warstwa": "World",
+      "ysort": true
+    },
+    {
+      "id": "plot",
+      "nazwa": "Płot działki: słupki i dwie belki",
+      "rola": "proceduralny",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "makieta v3 (słupki z dwiema belkami); INWENTARZ §2 16 JEST — system",
+      "typy": [
+        "granica"
+      ],
+      "styl": {
+        "kolor": "#AD7B4C",
+        "kontur": "#5C3D2E",
+        "rozstaw_kafelki": 1.0,
+        "wysokosc_slupka_dom": 0.08,
+        "szerokosc_slupka_kafelki": 0.06,
+        "belki": [
+          0.42,
+          0.78
+        ],
+        "grubosc_belki_kafelki": 0.035
+      },
+      "warstwa": "World",
+      "ysort": true
+    },
+    {
+      "id": "sciezka",
+      "nazwa": "Ścieżka z grafu",
+      "rola": "proceduralny",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "makieta v3 (jasna ubita ziemia z ciemniejszym brzegiem); INWENTARZ §2 8-11 JEST — system",
+      "typy": [
+        "sciezka"
+      ],
+      "styl": {
+        "kolor": "#EAD8AE",
+        "brzeg": "#CAAD7C",
+        "grubosc_brzegu_kafelki": 0.07,
+        "min_szerokosc_kafelki": 1.0
+      },
+      "warstwa": "Paths",
+      "ysort": false
+    },
+    {
+      "id": "fundament",
+      "nazwa": "Miejsce do odblokowania: jaśniejsza trawa, przerywany obrys, kołki",
+      "rola": "proceduralny",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "PLAN_SCENY pkt 12 i 14; makieta v3 (jaśniejsza strefa z przerywaną granicą)",
+      "typy": [
+        "odblokowanie",
+        "obrys"
+      ],
+      "styl": {
+        "kolor": "#C4D696",
+        "kreska": "#9C7A50",
+        "kontur": "#5C3D2E",
+        "dlugosc_kreski_kafelki": 0.35,
+        "przerwa_kafelki": 0.25,
+        "grubosc_kafelki": 0.06,
+        "wysokosc_kolka_dom": 0.06,
+        "szerokosc_kolka_kafelki": 0.06
+      },
+      "warstwa": "Paths",
+      "ysort": false
+    },
+    {
+      "id": "trawa",
+      "nazwa": "Trawa działki i otoczenia",
+      "rola": "teren",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "kolory próbkowane z makiety v3 (#ACD276 działka, #A2C970 poza)",
+      "typy": [
+        "teren"
+      ],
+      "styl": {
+        "kolor": "#ACD276",
+        "kolor_poza": "#A2C970"
+      },
+      "warstwa": "Ground",
+      "ysort": false
+    },
+    {
+      "id": "stragan-ikona",
+      "nazwa": "Stragan w kafelku ikony (karta z ramką)",
+      "sprite": "Assets/ImportedEmber/Inbox/Icons/stall-world_2x-0294ad44c7da.png",
+      "rola": "ikona",
+      "do_sceny": false,
+      "status": "odrzucony",
+      "zrodlo_statusu": "INWENTARZ §1: JEST-ZŁY do świata (kremowa karta z ramką); AUDYT_PLANOW: T52V3Layout.cs:73; L10",
+      "typy": [],
+      "uwagi": "NIE do sceny. Tylko UI."
+    },
+    {
+      "id": "stragan-l2-pusty",
+      "nazwa": "Stragan L2 (pusta konstrukcja)",
+      "sprite": "Assets/ImportedEmber/Inbox/Buildings/w7-stall-l2_2x-567b5be232a1.png",
+      "rola": "swiat",
+      "do_sceny": false,
+      "status": "odrzucony",
+      "zrodlo_statusu": "INWENTARZ §1: JEST-ZŁY dla pełnego straganu (pusta lada, bez szyldu); nie doklejać ikon",
+      "typy": []
+    },
+    {
+      "id": "plot-sprite-prosty",
+      "nazwa": "Przęsło płotu (sprite)",
+      "sprite": "Assets/ImportedEmber/Inbox/Props/fence-straight_2x-c378933525cf.png",
+      "rola": "swiat",
+      "do_sceny": false,
+      "status": "warunkowy",
+      "zrodlo_statusu": "INWENTARZ §2 16: odcinki izometryczne, ale pojedynczy sprite nie daje ciągłego obwodu; W1 rysuje płot systemem",
+      "typy": []
+    },
+    {
+      "id": "w4-drzewo",
+      "nazwa": "w4-drzewo",
+      "sprite": "Assets/ImportedEmber/gold-tree.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "Istniejący oryginał repo; zlecenie właściciela W1-r4 16.10.2026; odbiór całego kadru oczekuje",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        252,
+        246
+      ],
+      "alfa_px": [
+        4,
+        4,
+        247,
+        241
+      ],
+      "skala": {
+        "wymiar": "wysokosc",
+        "wzgledem_domu": 0.6
+      },
+      "pivot": [
+        0.5,
+        0.16327913279132794
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.1,
+        1.1
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.08,
+        "wysokosc": 1.0,
+        "przesuniecie": [
+          0.12,
+          0.1
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Pełny sprite świata, bez przerysowania; ozdoba podglądu W1-r4."
+    },
+    {
+      "id": "w4-krzew",
+      "nazwa": "w4-krzew",
+      "sprite": "Assets/ImportedEmber/gold-bush.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "Istniejący oryginał repo; zlecenie właściciela W1-r4 16.10.2026; odbiór całego kadru oczekuje",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        130,
+        98
+      ],
+      "alfa_px": [
+        4,
+        4,
+        125,
+        93
+      ],
+      "skala": {
+        "wymiar": "wysokosc",
+        "wzgledem_domu": 0.21
+      },
+      "pivot": [
+        0.5,
+        0.3670507163904523
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.9,
+        0.9
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.08,
+        "wysokosc": 1.0,
+        "przesuniecie": [
+          0.12,
+          0.1
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Pełny sprite świata, bez przerysowania; ozdoba podglądu W1-r4."
+    },
+    {
+      "id": "w4-glaz",
+      "nazwa": "w4-glaz",
+      "sprite": "Assets/ImportedEmber/decorations_stone_default.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "Istniejący oryginał repo; zlecenie właściciela W1-r4 16.10.2026; odbiór całego kadru oczekuje",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        96,
+        78
+      ],
+      "alfa_px": [
+        4,
+        4,
+        91,
+        73
+      ],
+      "skala": {
+        "wymiar": "wysokosc",
+        "wzgledem_domu": 0.15
+      },
+      "pivot": [
+        0.5,
+        0.3736231089172266
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.65,
+        0.65
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.08,
+        "wysokosc": 1.0,
+        "przesuniecie": [
+          0.12,
+          0.1
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Pełny sprite świata, bez przerysowania; ozdoba podglądu W1-r4."
+    },
+    {
+      "id": "w4-kwietnik",
+      "nazwa": "w4-kwietnik",
+      "sprite": "Assets/ImportedEmber/decorations_stone_bed_variant.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "zatwierdzony",
+      "zrodlo_statusu": "Istniejący oryginał repo; zlecenie właściciela W1-r4 16.10.2026; odbiór całego kadru oczekuje",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        140,
+        86
+      ],
+      "alfa_px": [
+        4,
+        4,
+        135,
+        81
+      ],
+      "skala": {
+        "wymiar": "wysokosc",
+        "wzgledem_domu": 0.24
+      },
+      "pivot": [
+        0.5,
+        0.5476930730008706
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        1.6,
+        1.6
+      ],
+      "cien": {
+        "tryb": "podstawa",
+        "szerokosc": 1.08,
+        "wysokosc": 1.0,
+        "przesuniecie": [
+          0.12,
+          0.1
+        ]
+      },
+      "warstwa": "World",
+      "ysort": true,
+      "uwagi": "Pełny sprite świata, bez przerysowania; ozdoba podglądu W1-r4."
+    }
+  ]
+}
