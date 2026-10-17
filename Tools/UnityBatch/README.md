@@ -44,7 +44,7 @@ Wyniki domyślnie w `<projekt>/Logs/UnityBatch/<data-czas>-<tryb>/` (katalog `Lo
 | 2 | zły argument wywołania (np. `execute` bez `--method`, katalog nie jest projektem Unity) |
 | 3 | brak pliku z `--require` — kolejka nie była zajęta |
 | 4 | przekroczony `--max-wait-min` (blokada zajęta / RAM ≤ próg / działa inny Unity) — Unity nie wystartował |
-| 5 | testy: co najmniej jeden FAIL (albo pominięte/niejednoznaczne) |
+| 5 | testy: co najmniej jeden FAIL, niejednoznaczny albo bez wyniku; pominięte (Skipped/Ignored) tylko z `--strict-skipped` |
 | 6 | testy: brak lub nieczytelny XML wyników, albo 0 testów (zły filtr) |
 | 7 | środowisko: licencja, sandboks Codexa, brak X/OpenGL, system plików tylko do odczytu |
 | 8 | 137 (SIGKILL/OOM) także po jednym ponowieniu |
@@ -69,6 +69,7 @@ Wyniki domyślnie w `<projekt>/Logs/UnityBatch/<data-czas>-<tryb>/` (katalog `Lo
 | `--graphics glcore\|nographics` | glcore | `-force-glcore` (render) albo `-nographics` (czyste testy) |
 | `--display :N` | `:3` | DISPLAY dla Unity |
 | `--lock PATH` | `/workspace/koordynacja/unity-batch.lock` | wspólna blokada |
+| `--strict-skipped` | — | pominięte testy (Skipped/Ignored) = FAIL; domyślnie liczone osobno (`pominiete`) i **nie** FAIL (W1 po scaleniu: 143/0/2 było błędnie FAIL) |
 | `--dry-run` | — | wypisz komendę i nic nie uruchamiaj |
 | `-- ...` | — | dowolne dalsze argumenty dla Unity |
 

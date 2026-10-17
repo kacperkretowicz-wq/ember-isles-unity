@@ -250,6 +250,25 @@ class TestResults(RunnerCase):
         self.assertIn("But was:  5", f["komunikat"])
         self.assertIn("Smoke.cs:12", f["stos"])
 
+    def test_skipped_is_reported_but_not_fail(self):
+        r = self.run_runner(env=self.env(FAKE_UNITY_XML="skip"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("2/3 PASS, FAIL 0, pominięte 1", r.stdout)
+        self.assertIn("--strict-skipped", r.stdout)
+        t = self.summary()["testy"]
+        self.assertEqual((t["pass"], t["fail"], t["pominiete"]), (2, 0, 1))
+        self.assertEqual(t["werdykt"], "PASS")
+
+    def test_strict_skipped_fails(self):
+        r = self.run_runner("--strict-skipped", env=self.env(FAKE_UNITY_XML="skip"))
+        self.assertEqual(r.returncode, unity_batch.EXIT_TESTS_FAILED, r.stderr)
+        self.assertEqual(self.summary()["testy"]["werdykt"], "FAIL")
+
+    def test_inconclusive_still_fails(self):
+        r = self.run_runner(env=self.env(FAKE_UNITY_XML="inconclusive"))
+        self.assertEqual(r.returncode, unity_batch.EXIT_TESTS_FAILED, r.stderr)
+        self.assertIn("Inconclusive", r.stderr)
+
     def test_zero_tests_is_not_success(self):
         r = self.run_runner(env=self.env(FAKE_UNITY_XML="empty"))
         self.assertEqual(r.returncode, unity_batch.EXIT_NO_RESULTS)
