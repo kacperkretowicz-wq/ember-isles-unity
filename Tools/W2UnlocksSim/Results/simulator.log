@@ -1,0 +1,8 @@
+15 start: PASS; saldo=46; zakupy=para-08; cele=1; systemy=3
+45 start: PASS; saldo=214; zakupy=para-08; cele=1; systemy=3
+90 start: PASS; saldo=478; zakupy=para-08; cele=1; systemy=3
+135 start: PASS; saldo=750; zakupy=para-08; cele=1; systemy=3
+15 zero_zasobow: PASS; saldo=34; zakupy=para-08; cele=1; systemy=3
+45 zero_zasobow: PASS; saldo=202; zakupy=para-08; cele=1; systemy=3
+90 zero_zasobow: PASS; saldo=464; zakupy=para-08; cele=1; systemy=3
+135 zero_zasobow: PASS; saldo=738; zakupy=para-08; cele=1; systemy=3

@@ -1,0 +1,261 @@
+{
+  "recordedAtUtc": "2026-10-16T19:00:36.647767+00:00",
+  "referenceCommit": "c638387b8ca88e256e6b6b4fcde502ee89039f2b",
+  "branch": "codex/w2-logika-odblokowan",
+  "sdk": "8.0.318",
+  "targetFrameworks": [
+    "netstandard2.1/C#9",
+    "net8.0"
+  ],
+  "nunitFramework": "/home/box/Unity/Hub/Editor/6000.6.5f1/Editor/Data/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net472/unity-custom/nunit.framework.dll",
+  "testRun": {
+    "total": "140",
+    "passed": "140",
+    "failed": "0",
+    "skipped": "0",
+    "inconclusive": "0",
+    "start-time": "2026-10-16 18:59:27Z",
+    "end-time": "2026-10-16 18:59:32Z"
+  },
+  "sourceFiles": [
+    {
+      "path": "Assets/Scripts/Onboarding/Ember.Onboarding.asmdef",
+      "sha256": "b274cde9b437034c920eda10a3058966a9b05bc4833c044b2482f1794ddc9216"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/Ember.Onboarding.asmdef.meta",
+      "sha256": "8def2bce7652e8af3ef3467f251dfa29bafc348530d84d6603f7b24a4b6c2b78"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingData.cs",
+      "sha256": "ddc9c874a45b2fa5e6ff08ebc33563cd27a2f6001340d942ca4640e7502f8586"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingData.cs.meta",
+      "sha256": "325364f905e936c8bf795a8a56ec98235324644b7c757400fed46344ce7626b8"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingGoals.cs",
+      "sha256": "88b82c4e997743b191e1b2d6773913392c24ae0f2537db18d6f84583b1f848d4"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingGoals.cs.meta",
+      "sha256": "620181e854406526b04db59f238e78e614ee635c16691f45e3593638cc38bbb6"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingMachine.cs",
+      "sha256": "e6b3de9def3147451556e7638945016cf3a7934650b7a3984be16db78737ea30"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingMachine.cs.meta",
+      "sha256": "d82f49d388d48ca2c8708737d00c83e44fe16209470bfd6773808c72c7966bb8"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingValidation.cs",
+      "sha256": "2713409477c67094b97611fcc24a78ae6a3660c6923e0b622203b6905eaa03c9"
+    },
+    {
+      "path": "Assets/Scripts/Onboarding/OnboardingValidation.cs.meta",
+      "sha256": "f4845b559fcee2136d1cc3b32d7b77ffdf2166ae469f6da38b51073bc3b19c1c"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/Ember.W2Unlocks.asmdef",
+      "sha256": "bdfc36ba198af0d3b2c957d9f56f37d971df198e3bc2e9a2fc3aa603b2a728bd"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/Ember.W2Unlocks.asmdef.meta",
+      "sha256": "7e61882bc283510165cd678ccecc315d846b34037a6ef7a97898b4628b3ce258"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Data.cs",
+      "sha256": "ea5312a29c89cbcf38967acfa12b7724b283a0a45a4fe82acb29a7c31d8fc199"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Data.cs.meta",
+      "sha256": "c8a3445c72b548047d7e0e74d49467fd9ea4f8df5127588d0b80b789ca0edeb3"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Machine.cs",
+      "sha256": "9d546351fb96638f9289025f5430c0d70fe6b401dc04b713d8b88cc245a7d056"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Machine.cs.meta",
+      "sha256": "27b9167c2300db1ca0c18583f956940bb64698f3575bb0e1ccbb79b4f92b1240"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Validation.cs",
+      "sha256": "3f805f7675de863984a636126be224813fa2276bce3da9f084c3ceb699e04f2d"
+    },
+    {
+      "path": "Assets/Scripts/W2Unlocks/W2Validation.cs.meta",
+      "sha256": "3cbac33ac990604dc8b085a2abc019603683e2973ddfc855ac8e1e9bd5e7b098"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Onboarding/Ember.Onboarding.EditModeTests.asmdef",
+      "sha256": "508107fdcbf07e7aca9526d7e3d8f53c06abc6b0d5882d44a91bbd808dc19758"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Onboarding/Ember.Onboarding.EditModeTests.asmdef.meta",
+      "sha256": "b1cba9818378087b5b4f57dc233fd19018b0e37ab64a4ccf89d9bb1e9ce77bba"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Onboarding/OnboardingMachineTests.cs",
+      "sha256": "2967497b994d755edffcc437cfaf243aca2570a7fa7e0922e4dbdad0dc0ff2a5"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Onboarding/OnboardingMachineTests.cs.meta",
+      "sha256": "56ffb2a634e60cd8bc8888c03f680fb26d2ee3b6118700fa0b551d328125492d"
+    },
+    {
+      "path": "Assets/Tests/EditMode/W2Unlocks/Ember.W2Unlocks.EditModeTests.asmdef",
+      "sha256": "8b3eb4d3cd2f1956c8cf3ec479c49e725b56a31bc69e5aa665013c2ca31771e5"
+    },
+    {
+      "path": "Assets/Tests/EditMode/W2Unlocks/Ember.W2Unlocks.EditModeTests.asmdef.meta",
+      "sha256": "7c5e4f04c0532208594d1d7c90c7983dfd001194681ce8c1fcdf493e5fd9e12f"
+    },
+    {
+      "path": "Assets/Tests/EditMode/W2Unlocks/W2MachineTests.cs",
+      "sha256": "54e90021312d4004aa8055785f5f39baf01af3fb10d5436e17fe5b8324e38374"
+    },
+    {
+      "path": "Assets/Tests/EditMode/W2Unlocks/W2MachineTests.cs.meta",
+      "sha256": "5f62581ef6dbc781e9ae76178f07555f251afbb442f777da645e4aaa8f758a20"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-3-dni.csv",
+      "sha256": "21b550a363d58ab16589246b830f649458c63f79022e8b1d6167c6d51f64fd7e"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-3-dni.json",
+      "sha256": "3b32419b666b38bd366855648d78ef64b8d4825fa2fb5dae94ea1b8b43ff7dbe"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/dane/samouczek-konfiguracja.json",
+      "sha256": "d1cf120c33f2d1bc403bf84b011a301d91696ba378554ce485be6603368ddc44"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/dane/w2/catalog-r8.json",
+      "sha256": "32fc3cf89417411526a5ec9e87741fd8a58d78c56074e8cfceed3f849ba73f5d"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/dane/w2/source-hashes.json",
+      "sha256": "818099c4ca327d0d2315f3284680eb567afae64e7f9e52e0a6eb18b7372a0b66"
+    },
+    {
+      "path": "Tools/OnboardingSim/Core/Onboarding.Core.csproj",
+      "sha256": "4d97049d8b0bc8b511e05a696e160c004b87518aa6ee1029c4d9f1a7fa07147e"
+    },
+    {
+      "path": "Tools/OnboardingSim/OnboardingSim.csproj",
+      "sha256": "682b2be03f19e1582d0afef28600fa88760006018cbea9c866a12f2bf3a765b4"
+    },
+    {
+      "path": "Tools/OnboardingSim/Program.cs",
+      "sha256": "2d210a89fea493d1c020da8804d2f5a54f1a010ea95332cf3d78c934a132e0bf"
+    },
+    {
+      "path": "Tools/OnboardingSim/SimulationTests.cs",
+      "sha256": "7a072c71ecedb53cf643f2a38e4e4c7a8110a5b73c4a1ab3fbe08df11c58c81e"
+    },
+    {
+      "path": "Tools/OnboardingSim/SimulationWorld.cs",
+      "sha256": "f5adcc3d94983f944b6ec9af77937dba9f9cfcd822e7808b97de9485456d36aa"
+    },
+    {
+      "path": "Tools/OnboardingSim/ThreeDaySimulation.cs",
+      "sha256": "33481b25c6957f66ccbde555df8d2b9b925daaaad032e22d256fb6cce64e9ec2"
+    },
+    {
+      "path": "Tools/OnboardingSim/run-offline.sh",
+      "sha256": "94eae182e39f5052e9c6654bfa23d507a481fb33afdc39a03fea7c5cef3bcf7b"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Core/W2Unlocks.Core.csproj",
+      "sha256": "51f9a87d010fd015868116967ec1e464dc8536a6400451cb1789cd15cb58cb67"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Program.cs",
+      "sha256": "8a693c1ea3dfe50cf0c0e769d35a17590662525a5f98c2a1b4562ef427148fe9"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/SevenDaySimulation.cs",
+      "sha256": "b2e692c0af257a428979361203f102d139e8ad5bc354e14e7b4310dab6f8c491"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/W2UnlocksSim.csproj",
+      "sha256": "aa9e38657fe2f6d7f859ba58904278f15981a9855ac0903b5a13db798a9f150b"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/audit-scope.py",
+      "sha256": "60add5aa21884b86dab61e090a6ae2006ff8f2f52ff1ac57340b60ff3c6cbefc"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/extract-r8.py",
+      "sha256": "90e38e459565480880ab8aab5c5120f2adcdc2ce7bd4b91b0c2687a18ff76252"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/run-offline.sh",
+      "sha256": "cf57eca5bd900fadb6d4e3937d42af7f46f2a86e3e7c263943236139f801cf78"
+    }
+  ],
+  "contextSources": [
+    {
+      "path": "/workspace/koordynacja/USTALENIA_KACPRA.md",
+      "sha256": "3660039568b561ab45cb2e655fca4baf04914450dade0dbc303c5f31379565ee"
+    },
+    {
+      "path": "/workspace/koordynacja/review/HAYDAY_POMIARY.md",
+      "sha256": "43cab256b851c1f9c03340a0188acc8c2ac50295339cbd2cd9e6ab63ce19fcf0"
+    },
+    {
+      "path": "/workspace/koordynacja/review/w2-plan/API-odblokowania.md",
+      "sha256": "77dfb7d6c9b31135adb2508afa425911437b0729726f7959abb7a8e4f1957cc3"
+    },
+    {
+      "path": "Docs/Plan/PLAN_PRODUKCJI/09_START_I_SAMOUCZEK_3_DNI.md",
+      "sha256": "a03155dc5bda25ab187fedac0ee791637d29a8e3be245dca0b77fb384029bf0f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Tools/W2UnlocksSim/Results/WYNIK.md",
+      "sha256": "352f4cc646fdd9abfb5ecd12bc776ebdcc0e52a335965ebc7ff2971265e9c441"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/dotnet-test.log",
+      "sha256": "2231fea1f00959fd3167a0eeafa1d2abf3b8967293632b00d11d34c98ee482fc"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/nunit-results.xml",
+      "sha256": "64df67c0c3b08343618e08e54fa65b95d3143c5462e02a0cf704cdbccdc444f5"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/protected-files-audit.json",
+      "sha256": "791793c16f23cafcf57e870ea1f0af7850908c2ea11fc1e21c4b512d285a25a0"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/r8-consistency.json",
+      "sha256": "1ad12da290e490707f07d189713e09fe3ce0914fec2ea0e7a4bd137408affee2"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/simulator.log",
+      "sha256": "2918b9386363671fb9631fc5f93c1158bbaee435ca6c97c7bc336595bfe775a3"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/symulacja-7-dni.json",
+      "sha256": "8b3b0f95ef28b735eb51b38d51d20753f46872936753cf8683c22028aebfa3a1"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/symulacja-7-dni.md",
+      "sha256": "811817b21a52971a5aa1f0864ef40d697191875cfab14bfb1aad1a1f0bfb00e1"
+    },
+    {
+      "path": "Tools/W2UnlocksSim/Results/zdarzenia.csv",
+      "sha256": "104547d29641800cfd2f85acf5f11062ca1f82350e9d9a8808acab053fc60049"
+    }
+  ],
+  "unityStarted": false,
+  "packageDownloads": false,
+  "commitOrPush": false
+}

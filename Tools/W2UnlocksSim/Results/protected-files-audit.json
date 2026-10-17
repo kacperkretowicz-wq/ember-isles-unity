@@ -1,0 +1,30 @@
+{
+  "referenceCommit": "c638387b8ca88e256e6b6b4fcde502ee89039f2b",
+  "protectedFiles": 3882,
+  "categories": {
+    ".anim": 27,
+    ".asmdef": 22,
+    ".asset": 27,
+    ".controller": 11,
+    ".cs": 137,
+    ".json": 4,
+    ".mat": 9,
+    ".meta": 1983,
+    ".prefab": 15,
+    ".shader": 3,
+    ".txt": 1,
+    ".unity": 2,
+    "art": 1641
+  },
+  "expectedAggregateSha256": "2d3a2f56461547f9c8ad8711610bb5318331f0d2dabd455d763dc78d3c59b5ac",
+  "actualAggregateSha256": "2d3a2f56461547f9c8ad8711610bb5318331f0d2dabd455d763dc78d3c59b5ac",
+  "mismatches": [],
+  "changedTrackedFiles": [
+    "Assets/Scripts/Onboarding/OnboardingData.cs",
+    "Assets/Scripts/Onboarding/OnboardingMachine.cs",
+    "Docs/STAN_PROJEKTU.md",
+    "Tools/OnboardingSim/SimulationWorld.cs"
+  ],
+  "unexpectedTrackedChanges": [],
+  "note": "Porównanie bieżących plików z HEAD; LFS po OID lub identycznym pointerze. Bez odczytu profilu i plików uwierzytelniających. Brak procesu Unity."
+}

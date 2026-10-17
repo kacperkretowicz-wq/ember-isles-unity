@@ -1,0 +1,14 @@
+{
+  "name": "Ember.W2Unlocks",
+  "rootNamespace": "Ember.W2Unlocks",
+  "references": ["Ember.Onboarding"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

@@ -1,0 +1,3212 @@
+{
+  "schemaVersion": 1,
+  "id": "w2-r8-logic-v1",
+  "introductionGapSeconds": 600,
+  "maxNoveltiesFirstWeek": 3,
+  "entries": [
+    {
+      "id": "para-08",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "A1",
+        "A2"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 40,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 3,
+      "dependencies": [
+        "tutorial-stragan"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 8
+    },
+    {
+      "id": "para-10",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "R9",
+        "R10"
+      ],
+      "level": 4,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 80,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 10,
+      "dependencies": [
+        "para-08",
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 10
+    },
+    {
+      "id": "para-12",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "R11",
+        "L1"
+      ],
+      "level": 10,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 120,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 13,
+      "dependencies": [
+        "para-10"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 12
+    },
+    {
+      "id": "para-14",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "L2",
+        "M1"
+      ],
+      "level": 13,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 160,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 16,
+      "dependencies": [
+        "para-12"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 14
+    },
+    {
+      "id": "para-16",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "U7-1",
+        "U7-2"
+      ],
+      "level": 15,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 200,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 19,
+      "dependencies": [
+        "para-14"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 16
+    },
+    {
+      "id": "para-18",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "U7-3",
+        "U7-4"
+      ],
+      "level": 17,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 240,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 22,
+      "dependencies": [
+        "para-16"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 18
+    },
+    {
+      "id": "para-20",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "U7-5",
+        "U7-6"
+      ],
+      "level": 19,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 280,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 25,
+      "dependencies": [
+        "para-18"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 20
+    },
+    {
+      "id": "para-22",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "V7-1",
+        "V7-2"
+      ],
+      "level": 21,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 320,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 28,
+      "dependencies": [
+        "para-20"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 22
+    },
+    {
+      "id": "para-24",
+      "kind": "para",
+      "systemId": "rabaty",
+      "objectIds": [
+        "W8-23",
+        "W8-24"
+      ],
+      "level": 23,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 360,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 31,
+      "dependencies": [
+        "para-22"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 24
+    },
+    {
+      "id": "szklarnia-1",
+      "kind": "budynek",
+      "systemId": "szklarnia",
+      "objectIds": [
+        "GH"
+      ],
+      "level": 5,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 420,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "szklarnia-2",
+      "kind": "budynek",
+      "systemId": "szklarnia",
+      "objectIds": [
+        "GH"
+      ],
+      "level": 9,
+      "visibleFromLevel": 7,
+      "chapter": 0,
+      "cost": {
+        "coins": 950,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "szklarnia-1"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "szklarnia-3",
+      "kind": "budynek",
+      "systemId": "szklarnia",
+      "objectIds": [
+        "GH"
+      ],
+      "level": 15,
+      "visibleFromLevel": 13,
+      "chapter": 0,
+      "cost": {
+        "coins": 2400,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "szklarnia-2"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "dom-2",
+      "kind": "budynek",
+      "systemId": "dom",
+      "objectIds": [
+        "G01"
+      ],
+      "level": 5,
+      "visibleFromLevel": 3,
+      "chapter": 0,
+      "cost": {
+        "coins": 400,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "dom-3",
+      "kind": "budynek",
+      "systemId": "dom",
+      "objectIds": [
+        "G01"
+      ],
+      "level": 12,
+      "visibleFromLevel": 10,
+      "chapter": 0,
+      "cost": {
+        "coins": 1500,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "dom-2"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "dom-4",
+      "kind": "budynek",
+      "systemId": "dom",
+      "objectIds": [
+        "G01"
+      ],
+      "level": 20,
+      "visibleFromLevel": 18,
+      "chapter": 0,
+      "cost": {
+        "coins": 4000,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "dom-3"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "parcela-2",
+      "kind": "parcela",
+      "systemId": "parcele",
+      "objectIds": [
+        "G-NE"
+      ],
+      "level": 8,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 900,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 3
+          },
+          {
+            "id": "kamienie",
+            "amount": 2
+          },
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "parcela-3",
+      "kind": "parcela",
+      "systemId": "parcele",
+      "objectIds": [
+        "G-SE"
+      ],
+      "level": 13,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2600,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 5
+          },
+          {
+            "id": "kamienie",
+            "amount": 4
+          },
+          {
+            "id": "sznurki",
+            "amount": 2
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-2"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "parcela-4",
+      "kind": "parcela",
+      "systemId": "parcele",
+      "objectIds": [
+        "G-NW"
+      ],
+      "level": 19,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 5500,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 8
+          },
+          {
+            "id": "kamienie",
+            "amount": 6
+          },
+          {
+            "id": "sznurki",
+            "amount": 3
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-3"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "lowisko",
+      "kind": "miejsce",
+      "systemId": "lowisko",
+      "objectIds": [
+        "G-SE"
+      ],
+      "level": 5,
+      "visibleFromLevel": 3,
+      "chapter": 3,
+      "cost": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "pasieka",
+      "kind": "miejsce",
+      "systemId": "pasieka",
+      "objectIds": [
+        "G-NE"
+      ],
+      "level": 12,
+      "visibleFromLevel": 10,
+      "chapter": 5,
+      "cost": {
+        "coins": 800,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 4
+          },
+          {
+            "id": "sznurki",
+            "amount": 2
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-2"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "herbaciarnia",
+      "kind": "miejsce",
+      "systemId": "herbaciarnia",
+      "objectIds": [
+        "G-NE"
+      ],
+      "level": 16,
+      "visibleFromLevel": 14,
+      "chapter": 7,
+      "cost": {
+        "coins": 1600,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 6
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-2"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "polana",
+      "kind": "miejsce",
+      "systemId": "polana",
+      "objectIds": [
+        "G-SW"
+      ],
+      "level": 20,
+      "visibleFromLevel": 18,
+      "chapter": 9,
+      "cost": {
+        "coins": 2200,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 4
+          },
+          {
+            "id": "kamienie",
+            "amount": 4
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "przystan",
+      "kind": "miejsce",
+      "systemId": "przystan",
+      "objectIds": [
+        "G-SE"
+      ],
+      "level": 24,
+      "visibleFromLevel": 22,
+      "chapter": 10,
+      "cost": {
+        "coins": 3000,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 8
+          },
+          {
+            "id": "sznurki",
+            "amount": 3
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-3"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "mlyn",
+      "kind": "miejsce",
+      "systemId": "mlyn",
+      "objectIds": [
+        "G-SE"
+      ],
+      "level": 30,
+      "visibleFromLevel": 28,
+      "chapter": 11,
+      "cost": {
+        "coins": 4500,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 10
+          },
+          {
+            "id": "kamienie",
+            "amount": 8
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "wzgorze",
+      "kind": "miejsce",
+      "systemId": "wzgorze",
+      "objectIds": [
+        "G-NW"
+      ],
+      "level": 35,
+      "visibleFromLevel": 33,
+      "chapter": 12,
+      "cost": {
+        "coins": 6000,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 12
+          },
+          {
+            "id": "kamienie",
+            "amount": 10
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "oranzeria",
+      "kind": "miejsce",
+      "systemId": "oranzeria",
+      "objectIds": [
+        "G-NW"
+      ],
+      "level": 45,
+      "visibleFromLevel": 43,
+      "chapter": 14,
+      "cost": {
+        "coins": 9000,
+        "xp": 0,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 16
+          },
+          {
+            "id": "kamienie",
+            "amount": 12
+          }
+        ]
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [
+        "parcela-4",
+        "szklarnia-3"
+      ],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-01",
+      "kind": "dzialka",
+      "systemId": "rozszerzenie",
+      "objectIds": [
+        "X7-01"
+      ],
+      "level": 16,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2250,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-02",
+      "kind": "dzialka",
+      "systemId": "pola",
+      "objectIds": [
+        "X7-02"
+      ],
+      "level": 15,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1550,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-03",
+      "kind": "dzialka",
+      "systemId": "sad",
+      "objectIds": [
+        "X7-03"
+      ],
+      "level": 16,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2000,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-04",
+      "kind": "dzialka",
+      "systemId": "warsztat_materialow",
+      "objectIds": [
+        "X7-04"
+      ],
+      "level": 13,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2600,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-05",
+      "kind": "dzialka",
+      "systemId": "pola",
+      "objectIds": [
+        "X7-05"
+      ],
+      "level": 13,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1250,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-06",
+      "kind": "dzialka",
+      "systemId": "sad",
+      "objectIds": [
+        "X7-06"
+      ],
+      "level": 12,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1400,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-07",
+      "kind": "dzialka",
+      "systemId": "pola",
+      "objectIds": [
+        "X7-07"
+      ],
+      "level": 11,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 950,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-08",
+      "kind": "dzialka",
+      "systemId": "rozszerzenie",
+      "objectIds": [
+        "X7-08"
+      ],
+      "level": 11,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1500,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-09",
+      "kind": "dzialka",
+      "systemId": "warsztat_bukietow",
+      "objectIds": [
+        "X7-09"
+      ],
+      "level": 9,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1700,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-10",
+      "kind": "dzialka",
+      "systemId": "sad",
+      "objectIds": [
+        "X7-10"
+      ],
+      "level": 10,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1100,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-11",
+      "kind": "dzialka",
+      "systemId": "targ",
+      "objectIds": [
+        "X7-11"
+      ],
+      "level": 7,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 800,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-12",
+      "kind": "dzialka",
+      "systemId": "stodola",
+      "objectIds": [
+        "X7-12"
+      ],
+      "level": 8,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2350,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-13",
+      "kind": "dzialka",
+      "systemId": "pola",
+      "objectIds": [
+        "X7-13"
+      ],
+      "level": 10,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 800,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-14",
+      "kind": "dzialka",
+      "systemId": "sad",
+      "objectIds": [
+        "X7-14"
+      ],
+      "level": 11,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1250,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-15",
+      "kind": "dzialka",
+      "systemId": "rozszerzenie",
+      "objectIds": [
+        "X7-15"
+      ],
+      "level": 12,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1650,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-16",
+      "kind": "dzialka",
+      "systemId": "warsztat_bukietow",
+      "objectIds": [
+        "X7-16"
+      ],
+      "level": 13,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2300,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-17",
+      "kind": "dzialka",
+      "systemId": "warsztat_materialow",
+      "objectIds": [
+        "X7-17"
+      ],
+      "level": 14,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2750,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-18",
+      "kind": "dzialka",
+      "systemId": "pola",
+      "objectIds": [
+        "X7-18"
+      ],
+      "level": 15,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 1550,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-19",
+      "kind": "dzialka",
+      "systemId": "sad",
+      "objectIds": [
+        "X7-19"
+      ],
+      "level": 16,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2000,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-X7-20",
+      "kind": "dzialka",
+      "systemId": "rozszerzenie",
+      "objectIds": [
+        "X7-20"
+      ],
+      "level": 16,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 2250,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-K",
+      "kind": "budynek",
+      "systemId": "zwierzeta",
+      "objectIds": [
+        "K"
+      ],
+      "level": 0,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-KR",
+      "kind": "budynek",
+      "systemId": "zwierzeta",
+      "objectIds": [
+        "KR"
+      ],
+      "level": 0,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "w2-OW",
+      "kind": "budynek",
+      "systemId": "zwierzeta",
+      "objectIds": [
+        "OW"
+      ],
+      "level": 0,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 0,
+        "materials": []
+      },
+      "durationSeconds": 0,
+      "earliestDay": 1,
+      "dependencies": [],
+      "requiresReadySystem": true,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-01-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-01-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-01-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-01-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-01-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-01-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-02-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-02-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-02-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-02-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-03-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-03-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-03-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-03-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-03-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-03-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-04-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-04-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-04-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-04-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-05-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-05-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-05-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-05-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-05-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-05-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-06-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-06-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-06-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-06-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-07-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-07-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-07-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-07-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-07-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-07-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-08-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-08-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-08-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-08-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-09-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-09-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-09-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-09-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-09-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-09-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-10-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-10-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-10-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-10-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-11-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-11-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-11-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-11-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-11-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-11-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-12-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-12-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-12-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-12-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-13-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-13-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-13-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-13-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-13-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-13-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-14-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-14-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-14-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-14-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-15-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-15-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-15-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-15-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-15-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-15-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-16-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-16-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-16-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-16-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-17-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-17-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-17-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-17-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-17-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-17-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-18-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-18-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-18-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-18-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-19-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-19-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-19-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-19-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-19-drzewo",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-19-drzewo"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 35,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 5,
+        "materials": [
+          {
+            "id": "deski",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 60,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-20-krzak",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-20-krzak"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 15,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 3,
+        "materials": [
+          {
+            "id": "sznurki",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 30,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    },
+    {
+      "id": "O8-X7-20-kamien",
+      "kind": "obstacle",
+      "systemId": "oczyszczanie",
+      "objectIds": [
+        "O8-X7-20-kamien"
+      ],
+      "level": 1,
+      "visibleFromLevel": 1,
+      "chapter": 0,
+      "cost": {
+        "coins": 25,
+        "xp": 0,
+        "materials": []
+      },
+      "reward": {
+        "coins": 0,
+        "xp": 4,
+        "materials": [
+          {
+            "id": "kamienie",
+            "amount": 1
+          }
+        ]
+      },
+      "durationSeconds": 45,
+      "earliestDay": 8,
+      "dependencies": [
+        "oczyszczanie"
+      ],
+      "requiresReadySystem": false,
+      "bedsAfterPurchase": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "tutorial-uprawa",
+      "systemId": "uprawa",
+      "earliestDay": 1,
+      "earliestActiveSeconds": 0,
+      "dependencies": [],
+      "level": 1,
+      "kind": "wprowadzenie_startu"
+    },
+    {
+      "id": "tutorial-stragan",
+      "systemId": "handel",
+      "earliestDay": 1,
+      "earliestActiveSeconds": 600,
+      "dependencies": [
+        "tutorial-uprawa"
+      ],
+      "level": 1,
+      "kind": "wprowadzenie_startu"
+    },
+    {
+      "id": "para-08",
+      "systemId": "rabaty",
+      "earliestDay": 3,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "tutorial-stragan"
+      ],
+      "level": 1,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "oczyszczanie",
+      "systemId": "oczyszczanie",
+      "earliestDay": 8,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-08"
+      ],
+      "level": 1,
+      "kind": "nowa_mechanika"
+    },
+    {
+      "id": "para-10",
+      "systemId": "rabaty",
+      "earliestDay": 10,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-08",
+        "oczyszczanie"
+      ],
+      "level": 4,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-12",
+      "systemId": "rabaty",
+      "earliestDay": 13,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-10"
+      ],
+      "level": 10,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-14",
+      "systemId": "rabaty",
+      "earliestDay": 16,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-12"
+      ],
+      "level": 13,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-16",
+      "systemId": "rabaty",
+      "earliestDay": 19,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-14"
+      ],
+      "level": 15,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-18",
+      "systemId": "rabaty",
+      "earliestDay": 22,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-16"
+      ],
+      "level": 17,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-20",
+      "systemId": "rabaty",
+      "earliestDay": 25,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-18"
+      ],
+      "level": 19,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-22",
+      "systemId": "rabaty",
+      "earliestDay": 28,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-20"
+      ],
+      "level": 21,
+      "kind": "zakup_infrastruktury"
+    },
+    {
+      "id": "para-24",
+      "systemId": "rabaty",
+      "earliestDay": 31,
+      "earliestActiveSeconds": 0,
+      "dependencies": [
+        "para-22"
+      ],
+      "level": 23,
+      "kind": "zakup_infrastruktury"
+    }
+  ]
+}
