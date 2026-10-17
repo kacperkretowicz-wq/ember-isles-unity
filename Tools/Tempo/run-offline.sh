@@ -26,7 +26,7 @@ S="$R/Assets/Scripts"
   awk '/^\[Serializable\]/{p=1} /^\/\/\/ <summary>/{p=0} p' "$S/GardenNeighborOrders.cs"
   awk '/^\[Serializable\]/{p=1} /^\/\/\/ <summary>/{p=0} p' "$S/GardenBouquets.cs"
 } > "$O/gen/GameData.cs"
-sources=(GardenEconomyModel GardenMapUnlocks GardenDecor GardenNeighborOrderRules GardenProgressionRules GardenProgressionSourceData GardenCultivationRules GardenCultivationClock GardenCropInventory GardenActionCommit GardenStall GardenStallDemand GardenTutorial GardenFirstDay EmberGardenRng GardenBouquetFlowerCatalog)
+sources=(GardenEconomyModel GardenMapUnlocks GardenDecor GardenDecorLayout GardenNeighborOrderRules GardenProgressionRules GardenProgressionSourceData GardenCultivationRules GardenCultivationClock GardenCropInventory GardenActionCommit GardenStall GardenStallDemand GardenTutorial GardenFirstDay EmberGardenRng GardenBouquetFlowerCatalog)
 files=(); for name in "${sources[@]}"; do files+=("$S/$name.cs"); done
 references=(); for file in "$REF"/*.dll; do references+=("-r:$file"); done
 "$D/dotnet" "$CSC" -nologo -nowarn:CS0649,CS0414,CS0169,CS8632 -langversion:latest -nostdlib -noconfig -debug:portable \

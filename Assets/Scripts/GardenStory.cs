@@ -82,7 +82,8 @@ public sealed class GardenStory : MonoBehaviour
         var task = chapter.tasks[index];
         if (!task.stateCheck) return garden.state.story.progress[index];
         // Only real, migrated state may satisfy a requirement. Wisdom points are not wisdom level.
-        int actual = task.kind == "plots" ? garden.beds?.Length ?? 0 : task.kind == "dew" ? garden.state.dew : task.kind=="wisdom"?garden.WisdomLevel:task.kind=="species"?garden.state.progression?.harvestedSpecies?.Length??0:0;
+        // „decor” = ozdoby stojące teraz w ogrodzie (GardenDecor.PlacedCount; schowane się nie liczą).
+        int actual = task.kind == "plots" ? garden.beds?.Length ?? 0 : task.kind == "dew" ? garden.state.dew : task.kind=="wisdom"?garden.WisdomLevel:task.kind=="species"?garden.state.progression?.harvestedSpecies?.Length??0:task.kind=="decor"?GardenDecor.PlacedCount(garden.state):0;
         return Mathf.Clamp(actual, 0, task.count);
     }
 

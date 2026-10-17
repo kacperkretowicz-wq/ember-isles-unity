@@ -2,21 +2,20 @@ using System;
 using System.Collections.Generic;
 
 // „Urządź” — dekoracje ogrodu (T26 + cel na monety po dworku, Kacper 16.10 23:40 pkt 8). Opis i ceny: Docs/Plan/MODEL_URZADZ.md.
-// Czysta logika bez UnityEngine (testy rdzenia liczą ją też poza Unity). Widok w świecie: GardenDecorView.
-// Źródło reguł stawiania: zamrożony bank JS ef5bec0 — src/core/garden/placement.js (siatka 1×1, obrysy domku, straganu, szklarni,
-// rabatek i drogi, reguła zasłaniania) i content.js (DECORATIONS: wymiary, wysokości, nazwy). Współrzędne gruntu (x, z) są te same,
-// co w GardenLayoutData i GardenNavigation.Ground — scena Unity została zaimportowana z tego układu.
+// Czysta logika bez UnityEngine (testy rdzenia liczą ją też poza Unity). Układ i rzut: GardenDecorLayout. Widok w świecie: GardenDecorView.
+// Źródło reguł stawiania: zamrożony bank JS ef5bec0 — src/core/garden/placement.js (siatka 1×1, obrysy, reguła zasłaniania)
+// i content.js (DECORATIONS: wymiary, wysokości, nazwy). Ceny i stopnie nie pochodzą z JS ani z makiet — strojenie na symulacji 7 dni.
 
 /// <summary>Jedna ozdoba w zapisie.</summary>
 [Serializable] public sealed class GardenDecorItem
 {
     public long id;
     public string type;
-    // Środek podstawy na siatce 1×1 (współrzędne gruntu). Ozdoba w schowku nie ma miejsca w ogrodzie.
+    // Środek podstawy na siatce 1×1 (współrzędne gruntu). Ozdoba w schowku nie stoi w ogrodzie (x, z = ostatnie miejsce).
     public float x, z;
     public int rot;
     public bool stored;
-    // Zapłacona cena (0 = prezent) i chwila zakupu.
+    // Zapłacona cena (0 = prezent) i chwila zakupu albo otrzymania.
     public int coins;
     public double boughtAtMs;
 }
@@ -50,6 +49,8 @@ public sealed class GardenDecorType
     public readonly float height;
     // Cień kontaktowy pod podstawą: wszystko, co wystaje nad trawę (płaska płytka ścieżki — bez cienia).
     public bool Shadow => height >= .15f;
+    // Prezent (pamiątka): nie ma go w sprzedaży, trafia do schowka.
+    public bool Gift => price <= 0;
     public GardenDecorType(string id, string name, string category, int w, int d, float height, int price, int level, string sprite, string source, string description)
     { this.id = id; this.name = name; this.category = category; this.w = w; this.d = d; this.height = height; this.price = price; this.level = level; this.sprite = sprite; this.source = source; this.description = description; }
 }
@@ -82,185 +83,49 @@ public readonly struct GardenDecorResult
     public static GardenDecorResult Fail(string message) => new GardenDecorResult(false, message);
 }
 
-/// <summary>Prostokąt podstawy na gruncie (x, z) z wysokością bryły.</summary>
-public readonly struct GardenDecorRect
-{
-    public readonly double x0, x1, z0, z1, h;
-    public GardenDecorRect(double x0, double x1, double z0, double z1, double h = 0) { this.x0 = x0; this.x1 = x1; this.z0 = z0; this.z1 = z1; this.h = h; }
-    public bool Overlaps(GardenDecorRect other, double pad = 0) => x0 < other.x1 + pad && x1 > other.x0 - pad && z0 < other.z1 + pad && z1 > other.z0 - pad;
-    public double CenterX => (x0 + x1) / 2;
-    public double CenterZ => (z0 + z1) / 2;
-}
-
-/// <summary>
-/// Układ działki dla stawiania (port placement.js @ef5bec0): obrys posiadłości, stałe obiekty, droga i rabatki.
-/// Default = układ obecnej sceny i symulatora. Widok może dołożyć przeszkody sceny (drzewa, studnia, stół Basi) przez AddObstacle.
-/// Scena W1/W2 (mapa v3) dostarczy własny układ przez ten sam kontrakt (MODEL_URZADZ.md §6).
-/// </summary>
-public sealed class GardenDecorLayout
-{
-    // content.js @ef5bec0: PROPERTY, HOUSE, STALL, GREENHOUSE, ROAD, PLOT_SLOTS; placement.js: PLOT_HALF, marginesy obrysów.
-    public const double PropertyRx = 17, PropertyRz = 14.5, PropertyCorner = 4.5, FenceMargin = 1.04;
-    public const double PlotHalf = 1.15, PlotSpacing = 2.7;
-    public static readonly GardenDecorRect House = new GardenDecorRect(-8.6 - 2.3 - .4, -8.6 + 2.3 + .4, -8.2 - 1.9, -8.2 + 1.9 + 1.7, 4.3); // z gankiem i schodami
-    public static readonly GardenDecorRect Stall = new GardenDecorRect(-12.6 - .9 - .4, -12.6 + .9 + .4, 11.8 - 1.6 - .4, 11.8 + 1.6 + .4, 2.2);
-    // Szklarnia L1 (fundament z planu v3): miejsce zarezerwowane od startu, żeby zakup szklarni nie trafił na ozdobę.
-    public static readonly GardenDecorRect Greenhouse = new GardenDecorRect(.6, 6.1, -14.2, -8.4, 3.2);
-    public static readonly double[][] Road = { new[] { -10.5, 14.6 }, new[] { -9.7, 10.5 }, new[] { -9.6, 4.0 }, new[] { -9.7, -2.0 }, new[] { -9.7, -4.2 } };
-    public const int ReservedPlots = 24;
-
-    readonly List<(GardenDecorRect rect, string message)> obstacles = new List<(GardenDecorRect, string)>();
-    static List<(double x, double z)> roadCells;
-
-    public static GardenDecorLayout Default => new GardenDecorLayout();
-
-    /// <summary>Dodatkowa przeszkoda sceny (np. drzewo, studnia, stół Basi) z komunikatem dla gracza.</summary>
-    public GardenDecorLayout AddObstacle(GardenDecorRect rect, string message) { obstacles.Add((rect, message)); return this; }
-    public int ObstacleCount => obstacles.Count;
-
-    public static (double x, double z) PlotSlot(int index)
-    {
-        // PLOT_SLOTS @ef5bec0: 6 na start (blok 3×2), kolejne pary wokół — kolumna c, rząd r.
-        int[,] cr = { { 1, 0 }, { 2, 0 }, { 3, 0 }, { 1, 1 }, { 2, 1 }, { 3, 1 }, { 0, 0 }, { 4, 0 }, { 0, 1 }, { 4, 1 }, { 1, 2 }, { 2, 2 }, { 3, 2 }, { 0, 2 }, { 4, 2 }, { 2, 3 },
-            { 1, 3 }, { 3, 3 }, { 0, 3 }, { 4, 3 }, { 5, 0 }, { 5, 1 }, { 5, 2 }, { 5, 3 } };
-        return (-6.75 + cr[index, 0] * PlotSpacing, -3.2 + cr[index, 1] * PlotSpacing);
-    }
-    public static GardenDecorRect PlotRect(int index) { var s = PlotSlot(index); return new GardenDecorRect(s.x - PlotHalf, s.x + PlotHalf, s.z - PlotHalf, s.z + PlotHalf, 1.2); }
-
-    public static bool IsGardenLand(double x, double z)
-    {
-        double ax = Math.Abs(x), az = Math.Abs(z);
-        if (ax > PropertyRx || az > PropertyRz) return false;
-        double dx = ax - (PropertyRx - PropertyCorner), dz = az - (PropertyRz - PropertyCorner);
-        if (dx <= 0 || dz <= 0) return true;
-        return dx * dx + dz * dz <= PropertyCorner * PropertyCorner;
-    }
-
-    // Pola drogi (środki 1×1) — tak jak roadCells() w placement.js: nic na drodze, klienci mają którędy iść.
-    public static IReadOnlyList<(double x, double z)> RoadCells
-    {
-        get
-        {
-            if (roadCells != null) return roadCells;
-            var cells = new List<(double x, double z)>(); var seen = new HashSet<(double, double)>();
-            for (int i = 0; i < Road.Length - 1; i++)
-            {
-                double ax = Road[i][0], az = Road[i][1], bx = Road[i + 1][0], bz = Road[i + 1][1];
-                int n = (int)Math.Ceiling(Math.Sqrt((bx - ax) * (bx - ax) + (bz - az) * (bz - az)) * 2);
-                for (int k = 0; k <= n; k++)
-                {
-                    double t = (double)k / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
-                    var cell = (Math.Floor(x) + .5, Math.Floor(z) + .5);
-                    if (seen.Add(cell)) cells.Add(cell);
-                }
-            }
-            return roadCells = cells;
-        }
-    }
-
-    // ---------- rzut kamery (placement.js: azymut 0,76, elewacja 0,72 — te same stałe co GardenNavigation) ----------
-    const double Azimuth = .76, Elevation = .72;
-    static readonly double SinA = Math.Sin(Azimuth), CosA = Math.Cos(Azimuth), SinE = Math.Sin(Elevation), CosE = Math.Cos(Elevation);
-    static double ScreenX(double x, double z) => x * CosA - z * SinA;
-    static double ScreenY(double x, double y, double z) => y * CosE - (x * SinA + z * CosA) * SinE;
-    static double Depth(double x, double z) => x * SinA + z * CosA;
-    static (double x0, double x1, double y0, double y1) ScreenBox(GardenDecorRect r)
-    {
-        double x0 = double.MaxValue, x1 = double.MinValue, y0 = double.MaxValue, y1 = double.MinValue;
-        foreach (var (x, z) in new[] { (r.x0, r.z0), (r.x1, r.z0), (r.x0, r.z1), (r.x1, r.z1) })
-        {
-            double sx = ScreenX(x, z); x0 = Math.Min(x0, sx); x1 = Math.Max(x1, sx);
-            foreach (double y in new[] { 0, r.h }) { double sy = ScreenY(x, y, z); y0 = Math.Min(y0, sy); y1 = Math.Max(y1, sy); }
-        }
-        return (x0, x1, y0, y1);
-    }
-    // Czy bryła zasłania cel z punktu widzenia kamery (stoi bliżej kamery i nachodzi na jego rzut; cel pomniejszony o 18%).
-    public static bool Occludes(GardenDecorRect obj, GardenDecorRect target, double shrink = .18)
-    {
-        if (!(obj.h > 0) || Depth(obj.CenterX, obj.CenterZ) <= Depth(target.CenterX, target.CenterZ)) return false;
-        var a = ScreenBox(obj); var b = ScreenBox(target);
-        double mx = (b.x1 - b.x0) * shrink, my = (b.y1 - b.y0) * shrink;
-        return a.x0 < b.x1 - mx && a.x1 > b.x0 + mx && a.y0 < b.y1 - my && a.y1 > b.y0 + my;
-    }
-
-    /// <summary>Dlaczego nie można postawić (krótki tekst do panelu) albo null = można. ignoreId: przestawiana ozdoba.</summary>
-    public string PlacementError(UnityGardenSave save, GardenDecorType type, double x, double z, int rot, long ignoreId = 0)
-    {
-        if (type == null) return "Nie ma takiej ozdoby.";
-        if (double.IsNaN(x) || double.IsNaN(z) || double.IsInfinity(x) || double.IsInfinity(z)) return "Nie ma takiego miejsca.";
-        if (rot < 0 || rot > 3) return "Nie można tak obrócić.";
-        var rect = GardenDecor.Rect(type, x, z, rot);
-        foreach (var (cx, cz) in new[] { (rect.x0, rect.z0), (rect.x1, rect.z0), (rect.x0, rect.z1), (rect.x1, rect.z1) })
-            if (!IsGardenLand(cx * FenceMargin, cz * FenceMargin)) return "Za blisko płotu.";
-        if (rect.Overlaps(House, .2)) return "Tu stoi domek.";
-        if (rect.Overlaps(Stall, .1)) return "Tu stoi stragan.";
-        if (rect.Overlaps(Greenhouse, .2)) return "Tu stanie szklarnia.";
-        int beds = Math.Max(0, Math.Min(ReservedPlots, save?.plants?.Length ?? 0));
-        for (int i = 0; i < ReservedPlots; i++) if (rect.Overlaps(PlotRect(i), .1)) return i < beds ? "Tu jest rabatka." : "Tu będzie rabatka.";
-        foreach (var (rx, rz) in RoadCells) if (rect.Overlaps(new GardenDecorRect(rx - .5, rx + .5, rz - .5, rz + .5))) return "Tu biegnie droga.";
-        foreach (var (obstacle, message) in obstacles) if (rect.Overlaps(obstacle)) return message;
-        foreach (var other in save?.decor?.items ?? Array.Empty<GardenDecorItem>())
-        {
-            if (other == null || other.id == ignoreId || other.stored) continue;
-            var otherType = GardenDecor.Find(other.type);
-            if (rect.Overlaps(otherType == null ? new GardenDecorRect(other.x - .5, other.x + .5, other.z - .5, other.z + .5) : GardenDecor.Rect(otherType, other.x, other.z, other.rot)))
-                return "Tu stoi: " + (otherType?.name ?? "ozdoba") + ".";
-        }
-        // Widoczność (placement.js occlusionError): niskie nie zasłaniają nic; do 1,6 j. pilnują domku; wyższe — też rabatek i straganu.
-        if (rect.h >= 1.0)
-        {
-            if (Occludes(rect, House)) return "Zasłoniłoby domek. Przesuń w bok albo dalej.";
-            if (rect.h >= 1.6)
-            {
-                for (int i = 0; i < beds; i++) if (Occludes(rect, PlotRect(i))) return "Zasłoniłoby rabatkę. Przesuń w bok albo dalej.";
-                if (Occludes(rect, Stall)) return "Zasłoniłoby stragan. Przesuń w bok albo dalej.";
-            }
-        }
-        return null;
-    }
-}
-
-/// <summary>Reguły „Urządź”: katalog, karty z kłódką, podgląd, zakup, przestawianie, schowek, jeden krok cofnięcia.</summary>
+/// <summary>Reguły „Urządź”: katalog, karty z kłódką, podgląd, zakup, przestawianie, schowek, jeden krok cofnięcia, prezenty.</summary>
 public static class GardenDecor
 {
     public const int Version = 1;
     public const string Buy = "buy", Move = "move", StoreKind = "store", Place = "place";
-    // Szuflada pokazuje kłódkę z progiem najwyżej tyle stopni wcześniej (HAYDAY_ZASADY 32: „wcześniej jako zablokowane, nie wszystko naraz”).
+    // Szuflada pokazuje kłódkę z progiem najwyżej tyle stopni wcześniej (HAYDAY_ZASADY: „wcześniej jako zablokowane, nie wszystko naraz”).
     public const int SignLead = 2;
-    // „Urządź” otwiera się ze stopniem pierwszych ozdób (karta w doku z kłódką do tego czasu).
-    public static int OpensAtLevel { get { int min = int.MaxValue; foreach (var t in Catalog) if (t.price > 0) min = Math.Min(min, t.level); return min; } }
-    public const string Categories = "Donice, Płotki i ścieżki, Latarnie, Ławki i stoły, Kwiaty i krzewy, Ozdoby";
+    // „Urządź” otwiera się ze stopniem pierwszych ozdób (do tego czasu wejście w doku z kłódką).
+    public static int OpensAtLevel { get { int min = int.MaxValue; foreach (var t in Catalog) if (!t.Gift) min = Math.Min(min, t.level); return min; } }
+    public static readonly string[] Categories = { "Donice", "Płotki i ścieżki", "Latarnie", "Ławki i stoły", "Kwiaty i krzewy", "Ozdoby" };
 
     const string Props = "Assets/ImportedEmber/Inbox/Props/";
     const string Js = "JS ef5bec0 DECORATIONS: ";
 
-    // Katalog 1.0 (MODEL_URZADZ.md §3). Ceny i stopnie: strojenie T24 na symulacji 7 dni (CoreDecorSimulationTests) — nie liczby z makiet.
-    // Wymiary i wysokości: content.js @ef5bec0; nowe pozycje (bez odpowiednika w JS) — wymiary z obrysu sprite'a.
+    // Katalog 1.0 (MODEL_URZADZ.md §3). Ceny i stopnie: strojenie na symulacji 7 dni (CoreDecorSimulationTests) — nie liczby z makiet.
+    // Wymiary i wysokości: content.js @ef5bec0; pozycje bez odpowiednika w JS — wymiary z obrysu sprite'a (96 px = 1 pole siatki).
     public static readonly GardenDecorType[] Catalog =
     {
         new GardenDecorType("path", "Ścieżka", "Płotki i ścieżki", 1, 1, .06f, 10, 2, Props + "w7-or-1-path-default_2x-e1e529d9052d.png", Js + "path 1×1, h 0,06, cena 3", "Kamienna płytka. Poprowadź ją między rabatkami."),
         new GardenDecorType("fence", "Zielony płotek", "Płotki i ścieżki", 1, 1, .8f, 15, 2, Props + "w7-or-1-fence-sage_2x-180c6f64248d.png", Js + "fence 1×1, h 0,8, cena 6", "Niski płotek. Stawiaj bok w bok."),
-        new GardenDecorType("planter", "Donica z pelargonią", "Donice", 1, 1, .9f, 40, 2, Props + "w7-or-1-planter-default_2x-55899c0bfe42.png", Js + "planter 1×1, h 0,9, cena 12", "Terakotowa donica z różową pelargonią."),
         new GardenDecorType("stone", "Kamień", "Ozdoby", 1, 1, .6f, 25, 2, Props + "w7-or-2-stone-default_2x-862f5cb79cfc.png", Js + "stone 1×1, h 0,6, cena 5", "Omszały głaz. Dobrze wygląda obok lawendy."),
+        new GardenDecorType("planter", "Donica z pelargonią", "Donice", 1, 1, .9f, 40, 2, Props + "w7-or-1-planter-default_2x-55899c0bfe42.png", Js + "planter 1×1, h 0,9, cena 12", "Terakotowa donica z różową pelargonią."),
         new GardenDecorType("fence_wood", "Drewniany płotek", "Płotki i ścieżki", 1, 1, .8f, 20, 3, Props + "a2-04-fence_2x-096d3c46cfdf.png", "nowa pozycja (wariant płotka)", "Płotek z sosnowych sztachet."),
         new GardenDecorType("clover", "Kępka koniczyny", "Kwiaty i krzewy", 1, 1, .4f, 30, 3, Props + "bd-clover_2x-d0b22a47f464.png", "nowa pozycja", "Niska kępka z białymi główkami."),
         new GardenDecorType("planter_sage", "Zielona donica z białą pelargonią", "Donice", 1, 1, .9f, 50, 3, Props + "w7-or-1-planter-sage_2x-6393290b635e.png", Js + "planter (wariant sage)", "Zielona donica, białe kwiaty."),
-        new GardenDecorType("chair", "Krzesło ogrodowe", "Ławki i stoły", 1, 1, 1f, 60, 3, Props + "a2-04-chair_2x-33ee8a03731f.png", "nowa pozycja", "Drewniane krzesło na herbatę w cieniu."),
+        new GardenDecorType("chair", "Krzesło ogrodowe", "Ławki i stoły", 1, 1, 1f, 60, 4, Props + "a2-04-chair_2x-33ee8a03731f.png", "nowa pozycja", "Drewniane krzesło na herbatę w cieniu."),
         new GardenDecorType("flower_pot", "Donica z zawilcami", "Donice", 1, 1, 1f, 70, 4, Props + "w7-or-1-specimen-default_2x-e596f30590c0.png", "nowa pozycja (sprite donicy z okazem)", "Terakotowa donica z różowymi zawilcami."),
-        new GardenDecorType("meadow_cool", "Łączka chabrowa", "Kwiaty i krzewy", 1, 1, .6f, 90, 4, Props + "bd-meadow-cool_2x-1cf639d77280.png", "nowa pozycja", "Chabry i dzwonki w kępie trawy."),
-        new GardenDecorType("lantern", "Latarenka", "Latarnie", 1, 1, 1.45f, 120, 4, Props + "w7-or-2-lantern-default_2x-2cc885b07b92.png", Js + "lantern 1×1, h 1,45, cena 45", "Wieczorem daje ciepłe światło."),
+        new GardenDecorType("meadow_cool", "Łączka chabrowa", "Kwiaty i krzewy", 1, 1, .6f, 90, 5, Props + "bd-meadow-cool_2x-1cf639d77280.png", "nowa pozycja", "Chabry i dzwonki w kępie trawy."),
         new GardenDecorType("small_table", "Mały stolik", "Ławki i stoły", 1, 1, .9f, 90, 5, Props + "a2-04-table_2x-960864739ab4.png", "nowa pozycja", "Stolik na konewkę albo dzbanek."),
-        new GardenDecorType("meadow_warm", "Łączka słoneczna", "Kwiaty i krzewy", 1, 1, .6f, 90, 5, Props + "bd-meadow-warm_2x-2b9d371aaaae.png", "nowa pozycja", "Jaskry i koniczyna czerwona w kępie trawy."),
-        new GardenDecorType("round_bush", "Krzew kulisty", "Kwiaty i krzewy", 1, 1, 1f, 110, 5, Props + "a2-04-round_2x-3065275b0ba6.png", "nowa pozycja", "Gęsty, przycięty w kulę krzew."),
-        new GardenDecorType("bench", "Zielona ławka", "Ławki i stoły", 2, 1, .95f, 150, 5, Props + "w7-or-1-bench-sage_2x-e22a7c27d18f.png", Js + "bench 2×1, h 0,95, cena 15", "Miejsce, żeby usiąść i popatrzeć na kwiaty."),
         new GardenDecorType("flower_pot_sage", "Zielona donica z białymi zawilcami", "Donice", 1, 1, 1f, 80, 6, Props + "w7-or-1-specimen-sage_2x-197b6d7be343.png", "nowa pozycja (sprite donicy z okazem)", "Zielona donica, białe zawilce."),
-        new GardenDecorType("flowering_bush", "Kwitnący krzew", "Kwiaty i krzewy", 1, 1, .8f, 130, 6, Props + "a2-04-flowering_2x-5eea8df187be.png", "nowa pozycja", "Krzew obsypany drobnymi białymi kwiatami."),
-        new GardenDecorType("lantern_sage", "Zielona latarenka", "Latarnie", 1, 1, 1.45f, 140, 6, Props + "w7-or-2-lantern-sage_2x-3520f85b9f6e.png", Js + "lantern (wariant sage)", "Zielona latarenka, ciepłe światło wieczorem."),
-        new GardenDecorType("feeder", "Karmnik", "Ozdoby", 1, 1, 1.4f, 180, 6, Props + "w7-or-2-feeder-default_2x-54aba6cf4e51.png", Js + "feeder 1×1, h 1,4, cena 40", "Przyciąga ptaki. Warto mieć w zasięgu wzroku."),
+        new GardenDecorType("meadow_warm", "Łączka słoneczna", "Kwiaty i krzewy", 1, 1, .6f, 90, 6, Props + "bd-meadow-warm_2x-2b9d371aaaae.png", "nowa pozycja", "Jaskry i koniczyna czerwona w kępie trawy."),
+        new GardenDecorType("round_bush", "Krzew kulisty", "Kwiaty i krzewy", 1, 1, 1f, 110, 6, Props + "a2-04-round_2x-3065275b0ba6.png", "nowa pozycja", "Gęsty, przycięty w kulę krzew."),
+        new GardenDecorType("lantern", "Latarenka", "Latarnie", 1, 1, 1.45f, 120, 6, Props + "w7-or-2-lantern-default_2x-2cc885b07b92.png", Js + "lantern 1×1, h 1,45, cena 45", "Wieczorem daje ciepłe światło."),
+        new GardenDecorType("bench", "Zielona ławka", "Ławki i stoły", 2, 1, .95f, 150, 6, Props + "w7-or-1-bench-sage_2x-e22a7c27d18f.png", Js + "bench 2×1, h 0,95, cena 15", "Miejsce, żeby usiąść i popatrzeć na kwiaty."),
+        new GardenDecorType("flowering_bush", "Kwitnący krzew", "Kwiaty i krzewy", 1, 1, .8f, 130, 7, Props + "a2-04-flowering_2x-5eea8df187be.png", "nowa pozycja", "Krzew obsypany drobnymi białymi kwiatami."),
+        new GardenDecorType("lantern_sage", "Zielona latarenka", "Latarnie", 1, 1, 1.45f, 140, 7, Props + "w7-or-2-lantern-sage_2x-3520f85b9f6e.png", Js + "lantern (wariant sage)", "Zielona latarenka, ciepłe światło wieczorem."),
         new GardenDecorType("hedge", "Żywopłot", "Kwiaty i krzewy", 2, 1, .6f, 160, 7, Props + "a2-04-long_2x-3fef2faf3d43.png", "nowa pozycja", "Niski żywopłot. Dobrze oddziela kąciki ogrodu."),
-        new GardenDecorType("table", "Stolik", "Ławki i stoły", 2, 2, .95f, 240, 7, Props + "w7-or-2-table-default_2x-d42b2ba4632c.png", Js + "table 2×2, h 0,95, cena 70", "Ogrodowy stolik na herbatę."),
+        new GardenDecorType("feeder", "Karmnik", "Ozdoby", 1, 1, 1.4f, 180, 7, Props + "w7-or-2-feeder-default_2x-54aba6cf4e51.png", Js + "feeder 1×1, h 1,4, cena 40", "Przyciąga ptaki. Warto mieć w zasięgu wzroku."),
+        new GardenDecorType("table", "Stolik", "Ławki i stoły", 2, 2, .95f, 240, 8, Props + "w7-or-2-table-default_2x-d42b2ba4632c.png", Js + "table 2×2, h 0,95, cena 70", "Ogrodowy stolik na herbatę."),
         new GardenDecorType("pond", "Oczko wodne", "Ozdoby", 2, 2, .2f, 600, 8, Props + "w7-or-2-pond-default_2x-3644fc1782f2.png", Js + "pond 2×2, h 0,2, cena 220", "Małe oczko z liliami. Lubią je żaby i ważki."),
         new GardenDecorType("pergola", "Pergola z różami", "Ozdoby", 2, 2, 2.3f, 900, 9, Props + "w7-or-2-pergola-default_2x-22a4c9580197.png", Js + "pergola 2×2, h 2,3, cena 360", "Drewniana pergola z pnącą różą. Ozdoba całego ogrodu."),
+        // Prezent Haliny za 3. prośbę (GardenNeighborOrderRules.GiftFor). Nie ma go w sprzedaży.
+        new GardenDecorType("can", "Ozdobna konewka", "Ozdoby", 1, 1, .55f, 0, 1, Props + "w7-or-1-can-default_2x-a1bfad270f88.png", Js + "can 1×1, h 0,55 (prezent)", "Ozdobna konewka od Haliny. Ta do podlewania jest zawsze pod ręką."),
     };
 
     static Dictionary<string, GardenDecorType> byId;
@@ -271,6 +136,7 @@ public static class GardenDecor
         return byId.TryGetValue(id, out var type) ? type : null;
     }
 
+    /// <summary>Domena w zapisie. Pierwsze utworzenie przenosi do schowka prezenty Haliny zapisane przed „Urządź” (neighborOrders.giftIds).</summary>
     public static void Ensure(UnityGardenSave save)
     {
         if (save == null) throw new ArgumentNullException(nameof(save));
@@ -279,7 +145,9 @@ public static class GardenDecor
         save.decor.undo ??= new GardenDecorUndo();
         save.decor.undo.kind ??= "";
         if (save.decor.nextId < 1) save.decor.nextId = 1;
+        if (save.decor.initialized) return;
         save.decor.initialized = true;
+        foreach (string gift in save.neighborOrders?.giftIds ?? Array.Empty<string>()) AddGift(save, gift, 0);
     }
 
     // ---------- siatka ----------
@@ -301,22 +169,26 @@ public static class GardenDecor
 
     // ---------- karty z kłódką ----------
     static int Level(UnityGardenSave save) => GardenProgressionRules.Wisdom(GardenProgressionRules.TotalPoints(save)).level;
-    public static int Owned(UnityGardenSave save, string type) { int n = 0; foreach (var item in save?.decor?.items ?? Array.Empty<GardenDecorItem>()) if (item != null && item.type == type) n++; return n; }
-    public static int PlacedCount(UnityGardenSave save) { int n = 0; foreach (var item in save?.decor?.items ?? Array.Empty<GardenDecorItem>()) if (item != null && !item.stored) n++; return n; }
-    public static int StoredCount(UnityGardenSave save) { int n = 0; foreach (var item in save?.decor?.items ?? Array.Empty<GardenDecorItem>()) if (item != null && item.stored) n++; return n; }
+    static IEnumerable<GardenDecorItem> Items(UnityGardenSave save) { foreach (var item in save?.decor?.items ?? Array.Empty<GardenDecorItem>()) if (item != null) yield return item; }
+    public static int Owned(UnityGardenSave save, string type) { int n = 0; foreach (var item in Items(save)) if (item.type == type) n++; return n; }
+    public static int PlacedCount(UnityGardenSave save) { int n = 0; foreach (var item in Items(save)) if (!item.stored && Find(item.type) != null) n++; return n; }
+    public static int StoredCount(UnityGardenSave save) { int n = 0; foreach (var item in Items(save)) if (item.stored) n++; return n; }
+    public static GardenDecorItem[] Placed(UnityGardenSave save) { var list = new List<GardenDecorItem>(); foreach (var item in Items(save)) if (!item.stored && Find(item.type) != null) list.Add(item); return list.ToArray(); }
+    public static GardenDecorItem[] Stored(UnityGardenSave save) { var list = new List<GardenDecorItem>(); foreach (var item in Items(save)) if (item.stored && Find(item.type) != null) list.Add(item); return list.ToArray(); }
+    public static bool IsOpen(UnityGardenSave save) => Level(save) >= OpensAtLevel;
 
     public static GardenDecorCard Card(UnityGardenSave save, GardenDecorType type)
     {
         int level = Level(save), owned = Owned(save, type.id), placed = 0;
-        foreach (var item in save?.decor?.items ?? Array.Empty<GardenDecorItem>()) if (item != null && item.type == type.id && !item.stored) placed++;
-        if (type.price <= 0) return new GardenDecorCard(type, GardenDecorCardState.Hidden, "Pamiątka", false, owned, placed);
+        foreach (var item in Items(save)) if (item.type == type.id && !item.stored) placed++;
+        if (type.Gift) return new GardenDecorCard(type, GardenDecorCardState.Hidden, "Prezent", false, owned, placed);
         if (level >= type.level) return new GardenDecorCard(type, GardenDecorCardState.Buyable, type.price + " monet", save != null && save.coins >= type.price, owned, placed);
         // Kłódka z progiem pojawia się najwyżej SignLead stopni przed odblokowaniem; dalsze pozycje są jeszcze niewidoczne.
         if (type.level - level <= SignLead) return new GardenDecorCard(type, GardenDecorCardState.Locked, "Od stopnia " + type.level, false, owned, placed);
         return new GardenDecorCard(type, GardenDecorCardState.Hidden, "", false, owned, placed);
     }
 
-    /// <summary>Karty szuflady w kolejności katalogu (bez ukrytych).</summary>
+    /// <summary>Karty szuflady w kolejności katalogu (bez ukrytych i bez prezentów — te są w schowku).</summary>
     public static GardenDecorCard[] Cards(UnityGardenSave save)
     {
         var list = new List<GardenDecorCard>();
@@ -324,12 +196,12 @@ public static class GardenDecor
         return list.ToArray();
     }
 
-    /// <summary>Cel na monety (do „bez celu” w symulacji i do Haliny): suma cen pozycji, których gracz jeszcze nie ma,
-    /// dostępnych teraz albo w ciągu SignLead stopni (z kłódką). Każda pozycja raz — powtórki płotków nie są nowym celem.</summary>
+    /// <summary>Cel na monety (miara „bez celu” w symulacji): suma cen pozycji, których gracz jeszcze nie ma, dostępnych teraz
+    /// albo w ciągu SignLead stopni (z kłódką). Każda pozycja raz — kolejny płotek nie jest nowym celem.</summary>
     public static int TargetsInReach(UnityGardenSave save)
     {
         int level = Level(save), total = 0;
-        foreach (var type in Catalog) if (type.price > 0 && type.level <= level + SignLead && Owned(save, type.id) == 0) total += type.price;
+        foreach (var type in Catalog) if (!type.Gift && type.level <= level + SignLead && Owned(save, type.id) == 0) total += type.price;
         return total;
     }
 
@@ -350,7 +222,7 @@ public static class GardenDecor
         if (save == null) return GardenDecorResult.Fail("Brak zapisu.");
         Ensure(save);
         var type = Find(typeId);
-        if (type == null || type.price <= 0) return GardenDecorResult.Fail("Tej ozdoby nie ma w sprzedaży.");
+        if (type == null || type.Gift) return GardenDecorResult.Fail("Tej ozdoby nie ma w sprzedaży.");
         if (!GardenCultivationClock.ValidTimestamp(nowMs)) return GardenDecorResult.Fail("Zegar gry jest niepoprawny.");
         if (Level(save) < type.level) return GardenDecorResult.Fail(type.name + ": od stopnia " + type.level + " Mądrości.");
         if (save.coins < type.price) return GardenDecorResult.Fail("Brakuje monet: " + type.name + " kosztuje " + type.price + ".");
@@ -371,13 +243,13 @@ public static class GardenDecor
         if (save == null) return GardenDecorResult.Fail("Brak zapisu.");
         Ensure(save);
         var item = Item(save, id);
-        if (item == null) return GardenDecorResult.Fail("Nie ma takiej ozdoby.");
+        if (item == null || Find(item.type) == null) return GardenDecorResult.Fail("Nie ma takiej ozdoby.");
         var preview = Preview(save, item.type, x, z, rot, layout, id);
         if (!preview.ok) return preview;
-        var undo = new GardenDecorUndo { kind = item.stored ? Place : Move, id = id, x = item.x, z = item.z, rot = item.rot, stored = item.stored, atMs = 0 };
+        var undo = new GardenDecorUndo { kind = item.stored ? Place : Move, id = id, x = item.x, z = item.z, rot = item.rot, stored = item.stored };
         item.x = preview.x; item.z = preview.z; item.rot = rot; item.stored = false;
         save.decor.undo = undo;
-        return new GardenDecorResult(true, (undo.kind == Place ? "Postawiono: " : "Przestawiono: ") + Find(item.type)?.name + ".", id, 0, item.x, item.z, rot);
+        return new GardenDecorResult(true, (undo.kind == Place ? "Postawiono: " : "Przestawiono: ") + Find(item.type).name + ".", id, 0, item.x, item.z, rot);
     }
 
     /// <summary>Schowaj ozdobę do schowka „Urządź” — bezpłatnie, bez odkupywania.</summary>
@@ -390,7 +262,7 @@ public static class GardenDecor
         if (item.stored) return GardenDecorResult.Fail("Ta ozdoba jest już w schowku.");
         save.decor.undo = new GardenDecorUndo { kind = StoreKind, id = id, x = item.x, z = item.z, rot = item.rot, stored = false };
         item.stored = true;
-        return new GardenDecorResult(true, "Schowano: " + Find(item.type)?.name + ".", id);
+        return new GardenDecorResult(true, "Schowano: " + (Find(item.type)?.name ?? "ozdoba") + ".", id);
     }
 
     /// <summary>Jeden krok cofnięcia: zakup (zwrot monet), przestawienie, schowanie albo postawienie ze schowka.</summary>
@@ -402,26 +274,35 @@ public static class GardenDecor
         if (string.IsNullOrEmpty(undo.kind)) return GardenDecorResult.Fail("Nie ma czego cofnąć.");
         var item = Item(save, undo.id);
         if (item == null) { save.decor.undo = new GardenDecorUndo(); return GardenDecorResult.Fail("Tej ozdoby już nie ma."); }
+        string name = Find(item.type)?.name ?? "ozdoba";
         if (undo.kind == Buy)
         {
-            if (item.stored || item.x != undo.x || item.z != undo.z) return GardenDecorResult.Fail("Ozdoba zmieniła miejsce od zakupu.");
+            if (item.stored || item.x != undo.x || item.z != undo.z || item.rot != undo.rot) return GardenDecorResult.Fail("Ozdoba zmieniła miejsce od zakupu.");
             if (undo.coins > int.MaxValue - save.coins) return GardenDecorResult.Fail("Licznik monet jest pełny.");
             Remove(save, item.id);
             save.coins += undo.coins;
             save.decor.undo = new GardenDecorUndo();
-            return new GardenDecorResult(true, "Cofnięto zakup: " + Find(item.type)?.name + " (+" + undo.coins + " monet).", item.id, -undo.coins);
+            return new GardenDecorResult(true, "Cofnięto zakup: " + name + " (+" + undo.coins + " monet).", item.id, -undo.coins);
         }
         if (undo.stored)
         {
             item.stored = true;
             save.decor.undo = new GardenDecorUndo();
-            return new GardenDecorResult(true, "Ozdoba wróciła do schowka.", item.id);
+            return new GardenDecorResult(true, name + " wraca do schowka.", item.id);
         }
         string error = (layout ?? GardenDecorLayout.Default).PlacementError(save, Find(item.type), undo.x, undo.z, undo.rot, item.id);
         if (error != null) return GardenDecorResult.Fail("Poprzednie miejsce jest zajęte. " + error);
         item.x = undo.x; item.z = undo.z; item.rot = undo.rot; item.stored = false;
         save.decor.undo = new GardenDecorUndo();
-        return new GardenDecorResult(true, "Cofnięto.", item.id, 0, item.x, item.z, item.rot);
+        return new GardenDecorResult(true, "Cofnięto: " + name + ".", item.id, 0, item.x, item.z, item.rot);
+    }
+
+    /// <summary>Koniec trybu „Urządź” (zamknięcie szuflady, nowe uruchomienie gry): zakupy i ruchy są utrwalone, krok cofnięcia znika.</summary>
+    public static bool EndSession(UnityGardenSave save)
+    {
+        if (save?.decor?.undo == null || string.IsNullOrEmpty(save.decor.undo.kind)) return false;
+        save.decor.undo = new GardenDecorUndo();
+        return true;
     }
 
     /// <summary>Bezpieczne miejsce obok wskazanego punktu (spirala jak findFreeSpot w placement.js) albo null.</summary>
@@ -455,6 +336,14 @@ public static class GardenDecor
         return moved;
     }
 
+    /// <summary>Prezent (np. od Haliny) trafia do schowka: bez monet, bez kroku cofnięcia. Nieznany typ = false.</summary>
+    public static bool AddGift(UnityGardenSave save, string typeId, double nowMs)
+    {
+        if (save?.decor == null || Find(typeId) == null || save.decor.nextId >= long.MaxValue) return false;
+        Append(save, new GardenDecorItem { id = save.decor.nextId++, type = typeId, stored = true, coins = 0, boughtAtMs = GardenCultivationClock.ValidTimestamp(nowMs) ? nowMs : 0 });
+        return true;
+    }
+
     /// <summary>Kontrakt zapisu (schema ≥ 7): poprawne id, typy, obroty, położenia i krok cofnięcia. Nieznane typy (nowszy katalog) zostają.</summary>
     public static string Invalid(GardenDecorState decor)
     {
@@ -470,11 +359,11 @@ public static class GardenDecor
         }
         string kind = decor.undo.kind ?? "";
         if (kind != "" && kind != Buy && kind != Move && kind != StoreKind && kind != Place) return "Invalid decor undo.";
-        if (decor.undo.coins < 0) return "Invalid decor undo.";
+        if (decor.undo.coins < 0 || float.IsNaN(decor.undo.x) || float.IsNaN(decor.undo.z) || decor.undo.rot < 0 || decor.undo.rot > 3) return "Invalid decor undo.";
         return null;
     }
 
-    static GardenDecorItem Item(UnityGardenSave save, long id) { foreach (var item in save.decor.items) if (item != null && item.id == id) return item; return null; }
+    static GardenDecorItem Item(UnityGardenSave save, long id) { foreach (var item in Items(save)) if (item.id == id) return item; return null; }
     static void Append(UnityGardenSave save, GardenDecorItem item)
     {
         var items = save.decor.items; Array.Resize(ref items, items.Length + 1); items[^1] = item; save.decor.items = items;

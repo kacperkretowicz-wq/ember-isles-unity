@@ -17,7 +17,7 @@ public sealed class GardenNeighborOrderState
 {
     public GardenNeighborOrder current;
     public int done, seq;
-    // Gifts are owned inventory entries. Placement has not been migrated yet.
+    // Prezenty Haliny (historia). Od schema 7 każdy prezent jest też ozdobą w schowku „Urządź” (GardenDecor.AddGift / Ensure).
     public string[] giftIds = Array.Empty<string>();
     // Schema 6: po oddaniu prośby Halina odpoczywa do tej chwili (GardenNeighborOrderRules). 0 = prośba może przyjść od razu.
     public double restUntilMs;
@@ -37,8 +37,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
     public event Action Changed;
     public string LastGift { get; private set; }
 
-    public const int GiftEvery = 3;
-    static readonly string[] Gifts = { "can", "planter", "lantern", "feeder" };
+    public const int GiftEvery = GardenNeighborOrderRules.GiftEvery;
     static readonly string[] Wishes = {
         "na stół dla wnuków", "do wazonu w kuchni", "dla koleżanki z klubu",
         "na parapet", "na niedzielę", "dla sąsiada z naprzeciwka"
@@ -152,11 +151,13 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         if(!garden.ConsumeProducts(finished.itemId,finished.count))return false;
         orders.done++;
         garden.AddCarePoints(GardenEconomyModel.OrderWisdom(garden.RuleForSpecies(finished.itemId), finished.count));
-        LastGift = orders.done % GiftEvery == 0 ? Gifts[(orders.done / GiftEvery - 1) % Gifts.Length] : null;
+        LastGift = GardenNeighborOrderRules.GiftFor(orders.done);
         if (LastGift != null)
         {
             var owned = new List<string>(orders.giftIds ?? Array.Empty<string>()) { LastGift };
             orders.giftIds = owned.ToArray();
+            GardenDecor.Ensure(garden.state);
+            GardenDecor.AddGift(garden.state, LastGift, nowMs < 0 ? NowMs() : nowMs);
         }
         orders.current = null;
         GardenNeighborOrderRules.BeginRest(orders, nowMs < 0 ? NowMs() : nowMs);
@@ -165,7 +166,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         garden.RefreshState();
         garden.Reward(garden.halina != null ? garden.halina.position : garden.transform.position, finished.reward);
         garden.Status("Dziękuję! Halina zapłaciła " + finished.reward + " monet." +
-            (LastGift == null ? "" : " Prezent zapisano w Twoich zasobach: " + GiftName(LastGift) + "."));
+            (LastGift == null ? "" : " Prezent czeka w schowku „Urządź”: " + GiftName(LastGift) + "."));
         Changed?.Invoke();
         return true;
     }

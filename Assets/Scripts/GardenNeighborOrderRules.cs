@@ -32,6 +32,11 @@ public static class GardenNeighborOrderRules
         orders.restUntilMs = restMinutes > 0 && GardenCultivationClock.ValidTimestamp(nowMs) ? Math.Min(GardenCultivationClock.MaxTimestampMs, nowMs + restMinutes * MinuteMs) : 0;
     }
 
+    // Prezent co GiftEvery-tą prośbę (orders.js): konewka, donica, latarenka, karmnik — po kolei. Trafia do schowka „Urządź” (GardenDecor.AddGift).
+    public const int GiftEvery = 3;
+    public static readonly string[] Gifts = { "can", "planter", "lantern", "feeder" };
+    public static string GiftFor(int done) => done > 0 && done % GiftEvery == 0 ? Gifts[(done / GiftEvery - 1) % Gifts.Length] : null;
+
     public static int RemainingMinutes(GardenNeighborOrderState orders, double nowMs) =>
         orders == null || !(orders.restUntilMs > nowMs) ? 0 : (int)Math.Ceiling((orders.restUntilMs - nowMs) / MinuteMs);
 

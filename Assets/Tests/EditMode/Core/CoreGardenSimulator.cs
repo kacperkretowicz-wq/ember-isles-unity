@@ -45,6 +45,13 @@ namespace Ogrodek.Tests.Core
         public SimMapEvent(int minute, string clock, int day, string id, string what, int level, int coins) { ActiveMinute = minute; Clock = clock; Day = day; Id = id; What = what; Level = level; Coins = coins; }
     }
 
+    // Zakup ozdoby w „Urządź” (GardenDecor.BuyAndPlace): kiedy, co, za ile i na jakim stopniu.
+    public sealed class SimDecorEvent
+    {
+        public readonly int ActiveMinute, Day, Level, Price, CoinsAfter; public readonly string Clock, Type;
+        public SimDecorEvent(int minute, string clock, int day, string type, int price, int level, int coinsAfter) { ActiveMinute = minute; Clock = clock; Day = day; Type = type; Price = price; Level = level; CoinsAfter = coinsAfter; }
+    }
+
     public sealed class SimRow
     {
         public string Variant, Clock;
@@ -55,6 +62,9 @@ namespace Ogrodek.Tests.Core
         // Odblokowania mapy: wydane monety, liczba kupionych wpisów, cele w zasięgu i monety ponad nimi („bez celu”).
         public long UnlockCoins;
         public int MapBought, Targets, IdleCoins, HalinaOrdersAvailable;
+        // „Urządź” (GardenDecor): wydane na ozdoby, ozdoby w ogrodzie, cele z szuflady w zasięgu i monety ponad cele mapy + szuflady.
+        public long DecorCoins;
+        public int DecorPlaced, DecorTargets, IdleWithDecor;
         // Tabliczki na mapie: zablokowane (od stopnia), zapowiedzi „Wkrótce”, do kupienia; bieżący cel Haliny (NextGoal).
         public int SignsLocked, SignsSoon, SignsBuyable;
         public string Goal = "";
@@ -90,6 +100,12 @@ namespace Ogrodek.Tests.Core
         // Tempo odkryć (T24, Kacper 16.10 23:40 pkt 5–6): true = gra (GardenProgressionRules.Advance z zegarem + drogi „ALBO stopień 3”).
         // false = świat „przed” (#58): wszystkie gotowe gatunki naraz i bez nowych dróg przez stopień — do porównania przed/po.
         public readonly bool PaceDiscoveries;
+        // „Urządź” (Kacper 16.10 23:40 pkt 8): true = gracz kupuje ozdoby z monet ponad bieżący cel Haliny (BuyDecor).
+        // false = gracz nie urządza (przebiegi #48–#58 i T24 bez zmian). Szuflada i jej cele istnieją w obu (DecorTargets).
+        public readonly bool Decorate;
+        public long DecorCoins;
+        public int DecorBought, DecorOpenedMinute = -1;
+        public readonly List<SimDecorEvent> DecorEvents = new List<SimDecorEvent>();
         public int StallLots, StallPieces, MaxBasket, LowCoinMinutes;
         readonly object mapBuild;
         readonly SimSession[] sessions;
@@ -136,9 +152,10 @@ namespace Ogrodek.Tests.Core
         }
 
         public GardenSim(string name, SimStrategy strategy, SimSession[] sessions, int days = 3, string[] startUnlocked = null, SimEconomy economy = SimEconomy.Model, SimSales sales = SimSales.Basket,
-            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120, uint seed = 0, bool paceDiscoveries = true)
+            string build = "Today", double halinaRest = -1, object stallTuning = null, bool pacePlaces = false, int startCoins = 120, uint seed = 0, bool paceDiscoveries = true,
+            bool decorate = false)
         {
-            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales; PaceDiscoveries = paceDiscoveries;
+            Name = name; Strategy = strategy; this.sessions = sessions; this.days = days; Economy = economy; Sales = sales; PaceDiscoveries = paceDiscoveries; Decorate = decorate;
             StallTuning = stallTuning ?? G.StaticField("GardenStallTuning", "Default"); PacePlaces = pacePlaces; StartCoins = startCoins;
             BuildName = build; mapBuild = G.StaticField("GardenMapBuild", build);
             // Legacy = gra sprzed T24: Halina bez odpoczynku (orders.js). Model = gra dziś: GardenNeighborOrderRules.RestMinutes.
@@ -503,6 +520,13 @@ namespace Ogrodek.Tests.Core
             if (!(bool)G.Call("GardenCropInventory", "ConsumeCheapest", Saves.Stock(Save, item), Rule(item), count)) { Problems.Add(Clock(now) + ": zamówienie nie zużyło plonów"); return false; }
             G.Set(OrderState, "done", G.Get<int>(OrderState, "done") + 1);
             AddCarePoints(OrderPoints(item, count));
+            // GardenNeighborOrders.Fulfill: co 3. prośba prezent — od schema 7 ozdoba w schowku „Urządź” (bez monet).
+            string gift = (string)G.Call("GardenNeighborOrderRules", "GiftFor", G.Get<int>(OrderState, "done"));
+            if (gift != null)
+            {
+                G.Call("GardenDecor", "Ensure", Save); G.Call("GardenDecor", "AddGift", Save, gift, now);
+                if (Decorate) First("gift:" + gift, "prezent Haliny w schowku: " + gift);
+            }
             G.Set(OrderState, "current", null);
             G.Call("GardenNeighborOrderRules", "BeginRest", OrderState, now, HalinaRest);
             NewOrderIfMissing();
@@ -568,7 +592,8 @@ namespace Ogrodek.Tests.Core
         {
             if (!task.stateCheck) return Progress[index];
             int actual = task.kind == "plots" ? PlantsNow.Length : task.kind == "dew" ? G.Get<int>(Save, "dew") : task.kind == "wisdom" ? Level
-                : task.kind == "species" ? ((string[])G.Get(G.Get(Save, "progression"), "harvestedSpecies")).Length : 0;
+                : task.kind == "species" ? ((string[])G.Get(G.Get(Save, "progression"), "harvestedSpecies")).Length
+                : task.kind == "decor" ? (int)G.Call("GardenDecor", "PlacedCount", Save) : 0;
             return Math.Min(actual, task.count);
         }
         bool ClaimStory()
@@ -589,7 +614,7 @@ namespace Ogrodek.Tests.Core
             CheckProgression();
             return true;
         }
-        static readonly HashSet<string> CountedStateKinds = new HashSet<string> { "plots", "dew", "wisdom", "species" };
+        static readonly HashSet<string> CountedStateKinds = new HashSet<string> { "plots", "dew", "wisdom", "species", "decor" };
         public string StoryBlocker
         {
             get
@@ -826,6 +851,56 @@ namespace Ogrodek.Tests.Core
             return total;
         }
 
+        // ---------- „Urządź” (GardenDecor; NativeGarden.BuyDecor) ----------
+
+        // Gracz odkłada monety na bieżący cel Haliny (NextGoal, także z kłódką) i 40 na nasiona; ozdoby kupuje z reszty.
+        // Kolekcjoner: najtańsza pozycja, której jeszcze nie ma (prezenty Haliny się liczą). Rozrzutny kupuje, gdy go stać.
+        int DecorReserve()
+        {
+            var goal = Goal();
+            return 40 + (goal == null ? 0 : Catalog[G.Get<string>(goal, "id")].Coins);
+        }
+        bool WantsDecor(int price)
+        {
+            if (Strategy == SimStrategy.Spender) return Coins >= price;
+            if (Strategy == SimStrategy.Saver) return Coins >= 2 * (price + DecorReserve());
+            return Coins >= price + DecorReserve();
+        }
+        // Ozdoby stają wokół miejsca przed rabatkami (spirala FindFreeSpot w układzie z banku JS — ten sam co w grze bez sceny).
+        public const double DecorAnchorX = 0.5, DecorAnchorZ = 8.5;
+        void BuyDecor()
+        {
+            if (TutorialDoneMinute < 0) return;
+            if (DecorOpenedMinute < 0 && (bool)G.Call("GardenDecor", "IsOpen", Save)) { DecorOpenedMinute = ActiveMinutes; First("decor:open", "„Urządź” otwarte (stopień " + Level + ")"); }
+            if (DecorOpenedMinute < 0) return;
+            for (int guard = 0; guard < 6; guard++)
+            {
+                object pick = null; int price = int.MaxValue;
+                foreach (var card in G.Items(G.Call("GardenDecor", "Cards", Save)))
+                {
+                    var type = G.Get(card, "type");
+                    if (G.Get(card, "state").ToString() != "Buyable" || G.Get<int>(card, "owned") > 0) continue;
+                    int p = G.Get<int>(type, "price");
+                    if (p < price) { price = p; pick = type; }
+                }
+                if (pick == null || !WantsDecor(price)) return;
+                string id = G.Get<string>(pick, "id");
+                var spot = G.Call("GardenDecor", "FindFreeSpot", Save, id, DecorAnchorX, DecorAnchorZ, 0, null, 12);
+                if (spot == null) { Notes.Add(Clock(now) + ": brak miejsca na ozdobę " + id); return; }
+                var (x, z) = ((ValueTuple<float, float>)spot);
+                int before = Coins;
+                var result = G.Call("GardenDecor", "BuyAndPlace", Save, id, (double)x, (double)z, 0, now, null);
+                if (!G.Get<bool>(result, "ok")) { Problems.Add(Clock(now) + ": ozdoba " + id + " odrzucona: " + G.Get<string>(result, "message")); return; }
+                int paid = before - Coins;
+                if (paid != price) Problems.Add(Clock(now) + ": ozdoba " + id + " kosztowała " + paid + " zamiast " + price);
+                CoinsOut += paid; DecorCoins += paid; DecorBought++; TapCount += 3;
+                // Wyjście z trybu „Urządź” utrwala zakup (NativeGarden.CloseDecor → GardenDecor.EndSession).
+                G.Call("GardenDecor", "EndSession", Save);
+                DecorEvents.Add(new SimDecorEvent(ActiveMinutes, Clock(now), Day, id, paid, Level, Coins));
+                First("decor:" + id, "kupiono ozdobę " + id + " za " + paid);
+            }
+        }
+
         // ---------- decyzje gracza ----------
 
         double NextSessionStartAfter(double at)
@@ -943,6 +1018,7 @@ namespace Ogrodek.Tests.Core
             FulfillOrder();
             while (WantsExpansion() && Expand()) { }
             BuyMapUnlocks();
+            if (Decorate) BuyDecor();
             PlantForOrder();
             for (int bed = 0; bed < PlantsNow.Length; bed++)
                 if (!G.Get<bool>(Plant(bed), "planted")) { string pick = Choose(); if (pick != null) PlantSpecies(bed, pick); }
@@ -1072,6 +1148,10 @@ namespace Ogrodek.Tests.Core
             row.Goal = GoalId;
             row.Targets = TargetsInReach();
             row.IdleCoins = Math.Max(0, Coins - row.Targets);
+            row.DecorCoins = DecorCoins;
+            row.DecorPlaced = (int)G.Call("GardenDecor", "PlacedCount", Save);
+            row.DecorTargets = (int)G.Call("GardenDecor", "TargetsInReach", Save);
+            row.IdleWithDecor = Math.Max(0, Coins - row.Targets - row.DecorTargets);
             if (row.IdleCoins > MaxIdleCoins) { MaxIdleCoins = row.IdleCoins; MaxIdleDay = row.Day; }
             row.NewUnlocks = string.Join(" ", unlocked.Where(id => Rows.Count > 0 && !RowUnlocks.Contains(id)));
             foreach (string id in unlocked) RowUnlocks.Add(id);
