@@ -80,26 +80,28 @@ namespace Ogrodek.Tests.Core
                     G.Call("GardenTutorial", "NotifyGiftReady", state, GardenSim.Start);
                 }
 
-                // Samouczek: prezentowa stokrotka, podlanie, zbiór, sprzedaż Basi.
+                // Samouczek: prezentowa stokrotka, podlanie, zbiór, plac targowy (krok „market”), sprzedaż Basi.
                 G.CallOn(garden, "SelectBed", 1);
                 G.CallOn(garden, "HarvestSelected"); Assert.That(sim.PlantSpecies(1, "daisy"), Is.True);
                 G.CallOn(garden, "WaterSelected"); Assert.That(sim.Water(1), Is.True);
                 Ripe(1);
                 G.CallOn(garden, "HarvestSelected"); Assert.That(sim.Harvest(1), Is.True);
-                G.CallOn(garden, "PrepareStallOffer", GardenSim.Start); G.CallOn(garden, "ConfirmStallOffer"); sim.TutorialSale();
-                var afterTutorial = new List<string>();
-                Compare(sim.Save, state, "save", afterTutorial);
-                Assert.That(afterTutorial, Is.Empty, "Rozjazd po sprzedaży samouczka:\n" + string.Join("\n", afterTutorial));
-                int nextOperation = G.Get<int>(G.Get(state, "stall"), "nextOperation");
-                int receipts = G.Items(G.Get(G.Get(state, "stall"), "receipts")).Length;
-
-                // Plac targowy (Kacper 16.10 22:39): wczesne odblokowanie z mapy — w grze przez NativeGarden.BuyMapUnlock, w symulatorze przez TryBuy.
+                Assert.That((G.Get<string>(G.Get(state, "tutorial"), "step"), G.Get<string>(G.Get(sim.Save, "tutorial"), "step")), Is.EqualTo(("market", "market")));
+                // Plac targowy (Kacper 16.10 22:39 i 23:40 pkt 7): samouczek otwiera go przed sprzedażą Basi — w grze NativeGarden.BuyMapUnlock,
+                // w symulatorze GardenSim.OpenMarket (to samo: GardenMapUnlocks.TryBuy + GardenTutorial.NotifyMarketOpened).
                 bool bought;
                 bool ignoredBuy = LogAssert.ignoreFailingMessages;
                 try { LogAssert.ignoreFailingMessages = true; bought = (bool)G.CallOn(garden, "BuyMapUnlock", "stragan"); }
                 finally { LogAssert.ignoreFailingMessages = ignoredBuy; }
                 Assert.That(bought, Is.True, G.Get<string>(garden, "LastStatus"));
-                Assert.That(G.Get<bool>(G.Call("GardenMapUnlocks", "TryBuy", sim.Save, "stragan", G.StaticField("GardenMapBuild", "Today"), GardenSim.Start), "ok"), Is.True);
+                Assert.That(sim.OpenMarket(), Is.True);
+                G.CallOn(garden, "PrepareStallOffer", GardenSim.Start); G.CallOn(garden, "ConfirmStallOffer"); sim.TutorialSale();
+                Assert.That((G.Get<string>(G.Get(state, "tutorial"), "step"), Saves.Coins(state)), Is.EqualTo(("done", 120 - 10 + 2)), "plac 10 monet, Basia 2 monety");
+                var afterTutorial = new List<string>();
+                Compare(sim.Save, state, "save", afterTutorial);
+                Assert.That(afterTutorial, Is.Empty, "Rozjazd po sprzedaży samouczka:\n" + string.Join("\n", afterTutorial));
+                int nextOperation = G.Get<int>(G.Get(state, "stall"), "nextOperation");
+                int receipts = G.Items(G.Get(G.Get(state, "stall"), "receipts")).Length;
 
                 // Zwykła gra: zmiana gatunku i zakup nasiona przy sadzeniu, podlanie, zbiór, sprzedaż.
                 G.CallOn(garden, "SelectBed", 0);

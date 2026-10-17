@@ -518,7 +518,8 @@ public class NativeGarden : MonoBehaviour
         // Tempo miejsc: katalog pozwala kupić, ale od poprzedniego miejsca nie minęło PlaceGapHours — tabliczka „Za N h”.
         if(entry!=null&&GardenMapUnlocks.Status(state,entry,MapBuild).state==GardenMapUnlockState.Buyable){var paced=GardenMapUnlocks.Status(state,entry,MapBuild,now);if(paced.state!=GardenMapUnlockState.Buyable){Status(paced.reason);return false;}}
         var result=GardenMapUnlocks.TryBuy(state,id,MapBuild,now);
-        if(result.ok){displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
+        // Samouczek: plac targowy otwiera krok „market” → sprzedaż Basi (Kacper 16.10 23:40 pkt 7).
+        if(result.ok){GardenTutorial.NotifyMarketOpened(state,now,RuleForSpecies);displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-result.coins));UpdateHud();Save();MapUnlocked?.Invoke(result.id);}
         Status(result.message);return result.ok;
     }
     public bool IsSpeciesUnlocked(string species){EnsureStock();return Array.IndexOf(state.unlockedSpecies,species)>=0;}

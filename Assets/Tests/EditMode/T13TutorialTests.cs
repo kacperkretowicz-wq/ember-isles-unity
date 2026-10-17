@@ -129,9 +129,10 @@ public class T13TutorialTests
         Assert.That(S("GardenTutorial", "Advance", save, "welcome", Now + 1), Is.True);
         Assert.That(Step(save), Is.EqualTo("plant"));
         Assert.That(S("GardenTutorial", "Advance", save, "welcome", Now + 2), Is.False);
-        string[] steps = { "plant", "water", "wait", "harvest", "sell" };
-        string[] titles = { "Posadź", "Podlej", "Zbierz", "Zbierz", "Sprzedaj" };
-        int[] numbers = { 1, 2, 3, 3, 4 };
+        // „market” (otwórz plac targowy za 10 monet) to pierwszy krok etapu „Sprzedaj” (Kacper 16.10 23:40 pkt 7).
+        string[] steps = { "plant", "water", "wait", "harvest", "market", "sell" };
+        string[] titles = { "Posadź", "Podlej", "Zbierz", "Zbierz", "Sprzedaj", "Sprzedaj" };
+        int[] numbers = { 1, 2, 3, 3, 4, 4 };
         for (int i = 0; i < steps.Length; i++)
         {
             Set(Tutorial(save), "step", steps[i]);
@@ -318,9 +319,34 @@ public class T13TutorialTests
         Assert.That(JsonUtility.ToJson((Array)F(sale, "stock")), Is.EqualTo(lots));
         Set(Tutorial(sale), "step", "wait");
         Set(Tutorial(sale), "customerWaiting", false);
+        // Po zbiorze samouczek prosi o plac targowy (10 monet) — Basia czeka, dopóki plac nie jest otwarty.
         Assert.That(S("GardenTutorial", "NotifyHarvest", sale, (int)F(Tutorial(sale), "giftPlot"), Now, rules), Is.True);
+        Assert.That(Step(sale), Is.EqualTo("market"));
+        Assert.That(F(Tutorial(sale), "customerWaiting"), Is.False);
+        Assert.That(S("GardenTutorial", "StepText", "market"), Is.EqualTo("Sąsiadka chce kupić Twój pierwszy plon. Otwórz plac targowy za 10 monet — dotknij tabliczki z kłódką."));
+        Assert.That(S("GardenTutorial", "SettleMarket", sale, Now, rules), Is.False, "plac zamknięty, a na niego stać: krok czeka");
+        Assert.That(S("GardenTutorial", "NotifyMarketOpened", sale, Now, rules), Is.False, "bez zakupu nic się nie zmienia");
+        var bought = S("GardenMapUnlocks", "TryBuy", sale, "stragan", StatField("GardenMapBuild", "Today"), Now + 1d);
+        Assert.That(F(bought, "ok"), Is.True);
+        Assert.That(F(sale, "coins"), Is.EqualTo(coins - 10));
+        Assert.That(S("GardenTutorial", "NotifyMarketOpened", sale, Now + 1d, rules), Is.True);
         Assert.That(Step(sale), Is.EqualTo("sell"));
         Assert.That(F(Tutorial(sale), "customerWaiting"), Is.True);
+        // Gracza nie stać na plac (wydał monety na nasiona): samouczek nie utyka, Basia kupuje przy furtce, plac zostaje pierwszym celem.
+        var poor = Fresh();
+        Set(poor, "coins", 9);
+        T("GardenCropInventory").GetMethod("Ensure", Stat, null, new[] { T("UnityGardenSave") }, null).Invoke(null, new[] { poor });
+        Assert.That(S("GardenCropInventory", "Add", ((Array)F(poor, "stock")).GetValue(0), 1, "plain", null, Now), Is.True);
+        Set(Tutorial(poor), "step", "harvest");
+        Assert.That(S("GardenTutorial", "NotifyHarvest", poor, (int)F(Tutorial(poor), "giftPlot"), Now, rules), Is.True);
+        Assert.That((Step(poor), F(Tutorial(poor), "customerWaiting"), F(poor, "coins")), Is.EqualTo(("sell", true, 9)));
+        // Zapis zostawiony na kroku „market” z placem już otwartym przechodzi do sprzedaży po wczytaniu.
+        var saved = Fresh();
+        T("GardenCropInventory").GetMethod("Ensure", Stat, null, new[] { T("UnityGardenSave") }, null).Invoke(null, new[] { saved });
+        Assert.That(S("GardenCropInventory", "Add", ((Array)F(saved, "stock")).GetValue(0), 1, "plain", null, Now), Is.True);
+        Set(Tutorial(saved), "step", "market");
+        Assert.That(F(S("GardenMapUnlocks", "TryBuy", saved, "stragan", StatField("GardenMapBuild", "Today"), Now), "ok"), Is.True);
+        Assert.That(S("GardenTutorial", "MigrateLoaded", Reload(saved), Now, rules), Is.True);
         Assert.That(S("GardenTutorial", "CoinPhrase", 1), Is.EqualTo("1 moneta"));
         Assert.That(S("GardenTutorial", "CoinPhrase", 2), Is.EqualTo("2 monety"));
         Assert.That(S("GardenTutorial", "CoinPhrase", 5), Is.EqualTo("5 monet"));

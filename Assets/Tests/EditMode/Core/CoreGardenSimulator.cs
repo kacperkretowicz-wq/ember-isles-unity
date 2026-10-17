@@ -899,12 +899,35 @@ namespace Ogrodek.Tests.Core
                     : step == "water" ? Water(gift)
                     : step == "wait" ? (bool)G.Call("GardenTutorial", "NotifyGiftReady", Save, now) || Harvest(gift)
                     : step == "harvest" ? Harvest(gift)
+                    : step == "market" ? OpenMarket()
                     : step == "sell" && G.Get<bool>(G.Call("GardenTutorial", "Preview", Save), "ready") && SellTutorial();
                 if (!moved) return;
             }
         }
 
         bool SellTutorial() { TutorialSale(); return true; }
+
+        // Samouczek, krok „market” (Kacper 16.10 22:39 i 23:40 pkt 7): przed sprzedażą Basi gracz otwiera plac targowy za 10 monet —
+        // NativeGarden.BuyMapUnlock(StallId) = GardenMapUnlocks.TryBuy + GardenTutorial.NotifyMarketOpened. Plac jest nowością
+        // („miejsce”), ale nie celem Haliny i nie liczy się do tempa miejsc. Gdy gracza nie stać, GardenTutorial.SettleMarket
+        // przechodzi do sprzedaży Basi (plac zostaje pierwszym celem po samouczku).
+        public bool OpenMarket()
+        {
+            if ((bool)G.Call("GardenTutorial", "SettleMarket", Save, now, rules)) return true;
+            int before = Coins;
+            var result = G.Call("GardenMapUnlocks", "TryBuy", Save, StallId, mapBuild, now);
+            if (!G.Get<bool>(result, "ok")) { Problems.Add(Clock(now) + ": samouczek nie otworzył placu: " + G.Get<string>(result, "message")); return false; }
+            int paid = before - Coins;
+            if (paid != Catalog[StallId].Coins) Problems.Add(Clock(now) + ": plac targowy kosztował " + paid + " zamiast " + Catalog[StallId].Coins);
+            CoinsOut += paid; UnlockCoins += paid; TapCount += 2;
+            if (MapStateOf(StallId) != "Buyable") { MapEvent(StallId, MapStateOf(StallId) + "→Buyable"); mapState[StallId] = "Buyable"; }
+            if (mapOffered.Add(StallId)) Novelty("miejsce", StallId);
+            MapEvent(StallId, "kupiono");
+            First("map:" + StallId, "kupiono " + Catalog[StallId].Name + " (" + StallId + ") za " + paid + " w samouczku");
+            if (!(bool)G.Call("GardenTutorial", "NotifyMarketOpened", Save, now, rules)) Problems.Add(Clock(now) + ": samouczek został na kroku placu po zakupie");
+            CheckProgression();
+            return true;
+        }
 
         void Act(bool lastMinute)
         {

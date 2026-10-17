@@ -340,7 +340,14 @@ public class T14StallTests
         Set(DaisyStock(save), "seeds", 4);
         var rules = DaisyRule();
         Assert.That(S("GardenTutorial", "NotifyHarvest", save, 0, Now + 4d, rules), Is.True);
+        // Przed sprzedażą Basi samouczek otwiera plac targowy za 10 monet (Kacper 16.10 22:39 i 23:40 pkt 7).
+        Assert.That(Step(save), Is.EqualTo("market"));
+        var today = T("GardenMapBuild").GetField("Today", Stat).GetValue(null);
+        Assert.That(F(S("GardenMapUnlocks", "TryBuy", save, "stragan", today, Now + 4d), "ok"), Is.True);
+        Assert.That(F(save, "coins"), Is.EqualTo(coins - 10), "plac targowy: 10 monet");
+        Assert.That(S("GardenTutorial", "NotifyMarketOpened", save, Now + 4d, rules), Is.True);
         Assert.That(Step(save), Is.EqualTo("sell"));
+        coins -= 10;
         var preview = S("GardenTutorial", "Preview", save);
         Assert.That(F(preview, "customerName"), Is.EqualTo("Basia zza płotu"));
         Assert.That(F(preview, "count"), Is.EqualTo(1));

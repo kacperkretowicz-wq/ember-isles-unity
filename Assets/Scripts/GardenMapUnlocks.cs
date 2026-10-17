@@ -123,6 +123,8 @@ public static class GardenMapUnlocks
     // …i najwyżej tyle miejsc w dowolnych 7 dniach zegara (Kacper 16.10: „2–3 nowe rzeczy w tygodniu 1”; aktywny gracz kupował 8).
     // Sama przerwa 48 h dopuszcza 4 miejsca w tygodniu (dzień 1, 3, 5, 7) — tak kupował gracz grający 6–8 h dziennie.
     // Reguły działają w wersjach z zegarem (Status/Describe/NextGoal z nowMs, NativeGarden.BuyMapUnlock); bez zegara — sam katalog.
+    // Plac targowy jest poza tempem (Kacper 16.10 23:40 pkt 4): otwiera go samouczek, więc nie liczy się do 3 miejsc w tygodniu,
+    // nie zaczyna przerwy 48 h i sam nigdy na nią nie czeka. Limit dotyczy miejsc po samouczku (Paced).
     public const int PlacesPerWeek = 3;
     public const double WeekHours = 168;
 
@@ -351,17 +353,20 @@ public static class GardenMapUnlocks
     }
 
     // ---------- tempo miejsc (z zegarem) ----------
-    // Chwile zakupów miejsc od najnowszej (pary rabat się nie liczą; nie ma ich w zapisie).
+    /// <summary>Czy zakup wpisu liczy się do tempa miejsc (przerwa 48 h i 3 miejsca w 7 dniach). Pary rabat i plac targowy — nie.</summary>
+    public static bool Paced(string id) => id != StallId && Find(id)?.kind != Pair;
+
+    // Chwile zakupów miejsc od najnowszej (pary rabat i plac targowy się nie liczą).
     static List<double> PlaceTimes(UnityGardenSave save)
     {
         var times = new List<double>();
         foreach (var purchase in save?.map?.bought ?? Array.Empty<GardenMapPurchase>())
-            if (purchase != null && Find(purchase.id)?.kind != Pair && GardenCultivationClock.ValidTimestamp(purchase.atMs)) times.Add(purchase.atMs);
+            if (purchase != null && Paced(purchase.id) && GardenCultivationClock.ValidTimestamp(purchase.atMs)) times.Add(purchase.atMs);
         times.Sort((a, b) => b.CompareTo(a));
         return times;
     }
 
-    /// <summary>Chwila ostatniego zakupu miejsca (pary rabat się nie liczą; nie ma ich w zapisie). 0 = jeszcze żadnego.</summary>
+    /// <summary>Chwila ostatniego zakupu miejsca liczonego do tempa (bez par rabat i placu targowego). 0 = jeszcze żadnego.</summary>
     public static double LastPlaceAtMs(UnityGardenSave save)
     {
         var times = PlaceTimes(save);
@@ -395,11 +400,12 @@ public static class GardenMapUnlocks
         return Math.Max(1, (int)Math.Ceiling(wait / 3600000d));
     }
 
-    /// <summary>Stan wpisu z tempem miejsc: miejsce „do kupienia” czeka jako „Za N h”, dopóki nie minie przerwa po poprzednim miejscu.</summary>
+    /// <summary>Stan wpisu z tempem miejsc: miejsce „do kupienia” czeka jako „Za N h”, dopóki nie minie przerwa po poprzednim miejscu.
+    /// Pary rabat i plac targowy nie czekają (Paced).</summary>
     public static GardenMapStatus Status(UnityGardenSave save, GardenMapUnlock entry, GardenMapBuild build, double nowMs)
     {
         var status = Status(save, entry, build);
-        if (status.state != GardenMapUnlockState.Buyable || entry.kind == Pair) return status;
+        if (status.state != GardenMapUnlockState.Buyable || !Paced(entry.id)) return status;
         int hours = PlaceWaitHours(save, nowMs);
         if (hours == 0) return status;
         string reason = NextPlace(save).week

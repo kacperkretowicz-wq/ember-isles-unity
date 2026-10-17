@@ -65,7 +65,9 @@ namespace Ogrodek.Tests.Core
         static IEnumerable<Run> AllAfter => After.Concat(Start55);
         static SimRow EndOfDay(GardenSim sim, int day) => CoreTempoTests.EndOfDay(sim, day);
         static IEnumerable<SimMapEvent> Bought(GardenSim sim) => sim.MapEvents.Where(e => e.What == "kupiono");
-        public static int PlacesInWeekOne(GardenSim sim) => Bought(sim).Count(e => e.Day <= 7);
+        // Miejsca liczone do tempa (3 w 7 dniach, 48 h odstępu): bez placu targowego, który otwiera samouczek (Kacper 16.10 23:40 pkt 4).
+        static IEnumerable<SimMapEvent> PacedPlaces(GardenSim sim) => Bought(sim).Where(e => (bool)G.Call("GardenMapUnlocks", "Paced", e.Id));
+        public static int PlacesInWeekOne(GardenSim sim) => PacedPlaces(sim).Count(e => e.Day <= 7);
         public static long Income(GardenSim sim) => CoreMapUnlockSimulationTests.Income(sim);
         public static double HalinaShare(GardenSim sim) => CoreMapUnlockSimulationTests.HalinaShare(sim);
 
@@ -227,6 +229,33 @@ namespace Ogrodek.Tests.Core
         }
 
         [Test]
+        public void MarketSquareStaysOutsideThePlacePace()
+        {
+            // Kacper 16.10 23:40 pkt 4: plac targowy otwiera samouczek — nie liczy się do 3 nowych miejsc w tygodniu, nie zaczyna
+            // przerwy 48 h i sam nigdy nie czeka na tempo miejsc (np. starszy zapis z kupionymi miejscami, ale bez placu).
+            Assert.That(((bool)G.Call("GardenMapUnlocks", "Paced", "stragan"), (bool)G.Call("GardenMapUnlocks", "Paced", "para-08"), (bool)G.Call("GardenMapUnlocks", "Paced", "szklarnia-1")),
+                Is.EqualTo((false, false, true)));
+            var plan = G.StaticField("GardenMapBuild", "Plan10");
+            double t = Saves.Now;
+            var save = SaveAt(5, 5000);
+            Assert.That(G.Get<bool>(G.Call("GardenMapUnlocks", "TryBuy", save, "stragan", plan, t), "ok"), Is.True);
+            Assert.That(((int)G.Call("GardenMapUnlocks", "PlaceWaitHours", save, t + Minute), (double)G.Call("GardenMapUnlocks", "LastPlaceAtMs", save)), Is.EqualTo((0, 0d)),
+                "po placu targowym nie ma przerwy 48 h");
+            var greenhouse = G.Call("GardenMapUnlocks", "Status", save, "szklarnia-1", plan, t + Minute);
+            Assert.That((G.Get(greenhouse, "state").ToString(), G.Get<string>(greenhouse, "sign")), Is.EqualTo(("Buyable", "420 monet")), "szklarnia od razu po placu");
+            Assert.That(G.Get<string>(G.Call("GardenMapUnlocks", "NextGoal", save, plan, t + Minute), "id"), Is.EqualTo("szklarnia-1"));
+            // Trzy miejsca w 7 dniach i 4 h po ostatnim: plac i tak do kupienia, a czwarte miejsce czeka tyle samo co bez placu.
+            var full = SaveAt(10, 20000);
+            var w2 = G.StaticField("GardenMapBuild", "PlanW2");
+            Own(full, "szklarnia-1", t); Own(full, "dom-2", t + 48 * Hour); Own(full, "w2-X7-11", t + 96 * Hour);
+            var stall = G.Call("GardenMapUnlocks", "Status", full, "stragan", w2, t + 100 * Hour);
+            Assert.That((G.Get(stall, "state").ToString(), G.Get<string>(stall, "sign")), Is.EqualTo(("Buyable", "10 monet")), "plac nie czeka na tempo miejsc");
+            Assert.That(G.Get<bool>(G.Call("GardenMapUnlocks", "TryBuy", full, "stragan", w2, t + 100 * Hour), "ok"), Is.True);
+            Assert.That(G.Get<string>(G.Call("GardenMapUnlocks", "Status", full, "w2-X7-12", w2, t + 144 * Hour), "sign"), Is.EqualTo("Za 24 h"), "plac nie przesuwa czwartego miejsca");
+            Assert.That(G.Get(G.Call("GardenMapUnlocks", "Status", full, "w2-X7-12", w2, t + 168 * Hour), "state").ToString(), Is.EqualTo("Buyable"));
+        }
+
+        [Test]
         public void QueueServesEveryCustomerAndKeepsHalinasRequest()
         {
             // Kacper 16.10 22:36: stragan sprzedaje każdemu klientowi w kolejce, kolejka obsługiwana automatycznie z koszyka.
@@ -260,14 +289,15 @@ namespace Ogrodek.Tests.Core
         [Test]
         public void StallEndsTheBasketFloodWithoutTheQueueHunger()
         {
-            // Nadmiar (#53): sprzedaż całego koszyka. Gracze zachłanni i oszczędni sprzedają co najwyżej ok. połowę dawnej kwoty (≤ 55%:
-            // przebiegi wahają się o kilka procent przy każdej zmianie startu — oszczędny 135 min w planie 1.0 ma 50,04%)
+            // Nadmiar (#53): sprzedaż całego koszyka. Gracze zachłanni i oszczędni sprzedają co najwyżej połowę dawnej kwoty
             // i kończą tydzień z mniejszą liczbą monet. Rozrzutny jest w tabeli, ale nie w tej regule (wydaje od ręki, inaczej sadzi).
+            // Próg pierwotny (e4915e0). W 1cb0ab8 obniżony do 55% (oszczędny 135 min w planie 1.0: 50,04%, bo plac kupiony po samouczku
+            // zaczynał przerwę 48 h); od rundy 2 plac otwiera samouczek i jest poza tempem miejsc — oszczędny ma 45,6% (SYMULACJA_STRAGAN.md).
             foreach (var build in new[] { "Today", "Plan10" })
                 foreach (var player in CoreMapUnlockSimulationTests.Players.Where(p => p.Strategy != SimStrategy.Spender))
                 {
                     var after = AfterRun(build, player.Name).Sim; var before = Before(build, player.Name).Sim;
-                    Assert.That(after.SoldCoins * 20L, Is.LessThanOrEqualTo(before.SoldCoins * 11L), after.Name + ": sprzedaż w tygodniu");
+                    Assert.That(after.SoldCoins, Is.LessThanOrEqualTo(before.SoldCoins / 2), after.Name + ": sprzedaż w tygodniu");
                     Assert.That(EndOfDay(after, 7).Coins, Is.LessThan(EndOfDay(before, 7).Coins), after.Name + ": monety D7");
                 }
             // Głód (#53 §5): kolejka #48 trzymała 10–92 monet, bez szklarni i domu, ok. 670 plonów w koszyku.
@@ -293,10 +323,10 @@ namespace Ogrodek.Tests.Core
                 Assert.That(run.Sim.FulfilledOrders, Is.GreaterThanOrEqualTo(Days), run.Sim.Name);
                 Assert.That(run.Sim.HalinaRest, Is.EqualTo(45d), run.Sim.Name);
             }
-            // Dom L2 = kolejka 4 klientów: ten sam gracz sprzedaje więcej, gdy może kupić dworek (plan 1.0), niż gdy nie może (gra dziś).
-            // Dworek przychodzi w D5 (tempo miejsc), więc w 7 dniach daje ok. 2 dni dłuższej kolejki: co najmniej +15%.
+            // Dom L2 = kolejka 4 klientów: ten sam gracz sprzedaje więcej, gdy może kupić dworek (plan 1.0), niż gdy nie może (gra dziś):
+            // co najmniej +25% (próg pierwotny z e4915e0; w 1cb0ab8 obniżony do +15%). Wynik: rozsądny +44%, aktywny +42%.
             foreach (var player in new[] { "rozsądny 90 min", "aktywny 135 min" })
-                Assert.That(AfterRun("Plan10", player).Sim.SoldCoins * 20L, Is.GreaterThan(AfterRun("Today", player).Sim.SoldCoins * 23L), player + ": dworek wydłuża kolejkę klientów");
+                Assert.That(AfterRun("Plan10", player).Sim.SoldCoins, Is.GreaterThan(AfterRun("Today", player).Sim.SoldCoins * 5 / 4), player + ": dworek dokłada kupców");
         }
 
         static double WallMinutes(SimMapEvent e)
@@ -306,17 +336,20 @@ namespace Ogrodek.Tests.Core
         }
 
         [Test]
-        public void EveryPlayerOpensTheStallRightAfterTheTutorial()
+        public void EveryPlayerOpensTheStallInTheTutorialBeforeBasia()
         {
-            // Kacper 16.10 22:39: plac targowy odblokowany wcześnie, w pierwszej sesji samouczka. W symulacji gracz kupuje go zaraz po
-            // samouczku (najpóźniej po przerwie jednego celu, 10 min gry), w dniu 1, przed każdym innym miejscem — także ze startem #55.
-            int pause = (int)G.StaticField("GardenMapUnlocks", "GoalPauseMinutes");
+            // Kacper 16.10 22:39 i 23:40 pkt 7: plac targowy otwiera samouczek — krok „odblokuj plac targowy za 10 monet” przed sprzedażą
+            // Basi (GardenTutorial, krok „market”). Każdy gracz kupuje go w dniu 1, w samouczku, przed każdym innym miejscem — także ze startem #55.
             foreach (var run in AllAfter.Concat(Marathons))
             {
                 var first = Bought(run.Sim).FirstOrDefault();
                 Assert.That(first?.Id, Is.EqualTo("stragan"), run.Sim.Name + ": " + Purchases(run.Sim));
-                Assert.That((first.Day, first.ActiveMinute - run.Sim.TutorialDoneMinute <= pause), Is.EqualTo((1, true)),
+                Assert.That((first.Day, first.ActiveMinute <= run.Sim.TutorialDoneMinute), Is.EqualTo((1, true)),
                     run.Sim.Name + ": " + first.Clock + " (" + first.ActiveMinute + " min gry), samouczek do " + run.Sim.TutorialDoneMinute + " min");
+                int market = run.Sim.Events.FindIndex(e => e.Contains("kupiono Plac targowy (stragan) za 10 w samouczku"));
+                int basia = run.Sim.Events.FindIndex(e => e.Contains("sprzedaż Basi z samouczka"));
+                Assert.That((market >= 0, basia > market), Is.EqualTo((true, true)), run.Sim.Name + ": plac przed sprzedażą Basi\n" + string.Join("\n", run.Sim.Events.Take(12)));
+                Assert.That(run.Sim.MapEvents.Any(e => e.Id == "stragan" && e.What == "oferta"), Is.False, run.Sim.Name + ": plac otwiera samouczek, nie cel Haliny");
             }
         }
 
@@ -328,7 +361,8 @@ namespace Ogrodek.Tests.Core
             double gap = (double)G.StaticField("GardenMapUnlocks", "PlaceGapHours") * 60;
             foreach (var run in AllAfter)
             {
-                var bought = Bought(run.Sim).ToList();
+                // Plac targowy (samouczek) nie liczy się do 3 miejsc i nie zaczyna przerwy 48 h (Kacper 16.10 23:40 pkt 4).
+                var bought = PacedPlaces(run.Sim).ToList();
                 Assert.That(PlacesInWeekOne(run.Sim), Is.LessThanOrEqualTo(3), run.Sim.Name + ": " + Purchases(run.Sim));
                 for (int i = 1; i < bought.Count; i++)
                     Assert.That(WallMinutes(bought[i]) - WallMinutes(bought[i - 1]), Is.GreaterThanOrEqualTo(gap), run.Sim.Name + ": " + bought[i].Id + " za szybko po " + bought[i - 1].Id);
@@ -353,7 +387,7 @@ namespace Ogrodek.Tests.Core
         // Najwięcej miejsc kupionych w dowolnych 7 dniach zegara.
         public static int MostPlacesInSevenDays(GardenSim sim)
         {
-            var at = Bought(sim).Select(WallMinutes).ToList();
+            var at = PacedPlaces(sim).Select(WallMinutes).ToList();
             return at.Count == 0 ? 0 : at.Max(start => at.Count(m => m >= start && m < start + 7 * 1440d));
         }
 
@@ -392,9 +426,9 @@ namespace Ogrodek.Tests.Core
                 Assert.That(CoreTempoTests.DayOf(sim, "level5"), Is.EqualTo(1), sim.Name + ": stopień 5 już w dniu 1 — przypadek, którego nie trzymała sama przerwa 48 h");
                 Assert.That(PlacesInWeekOne(sim), Is.EqualTo(3), sim.Name + ": " + Purchases(sim));
                 Assert.That(MostPlacesInSevenDays(sim), Is.EqualTo(3), sim.Name + ": " + Purchases(sim));
-                var at = Bought(sim).Select(WallMinutes).ToList();
+                var at = PacedPlaces(sim).Select(WallMinutes).ToList();
                 for (int i = 1; i < at.Count; i++) Assert.That(at[i] - at[i - 1], Is.GreaterThanOrEqualTo(48 * 60d), sim.Name + ": " + Purchases(sim));
-                Assert.That(Bought(sim).Count(e => e.Day > 7), Is.GreaterThanOrEqualTo(2), sim.Name + ": w tygodniu 2 kolejne miejsca dalej przychodzą");
+                Assert.That(PacedPlaces(sim).Count(e => e.Day > 7), Is.GreaterThanOrEqualTo(2), sim.Name + ": w tygodniu 2 kolejne miejsca dalej przychodzą");
             }
         }
 
