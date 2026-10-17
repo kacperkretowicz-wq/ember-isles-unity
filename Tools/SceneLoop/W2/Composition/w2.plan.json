@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "runda": 8,
-  "status": "W2 budowa r15: czytelne kępy łąk, zagajniki i miedze, żywy targ; bez odbioru Unity i wyglądu.",
+  "status": "W2 budowa r16: grupy 3–7 kwiatów, brzeg stawów i kamienne dojścia, zamknięta pasieka, odstęp targu; bez odbioru Unity i wyglądu.",
   "apply_allowed": false,
   "unity_allowed": false,
   "uklad_wspolrzednych": {
@@ -14975,7 +14975,8 @@
           "X7-14-plot-11-1",
           "X7-14-plot-11-2",
           "X7-14-plot-11-3",
-          "X7-14-lock"
+          "X7-14-lock",
+          "R16-pasieka"
         ],
         "rysuj": false,
         "renderowanie": "plot_i_lock_sign_na_trawie",
@@ -19044,7 +19045,11 @@
           ],
           "tie_break": "STAW-2"
         },
-        "strefa": "STAW-2"
+        "strefa": "STAW-2",
+        "podejscie": [
+          41.33721259259258,
+          36.83821518518518
+        ]
       },
       {
         "id": "W8-23",
@@ -23464,6 +23469,186 @@
         "chroniony": false
       },
       {
+        "id": "STAW-1-oprawa-4",
+        "nazwa": "trzciny stawu",
+        "typ": "dekoracja",
+        "x": -29.95915,
+        "y": -22.10395,
+        "w": 0.38,
+        "h": 0.38,
+        "asset": "Assets/Scenes/W2/Generated/reeds-r13.png",
+        "rejestr": "r13-rush",
+        "stan": "start",
+        "szerokosc_D": 0.17,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "trzciny_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -29.76915,
+            -21.91395
+          ],
+          "tie_break": "STAW-1-oprawa-4"
+        },
+        "strefa": "STAW-1",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-1-oprawa-5",
+        "nazwa": "trzciny stawu",
+        "typ": "dekoracja",
+        "x": -23.20522,
+        "y": -25.15605,
+        "w": 0.38,
+        "h": 0.38,
+        "asset": "Assets/Scenes/W2/Generated/reeds-r13.png",
+        "rejestr": "r13-rush",
+        "stan": "start",
+        "szerokosc_D": 0.17,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "trzciny_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -23.01522,
+            -24.96605
+          ],
+          "tie_break": "STAW-1-oprawa-5"
+        },
+        "strefa": "STAW-1",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-1-oprawa-6",
+        "nazwa": "kamien stawu",
+        "typ": "dekoracja",
+        "x": -24.99111,
+        "y": -19.48992,
+        "w": 0.35,
+        "h": 0.35,
+        "asset": "Assets/ImportedEmber/decorations_stone_default.png",
+        "rejestr": "w2-21",
+        "stan": "start",
+        "szerokosc_D": 0.15,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "kamien_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -24.81611,
+            -19.31492
+          ],
+          "tie_break": "STAW-1-oprawa-6"
+        },
+        "strefa": "STAW-1",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-1-oprawa-7",
+        "nazwa": "kamien stawu",
+        "typ": "dekoracja",
+        "x": -21.65584,
+        "y": -23.61428,
+        "w": 0.35,
+        "h": 0.35,
+        "asset": "Assets/ImportedEmber/decorations_stone_default.png",
+        "rejestr": "w2-21",
+        "stan": "start",
+        "szerokosc_D": 0.15,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "kamien_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -21.48084,
+            -23.43928
+          ],
+          "tie_break": "STAW-1-oprawa-7"
+        },
+        "strefa": "STAW-1",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
         "id": "STAW-2-oprawa-0",
         "nazwa": "lawka stawu",
         "typ": "dekoracja",
@@ -23646,6 +23831,242 @@
         "strefa": "STAW-2",
         "w2_dosadzenie": true,
         "chroniony": false
+      },
+      {
+        "id": "STAW-2-oprawa-4",
+        "nazwa": "trzciny stawu",
+        "typ": "dekoracja",
+        "x": 39.75027,
+        "y": 35.93177,
+        "w": 0.38,
+        "h": 0.38,
+        "asset": "Assets/Scenes/W2/Generated/reeds-r13.png",
+        "rejestr": "r13-rush",
+        "stan": "start",
+        "szerokosc_D": 0.17,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "trzciny_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            39.94027,
+            36.12177
+          ],
+          "tie_break": "STAW-2-oprawa-4"
+        },
+        "strefa": "STAW-2",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-2-oprawa-5",
+        "nazwa": "trzciny stawu",
+        "typ": "dekoracja",
+        "x": 45.27259,
+        "y": 30.74477,
+        "w": 0.38,
+        "h": 0.38,
+        "asset": "Assets/Scenes/W2/Generated/reeds-r13.png",
+        "rejestr": "r13-rush",
+        "stan": "start",
+        "szerokosc_D": 0.17,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "trzciny_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            45.46259,
+            30.93477
+          ],
+          "tie_break": "STAW-2-oprawa-5"
+        },
+        "strefa": "STAW-2",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-2-oprawa-6",
+        "nazwa": "kamien stawu",
+        "typ": "dekoracja",
+        "x": 43.73852,
+        "y": 38.17125,
+        "w": 0.35,
+        "h": 0.35,
+        "asset": "Assets/ImportedEmber/decorations_stone_default.png",
+        "rejestr": "w2-21",
+        "stan": "start",
+        "szerokosc_D": 0.15,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "kamien_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            43.91352,
+            38.34625
+          ],
+          "tie_break": "STAW-2-oprawa-6"
+        },
+        "strefa": "STAW-2",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "STAW-2-oprawa-7",
+        "nazwa": "kamien stawu",
+        "typ": "dekoracja",
+        "x": 47.21023,
+        "y": 33.10762,
+        "w": 0.35,
+        "h": 0.35,
+        "asset": "Assets/ImportedEmber/decorations_stone_default.png",
+        "rejestr": "w2-21",
+        "stan": "start",
+        "szerokosc_D": 0.15,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "kamien_stawu",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            47.38523,
+            33.282619999999994
+          ],
+          "tie_break": "STAW-2-oprawa-7"
+        },
+        "strefa": "STAW-2",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "R16-pasieka",
+        "nazwa": "pasieka rezerwa",
+        "typ": "budynek",
+        "x": 37.2074,
+        "y": 24.63338,
+        "w": 0.85,
+        "h": 0.75,
+        "asset": "Assets/Scenes/W2/Generated/r16-hive.png",
+        "rejestr": "r16-hive",
+        "stan": "start",
+        "szerokosc_D": 0.32,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "pasieka_rezerwa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            37.6324,
+            25.00838
+          ],
+          "tie_break": "R16-pasieka"
+        },
+        "strefa": "X7-14",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "parent": "X7-14",
+        "zablokowany": true,
+        "stan_odblokowania": "Locked",
+        "aktywny_w_starcie": false,
+        "dostepny_w_starcie": false,
+        "od_poziomu": 15,
+        "funkcja_r16": "Zamknięty ul w przyszłym sadzie; bez produkcji, zakupu i zmiany katalogu r8",
+        "podejscie": [
+          36.635439999999996,
+          24.81478
+        ]
       },
       {
         "id": "R13-SAD-0-0",
@@ -24445,100 +24866,6 @@
         "chroniony": false,
         "rzad": 4,
         "kolumna": 2
-      },
-      {
-        "id": "R13-SAD-4-3",
-        "nazwa": "drzewo sadu",
-        "typ": "dekoracja",
-        "x": -8.0,
-        "y": -5.75,
-        "w": 0.5,
-        "h": 0.5,
-        "asset": "Assets/ImportedEmber/estate_a5-03p2-apple-summer.png",
-        "rejestr": "w2-26",
-        "stan": "start",
-        "szerokosc_D": 0.3,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "drzewo_sadu",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -7.75,
-            -5.5
-          ],
-          "tie_break": "R13-SAD-4-3"
-        },
-        "strefa": "SAD",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "rzad": 4,
-        "kolumna": 3
-      },
-      {
-        "id": "R13-SAD-4-4",
-        "nazwa": "drzewo sadu",
-        "typ": "dekoracja",
-        "x": -5.75,
-        "y": -5.75,
-        "w": 0.5,
-        "h": 0.5,
-        "asset": "Assets/ImportedEmber/estate_a5-03p2-apple-summer.png",
-        "rejestr": "w2-26",
-        "stan": "start",
-        "szerokosc_D": 0.3,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "drzewo_sadu",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -5.5,
-            -5.5
-          ],
-          "tie_break": "R13-SAD-4-4"
-        },
-        "strefa": "SAD",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "rzad": 4,
-        "kolumna": 4
       },
       {
         "id": "R13-SAD-4-5",
@@ -26385,8 +26712,8 @@
         "id": "R15-SPACER-S-kwiaty",
         "nazwa": "kwietnik rozwidlenia",
         "typ": "dekoracja",
-        "x": 41.32446,
-        "y": 40.96883,
+        "x": 40.03105,
+        "y": 40.81683,
         "w": 0.45,
         "h": 0.3,
         "asset": "Assets/ImportedEmber/decorations_stone_bed_variant.png",
@@ -26417,8 +26744,8 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            41.54946,
-            41.118829999999996
+            40.25605,
+            40.96683
           ],
           "tie_break": "R15-SPACER-S-kwiaty"
         },
@@ -26520,17 +26847,17 @@
         "funkcja_r15": "SOLITER-S"
       },
       {
-        "id": "R15-LAKA-N-000",
+        "id": "R16-LAKA-N-000",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -47.03864,
-        "y": -40.14364,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
+        "x": -46.50937,
+        "y": -40.91871,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+        "rejestr": "r16-w2-15-0",
         "stan": "start",
-        "szerokosc_D": 0.155,
+        "szerokosc_D": 0.12,
         "rola_dekoracji": "krajobraz",
         "rola_slotu": "laka_kwiatowa",
         "cien": {
@@ -26555,28 +26882,172 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -46.84787,
-            -39.95287
+            -46.36167769230769,
+            -40.77101769230769
           ],
-          "tie_break": "R15-LAKA-N-000"
+          "tie_break": "R16-LAKA-N-000"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-15"
       },
       {
-        "id": "R15-LAKA-N-001",
+        "id": "R16-LAKA-N-001",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -45.94557,
-        "y": -42.41097,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-1.png",
-        "rejestr": "r15-w2-14-1",
+        "x": -47.71028,
+        "y": -42.86852,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+        "rejestr": "r16-w2-11-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -47.56258769230769,
+            -42.72082769230769
+          ],
+          "tie_break": "R16-LAKA-N-001"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-11"
+      },
+      {
+        "id": "R16-LAKA-N-002",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -46.98294,
+        "y": -41.84206,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+        "rejestr": "r16-w2-12-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -46.83524769230769,
+            -41.69436769230769
+          ],
+          "tie_break": "R16-LAKA-N-002"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-N-003",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -47.9354,
+        "y": -40.90859,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-0.png",
+        "rejestr": "r16-w2-14-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -47.78770769230769,
+            -40.76089769230769
+          ],
+          "tie_break": "R16-LAKA-N-003"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-N-004",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -43.76732,
+        "y": -41.4263,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-2.png",
+        "rejestr": "r16-w2-14-2",
         "stan": "start",
         "szerokosc_D": 0.19,
         "rola_dekoracji": "krajobraz",
@@ -26603,30 +27074,30 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -45.711724999999994,
-            -42.177125
+            -43.533473846153846,
+            -41.192453846153846
           ],
-          "tie_break": "R15-LAKA-N-001"
+          "tie_break": "R16-LAKA-N-004"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-14"
       },
       {
-        "id": "R15-LAKA-N-002",
+        "id": "R16-LAKA-N-005",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -39.86034,
-        "y": -41.71229,
-        "w": 0.40833,
-        "h": 0.40833,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-29-2.png",
-        "rejestr": "r15-r6-asset-29-2",
+        "x": -41.92914,
+        "y": -41.15247,
+        "w": 0.23333333333333334,
+        "h": 0.23333333333333334,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-1.png",
+        "rejestr": "r16-r6-asset-29-1",
         "stan": "start",
-        "szerokosc_D": 0.35,
+        "szerokosc_D": 0.2,
         "rola_dekoracji": "krajobraz",
         "rola_slotu": "laka_kwiatowa",
         "cien": {
@@ -26651,28 +27122,76 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -39.656175,
-            -41.508125
+            -41.81247333333333,
+            -41.035803333333334
           ],
-          "tie_break": "R15-LAKA-N-002"
+          "tie_break": "R16-LAKA-N-005"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "r6-asset-29",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "r6-asset-29"
       },
       {
-        "id": "R15-LAKA-N-003",
+        "id": "R16-LAKA-N-006",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -47.04818,
-        "y": -44.08894,
-        "w": 0.28,
-        "h": 0.28,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-28-0.png",
-        "rejestr": "r15-r6-asset-28-0",
+        "x": -43.92666,
+        "y": -43.16377,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-2.png",
+        "rejestr": "r16-w2-12-2",
+        "stan": "start",
+        "szerokosc_D": 0.19,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -43.69281384615385,
+            -42.92992384615385
+          ],
+          "tie_break": "R16-LAKA-N-006"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-N-007",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -44.91234,
+        "y": -45.14732,
+        "w": 0.27999999999999997,
+        "h": 0.27999999999999997,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+        "rejestr": "r16-r6-asset-29-2",
         "stan": "start",
         "szerokosc_D": 0.24,
         "rola_dekoracji": "krajobraz",
@@ -26699,28 +27218,76 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -46.90818,
-            -43.94894
+            -44.77234,
+            -45.00732
           ],
-          "tie_break": "R15-LAKA-N-003"
+          "tie_break": "R16-LAKA-N-007"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "r6-asset-28",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "r6-asset-29"
       },
       {
-        "id": "R15-LAKA-N-004",
+        "id": "R16-LAKA-N-008",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -44.72314,
-        "y": -45.83184,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
-        "rejestr": "r15-w2-12-0",
+        "x": -42.1944,
+        "y": -43.24885,
+        "w": 0.23333333333333334,
+        "h": 0.23333333333333334,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-28-1.png",
+        "rejestr": "r16-r6-asset-28-1",
+        "stan": "start",
+        "szerokosc_D": 0.2,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -42.077733333333335,
+            -43.13218333333333
+          ],
+          "tie_break": "R16-LAKA-N-008"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01",
+        "kepa_r15": true,
+        "gatunek_r15": "r6-asset-28"
+      },
+      {
+        "id": "R16-LAKA-N-009",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -48.23559,
+        "y": -46.04459,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -26747,28 +27314,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -44.53237,
-            -45.64107
+            -48.044820769230775,
+            -45.85382076923077
           ],
-          "tie_break": "R15-LAKA-N-004"
+          "tie_break": "R16-LAKA-N-009"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02",
         "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-14"
       },
       {
-        "id": "R15-LAKA-N-005",
+        "id": "R16-LAKA-N-010",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -42.40824,
-        "y": -39.48508,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
-        "rejestr": "r15-w2-15-0",
+        "x": -48.61839,
+        "y": -47.39418,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-1.png",
+        "rejestr": "r16-w2-12-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -26795,28 +27362,124 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -42.21747,
-            -39.29431
+            -48.42762076923077,
+            -47.20341076923077
           ],
-          "tie_break": "R15-LAKA-N-005"
+          "tie_break": "R16-LAKA-N-010"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02",
         "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-12"
       },
       {
-        "id": "R15-LAKA-N-006",
+        "id": "R16-LAKA-N-011",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -44.49921,
-        "y": -39.32528,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-1.png",
-        "rejestr": "r15-w2-15-1",
+        "x": -48.83147,
+        "y": -48.6425,
+        "w": 0.23333333333333334,
+        "h": 0.23333333333333334,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-1.png",
+        "rejestr": "r16-r6-asset-29-1",
+        "stan": "start",
+        "szerokosc_D": 0.2,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -48.714803333333336,
+            -48.52583333333333
+          ],
+          "tie_break": "R16-LAKA-N-011"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02",
+        "kepa_r15": true,
+        "gatunek_r15": "r6-asset-29"
+      },
+      {
+        "id": "R16-LAKA-N-012",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -47.29601,
+        "y": -47.78686,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
+        "stan": "start",
+        "szerokosc_D": 0.155,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -47.105240769230775,
+            -47.59609076923077
+          ],
+          "tie_break": "R16-LAKA-N-012"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-N-013",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -38.12002,
+        "y": -41.48409,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-2.png",
+        "rejestr": "r16-w2-11-2",
         "stan": "start",
         "szerokosc_D": 0.19,
         "rola_dekoracji": "krajobraz",
@@ -26843,172 +27506,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -44.265364999999996,
-            -39.091435
+            -37.886173846153845,
+            -41.25024384615385
           ],
-          "tie_break": "R15-LAKA-N-006"
+          "tie_break": "R16-LAKA-N-013"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03",
         "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-11"
       },
       {
-        "id": "R15-LAKA-N-007",
+        "id": "R16-LAKA-N-014",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -38.90548,
-        "y": -39.18549,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-1.png",
-        "rejestr": "r15-w2-11-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -38.671634999999995,
-            -38.951645
-          ],
-          "tie_break": "R15-LAKA-N-007"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-008",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -42.97437,
-        "y": -41.17168,
-        "w": 0.56615,
-        "h": 0.56615,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-2.png",
-        "rejestr": "r15-w2-14-2",
-        "stan": "start",
-        "szerokosc_D": 0.23,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -42.691295000000004,
-            -40.888605000000005
-          ],
-          "tie_break": "R15-LAKA-N-008"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-009",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -48.63738,
-        "y": -46.03139,
-        "w": 0.56615,
-        "h": 0.56615,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-2.png",
-        "rejestr": "r15-w2-11-2",
-        "stan": "start",
-        "szerokosc_D": 0.23,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -48.354305000000004,
-            -45.748315000000005
-          ],
-          "tie_break": "R15-LAKA-N-009"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-010",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -48.99836,
-        "y": -43.01584,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
+        "x": -39.70044,
+        "y": -41.46749,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-1.png",
+        "rejestr": "r16-w2-12-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -27035,76 +27554,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -48.80759,
-            -42.82507
+            -39.50967076923077,
+            -41.27672076923077
           ],
-          "tie_break": "R15-LAKA-N-010"
+          "tie_break": "R16-LAKA-N-014"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-12"
       },
       {
-        "id": "R15-LAKA-N-011",
+        "id": "R16-LAKA-N-015",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -40.96069,
-        "y": -38.80724,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-1.png",
-        "rejestr": "r15-w2-14-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -40.726845,
-            -38.573395
-          ],
-          "tie_break": "R15-LAKA-N-011"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-012",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -42.06049,
-        "y": -36.40644,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
-        "rejestr": "r15-w2-15-0",
+        "x": -39.83337,
+        "y": -43.50089,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-1.png",
+        "rejestr": "r16-w2-15-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -27131,28 +27602,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -41.86972,
-            -36.21567
+            -39.642600769230775,
+            -43.31012076923077
           ],
-          "tie_break": "R15-LAKA-N-012"
+          "tie_break": "R16-LAKA-N-015"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03",
         "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-15"
       },
       {
-        "id": "R15-LAKA-N-013",
+        "id": "R16-LAKA-N-016",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -43.62121,
-        "y": -42.78429,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-1.png",
-        "rejestr": "r15-w2-12-1",
+        "x": -39.31802,
+        "y": -39.62528,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-2.png",
+        "rejestr": "r16-w2-11-2",
         "stan": "start",
         "szerokosc_D": 0.19,
         "rola_dekoracji": "krajobraz",
@@ -27179,28 +27650,1144 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -43.387364999999996,
-            -42.550444999999996
+            -39.084173846153845,
+            -39.391433846153845
           ],
-          "tie_break": "R15-LAKA-N-013"
+          "tie_break": "R16-LAKA-N-016"
         },
         "strefa": "LAKA-N",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03",
         "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-11"
       },
       {
-        "id": "R15-LAKA-N-014",
+        "id": "R16-LAKA-N-017",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -40.15394,
-        "y": -37.39549,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
+        "x": -43.90957,
+        "y": -35.6659,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+        "rejestr": "r16-w2-15-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -43.76187769230769,
+            -35.51820769230769
+          ],
+          "tie_break": "R16-LAKA-N-017"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-15"
+      },
+      {
+        "id": "R16-LAKA-N-018",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -43.51078,
+        "y": -34.72538,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+        "rejestr": "r16-w2-12-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -43.36308769230769,
+            -34.57768769230769
+          ],
+          "tie_break": "R16-LAKA-N-018"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-N-019",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": -42.8986,
+        "y": -36.00551,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+        "rejestr": "r16-w2-11-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -42.75090769230769,
+            -35.85781769230769
+          ],
+          "tie_break": "R16-LAKA-N-019"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-11"
+      },
+      {
+        "id": "R16-LAKA-N-krzew-0",
+        "nazwa": "krzew kwitnacy laki",
+        "typ": "dekoracja",
+        "x": -45.4008,
+        "y": -37.53731,
+        "w": 0.55,
+        "h": 0.5,
+        "asset": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+        "rejestr": "r16-flowering-shrub",
+        "stan": "start",
+        "szerokosc_D": 0.34,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "krzew_kwitnacy_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -45.1258,
+            -37.28731
+          ],
+          "tie_break": "R16-LAKA-N-krzew-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "R16-LAKA-N-krzew-1",
+        "nazwa": "krzew kwitnacy laki",
+        "typ": "dekoracja",
+        "x": -42.8915,
+        "y": -39.01496,
+        "w": 0.55,
+        "h": 0.5,
+        "asset": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+        "rejestr": "r16-flowering-shrub",
+        "stan": "start",
+        "szerokosc_D": 0.34,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "krzew_kwitnacy_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -42.6165,
+            -38.76496
+          ],
+          "tie_break": "R16-LAKA-N-krzew-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "R16-LAKA-N-drobne-0-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -46.52151,
+        "y": -39.25041,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -46.45151,
+            -39.18041
+          ],
+          "tie_break": "R16-LAKA-N-drobne-0-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-0-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -47.22609,
+        "y": -39.87437,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -47.136089999999996,
+            -39.784369999999996
+          ],
+          "tie_break": "R16-LAKA-N-drobne-0-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-0-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -45.81463,
+        "y": -41.90163,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -45.74463,
+            -41.83163
+          ],
+          "tie_break": "R16-LAKA-N-drobne-0-2"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-1-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -45.08915,
+        "y": -41.19374,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -45.019149999999996,
+            -41.12374
+          ],
+          "tie_break": "R16-LAKA-N-drobne-1-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-1-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -45.09312,
+        "y": -41.90749,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -45.003119999999996,
+            -41.81749
+          ],
+          "tie_break": "R16-LAKA-N-drobne-1-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-1-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -44.48676,
+        "y": -40.38922,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -44.41676,
+            -40.31922
+          ],
+          "tie_break": "R16-LAKA-N-drobne-1-2"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-2-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -46.52532,
+        "y": -45.76354,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -46.45532,
+            -45.69354
+          ],
+          "tie_break": "R16-LAKA-N-drobne-2-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-2-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -47.90552,
+        "y": -44.70537,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -47.81552,
+            -44.61537
+          ],
+          "tie_break": "R16-LAKA-N-drobne-2-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-2-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -47.00787,
+        "y": -46.55957,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -46.93787,
+            -46.48957
+          ],
+          "tie_break": "R16-LAKA-N-drobne-2-2"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-3-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -38.37778,
+        "y": -42.732,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -38.30778,
+            -42.662
+          ],
+          "tie_break": "R16-LAKA-N-drobne-3-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-3-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -37.01376,
+        "y": -41.37014,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -36.923759999999994,
+            -41.280139999999996
+          ],
+          "tie_break": "R16-LAKA-N-drobne-3-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-3-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -36.78068,
+        "y": -40.69106,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -36.710679999999996,
+            -40.62106
+          ],
+          "tie_break": "R16-LAKA-N-drobne-3-2"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-4-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -45.23009,
+        "y": -35.6819,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -45.16009,
+            -35.6119
+          ],
+          "tie_break": "R16-LAKA-N-drobne-4-0"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-4-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -42.84759,
+        "y": -33.88315,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -42.75758999999999,
+            -33.79315
+          ],
+          "tie_break": "R16-LAKA-N-drobne-4-1"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04"
+      },
+      {
+        "id": "R16-LAKA-N-drobne-4-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": -44.12644,
+        "y": -37.51869,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            -44.05644,
+            -37.44869
+          ],
+          "tie_break": "R16-LAKA-N-drobne-4-2"
+        },
+        "strefa": "LAKA-N",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-N-grupa-04"
+      },
+      {
+        "id": "R16-LAKA-S-000",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 44.81375,
+        "y": 51.15022,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+        "rejestr": "r16-w2-11-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            44.96144230769231,
+            51.29791230769231
+          ],
+          "tie_break": "R16-LAKA-S-000"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-11"
+      },
+      {
+        "id": "R16-LAKA-S-001",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 45.40626,
+        "y": 52.51139,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+        "rejestr": "r16-w2-12-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            45.55395230769231,
+            52.65908230769231
+          ],
+          "tie_break": "R16-LAKA-S-001"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-S-002",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 45.89153,
+        "y": 51.03347,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+        "rejestr": "r16-w2-15-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            46.03922230769231,
+            51.18116230769231
+          ],
+          "tie_break": "R16-LAKA-S-002"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-15"
+      },
+      {
+        "id": "R16-LAKA-S-003",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 44.54604,
+        "y": 50.04526,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-0.png",
+        "rejestr": "r16-w2-14-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            44.69373230769231,
+            50.19295230769231
+          ],
+          "tie_break": "R16-LAKA-S-003"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-S-004",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 48.85921,
+        "y": 46.95829,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-1.png",
+        "rejestr": "r16-w2-11-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -27227,268 +28814,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            -39.96317,
-            -37.20472
+            49.049979230769225,
+            47.149059230769225
           ],
-          "tie_break": "R15-LAKA-N-014"
+          "tie_break": "R16-LAKA-S-004"
         },
-        "strefa": "LAKA-N",
+        "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-11"
       },
       {
-        "id": "R15-LAKA-N-015",
+        "id": "R16-LAKA-S-005",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": -45.28776,
-        "y": -37.35536,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-1.png",
-        "rejestr": "r15-w2-14-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -45.053914999999996,
-            -37.121514999999995
-          ],
-          "tie_break": "R15-LAKA-N-015"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-016",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -43.26239,
-        "y": -37.8858,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
-        "rejestr": "r15-w2-12-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -43.07162,
-            -37.69503
-          ],
-          "tie_break": "R15-LAKA-N-016"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-017",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -44.27177,
-        "y": -44.44671,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-1.png",
-        "rejestr": "r15-w2-15-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -44.037924999999994,
-            -44.212865
-          ],
-          "tie_break": "R15-LAKA-N-017"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-018",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -48.12263,
-        "y": -48.25666,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
-        "rejestr": "r15-w2-15-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -47.93186,
-            -48.065889999999996
-          ],
-          "tie_break": "R15-LAKA-N-018"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-N-019",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": -43.30588,
-        "y": -33.66729,
-        "w": 0.56615,
-        "h": 0.56615,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-2.png",
-        "rejestr": "r15-w2-15-2",
-        "stan": "start",
-        "szerokosc_D": 0.23,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            -43.022805000000005,
-            -33.384215000000005
-          ],
-          "tie_break": "R15-LAKA-N-019"
-        },
-        "strefa": "LAKA-N",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-000",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 48.12733,
-        "y": 51.22536,
-        "w": 0.28,
-        "h": 0.28,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-28-0.png",
-        "rejestr": "r15-r6-asset-28-0",
+        "x": 47.39354,
+        "y": 45.01868,
+        "w": 0.27999999999999997,
+        "h": 0.27999999999999997,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+        "rejestr": "r16-r6-asset-29-2",
         "stan": "start",
         "szerokosc_D": 0.24,
         "rola_dekoracji": "krajobraz",
@@ -27515,28 +28862,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            48.26733,
-            51.36536
+            47.53354,
+            45.158680000000004
           ],
-          "tie_break": "R15-LAKA-S-000"
+          "tie_break": "R16-LAKA-S-005"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "r6-asset-28",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "r6-asset-29"
       },
       {
-        "id": "R15-LAKA-S-001",
+        "id": "R16-LAKA-S-006",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": 51.92616,
-        "y": 49.92291,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-0.png",
-        "rejestr": "r15-w2-14-0",
+        "x": 48.60947,
+        "y": 48.36948,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -27563,28 +28910,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            52.11693,
-            50.11368
+            48.80023923076923,
+            48.56024923076923
           ],
-          "tie_break": "R15-LAKA-S-001"
+          "tie_break": "R16-LAKA-S-006"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-14"
       },
       {
-        "id": "R15-LAKA-S-002",
+        "id": "R16-LAKA-S-007",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": 45.18375,
-        "y": 50.64044,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-1.png",
-        "rejestr": "r15-w2-11-1",
+        "x": 50.78043,
+        "y": 48.61253,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-2.png",
+        "rejestr": "r16-w2-12-2",
         "stan": "start",
         "szerokosc_D": 0.19,
         "rola_dekoracji": "krajobraz",
@@ -27611,30 +28958,30 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            45.417595000000006,
-            50.874285
+            51.014276153846154,
+            48.84637615384615
           ],
-          "tie_break": "R15-LAKA-S-002"
+          "tie_break": "R16-LAKA-S-007"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-12"
       },
       {
-        "id": "R15-LAKA-S-003",
+        "id": "R16-LAKA-S-008",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": 52.54899,
-        "y": 51.84454,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
+        "x": 50.62244,
+        "y": 46.89867,
+        "w": 0.23333333333333334,
+        "h": 0.23333333333333334,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-1.png",
+        "rejestr": "r16-r6-asset-29-1",
         "stan": "start",
-        "szerokosc_D": 0.155,
+        "szerokosc_D": 0.2,
         "rola_dekoracji": "krajobraz",
         "rola_slotu": "laka_kwiatowa",
         "cien": {
@@ -27659,700 +29006,28 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            52.739760000000004,
-            52.03531
+            50.739106666666665,
+            47.01533666666667
           ],
-          "tie_break": "R15-LAKA-S-003"
+          "tie_break": "R16-LAKA-S-008"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "r6-asset-29"
       },
       {
-        "id": "R15-LAKA-S-004",
+        "id": "R16-LAKA-S-009",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": 49.81462,
-        "y": 51.10321,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-0.png",
-        "rejestr": "r15-w2-14-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            50.00539,
-            51.29398
-          ],
-          "tie_break": "R15-LAKA-S-004"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-005",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 49.97667,
-        "y": 48.17065,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
-        "rejestr": "r15-w2-15-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            50.16744,
-            48.36142
-          ],
-          "tie_break": "R15-LAKA-S-005"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-006",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 53.98144,
-        "y": 51.07532,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
-        "rejestr": "r15-w2-12-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            54.17221,
-            51.26609
-          ],
-          "tie_break": "R15-LAKA-S-006"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-007",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 46.06778,
-        "y": 47.8441,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-0.png",
-        "rejestr": "r15-w2-14-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            46.25855,
-            48.03487
-          ],
-          "tie_break": "R15-LAKA-S-007"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-008",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 46.91755,
-        "y": 52.67485,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-0.png",
-        "rejestr": "r15-w2-15-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            47.10832,
-            52.86562
-          ],
-          "tie_break": "R15-LAKA-S-008"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-009",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 50.1453,
-        "y": 53.76854,
-        "w": 0.40833,
-        "h": 0.40833,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-29-2.png",
-        "rejestr": "r15-r6-asset-29-2",
-        "stan": "start",
-        "szerokosc_D": 0.35,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            50.349465,
-            53.972705000000005
-          ],
-          "tie_break": "R15-LAKA-S-009"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "r6-asset-29",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-010",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 46.84992,
-        "y": 49.24364,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
-        "rejestr": "r15-w2-12-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            47.04069,
-            49.43441
-          ],
-          "tie_break": "R15-LAKA-S-010"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-011",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 52.43733,
-        "y": 47.3306,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-0.png",
-        "rejestr": "r15-w2-12-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            52.6281,
-            47.52137
-          ],
-          "tie_break": "R15-LAKA-S-011"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-012",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 48.27629,
-        "y": 49.31892,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            48.467060000000004,
-            49.50969
-          ],
-          "tie_break": "R15-LAKA-S-012"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-013",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 48.58124,
-        "y": 45.52485,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-1.png",
-        "rejestr": "r15-w2-14-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            48.815085,
-            45.758695
-          ],
-          "tie_break": "R15-LAKA-S-013"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-014",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 50.04555,
-        "y": 49.66792,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-12-1.png",
-        "rejestr": "r15-w2-12-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            50.279395,
-            49.901765000000005
-          ],
-          "tie_break": "R15-LAKA-S-014"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-12",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-015",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 53.54605,
-        "y": 48.95293,
-        "w": 0.35,
-        "h": 0.35,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-28-1.png",
-        "rejestr": "r15-r6-asset-28-1",
-        "stan": "start",
-        "szerokosc_D": 0.3,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            53.72105,
-            49.12793
-          ],
-          "tie_break": "R15-LAKA-S-015"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "r6-asset-28",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-016",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 52.84339,
-        "y": 53.1095,
-        "w": 0.46769,
-        "h": 0.46769,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-15-1.png",
-        "rejestr": "r15-w2-15-1",
-        "stan": "start",
-        "szerokosc_D": 0.19,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            53.077235,
-            53.343345
-          ],
-          "tie_break": "R15-LAKA-S-016"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-15",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-017",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 48.75741,
-        "y": 47.54805,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-14-0.png",
-        "rejestr": "r15-w2-14-0",
-        "stan": "start",
-        "szerokosc_D": 0.155,
-        "rola_dekoracji": "krajobraz",
-        "rola_slotu": "laka_kwiatowa",
-        "cien": {
-          "tryb": "sylwetka_podstawy",
-          "plik": null,
-          "multiply_rgb": [
-            0.62,
-            0.62,
-            0.62
-          ],
-          "przyciemnienie": 0.38,
-          "dlugosc_wysokosci": 0.22,
-          "kierunek_ekran": [
-            1,
-            0.35
-          ],
-          "miekki_brzeg_px_720": 8,
-          "kontakt": true,
-          "warstwa": "GroundEffects"
-        },
-        "warstwa": "World",
-        "sortowanie": {
-          "po": "Y_podstawy",
-          "kotwica": [
-            48.94818,
-            47.738820000000004
-          ],
-          "tie_break": "R15-LAKA-S-017"
-        },
-        "strefa": "LAKA-S",
-        "w2_dosadzenie": true,
-        "chroniony": false,
-        "kepa_r15": true,
-        "gatunek_r15": "w2-14",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
-      },
-      {
-        "id": "R15-LAKA-S-018",
-        "nazwa": "laka kwiatowa",
-        "typ": "dekoracja",
-        "x": 42.19731,
-        "y": 49.85017,
-        "w": 0.28,
-        "h": 0.28,
-        "asset": "Assets/Scenes/W2/Generated/r15-r6-asset-28-0.png",
-        "rejestr": "r15-r6-asset-28-0",
+        "x": 51.0303,
+        "y": 53.03703,
+        "w": 0.27999999999999997,
+        "h": 0.27999999999999997,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+        "rejestr": "r16-r6-asset-29-2",
         "stan": "start",
         "szerokosc_D": 0.24,
         "rola_dekoracji": "krajobraz",
@@ -28379,28 +29054,76 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            42.33731,
-            49.99017
+            51.1703,
+            53.17703
           ],
-          "tie_break": "R15-LAKA-S-018"
+          "tie_break": "R16-LAKA-S-009"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02",
         "kepa_r15": true,
-        "gatunek_r15": "r6-asset-28",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "r6-asset-29"
       },
       {
-        "id": "R15-LAKA-S-019",
+        "id": "R16-LAKA-S-010",
         "nazwa": "laka kwiatowa",
         "typ": "dekoracja",
-        "x": 54.607,
-        "y": 46.26251,
-        "w": 0.38154,
-        "h": 0.38154,
-        "asset": "Assets/Scenes/W2/Generated/r15-w2-11-0.png",
-        "rejestr": "r15-w2-11-0",
+        "x": 48.97888,
+        "y": 51.14907,
+        "w": 0.27999999999999997,
+        "h": 0.27999999999999997,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+        "rejestr": "r16-r6-asset-29-2",
+        "stan": "start",
+        "szerokosc_D": 0.24,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.11888,
+            51.28907
+          ],
+          "tie_break": "R16-LAKA-S-010"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02",
+        "kepa_r15": true,
+        "gatunek_r15": "r6-asset-29"
+      },
+      {
+        "id": "R16-LAKA-S-011",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 50.91383,
+        "y": 51.23097,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-1.png",
+        "rejestr": "r16-w2-12-1",
         "stan": "start",
         "szerokosc_D": 0.155,
         "rola_dekoracji": "krajobraz",
@@ -28427,17 +29150,1181 @@
         "sortowanie": {
           "po": "Y_podstawy",
           "kotwica": [
-            54.79777,
-            46.45328
+            51.104599230769225,
+            51.42173923076923
           ],
-          "tie_break": "R15-LAKA-S-019"
+          "tie_break": "R16-LAKA-S-011"
         },
         "strefa": "LAKA-S",
         "w2_dosadzenie": true,
         "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02",
         "kepa_r15": true,
-        "gatunek_r15": "w2-11",
-        "funkcja_r15": "czytelna kępa łąki, bez drobin"
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-S-012",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 49.36548,
+        "y": 52.52086,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
+        "stan": "start",
+        "szerokosc_D": 0.155,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.556249230769225,
+            52.711629230769226
+          ],
+          "tie_break": "R16-LAKA-S-012"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-S-013",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 55.51484,
+        "y": 50.64783,
+        "w": 0.23333333333333334,
+        "h": 0.23333333333333334,
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-28-1.png",
+        "rejestr": "r16-r6-asset-28-1",
+        "stan": "start",
+        "szerokosc_D": 0.2,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            55.63150666666667,
+            50.764496666666666
+          ],
+          "tie_break": "R16-LAKA-S-013"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03",
+        "kepa_r15": true,
+        "gatunek_r15": "r6-asset-28"
+      },
+      {
+        "id": "R16-LAKA-S-014",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 53.4483,
+        "y": 50.05433,
+        "w": 0.4676923076923077,
+        "h": 0.4676923076923077,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-2.png",
+        "rejestr": "r16-w2-11-2",
+        "stan": "start",
+        "szerokosc_D": 0.19,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            53.682146153846155,
+            50.28817615384615
+          ],
+          "tie_break": "R16-LAKA-S-014"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-11"
+      },
+      {
+        "id": "R16-LAKA-S-015",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 53.54975,
+        "y": 48.37908,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
+        "stan": "start",
+        "szerokosc_D": 0.155,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            53.74051923076923,
+            48.56984923076923
+          ],
+          "tie_break": "R16-LAKA-S-015"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-S-016",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 54.77024,
+        "y": 52.11458,
+        "w": 0.38153846153846155,
+        "h": 0.38153846153846155,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "rejestr": "r16-w2-14-1",
+        "stan": "start",
+        "szerokosc_D": 0.155,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            54.96100923076923,
+            52.305349230769224
+          ],
+          "tie_break": "R16-LAKA-S-016"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-14"
+      },
+      {
+        "id": "R16-LAKA-S-017",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 48.39376,
+        "y": 57.67855,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+        "rejestr": "r16-w2-11-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            48.54145230769231,
+            57.82624230769231
+          ],
+          "tie_break": "R16-LAKA-S-017"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-11"
+      },
+      {
+        "id": "R16-LAKA-S-018",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 49.33819,
+        "y": 57.67042,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+        "rejestr": "r16-w2-12-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.48588230769231,
+            57.81811230769231
+          ],
+          "tie_break": "R16-LAKA-S-018"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-12"
+      },
+      {
+        "id": "R16-LAKA-S-019",
+        "nazwa": "laka kwiatowa",
+        "typ": "dekoracja",
+        "x": 48.02153,
+        "y": 56.70549,
+        "w": 0.29538461538461536,
+        "h": 0.29538461538461536,
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+        "rejestr": "r16-w2-15-0",
+        "stan": "start",
+        "szerokosc_D": 0.12,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "laka_kwiatowa",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            48.16922230769231,
+            56.85318230769231
+          ],
+          "tie_break": "R16-LAKA-S-019"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04",
+        "kepa_r15": true,
+        "gatunek_r15": "w2-15"
+      },
+      {
+        "id": "R16-LAKA-S-krzew-0",
+        "nazwa": "krzew kwitnacy laki",
+        "typ": "dekoracja",
+        "x": 46.07488,
+        "y": 57.39615,
+        "w": 0.55,
+        "h": 0.5,
+        "asset": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+        "rejestr": "r16-flowering-shrub",
+        "stan": "start",
+        "szerokosc_D": 0.34,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "krzew_kwitnacy_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            46.34988,
+            57.64615
+          ],
+          "tie_break": "R16-LAKA-S-krzew-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "R16-LAKA-S-krzew-1",
+        "nazwa": "krzew kwitnacy laki",
+        "typ": "dekoracja",
+        "x": 49.64222,
+        "y": 43.89534,
+        "w": 0.55,
+        "h": 0.5,
+        "asset": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+        "rejestr": "r16-flowering-shrub",
+        "stan": "start",
+        "szerokosc_D": 0.34,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "krzew_kwitnacy_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.91722,
+            44.14534
+          ],
+          "tie_break": "R16-LAKA-S-krzew-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false
+      },
+      {
+        "id": "R16-LAKA-S-drobne-0-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 46.47654,
+        "y": 52.03436,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            46.54654,
+            52.10436
+          ],
+          "tie_break": "R16-LAKA-S-drobne-0-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-0-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 44.24232,
+        "y": 52.12193,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            44.33232,
+            52.21193
+          ],
+          "tie_break": "R16-LAKA-S-drobne-0-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-0-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 46.19533,
+        "y": 52.59034,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            46.26533,
+            52.66034
+          ],
+          "tie_break": "R16-LAKA-S-drobne-0-2"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-00"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-1-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 49.50527,
+        "y": 48.63718,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.57527,
+            48.70718
+          ],
+          "tie_break": "R16-LAKA-S-drobne-1-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-1-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 47.77205,
+        "y": 46.45895,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            47.86205,
+            46.548950000000005
+          ],
+          "tie_break": "R16-LAKA-S-drobne-1-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-1-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 48.70819,
+        "y": 45.89103,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            48.77819,
+            45.96103
+          ],
+          "tie_break": "R16-LAKA-S-drobne-1-2"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-01"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-2-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 52.95457,
+        "y": 53.26042,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            53.02457,
+            53.330420000000004
+          ],
+          "tie_break": "R16-LAKA-S-drobne-2-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-2-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 50.79315,
+        "y": 54.08883,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            50.88315,
+            54.178830000000005
+          ],
+          "tie_break": "R16-LAKA-S-drobne-2-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-2-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 52.20722,
+        "y": 52.8404,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            52.27722,
+            52.9104
+          ],
+          "tie_break": "R16-LAKA-S-drobne-2-2"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-02"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-3-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 56.31943,
+        "y": 51.85097,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            56.38943,
+            51.92097
+          ],
+          "tie_break": "R16-LAKA-S-drobne-3-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-3-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 56.11988,
+        "y": 52.6593,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            56.209880000000005,
+            52.749300000000005
+          ],
+          "tie_break": "R16-LAKA-S-drobne-3-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-3-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 54.79144,
+        "y": 49.25192,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            54.86144,
+            49.32192
+          ],
+          "tie_break": "R16-LAKA-S-drobne-3-2"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-03"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-4-0",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 49.75011,
+        "y": 58.87296,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "rejestr": "r16-small-white",
+        "stan": "start",
+        "szerokosc_D": 0.075,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            49.82011,
+            58.94296
+          ],
+          "tie_break": "R16-LAKA-S-drobne-4-0"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-4-1",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 50.5296,
+        "y": 58.10473,
+        "w": 0.18,
+        "h": 0.18,
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "rejestr": "r16-grass",
+        "stan": "start",
+        "szerokosc_D": 0.09,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            50.619600000000005,
+            58.19473000000001
+          ],
+          "tie_break": "R16-LAKA-S-drobne-4-1"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04"
+      },
+      {
+        "id": "R16-LAKA-S-drobne-4-2",
+        "nazwa": "podszyt laki",
+        "typ": "dekoracja",
+        "x": 47.37093,
+        "y": 57.66794,
+        "w": 0.14,
+        "h": 0.14,
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "rejestr": "r16-small-blue",
+        "stan": "start",
+        "szerokosc_D": 0.065,
+        "rola_dekoracji": "krajobraz",
+        "rola_slotu": "podszyt_laki",
+        "cien": {
+          "tryb": "sylwetka_podstawy",
+          "plik": null,
+          "multiply_rgb": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "przyciemnienie": 0.38,
+          "dlugosc_wysokosci": 0.22,
+          "kierunek_ekran": [
+            1,
+            0.35
+          ],
+          "miekki_brzeg_px_720": 8,
+          "kontakt": true,
+          "warstwa": "GroundEffects"
+        },
+        "warstwa": "World",
+        "sortowanie": {
+          "po": "Y_podstawy",
+          "kotwica": [
+            47.44093,
+            57.73794
+          ],
+          "tie_break": "R16-LAKA-S-drobne-4-2"
+        },
+        "strefa": "LAKA-S",
+        "w2_dosadzenie": true,
+        "chroniony": false,
+        "grupa_r16": "R16-LAKA-S-grupa-04"
       },
       {
         "id": "R14-LAS-W-000",
@@ -93516,21 +95403,30 @@
           ],
           [
             -32.33491,
+            -22.534745428571426
+          ],
+          [
+            -29.402247142857142,
+            -22.534745428571426
+          ],
+          [
+            -29.402247142857142,
             -22.365740223421305
           ],
           [
-            -29.84981,
+            -29.376565978441374,
             -22.365740223421305
           ],
           [
-            -29.84981,
+            -29.376565978441374,
             -20.76784
           ],
           [
             -28.043370000000003,
             -20.76784
           ]
-        ]
+        ],
+        "nawierzchnia_r16": "kamienie w trawie"
       },
       {
         "id": "P-r14-staw-2",
@@ -93609,6 +95505,84 @@
           [
             42.59486,
             40.299600000000005
+          ]
+        ],
+        "nawierzchnia_r16": "kamienie w trawie"
+      },
+      {
+        "id": "P-r16-staw-2-brzeg",
+        "szerokosc_kafelki": 0.24,
+        "typ": "dojscie",
+        "cel": "STAW-2",
+        "nawierzchnia_r16": "kamienie w trawie",
+        "punkty": [
+          [
+            42.59486,
+            40.299600000000005
+          ],
+          [
+            42.59486,
+            40.24785866666667
+          ],
+          [
+            41.81656711100464,
+            40.24785866666667
+          ],
+          [
+            41.81656711100464,
+            37.86365
+          ],
+          [
+            41.33721259259258,
+            37.86365
+          ],
+          [
+            41.33721259259258,
+            36.83821518518518
+          ]
+        ]
+      },
+      {
+        "id": "P-r16-pasieka",
+        "szerokosc_kafelki": 0.2,
+        "typ": "dojscie",
+        "cel": "R16-pasieka",
+        "punkty": [
+          [
+            33.75,
+            24.81478
+          ],
+          [
+            34.100680555555556,
+            24.81478
+          ],
+          [
+            34.100680555555556,
+            25.321703333333332
+          ],
+          [
+            34.57468055555555,
+            25.321703333333332
+          ],
+          [
+            34.57468055555555,
+            25.242625701333328
+          ],
+          [
+            36.181350370370374,
+            25.242625701333328
+          ],
+          [
+            36.181350370370374,
+            25.192703333333334
+          ],
+          [
+            36.635439999999996,
+            25.192703333333334
+          ],
+          [
+            36.635439999999996,
+            24.81478
           ]
         ]
       }
@@ -138076,10 +140050,19 @@
       "STAW-1-oprawa-1",
       "STAW-1-oprawa-2",
       "STAW-1-oprawa-3",
+      "STAW-1-oprawa-4",
+      "STAW-1-oprawa-5",
+      "STAW-1-oprawa-6",
+      "STAW-1-oprawa-7",
       "STAW-2-oprawa-0",
       "STAW-2-oprawa-1",
       "STAW-2-oprawa-2",
       "STAW-2-oprawa-3",
+      "STAW-2-oprawa-4",
+      "STAW-2-oprawa-5",
+      "STAW-2-oprawa-6",
+      "STAW-2-oprawa-7",
+      "R16-pasieka",
       "R13-SAD-0-0",
       "R13-SAD-0-1",
       "R13-SAD-0-2",
@@ -138097,8 +140080,6 @@
       "R13-SAD-3-4",
       "R13-SAD-3-5",
       "R13-SAD-4-2",
-      "R13-SAD-4-3",
-      "R13-SAD-4-4",
       "R13-SAD-4-5",
       "R14-soliter-N",
       "R14-kamien-N",
@@ -138142,46 +140123,80 @@
       "R15-SPACER-S-kwiaty",
       "R15-SOLITER-S-drzewo",
       "R15-SOLITER-S-kwiaty",
-      "R15-LAKA-N-000",
-      "R15-LAKA-N-001",
-      "R15-LAKA-N-002",
-      "R15-LAKA-N-003",
-      "R15-LAKA-N-004",
-      "R15-LAKA-N-005",
-      "R15-LAKA-N-006",
-      "R15-LAKA-N-007",
-      "R15-LAKA-N-008",
-      "R15-LAKA-N-009",
-      "R15-LAKA-N-010",
-      "R15-LAKA-N-011",
-      "R15-LAKA-N-012",
-      "R15-LAKA-N-013",
-      "R15-LAKA-N-014",
-      "R15-LAKA-N-015",
-      "R15-LAKA-N-016",
-      "R15-LAKA-N-017",
-      "R15-LAKA-N-018",
-      "R15-LAKA-N-019",
-      "R15-LAKA-S-000",
-      "R15-LAKA-S-001",
-      "R15-LAKA-S-002",
-      "R15-LAKA-S-003",
-      "R15-LAKA-S-004",
-      "R15-LAKA-S-005",
-      "R15-LAKA-S-006",
-      "R15-LAKA-S-007",
-      "R15-LAKA-S-008",
-      "R15-LAKA-S-009",
-      "R15-LAKA-S-010",
-      "R15-LAKA-S-011",
-      "R15-LAKA-S-012",
-      "R15-LAKA-S-013",
-      "R15-LAKA-S-014",
-      "R15-LAKA-S-015",
-      "R15-LAKA-S-016",
-      "R15-LAKA-S-017",
-      "R15-LAKA-S-018",
-      "R15-LAKA-S-019",
+      "R16-LAKA-N-000",
+      "R16-LAKA-N-001",
+      "R16-LAKA-N-002",
+      "R16-LAKA-N-003",
+      "R16-LAKA-N-004",
+      "R16-LAKA-N-005",
+      "R16-LAKA-N-006",
+      "R16-LAKA-N-007",
+      "R16-LAKA-N-008",
+      "R16-LAKA-N-009",
+      "R16-LAKA-N-010",
+      "R16-LAKA-N-011",
+      "R16-LAKA-N-012",
+      "R16-LAKA-N-013",
+      "R16-LAKA-N-014",
+      "R16-LAKA-N-015",
+      "R16-LAKA-N-016",
+      "R16-LAKA-N-017",
+      "R16-LAKA-N-018",
+      "R16-LAKA-N-019",
+      "R16-LAKA-N-krzew-0",
+      "R16-LAKA-N-krzew-1",
+      "R16-LAKA-N-drobne-0-0",
+      "R16-LAKA-N-drobne-0-1",
+      "R16-LAKA-N-drobne-0-2",
+      "R16-LAKA-N-drobne-1-0",
+      "R16-LAKA-N-drobne-1-1",
+      "R16-LAKA-N-drobne-1-2",
+      "R16-LAKA-N-drobne-2-0",
+      "R16-LAKA-N-drobne-2-1",
+      "R16-LAKA-N-drobne-2-2",
+      "R16-LAKA-N-drobne-3-0",
+      "R16-LAKA-N-drobne-3-1",
+      "R16-LAKA-N-drobne-3-2",
+      "R16-LAKA-N-drobne-4-0",
+      "R16-LAKA-N-drobne-4-1",
+      "R16-LAKA-N-drobne-4-2",
+      "R16-LAKA-S-000",
+      "R16-LAKA-S-001",
+      "R16-LAKA-S-002",
+      "R16-LAKA-S-003",
+      "R16-LAKA-S-004",
+      "R16-LAKA-S-005",
+      "R16-LAKA-S-006",
+      "R16-LAKA-S-007",
+      "R16-LAKA-S-008",
+      "R16-LAKA-S-009",
+      "R16-LAKA-S-010",
+      "R16-LAKA-S-011",
+      "R16-LAKA-S-012",
+      "R16-LAKA-S-013",
+      "R16-LAKA-S-014",
+      "R16-LAKA-S-015",
+      "R16-LAKA-S-016",
+      "R16-LAKA-S-017",
+      "R16-LAKA-S-018",
+      "R16-LAKA-S-019",
+      "R16-LAKA-S-krzew-0",
+      "R16-LAKA-S-krzew-1",
+      "R16-LAKA-S-drobne-0-0",
+      "R16-LAKA-S-drobne-0-1",
+      "R16-LAKA-S-drobne-0-2",
+      "R16-LAKA-S-drobne-1-0",
+      "R16-LAKA-S-drobne-1-1",
+      "R16-LAKA-S-drobne-1-2",
+      "R16-LAKA-S-drobne-2-0",
+      "R16-LAKA-S-drobne-2-1",
+      "R16-LAKA-S-drobne-2-2",
+      "R16-LAKA-S-drobne-3-0",
+      "R16-LAKA-S-drobne-3-1",
+      "R16-LAKA-S-drobne-3-2",
+      "R16-LAKA-S-drobne-4-0",
+      "R16-LAKA-S-drobne-4-1",
+      "R16-LAKA-S-drobne-4-2",
       "R14-LAS-W-000",
       "R14-LAS-W-001",
       "R14-LAS-W-002",
@@ -139439,7 +141454,7 @@
       45,
       60
     ],
-    "runda": 15,
+    "runda": 16,
     "parcel_moves": [
       {
         "id": "X7-01",
@@ -144744,20 +146759,24 @@
         -4.7937268518518525
       ],
       [
-        -6.8896342592592585,
-        -4.768263888888891
+        -5.489171296296295,
+        -6.168726851851854
       ],
       [
-        -2.9938009259259264,
-        3.456273148148144
+        -0.8294490740740699,
+        3.838217592592592
       ],
       [
-        -11.396578703703707,
-        1.2664583333333281
+        -11.065560185185184,
+        0.7317361111111103
       ],
       [
-        -18.882689814814817,
-        3.8636805555555522
+        -18.50074537037037,
+        1.4446990740740695
+      ],
+      [
+        -19.901208333333336,
+        2.845162037037033
       ],
       [
         -22.091023148148146,
@@ -144839,8 +146858,6 @@
         "R13-SAD-3-4",
         "R13-SAD-3-5",
         "R13-SAD-4-2",
-        "R13-SAD-4-3",
-        "R13-SAD-4-4",
         "R13-SAD-4-5"
       ]
     },
@@ -144856,31 +146873,98 @@
         145
       ],
       "obiekty": [
-        "R15-LAKA-N-000",
-        "R15-LAKA-N-001",
-        "R15-LAKA-N-002",
-        "R15-LAKA-N-003",
-        "R15-LAKA-N-004",
-        "R15-LAKA-N-005",
-        "R15-LAKA-N-006",
-        "R15-LAKA-N-007",
-        "R15-LAKA-N-008",
-        "R15-LAKA-N-009",
-        "R15-LAKA-N-010",
-        "R15-LAKA-N-011",
-        "R15-LAKA-N-012",
-        "R15-LAKA-N-013",
-        "R15-LAKA-N-014",
-        "R15-LAKA-N-015",
-        "R15-LAKA-N-016",
-        "R15-LAKA-N-017",
-        "R15-LAKA-N-018",
-        "R15-LAKA-N-019"
+        "R16-LAKA-N-000",
+        "R16-LAKA-N-001",
+        "R16-LAKA-N-002",
+        "R16-LAKA-N-003",
+        "R16-LAKA-N-004",
+        "R16-LAKA-N-005",
+        "R16-LAKA-N-006",
+        "R16-LAKA-N-007",
+        "R16-LAKA-N-008",
+        "R16-LAKA-N-009",
+        "R16-LAKA-N-010",
+        "R16-LAKA-N-011",
+        "R16-LAKA-N-012",
+        "R16-LAKA-N-013",
+        "R16-LAKA-N-014",
+        "R16-LAKA-N-015",
+        "R16-LAKA-N-016",
+        "R16-LAKA-N-017",
+        "R16-LAKA-N-018",
+        "R16-LAKA-N-019"
+      ],
+      "grupy_r16": [
+        {
+          "id": "R16-LAKA-N-grupa-00",
+          "obiekty": [
+            "R16-LAKA-N-000",
+            "R16-LAKA-N-001",
+            "R16-LAKA-N-002",
+            "R16-LAKA-N-003"
+          ]
+        },
+        {
+          "id": "R16-LAKA-N-grupa-01",
+          "obiekty": [
+            "R16-LAKA-N-004",
+            "R16-LAKA-N-005",
+            "R16-LAKA-N-006",
+            "R16-LAKA-N-007",
+            "R16-LAKA-N-008"
+          ]
+        },
+        {
+          "id": "R16-LAKA-N-grupa-02",
+          "obiekty": [
+            "R16-LAKA-N-009",
+            "R16-LAKA-N-010",
+            "R16-LAKA-N-011",
+            "R16-LAKA-N-012"
+          ]
+        },
+        {
+          "id": "R16-LAKA-N-grupa-03",
+          "obiekty": [
+            "R16-LAKA-N-013",
+            "R16-LAKA-N-014",
+            "R16-LAKA-N-015",
+            "R16-LAKA-N-016"
+          ]
+        },
+        {
+          "id": "R16-LAKA-N-grupa-04",
+          "obiekty": [
+            "R16-LAKA-N-017",
+            "R16-LAKA-N-018",
+            "R16-LAKA-N-019"
+          ]
+        }
+      ],
+      "drobne_r16": [
+        "R16-LAKA-N-drobne-0-0",
+        "R16-LAKA-N-drobne-0-1",
+        "R16-LAKA-N-drobne-0-2",
+        "R16-LAKA-N-drobne-1-0",
+        "R16-LAKA-N-drobne-1-1",
+        "R16-LAKA-N-drobne-1-2",
+        "R16-LAKA-N-drobne-2-0",
+        "R16-LAKA-N-drobne-2-1",
+        "R16-LAKA-N-drobne-2-2",
+        "R16-LAKA-N-drobne-3-0",
+        "R16-LAKA-N-drobne-3-1",
+        "R16-LAKA-N-drobne-3-2",
+        "R16-LAKA-N-drobne-4-0",
+        "R16-LAKA-N-drobne-4-1",
+        "R16-LAKA-N-drobne-4-2"
+      ],
+      "krzewy_r16": [
+        "R16-LAKA-N-krzew-0",
+        "R16-LAKA-N-krzew-1"
       ],
       "phase_r14": 0,
-      "obrys_r14": "nieregularne zatoki i płaty",
-      "gestosc_r14": "gęsty środek i luźne kępy przy brzegu; wyłącznie czytelne kępy",
-      "skala_r15": "bukiety 0,155–0,23 D; skupiska łąkowe 0,24–0,35 D"
+      "obrys_r14": "nieregularne grupy 3–7 z kanałami trawy",
+      "gestosc_r14": "gęstszy środek, mniejsze i większe grupy, drobne kwiaty i krzewy"
     },
     {
       "id": "LAKA-S",
@@ -144894,31 +146978,98 @@
         150
       ],
       "obiekty": [
-        "R15-LAKA-S-000",
-        "R15-LAKA-S-001",
-        "R15-LAKA-S-002",
-        "R15-LAKA-S-003",
-        "R15-LAKA-S-004",
-        "R15-LAKA-S-005",
-        "R15-LAKA-S-006",
-        "R15-LAKA-S-007",
-        "R15-LAKA-S-008",
-        "R15-LAKA-S-009",
-        "R15-LAKA-S-010",
-        "R15-LAKA-S-011",
-        "R15-LAKA-S-012",
-        "R15-LAKA-S-013",
-        "R15-LAKA-S-014",
-        "R15-LAKA-S-015",
-        "R15-LAKA-S-016",
-        "R15-LAKA-S-017",
-        "R15-LAKA-S-018",
-        "R15-LAKA-S-019"
+        "R16-LAKA-S-000",
+        "R16-LAKA-S-001",
+        "R16-LAKA-S-002",
+        "R16-LAKA-S-003",
+        "R16-LAKA-S-004",
+        "R16-LAKA-S-005",
+        "R16-LAKA-S-006",
+        "R16-LAKA-S-007",
+        "R16-LAKA-S-008",
+        "R16-LAKA-S-009",
+        "R16-LAKA-S-010",
+        "R16-LAKA-S-011",
+        "R16-LAKA-S-012",
+        "R16-LAKA-S-013",
+        "R16-LAKA-S-014",
+        "R16-LAKA-S-015",
+        "R16-LAKA-S-016",
+        "R16-LAKA-S-017",
+        "R16-LAKA-S-018",
+        "R16-LAKA-S-019"
       ],
-      "phase_r14": 1.3,
-      "obrys_r14": "nieregularne zatoki i płaty",
-      "gestosc_r14": "gęsty środek i luźne kępy przy brzegu; wyłącznie czytelne kępy",
-      "skala_r15": "bukiety 0,155–0,23 D; skupiska łąkowe 0,24–0,35 D"
+      "grupy_r16": [
+        {
+          "id": "R16-LAKA-S-grupa-00",
+          "obiekty": [
+            "R16-LAKA-S-000",
+            "R16-LAKA-S-001",
+            "R16-LAKA-S-002",
+            "R16-LAKA-S-003"
+          ]
+        },
+        {
+          "id": "R16-LAKA-S-grupa-01",
+          "obiekty": [
+            "R16-LAKA-S-004",
+            "R16-LAKA-S-005",
+            "R16-LAKA-S-006",
+            "R16-LAKA-S-007",
+            "R16-LAKA-S-008"
+          ]
+        },
+        {
+          "id": "R16-LAKA-S-grupa-02",
+          "obiekty": [
+            "R16-LAKA-S-009",
+            "R16-LAKA-S-010",
+            "R16-LAKA-S-011",
+            "R16-LAKA-S-012"
+          ]
+        },
+        {
+          "id": "R16-LAKA-S-grupa-03",
+          "obiekty": [
+            "R16-LAKA-S-013",
+            "R16-LAKA-S-014",
+            "R16-LAKA-S-015",
+            "R16-LAKA-S-016"
+          ]
+        },
+        {
+          "id": "R16-LAKA-S-grupa-04",
+          "obiekty": [
+            "R16-LAKA-S-017",
+            "R16-LAKA-S-018",
+            "R16-LAKA-S-019"
+          ]
+        }
+      ],
+      "drobne_r16": [
+        "R16-LAKA-S-drobne-0-0",
+        "R16-LAKA-S-drobne-0-1",
+        "R16-LAKA-S-drobne-0-2",
+        "R16-LAKA-S-drobne-1-0",
+        "R16-LAKA-S-drobne-1-1",
+        "R16-LAKA-S-drobne-1-2",
+        "R16-LAKA-S-drobne-2-0",
+        "R16-LAKA-S-drobne-2-1",
+        "R16-LAKA-S-drobne-2-2",
+        "R16-LAKA-S-drobne-3-0",
+        "R16-LAKA-S-drobne-3-1",
+        "R16-LAKA-S-drobne-3-2",
+        "R16-LAKA-S-drobne-4-0",
+        "R16-LAKA-S-drobne-4-1",
+        "R16-LAKA-S-drobne-4-2"
+      ],
+      "krzewy_r16": [
+        "R16-LAKA-S-krzew-0",
+        "R16-LAKA-S-krzew-1"
+      ],
+      "phase_r14": 0,
+      "obrys_r14": "nieregularne grupy 3–7 z kanałami trawy",
+      "gestosc_r14": "gęstszy środek, mniejsze i większe grupy, drobne kwiaty i krzewy"
     },
     {
       "id": "POLANA-N",
@@ -145994,6 +148145,15 @@
         "R15-ZAGAJNIK-N-03",
         "R15-ZAGAJNIK-N-04"
       ]
+    }
+  ],
+  "miejsca_r16": [
+    {
+      "id": "R16-pasieka",
+      "dzialka": "X7-14",
+      "tabliczka": "X7-14-lock",
+      "poziom": 15,
+      "funkcja": "pasieka w przyszłym sadzie; wizualna rezerwa"
     }
   ],
   "akcenty_r14": [

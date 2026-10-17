@@ -3,7 +3,7 @@ import copy
 import math
 import random
 
-NATURE = {'gaj','krzak','laka_kwiatowa','rabata_kwiatowa','kamien','przeszkoda_do_oczyszczenia','drzewo_sadu','soliter','kwietnik_rozwidlenia','drogowskaz','drzewo_zagajnika','miedza','snop_zboza','skrzynia_zbiorow'}
+NATURE = {'gaj','krzak','laka_kwiatowa','rabata_kwiatowa','kamien','przeszkoda_do_oczyszczenia','drzewo_sadu','soliter','kwietnik_rozwidlenia','drogowskaz','drzewo_zagajnika','miedza','snop_zboza','skrzynia_zbiorow','podszyt_laki','krzew_kwitnacy_laki','pasieka_rezerwa'}
 
 
 def overlap(a,b,pad=0):
@@ -20,7 +20,7 @@ def ground_box(o, entries):
     e=entries[o['rejestr']];a,b,c,d=visual_box(o,entries)
     if e.get('dolne_18_alfa_r14'):
         x,y=center(o);q=e['dolne_18_alfa_r14'];return (x+q[0],y+q[1],x+q[2],y+q[3])
-    role=o.get('rola_slotu');wide=role in {'laka_kwiatowa','rabata_kwiatowa','staw_ozdobny','kwiaty_targu','kwietnik_rozwidlenia'}
+    role=o.get('rola_slotu');wide=role in {'laka_kwiatowa','rabata_kwiatowa','staw_ozdobny','kwiaty_targu','kwietnik_rozwidlenia','krzew_kwitnacy_laki','podszyt_laki'}
     radius=(c-a)*(.44 if wide else .10 if role in {'gaj','drzewo_sadu','soliter','drzewo_zagajnika'} or o.get('rodzaj_przeszkody')=='drzewo' else .22)
     depth=(d-b)*(.20 if wide else .055)
     cx=(a+c)/2;cy=b+depth

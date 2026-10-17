@@ -738,7 +738,7 @@ public sealed class W2FarmGeneratorTests
         // r15 adds readable meadow clumps and explicit interior groups.
         foreach(var o in added)
             Assert.That(o.id.StartsWith("R13-",StringComparison.Ordinal)||o.id.StartsWith("R14-",StringComparison.Ordinal)||
-                o.id.StartsWith("R15-",StringComparison.Ordinal)||o.id.StartsWith("TARG-",StringComparison.Ordinal)||
+                o.id.StartsWith("R15-",StringComparison.Ordinal)||o.id.StartsWith("R16-",StringComparison.Ordinal)||o.id.StartsWith("TARG-",StringComparison.Ordinal)||
                 o.id.Contains("-oprawa-"),Is.True,o.id+" nieznane dosadzenie");
         Assert.That(current.Where(o=>o.rola_slotu=="laka_kwiatowa").All(o=>o.strefa=="LAKA-N"||o.strefa=="LAKA-S"),Is.True);
         var signs=built.Items.Where(i=>i.sourceAsset?.EndsWith("/lock-sign.png",StringComparison.Ordinal)==true).ToArray();
@@ -830,6 +830,50 @@ public sealed class W2FarmGeneratorTests
         Assert.That(built.Items.Single(i=>i.id=="TARG-rezerwa").locked,Is.True,"rezerwowe stoisko jest zamknięte także w zbudowanej scenie");
         string text=PlanJsonEdit.SetObject(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),"TARG-rezerwa","zablokowany","false");
         Assert.That(W2NaturalContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="targ rezerwa"),Is.True);
+    }
+    [Test] public void R16LandscapeGeometryPasses()
+    {
+        var report=W2LandscapeContract.ValidateJson(File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json"),built.Registry);
+        Assert.That(report.Pass,Is.True,report.ToText());
+    }
+    [Test] public void R16RejectsPavingAgainstParcelTen()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        text=PlanJsonEdit.SetObject(text,"X7-09-lock","x","-10");
+        text=PlanJsonEdit.SetObject(text,"X7-09-lock","y","-2");
+        Assert.That(W2LandscapeContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="targ odstep kratka"),Is.True);
+    }
+    [Test] public void R16RejectsSolitaryMeadowPawns()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");int i=0;
+        foreach(var o in Objects(W2FarmGenerator.Data+"w2.plan.json").Where(o=>o.strefa=="LAKA-N"&&o.rola_slotu=="laka_kwiatowa"))
+        {
+            text=PlanJsonEdit.SetObject(text,o.id,"x",(i++*4).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            text=PlanJsonEdit.SetObject(text,o.id,"y","0");
+        }
+        Assert.That(W2LandscapeContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="LAKA-N kepy 3-7"),Is.True);
+    }
+    [Test] public void R16RejectsBareShoreline()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        text=text.Replace("\"rola_slotu\": \"kamien_stawu\"","\"rola_slotu\": \"dekoracja\"");
+        Assert.That(W2LandscapeContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="STAW-2 obie strony"),Is.True);
+    }
+    [Test] public void R16RejectsActiveApiaryAndWrongDistanceLevel()
+    {
+        string text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        text=PlanJsonEdit.SetObject(text,"R16-pasieka","aktywny_w_starcie","true");
+        Assert.That(W2LandscapeContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="R16-pasieka blokada"),Is.True);
+        text=File.ReadAllText(W2FarmGenerator.Data+"w2.plan.json");
+        text=PlanJsonEdit.SetObject(text,"R16-pasieka","od_poziomu","2");
+        Assert.That(W2LandscapeContract.ValidateJson(text,built.Registry).Fails.Any(f=>f.Id=="R16-pasieka blokada"),Is.True);
+    }
+    [Test] public void R16ApiaryIsDormantInBuiltScene()
+    {
+        var item=built.Items.Single(i=>i.id=="R16-pasieka");
+        Assert.That(item.locked,Is.True);Assert.That(item.proposedLevel,Is.EqualTo(15));
+        Assert.That(item.visual&&item.visual.enabled,Is.True);
+        Assert.That(W2LayoutValidator.Check(built).Pass,Is.True);
     }
     [Test] public void PhoneGrassCoverageStaysBetween45And60WithoutShadowsOrGroundTints()
     {

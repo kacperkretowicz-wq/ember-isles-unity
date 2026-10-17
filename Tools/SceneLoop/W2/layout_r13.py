@@ -55,6 +55,8 @@ def refine(plan, registry):
     variants(registry,entries)
     from layout_r15 import variants as clump_variants, landmarks
     clump_variants(registry,entries,register)
+    from layout_r16 import variants as r16_variants, apiary, stone_walks
+    r16_variants(register,entries)
     template=next(o for o in objects if o.get('rola_slotu')=='krzak')
     def new(item_id,key,role,zone):
         e=entries[key];o=copy.deepcopy(template)
@@ -78,7 +80,7 @@ def refine(plan, registry):
     plan['w2_odlozone_sciezki'].extend(copy.deepcopy([p for p in paths if p['id'].startswith('P-targ-')]))
     paths[:]=[p for p in paths if not p['id'].startswith('P-targ-')]
     # An actual paved surface, separately measured as occupied (bake_roads).
-    market_pixels=[[90,785],[270,768],[420,843],[495,881],[410,1000],[288,896],[90,848],[90,785]]
+    market_pixels=[[90,785],[270,768],[420,843],[550,881],[445,1025],[305,894],[145,828],[90,828],[90,785]]
     ids['S']['strefa']='TARG-W2'
     # Rear-centred stall, with its customer lane opening onto the west road.
     s=ids['S'];at(s,tile(280,850))
@@ -200,7 +202,9 @@ def refine(plan, registry):
     for pond in ponds:
         px,py=pixel(center(pond))
         details=[('r13-park-bench','lawka_stawu',-100,28),('r13-rush','trzciny_stawu',-76,-60),
-            ('r13-rush','trzciny_stawu',76,-55),('w2-21','kamien_stawu',84,45)]
+            ('r13-rush','trzciny_stawu',76,-55),('w2-21','kamien_stawu',84,45),
+            ('r13-rush','trzciny_stawu',-88,-14),('r13-rush','trzciny_stawu',91,-7),
+            ('w2-21','kamien_stawu',-65,33),('w2-21','kamien_stawu',68,17)]
         for i,(key,role,dx,dy) in enumerate(details):
             o=new(f'{pond["id"]}-oprawa-{i}',key,role,pond['id']);rng=random.Random(o['id'])
             for attempt in range(3000):
@@ -219,6 +223,15 @@ def refine(plan, registry):
                 blockers.append({'id':o['id']+'-kontakt','typ':'dekoracja','x':a,'y':b,'w':c-a,'h':d-b})
         path={'id':'P-r14-'+pond['id'].lower(),'szerokosc_kafelki':.24,'typ':'dojscie','cel':bench['id']}
         attach(path,bench['podejscie'],paths,blockers);trim_attachment(path,paths);paths.append(path)
+    # A second, visible stone branch reaches the lower pond bank from the
+    # bench walk; its real contact reservations are in place before planting.
+    pond=ids['STAW-2'];px,py=pixel(center(pond));pond['podejscie']=list(tile(px-100,py-12))
+    path={'id':'P-r16-staw-2-brzeg','szerokosc_kafelki':.24,'typ':'dojscie',
+        'cel':pond['id'],'nawierzchnia_r16':'kamienie w trawie'}
+    attach(path,pond['podejscie'],paths,blockers);trim_attachment(path,paths);paths.append(path)
+    stone_walks(plan)
+    ribbons[:]=roads(plan,.10)
+    apiary(plan,entries,new,at,tile,pixel,safe,keep)
     ribbons[:]=roads(plan,.10)
     # Fruit species are planted in exact orchard rows; forest fruit is wild.
     # Grid positions are exact, rows can
@@ -234,8 +247,8 @@ def refine(plan, registry):
     accents(plan,entries,new,at,tile,pixel,safe,keep,register)
     landmarks(plan,entries,new,at,tile,pixel,safe,keep)
     habitats(plan,entries,new,at,tile,pixel,safe,keep)
-    plan['status']='W2 budowa r15: czytelne kępy łąk, zagajniki i miedze, żywy targ; bez odbioru Unity i wyglądu.'
-    plan['w2_budowa'].update(runda=15,strefy=[z['id'] for z in zones],
+    plan['status']='W2 budowa r16: grupy 3–7 kwiatów, brzeg stawów i kamienne dojścia, zamknięta pasieka, odstęp targu; bez odbioru Unity i wyglądu.'
+    plan['w2_budowa'].update(runda=16,strefy=[z['id'] for z in zones],
         zalozenie_r13='las na skrajach, jeden sad w rzędach, dwa mieszane zagajniki, dwie łąki czytelnych kęp, miedze i zbiory; polany i spokojne stawy; stare rekordy zachowane w archiwum',
         dosadzenia=[o['id'] for o in objects if o.get('w2_dosadzenie')])
     # Keep metadata free of obsolete claims about fourteen radial groves.

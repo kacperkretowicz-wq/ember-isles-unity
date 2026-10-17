@@ -118,8 +118,7 @@ namespace Ember.W2Farm
                 camera.transparencySortAxis==Vector3.up&&Math.Abs(camera.aspect-1080f/2340)<1e-5,"stały telefon 1080×2340 i izometria 2:1");
             Check("dom w telefonie",InFrame(camera,Visible(house,built.Registry)),"rzeczywista alfa domu w stałym kadrze");
             Check("stragan w telefonie",InFrame(camera,Visible(stall,built.Registry)),"rzeczywista alfa straganu w stałym kadrze");
-            foreach(var o in plan.Where(o=>(string)o["strefa"]=="TARG-W2"||
-                new[]{"lawka_stawu","trzciny_stawu","kamien_stawu","soliter","kwietnik_rozwidlenia","drogowskaz","drzewo_zagajnika","miedza","snop_zboza","skrzynia_zbiorow"}.Contains((string)o["rola_slotu"])))
+            foreach(var o in plan.Where(W2LandscapeContract.IsPhoneEquipment))
             {
                 var item=items.SingleOrDefault(i=>i.id==(string)o["id"]);
                 Check((string)o["id"]+" widoczne wyposazenie",item&&item.visual&&item.visual.enabled&&

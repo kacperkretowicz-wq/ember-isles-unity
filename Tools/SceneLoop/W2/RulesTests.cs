@@ -19,7 +19,7 @@ static class W2RulesTests
         void Record(string name,bool ok,int findings)
         { cases.Add(new { name,pass=ok,findings });if(!ok)fail++;Console.WriteLine((ok?"PASS ":"FAIL ")+name); }
         bool KnownAddition(string id)=>id.StartsWith("R13-",StringComparison.Ordinal)||id.StartsWith("R14-",StringComparison.Ordinal)||
-            id.StartsWith("R15-",StringComparison.Ordinal)||id.StartsWith("TARG-",StringComparison.Ordinal)||id.Contains("-oprawa-");
+            id.StartsWith("R15-",StringComparison.Ordinal)||id.StartsWith("R16-",StringComparison.Ordinal)||id.StartsWith("TARG-",StringComparison.Ordinal)||id.Contains("-oprawa-");
         var added=JObject.Parse(text)["layout_ogrodu"]["obiekty"].Where(o=>(bool?)o["w2_dosadzenie"]==true).ToArray();
         Record("r15 jawne prefiksy dosadzen (regresja EditMode)",added.All(o=>KnownAddition((string)o["id"])),added.Length);
         Record("r15 nieznany prefiks dosadzenia odrzucony",!KnownAddition("R99-nieznane-dosadzenie"),1);
@@ -170,6 +170,46 @@ static class W2RulesTests
         Broken("zla podstawa W4 odrzucona","rezerwacja_W4",JObject.Parse("{\"footprint\":[3,1.2],\"front\":\"+y\"}"),"W2 rezerwacja W4");
         Broken("brama NE odrzucona","rezerwacja_W4",JObject.Parse("{\"footprint\":[1.8,1.2],\"front\":\"+y\",\"droga\":\"P01\",\"dojscie\":\"P-stall\",\"brama_klientow\":\"G-NE\"}"),"W2 zachodnia droga");
         Broken("nieistniejaca droga odrzucona","rezerwacja_W4",JObject.Parse("{\"footprint\":[1.8,1.2],\"front\":\"+y\",\"droga\":\"P404\",\"dojscie\":\"P-stall\",\"brama_klientow\":\"G-SW\"}"),"W2 zachodnia droga");
+        void LandscapeBroken(string name,Action<JObject> mutate,string expected)
+        {
+            var p=JObject.Parse(text);mutate(p);var result=W2LandscapeContract.Validate(p,registry);
+            Record("r16 "+name,result.Fails.Any(f=>f.Id==expected),result.Findings.Count);
+        }
+        LandscapeBroken("brak stref daje blad walidacji",p=>p.Remove("strefy_r13"),"komplet wejscia");
+        const string shrubId="R16-LAKA-N-krzew-1",phoneFinding=shrubId+" kadr wyposazenia";
+        LandscapeBroken("oryginalny krzew r16b przy gornej krawedzi odrzucony",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]==shrubId);
+            o["x"]=-51.68512;o["y"]=-44.59218;
+        },phoneFinding);
+        for(int edge=0;edge<4;edge++)foreach(double margin in new[]{23d,25d})
+        {
+            var p=JObject.Parse(text);var o=p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]==shrubId);
+            var entry=registry.Get((string)o["rejestr"]);double u=registry.UnitsPerPixel(entry);
+            double x=((double)o["x"]+(double)o["w"]/2-(double)o["y"]-(double)o["h"]/2)/2;
+            double y=-((double)o["x"]+(double)o["w"]/2+(double)o["y"]+(double)o["h"]/2)/4;
+            var f=p["definicja_kadru"]["granice_rzutowane_XY_u"];double pad=((double)f[2]-(double)f[0])*margin/1080;
+            double dx=((double)f[0]+(double)f[2])/2-x-(entry.AlphaX0+entry.AlphaX1+1-2*entry.PivotX*entry.PixelW)*u/2;
+            double dy=-((double)f[1]+(double)f[3])/2-y-(2*entry.PixelH-entry.AlphaY1-1-entry.AlphaY0-2*entry.PivotY*entry.PixelH)*u/2;
+            if(edge==0)dx=(double)f[0]+pad-x-(entry.AlphaX0-entry.PivotX*entry.PixelW)*u;
+            if(edge==1)dy=-(double)f[1]-pad-y-(entry.PixelH-entry.AlphaY0-entry.PivotY*entry.PixelH)*u;
+            if(edge==2)dx=(double)f[2]-pad-x-(entry.AlphaX1+1-entry.PivotX*entry.PixelW)*u;
+            if(edge==3)dy=-(double)f[3]+pad-y-(entry.PixelH-entry.AlphaY1-1-entry.PivotY*entry.PixelH)*u;
+            o["x"]=(double)o["x"]+dx-2*dy;o["y"]=(double)o["y"]-2*dy-dx;
+            var result=W2LandscapeContract.Validate(p,registry);
+            Record($"r16 pelna alfa krawedz {edge}, margines {margin} px",
+                result.Fails.Any(finding=>finding.Id==phoneFinding)==(margin<24),result.Findings.Count);
+        }
+        LandscapeBroken("tabliczka przy bruku odrzucona",p=> {
+            var o=p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="X7-09-lock");o["x"]=-10;o["y"]=-2;
+        },"targ odstep kratka");
+        LandscapeBroken("pojedyncze pionki odrzucone",p=> {
+            int i=0;foreach(var o in Meadow(p)){o["x"]=i++*4;o["y"]=0;}
+        },"LAKA-N kepy 3-7");
+        LandscapeBroken("brak kamieni brzegu odrzucony",p=> {
+            foreach(var o in p["layout_ogrodu"]["obiekty"].Where(v=>(string)v["rola_slotu"]=="kamien_stawu"))o["rola_slotu"]="dekoracja";
+        },"STAW-2 obie strony");
+        LandscapeBroken("aktywna pasieka odrzucona",p=>p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="R16-pasieka")["aktywny_w_starcie"]=true,"R16-pasieka blokada");
+        LandscapeBroken("zly poziom pasieki odrzucony",p=>p["layout_ogrodu"]["obiekty"].Single(v=>(string)v["id"]=="R16-pasieka")["od_poziomu"]=2,"R16-pasieka blokada");
         File.WriteAllText(args[0],JsonConvert.SerializeObject(new { pass=fail==0,PASS=cases.Count-fail,FAIL=fail,cases },Formatting.Indented));
         Console.WriteLine($"Rzeczywisty C#: {cases.Count-fail} PASS / {fail} FAIL; bez Unity.");return fail==0?0:1;
     }

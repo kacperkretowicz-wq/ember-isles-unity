@@ -12,6 +12,7 @@ fi
 mkdir -p "$review_out"
 review_out=$(cd "$review_out" && pwd)
 export PYTHONDONTWRITEBYTECODE=1
+python3 Tools/SceneLoop/W2/quality_r16.py "$review_out/r16-landscape-lint.json" > "$review_out/r16-landscape-lint.log"
 python3 Tools/SceneLoop/W2/quality_r14.py "$review_out/r14-natural-lint.json" > "$review_out/r14-natural-lint.log"
 python3 Tools/SceneLoop/W2/quality_r13.py "$review_out/r13-zone-lint.json" > "$review_out/r13-zone-lint.log"
 python3 Tools/SceneLoop/W2/quality_r12.py "$review_out/r12-contact-lint.json" > "$review_out/r12-contact-lint.log"

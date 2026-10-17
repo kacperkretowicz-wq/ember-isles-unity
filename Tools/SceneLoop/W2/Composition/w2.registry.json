@@ -4777,6 +4777,1192 @@
       }
     },
     {
+      "id": "r16-w2-11-0",
+      "nazwa": "r16-w2-11-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        14,
+        10,
+        107,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.12
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.29538461538461536,
+        0.29538461538461536
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "d64a49ebca2e7257aebb184b49064793",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-0.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/daisy-ready.png",
+      "gatunek_r15": "w2-11",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/daisy-ready.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-11-1",
+      "nazwa": "r16-w2-11-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-11-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        14,
+        10,
+        107,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.155
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.38153846153846155,
+        0.38153846153846155
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "7c49295b2c371ba20cd6994c84dc37c4",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-1.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/daisy-ready.png",
+      "gatunek_r15": "w2-11",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/daisy-ready.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-11-2",
+      "nazwa": "r16-w2-11-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-11-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        14,
+        10,
+        107,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.19
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4676923076923077,
+        0.4676923076923077
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "6339f2f61374a52cb6519f9110a215c5",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-11-2.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/daisy-ready.png",
+      "gatunek_r15": "w2-11",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/daisy-ready.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-12-0",
+      "nazwa": "r16-w2-12-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        12,
+        10,
+        109,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.12
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.29538461538461536,
+        0.29538461538461536
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "496af52a8c30142b6d2949d1889bd003",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-0.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/tulip-ready.png",
+      "gatunek_r15": "w2-12",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/tulip-ready.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-12-1",
+      "nazwa": "r16-w2-12-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-12-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        12,
+        10,
+        109,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.155
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.38153846153846155,
+        0.38153846153846155
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "bb3c6444158c1c419f73d33b6e62b726",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-1.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/tulip-ready.png",
+      "gatunek_r15": "w2-12",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/tulip-ready.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-12-2",
+      "nazwa": "r16-w2-12-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-12-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        12,
+        10,
+        109,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.19
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4676923076923077,
+        0.4676923076923077
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3377ad05f9ce2e34430a3c960d5b377b",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-12-2.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/tulip-ready.png",
+      "gatunek_r15": "w2-12",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/tulip-ready.png",
+        "sha256": "b27c9ec91ac798550882891ce0cc0f2c433a1f1ec30b7c94d823c740c3f7e861",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-14-0",
+      "nazwa": "r16-w2-14-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-14-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        4,
+        10,
+        113,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.12
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.29538461538461536,
+        0.29538461538461536
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "2a5d3e99ac0a7e00663c913619815152",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-0.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/marigold-ready.png",
+      "gatunek_r15": "w2-14",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/marigold-ready.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-14-1",
+      "nazwa": "r16-w2-14-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        4,
+        10,
+        113,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.155
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.38153846153846155,
+        0.38153846153846155
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "76973f07b632016ee7c4d521695dbcda",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-1.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/marigold-ready.png",
+      "gatunek_r15": "w2-14",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/marigold-ready.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-14-2",
+      "nazwa": "r16-w2-14-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-14-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        4,
+        10,
+        113,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.19
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4676923076923077,
+        0.4676923076923077
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "892174a0ba02d684aa91b00fc32e32f6",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-14-2.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/marigold-ready.png",
+      "gatunek_r15": "w2-14",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/marigold-ready.png",
+        "sha256": "b111377fd0dd202309fc59c9b29a52424be2188498481867a4bad579897cad80",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-15-0",
+      "nazwa": "r16-w2-15-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        2,
+        10,
+        123,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.12
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.29538461538461536,
+        0.29538461538461536
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "bd36dcc5b48ffcd836188e2e88343466",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-0.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/bellflower-ready.png",
+      "gatunek_r15": "w2-15",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/bellflower-ready.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-15-1",
+      "nazwa": "r16-w2-15-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-15-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        2,
+        10,
+        123,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.155
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.38153846153846155,
+        0.38153846153846155
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "7171af8fde99aae95ade86c8e917f136",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-1.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/bellflower-ready.png",
+      "gatunek_r15": "w2-15",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/bellflower-ready.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-w2-15-2",
+      "nazwa": "r16-w2-15-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-w2-15-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        2,
+        10,
+        123,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.19
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.4676923076923077,
+        0.4676923076923077
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "a4ccaedbb5cb780e229d2f3f8e475869",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-w2-15-2.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/bellflower-ready.png",
+      "gatunek_r15": "w2-15",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/bellflower-ready.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-28-0",
+      "nazwa": "r16-r6-asset-28-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-28-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.16
+      },
+      "pivot": [
+        0.5,
+        0.04
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.18666666666666665,
+        0.18666666666666665
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "bab180d4a37a22e912b0fa0834762324",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-28-0.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+      "gatunek_r15": "r6-asset-28",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-28-1",
+      "nazwa": "r16-r6-asset-28-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-28-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.2
+      },
+      "pivot": [
+        0.5,
+        0.04
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.23333333333333334,
+        0.23333333333333334
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "17889125199d9912c0d2bfe0ecaa7475",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-28-1.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+      "gatunek_r15": "r6-asset-28",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-28-2",
+      "nazwa": "r16-r6-asset-28-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-28-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        100
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        95
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.24
+      },
+      "pivot": [
+        0.5,
+        0.04
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.27999999999999997,
+        0.27999999999999997
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "a1f6512b263f8646caaff915f004e64c",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-28-2.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+      "gatunek_r15": "r6-asset-28",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-cool_2x-1cf639d77280.png",
+        "sha256": "1cf639d772806149e32afbe7236587ed453ee79683f02ec9f9a2b9f630f59123",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-29-0",
+      "nazwa": "r16-r6-asset-29-0",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-29-0.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        96
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        91
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.16
+      },
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.18666666666666665,
+        0.18666666666666665
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "657f5c67ba0e1b639577e90c9e758b68",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-0.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+      "gatunek_r15": "r6-asset-29",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-29-1",
+      "nazwa": "r16-r6-asset-29-1",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-29-1.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        96
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        91
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.2
+      },
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.23333333333333334,
+        0.23333333333333334
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "2b4b8fbbe04e7c57d5b92bc1e729f934",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-1.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+      "gatunek_r15": "r6-asset-29",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-r6-asset-29-2",
+      "nazwa": "r16-r6-asset-29-2",
+      "sprite": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        120,
+        96
+      ],
+      "alfa_px": [
+        4,
+        4,
+        115,
+        91
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.24
+      },
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.27999999999999997,
+        0.27999999999999997
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "57a4fd8102483e23a7e96a710719c92d",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-r6-asset-29-2.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "oryginal_r14": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+      "gatunek_r15": "r6-asset-29",
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-meadow-warm_2x-2b9d371aaaae.png",
+        "sha256": "2b9d371aaaae8c43c7a46b65eb998aafa53e5205dde5d3aae250259aceaff6eb",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-small-white",
+      "nazwa": "r16-small-white",
+      "sprite": "Assets/Scenes/W2/Generated/r16-small-white.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        14,
+        10,
+        107,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.075
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.14,
+        0.14
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "ddd31a8231e95f07b35c528cec82aeeb",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-small-white.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/daisy-ready.png",
+        "sha256": "d1b6f7887d4790887120dc89c5101c7be336150d7832ef1dff882e6a6972f01f",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-small-blue",
+      "nazwa": "r16-small-blue",
+      "sprite": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        128,
+        128
+      ],
+      "alfa_px": [
+        2,
+        10,
+        123,
+        111
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.065
+      },
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.14,
+        0.14
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3f823150bef79dc525c6ded8d3ed2345",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-small-blue.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/bellflower-ready.png",
+        "sha256": "57281d12d4002fd34304834f28dbd7cd65c01e68b6be20ba51a9b74d81c8d4c1",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-grass",
+      "nazwa": "r16-grass",
+      "sprite": "Assets/Scenes/W2/Generated/r16-grass.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        82,
+        80
+      ],
+      "alfa_px": [
+        4,
+        4,
+        77,
+        75
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.09
+      },
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.18,
+        0.18
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "d3b268112c98b480f69e44bd4502476c",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-grass.png",
+        "sha256": "85b5138d50717bec33e24a5f107660786528a67f9d7b474aef99cd300aad5293",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/Inbox/Props/bd-grass-tuft_2x-85b5138d5071.png",
+        "sha256": "85b5138d50717bec33e24a5f107660786528a67f9d7b474aef99cd300aad5293",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-flowering-shrub",
+      "nazwa": "r16-flowering-shrub",
+      "sprite": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "dekoracja"
+      ],
+      "rozmiar_px": [
+        182,
+        144
+      ],
+      "alfa_px": [
+        4,
+        4,
+        177,
+        139
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.34
+      },
+      "pivot": [
+        0.5,
+        0.027777777777777776
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.55,
+        0.5
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3ec9104f509bca37ded41ef6c7a26573",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-flowering-shrub.png",
+        "sha256": "24eca67b8cdb7f60bdb15527570ceb4bc05c45509fc35a403360909396eb85c2",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/estate_w7-tr-2-wild_rose_bush-summer.png",
+        "sha256": "24eca67b8cdb7f60bdb15527570ceb4bc05c45509fc35a403360909396eb85c2",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
+      "id": "r16-hive",
+      "nazwa": "r16-hive",
+      "sprite": "Assets/Scenes/W2/Generated/r16-hive.png",
+      "rola": "swiat",
+      "do_sceny": true,
+      "status": "warunkowy",
+      "zrodlo_statusu": "R13: istniejący asset świata, do odbioru wyglądu; bez modyfikacji oryginału",
+      "typy": [
+        "budynek"
+      ],
+      "rozmiar_px": [
+        96,
+        118
+      ],
+      "alfa_px": [
+        4,
+        4,
+        91,
+        113
+      ],
+      "skala": {
+        "wymiar": "szerokosc",
+        "wzgledem_domu": 0.32
+      },
+      "pivot": [
+        0.5,
+        0.03389830508474576
+      ],
+      "kotwica": "srodek_podstawy",
+      "podstawa": [
+        0.85,
+        0.75
+      ],
+      "warstwa": "World",
+      "ysort": true,
+      "guid": "3b2485cc93420b2cb6530925cc3afac9",
+      "pochodzenie_r13": {
+        "asset": "Assets/Scenes/W2/Generated/r16-hive.png",
+        "sha256": "425a865b91d1e5423f4b2b85cb545d44e7067b15658be8aa66d9a465cf2b2ff2",
+        "licencja": "repo — zasoby właściciela (D12/D19)",
+        "nowa_generacja": false
+      },
+      "pochodzenie_r16": {
+        "source": "Assets/ImportedEmber/decorations_beehive_default.png",
+        "sha256": "425a865b91d1e5423f4b2b85cb545d44e7067b15658be8aa66d9a465cf2b2ff2",
+        "method": "byte-identical owned art; W2 scale only",
+        "credits": 0
+      }
+    },
+    {
       "id": "r14-waymarker",
       "nazwa": "r14-waymarker",
       "sprite": "Assets/Scenes/W2/Generated/waymarker-r14.png",

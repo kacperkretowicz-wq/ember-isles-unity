@@ -109,6 +109,7 @@ namespace Ember.W2Farm
             report.Findings.AddRange(W2ContactGeometry.Validate(p,registry).Findings);
             report.Findings.AddRange(W2ZoneContract.Validate(p,registry).Findings);
             report.Findings.AddRange(W2NaturalContract.Validate(p,registry).Findings);
+            report.Findings.AddRange(W2LandscapeContract.Validate(p,registry).Findings);
             return report;
         }
         static double[] Position(JToken o)

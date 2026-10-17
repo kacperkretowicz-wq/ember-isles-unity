@@ -1,7 +1,27 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 — W2 r15: naprawione dwa testy po odbiorze Unity 73/75; offline C# 61/61 i asercje NUnit 9/9. Wygląd bez zmian; brak nowego odbioru Unity.
+> Ostatnia aktualizacja: 17.10.2026 — W2 r16b po odbiorze 75/81: naprawiony margines krzewu; offline Python 99/99, C# 76/76, geometria 584/584. Nowy odbiór Unity do koordynatora.
+
+## 17.10.2026 — W2 r16b: przyczyna sześciu FAIL naprawiona offline
+
+- Wejście `odbior-r16b-2/editmode.xml` / `editmode.log`: **75/81**. Wszystkie sześć FAIL dochodzi do tego samego LayoutValidator; R12/R13/R14/R16 przechodzą wcześniejsze asercje. Pełna alfa `R16-LAKA-N-krzew-1`: górny margines **9,42477 → 150,52029 px**, wymóg **24 px**. Sprite istnieje; generator nie sprawdzał kadru nowych krzewów. Sonda rzeczywistych metod C# `W2PlanContract`, `Project` i `AlphaBounds` odtwarza dokładnie jeden błąd na wejściowym planie i zero po poprawce.
+- Generator odrzuca pozycje krzewów/podszytu/ula bez pełnego marginesu. Nowa kontrola danych C# dzieli listę wyposażenia z LayoutValidator; niezależna kontrola Python i regresje starej pozycji/czterech krawędzi. **Testy EditMode bez zmian**, liczba 81 i wszystkie progi zachowane. **105 elementów wyposażenia**, minimum marginesu **58,35839 px**.
+- Nowe offline: **Python W2 99/99, C# 76/76, geometria 584/584, PlanLogic 5412 PASS / 0 FAIL, asercje danych NUnit 14/14**, kompilacja 6 assemblies; kontakt/strefy/naturalność/krajobraz/lint 0 FAIL, korpus 14/14, zgodność lint↔C# bez rozjazdu, testy upstream 56+9 PASS. Trawa **46,97468% PIL** wobec 46,9672% na wejściu; istniejąca bramka 45–60% bez zmiany, przy orientacyjnym celu 50–60% nie przebudowywano gęstości.
+- Zmieniło się **16 rekordów północnej łąki** (krzew + 15 drobnych nasadzeń); 0 dodanych/usuniętych obiektów. **135 pełnych rekordów rdzenia**, 50 przeszkód, 20 działek, targ, sad, grupy kwiatów, pasieka, drogi i kamera identyczne z wejściem. Sceny/prefab, W1/v3, oryginały, importery i rejestr bez zapisu/zmiany. Dowody i backup **4910 SHA256**: `/workspace/koordynacja/review/w2-budowa/fix-r16b-frame/`; porównania PIL 2×/3× i R04 w `preview/`, dopisano nadrzędny `STATUS.md`.
+- **Unity nie uruchamiano**, nie ma nowego 81/81 ani renderu/save/reload/prefab. Koordynator musi zregenerować scenę z poprawionego planu i wykonać nowy odbiór. Bez commit/push/merge, instalacji, kredytów i odczytu danych logowania.
+
+## 17.10.2026 — W2 r16b: kontynuacja zakończona offline (bez Unity)
+
+- Kontynuacja częściowego r16b po limicie na `5255ef5`, bez restartu: podejście pasieki wpadało w jej własny kontakt powiększony o margines drogi. Teraz uwzględnia rzeczywistą podstawę; regresja odtwarza stary wyjątek i potwierdza wolną trasę po poprawce. Uzupełniono fixturę bramki 81 EditMode oraz usunięto wyjątek C# przy brakujących strefach (nadal wynik FAIL walidacji).
+- Nowe wyniki: `prepare`/`verify`/preview PASS, **584/584 geometria, 5412 PlanLogic PASS / 0 FAIL, Python W2 97/97, C# 67/67, wybrane asercje NUnit offline 14/14**; kompilacja 6 assemblies. Kontakt/strefy/naturalność/krajobraz, lint i korpus PASS. **81 EditMode nie uruchamiano** — brak odbioru Unity.
+- Targ od działki 10 **4,637 kratki**, od pełnej alfy jej tabliczki **2,801**; każda łąka ma rzeczywiste grupy **3/4/4/4/5**, drobne kwiaty/trawę i dwa większe krzewy. Kamienne dojścia, oprawa obu brzegów, ławki oraz zamknięty ul L15 zachowane. Trawa **46,9672% PIL**. Kadry porównawcze 2×/3×, samoocena i wzorce repo w `r16-audyt/resume-r16b/preview/`.
+- Polerka: 0 realnych nierozwiązanych alarmów według autora offline. Surowe `REVIEW_REQUIRED` zachowane: jeden wspólny kandydat dla 49 krzewów `gold-bush` obejmuje wiszące boczne liście 14–16 px nad stopą. Niezależny pomiar właściwej podstawy: pokrycie 1,0 i 0 luk we wszystkich 49; progi/narzędzie/grafiki bez zmiany. Diagnoza w `POLERKA_TRIAGE.json` i `polish-canopy-probe.json`; nie zastępuje oceny koordynatora.
+- Ochrona: **135 pełnych rekordów wewnątrz rdzenia**, **50 pełnych rekordów przeszkód**, geometria/poziomy **20 działek** i kamera bez zmiany względem wejścia r16. W1/v3, sceny/prefab i oryginały bez zapisu; `git diff --check` PASS. Dowody: `/workspace/koordynacja/review/w2-budowa/r16-audyt/resume-r16b/`, `WYNIKI_FINALNE.json`, `protection.json`, `AUDYT.md`; dopisano nadrzędny STATUS.md. Bez Unity, commit/push/merge, pakietów, kredytów i odczytu danych logowania.
+- Historyczne wejście `codex/w2-budowa` przed r16: odbiór koordynatora `odbior-r15c/` **75/75**, 0 FAIL, 47,76% trawy. Wygląd nadal NIE dla Kacpra; nowy odbiór obrazu/Unity pozostaje otwarty.
+- Zakres: odstęp targ–działka 10 ≥1 kratki, łąki w grupach 3–7, kamienne dojścia i oprawa stawów, 1–2 zamknięte miejsca we wnętrzu. Chronione rdzeń/kamera/W1/v3/50 przeszkód; bez zmian cen i progów istniejących działek.
+- Wejście zabezpieczone w `/workspace/koordynacja/review/w2-budowa/r16-audyt/before/`, hashe w `hashes-before.json`. Planowane zmiany wyłącznie generatora/danych W2, lokalnych pochodnych i kontraktów/testów, dokumentacja; bez Unity, commit/push/merge, pakietów, kredytów i danych logowania.
+
 
 ## 17.10.2026 — W2 r15: prefiksy dosadzeń i izolacja fixture sąsiedztwa (offline PASS)
 
@@ -492,7 +512,8 @@ Sesja Codex 1 na T52 (start 10:08) dokończy pracę na `gpt-6.1-sol`/`low` (star
 ## Dziennik
 
 ### 14.10.2026 20:40 - Grok Bot (koordynator)
-- Scalone squash: PR #9 Inbox LFS (d04044d, CI zielone, bez sceny) oraz PR #7 STAN docs (5a4bb7, CI zielone).
+- Scalone squash: PR #9 Inbox LFS (d04044d, CI zielone, bez sceny) oraz PR #7 STAN docs (
+5a4bb7, CI zielone).
 - Otwarte: PR #8 T03 (EditMode 25/25; PlayMode CI ponowione po fail; zmiana widoczna — ziemia/podlewanie — na listę tak/nie); PR #10 T49-Editor (A/B właściciela; CI wcześniej PlayMode PASS na d70a062; Codex dopchnął 473d40a zachowanie swap runnera, nowy CI w toku).
 - PC BOK-016 online: Unity PID 17636; Codex 1 na codex/t52-uklad-ogrodu (T52 cleanup layout, scena lokalnie brudna); Grok Build idle po fixie T03 (grok-t03-fix.log).
 - Nie zlecono T04/T05 — czekamy na zielone CI #8 i decyzję wizualną.

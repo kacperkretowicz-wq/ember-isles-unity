@@ -180,7 +180,7 @@ namespace Ember.W2Farm
             item.locked=(bool?)o.Raw?["zablokowany"]==true||o.State=="zamkniete";
             item.protectedObject=(bool?)o.Raw?["chroniony"]==true;
             item.landscapeGroup=(string)o.Raw?["strefa"]??(string)o.Raw?["gaj_w2"];
-            item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??(o.Id=="S"?(int?)o.Raw?["od_poziomu"]:null)??0;
+            item.proposedLevel=(int?)o.Raw?["poziom_propozycja_W7"]??(o.Id=="S"||(string)o.Raw?["rola_slotu"]=="pasieka_rezerwa"?(int?)o.Raw?["od_poziomu"]:null)??0;
             return item;
         }
 

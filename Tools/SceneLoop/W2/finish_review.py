@@ -27,9 +27,9 @@ def compare(left,right,path):
 
 def check_editmode(xml):
     assert xml.attrib.get('result')=='Passed' and int(xml.attrib.get('failed',0))==0,xml.attrib
-    assert int(xml.attrib.get('total',0))>=75,xml.attrib
+    assert int(xml.attrib.get('total',0))>=81,xml.attrib
     cases=xml.findall(".//test-suite[@type='TestFixture'][@name='W2FarmGeneratorTests']//test-case")
-    assert len(cases)>=75 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r15'
+    assert len(cases)>=81 and all(c.attrib.get('result')=='Passed' for c in cases),'Brak pełnego odbioru testów W2 r16'
     methods={c.attrib.get('methodname') for c in cases}
     assert {'UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
             'RenderIsolatesW2AndRestoresCameraWithoutChangingAnotherScene',
@@ -60,7 +60,8 @@ def check_editmode(xml):
             'R13RejectsInvisibleMarketOrShorelineEquipment',
             'R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin',
             'R14RejectsIdenticalNearestMeadowSources',
-            'R15RejectsConfettiScale','R15RejectsEmptyInterior','R15RejectsUnlockedSecondStall'}<=methods,methods
+            'R15RejectsConfettiScale','R15RejectsEmptyInterior','R15RejectsUnlockedSecondStall','R16LandscapeGeometryPasses','R16RejectsPavingAgainstParcelTen',
+            'R16RejectsSolitaryMeadowPawns','R16RejectsBareShoreline','R16RejectsActiveApiaryAndWrongDistanceLevel','R16ApiaryIsDormantInBuiltScene'}<=methods,methods
 
 
 def check_render_identity(out):

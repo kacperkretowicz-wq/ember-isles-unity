@@ -1,3 +1,43 @@
+# W2 — r16b: margines wyposażenia po odbiorze 75/81 (offline)
+
+Wszystkie sześć FAIL z `odbior-r16b-2` kończyło się tym samym LayoutValidator:
+`R16-LAKA-N-krzew-1` miał 9,42477 px od góry zamiast wymaganych 24 px.
+Wcześniejsze asercje R12/R13/R14/R16 przechodziły. Generator sprawdza teraz
+pełną alfę krzewów, podszytu i ula przed przyjęciem pozycji. Kontrola danych C#
+dzieli listę wyposażenia z LayoutValidator; Python niezależnie sprawdza jego
+105 elementów. Regresje odtwarzają starą pozycję i próg na czterech krawędziach.
+
+Nowe offline: Python **99/99**, C# **76/76**, geometria **584/584**, wybrane
+asercje NUnit **14/14**; 6 assemblies skompilowanych. Krzew ma 150,5203 px
+marginesu; wszystkie elementy wyposażenia ≥58,3584 px. Zmieniło się wyłącznie
+16 rekordów północnej łąki (krzew + 15 drobnych nasadzeń), bez dodawania/usuwania
+obiektów. Trawa **46,9747% PIL**, wobec 46,9672% na wejściu; istniejący próg
+45–60% bez zmiany. To wartość bliska dolnej granicy orientacyjnego celu 50–60%,
+bez dodatkowej przebudowy gęstości mapy.
+
+Dowody: `/workspace/koordynacja/review/w2-budowa/fix-r16b-frame/`.
+Scena/prefab pozostają dokładnie stanem wejściowym. **Unity nie uruchamiano**;
+81/81 EditMode, nowy render i zapis/reload/prefab wymagają odbioru koordynatora
+po regeneracji. Bez commit/merge/push i osłabiania testów EditMode.
+
+# Historia — r16: kontynuacja r16b (offline, bez Unity)
+
+Zachowano częściowe zmiany r16b na `5255ef5`. Podejście pasieki wyznaczane jest
+poza rzeczywistą podstawą i marginesem drogi; regresja odtwarza błąd starej pozycji.
+Uzupełniono fixturę bramki 81 EditMode oraz obsługę brakujących stref w kontrakcie C#.
+`prepare.py`, `verify.py`, `audit_r16.py OUT`, walidatory `quality_r12/13/14/16.py`,
+`compile.py OUT --rules` i 97 testów Python W2 przechodzą. Wybrane asercje danych
+można odtworzyć przez `offline_editmode.py OUT --bin KATALOG_KOMPILACJI`.
+To adaptery danych/alfy, bez wykonania testów sceny Unity.
+
+Nowe dowody: `/workspace/koordynacja/review/w2-budowa/r16-audyt/resume-r16b/`.
+Polerka zachowuje surowy kandydat dotyczący wiszących liści `gold-bush` (49 instancji);
+diagnoza i pomiar właściwych stóp w `POLERKA_TRIAGE.json` / `polish-canopy-probe.json`.
+Trawa PIL 46,9672%; rdzeń, kamera, 20 działek i 50 przeszkód zachowane.
+Odbiór 81 EditMode, render i LayoutValidator sceny pozostają u koordynatora.
+
+Poniżej historia r15 i wcześniejszych rund.
+
 # W2 — r15: czytelne kępy, zagajniki i wyposażony targ (bez Unity)
 
 R15 odpowiada na odrzucenie wyglądu r14. `layout_r15.py` używa sześciu

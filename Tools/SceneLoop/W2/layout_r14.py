@@ -66,7 +66,7 @@ def habitats(plan,entries,new,at,tile,pixel,safe,keep):
         available=[s for s in sources if entries[s]['sprite'] not in excluded] or sources
         source=rng.choices(available,[weights.get(s,1) for s in available] if weights else None)[0]
         return rng.choice([key for key,e in entries.items() if e.get('gatunek_r14')==source])
-    from layout_r15 import meadows
+    from layout_r16 import meadows
     meadows(plan,entries,new,at,tile,safe,keep)
     for side in ('W','E'):
         rng=random.Random('r14-forest:'+side);zone=next(z for z in zones if z['id']=='LAS-'+side)

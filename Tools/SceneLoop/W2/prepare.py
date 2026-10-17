@@ -391,6 +391,7 @@ def bake_roads(plan):
         x,y = project(p)
         return ((x-left)*PPU,(top-y)*PPU)
     for p in paths:
+        if p.get('nawierzchnia_r16')=='kamienie w trawie':continue
         hw = p['szerokosc_kafelki']/2
         draw=ImageDraw.Draw(wide if p['szerokosc_kafelki']>.6 else narrow)
         for a,b in zip(p['punkty'],p['punkty'][1:]):
@@ -429,6 +430,8 @@ def bake_roads(plan):
             pd.polygon([(xx,y),(xx+18,y+9),(xx,y+18),(xx-18,y+9)],fill=colour,outline='#BDA778')
     texture.paste(paving,(0,0),plaza)
     texture.putalpha(mask)
+    from layout_r16 import paint_stones
+    paint_stones(plan,texture,mask,pixel,PPU)
     path=ART/'roads.png';texture.save(path);sprite_meta(path,PPU)
     return {'asset':str(path.relative_to(ROOT)),'center':[(left+right)/2,(bottom+top)/2],
             'size_u':[right-left,top-bottom],'ppu':PPU,'sha256':sha(path),
@@ -582,7 +585,7 @@ def main():
               'roads':roads,'ground':ground,'shadows':shadows,'moves':moves,
               'shadow_reference':'/workspace/hayday/POMIARY.md §11',
               'r8_inputs':read(HERE/'Source/r8/pochodzenie.json'),
-              'notes':'W2 r15 na r8: czytelne kępy dwóch łąk, sad w rzędach, dwa zagajniki, miedze ze zbiorami, spokojne stawy i lasy na skrajach; targ Locked L2 ze sprzedawcą, koszami, donicami i drugim zablokowanym stoiskiem. Kontakt dolnej alfy, bez kolizji podstaw/dróg; W1/v3 i kamera bez zmian. Bez Unity i akceptacji wyglądu.'}
+              'notes':'W2 r16 na r8: grupy 3–7 kwiatów, przezroczyste kępy trawy, krzewy kwitnące, kamienne dojścia do stawów i zamknięty ul przy kłódce L15, plac odsunięty od działki 10;  czytelne kępy dwóch łąk, sad w rzędach, dwa zagajniki, miedze ze zbiorami, spokojne stawy i lasy na skrajach; targ Locked L2 ze sprzedawcą, koszami, donicami i drugim zablokowanym stoiskiem. Kontakt dolnej alfy, bez kolizji podstaw/dróg; W1/v3 i kamera bez zmian. Bez Unity i akceptacji wyglądu.'}
     write(DATA/'build.json',manifest)
     print(f'W2: {len(p["layout_ogrodu"]["obiekty"])} rekordów, {len(moves)} przesunięć zieleni, {len(shadows)} masek cieni')
 

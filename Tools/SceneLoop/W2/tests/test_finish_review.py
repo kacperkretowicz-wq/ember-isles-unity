@@ -93,7 +93,7 @@ class BoundedPixelGateTests(unittest.TestCase):
     @staticmethod
     def metadata():
         # Metadata only: verifies the gate's NUnit nesting, not Unity execution.
-        xml=ET.Element('test-run',result='Passed',failed='0',total='75')
+        xml=ET.Element('test-run',result='Passed',failed='0',total='81')
         suite=ET.SubElement(xml,'test-suite',type='TestFixture',name='W2FarmGeneratorTests')
         nested=ET.SubElement(suite,'test-suite',type='ParameterizedMethod')
         methods=['UntitledInputIsRejectedWithoutSavingClosingOrReplacingIt',
@@ -125,8 +125,11 @@ class BoundedPixelGateTests(unittest.TestCase):
                  'R13RejectsInvisibleMarketOrShorelineEquipment',
                  'R14NaturalLandscapeContractUsesRealSourcesAndPhoneMargin',
                  'R14RejectsIdenticalNearestMeadowSources',
-                 'R15RejectsConfettiScale','R15RejectsEmptyInterior','R15RejectsUnlockedSecondStall']
-        for i in range(75):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
+                 'R15RejectsConfettiScale','R15RejectsEmptyInterior','R15RejectsUnlockedSecondStall',
+                 'R16LandscapeGeometryPasses','R16RejectsPavingAgainstParcelTen',
+                 'R16RejectsSolitaryMeadowPawns','R16RejectsBareShoreline',
+                 'R16RejectsActiveApiaryAndWrongDistanceLevel','R16ApiaryIsDormantInBuiltScene']
+        for i in range(81):ET.SubElement(nested if i<len(methods) else suite,'test-case',result='Passed',methodname=methods[i] if i<len(methods) else f'Other{i}')
         return xml
 
     def test_historical_r14_69_cases_rejected(self):
@@ -154,6 +157,16 @@ class BoundedPixelGateTests(unittest.TestCase):
 
     def test_historical_r13_64_cases_rejected(self):
         xml=self.metadata();xml.set('total','64')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_historical_r15c_75_cases_rejected(self):
+        xml=self.metadata();xml.set('total','75')
+        with self.assertRaises(AssertionError):check_editmode(xml)
+
+    def test_missing_r16_method_rejected(self):
+        xml=self.metadata()
+        for case in xml.findall('.//test-case'):
+            if case.get('methodname')=='R16LandscapeGeometryPasses':case.set('methodname','OldCase')
         with self.assertRaises(AssertionError):check_editmode(xml)
 
     def test_missing_r14_methods_rejected(self):
